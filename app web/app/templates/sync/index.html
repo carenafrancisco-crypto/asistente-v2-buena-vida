@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Integracion</p>
+      <h2>Sync con Dux</h2>
+    </div>
+    <form method="post" action="/sync/run">
+      <button class="button primary" type="submit" {% if runtime.running %}disabled{% endif %}>
+        {% if runtime.running %}Sync en curso...{% else %}Importar desde Dux{% endif %}
+      </button>
+    </form>
+  </div>
+
+  <div class="callout">
+    {% for item in summary %}
+    <p>{{ item }}</p>
+    {% endfor %}
+  </div>
+
+  {% if notice %}
+  <div class="callout success">
+    <p>{{ notice }}</p>
+  </div>
+  {% endif %}
+
+  <div class="callout">
+    <p>Estado actual: <strong>{% if runtime.running %}sincronizando{% else %}en espera{% endif %}</strong></p>
+    <p>Ultimo inicio local: {{ runtime.last_started_at or "-" }}</p>
+    <p>Ultimo fin local: {{ runtime.last_finished_at or "-" }}</p>
+    <p>Error local: {{ runtime.last_error or "-" }}</p>
+    {% if runtime.last_summary %}
+    <p>Ultimo resumen local: {{ runtime.last_summary }}</p>
+    {% endif %}
+  </div>
+
+  <div class="stack-inline">
+    <span class="badge">Corridas reales: {{ last_runs|length }}</span>
+    <span class="badge">Script disponible: scripts/run_dux_sync.py</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Inicio</th>
+          <th>Estado</th>
+          <th>Detalle</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in last_runs %}
+        <tr>
+          <td>{{ item.started_at }}</td>
+          <td>{{ item.status }}</td>
+          <td>{{ item.detail }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

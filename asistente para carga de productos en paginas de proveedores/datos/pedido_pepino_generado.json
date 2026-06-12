@@ -1,0 +1,438 @@
+{
+  "archivo_origen": "C:\\Users\\Usuario\\Desktop\\PEDIDOS GENERADOS SAN JORGE\\Pedido semanal - Semana 2 - 2026-04-13 16.02\\PEDIDO - PEPINO.xlsx",
+  "proveedor": "PEPINO",
+  "fecha": "13/04/2026",
+  "contacto": "Tati: 3406457748",
+  "productos": [
+    {
+      "producto": "ABEJA REAL MIEL PURA 1K",
+      "stock_real": "0",
+      "cantidad_a_pedir": {
+        "texto": "3",
+        "numero": 3,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "ARANDANOS ROJOS",
+      "stock_real": "1.3 kg",
+      "cantidad_a_pedir": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "ARROZ PARA SUSHI KOSHIHARI",
+      "stock_real": "0.0 kg",
+      "cantidad_a_pedir": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "ARROZ YAMANI",
+      "stock_real": "4.0 kg",
+      "cantidad_a_pedir": {
+        "texto": "6 kg",
+        "numero": 6,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "CHIPS DE BANANA",
+      "stock_real": "1.6 kg",
+      "cantidad_a_pedir": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "CHOCOLART ALMENDRAS CON CHOCOLATE",
+      "stock_real": "0.0 kg",
+      "cantidad_a_pedir": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "CHOCOLART PASAS DE UVA CON CHOCOLATE NEGRO",
+      "stock_real": "0.0 kg",
+      "cantidad_a_pedir": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "CIRUELAS SIN CAROZO",
+      "stock_real": "0.7 kg",
+      "cantidad_a_pedir": {
+        "texto": "4.5 kg",
+        "numero": 4.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "COCO EN ESCAMAS",
+      "stock_real": "0.0 kg",
+      "cantidad_a_pedir": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "COLINAS DEL REY ACEITE OLIVA 2L",
+      "stock_real": "1",
+      "cantidad_a_pedir": {
+        "texto": "2",
+        "numero": 2,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "EL CASTILLO AGUA DE AZAHAR X100CC",
+      "stock_real": "0",
+      "cantidad_a_pedir": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "FINCAS RIOJANAS ACEITE DE OLIVA X1LT",
+      "stock_real": "1",
+      "cantidad_a_pedir": {
+        "texto": "5",
+        "numero": 5,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "FRUTA GLASEADA",
+      "stock_real": "0.0 kg",
+      "cantidad_a_pedir": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 500CC",
+      "stock_real": "0",
+      "cantidad_a_pedir": {
+        "texto": "3",
+        "numero": 3,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "HARINA DE ALGARROBA NEGRA",
+      "stock_real": "0.3 kg",
+      "cantidad_a_pedir": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "HARINA DE AVENA",
+      "stock_real": "2.2 kg",
+      "cantidad_a_pedir": {
+        "texto": "8 kg",
+        "numero": 8,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "HIGOS NEGROS",
+      "stock_real": "0.4 kg",
+      "cantidad_a_pedir": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "LENTEJAS",
+      "stock_real": "2.8 kg",
+      "cantidad_a_pedir": {
+        "texto": "7 kg",
+        "numero": 7,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "LINO SEMILLA",
+      "stock_real": "0.5 kg",
+      "cantidad_a_pedir": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "MACA KALLPA X500",
+      "stock_real": "0",
+      "cantidad_a_pedir": {
+        "texto": "3",
+        "numero": 3,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "MANI CON CASCARA",
+      "stock_real": "0.6 kg",
+      "cantidad_a_pedir": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "MANI CON CHOCOLATE",
+      "stock_real": "0.1 kg",
+      "cantidad_a_pedir": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "MANI CON SAL TOSTADO PELADO",
+      "stock_real": "1.2 kg",
+      "cantidad_a_pedir": {
+        "texto": "2 kg",
+        "numero": 2,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "NUECES PARTIDAS EXTRALIGHT",
+      "stock_real": "0.0 kg",
+      "cantidad_a_pedir": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "NUTZ PASTA DE MANI 380G",
+      "stock_real": "0",
+      "cantidad_a_pedir": {
+        "texto": "3",
+        "numero": 3,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "PAPAYA MULTICOLOR",
+      "stock_real": "0.5 kg",
+      "cantidad_a_pedir": {
+        "texto": "1.5 kg",
+        "numero": 1.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "PASAS DE UVA GRANDES JUMBO",
+      "stock_real": "0.7 kg",
+      "cantidad_a_pedir": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "PASAS RUBIAS",
+      "stock_real": "0.4 kg",
+      "cantidad_a_pedir": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "POROTOS COLORADOS",
+      "stock_real": "0.0 kg",
+      "cantidad_a_pedir": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "SEMILLAS DE AMAPOLA",
+      "stock_real": "0.5 kg",
+      "cantidad_a_pedir": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "SEMILLAS DE ZAPALLO",
+      "stock_real": "0.3 kg",
+      "cantidad_a_pedir": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "VITALIKA ACEITE DE LINO 250CC",
+      "stock_real": "0",
+      "cantidad_a_pedir": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "DOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO",
+      "stock_real": "0",
+      "cantidad_a_pedir": {
+        "texto": "12",
+        "numero": 12,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "MIX FRUTOS ROJOS CUBITOS",
+      "stock_real": "0.0 kg",
+      "cantidad_a_pedir": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "CASTAÑAS DE CAJU PARTIDAS",
+      "stock_real": "0.0 kg",
+      "cantidad_a_pedir": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "SAL ROSA GRUESA",
+      "stock_real": "0.4 kg",
+      "cantidad_a_pedir": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "GARRAPIÑADA DE MANI",
+      "stock_real": "0.1 kg",
+      "cantidad_a_pedir": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "DATILES DEGLET NOUR CON CAROZO ARGELIA R",
+      "stock_real": "0.2 kg",
+      "cantidad_a_pedir": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "CUMANA ARANDANOS ROJOS 250G",
+      "stock_real": "0",
+      "cantidad_a_pedir": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "MIEL BEEPURE CREMOSA PREMIUM 500G",
+      "stock_real": "0",
+      "cantidad_a_pedir": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+      "stock_real": "0",
+      "cantidad_a_pedir": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "EL CASTILLO EXTRACTO DE VAINILLA 30CM",
+      "stock_real": "1",
+      "cantidad_a_pedir": {
+        "texto": "2",
+        "numero": 2,
+        "unidad": ""
+      },
+      "observaciones": ""
+    },
+    {
+      "producto": "BIO NATIVA ACEITE DE OREGANO 30CC",
+      "stock_real": "0",
+      "cantidad_a_pedir": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "observaciones": ""
+    }
+  ]
+}

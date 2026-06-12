@@ -1,0 +1,137 @@
+{
+  "summary": {
+    "suppliers": 89,
+    "products": 2804,
+    "product_suppliers": 3104,
+    "product_location_settings": 5616,
+    "stock_snapshots": 5608
+  },
+  "sample_suppliers": [
+    {
+      "name": "AJEDREZ",
+      "normalized_name": "AJEDREZ",
+      "whatsapp": "3406401114",
+      "contact_channel": "wsp",
+      "active_weeks": [],
+      "is_active": true
+    },
+    {
+      "name": "ALEGRA FLORES ADRI CASSINI",
+      "normalized_name": "ALEGRA FLORES ADRI CASSINI",
+      "whatsapp": "3406649805",
+      "contact_channel": "wsp",
+      "active_weeks": [],
+      "is_active": true
+    },
+    {
+      "name": "ALMACEN DEL CELIACO",
+      "normalized_name": "ALMACEN DEL CELIACO",
+      "whatsapp": "3412553003",
+      "contact_channel": "pagina web",
+      "active_weeks": [
+        3
+      ],
+      "is_active": true
+    },
+    {
+      "name": "ALVARO ARTESANAL",
+      "normalized_name": "ALVARO ARTESANAL",
+      "whatsapp": "3406400941",
+      "contact_channel": "wsp",
+      "active_weeks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "is_active": true
+    },
+    {
+      "name": "ANAHI ORGANIC",
+      "normalized_name": "ANAHI ORGANIC",
+      "whatsapp": "3406459550",
+      "contact_channel": "wsp",
+      "active_weeks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "is_active": true
+    }
+  ],
+  "sample_products": [
+    {
+      "sku": "2209",
+      "name": "123 LISTO POLVO BROWNIE X 300GR",
+      "unit_type": "unit",
+      "dux_item_id": null,
+      "is_active": true
+    },
+    {
+      "sku": "1",
+      "name": "123 LISTO! PREMEZCLA PARA PAN 385G",
+      "unit_type": "unit",
+      "dux_item_id": null,
+      "is_active": true
+    },
+    {
+      "sku": "2",
+      "name": "123 LISTO! PREMEZCLA PARA PIZZA 500G",
+      "unit_type": "unit",
+      "dux_item_id": null,
+      "is_active": true
+    },
+    {
+      "sku": "3",
+      "name": "123 LISTO! REBOZADOR 400G",
+      "unit_type": "unit",
+      "dux_item_id": null,
+      "is_active": true
+    },
+    {
+      "sku": "5510",
+      "name": "ABEJA REAL MIEL PURA 1K",
+      "unit_type": "unit",
+      "dux_item_id": null,
+      "is_active": true
+    }
+  ],
+  "sample_stock_snapshots": [
+    {
+      "product_sku": "00001",
+      "location_code": "san-jorge",
+      "stock_real": 3.8,
+      "unit_cost": 783.0,
+      "source": "manual_import"
+    },
+    {
+      "product_sku": "00001",
+      "location_code": "el-trebol",
+      "stock_real": 0.0,
+      "unit_cost": 783.0,
+      "source": "manual_import"
+    },
+    {
+      "product_sku": "00003526042",
+      "location_code": "san-jorge",
+      "stock_real": 2.0,
+      "unit_cost": 31606.0,
+      "source": "manual_import"
+    },
+    {
+      "product_sku": "00003526042",
+      "location_code": "el-trebol",
+      "stock_real": 0.0,
+      "unit_cost": 31606.0,
+      "source": "manual_import"
+    },
+    {
+      "product_sku": "0000845",
+      "location_code": "san-jorge",
+      "stock_real": 1.0,
+      "unit_cost": 4381.0,
+      "source": "manual_import"
+    }
+  ]
+}

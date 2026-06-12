@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Buena Vida Asistente",
+  "version": "0.1.3",
+  "description": "Asistente para cargar pedidos de Buena Vida en paginas de proveedores.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Mostrar/ocultar Buena Vida"
+  },
+  "host_permissions": [
+    "https://distribuidorapepino.com.ar/*",
+    "https://www.distribuidorapepino.com.ar/*",
+    "https://babkadistribuidora.com.ar/*",
+    "https://www.babkadistribuidora.com.ar/*",
+    "https://distribuidoraqtv.com.ar/*",
+    "https://www.distribuidoraqtv.com.ar/*",
+    "https://conscienciav.adhoc.ar/*",
+    "https://conscienciav.com/*",
+    "https://www.conscienciav.com/*",
+    "https://alimentoszucchi.com.ar/*",
+    "https://www.alimentoszucchi.com.ar/*",
+    "https://tienda.almacendelceliaco.com.ar/*",
+    "https://nutrerfoods.com/*",
+    "https://www.nutrerfoods.com/*",
+    "https://bensordistribuidora.com.ar/*",
+    "https://www.bensordistribuidora.com.ar/*",
+    "https://cvnatural.com/*",
+    "https://www.cvnatural.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://distribuidorapepino.com.ar/*",
+        "https://www.distribuidorapepino.com.ar/*"
+      ],
+      "js": ["pepino-shared.js", "pepino-content.js"],
+      "css": ["pepino-panel.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://babkadistribuidora.com.ar/*",
+        "https://www.babkadistribuidora.com.ar/*",
+        "https://distribuidoraqtv.com.ar/*",
+        "https://www.distribuidoraqtv.com.ar/*",
+        "https://conscienciav.adhoc.ar/*",
+        "https://conscienciav.com/*",
+        "https://www.conscienciav.com/*",
+        "https://alimentoszucchi.com.ar/*",
+        "https://www.alimentoszucchi.com.ar/*",
+        "https://tienda.almacendelceliaco.com.ar/*",
+        "https://nutrerfoods.com/*",
+        "https://www.nutrerfoods.com/*",
+        "https://bensordistribuidora.com.ar/*",
+        "https://www.bensordistribuidora.com.ar/*",
+        "https://cvnatural.com/*",
+        "https://www.cvnatural.com/*"
+      ],
+      "js": ["bv-shared.js", "web-unified-content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

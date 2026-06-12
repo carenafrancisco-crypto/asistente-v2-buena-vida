@@ -1,0 +1,2398 @@
+{
+  "ok": true,
+  "proveedor": "BENSOR_DISTRIBUIDORA",
+  "cantidad": 239,
+  "actualizado_en": "2026-05-01T13:07:45+00:00",
+  "productos": [
+    {
+      "product_id": "4815",
+      "sku": "ACEITE DE COCO VIR 20",
+      "nombre": "Aceite de Coco  Virgen Entre Nuts x 200 cc",
+      "precio": "5795",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/aceite-de-coco-virgen-x-200-cc/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Aceite-de-Coco-Virgen-Entre-Nuts-x-200-cc-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5696",
+      "sku": "aceite n x 1000 cc.",
+      "nombre": "Aceite de Coco Neutro Entre Nuts x 1000 cc.",
+      "precio": "13150",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/aceite-de-coco-neutro-entre-nuts-x-1000-cc/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/06/Aceite-de-Coco-Neutro-Entre-Nuts-x-1000-cc.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4814",
+      "sku": "ACEITE DE COC NEUT 2",
+      "nombre": "Aceite de Coco Neutro Entre Nuts x 200cc",
+      "precio": "3410",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/aceite-de-coco-neutre-x-200cc/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Aceite-de-Coco-Neutro-Entre-Nuts-x-200cc-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4813",
+      "sku": "ACEITE DE COCO",
+      "nombre": "Aceite de Coco Neutro Entre Nuts x 360 cc",
+      "precio": "5350",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/aceite-de-coco-neutro-x-360-cc-entre-nuts/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Aceite-de-Coco-Neutro-Entre-Nuts-x-360-cc-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5601",
+      "sku": "aciete coco N 500",
+      "nombre": "Aceite de Coco Neutro Entre Nuts x 500cc",
+      "precio": "6960",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/aceite-de-coco-neutro-entre-nuts-x-500cc/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/05/Aceite-de-Coco-Neutro-Entre-Nuts-x-500cc-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5698",
+      "sku": "aceite virgen 100 cc",
+      "nombre": "Aceite de Coco Virgen Entre Nuts x 1000 cc",
+      "precio": "25025",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/aceite-de-coco-virgen-entre-nuts-x-1000-cc/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/06/Aceite-de-Coco-Virgen-Entre-Nuts-x-1000-cc.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4812",
+      "sku": "ACEITE DE COCO VIRGE",
+      "nombre": "Aceite de Coco Virgen Entre Nuts x 360 cc",
+      "precio": "9920",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/aceite-de-coco-virgen-x-360-cc/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Aceite-de-Coco-Virgen-Entre-Nuts-x-360-cc-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5697",
+      "sku": "aceite 500 cc. virgen",
+      "nombre": "Aceite de Coco Virgen Entre Nuts x 500 cc",
+      "precio": "13105",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/aceite-de-coco-virgen-entre-nuts-x-500-cc/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/06/Aceite-de-Coco-Virgen-Entre-Nuts-x-1000-cc-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4811",
+      "sku": "AC. OLIVA DON HECTOR",
+      "nombre": "Aceite de Oliva Don Hector x 500 cc.",
+      "precio": "312",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/aceite-de-oliva-don-hector/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Aceite-de-Oliva-Don-Hector-500ml.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4806",
+      "sku": "ALFAJOR M",
+      "nombre": "Alfajor Algarroba relleno de Membrillo Sanat blister x 12 unidades",
+      "precio": "12650",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/alfajor-algarroba-membrillo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Alfajor-Algarroba-relleno-de-Membrillo-Sanat-blister-x-12-unidades-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4807",
+      "sku": "ALFAJOR",
+      "nombre": "Alfajor Sanat de  Algarroba Dulce de Leche blister x 12 unidades",
+      "precio": "12650",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/alfajor-algarroba-dulce-de-leche/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Alfajor-Sanat-de-Algarroba-Dulce-de-Leche-blister-x-12-unidades.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6456",
+      "sku": "14",
+      "nombre": "Alfajore Surtidos Boccone",
+      "precio": "10260",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/alfajore-surtidos-boccone/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/09/Alfajores-Surtidos-Boccone.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6458",
+      "sku": "15",
+      "nombre": "Alfajores de Mani bañados  Boccone",
+      "precio": "13990",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/alfajores-de-mani-banados-boccone/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/09/Alfajores-de-Mani-banados-Boccone.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4805",
+      "sku": "ALIOLI SAUCE",
+      "nombre": "Alioli Sauce kansas pote x 265 grs.",
+      "precio": "2820",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/alioli-sauce/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Alioli-Sauce-kansas-pote-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4804",
+      "sku": "KANSAS KETCHUP",
+      "nombre": "American ketchup Kansas pote x 295 grs.",
+      "precio": "2754",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/american-ketchup/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/American-ketchup-Kansas-pote-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4803",
+      "sku": "KANSAS MAYONESA",
+      "nombre": "American Mayonnaise Kansas pote x 265 grs.",
+      "precio": "2610",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/american-mayonnaise/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/American-Mayonnaise-Kansas-pote-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8720",
+      "sku": "42",
+      "nombre": "Arbajor Alfajor Relleno de Avellana Arbanit x 6 unidades",
+      "precio": "8450",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/arbajor-alfajor-relleno-de-avellana-arbanit-x-6-unidades/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/alfajor-de-avellana.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5699",
+      "sku": "ARBAJOR",
+      "nombre": "Arbajor Alfajor Relleno de dulce de leche Arbanit x 6 unidades",
+      "precio": "6250",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/arbajor-alfajor-relleno-de-dulce-de-leche-arbanit-x-12-unidades/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/06/Arbajor-Alfajor-Relleno-de-dulce-de-leche-Arbanit-x-6-unidades-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8721",
+      "sku": "43",
+      "nombre": "Arbajor Alfajor Relleno de Mani Arbanit x 6 unidades",
+      "precio": "6250",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/arbajor-alfajor-relleno-de-mani-arbanit-x-6-unidades/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/alfajor-de-mani.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6365",
+      "sku": "4",
+      "nombre": "Arbajor Alfajor Relleno de Pistacho Arbanit x 6 unidades",
+      "precio": "8450",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/arbajor-alfajor-relleno-de-pistacho-arbanit-x-6-unidades/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/09/Arbajor-Alfajor-Relleno-de-Pistacho-Arbanit-x-6-unidades.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4802",
+      "sku": "AVENA Y CHIPS X KG.",
+      "nombre": "Avena y Chips de Chocolate Sanat x KG.",
+      "precio": "7700",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/avane-y-chips-de-choco-x-kg/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Avena-y-Chips-de-Chocolate-Sanat-x-KG.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "7625",
+      "sku": "25",
+      "nombre": "Babaganush Kyros x 230 grs",
+      "precio": "4085",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/babaganush-kyros-x-230-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/01/Babaganush-Kyros-x-230-grs.jpeg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4796",
+      "sku": "BARRAS PASAS",
+      "nombre": "Barras de Frutos Secos  Pasas de Uva Johnnys Market x 12 unidades",
+      "precio": "9050",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/barras-de-frutos-secos-jhonnys-pasas/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Barras-de-Frutos-Secos-Pasas-de-Uva-Johnnys-Market-x-12-unidades-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4797",
+      "sku": "BARRAS CHOCO",
+      "nombre": "Barras de Frutos Secos Chips de Chocolate Johnnys Market x 12 unidades",
+      "precio": "9155",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/barras-de-frutos-secos-jhonnys-chocolate/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Barras-de-Frutos-Secos-Chips-de-Chocolate-Johnnys-Market-x-12-unidades-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4798",
+      "sku": "BARRAS ARANDANOS",
+      "nombre": "Barras de Frutos Secos de Arandanos Johnnys Market x 12 unidades",
+      "precio": "9155",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/barras-de-frutos-secos-jhonnys-arandanos/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Barras-de-Frutos-Secos-de-Arandanos-Johnnys-Market-x-12-unidades-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4795",
+      "sku": "BARRAS JONNYS CAJU",
+      "nombre": "Barras de Frutos Secos de Caju Johnnys Market x 12 unidades",
+      "precio": "9155",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/barras-de-frutos-secos-jonnys-caju/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Barras-de-Frutos-Secos-de-Caju-Johnnys-Market-x-12-unidades-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8923",
+      "sku": "46",
+      "nombre": "Barrita Proteica Entre Nuts Choco Mani Blister x 10 unidades",
+      "precio": "10965",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/barrita-proteica-entre-nuts-choco-mani-blister-x-10-unidades/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/04/299-108.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8927",
+      "sku": "48",
+      "nombre": "Barrita Proteica Entre Nuts Frutilla Deli Blister x 10 unidades",
+      "precio": "10965",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/barrita-proteica-entre-nuts-frutilla-deli-blister-x-10-unidades/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/04/301-97.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8929",
+      "sku": "49",
+      "nombre": "Barrita Proteica Entre Nuts Lemon Pie Blister x 10 unidades",
+      "precio": "10965",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/barrita-proteica-entre-nuts-lemon-pie-blister-x-10-unidades/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/04/302-85.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8925",
+      "sku": "47",
+      "nombre": "Barrita Proteica Entre Nuts Naran Choc Blister x 10 unidades",
+      "precio": "10965",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/barrita-proteica-entre-nuts-naran-choc-blister-x-10-unidades/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/04/300-91.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5034",
+      "sku": "Bilarvicida Kyojin",
+      "nombre": "Biolarvicida Kyojin x 60 ml",
+      "precio": "5225",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/bilarvicida-kyojin-x-60-ml/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Biolarvicida-Kyojin-x-60-ml-02.jpeg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4754",
+      "sku": "HOJALDRITAS NAQUET",
+      "nombre": "Bizcochos de Hojaldre Naquet x 140 grs.",
+      "precio": "1830",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/hojaldritas-naquet-sin-tacc/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Hojaldritas-Naquet-sin-TACC.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5268",
+      "sku": "Blen Curcuma",
+      "nombre": "Blen Curcuma x 100 grs.",
+      "precio": "9650",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/blen-curcuma-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/05/Blen-Curcuma-x-200-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5267",
+      "sku": "Blend Remolacha",
+      "nombre": "Blen Remolachat x 100 grs.",
+      "precio": "9650",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/blen-remolacha-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/05/Blen-Remolacha-x-200-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5266",
+      "sku": "Blend 82% Cacao",
+      "nombre": "Blend 82% Cacao x 100 grs.",
+      "precio": "9650",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/blend-82-cacao-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/05/Blend-82_-Cacao-x-200-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5265",
+      "sku": "Blend Chai Latte",
+      "nombre": "Blend Chai Latte x 100 grs.",
+      "precio": "12560",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/blend-chai-latte-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/05/Blend-Chai-Latte-x-200-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5264",
+      "sku": "Blend Matcha Puro",
+      "nombre": "Blend Matcha Puro x 50 grs.",
+      "precio": "17144",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/blend-matcha-puro-x-100-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/05/Blend-Matcha-Puro-x-100-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8627",
+      "sku": "40",
+      "nombre": "Blend Pumpkin x 100 grs.",
+      "precio": "12560",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/blend-pumpkin-x-100-grs/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8628",
+      "sku": "41",
+      "nombre": "Blend Red Velvet x 100 grs",
+      "precio": "9650",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/blend-red-velvet-x-100-grs/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5263",
+      "sku": "Blend Spiced Cacao",
+      "nombre": "Blend Spiced Cacao x 100 grs.",
+      "precio": "15210",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/blend-spiced-cacao-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/05/Blend-Spiced-Cacao-x-200-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5262",
+      "sku": "Blend Sticky Chai",
+      "nombre": "Blend Sticky Chai x 100 grs.",
+      "precio": "20995",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/blend-sticky-chai-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/05/Blend-Sticky-Chai-x-200-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8485",
+      "sku": "33",
+      "nombre": "Budin Chocolate Denale",
+      "precio": "3536.25",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/budin-chocolate-denale/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Budin-Chocolate-Denale.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8484",
+      "sku": "32",
+      "nombre": "Budin Vainilla Denale",
+      "precio": "3536.25",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/budin-vainilla-denale/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Budin-Vainilla-Denale.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4788",
+      "sku": "CHEDDAR SAUCE",
+      "nombre": "Cheddar Sauce pote x 265 grs.",
+      "precio": "2820",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cheddar-sauce/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Cheddar-Sauce-pote-022.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4787",
+      "sku": "CHIMICHURRI SAUCE",
+      "nombre": "Chimichurri Sauce pote x 280 grs.",
+      "precio": "2820",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/chimichurri-sauce/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Chimichurri-Sauce-pote-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5020",
+      "sku": "Cocoon Lima Limon",
+      "nombre": "Cocoon Soda Prebiotica y Probiotica Lima Limon",
+      "precio": "1870",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cocoon-soda-prebiotica-y-probiotica-lima-limon/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Cocoon-Soda-Prebiotica-y-Probiotica-Lima-Limon.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5022",
+      "sku": "Cocoon Naranja",
+      "nombre": "Cocoon Soda Prebiotica y Probiotica Naranja",
+      "precio": "1870",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cocoon-soda-prebiotica-y-probiotica-naranja/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Cocoon-Soda-Prebiotica-y-Probiotica-Naranja.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5021",
+      "sku": "Cocoon Pomelo",
+      "nombre": "Cocoon Soda Prebiotica y Probiotica Pomelo",
+      "precio": "1870",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cocoon-soda-prebiotica-y-probiotica-pomelo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Cocoon-Soda-Prebiotica-y-Probiotica-Pomelo.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5909",
+      "sku": "1",
+      "nombre": "Cocoon Soda Prebiotica y Probiotica- Frambueza Lima",
+      "precio": "1870",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cocoon-soda-prebiotica-y-probiotica-frambueza-lima/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/07/Cocoon-Soda-Prebiotica-y-Probiotica-Frambueza-Lima-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5910",
+      "sku": "2",
+      "nombre": "Cocoon Soda Prebiotica y Probiotica- Frutilla Limon",
+      "precio": "1870",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cocoon-soda-prebiotica-y-probiotica-frutilla-limon/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/07/Cocoon-Soda-Prebiotica-y-Probiotica-Frutilla-Limon-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6450",
+      "sku": "8",
+      "nombre": "Cookie Avena y Nuez Boccone",
+      "precio": "1540",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cookie-avena-y-nuez-boccone/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/09/Cookie-Avena-y-Nuez-Boccone.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6455",
+      "sku": "13",
+      "nombre": "Cookie Avena y Pasas Boccone",
+      "precio": "1540",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cookie-avena-y-pasas-boccone/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/09/Cookie-Avena-y-Pasas-Boccone.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6452",
+      "sku": "10",
+      "nombre": "Cookie Avena, Cacao y Mani Boccone",
+      "precio": "1540",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cookie-avena-cacao-y-mani-boccone/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/09/Cookie-Avena-Cacao-y-Mani-Boccone.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6453",
+      "sku": "11",
+      "nombre": "Cookie Avena, Chia Limon Boccone",
+      "precio": "1540",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cookie-avena-chia-limon-boccone/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/09/Cookie-Avena-Chia-Limon-Boccone.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6451",
+      "sku": "9",
+      "nombre": "Cookie Avena, Chocolate y Coco Boccone",
+      "precio": "1540",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cookie-avena-chocolate-y-coco-boccone/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/09/Cookie-Avena-Chocolate-y-Coco-Boccone.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6454",
+      "sku": "12",
+      "nombre": "Cookie Avena, Girasol y Naranja Boccone",
+      "precio": "1540",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cookie-avena-girasol-y-naranja-boccone/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/09/Cookie-Avena-Girasol-y-Naranja-Boccone.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8489",
+      "sku": "37",
+      "nombre": "Cookie Chocolate Denale",
+      "precio": "3413.2",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cookie-chocolate-denale/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Cookie-Chocolate-Denale-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8488",
+      "sku": "36",
+      "nombre": "Cookie Vainilla Denale",
+      "precio": "3413.2",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cookie-vainilla-denale/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Cookie-Vainilla-Denale-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8486",
+      "sku": "34",
+      "nombre": "Cookies Surtidas Denale",
+      "precio": "3413.2",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cookies-surtidas-denale/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Cookies-Surtidas-Denale-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5027",
+      "sku": "Arbanit Cafe",
+      "nombre": "Cubanito relleno de Cafe Arbanit display x 12 unid.",
+      "precio": "8450",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cub-relleno-de-cafe-arbanit-display-x-12-unid/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Cub.-relleno-de-Cafe-Arbanit-display-x-12-unid.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5030",
+      "sku": "Arbanit Dulce de Leche",
+      "nombre": "Cubanito relleno de Dulce de Leche Arbanit display x 12 unid.",
+      "precio": "8450",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cub-relleno-de-dulce-de-lechei-arbanit-display-x-12-unid/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Cub.-relleno-de-Dulce-de-Lechei-Arbanit-display-x-12-unid.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5024",
+      "sku": "Arbanit Frutilla",
+      "nombre": "Cubanito relleno de Frutilla Arbanit display x 12 unid.",
+      "precio": "8450",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cub-relleno-de-frutilla-arbanit-display-x-12-unid/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Cub.-relleno-de-Frutilla-Arbanit-display-x-12-unid.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5025",
+      "sku": "Arbanit Limon",
+      "nombre": "Cubanito relleno de Limon Arbanit display x 12 unid.",
+      "precio": "8450",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cub-relleno-de-limon-arbanit-display-x-12-unid/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Cub.-relleno-de-Limon-Arbanit-display-x-12-unid.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5026",
+      "sku": "Arbanit Marroc",
+      "nombre": "Cubanito relleno de Marroc Arbanit display x 12 unid.",
+      "precio": "8450",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cub-relleno-de-marroc-arbanit-display-x-12-unid/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Cub.-relleno-de-Marroc-Arbanit-display-x-12-unid.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5029",
+      "sku": "Arbanit Pasta de Avellanas",
+      "nombre": "Cubanito relleno de Pasta de Avellanas Arbanit display x 12 unid.",
+      "precio": "8450",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cub-relleno-de-pasta-de-avellanas-arbanit-display-x-12-unid/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Cub.-relleno-de-Pasta-de-Avellanas-Arbanit-display-x-12-unid.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5028",
+      "sku": "Arbanit Cacao",
+      "nombre": "Cubanito relleno de Pasta de Cacao Arbanit display x 12 unid.",
+      "precio": "8450",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cub-relleno-de-pasta-de-cacao-arbanit-display-x-12-unid/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Cub.-relleno-de-Pasta-de-Cacao-Arbanit-display-x-12-unid.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5031",
+      "sku": "Arbanit Pasta de Mani",
+      "nombre": "Cubanito relleno de Pasta de Mani Arbanit display x 12 unid.",
+      "precio": "7650",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cub-relleno-de-pasta-de-mani-arbanit-display-x-12-unid/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Cub.-relleno-de-Pasta-de-Mani-Arbanit-display-x-12-unid.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5023",
+      "sku": "Arbanit Pistacho",
+      "nombre": "Cubanito relleno de Pistacho Arbanit display x 12 unid.",
+      "precio": "8450",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/cub-relleno-de-pistacho-arbanit-display-x-12-unid/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Cub.-relleno-de-Pistacho-Arbanit-display-x-12-unid.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4783",
+      "sku": "FIDEO DONINA MULTICE",
+      "nombre": "Fideo Doninas Multicereal sin Gluten  x 400 grs.",
+      "precio": "2500",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/fideo-multicereal-sin-gluten-doninas/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Fideo-Doninas-Multicereal-sin-Gluten-x-400-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4785",
+      "sku": "EMILIA NIDO",
+      "nombre": "Fideo Emilia de Harina Integral Nido x 500 grs.",
+      "precio": "1795",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/fideo-harina-integral-nido/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Fideo-Emilia-de-Harina-Integral-Nido-x-500-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4784",
+      "sku": "EMILIA TIRABUZON",
+      "nombre": "Fideo Emilia de Harina Integral Tirabuzon x 500 grs.",
+      "precio": "1470",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/fideo-harina-integral-tirabuzon/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Fideo-Emilia-de-Harina-Integral-Tirabuzon-x-500-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5052",
+      "sku": "Fideos El Colono Al Huevo",
+      "nombre": "Fideos Cinta El Colono al Huevo x 300 grs.",
+      "precio": "2250",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/fideos-el-colono-al-huevo-x-300-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Fideos-El-Colono-al-Huevo-x-300-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5053",
+      "sku": "Fideos El Colono de espinaca",
+      "nombre": "Fideos Cinta El Colono de Espinaca x 300 grs.",
+      "precio": "2250",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/fideos-el-colono-de-espinaca-x-300-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Fideos-El-Colono-de-Espinaca-x-300-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5070",
+      "sku": "EL COLONO morron",
+      "nombre": "Fideos Cinta El Colono de Morron x 300 grs.",
+      "precio": "2250",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/fideos-el-colono-de-morron-x-300-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Fideos-El-Colono-de-Morron-x-300-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4782",
+      "sku": "FIDEO DONINAS VEGETA",
+      "nombre": "Fideos Doninas 3 Vegetales Sin Gluten  x 400 grs.",
+      "precio": "2520",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/fideos-3-vegetales-sin-gluten-doninas/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Fideos-Doninas-3-Vegetales-Sin-Gluten-x-400-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4779",
+      "sku": "FIDEO DONINA TRADI",
+      "nombre": "Fideos Doninas Tradicional sin Gluten  x 400 grs.",
+      "precio": "2235",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/fideos-tradicional-sin-gluten-doninas/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Fideos-Doninas-Tradicional-sin-Gluten-x-400-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8326",
+      "sku": "27",
+      "nombre": "Fideos Tirabuzon El Colono al Huevo x 300 grs.",
+      "precio": "2140",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/fideos-tirabuzon-el-colono-al-huevo-x-300-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Fideos-Tirabuzon-El-Colono-al-Huevo-x-300-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8327",
+      "sku": "28",
+      "nombre": "Fideos Tirabuzon El Colono de Espinaca x 300 grs.",
+      "precio": "2140",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/fideos-tirabuzon-el-colono-de-espinaca-x-300-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Fideos-Tirabuzon-El-Colono-de-Espinaca-x-300-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8328",
+      "sku": "29",
+      "nombre": "Fideos Tirabuzon El Colono de Morron x 300 grs.",
+      "precio": "2140",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/fideos-tirabuzon-el-colono-de-morron-x-300-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Fideos-Tirabuzon-El-Colono-de-Morron-x-300-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8490",
+      "sku": "38",
+      "nombre": "Frolita Batata Denale",
+      "precio": "2748.5",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/frolita-batata-denale/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Frolita-Batata-Denale.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8491",
+      "sku": "39",
+      "nombre": "Frolita Membrillo Denale",
+      "precio": "2748.5",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/frolita-membrillo-denale/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Frolita-Membrillo-Denale.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4776",
+      "sku": "COCO Y GIRASOL SANAT",
+      "nombre": "Galletita Coco y Girasol Sanat",
+      "precio": "1475",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletita-coco-y-girasol-sanat/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Galletita-Coco-y-Girasol-Sanat.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4772",
+      "sku": "SANAT INTEGRALES",
+      "nombre": "Galletita Integral Sanat Avena y Pasas Sanat x 160 grs.",
+      "precio": "1475",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletitas-integrales-avena-y-pasas-sanat/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5065",
+      "sku": "Galletita Integral Sanat Avena y Pasas",
+      "nombre": "Galletita Integral Sanat Avena y Pasas Sanat x Kg..",
+      "precio": "8025",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletita-integral-sanat-avena-y-pasas-sanat-x-kg/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4777",
+      "sku": "CHIA Y LIMON SANAT",
+      "nombre": "Galletita Integral Sanat Chia y Limon Sanat x 160 grs.",
+      "precio": "1475",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletita-chia-y-limon-integral-sanat/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Galletita-Chia-y-Limon-Integral-Sanat.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5066",
+      "sku": "Galletita Integral Sanat Chia y Limon",
+      "nombre": "Galletita Integral Sanat Chia y Limon Sanat x Kg.",
+      "precio": "8025",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletita-integral-sanat-chia-y-limon-sanat-x-kg/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4801",
+      "sku": "AVENA Y CHIPS DE CHO",
+      "nombre": "Galletita Sanat Avanena y Chips de Chocolate x 180 grs.",
+      "precio": "1575",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/avanena-y-chips-de-choco-x-180-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Galletita-Sanat-Avanena-y-Chips-de-Chocolate-x-180-grs.-02.png",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4774",
+      "sku": "DONINAS",
+      "nombre": "Galletitas Doninas 5 Semillas x 200 grs.",
+      "precio": "1825",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletitas-doninas-libre-de-gluten/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Galletitas-Doninas-5-Semillas-x-200-grs.jpeg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5058",
+      "sku": "Galletitas Doninas Chips",
+      "nombre": "Galletitas Doninas Chips de Chocolate x 200 grs.",
+      "precio": "1825",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletitas-doninas-chips-de-chocolate-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Galletitas-Doninas-Chips-de-Chocolate-x-200-grs.jpeg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5059",
+      "sku": "Galletitas Doninas Chocomani",
+      "nombre": "Galletitas Doninas Chocolate y Mani x 200 grs.",
+      "precio": "1825",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletitas-doninas-chocolate-y-mani-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Galletitas-Doninas-Chocolate-y-Mani-x-200-grs.jpeg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5056",
+      "sku": "Galletitas Doninas Coco y DLL",
+      "nombre": "Galletitas Doninas Coco y Dulce de Leche  x 200 grs.",
+      "precio": "1825",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletitas-doninas-coco-y-dulce-de-leche-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Galletitas-Doninas-Coco-y-Dulce-de-Leche-x-200-grs.jpeg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5057",
+      "sku": "Galletitas Doninas frutos del B.",
+      "nombre": "Galletitas Doninas Frutos del Bosque x 200 grs.",
+      "precio": "1825",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletitas-doninas-frutos-del-bosque-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Galletitas-Doninas-Frutos-del-Bosque-x-200-grs.jpeg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5055",
+      "sku": "Galletitas Doninas Frutos Secos",
+      "nombre": "Galletitas Doninas Frutos Secos x 200 grs.",
+      "precio": "1825",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletitas-doninas-frutos-secos-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Galletitas-Doninas-Frutos-Secos-x-200-grs.jpeg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5060",
+      "sku": "Galletitas Doninas Saladas",
+      "nombre": "Galletitas Doninas Saladas x 200 grs.",
+      "precio": "1825",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletitas-doninas-saladas-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Galletitas-Doninas-Saladas-x-200-grs.jpeg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4773",
+      "sku": "DONINAS SIN AZUCAR",
+      "nombre": "Galletitas Doninas Sin Azucar Limon x 150 grs.",
+      "precio": "1880",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletitas-doninas-sin-azucar/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Galletitas-Doninas-Sin-Azucar-Limon-x-150-grs.-02.png",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5054",
+      "sku": "Galletitas Doninas Sin Azucar Naranja",
+      "nombre": "Galletitas Doninas Sin Azucar Naranja  x 150 grs.",
+      "precio": "1880",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/galletitas-doninas-sin-azucar-naranja-x-150-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Galletitas-Doninas-Sin-Azucar-Naranja-x-150-grs.-02.png",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4670",
+      "sku": "ALGARROBA 180",
+      "nombre": "Galletitas Sanat de Algarroba y Sesamo 180 grs.",
+      "precio": "1575",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/sanat-algarroba-y-sesamo-180-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Galletitas-Sanat-de-Algarroba-y-Sesamo-180-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4669",
+      "sku": "ALGARROBA",
+      "nombre": "Galletitas Sanat de Algarroba y Sesamo x Kg.",
+      "precio": "7700",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/sanat-algarroba-y-sesamo-kg/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4667",
+      "sku": "AVENA Y",
+      "nombre": "Galletitas Sanat de Avena y Coco x  Kg.",
+      "precio": "7700",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/sanat-avena-y-coco-kg/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4668",
+      "sku": "AVENA",
+      "nombre": "Galletitas Sanat de Avena y Coco x 180 grs.",
+      "precio": "1575",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/sanat-avena-y-coco-180-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Galletitas-Sanat-de-Avena-y-Coco-x-180-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6759",
+      "sku": "16",
+      "nombre": "Ghee Entre Nuts x 150 grs.",
+      "precio": "4837",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/ghee-entre-nuts-x-150-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/10/Ghee-Entre-Nuts-x-150-grs.png",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4769",
+      "sku": "GHEE",
+      "nombre": "Ghee Entre Nuts x 300 grs.",
+      "precio": "8794",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/ghee-entre-nuts/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Ghee-Entre-Nuts-x-300-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4768",
+      "sku": "GRANOLA JHONNYS K.CH",
+      "nombre": "Granol Jhonnys kg. Chocochips",
+      "precio": "12396",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/granol-jhonnys-kg-chocochips/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Granol-Jhonnys-kg.-Chocochips.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4767",
+      "sku": "GRANOLA CHOCOCHIP",
+      "nombre": "Granola Jhonnys 300 grs. Chocochips",
+      "precio": "3373",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/granola-jhonnys-300-grs-chocochips/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Granola-Jhonnys-300-grs.-Chocochips-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4766",
+      "sku": "GRANOLA JHONNYS VEGA",
+      "nombre": "Granola Jhonnys 300 grs. Vegana",
+      "precio": "3373",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/granola-jhonnys-300-grs-vegana/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Granola-Jhonnys-300-grs.-Vegana-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4765",
+      "sku": "GRANOLA JHONNYS PASA",
+      "nombre": "Granola Jhonnys 300grs. Pasas",
+      "precio": "3373",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/granola-jhonnys-300grs-pasas/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Granola-Jhonnys-300grs.-Pasas-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4764",
+      "sku": "GRANOLA JHONNYS KG C",
+      "nombre": "Granola Jhonnys kg. Clasica",
+      "precio": "12396",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/granola-jhonnys-kg-clasica/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Granola-Jhonnys-kg.-Clasica.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4763",
+      "sku": "GRANOLA JHONNYS KG P",
+      "nombre": "Granola Jhonnys kg. Pasas",
+      "precio": "12396",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/granola-jhonnys-kg-pasas/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Granola-Jhonnys-kg.-Pasas.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4762",
+      "sku": "GRANOLA JOHNNYS CLA",
+      "nombre": "Granola johnnys x 300 grs. Clasica",
+      "precio": "3373",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/granola-johnnys-x-300-grs-clasica/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Granola-johnnys-x-300-grs.-Clasica-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4761",
+      "sku": "GRANOLA KG JOHNNYS V",
+      "nombre": "Granola Johnnys x kg Vegana",
+      "precio": "12396",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/granola-johnnys-x-kg-vegana/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Granola-Johnnys-x-kg-Vegana.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4758",
+      "sku": "GRISINES C",
+      "nombre": "Grisin Naquet de Cebolla x 140 grs.",
+      "precio": "1730",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/grisines-naquet-cebolla/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/04/67-26.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4757",
+      "sku": "GRISINES CL",
+      "nombre": "Grisin Naquet de Clasico x 140 grs.",
+      "precio": "1730",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/grisines-naquet-clasicos/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/04/68-42.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4756",
+      "sku": "GRISINIS M",
+      "nombre": "Grisin Naquet de Multisemillas x 140 grs.",
+      "precio": "1730",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/grisines-naquet-multisemilla/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/04/69-33.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4755",
+      "sku": "GRISINES Q",
+      "nombre": "Grisin Naquet de Queso x 140 grs.",
+      "precio": "1730",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/grisines-naquet-queso/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/04/70-54.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4759",
+      "sku": "GRISIN CURRY",
+      "nombre": "Grisin Sanat de Curry x 160 grs.",
+      "precio": "1575",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/grisin-sanat-curry/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Grisin-Sanat-de-Curry-x-160-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4664",
+      "sku": "GRISIN SANAT",
+      "nombre": "Grisin Sanat de Curry x kg.",
+      "precio": "7950",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/sanat-grisines-kg/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5063",
+      "sku": "Grisin Sanat de Hierbas",
+      "nombre": "Grisin Sanat de Hierbas x Kg.",
+      "precio": "7950",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/grisin-sanat-de-hierbas-x-kg/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5064",
+      "sku": "Grisin Sanat de multisemilla",
+      "nombre": "Grisin Sanat de Multisemillas  x Kg.",
+      "precio": "7950",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/grisin-sanat-de-multisemillas-x-kg/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4665",
+      "sku": "SANAT GRIS. MULTISEM",
+      "nombre": "Grisin Sanat Multisemilla 160 grs.",
+      "precio": "1575",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/sanat-grisin-multisemilla-180-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Grisin-Sanat-Multisemilla-160-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4666",
+      "sku": "SANAT GRIS. HIERBAS",
+      "nombre": "Grisn Sanat de Hierbas 180 grs.",
+      "precio": "1575",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/sanat-grisin-de-hierbas-180-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Grisn-Sanat-de-Hierbas-180-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4753",
+      "sku": "KANSAS HONEY",
+      "nombre": "Honey Mustard Kansas x 265 grs.",
+      "precio": "2891",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/honey-mustard/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Honey-Mustard-Kansas-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4752",
+      "sku": "KYROS AJO AHUMADO",
+      "nombre": "Hummus Ajo Ahumado Kyros x 230 grs.",
+      "precio": "2880",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/hummus-ajo-ahumado-kyros/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Hummus-Ajo-Ahumado-Kyros-x-230-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4751",
+      "sku": "KYROS C",
+      "nombre": "Hummus Clasico Kyros pote x 230 grs.",
+      "precio": "2880",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/hummus-clasico-kyros/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Hummus-Clasico-Kyros-pote-x-230-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4747",
+      "sku": "KYROS O",
+      "nombre": "Hummus de Oliva Kyros pote x 230 grs.",
+      "precio": "2880",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/hummus-oliva-kyros/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Hummus-de-Oliva-Kyros-pote-x-230-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4746",
+      "sku": "KYROS P",
+      "nombre": "Hummus de Pimenton Kyros pote x 230 grs.",
+      "precio": "2880",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/hummus-pimenton-picante-kyros/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Hummus-de-Pimenton-Kyros-pote-x-230-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4748",
+      "sku": "KYROS REMOLACHA",
+      "nombre": "Hummus de Remolacha Kyros pote x 230 grs.",
+      "precio": "2880",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/hummus-kyros-de-remolacha/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Hummus-de-Remolacha-Kyros-pote-x-230-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4739",
+      "sku": "HUMMUS X 9 KG",
+      "nombre": "Hummus Kyros x 9 kg.",
+      "precio": "36082",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/kyros-hummus-x-9-kg/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4745",
+      "sku": "KYROS POROTOS NEGROS",
+      "nombre": "Hummus Portotos Negros kyros pote x 230 grs.",
+      "precio": "2880",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/hummus-portotos-negros/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Hummus-Portotos-Negros-kyros-pote-x-230-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4744",
+      "sku": "KETCHUP CURRY",
+      "nombre": "Ketchup Curry Kansas x 295 grs.",
+      "precio": "2610",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/ketchup-curry/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Ketchup-Curry-Kansas-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4743",
+      "sku": "KETCHUP SPICY",
+      "nombre": "Ketchup Spicy Kansas pote x 295 grs.",
+      "precio": "2834",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/ketchup-spicy/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Ketchup-Spicy-Kansas-pote-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4742",
+      "sku": "KYOJIN CAPS. X 120",
+      "nombre": "Kyojin Capsulas x 120  blister x comprimidos",
+      "precio": "31535",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/kyojin-capsulas-x-120/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Kyojin-Capsulas-x-120-blister-x-comprimidos.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4741",
+      "sku": "KYOJIN CAPS. X 30",
+      "nombre": "Kyojin Capsulas x 30 blister x comprimidos",
+      "precio": "13765",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/kyojin-capsulas-x-30/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Kyojin-Capsulas-x-30-blister-x-comprimidos.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4618",
+      "sku": "Kyojin Forte Blister x 30 caps.",
+      "nombre": "Kyojin Forte Blister x 30 capsulas",
+      "precio": "14235",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/kyojin-forte-blister-x-30-caps/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Kyojin-Forte-Blister-x-30-capsulas.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5254",
+      "sku": "Kyojin Gotas x 180",
+      "nombre": "Kyojin Liquido gotero x 180 ML.",
+      "precio": "23520",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/kyojin-liquido-gotero-x-180-ml/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/05/Kyojin-Liquido-gotero-x-180-ML.-02.jpeg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4740",
+      "sku": "KYOJIN GOTAS",
+      "nombre": "Kyojin Liquido gotero x 60 ML.",
+      "precio": "12745",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/kyojin-gotas/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Kyojin-Liquido-gotero-x-60-ML.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4737",
+      "sku": "LECHE COCOON",
+      "nombre": "Leche  Cocoon de Almendra sin Azucar x 1 lt.",
+      "precio": "3630",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/leche-de-almendra-cocoon-s-a/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Leche-Cocoon-de-Almendra-sin-Azucar-x-1-lt.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4734",
+      "sku": "COCOON ORIGINAL",
+      "nombre": "Leche Cocoon de Almendras Original x 1 lt.",
+      "precio": "3630",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/leche-de-almendras-cocoon-original/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Leche-Cocoon-de-Almendras-Original-x-1-lt.-a.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4731",
+      "sku": "LECHE DE COCO",
+      "nombre": "Leche Cocoon de Coco x 1 lt",
+      "precio": "3630",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/leche-de-coco-cocoom/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Leche-Cocoon-de-Coco-x-1-lt.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4736",
+      "sku": "PAMPA VIDA PROTEICA",
+      "nombre": "Leche Pampa Vida de Almendra Proteica  x 1 lt.",
+      "precio": "5165",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/leche-de-almendra-proteica-pampa-vida/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Leche-Pampa-Vida-de-Almendra-Proteica-x-1-lt.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4738",
+      "sku": "PAMPA VIDA",
+      "nombre": "Leche Pampa Vida de Almendra sin Azucar  x 1 lt.",
+      "precio": "3930",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/leche-de-almendra-pampa-vida/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Leche-Pampa-Vida-de-Almendra-sin-Azucar-x-1-lt.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4733",
+      "sku": "PAMPA VIDA S",
+      "nombre": "Leche Pampa Vida Original x 1 lt.",
+      "precio": "3930",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/leche-de-almendras-sin-azucar-pampa-vida/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Leche-Pampa-Vida-Original-x-1-lt.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4729",
+      "sku": "LEVADURA",
+      "nombre": "Levex Clasica blister x 25 pares",
+      "precio": "21170",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/levex-clasica/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/LEVEX-CLASICA.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4720",
+      "sku": "MARINERA CEREALES",
+      "nombre": "Marinera Sanat Cereales x 160 grs.",
+      "precio": "1440",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/marinera-sanata-cereales/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Marinera-Sanat-Cereales-x-160-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5062",
+      "sku": "Marinera Sanat Cereales",
+      "nombre": "Marinera Sanat Cereales x Kg.",
+      "precio": "7790",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/marinera-sanat-cereales-x-kg/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4723",
+      "sku": "MARINERA",
+      "nombre": "Marinera Sanat de Chia x 160 grs.",
+      "precio": "1440",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/marinera-chia-180-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Marinera-Sanat-de-Chia-x-160-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4722",
+      "sku": "MARIN",
+      "nombre": "Marinera Sanat de Chia x Kg.",
+      "precio": "7790",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/marinera-chia-kg/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4721",
+      "sku": "MARINERA LINO",
+      "nombre": "Marinera Sanat de Lino x 160 grs.",
+      "precio": "1440",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/marinera-lino-sanat/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Marinera-Sanat-de-Lino-x-160-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5061",
+      "sku": "Marinera Sanat de Lino",
+      "nombre": "Marinera Sanat de Lino x Kg.",
+      "precio": "7790",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/marinera-sanat-de-lino-x-kg/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4718",
+      "sku": "MARINE",
+      "nombre": "Marinera Sanat Sesamo x 160 grs.",
+      "precio": "1440",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/marinera-sesamo-kg/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Marinera-Sanat-Sesamo-x-160-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4719",
+      "sku": "MARINERAS",
+      "nombre": "Marinera Sanat Sesamo x Kg",
+      "precio": "7790",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/marinera-sesamo-180-grs/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6763",
+      "sku": "20",
+      "nombre": "MCT Entre Nuts Aceite de Coco x 250 ml",
+      "precio": "12900",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/mct-entre-nuts-acaite-de-coco-x-250-ml/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/10/MCT-Entre-Nuts-Acaite-de-Coco-x-250-ml.png",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4715",
+      "sku": "MILE ENTRE NUTS CRE",
+      "nombre": "Miel Entre Nuts Cremosa x 500 grs.",
+      "precio": "4525",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/miel-pura-entre-nuts-cremosa/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Miel-Entre-Nuts-Cremosa-x-500-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4714",
+      "sku": "ENTRE NUTS",
+      "nombre": "Miel Entre Nuts Liquida x 500 grs.",
+      "precio": "4525",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/miel-pura-liquida-entre-nuts/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Miel-Entre-Nuts-Liquida-x-500-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8483",
+      "sku": "31",
+      "nombre": "Muffin Chocolate Denale",
+      "precio": "1940.05",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/muffin-chocolate-denale/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Muffin-Chocolate-Denale-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8482",
+      "sku": "30",
+      "nombre": "Muffin Vainilla Denale",
+      "precio": "1940.05",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/muffin-vainilla-denale/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Muffin-Vainilla-Denale-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4712",
+      "sku": "BATATAS Y REMOLACHA",
+      "nombre": "Nuestros Sabores Batata y Remolacha",
+      "precio": "1235",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/nuestros-sabores-batata-y-remolacha/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Nuestros-Sabores-Batata-y-Remolacha-0202.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4711",
+      "sku": "BATATITAS",
+      "nombre": "Nuestros Sabores Batatas",
+      "precio": "1235",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/nuestros-sabores-batatas/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Nuestros-Sabores-Batatas-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4710",
+      "sku": "BATATA CON MERKEN",
+      "nombre": "Nuestros Sabores Chips de Batata con Merken Patagonico",
+      "precio": "1235",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/nuestros-sabores-chips-de-batata-con-merken-patagonico/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Nuestros-Sabores-Chips-de-Batata-con-Merken-Patagonico-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4709",
+      "sku": "ZANAHORA",
+      "nombre": "Nuestros Sabores chips Zanahoria",
+      "precio": "1235",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/nuestros-sabores-chips-zanahoria/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Nuestros-Sabores-chips-Zanahoria.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4708",
+      "sku": "MANDIOCA",
+      "nombre": "Nuestros Sabores Mandiocas",
+      "precio": "1235",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/nuestros-sabores-mandiocas/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Nuestros-Sabores-Mandiocas-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4713",
+      "sku": "PAPAS CON PIMIENTA",
+      "nombre": "Nuestros Sabores Papas con Pimienta",
+      "precio": "1235",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/nuestros-saboras-papas-con-pimienta/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Nuestros-Sabores-Papas-con-Pimienta´02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4707",
+      "sku": "PAPAS FRITAS SAL MAR",
+      "nombre": "Nuestros Sabores Papas con Sal Marina",
+      "precio": "1235",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/nuestros-sabores-papas-con-sal-marina/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Nuestros-Sabores-Papas-con-Sal-Marina.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6848",
+      "sku": "21",
+      "nombre": "Nuestros Sabores Papas Thai x 80 grs.",
+      "precio": "1235",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/nuestros-sabores-papas-thai-x-80-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/10/Nuestros-Sabores-Papas-Thai-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4706",
+      "sku": "TORTILLA CHIPS",
+      "nombre": "Nuestros Sabores Tortilla Chips",
+      "precio": "1235",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/nuestros-sabores-tortilla-chips/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Nuestros-Sabores-Tortilla-Chips-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4700",
+      "sku": "PALMERITAS",
+      "nombre": "Palmeritas Naquet x 160 grs.",
+      "precio": "1870",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/palmeritas-sin-tacc-naquet/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/04/125-51.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4699",
+      "sku": "PAMPA VIDA PECAM",
+      "nombre": "Pampa Vida Nuez de Pecam",
+      "precio": "3930",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pampa-vida-nuez-de-pecam/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pampa-Vida-Nuez-de-Pecam-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4641",
+      "sku": "RUSTICO 3 HARINAS",
+      "nombre": "Pan Rustico La Francia 3 Harinas",
+      "precio": "3355",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-3-harinas/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pan-Rustico-La-Francia-3-Harinas-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4640",
+      "sku": "RUSTICO ACTIVO",
+      "nombre": "Pan Rustico La Francia Activo",
+      "precio": "3355",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-activo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pan-Rustico-La-Francia-Activo-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4639",
+      "sku": "CLASICO",
+      "nombre": "Pan Rustico La Francia Artesanal",
+      "precio": "3355",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-artesanal/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pan-Rustico-La-Francia-Artesanal.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4637",
+      "sku": "CALABAZA",
+      "nombre": "Pan Rustico La Francia Calabaza",
+      "precio": "3355",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-calabaza/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pan-Rustico-La-Francia-Calabaza.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4635",
+      "sku": "INTEGRAL",
+      "nombre": "Pan Rustico La Francia Doble Integral",
+      "precio": "3355",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-doble-integral/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pan-Rustico-La-Francia-Doble-Integral.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4634",
+      "sku": "SALVADO",
+      "nombre": "Pan Rustico La Francia Doble Salvado",
+      "precio": "3355",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-doble-salvado/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pan-Rustico-La-Francia-Doble-Salvado.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4633",
+      "sku": "MULTICEREAL",
+      "nombre": "Pan Rustico La Francia Multicereal",
+      "precio": "3355",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-multicereal/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pan-Rustico-La-Francia-Multicereal.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4631",
+      "sku": "SIN SAL",
+      "nombre": "Pan Rustico La Francia Sin Sal",
+      "precio": "3355",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-sin-sal/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pan-Rustico-La-Francia-Sin-Sal-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4630",
+      "sku": "RUSTICO ZAPALLO Y CU",
+      "nombre": "Pan Rustico La Francia Zapallo y Curcuma",
+      "precio": "3355",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-zapallo-y-curcuma/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pan-Rustico-La-Francia-Zapallo-y-Curcuma.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4691",
+      "sku": "PASTA DE MANI X 4 KG",
+      "nombre": "Pasta de Mani Entre Nuts Balde x 4 kg.",
+      "precio": "19085",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-x-4-kg/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pasta-de-Mani-Entre-Nuts-Balde-x-4-kg-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4696",
+      "sku": "PASTA DE MANI CAC",
+      "nombre": "Pasta de Mani Entre Nuts con Cacao x 370 grs.",
+      "precio": "2345",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-cacao/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pasta-de-Mani-Entre-Nuts-con-Cacao-x-370-grs-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4695",
+      "sku": "PASTA DE MANI COC",
+      "nombre": "Pasta de Mani Entre Nuts con Coco x 370 grs.",
+      "precio": "2345",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-coco/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pasta-de-Mani-Entre-Nuts-con-Coco-x-370-grs-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4694",
+      "sku": "PASTA DE MANI CROC",
+      "nombre": "Pasta de Mani Entre Nuts con Crocantes de Mani x 370 grs.",
+      "precio": "2345",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-crocante/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pasta-de-Mani-Entre-Nuts-con-Crocantes-de-Mani-x-370-grs-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4697",
+      "sku": "PASTA MANI C/ESTEVIA",
+      "nombre": "Pasta de Mani Entre nuts con Estevia x 370 grs.",
+      "precio": "2345",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-c-estevia/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pasta-de-Mani-Entre-nuts-con-Estevia-x-370-grs-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4693",
+      "sku": "PASTA DE MANI MIX",
+      "nombre": "Pasta de Mani Entre Nuts con Mix de Semillas x 370 grs.",
+      "precio": "2345",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-mix-de-semillas-entre-nuts/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pasta-de-Mani-Entre-Nuts-con-Mix-de-Semillas-x-370-grs-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6760",
+      "sku": "17",
+      "nombre": "Pasta de Mani Entre Nuts con Sal Marina x 370 grs.",
+      "precio": "2345",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-entre-nuts-con-sal-marina-x-370-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/10/Pasta-de-Mani-Entre-Nuts-con-Sal-Marina-x-370-grs.png",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4692",
+      "sku": "PASTA DE MANI NAT",
+      "nombre": "Pasta de Mani Entre Nuts Natural x 370 grs.",
+      "precio": "2345",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-natural/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pasta-de-Mani-Entre-Nuts-Natural-x-370-grs-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "7070",
+      "sku": "24",
+      "nombre": "Pasta de Mani Entre Nuts Natural x Kg.",
+      "precio": "5145",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-natural-x-kg/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/11/Pasta-de-Mani-Entre-Nuts-Natural-x-Kg.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6761",
+      "sku": "18",
+      "nombre": "Pasta de Mani Entre Nuts Protein Cookie &amp; Cream x 370 grs.",
+      "precio": "3360",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-entre-nuts-protein-cookie-cream-x-370-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/10/Pasta-de-Mani-Entre-Nuts-Protein-Cookie-03.png",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6762",
+      "sku": "19",
+      "nombre": "Pasta de Mani Entre Nuts Salted Caramel x 370 grs.",
+      "precio": "3360",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-entre-nuts-salted-caramel-x-370-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/10/Pasta-de-Mani-Entre-Nuts-Protein-Salted-Caramel-x-370-grs.png",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4690",
+      "sku": "PENNE RIGATI CENTENO",
+      "nombre": "Penne Rigati Emilia de Harina de Centeno x 500 grs.",
+      "precio": "1460",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/penne-rigati-h-centeno/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Penne-Rigati-Emilia-de-Harina-de-Centeno-x-500-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "8487",
+      "sku": "35",
+      "nombre": "Pepas Denale",
+      "precio": "3413.2",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pepas-denale/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/03/Pepas-Denale.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5911",
+      "sku": "3",
+      "nombre": "Pepas Integrales Membrillo Sanat x 160 grs.",
+      "precio": "1500",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pepas-integrales-membrillo-sanat-x-160-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/07/Pepas-Integrales-Membrillo-Sanat-x-160-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6366",
+      "sku": "7",
+      "nombre": "Pepas Integrales Membrillo Sanat x Kilo",
+      "precio": "8590",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pepas-integrales-membrillo-sanat-x-kilo/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4624",
+      "sku": "PEPAS BATATA KILO",
+      "nombre": "Pepas Rusticas Integrales La Francia Batata x Kilo",
+      "precio": "7415",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pepas-rusticas-batata-x-kilo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pepas-Rusticas-Integrales-La-Francia-Batata-x-Kilo-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4629",
+      "sku": "PEPAS ALGARROBA 250",
+      "nombre": "Pepas Rusticas Integrales La Francia de Algarroba y Membrillo x 250 grs.",
+      "precio": "2220",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pepas-algarroba-x-250-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pepas-Rusticas-Integrales-La-Francia-de-Algarroba-y-Membrillo-x-250-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4625",
+      "sku": "PEPA BATATA",
+      "nombre": "Pepas Rusticas Integrales La Francia de Batata x 250 grs.",
+      "precio": "2220",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pepas-rusticas-batata-x-250-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pepas-Rusticas-Integrales-La-Francia-de-Batata-x-250-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4627",
+      "sku": "PEPAS CH",
+      "nombre": "Pepas Rusticas Integrales La Francia de Membrillo x 250 grs.",
+      "precio": "2220",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pepas-con-chia-y-membrillo-250-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pepas-Rusticas-Integrales-La-Francia-de-Membrillo-x-250-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4628",
+      "sku": "PEPAS ALGARROBA",
+      "nombre": "Pepas Rusticas IntegralesLa Francia de Algarroba y Membrillo x kg.",
+      "precio": "7415",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pepas-algarroba-x-kg/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pepas-Rusticas-IntegralesLa-Francia-de-Algarroba-y-Membrillo-x-kg.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4626",
+      "sku": "PEPAS",
+      "nombre": "Pepas Rusticas IntegralesLa Francia de Membrillo x kg.",
+      "precio": "7415",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pepas-con-chia-y-membrillo-kg/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pepas-Rusticas-IntegralesLa-Francia-de-Membrillo-x-kg.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4689",
+      "sku": "PITA CEBOLLA",
+      "nombre": "Pita Chips Almadre de  Cebolla x 115 grs.",
+      "precio": "1750",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pita-chips-cebolla/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pita-Chips-Almadre-de-Cebolla-x-170-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6014",
+      "sku": "5",
+      "nombre": "Pita Chips Almadre de  Curcuma x 115 grs.",
+      "precio": "1895",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pita-chips-almadre-de-curcuma-x-115-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/08/Pita-Chips-Almadre-de-Curcuma-x-115-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4688",
+      "sku": "PITA JALAPEÑO",
+      "nombre": "Pita Chips Almadre de  Jalapeño x 115 grs.",
+      "precio": "1750",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pita-chips-jalapeno/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pita-Chips-Almadre-de-Jalapeno-x-170-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4687",
+      "sku": "PITA ORIGINAL",
+      "nombre": "Pita Chips Almadre Original x 115 grs.",
+      "precio": "1750",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pita-chips-original/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pita-Chips-Almadre-Original-x-170-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4686",
+      "sku": "PITA TOMATE Y ROMERO",
+      "nombre": "Pita Chips Almadre Tomate y Romero x 115 grs.",
+      "precio": "1750",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pita-chips-tomate-y-romero/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pita-Chips-Almadre-Tomate-y-Romero-x-170-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4822",
+      "sku": "Pochoclo Caramelo",
+      "nombre": "Pochoclos Nuestros Sabores con Caramelo x 95 grs.",
+      "precio": "1465",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pochoclo-caramelo-nuestros-sabores/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pochoclos-Nuestros-Sabores-con-Caramelo-x-95-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4821",
+      "sku": "Pochoclo Salado",
+      "nombre": "Pochoclos Nuestros Sabores de Manteca y Sal x 38 grs.",
+      "precio": "1465",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pochoclo-salado-nuestros-sabores/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pochoclos-Nuestros-Sabores-de-Manteca-y-Sal-x-95-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4685",
+      "sku": "BROWNIE",
+      "nombre": "Premezcla 123 Listo  Brownie x 300 grs.",
+      "precio": "2575",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/premezcla-brownie-123listo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Premezcla-123-Listo-Brownie-x-300-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4683",
+      "sku": "MUFFINS CALABAZA Y Z",
+      "nombre": "Premezcla 123 Listo  Muffins Calabaza y Zanahoria x 420 grs.",
+      "precio": "2960",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/premezcla-sin-tacc-muffins-calabaza-y-zanahoria-123listo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Premezcla-123-Listo-Muffins-Calabaza-y-Zanahoria-x-420-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4684",
+      "sku": "CREPES",
+      "nombre": "Premezcla 123 Listo Crepes x 500 grs.",
+      "precio": "2575",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/premezcla-sin-tacc-crepes-123listo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Premezcla-123-Listo-Crepes-x-500-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4682",
+      "sku": "MUFFINS CHOCOLATE",
+      "nombre": "Premezcla 123 Listo Muffins Chocolate x 420 grs.",
+      "precio": "2700",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/premezcla-sin-tacc-muffins-chocolate-123listo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Premezcla-123-Listo-Muffins-Chocolate-x-420-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4681",
+      "sku": "MUFFINS ESPINACA",
+      "nombre": "Premezcla 123 Listo Muffins Espinaca  x 420 grs.",
+      "precio": "2960",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/premezcla-sin-tacc-muffins-espinaca-123listo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Premezcla-123-Listo-Muffins-Espinaca-x-420-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4680",
+      "sku": "MUFFINS VAINILLA",
+      "nombre": "Premezcla 123 Listo Muffins Vainilla x 420 grs.",
+      "precio": "2700",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/premezcla-sin-tacc-muffins-vainilla-123listo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Premezcla-123-Listo-Muffins-Vainilla-x-420-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4679",
+      "sku": "PRE MEZCLA PAN",
+      "nombre": "Premezcla 123 Listo Pan  385 grs",
+      "precio": "2700",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/premezcla-sin-tacc-pan-123listo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Premezcla-123-Listo-Pan-385-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4678",
+      "sku": "PIZZA 123",
+      "nombre": "Premezcla 123 Listo Pizza 123Listo x 500 grs.",
+      "precio": "2700",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/premezcla-sin-tacc-pizza-123listo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Premezcla-123-Listo-Pizza-123Listo-x-500-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4677",
+      "sku": "VOLCAN DE CHOCOLATE",
+      "nombre": "Premezcla 123 Listo Volcan de Chocolate x 220 grs.",
+      "precio": "3020",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/premezcla-sin-tacc-volcan-de-chocolate-123listo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Premezcla-123-Listo-Volcan-de-Chocolate-x-220-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5033",
+      "sku": "Probiotico kyojin Gold",
+      "nombre": "Probiotico kyojin Gold x 60 ml.",
+      "precio": "12210",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/probiotico-kyojin-gold-x-60-ml/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Probiotico-kyojin-Gold-x-60-ml.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4676",
+      "sku": "PURE DE PAPAS",
+      "nombre": "Pure de Papas Instantaneo 123Listo x 125 grs.",
+      "precio": "1695",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/pure-de-papas-instantaneo-123listo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Pure-de-Papas-Instantaneo-123Listo-x-125-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4675",
+      "sku": "REBOZADOR",
+      "nombre": "Rebozador  123Listo x 400 grs.",
+      "precio": "2185",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/rebozador-sin-tacc-123listo/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Rebozador-123Listo-x-400-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5035",
+      "sku": "Repelente Kyojin",
+      "nombre": "Repelente Kyojin Adulto x 200 ml.",
+      "precio": "7155",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/repelente-kyojin-adulto-x-200-ml/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Repelente-Kyojin-Adulto-x-200-ml.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4623",
+      "sku": "ALGARROBA Y NUEZ",
+      "nombre": "Rustica Vegana La Francia de Algarroba y Nuez",
+      "precio": "880",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/rustica-vegana-algarroba-y-nuez/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Rustica-Vegana-La-Francia-de-Algarroba-y-Nuez-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4621",
+      "sku": "CHIA Y LIMON VEGANA",
+      "nombre": "Rustica Vegana La Francia de Chia y Limon",
+      "precio": "880",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/rustica-vegana-chia-y-limon/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Rustica-Vegana-La-Francia-de-Chia-y-Limon.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4673",
+      "sku": "KANSAS BARBACOA",
+      "nombre": "Salsa Barbacoa Kansas pote x 295 grs.",
+      "precio": "2820",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/salsa-barbacoa/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Salsa-Barbacoa-Kansas-pote-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4672",
+      "sku": "KANSAS CAESAR",
+      "nombre": "Salsa Caesar pote x 260 grs.",
+      "precio": "3050",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/salsa-caesar/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Salsa-Caesar-pote-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4671",
+      "sku": "SALSA GOLF",
+      "nombre": "Salsa Golf Kansas pote x 270 grs.",
+      "precio": "2610",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/salsa-golf-kansas/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Salsa-Golf-Kansas-pote-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4659",
+      "sku": "SNACK TOAMTE Y ROMER",
+      "nombre": "Snack Alamdre Tomate y Romero x 130 grs.",
+      "precio": "2550",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/snack-tomate-y-romero/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Snack-Alamdre-Tomate-y-Romero-x-130-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4661",
+      "sku": "SNACK RAWME Y RAMO",
+      "nombre": "Snack Almadre Rawmesan y Remolacha x 130 grs.",
+      "precio": "2550",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/snack-rawmesan-y-remolacha/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Snack-Almadre-Rawmesan-y-Remolacha-x-130-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4660",
+      "sku": "SNACK SAL MARINA",
+      "nombre": "Snack Almadre Sesamo y Sal Marina x 130 grs.",
+      "precio": "1675",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/snack-sesamo-y-sal-marina-almadre/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Snack-Almadre-Sesamo-y-Sal-Marina-x-130-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4658",
+      "sku": "TAHINI",
+      "nombre": "Tahini Kyros frasco x 300 grs.",
+      "precio": "6145",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/tahini-kansas/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Tahini-Kansas-frasco-x-300-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6955",
+      "sku": "22",
+      "nombre": "Tapita de Alfajor Doninas Chocolate x 200 grs",
+      "precio": "1735",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/tapita-de-alfajor-doninas-chocolate-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/10/Tapita-de-Alfajor-Doninas-Chocolate-x-200-grs-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6956",
+      "sku": "23",
+      "nombre": "Tapita de Alfajor Doninas Vainilla x 200 grs",
+      "precio": "1735",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/tapita-de-alfajor-doninas-vainilla-x-200-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/10/Tapita-de-Alfajor-Doninas-Vainilla-x-200-grs-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4656",
+      "sku": "THINS INTEGRAL",
+      "nombre": "Thins Integral Almadre x 160 grs.",
+      "precio": "2150",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/thins-integral/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Thins-Integral-Almadre-x-200-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4655",
+      "sku": "THINS RAWMEYREMO",
+      "nombre": "Thins Rawmesan y Remolacha Almadre X 160 grs.",
+      "precio": "3145",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/thins-rawmesan-y-remolacha/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Thins-Rawmesan-y-Remolacha-Almadre-X-200-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4654",
+      "sku": "THINS SESAMO",
+      "nombre": "Thins Sesamo y Sal Marina Almadre x 160 grs.",
+      "precio": "2150",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/thins-sesamo-y-sal-marina/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Thins-Sesamo-y-Sal-Marina-Almadre-x-200-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4653",
+      "sku": "THINS TYR",
+      "nombre": "Thins Tomate y Romero Almadre x 160 grs.",
+      "precio": "3145",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/thins-tomate-y-romero/",
+      "imagen": "",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4652",
+      "sku": "TOSTADAS NUESTROS SA",
+      "nombre": "Tostadas Nuestros Sabores de Arroz Y Lupino Babaganush x 50 grs.",
+      "precio": "735",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/tostadas-de-arroz-y-lupino-nuestros-sabores/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/04/194-21.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5051",
+      "sku": "Tostadas Nuestros Sabores de Arroz Y Lupino",
+      "nombre": "Tostadas Nuestros Sabores de Arroz Y Lupino Cebolla y Crema  x 50 grs.",
+      "precio": "735",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/tostadas-nuestros-sabores-de-arroz-y-lupino-cebolla-y-crema-x-50-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Tostadas-Nuestros-Sabores-de-Arroz-Y-Lupino-Cebolla-y-Crema-x-50-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5049",
+      "sku": "218",
+      "nombre": "Tostadas Nuestros Sabores de Arroz Y Lupino Pan y Manteca  x 50 grs.",
+      "precio": "735",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/tostadas-nuestros-sabores-de-arroz-y-lupino-pan-y-manteca-x-50-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Tostadas-Nuestros-Sabores-de-Arroz-Y-Lupino-Pan-y-Manteca-x-50-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5050",
+      "sku": "Tostadas Nuestros Sabores Tomate",
+      "nombre": "Tostadas Nuestros Sabores de Arroz Y LupinoTomate,Lima y Cilantro x 50 grs.",
+      "precio": "735",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/tostadas-nuestros-sabores-de-arroz-y-lupinotomatelima-y-cilantro-x-50-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Tostadas-Nuestros-Sabores-de-Arroz-Y-LupinoTomateLima-y-Cilantro-x-50-grs.-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "6221",
+      "sku": "6",
+      "nombre": "Tostaditas Nuestros Sabores de Arroz Y Lupino Provoleta x 50 grs.",
+      "precio": "735",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/tostaditas-nuestros-sabores-de-arroz-y-lupino-provoleta-x-50-grs/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/08/Tostaditas-Nuestros-Sabores-de-Arroz-Y-Lupino-Provoleta-x-50-grs.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "7726",
+      "sku": "26",
+      "nombre": "UNREAL WATER",
+      "precio": "2010",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/unreal-water/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2026/04/281-4.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "4808",
+      "sku": "KANSAS VINAGRETTA",
+      "nombre": "Vinagreta Kansas x pote x 270 grs.",
+      "precio": "2891",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/adereso-vinagreta/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2024/11/Vinagreta-Kansas-x-pote-02.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    },
+    {
+      "product_id": "5032",
+      "sku": "Yogucream",
+      "nombre": "Yogucream Bebida a base de almendras Pampa Vida",
+      "precio": "4325",
+      "moneda": "ARS",
+      "url": "https://bensordistribuidora.com.ar/producto/yogucream-bebida-a-base-de-almendras-pampa-vida/",
+      "imagen": "https://bensordistribuidora.com.ar/wp-content/uploads/2025/03/Yogucream-Bebida-a-base-de-almendras-Pampa-Vida-1-lt.-A.jpg",
+      "pagina_origen": "https://bensordistribuidora.com.ar/user-2/buenavida.sanjorge/?redirect_to=https://bensordistribuidora.com.ar/"
+    }
+  ]
+}

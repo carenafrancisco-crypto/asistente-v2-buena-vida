@@ -1,0 +1,14 @@
+.env
+*.env
+glass-setting-*.json
+*credenciales*.json
+*credentials*.json
+__pycache__/
+*.pyc
+pedidos El Trebol - */
+pedidos San Jorge - */
+stock_backup_*.xlsx
+dux_api_data.json
+uploads/
+scripts versiones anteriores/
+stock.xlsx

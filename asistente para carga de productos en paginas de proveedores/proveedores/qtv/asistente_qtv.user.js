@@ -1,0 +1,221 @@
+// ==UserScript==
+// @name         Buena Vida - Asistente QTV
+// @namespace    buena-vida
+// @version      0.1.0
+// @description  Asistente asistido para armar carrito en QTV. La compra final queda a cargo de Tati.
+// @match        https://distribuidoraqtv.com.ar/*
+// @match        https://www.distribuidoraqtv.com.ar/*
+// @grant        none
+// ==/UserScript==
+
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "buenaVidaQtvPedido";
+  const INDEX_KEY = "buenaVidaQtvIndice";
+  const LOG_KEY = "buenaVidaQtvLog";
+  const PANEL_ID = "bv-qtv-panel";
+  const PREFIX = "bv-qtv";
+  const PROVIDER_NAME = "QTV";
+
+  const state = {
+    pedido: loadJson(STORAGE_KEY, []),
+    indice: Number(localStorage.getItem(INDEX_KEY) || 0),
+    log: loadJson(LOG_KEY, []),
+  };
+
+  function loadJson(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "null") || fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.pedido));
+    localStorage.setItem(INDEX_KEY, String(state.indice));
+    localStorage.setItem(LOG_KEY, JSON.stringify(state.log));
+    renderStatus();
+  }
+
+  function normalizeText(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
+  function parsePedido(text) {
+    const trimmed = text.trim();
+    if (!trimmed) return [];
+    return trimmed
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const parts = line.split("|").map((part) => part.trim());
+        return {
+          producto: parts[0] || "",
+          cantidad: parts[1] || "",
+          observaciones: parts.slice(2).join(" | "),
+          estado: "pendiente",
+        };
+      })
+      .filter((item) => item.producto);
+  }
+
+  function currentItem() {
+    return state.pedido[state.indice] || null;
+  }
+
+  function quantityNumber(raw) {
+    const match = String(raw || "").match(/([0-9]+(?:[,.][0-9]+)?)/);
+    return match ? match[1].replace(",", ".") : "";
+  }
+
+  function findSearchInput() {
+    return document.querySelector('input[name="search"]') || document.querySelector(".oe_search_box") || document.querySelector('input[type="search"]');
+  }
+
+  function searchCurrentItem() {
+    const item = currentItem();
+    if (!item) return notify("No hay producto pendiente.");
+    const input = findSearchInput();
+    if (!input) return notify("No encontre la barra de busqueda.");
+    input.focus();
+    input.value = item.producto;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    const form = input.closest("form");
+    if (form) form.submit();
+  }
+
+  function findQuantityInput() {
+    return document.querySelector("input.js_quantity") || document.querySelector("input.quantity") || document.querySelector("input[name='add_qty']") || document.querySelector("input[type='number']");
+  }
+
+  function findAddButton() {
+    const selectors = ["#add_to_cart", ".a-submit", ".js_add_cart_json", ".json-add2cart", "button[type='submit']", "a.btn", "button.btn"];
+    for (const selector of selectors) {
+      const found = Array.from(document.querySelectorAll(selector)).find((node) => normalizeText(node.textContent).includes("agregar") || normalizeText(node.textContent).includes("anadir"));
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function prepareQuantity() {
+    const item = currentItem();
+    if (!item) return notify("No hay producto pendiente.");
+    const input = findQuantityInput();
+    if (!input) return notify("No encontre campo de cantidad.");
+    const qty = quantityNumber(item.cantidad);
+    if (!qty) return notify(`No pude interpretar la cantidad: ${item.cantidad}`);
+    input.focus();
+    input.value = qty;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    notify(`Cantidad preparada: ${qty}`);
+  }
+
+  function addToCart() {
+    const item = currentItem();
+    if (!item) return notify("No hay producto pendiente.");
+    prepareQuantity();
+    const button = findAddButton();
+    if (!button) return notify("No encontre el boton Agregar al carrito.");
+    state.log.push({ fecha: new Date().toISOString(), accion: "agregar_al_carrito", producto_pedido: item.producto, cantidad: item.cantidad, pagina: location.href });
+    item.estado = "cargado";
+    item.url_cargada = location.href;
+    saveState();
+    button.click();
+  }
+
+  function markPending() {
+    const item = currentItem();
+    if (!item) return;
+    item.estado = "agotado_o_no_cargado";
+    item.url_revision = location.href;
+    state.indice += 1;
+    saveState();
+  }
+
+  function notify(message) {
+    const status = document.querySelector(`#${PREFIX}-status`);
+    if (status) status.textContent = message;
+  }
+
+  function renderStatus() {
+    const current = currentItem();
+    const progress = document.querySelector(`#${PREFIX}-progress`);
+    const currentBox = document.querySelector(`#${PREFIX}-current`);
+    if (!progress || !currentBox) return;
+    progress.textContent = state.pedido.length ? `${state.indice + 1} / ${state.pedido.length}` : "Sin pedido";
+    currentBox.innerHTML = current ? `<strong>${escapeHtml(current.producto)}</strong><br><span>${escapeHtml(current.cantidad)}</span><br><small>${escapeHtml(current.estado)}</small>` : "Pega un pedido para empezar.";
+  }
+
+  function escapeHtml(value) {
+    return String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function move(offset) {
+    state.indice = Math.max(0, Math.min(state.pedido.length - 1, state.indice + offset));
+    saveState();
+  }
+
+  function exportLog() {
+    navigator.clipboard.writeText(JSON.stringify({ proveedor: PROVIDER_NAME, pedido: state.pedido, log: state.log }, null, 2)).then(() => notify("Resultado copiado."));
+  }
+
+  function clearAssistant() {
+    state.pedido = [];
+    state.indice = 0;
+    state.log = [];
+    saveState();
+  }
+
+  function buildPanel() {
+    if (document.querySelector(`#${PANEL_ID}`)) return;
+    const panel = document.createElement("section");
+    panel.id = PANEL_ID;
+    panel.innerHTML = `
+      <style>
+        #${PANEL_ID}{position:fixed;right:18px;bottom:18px;z-index:2147483647;width:340px;max-height:78vh;overflow:auto;background:#fff;color:#1f2933;border:1px solid #c9d6c5;box-shadow:0 18px 44px rgba(0,0,0,.18);border-radius:8px;font:13px/1.4 Arial,sans-serif}
+        #${PANEL_ID} header{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#789270;color:#fff;font-weight:700}
+        #${PANEL_ID} main{padding:12px}
+        #${PANEL_ID} textarea{width:100%;min-height:90px;box-sizing:border-box;resize:vertical;border:1px solid #cdd5cb;border-radius:6px;padding:8px;font:12px/1.35 Consolas,monospace}
+        #${PANEL_ID} button{border:0;border-radius:6px;padding:8px 9px;background:#789270;color:#fff;cursor:pointer;font-weight:700}
+        #${PANEL_ID} button.secondary{background:#eef3ec;color:#334433}
+        #${PANEL_ID} button.warning{background:#b7791f}
+        #${PANEL_ID} .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+        #${PREFIX}-current{border:1px solid #e2e8df;border-radius:6px;padding:8px;margin:8px 0;background:#f8faf7}
+      </style>
+      <header><span>Buena Vida - ${PROVIDER_NAME}</span><span id="${PREFIX}-progress">Sin pedido</span></header>
+      <main>
+        <textarea id="${PREFIX}-input" placeholder="Producto | Cantidad"></textarea>
+        <div class="grid">
+          <button id="${PREFIX}-save">Guardar pedido</button>
+          <button id="${PREFIX}-search">Buscar siguiente</button>
+          <button id="${PREFIX}-prepare" class="secondary">Preparar cantidad</button>
+          <button id="${PREFIX}-add">Agregar carrito</button>
+          <button id="${PREFIX}-prev" class="secondary">Anterior</button>
+          <button id="${PREFIX}-next" class="secondary">Siguiente</button>
+          <button id="${PREFIX}-pending" class="warning">Marcar pendiente</button>
+          <button id="${PREFIX}-export" class="secondary">Copiar resultado</button>
+        </div>
+        <div id="${PREFIX}-current"></div>
+        <button id="${PREFIX}-clear" class="secondary" style="width:100%;margin-top:6px;">Borrar asistente</button>
+        <div id="${PREFIX}-status"></div>
+      </main>`;
+    document.body.appendChild(panel);
+    document.querySelector(`#${PREFIX}-save`).addEventListener("click", () => { state.pedido = parsePedido(document.querySelector(`#${PREFIX}-input`).value); state.indice = 0; state.log = []; saveState(); });
+    document.querySelector(`#${PREFIX}-search`).addEventListener("click", searchCurrentItem);
+    document.querySelector(`#${PREFIX}-prepare`).addEventListener("click", prepareQuantity);
+    document.querySelector(`#${PREFIX}-add`).addEventListener("click", addToCart);
+    document.querySelector(`#${PREFIX}-prev`).addEventListener("click", () => move(-1));
+    document.querySelector(`#${PREFIX}-next`).addEventListener("click", () => move(1));
+    document.querySelector(`#${PREFIX}-pending`).addEventListener("click", markPending);
+    document.querySelector(`#${PREFIX}-export`).addEventListener("click", exportLog);
+    document.querySelector(`#${PREFIX}-clear`).addEventListener("click", clearAssistant);
+    renderStatus();
+  }
+
+  buildPanel();
+})();

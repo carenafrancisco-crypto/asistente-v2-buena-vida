@@ -1,0 +1,23 @@
+{
+  "proveedor": "PEPINO",
+  "equivalencias": [
+    {
+      "producto_pedido": "ARANDANOS ROJOS",
+      "busqueda_sugerida": "arandanos rojos",
+      "producto_pepino_confirmado": "",
+      "nota": "Hay varias presentaciones. Confirmar si corresponde x 1kg x 1u, x 1kg x 10u, x 250gr x 1u o x 250gr x 10u."
+    },
+    {
+      "producto_pedido": "ABEJA REAL MIEL PURA 1K",
+      "busqueda_sugerida": "MIEL abeja",
+      "producto_pepino_confirmado": "Miel Liquida x 1 kg - Abeja Real",
+      "nota": "El nombre interno no matchea si se busca completo. Pepino encuentra mejor por 'MIEL abeja'."
+    },
+    {
+      "producto_pedido": "LENTEJAS",
+      "busqueda_sugerida": "lentejas",
+      "producto_pepino_confirmado": "Lentejas turcas x 1kg",
+      "nota": "Confirmado visualmente por screenshot."
+    }
+  ]
+}

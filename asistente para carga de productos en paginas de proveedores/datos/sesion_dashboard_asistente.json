@@ -1,0 +1,2438 @@
+{
+  "schema_version": "asistente_dashboard.v1",
+  "active_order_id": "pepino-pedido-pepino-xlsx-20260611214639",
+  "orders": [
+    {
+      "order_id": "pepino-pedido-pepino-xlsx-20260611214639",
+      "loaded_at": "2026-06-11T21:46:39+00:00",
+      "analysis_requested": false,
+      "payload": {
+        "ok": true,
+        "order": {
+          "archivo_origen": "C:\\Users\\Usuario\\AppData\\Local\\Temp\\tmphuewl9em.xlsx",
+          "proveedor": "PEPINO",
+          "fecha": "11/06/2026",
+          "contacto": "Tati: 3406457748",
+          "productos": [
+            {
+              "producto": "ABEJA REAL MIEL PURA 1K",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "3",
+                "numero": 3,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "ALMENDRA PARTIDA",
+              "stock_real": "0.1 kg",
+              "cantidad_a_pedir": {
+                "texto": "3 kg",
+                "numero": 3,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "AMARANTO INDIA",
+              "stock_real": "0.2 kg",
+              "cantidad_a_pedir": {
+                "texto": "1 kg",
+                "numero": 1,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "ARANDANOS ROJOS",
+              "stock_real": "1.4 kg",
+              "cantidad_a_pedir": {
+                "texto": "3.5 kg",
+                "numero": 3.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "ARROZ YAMANI",
+              "stock_real": "1.3 kg",
+              "cantidad_a_pedir": {
+                "texto": "13.5 kg",
+                "numero": 13.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "CACAO AMARGO NATURAL URUGUAY",
+              "stock_real": "0.9 kg",
+              "cantidad_a_pedir": {
+                "texto": "2 kg",
+                "numero": 2,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "CEBOLLA EN ESCAMAS",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "1 kg",
+                "numero": 1,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "CHIPS DE BANANA",
+              "stock_real": "0.1 kg",
+              "cantidad_a_pedir": {
+                "texto": "3 kg",
+                "numero": 3,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "CHOCOLART PASAS DE UVA CON CHOCOLATE NEGRO",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "3 kg",
+                "numero": 3,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "COCO EN ESCAMAS",
+              "stock_real": "0.3 kg",
+              "cantidad_a_pedir": {
+                "texto": "0.5 kg",
+                "numero": 0.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "COLINAS DEL REY ACEITE OLIVA 2L",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "3",
+                "numero": 3,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "CURCUMA EN POLVO",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "2 kg",
+                "numero": 2,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "DATILES",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "5 kg",
+                "numero": 5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "EL CASTILLO EXTRACTO DE VAINILLA 100ML",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "5",
+                "numero": 5,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "FINCAS RIOJANAS ACEITE DE OLIVA X1LT",
+              "stock_real": "1",
+              "cantidad_a_pedir": {
+                "texto": "2",
+                "numero": 2,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 500CC",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "3",
+                "numero": 3,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "GARBANZOS",
+              "stock_real": "1.1 kg",
+              "cantidad_a_pedir": {
+                "texto": "4 kg",
+                "numero": 4,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "GIRASOL SEMILLA",
+              "stock_real": "1.2 kg",
+              "cantidad_a_pedir": {
+                "texto": "5 kg",
+                "numero": 5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "HARINA DE ARROZ INTEGRAL",
+              "stock_real": "0.8 kg",
+              "cantidad_a_pedir": {
+                "texto": "4 kg",
+                "numero": 4,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "HARINA DE AVENA",
+              "stock_real": "3.3 kg",
+              "cantidad_a_pedir": {
+                "texto": "6.5 kg",
+                "numero": 6.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "HARINA DE MAIZ BLANCO PARA AREPAS PAN X 1 KILO",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "1",
+                "numero": 1,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "MACA KALLPA X500",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "3",
+                "numero": 3,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "MACA NEGRA CALIDAD EXPORTACION SOBRE",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "12",
+                "numero": 12,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "MANI CON CASCARA",
+              "stock_real": "0.7 kg",
+              "cantidad_a_pedir": {
+                "texto": "2.5 kg",
+                "numero": 2.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "MANI CON CHOCOLATE",
+              "stock_real": "0.3 kg",
+              "cantidad_a_pedir": {
+                "texto": "2.5 kg",
+                "numero": 2.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "MANI SIN SAL",
+              "stock_real": "1.7 kg",
+              "cantidad_a_pedir": {
+                "texto": "23.5 kg",
+                "numero": 23.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "NUECES PARTIDAS EXTRALIGHT",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "3 kg",
+                "numero": 3,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "PAPAYA MULTICOLOR",
+              "stock_real": "0.5 kg",
+              "cantidad_a_pedir": {
+                "texto": "1.5 kg",
+                "numero": 1.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "PASAS DE UVA GRANDES JUMBO",
+              "stock_real": "0.3 kg",
+              "cantidad_a_pedir": {
+                "texto": "2.5 kg",
+                "numero": 2.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "POROTOS PALLAR",
+              "stock_real": "1.2 kg",
+              "cantidad_a_pedir": {
+                "texto": "2 kg",
+                "numero": 2,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "QUINOA BLANCA",
+              "stock_real": "0.4 kg",
+              "cantidad_a_pedir": {
+                "texto": "5.5 kg",
+                "numero": 5.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "SEMILLAS DE AMAPOLA",
+              "stock_real": "0.4 kg",
+              "cantidad_a_pedir": {
+                "texto": "0.5 kg",
+                "numero": 0.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "SEMILLAS DE ZAPALLO",
+              "stock_real": "1.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "2 kg",
+                "numero": 2,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "TITAN LEVADURA NUTRICIONAL EN COPOS 200G",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "1",
+                "numero": 1,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "VITALIKA ACEITE DE LINO 250CC",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "1",
+                "numero": 1,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "YIN YANG QUINOA POP SUELTA",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "9 kg",
+                "numero": 9,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "DOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "12",
+                "numero": 12,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "MIX FRUTOS ROJOS CUBITOS",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "1 kg",
+                "numero": 1,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "PIMIENTA NEGRA EN GRANO",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "0.5 kg",
+                "numero": 0.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "GARRAPIÑADA DE MANI",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "1 kg",
+                "numero": 1,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "2",
+                "numero": 2,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "DATILES DEGLET NOUR CON CAROZO ARGELIA R",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "1 kg",
+                "numero": 1,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "CHOCOLART GOTITAS CHIPS SEMI-AMARGAS R",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "1.5 kg",
+                "numero": 1.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "CUMANA MIX DE SEMILLAS 250G",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "1",
+                "numero": 1,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "CUMANA ARANDANOS ROJOS 250G",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "1",
+                "numero": 1,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "CUMANA CHIPS DE BANANA 150G",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "1",
+                "numero": 1,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "CUMANA MIX DE FRUTOS SECOS CON PASAS 250G",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "1",
+                "numero": 1,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 250CC",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "3",
+                "numero": 3,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "MIEL BEEPURE CREMOSA PREMIUM 500G",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "1",
+                "numero": 1,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "1",
+                "numero": 1,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "EL CASTILLO EXTRACTO DE VAINILLA 30CM",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "3",
+                "numero": 3,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "ALBAHACA  SUELTO",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "0.5 kg",
+                "numero": 0.5,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "BIO NATIVA ACEITE DE OREGANO 30CC",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "1",
+                "numero": 1,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "MAIZ FRITO SABOR QUESO R",
+              "stock_real": "0.0 kg",
+              "cantidad_a_pedir": {
+                "texto": "1 kg",
+                "numero": 1,
+                "unidad": "kg"
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "DICOMERE CACAO PURO S/TACC X500GR",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "1",
+                "numero": 1,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "QUE LO PALEO BARRITAS AVELLANA Y CHOCO SEMIAMARGO",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "12",
+                "numero": 12,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "GRANGER PREMEZCLA PANCAKES PROTEICOS CHOCOLATE X400G",
+              "stock_real": "1",
+              "cantidad_a_pedir": {
+                "texto": "2",
+                "numero": 2,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "GRANGER PREMEZCLA PANCAKES PROTEICOS VAINILLA X400G",
+              "stock_real": "1",
+              "cantidad_a_pedir": {
+                "texto": "2",
+                "numero": 2,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "BEEPURE ACEITE DE COCO NEUTRO 350ML",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "3",
+                "numero": 3,
+                "unidad": ""
+              },
+              "observaciones": ""
+            },
+            {
+              "producto": "BEEPURE MERMELADA FRUTOS DEL BOSQUE",
+              "stock_real": "0",
+              "cantidad_a_pedir": {
+                "texto": "1",
+                "numero": 1,
+                "unidad": ""
+              },
+              "observaciones": ""
+            }
+          ]
+        },
+        "contract": {
+          "schema_version": "pedido_para_carga.v1",
+          "origen": {
+            "sistema": "app_local_excel",
+            "archivo": "PEDIDO - PEPINO.xlsx"
+          },
+          "pedido": {
+            "id": "PEDIDO - PEPINO.xlsx",
+            "tipo": "actual",
+            "sucursal": "",
+            "fecha_generacion": "11/06/2026"
+          },
+          "proveedor": {
+            "id": "pepino",
+            "nombre": "PEPINO",
+            "modalidad": "web",
+            "channel": "web",
+            "engine": "odoo",
+            "adaptador": "pepino",
+            "flow_type": "web_assisted",
+            "output_format": "panel_text",
+            "accion_principal": "Abrir tienda",
+            "url": "https://distribuidorapepino.com.ar/shop",
+            "dominios": [
+              "distribuidorapepino.com.ar"
+            ],
+            "estado_config": "activo",
+            "chrome_profile_directory": "Profile 6",
+            "chrome_profile_name": "Buena Vida Tienda",
+            "nombre_pedido": "PEPINO"
+          },
+          "items": [
+            {
+              "linea_id": "1",
+              "sku_interno": "",
+              "producto_interno": "ABEJA REAL MIEL PURA 1K",
+              "cantidad": {
+                "valor": 3,
+                "unidad": "",
+                "texto": "3"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "MILSPT1KG001",
+                "product_id": "1750",
+                "sku": "MILSPT1KG003",
+                "nombre": "Miel Solida x 1kg x 3u - Abeja Real",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/milspt1kg003-miel-solida-x-1kg-x-3u-abeja-real-1750",
+                "precio": "20784.83",
+                "package_size": {
+                  "value": 3,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Miel Solida x 1kg x 3u - Abeja Real"
+                },
+                "producto_buena_vida": "ABEJA REAL MIEL PURA 1K",
+                "codigo_buena_vida": "5510",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "2",
+              "sku_interno": "",
+              "producto_interno": "ALMENDRA PARTIDA",
+              "cantidad": {
+                "valor": 3,
+                "unidad": "kg",
+                "texto": "3 kg"
+              },
+              "stock_real": "0.1 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "FSALPRBS003",
+                "product_id": "2507",
+                "sku": "FSALPRBS003",
+                "nombre": "Almendras Partidas Nacionales x 1kg x 3u",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fsalprbs003-almendras-partidas-nacionales-x-1kg-x-3u-2507",
+                "precio": "53776.48",
+                "package_size": {
+                  "value": 3,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Almendras Partidas Nacionales x 1kg x 3u"
+                },
+                "producto_buena_vida": "ALMENDRA PARTIDA",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "3",
+              "sku_interno": "",
+              "producto_interno": "AMARANTO INDIA",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "kg",
+                "texto": "1 kg"
+              },
+              "stock_real": "0.2 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "SEAMARBS001",
+                "product_id": "2519",
+                "sku": "SEAMARBS001",
+                "nombre": "Semillas de Amaranto India x 1kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/seamarbs001-semillas-de-amaranto-india-x-1kg-2519",
+                "precio": "4011.03",
+                "package_size": {
+                  "value": 1,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Semillas de Amaranto India x 1kg"
+                },
+                "producto_buena_vida": "AMARANTO INDIA",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "4",
+              "sku_interno": "",
+              "producto_interno": "ARANDANOS ROJOS",
+              "cantidad": {
+                "valor": 3.5,
+                "unidad": "kg",
+                "texto": "3.5 kg"
+              },
+              "stock_real": "1.4 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "FSARABS003",
+                "product_id": "2514",
+                "sku": "FSARABS003",
+                "nombre": "Arandanos Ocean Spray USA x 3kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fsarabs003-arandanos-ocean-spray-usa-x-3kg-2514",
+                "precio": "48527.46",
+                "package_size": {
+                  "value": 3,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Arandanos Ocean Spray USA x 3kg"
+                },
+                "producto_buena_vida": "ARANDANOS ROJOS",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "5",
+              "sku_interno": "",
+              "producto_interno": "ARROZ YAMANI",
+              "cantidad": {
+                "valor": 13.5,
+                "unidad": "kg",
+                "texto": "13.5 kg"
+              },
+              "stock_real": "1.3 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "CLARYIBS001",
+                "product_id": "2269",
+                "sku": "CLARYIBS003",
+                "nombre": "Arroz Yamani Integral x 1kg x 3u",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/claryibs003-arroz-yamani-integral-x-1kg-x-3u-2269",
+                "precio": "4596.8",
+                "package_size": {
+                  "value": 3,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Arroz Yamani Integral x 1kg x 3u"
+                },
+                "producto_buena_vida": "ARROZ YAMANI",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "6",
+              "sku_interno": "",
+              "producto_interno": "CACAO AMARGO NATURAL URUGUAY",
+              "cantidad": {
+                "valor": 2,
+                "unidad": "kg",
+                "texto": "2 kg"
+              },
+              "stock_real": "0.9 kg",
+              "observaciones": ""
+            },
+            {
+              "linea_id": "7",
+              "sku_interno": "",
+              "producto_interno": "CEBOLLA EN ESCAMAS",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "kg",
+                "texto": "1 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "sugerido_alto",
+                "confianza": 1.29,
+                "requiere_revision": false,
+                "busqueda_usable": "ESCEEBS001",
+                "product_id": "2415",
+                "sku": "ESCEEBS001",
+                "nombre": "Cebolla en escamas x 1kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/esceebs001-cebolla-en-escamas-x-1kg-2415?page=20",
+                "precio": 10212.28,
+                "package_size": {
+                  "value": 1.0,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Cebolla en escamas x 1kg"
+                },
+                "producto_buena_vida": "CEBOLLA EN ESCAMAS",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "8",
+              "sku_interno": "",
+              "producto_interno": "CHIPS DE BANANA",
+              "cantidad": {
+                "valor": 3,
+                "unidad": "kg",
+                "texto": "3 kg"
+              },
+              "stock_real": "0.1 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "FDBANCUPQ15010",
+                "product_id": "2476",
+                "sku": "FDBANBS001",
+                "nombre": "Bananas Chips Filipinas x 1kg - Cundis",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fdbanbs001-bananas-chips-filipinas-x-1kg-cundis-2476",
+                "precio": "10757.31",
+                "package_size": {
+                  "value": 1,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Bananas Chips Filipinas x 1kg - Cundis"
+                },
+                "producto_buena_vida": "CHIPS DE BANANA",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "9",
+              "sku_interno": "",
+              "producto_interno": "CHOCOLART PASAS DE UVA CON CHOCOLATE NEGRO",
+              "cantidad": {
+                "valor": 3,
+                "unidad": "kg",
+                "texto": "3 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "BSPACHLB10003",
+                "product_id": "2253",
+                "sku": "BSPACHLB10003",
+                "nombre": "Pasas con chocolate con leche x 1kg x 3u",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/bspachlb10003-pasas-con-chocolate-con-leche-x-1kg-x-3u-2253?search=Pasas+con+chocolate+con+leche&order=name+asc",
+                "precio": "81634.92",
+                "package_size": {
+                  "value": 3,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Pasas con chocolate con leche x 1kg x 3u"
+                },
+                "producto_buena_vida": "CHOCOLART PASAS DE UVA CON CHOCOLATE NEGRO",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "10",
+              "sku_interno": "",
+              "producto_interno": "COCO EN ESCAMAS",
+              "cantidad": {
+                "valor": 0.5,
+                "unidad": "kg",
+                "texto": "0.5 kg"
+              },
+              "stock_real": "0.3 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "sugerido_alto",
+                "confianza": 1.26,
+                "requiere_revision": false,
+                "busqueda_usable": "FSCOECJ010",
+                "product_id": "1559",
+                "sku": "FSCOECJ010",
+                "nombre": "Coco en Escamas Filipinas x 10kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fscoecj010-coco-en-escamas-filipinas-x-10kg-1559?page=22",
+                "precio": 114909.6,
+                "package_size": {
+                  "value": 10.0,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Coco en Escamas Filipinas x 10kg"
+                },
+                "producto_buena_vida": "COCO EN ESCAMAS",
+                "codigo_buena_vida": "",
+                "origen": "catalogo_pepino_aprendido"
+              }
+            },
+            {
+              "linea_id": "11",
+              "sku_interno": "",
+              "producto_interno": "COLINAS DEL REY ACEITE OLIVA 2L",
+              "cantidad": {
+                "valor": 3,
+                "unidad": "",
+                "texto": "3"
+              },
+              "stock_real": "0",
+              "observaciones": ""
+            },
+            {
+              "linea_id": "12",
+              "sku_interno": "",
+              "producto_interno": "CURCUMA EN POLVO",
+              "cantidad": {
+                "valor": 2,
+                "unidad": "kg",
+                "texto": "2 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "ESCURPCUPQ010",
+                "product_id": "2429",
+                "sku": "ESCUPBS001",
+                "nombre": "Curcuma polvo x 1kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/escupbs001-curcuma-polvo-x-1kg-2429",
+                "precio": "10124.91",
+                "package_size": {
+                  "value": 1,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Curcuma polvo x 1kg"
+                },
+                "producto_buena_vida": "CURCUMA EN POLVO",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "13",
+              "sku_interno": "",
+              "producto_interno": "DATILES",
+              "cantidad": {
+                "valor": 5,
+                "unidad": "kg",
+                "texto": "5 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "FDDCCEBS001",
+                "product_id": "3713",
+                "sku": "FDDCCECJ005",
+                "nombre": "Datiles con Carozo Egipto x 5kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fddccecj005-datiles-con-carozo-egipto-x-5kg-3713",
+                "precio": "21794.55",
+                "package_size": {
+                  "value": 5,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Datiles con Carozo Egipto x 5kg"
+                },
+                "producto_buena_vida": "DATILES",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "14",
+              "sku_interno": "",
+              "producto_interno": "EL CASTILLO EXTRACTO DE VAINILLA 100ML",
+              "cantidad": {
+                "valor": 5,
+                "unidad": "",
+                "texto": "5"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "VAEXCAS10001",
+                "product_id": "1913",
+                "sku": "VAEXCAS10003",
+                "nombre": "Extracto de Vainilla Natural 100 cm3 x 3u",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/vaexcas10003-extracto-de-vainilla-natural-100-cm3-x-3u-1913",
+                "precio": "16963.45",
+                "package_size": null,
+                "producto_buena_vida": "EL CASTILLO EXTRACTO DE VAINILLA 100ML",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "15",
+              "sku_interno": "",
+              "producto_interno": "FINCAS RIOJANAS ACEITE DE OLIVA X1LT",
+              "cantidad": {
+                "valor": 2,
+                "unidad": "",
+                "texto": "2"
+              },
+              "stock_real": "1",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "AYAOFRBT1L01",
+                "product_id": "2160",
+                "sku": "AYAOFRBT1L03",
+                "nombre": "Aceite de Oliva Extra Virgen 1L x 3u - Fincas Riojanas (PET)",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/ayaofrbt1l03-aceite-de-oliva-extra-virgen-1l-x-3u-fincas-riojanas-pet-2160",
+                "precio": "19698.260000000002",
+                "package_size": {
+                  "value": 3,
+                  "family": "volumen",
+                  "multiplier": 3,
+                  "title": "Aceite de Oliva Extra Virgen 1L x 3u - Fincas Riojanas (PET)"
+                },
+                "producto_buena_vida": "FINCAS RIOJANAS ACEITE DE OLIVA X1LT",
+                "codigo_buena_vida": "18",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "16",
+              "sku_interno": "",
+              "producto_interno": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 500CC",
+              "cantidad": {
+                "valor": 3,
+                "unidad": "",
+                "texto": "3"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "AYAAOEOFN5001",
+                "product_id": "2154",
+                "sku": "AYAAOEOFN5003",
+                "nombre": "Aceite de oliva extra virgen organico x 500ml x 3u - Frutos del Norte",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/ayaaoeofn5003-aceite-de-oliva-extra-virgen-organico-x-500ml-x-3u-frutos-del-norte-2154?search=FRUTOS+DEL+NORTE+ACEITE+DE+O&order=name+asc",
+                "precio": "34618.58",
+                "package_size": null,
+                "producto_buena_vida": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 500CC",
+                "codigo_buena_vida": "592",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "17",
+              "sku_interno": "",
+              "producto_interno": "GARBANZOS",
+              "cantidad": {
+                "valor": 4,
+                "unidad": "kg",
+                "texto": "4 kg"
+              },
+              "stock_real": "1.1 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "sugerido_alto",
+                "confianza": 1.23,
+                "requiere_revision": false,
+                "busqueda_usable": "CLGARBS001",
+                "product_id": "2295",
+                "sku": "CLGARBS001",
+                "nombre": "Garbanzos 8/9mm x 1kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/clgarbs001-garbanzos-8-9mm-x-1kg-2295?page=31",
+                "precio": 1187.27,
+                "package_size": {
+                  "value": 1.0,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Garbanzos 8/9mm x 1kg"
+                },
+                "producto_buena_vida": "GARBANZOS",
+                "codigo_buena_vida": "",
+                "origen": "catalogo_pepino_aprendido"
+              }
+            },
+            {
+              "linea_id": "18",
+              "sku_interno": "",
+              "producto_interno": "GIRASOL SEMILLA",
+              "cantidad": {
+                "valor": 5,
+                "unidad": "kg",
+                "texto": "5 kg"
+              },
+              "stock_real": "1.2 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "girasol semilla",
+                "product_id": "1790",
+                "sku": "SEGIRPBS003",
+                "nombre": "Semillas de Girasol pelado x 1kg x 3u - Cundis",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/segirpbs003-semillas-de-girasol-pelado-x-1kg-x-3u-cundis-1790",
+                "precio": "7516.99",
+                "package_size": {
+                  "value": 3,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Semillas de Girasol pelado x 1kg x 3u - Cundis"
+                },
+                "producto_buena_vida": "GIRASOL SEMILLA",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "19",
+              "sku_interno": "",
+              "producto_interno": "HARINA DE ARROZ INTEGRAL",
+              "cantidad": {
+                "valor": 4,
+                "unidad": "kg",
+                "texto": "4 kg"
+              },
+              "stock_real": "0.8 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "HAHAIBS003",
+                "product_id": "1689",
+                "sku": "HAHAIBS003",
+                "nombre": "Harina de arroz integral x 1kg x 3u",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/hahaibs003-harina-de-arroz-integral-x-1kg-x-3u-1689",
+                "precio": "3938.9300000000003",
+                "package_size": {
+                  "value": 3,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Harina de arroz integral x 1kg x 3u"
+                },
+                "producto_buena_vida": "HARINA DE ARROZ INTEGRAL",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "20",
+              "sku_interno": "",
+              "producto_interno": "HARINA DE AVENA",
+              "cantidad": {
+                "valor": 6.5,
+                "unidad": "kg",
+                "texto": "6.5 kg"
+              },
+              "stock_real": "3.3 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "HAHAVBS003",
+                "product_id": "1691",
+                "sku": "HAHAVBS001",
+                "nombre": "Harina de avena x 1kg - Cundis",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/hahavbs001-harina-de-avena-x-1kg-cundis-1691",
+                "precio": "1448.13",
+                "package_size": {
+                  "value": 1,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Harina de avena x 1kg - Cundis"
+                },
+                "producto_buena_vida": "HARINA DE AVENA",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "21",
+              "sku_interno": "",
+              "producto_interno": "HARINA DE MAIZ BLANCO PARA AREPAS PAN X 1 KILO",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "",
+                "texto": "1"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "harina maiz blanco para",
+                "product_id": "2043",
+                "sku": "HAHMBPBS003",
+                "nombre": "Harina de Maiz blanco x 1kg x 3u - Pan",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/hahmbpbs003-harina-de-maiz-blanco-x-1kg-x-3u-pan-2043",
+                "precio": "8506.41",
+                "package_size": {
+                  "value": 3,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Harina de Maiz blanco x 1kg x 3u - Pan"
+                },
+                "producto_buena_vida": "HARINA DE MAIZ BLANCO PARA AREPAS PAN X 1 KILO",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "22",
+              "sku_interno": "",
+              "producto_interno": "MACA KALLPA X500",
+              "cantidad": {
+                "valor": 3,
+                "unidad": "",
+                "texto": "3"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "SUMAKBS500001",
+                "product_id": "1836",
+                "sku": "SUMAKBS500003",
+                "nombre": "Maca x 500grs x 3u",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/sumakbs500003-maca-x-500grs-x-3u-1836?search=maca&order=name+asc",
+                "precio": "4087.2000000000003",
+                "package_size": null,
+                "producto_buena_vida": "MACA KALLPA X500",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "23",
+              "sku_interno": "",
+              "producto_interno": "MACA NEGRA CALIDAD EXPORTACION SOBRE",
+              "cantidad": {
+                "valor": 12,
+                "unidad": "",
+                "texto": "12"
+              },
+              "stock_real": "0",
+              "observaciones": ""
+            },
+            {
+              "linea_id": "24",
+              "sku_interno": "",
+              "producto_interno": "MANI CON CASCARA",
+              "cantidad": {
+                "valor": 2.5,
+                "unidad": "kg",
+                "texto": "2.5 kg"
+              },
+              "stock_real": "0.7 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "FSMACBS001",
+                "product_id": "1567",
+                "sku": "FSMACBS003",
+                "nombre": "Mani con Cascara Virginia x 3kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fsmacbs003-mani-con-cascara-virginia-x-3kg-1567",
+                "precio": "7219.110000000001",
+                "package_size": null,
+                "producto_buena_vida": "MANI CON CASCARA",
+                "codigo_buena_vida": "900",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "25",
+              "sku_interno": "",
+              "producto_interno": "MANI CON CHOCOLATE",
+              "cantidad": {
+                "valor": 2.5,
+                "unidad": "kg",
+                "texto": "2.5 kg"
+              },
+              "stock_real": "0.3 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "BSMACHSBS1001",
+                "product_id": "2250",
+                "sku": "BSMACHSBS1003",
+                "nombre": "Mani con chocolate semi amargo x 1kg x 3u",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/bsmachsbs1003-mani-con-chocolate-semi-amargo-x-1kg-x-3u-2250?search=mani+con+cho&order=name+asc",
+                "precio": "65667.34",
+                "package_size": null,
+                "producto_buena_vida": "MANI CON CHOCOLATE",
+                "codigo_buena_vida": "901",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "26",
+              "sku_interno": "",
+              "producto_interno": "MANI SIN SAL",
+              "cantidad": {
+                "valor": 23.5,
+                "unidad": "kg",
+                "texto": "23.5 kg"
+              },
+              "stock_real": "1.7 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "FSMASSBS001",
+                "product_id": "1575",
+                "sku": "FSMASSBS003",
+                "nombre": "Mani Repelado Tostado Sin Sal S1 A x 1kg x 3u",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fsmassbs003-mani-repelado-tostado-sin-sal-s1-a-x-1kg-x-3u-1575",
+                "precio": "5898.9800000000005",
+                "package_size": {
+                  "value": 3,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Mani Repelado Tostado Sin Sal S1 A x 1kg x 3u"
+                },
+                "producto_buena_vida": "MANI SIN SAL",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "27",
+              "sku_interno": "",
+              "producto_interno": "NUECES PARTIDAS EXTRALIGHT",
+              "cantidad": {
+                "valor": 3,
+                "unidad": "kg",
+                "texto": "3 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "nueces partidas extralight",
+                "product_id": "1622",
+                "sku": "FSNUCELBS003",
+                "nombre": "Nueces Cuartos Extra light (ideal para mixs) x 3kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fsnucelbs003-nueces-cuartos-extra-light-ideal-para-mixs-x-3kg-1622",
+                "precio": "58510.18",
+                "package_size": null,
+                "producto_buena_vida": "NUECES PARTIDAS EXTRALIGHT",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "28",
+              "sku_interno": "",
+              "producto_interno": "PAPAYA MULTICOLOR",
+              "cantidad": {
+                "valor": 1.5,
+                "unidad": "kg",
+                "texto": "1.5 kg"
+              },
+              "stock_real": "0.5 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "sugerido_alto",
+                "confianza": 1.2214,
+                "requiere_revision": false,
+                "busqueda_usable": "FDPAPBS001",
+                "product_id": "1469",
+                "sku": "FDPAPBS001",
+                "nombre": "Cubos de Papaya Multicolor (ideal para mixs) x 1kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fdpapbs001-cubos-de-papaya-multicolor-ideal-para-mixs-x-1kg-1469?page=25",
+                "precio": 6145.74,
+                "package_size": {
+                  "value": 1.0,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Cubos de Papaya Multicolor (ideal para mixs) x 1kg"
+                },
+                "producto_buena_vida": "PAPAYA MULTICOLOR",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "29",
+              "sku_interno": "",
+              "producto_interno": "PASAS DE UVA GRANDES JUMBO",
+              "cantidad": {
+                "valor": 2.5,
+                "unidad": "kg",
+                "texto": "2.5 kg"
+              },
+              "stock_real": "0.3 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "FSPAJFSSCJ010",
+                "product_id": "1641",
+                "sku": "FSPAJSSBS003",
+                "nombre": "Pasas de Uva sin Semillas Jumbo superior x 1kg x 3u",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fspajssbs003-pasas-de-uva-sin-semillas-jumbo-superior-x-1kg-x-3u-1641",
+                "precio": "16584.29",
+                "package_size": {
+                  "value": 3,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Pasas de Uva sin Semillas Jumbo superior x 1kg x 3u"
+                },
+                "producto_buena_vida": "PASAS DE UVA GRANDES JUMBO",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "30",
+              "sku_interno": "",
+              "producto_interno": "POROTOS PALLAR",
+              "cantidad": {
+                "valor": 2,
+                "unidad": "kg",
+                "texto": "2 kg"
+              },
+              "stock_real": "1.2 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "sugerido_alto",
+                "confianza": 0.87,
+                "requiere_revision": false,
+                "busqueda_usable": "CLPOPABS001",
+                "product_id": "2330",
+                "sku": "CLPOPABS001",
+                "nombre": "Porotos pallares x 1kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/clpopabs001-porotos-pallares-x-1kg-2330?page=63",
+                "precio": 4539.39,
+                "package_size": {
+                  "value": 1.0,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Porotos pallares x 1kg"
+                },
+                "producto_buena_vida": "POROTOS PALLAR",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "31",
+              "sku_interno": "",
+              "producto_interno": "QUINOA BLANCA",
+              "cantidad": {
+                "valor": 5.5,
+                "unidad": "kg",
+                "texto": "5.5 kg"
+              },
+              "stock_real": "0.4 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "sugerido_alto",
+                "confianza": 1.242,
+                "requiere_revision": false,
+                "busqueda_usable": "SEQUIBS001",
+                "product_id": "1806",
+                "sku": "SEQUIBS001",
+                "nombre": "Quinoa Blanca Peru 1ra x 1kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/sequibs001-quinoa-blanca-peru-1ra-x-1kg-1806?page=64",
+                "precio": 7580.35,
+                "package_size": {
+                  "value": 1.0,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Quinoa Blanca Peru 1ra x 1kg"
+                },
+                "producto_buena_vida": "QUINOA BLANCA",
+                "codigo_buena_vida": "",
+                "origen": "catalogo_pepino_aprendido"
+              }
+            },
+            {
+              "linea_id": "32",
+              "sku_interno": "",
+              "producto_interno": "SEMILLAS DE AMAPOLA",
+              "cantidad": {
+                "valor": 0.5,
+                "unidad": "kg",
+                "texto": "0.5 kg"
+              },
+              "stock_real": "0.4 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "SEAMABS001",
+                "product_id": "2516",
+                "sku": "SEAMABS001",
+                "nombre": "Semillas de Amapola Turquia x 1kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/seamabs001-semillas-de-amapola-turquia-x-1kg-2516?search=SEAMABS001&order=name+asc",
+                "precio": 10762.75,
+                "package_size": {
+                  "value": 1,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Semillas de Amapola Turquia x 1kg"
+                },
+                "producto_buena_vida": "SEMILLAS DE AMAPOLA",
+                "codigo_buena_vida": "1429",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "33",
+              "sku_interno": "",
+              "producto_interno": "SEMILLAS DE ZAPALLO",
+              "cantidad": {
+                "valor": 2,
+                "unidad": "kg",
+                "texto": "2 kg"
+              },
+              "stock_real": "1.0 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "SEZAPAABS003",
+                "product_id": "1826",
+                "sku": "SEZAPAABS003",
+                "nombre": "Zapallo AA x 1kg x 3u - Cundis",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/sezapaabs003-zapallo-aa-x-1kg-x-3u-cundis-1826",
+                "precio": "39078.22",
+                "package_size": {
+                  "value": 3,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Zapallo AA x 1kg x 3u - Cundis"
+                },
+                "producto_buena_vida": "SEMILLAS DE ZAPALLO",
+                "codigo_buena_vida": "1430",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "34",
+              "sku_interno": "",
+              "producto_interno": "TITAN LEVADURA NUTRICIONAL EN COPOS 200G",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "",
+                "texto": "1"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "titan levadura nutricional copos",
+                "product_id": "2011",
+                "sku": "VALENTCPQ2001",
+                "nombre": "Levadura Natural en copos x 200grs x 1u",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/valentcpq2001-levadura-natural-en-copos-x-200grs-x-1u-2011",
+                "precio": "11594.9",
+                "package_size": null,
+                "producto_buena_vida": "TITAN LEVADURA NUTRICIONAL EN COPOS 200G",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "35",
+              "sku_interno": "",
+              "producto_interno": "VITALIKA ACEITE DE LINO 250CC",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "",
+                "texto": "1"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "AYAALVBT25001",
+                "product_id": "2172",
+                "sku": "AYAALVBT25001",
+                "nombre": "Aceite de lino prensado en frio x 250cc x 1u",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/ayaalvbt25001-aceite-de-lino-prensado-en-frio-x-250cc-x-1u-2172?search=AYAALVBT25001&order=name+asc",
+                "precio": 4647.72,
+                "package_size": null,
+                "producto_buena_vida": "VITALIKA ACEITE DE LINO 250CC",
+                "codigo_buena_vida": "13",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "36",
+              "sku_interno": "",
+              "producto_interno": "YIN YANG QUINOA POP SUELTA",
+              "cantidad": {
+                "valor": 9,
+                "unidad": "kg",
+                "texto": "9 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "yin yang quinoa pop",
+                "product_id": "2259",
+                "sku": "BSQP3KG001",
+                "nombre": "Quinoa Pop x 3 kg x 1u - Yin Yang",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/bsqp3kg001-quinoa-pop-x-3-kg-x-1u-yin-yang-2259",
+                "precio": "18085.28",
+                "package_size": {
+                  "value": 3,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Quinoa Pop x 3 kg x 1u - Yin Yang"
+                },
+                "producto_buena_vida": "YIN YANG QUINOA POP SUELTA",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "37",
+              "sku_interno": "",
+              "producto_interno": "DOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO",
+              "cantidad": {
+                "valor": 12,
+                "unidad": "",
+                "texto": "12"
+              },
+              "stock_real": "0",
+              "observaciones": ""
+            },
+            {
+              "linea_id": "38",
+              "sku_interno": "",
+              "producto_interno": "MIX FRUTOS ROJOS CUBITOS",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "kg",
+                "texto": "1 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": ""
+            },
+            {
+              "linea_id": "39",
+              "sku_interno": "",
+              "producto_interno": "PIMIENTA NEGRA EN GRANO",
+              "cantidad": {
+                "valor": 0.5,
+                "unidad": "kg",
+                "texto": "0.5 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "sugerido_alto",
+                "confianza": 1.26,
+                "requiere_revision": false,
+                "busqueda_usable": "ESPNGCUPQ010",
+                "product_id": "3443",
+                "sku": "ESPNGCUPQ010",
+                "nombre": "Pimienta Negra en Grano x 1kg x 10u - CumanÃ¡",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/espngcupq010-pimienta-negra-en-grano-x-1kg-x-10u-cumana-3443?page=61",
+                "precio": 171561.89,
+                "package_size": {
+                  "value": 10.0,
+                  "family": "peso",
+                  "multiplier": 10,
+                  "title": "Pimienta Negra en Grano x 1kg x 10u - CumanÃ¡"
+                },
+                "producto_buena_vida": "PIMIENTA NEGRA EN GRANO",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "40",
+              "sku_interno": "",
+              "producto_interno": "GARRAPIÑADA DE MANI",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "kg",
+                "texto": "1 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "sugerido_alto",
+                "confianza": 1.29,
+                "requiere_revision": false,
+                "busqueda_usable": "BSGARMABS010",
+                "product_id": "1177",
+                "sku": "BSGARMABS010",
+                "nombre": "Garrapiñada de mani x 10kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/bsgarmabs010-garrapinada-de-mani-x-10kg-1177?page=31",
+                "precio": 49530,
+                "package_size": {
+                  "value": 10.0,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Garrapiñada de mani x 10kg"
+                },
+                "producto_buena_vida": "GARRAPIÑADA DE MANI",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "41",
+              "sku_interno": "",
+              "producto_interno": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G",
+              "cantidad": {
+                "valor": 2,
+                "unidad": "",
+                "texto": "2"
+              },
+              "stock_real": "0",
+              "observaciones": ""
+            },
+            {
+              "linea_id": "42",
+              "sku_interno": "",
+              "producto_interno": "DATILES DEGLET NOUR CON CAROZO ARGELIA R",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "kg",
+                "texto": "1 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "datiles deglet nour carozo",
+                "product_id": "1449",
+                "sku": "FDDCCARBS001",
+                "nombre": "Datiles Deglet Nour con Carozo Argelia x 1kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fddccarbs001-datiles-deglet-nour-con-carozo-argelia-x-1kg-1449?search=datiles+deglet+nour+carozo&order=name+asc",
+                "precio": "9514.51",
+                "package_size": null,
+                "producto_buena_vida": "DATILES DEGLET NOUR CON CAROZO ARGELIA R",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "43",
+              "sku_interno": "",
+              "producto_interno": "CHOCOLART GOTITAS CHIPS SEMI-AMARGAS R",
+              "cantidad": {
+                "valor": 1.5,
+                "unidad": "kg",
+                "texto": "1.5 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "BSGCHCHBS50003",
+                "product_id": "3218",
+                "sku": "BSGCHCHBS50003",
+                "nombre": "Gotita de baño de reposteria negro semiamargo x 500grs x 3u - Chocolart",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/bsgchchbs50003-gotita-de-bano-de-reposteria-negro-semiamargo-x-500grs-x-3u-chocolart-3218",
+                "precio": "12251.380000000001",
+                "package_size": {
+                  "value": 1.5,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Gotita de baño de reposteria negro semiamargo x 500grs x 3u - Chocolart"
+                },
+                "producto_buena_vida": "CHOCOLART GOTITAS CHIPS SEMI-AMARGAS R",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "44",
+              "sku_interno": "",
+              "producto_interno": "CUMANA MIX DE SEMILLAS 250G",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "",
+                "texto": "1"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "cumana mix semillas 250g",
+                "product_id": "3426",
+                "sku": "SEMXSENSCUPQ25001",
+                "nombre": "Mix de Semillas para Ensalada x 250grs x 1u - Cumaná",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/semxsenscupq25001-mix-de-semillas-para-ensalada-x-250grs-x-1u-cumana-3426",
+                "precio": "1419.31",
+                "package_size": {
+                  "value": 0.25,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Mix de Semillas para Ensalada x 250grs x 1u - Cumaná"
+                },
+                "producto_buena_vida": "CUMANA MIX DE SEMILLAS 250G",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "45",
+              "sku_interno": "",
+              "producto_interno": "CUMANA ARANDANOS ROJOS 250G",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "",
+                "texto": "1"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "FSARACUPQ25001",
+                "product_id": "3409",
+                "sku": "FSARACUPQ25001",
+                "nombre": "Arandanos Rojos Deshidratados x 250grs x 1u - CumanÃ¡",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fsaracupq25001-arandanos-rojos-deshidratados-x-250grs-x-1u-cumana-3409?search=ARANDANOS+&order=name+asc",
+                "precio": "3117.91",
+                "package_size": {
+                  "value": 0.25,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Arandanos Rojos Deshidratados x 250grs x 1u - CumanÃ¡"
+                },
+                "producto_buena_vida": "CUMANA ARANDANOS ROJOS 250G",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "46",
+              "sku_interno": "",
+              "producto_interno": "CUMANA CHIPS DE BANANA 150G",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "",
+                "texto": "1"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "FDBANCUPQ15010",
+                "product_id": "3420",
+                "sku": "FDBANCUPQ15001",
+                "nombre": "Chips de Banana x 150grs x 1u - Cumaná",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fdbancupq15001-chips-de-banana-x-150grs-x-1u-cumana-3420",
+                "precio": "1938.2",
+                "package_size": {
+                  "value": 0.15,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Chips de Banana x 150grs x 1u - Cumaná"
+                },
+                "producto_buena_vida": "CUMANA CHIPS DE BANANA 150G",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "47",
+              "sku_interno": "",
+              "producto_interno": "CUMANA MIX DE FRUTOS SECOS CON PASAS 250G",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "",
+                "texto": "1"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "FSMXCPCUPQ25010",
+                "product_id": "3401",
+                "sku": "FSMXCPCUPQ25001",
+                "nombre": "Mix de Frutos Secos con Pasas x 250grs x 1u - Cumaná",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/fsmxcpcupq25001-mix-de-frutos-secos-con-pasas-x-250grs-x-1u-cumana-3401",
+                "precio": "3492.7000000000003",
+                "package_size": {
+                  "value": 0.25,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Mix de Frutos Secos con Pasas x 250grs x 1u - Cumaná"
+                },
+                "producto_buena_vida": "CUMANA MIX DE FRUTOS SECOS CON PASAS 250G",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "48",
+              "sku_interno": "",
+              "producto_interno": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 250CC",
+              "cantidad": {
+                "valor": 3,
+                "unidad": "",
+                "texto": "3"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "sugerido_medio",
+                "confianza": 0.77,
+                "requiere_revision": true,
+                "busqueda_usable": "AYAAOEFN25012",
+                "product_id": "3160",
+                "sku": "AYAAOEFN25012",
+                "nombre": "Aceite de oliva extra virgen organico x 250ml x 12u - Frutos del Norte",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/ayaaoefn25012-aceite-de-oliva-extra-virgen-organico-x-250ml-x-12u-frutos-del-norte-3160?page=5&category=10&order=name+asc",
+                "precio": 66844.47,
+                "package_size": {
+                  "value": 3.0,
+                  "family": "volumen",
+                  "multiplier": 12,
+                  "title": "Aceite de oliva extra virgen organico x 250ml x 12u - Frutos del Norte"
+                },
+                "producto_buena_vida": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 250CC",
+                "codigo_buena_vida": "",
+                "origen": "catalogo_pepino_aprendido"
+              }
+            },
+            {
+              "linea_id": "49",
+              "sku_interno": "",
+              "producto_interno": "MIEL BEEPURE CREMOSA PREMIUM 500G",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "",
+                "texto": "1"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "miel beepure cremosa premium",
+                "product_id": "1733",
+                "sku": "MILBPCPT50001",
+                "nombre": "Miel Cremosa Premium x 500Gr x 1u - Beepure",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/milbpcpt50001-miel-cremosa-premium-x-500gr-x-1u-beepure-1733?search=miel+beepure+cremosa+premium&order=name+asc",
+                "precio": "4886.75",
+                "package_size": null,
+                "producto_buena_vida": "MIEL BEEPURE CREMOSA PREMIUM 500G",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "50",
+              "sku_interno": "",
+              "producto_interno": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "",
+                "texto": "1"
+              },
+              "stock_real": "0",
+              "observaciones": ""
+            },
+            {
+              "linea_id": "51",
+              "sku_interno": "",
+              "producto_interno": "EL CASTILLO EXTRACTO DE VAINILLA 30CM",
+              "cantidad": {
+                "valor": 3,
+                "unidad": "",
+                "texto": "3"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "castillo extracto vainilla 30cm",
+                "product_id": "1909",
+                "sku": "VAEXCAST3001",
+                "nombre": "Extracto de Vainilla Natural 30 cm3 x 1u - El Castillo",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/vaexcast3001-extracto-de-vainilla-natural-30-cm3-x-1u-el-castillo-1909",
+                "precio": "4713.86",
+                "package_size": null,
+                "producto_buena_vida": "EL CASTILLO EXTRACTO DE VAINILLA 30CM",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "52",
+              "sku_interno": "",
+              "producto_interno": "ALBAHACA  SUELTO",
+              "cantidad": {
+                "valor": 0.5,
+                "unidad": "kg",
+                "texto": "0.5 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "albahaca suelto",
+                "product_id": "2407",
+                "sku": "ESALBABS001",
+                "nombre": "Albahaca x 1kg",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/esalbabs001-albahaca-x-1kg-2407",
+                "precio": "11594.67",
+                "package_size": {
+                  "value": 1,
+                  "family": "peso",
+                  "multiplier": 1,
+                  "title": "Albahaca x 1kg"
+                },
+                "producto_buena_vida": "ALBAHACA  SUELTO",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "53",
+              "sku_interno": "",
+              "producto_interno": "BIO NATIVA ACEITE DE OREGANO 30CC",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "",
+                "texto": "1"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "CSAORBNBT3001",
+                "product_id": "4175",
+                "sku": "CSAORBNBT3003",
+                "nombre": "Aceite de Oregano x 30cc x 3u - Bio Nativa",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/csaorbnbt3003-aceite-de-oregano-x-30cc-x-3u-bio-nativa-4175",
+                "precio": "20133.39",
+                "package_size": {
+                  "value": 0.09,
+                  "family": "volumen",
+                  "multiplier": 3,
+                  "title": "Aceite de Oregano x 30cc x 3u - Bio Nativa"
+                },
+                "producto_buena_vida": "BIO NATIVA ACEITE DE OREGANO 30CC",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "54",
+              "sku_interno": "",
+              "producto_interno": "MAIZ FRITO SABOR QUESO R",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "kg",
+                "texto": "1 kg"
+              },
+              "stock_real": "0.0 kg",
+              "observaciones": ""
+            },
+            {
+              "linea_id": "55",
+              "sku_interno": "",
+              "producto_interno": "DICOMERE CACAO PURO S/TACC X500GR",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "",
+                "texto": "1"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "dicomere cacao tacc x500gr",
+                "product_id": "3070",
+                "sku": "HACACADPQ50003",
+                "nombre": "Cacao amargo en polvo x 500grs x 3u - Dicomere",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/hacacadpq50003-cacao-amargo-en-polvo-x-500grs-x-3u-dicomere-3070",
+                "precio": "19283.88",
+                "package_size": {
+                  "value": 1.5,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Cacao amargo en polvo x 500grs x 3u - Dicomere"
+                },
+                "producto_buena_vida": "DICOMERE CACAO PURO S/TACC X500GR",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "56",
+              "sku_interno": "",
+              "producto_interno": "QUE LO PALEO BARRITAS AVELLANA Y CHOCO SEMIAMARGO",
+              "cantidad": {
+                "valor": 12,
+                "unidad": "",
+                "texto": "12"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "que paleo barritas avellana",
+                "product_id": "4210",
+                "sku": "BSBPACHSQLPCJ012",
+                "nombre": "Barritas de Avellanas y Chocolate Semiamargo x 50grs x 12u - Que lo paleo",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/bsbpachsqlpcj012-barritas-de-avellanas-y-chocolate-semiamargo-x-50grs-x-12u-que-lo-paleo-4210",
+                "precio": "21871.83",
+                "package_size": {
+                  "value": 0.6000000000000001,
+                  "family": "peso",
+                  "multiplier": 12,
+                  "title": "Barritas de Avellanas y Chocolate Semiamargo x 50grs x 12u - Que lo paleo"
+                },
+                "producto_buena_vida": "QUE LO PALEO BARRITAS AVELLANA Y CHOCO SEMIAMARGO",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "57",
+              "sku_interno": "",
+              "producto_interno": "GRANGER PREMEZCLA PANCAKES PROTEICOS CHOCOLATE X400G",
+              "cantidad": {
+                "valor": 2,
+                "unidad": "",
+                "texto": "2"
+              },
+              "stock_real": "1",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "granger premezcla pancakes proteicos",
+                "product_id": "4306",
+                "sku": "HAGRPAPCHPQ40003",
+                "nombre": "Pancakes Proteicos sabor Chocolate x 400grs x 3u - Granger",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/hagrpapchpq40003-pancakes-proteicos-sabor-chocolate-x-400grs-x-3u-granger-4306",
+                "precio": "38819.86",
+                "package_size": {
+                  "value": 1.2000000000000002,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Pancakes Proteicos sabor Chocolate x 400grs x 3u - Granger"
+                },
+                "producto_buena_vida": "GRANGER PREMEZCLA PANCAKES PROTEICOS CHOCOLATE X400G",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "58",
+              "sku_interno": "",
+              "producto_interno": "GRANGER PREMEZCLA PANCAKES PROTEICOS VAINILLA X400G",
+              "cantidad": {
+                "valor": 2,
+                "unidad": "",
+                "texto": "2"
+              },
+              "stock_real": "1",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "confirmado",
+                "confianza": 1,
+                "requiere_revision": false,
+                "busqueda_usable": "granger premezcla pancakes proteicos",
+                "product_id": "4294",
+                "sku": "HAGRPAPRVPQ40003",
+                "nombre": "Pancakes proteicos sabor Vainilla x 400grs x 3u - Granger",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/hagrpaprvpq40003-pancakes-proteicos-sabor-vainilla-x-400grs-x-3u-granger-4294",
+                "precio": "32082.530000000002",
+                "package_size": {
+                  "value": 1.2000000000000002,
+                  "family": "peso",
+                  "multiplier": 3,
+                  "title": "Pancakes proteicos sabor Vainilla x 400grs x 3u - Granger"
+                },
+                "producto_buena_vida": "GRANGER PREMEZCLA PANCAKES PROTEICOS VAINILLA X400G",
+                "codigo_buena_vida": "",
+                "origen": "equivalencias_proveedores"
+              }
+            },
+            {
+              "linea_id": "59",
+              "sku_interno": "",
+              "producto_interno": "BEEPURE ACEITE DE COCO NEUTRO 350ML",
+              "cantidad": {
+                "valor": 3,
+                "unidad": "",
+                "texto": "3"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "sugerido_alto",
+                "confianza": 0.87,
+                "requiere_revision": false,
+                "busqueda_usable": "AYBPACNBT35018",
+                "product_id": "4324",
+                "sku": "AYBPACNBT35018",
+                "nombre": "Aceite de Coco Neutro x 350ml x 18u - Beepure",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35018-aceite-de-coco-neutro-x-350ml-x-18u-beepure-4324?page=2&category=10&order=name+asc",
+                "precio": 88298.12,
+                "package_size": {
+                  "value": 6.3,
+                  "family": "volumen",
+                  "multiplier": 18,
+                  "title": "Aceite de Coco Neutro x 350ml x 18u - Beepure"
+                },
+                "producto_buena_vida": "BEEPURE ACEITE DE COCO NEUTRO 350ML",
+                "codigo_buena_vida": "",
+                "origen": "catalogo_pepino_aprendido"
+              }
+            },
+            {
+              "linea_id": "60",
+              "sku_interno": "",
+              "producto_interno": "BEEPURE MERMELADA FRUTOS DEL BOSQUE",
+              "cantidad": {
+                "valor": 1,
+                "unidad": "",
+                "texto": "1"
+              },
+              "stock_real": "0",
+              "observaciones": "",
+              "match_proveedor": {
+                "estado": "sugerido_alto",
+                "confianza": 0.84,
+                "requiere_revision": false,
+                "busqueda_usable": "DPBPMFBFR45018",
+                "product_id": "4339",
+                "sku": "DPBPMFBFR45018",
+                "nombre": "Mermelada de Frutos del bosque x 450grs x 18u - Beepure",
+                "descripcion": "",
+                "url": "https://distribuidorapepino.com.ar/shop/dpbpmfbfr45018-mermelada-de-frutos-del-bosque-x-450grs-x-18u-beepure-4339?page=46",
+                "precio": 84018.73,
+                "package_size": {
+                  "value": 8.1,
+                  "family": "peso",
+                  "multiplier": 18,
+                  "title": "Mermelada de Frutos del bosque x 450grs x 18u - Beepure"
+                },
+                "producto_buena_vida": "BEEPURE MERMELADA FRUTOS DEL BOSQUE",
+                "codigo_buena_vida": "",
+                "origen": "catalogo_pepino_aprendido"
+              }
+            }
+          ]
+        },
+        "panel_text": "ABEJA REAL MIEL PURA 1K | 3\nALMENDRA PARTIDA | 3 kg\nAMARANTO INDIA | 1 kg\nARANDANOS ROJOS | 3.5 kg\nARROZ YAMANI | 13.5 kg\nCACAO AMARGO NATURAL URUGUAY | 2 kg\nCEBOLLA EN ESCAMAS | 1 kg\nCHIPS DE BANANA | 3 kg\nCHOCOLART PASAS DE UVA CON CHOCOLATE NEGRO | 3 kg\nCOCO EN ESCAMAS | 0.5 kg\nCOLINAS DEL REY ACEITE OLIVA 2L | 3\nCURCUMA EN POLVO | 2 kg\nDATILES | 5 kg\nEL CASTILLO EXTRACTO DE VAINILLA 100ML | 5\nFINCAS RIOJANAS ACEITE DE OLIVA X1LT | 2\nFRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 500CC | 3\nGARBANZOS | 4 kg\nGIRASOL SEMILLA | 5 kg\nHARINA DE ARROZ INTEGRAL | 4 kg\nHARINA DE AVENA | 6.5 kg\nHARINA DE MAIZ BLANCO PARA AREPAS PAN X 1 KILO | 1\nMACA KALLPA X500 | 3\nMACA NEGRA CALIDAD EXPORTACION SOBRE | 12\nMANI CON CASCARA | 2.5 kg\nMANI CON CHOCOLATE | 2.5 kg\nMANI SIN SAL | 23.5 kg\nNUECES PARTIDAS EXTRALIGHT | 3 kg\nPAPAYA MULTICOLOR | 1.5 kg\nPASAS DE UVA GRANDES JUMBO | 2.5 kg\nPOROTOS PALLAR | 2 kg\nQUINOA BLANCA | 5.5 kg\nSEMILLAS DE AMAPOLA | 0.5 kg\nSEMILLAS DE ZAPALLO | 2 kg\nTITAN LEVADURA NUTRICIONAL EN COPOS 200G | 1\nVITALIKA ACEITE DE LINO 250CC | 1\nYIN YANG QUINOA POP SUELTA | 9 kg\nDOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO | 12\nMIX FRUTOS ROJOS CUBITOS | 1 kg\nPIMIENTA NEGRA EN GRANO | 0.5 kg\nGARRAPIÑADA DE MANI | 1 kg\nSRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G | 2\nDATILES DEGLET NOUR CON CAROZO ARGELIA R | 1 kg\nCHOCOLART GOTITAS CHIPS SEMI-AMARGAS R | 1.5 kg\nCUMANA MIX DE SEMILLAS 250G | 1\nCUMANA ARANDANOS ROJOS 250G | 1\nCUMANA CHIPS DE BANANA 150G | 1\nCUMANA MIX DE FRUTOS SECOS CON PASAS 250G | 1\nFRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 250CC | 3\nMIEL BEEPURE CREMOSA PREMIUM 500G | 1\nSRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G | 1\nEL CASTILLO EXTRACTO DE VAINILLA 30CM | 3\nALBAHACA  SUELTO | 0.5 kg\nBIO NATIVA ACEITE DE OREGANO 30CC | 1\nMAIZ FRITO SABOR QUESO R | 1 kg\nDICOMERE CACAO PURO S/TACC X500GR | 1\nQUE LO PALEO BARRITAS AVELLANA Y CHOCO SEMIAMARGO | 12\nGRANGER PREMEZCLA PANCAKES PROTEICOS CHOCOLATE X400G | 2\nGRANGER PREMEZCLA PANCAKES PROTEICOS VAINILLA X400G | 2\nBEEPURE ACEITE DE COCO NEUTRO 350ML | 3\nBEEPURE MERMELADA FRUTOS DEL BOSQUE | 1",
+        "summary": {
+          "proveedor": "PEPINO",
+          "fecha": "11/06/2026",
+          "contacto": "Tati: 3406457748",
+          "productos": 60,
+          "adaptador": "pepino",
+          "modalidad": "web"
+        }
+      },
+      "meta": {
+        "proveedor": "PEPINO",
+        "proveedor_id": "pepino",
+        "source_name": "PEDIDO - PEPINO.xlsx",
+        "modalidad": "web",
+        "channel": "web",
+        "engine": "odoo",
+        "adaptador": "pepino",
+        "flow_type": "web_assisted",
+        "output_format": "panel_text",
+        "accion_principal": "Abrir tienda",
+        "productos": 60,
+        "fecha": "11/06/2026",
+        "estado_config": "activo"
+      }
+    }
+  ],
+  "actualizado_en": "2026-06-11T21:46:39+00:00"
+}

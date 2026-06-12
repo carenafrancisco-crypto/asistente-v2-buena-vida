@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel narrow">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Correccion</p>
+      <h2>{{ product.name }}</h2>
+      <p class="muted">Codigo {{ product.sku }}</p>
+    </div>
+    <a class="button secondary" href="/products/incomplete">Volver a incompletos</a>
+  </div>
+
+  {% if notice %}
+  <div class="callout success">
+    <p>{{ notice }}</p>
+  </div>
+  {% endif %}
+
+  <form method="post" class="stack">
+    <label>
+      <span>Proveedor principal</span>
+      <input list="supplier-options" name="supplier_main" value="{{ product.supplier_main }}">
+    </label>
+
+    <label>
+      <span>Proveedor 2</span>
+      <input list="supplier-options" name="supplier_secondary" value="{{ product.supplier_secondary }}">
+    </label>
+
+    <label>
+      <span>Stock ideal San Jorge</span>
+      <input type="number" step="0.01" name="ideal_san_jorge" value="{{ product.ideal_san_jorge }}">
+    </label>
+
+    <label>
+      <span>Stock ideal El Trebol</span>
+      <input type="number" step="0.01" name="ideal_el_trebol" value="{{ product.ideal_el_trebol }}">
+    </label>
+
+    <div class="stack-inline">
+      <button type="submit" class="button primary">Guardar cambios</button>
+      <a class="button secondary" href="/products/incomplete">Cancelar</a>
+    </div>
+  </form>
+
+  <datalist id="supplier-options">
+    {% for supplier in product.supplier_options %}
+    <option value="{{ supplier }}"></option>
+    {% endfor %}
+  </datalist>
+</section>
+{% endblock %}

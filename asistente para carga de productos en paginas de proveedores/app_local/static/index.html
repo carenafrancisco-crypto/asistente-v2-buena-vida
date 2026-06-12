@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Asistente de carga Buena Vida</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <aside class="side">
+      <div class="brand">
+        <span class="brand-mark">BV</span>
+        <div>
+          <strong>Buena Vida</strong>
+          <small>Dashboard de proveedores</small>
+        </div>
+      </div>
+
+      <nav class="steps" aria-label="Pasos">
+        <span class="step is-active" data-step="1">1. Subir pedidos</span>
+        <span class="step" data-step="2">2. Revisar pestañas</span>
+        <span class="step" data-step="3">3. Cargar proveedor</span>
+        <span class="step" data-step="4">4. Analizar catálogos</span>
+      </nav>
+
+      <div class="side-note">
+        El dashboard detecta el proveedor de cada Excel, deja varios pedidos abiertos a la vez y marca cuáles están listos para análisis cruzado.
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Módulo posterior al generador de pedidos</p>
+          <h1>Orquestar pedidos por proveedor</h1>
+        </div>
+        <div class="status-pill" id="statusPill">Sin pedidos cargados</div>
+      </header>
+
+      <section class="upload-zone" id="dropZone">
+        <input id="fileInput" type="file" accept=".xlsx" multiple hidden>
+        <div class="upload-copy">
+          <h2>Subir Excels</h2>
+          <p>Podés cargar uno o varios pedidos a la vez. El dashboard detecta el proveedor y abre una pestaña por cada archivo.</p>
+        </div>
+        <div class="upload-actions">
+          <button class="primary" id="chooseFile">Elegir Excels</button>
+          <button id="refreshDux" class="quiet">Actualizar Dux</button>
+          <button id="resetDashboard" class="quiet">Vaciar dashboard</button>
+        </div>
+      </section>
+
+      <section class="summary-grid" id="dashboardSummary">
+        <article class="summary-card">
+          <span>Pedidos abiertos</span>
+          <strong id="openOrdersCount">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Proveedores detectados</span>
+          <strong id="openProvidersCount">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Marcados para análisis</span>
+          <strong id="analysisOrdersCount">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Catálogos listos</span>
+          <strong id="readyCatalogCount">0</strong>
+        </article>
+      </section>
+
+      <section class="tabs-panel" id="tabsPanel" hidden>
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Pedidos activos</p>
+            <h2>Pestañas abiertas</h2>
+          </div>
+          <div class="tabs-help" id="tabsHelp">Cada pestaña conserva su proveedor, lista y estado de análisis.</div>
+        </div>
+        <div class="tabs-strip" id="tabsStrip"></div>
+      </section>
+
+      <section class="summary" id="summary" hidden>
+        <div>
+          <span>Proveedor</span>
+          <strong id="supplierName">-</strong>
+        </div>
+        <div>
+          <span>Productos</span>
+          <strong id="productCount">0</strong>
+        </div>
+        <div>
+          <span>Fecha</span>
+          <strong id="orderDate">-</strong>
+        </div>
+        <div>
+          <span>Modalidad</span>
+          <strong id="orderMode">-</strong>
+        </div>
+      </section>
+
+      <section class="actions" id="actions" hidden>
+        <button class="primary" id="openSupplier">Abrir proveedor</button>
+        <button id="copyPanel">Copiar lista para el asistente web</button>
+        <button id="downloadContract">Descargar pedido normalizado</button>
+        <button id="removeOrder" class="quiet">Cerrar pestaña</button>
+      </section>
+
+      <section class="review" id="review" hidden>
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Revisión</p>
+            <h2>Productos del pedido activo</h2>
+          </div>
+          <input id="filterInput" type="search" placeholder="Buscar en la lista">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Producto</th>
+                <th>Stock real</th>
+                <th>Cantidad a pedir</th>
+                <th>Observaciones</th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="provider-panel" id="webAssistantPanel" hidden>
+        <div>
+          <p class="eyebrow" id="assistantEngine">Proveedor web</p>
+          <h2 id="assistantTitle">Siguiente paso</h2>
+          <p id="assistantDescription">Abrí el proveedor, pegá la lista en el asistente y cargá producto por producto.</p>
+        </div>
+        <textarea id="panelText" readonly></textarea>
+      </section>
+
+      <section class="analysis-panel" id="analysisPanel">
+        <div class="matcher-view-tabs" id="matcherViewTabs">
+          <button class="primary" id="showAnalysisView">Resumen</button>
+          <button class="quiet" id="showMatcherAdminView">Dashboard matcheador</button>
+        </div>
+
+        <div id="analysisView">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Análisis cruzado</p>
+            <h2>Catálogos y precios entre distribuidores</h2>
+          </div>
+          <div class="analysis-badge" id="analysisBadge">Sin selección</div>
+        </div>
+
+        <p class="analysis-copy" id="analysisSummary">
+          Marcá las pestañas que quieras incluir en el análisis. El dashboard va mostrando si ya hay catálogos suficientes para comparar precios entre proveedores.
+        </p>
+
+        <div class="matcher-toolbar">
+          <button class="primary" id="refreshMatcher">Actualizar matcheador</button>
+          <button id="refreshAllCatalogs">Actualizar todos los catálogos</button>
+          <div class="matcher-toolbar-copy" id="matcherToolbarCopy">
+            El matcheador usa Dux como base central, reusa equivalencias confirmadas y propone cruces masivos para los proveedores ya soportados.
+          </div>
+        </div>
+
+        <div class="section-title matcher-results-title">
+          <div>
+            <p class="eyebrow">Campaña de catálogos</p>
+            <h2>Estado híbrido por proveedor</h2>
+          </div>
+          <div class="tabs-help" id="catalogRefreshHelp">Todavía no corriste la actualización general de catálogos.</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Proveedor</th>
+                <th>Motor</th>
+                <th>Catálogo</th>
+                <th>Estado</th>
+                <th>Siguiente paso</th>
+              </tr>
+            </thead>
+            <tbody id="catalogRefreshBody"></tbody>
+          </table>
+        </div>
+
+        <div class="summary-grid matcher-summary-grid" id="matcherSummaryGrid">
+          <article class="summary-card">
+            <span>Fuente central</span>
+            <strong id="matcherSource">Dux</strong>
+          </article>
+          <article class="summary-card">
+            <span>Productos Dux</span>
+            <strong id="matcherDuxCount">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>Productos con match</span>
+            <strong id="matcherComparableCount">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>Proveedores analizados</span>
+            <strong id="matcherProvidersCount">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>Ultima actualizacion</span>
+            <strong id="matcherUpdatedAt">Pendiente</strong>
+          </article>
+        </div>
+
+        <div class="analysis-layout">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Analizar</th>
+                  <th>Proveedor</th>
+                  <th>Archivo</th>
+                  <th>Productos</th>
+                  <th>Catálogo</th>
+                </tr>
+              </thead>
+              <tbody id="analysisBody"></tbody>
+            </table>
+          </div>
+
+          <div class="analysis-side">
+            <div class="analysis-box">
+              <span>Catálogos listos</span>
+              <strong id="readyProvidersList">Todavía no hay catálogos listos.</strong>
+            </div>
+            <div class="analysis-box">
+              <span>Catálogos faltantes</span>
+              <strong id="missingProvidersList">Todavía no hay proveedores marcados.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title matcher-results-title">
+          <div>
+            <p class="eyebrow">Comparador</p>
+            <h2>Mis productos Dux y sus matches</h2>
+          </div>
+          <div class="tabs-help" id="matcherActiveHelp">Todavia no hay catalogo global listo para mostrar.</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Producto Buena Vida</th>
+                <th>Mejor opción</th>
+                <th>Precio base</th>
+                <th>Otros matches</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="matcherResultsBody"></tbody>
+          </table>
+        </div>
+        </div>
+
+        <div id="matcherAdminView" hidden>
+          <div class="section-title matcher-results-title">
+            <div>
+              <p class="eyebrow">Cabina manual</p>
+              <h2>Equivalencias del matcheador</h2>
+            </div>
+            <div class="tabs-help">Acá podés calibrar equivalencias sin entrar a la web del proveedor.</div>
+          </div>
+
+          <div class="matcher-admin-filters">
+            <input id="matcherFilterQuery" type="search" placeholder="Buscar por código, producto o proveedor">
+            <select id="matcherFilterProvider">
+              <option value="">Todos los proveedores</option>
+            </select>
+            <select id="matcherFilterStatus">
+              <option value="">Todos los estados</option>
+              <option value="confirmado">Confirmado</option>
+              <option value="sugerido_alto">Sugerido alto</option>
+              <option value="sugerido_medio">Sugerido medio</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="descartado">Descartado</option>
+            </select>
+            <button id="matcherApplyFilters">Filtrar</button>
+          </div>
+
+          <div class="matcher-admin-layout">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Buena Vida</th>
+                    <th>Proveedor</th>
+                    <th>Estado</th>
+                    <th>Confianza</th>
+                    <th>Búsqueda usable</th>
+                  </tr>
+                </thead>
+                <tbody id="matcherAdminRows"></tbody>
+              </table>
+            </div>
+
+            <aside class="matcher-editor" id="matcherEditor">
+              <div class="matcher-editor-empty" id="matcherEditorEmpty">
+                Elegí una equivalencia para verla y editarla.
+              </div>
+              <div id="matcherEditorForm" hidden>
+                <div class="matcher-editor-grid">
+                  <label>
+                    <span>Proveedor</span>
+                    <input id="editorProveedor" type="text">
+                  </label>
+                  <label>
+                    <span>Estado</span>
+                    <select id="editorEstado">
+                      <option value="confirmado">Confirmado</option>
+                      <option value="sugerido_alto">Sugerido alto</option>
+                      <option value="sugerido_medio">Sugerido medio</option>
+                      <option value="pendiente">Pendiente</option>
+                      <option value="descartado">Descartado</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Código Buena Vida</span>
+                    <input id="editorCodigo" type="text">
+                  </label>
+                  <label>
+                    <span>Confianza</span>
+                    <input id="editorConfianza" type="number" min="0" max="1.5" step="0.01">
+                  </label>
+                </div>
+
+                <label>
+                  <span>Producto Buena Vida</span>
+                  <input id="editorProductoBV" type="text">
+                </label>
+                <label>
+                  <span>Producto proveedor</span>
+                  <input id="editorProductoProveedor" type="text">
+                </label>
+                <label>
+                  <span>Búsqueda usable</span>
+                  <input id="editorBusquedaUsable" type="text">
+                </label>
+
+                <div class="matcher-editor-grid">
+                  <label>
+                    <span>SKU proveedor</span>
+                    <input id="editorSkuProveedor" type="text">
+                  </label>
+                  <label>
+                    <span>Product ID proveedor</span>
+                    <input id="editorProductIdProveedor" type="text">
+                  </label>
+                  <label>
+                    <span>Precio referencia</span>
+                    <input id="editorPrecioReferencia" type="text">
+                  </label>
+                  <label class="checkbox-row">
+                    <input id="editorRequiereRevision" type="checkbox">
+                    <span>Requiere revisión</span>
+                  </label>
+                </div>
+
+                <label>
+                  <span>URL proveedor</span>
+                  <input id="editorUrlProveedor" type="text">
+                </label>
+                <label>
+                  <span>Descripción proveedor</span>
+                  <textarea id="editorDescripcionProveedor"></textarea>
+                </label>
+
+                <div class="actions matcher-editor-actions">
+                  <button class="primary" id="saveMatcherRecord">Guardar cambios</button>
+                  <button id="confirmMatcherRecord">Dejar confirmado</button>
+                </div>
+
+                <div class="matcher-alt-panel">
+                  <div class="section-title matcher-results-title">
+                    <div>
+                      <p class="eyebrow">Otros matches</p>
+                      <h3 id="matcherPreviewTitle">No hay otros proveedores para este producto.</h3>
+                    </div>
+                    <div class="catalog-actions">
+                      <button type="button" class="quiet" id="matcherPrepareProviderQueue">Preparar cola del proveedor</button>
+                      <button type="button" class="quiet" id="matcherOpenSuggestedProvider">Abrir ficha sugerida</button>
+                      <button type="button" class="quiet" id="matcherOpenProviderBase">Abrir proveedor</button>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Proveedor</th>
+                          <th>Producto</th>
+                          <th>Estado</th>
+                          <th>Confianza</th>
+                          <th>Accion</th>
+                        </tr>
+                      </thead>
+                      <tbody id="matcherPreviewBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" hidden></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

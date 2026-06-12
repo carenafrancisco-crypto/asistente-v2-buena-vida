@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">{{ mode_label }}</p>
+  <h2>{{ location_label }} · Semana {{ week }} · Umbral {{ (threshold * 100) | int }}%</h2>
+  <p class="lead">
+    Esta vista ya esta pensada para compartir estructura entre semanal y extraordinario.
+    Lo que cambia despues es la regla de seleccion.
+  </p>
+</section>
+
+<section class="stats-row">
+  <article class="mini-stat">
+    <span>Productos</span>
+    <strong>{{ totals.product_count }}</strong>
+  </article>
+  <article class="mini-stat">
+    <span>Proveedores</span>
+    <strong>{{ totals.supplier_count }}</strong>
+  </article>
+  <article class="mini-stat">
+    <span>Total estimado</span>
+    <strong>${{ totals.estimated_amount }}</strong>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h3>Revision antes de exportar</h3>
+    <a class="button secondary" href="/orders?mode={{ mode }}">Cambiar flujo</a>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Proveedor</th>
+          <th>Codigo</th>
+          <th>Producto</th>
+          <th>Stock real</th>
+          <th>Stock ideal</th>
+          <th>Sugerido</th>
+          <th>Final</th>
+          <th>Motivo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item.supplier }}</td>
+          <td>{{ item.sku }}</td>
+          <td>{{ item.product }}</td>
+          <td>{{ item.stock_real }}</td>
+          <td>{{ item.stock_ideal }}</td>
+          <td>{{ item.suggested_qty }}</td>
+          <td>{{ item.final_qty }}</td>
+          <td>{{ item.reason }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

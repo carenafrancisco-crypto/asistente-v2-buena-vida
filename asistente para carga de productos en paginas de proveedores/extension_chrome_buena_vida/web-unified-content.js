@@ -1,0 +1,3561 @@
+﻿// ==UserScript==
+// @name         Buena Vida - Asistente Web Unificado
+// @namespace    buena-vida
+// @version      0.2.0
+// @description  Asistente web unificado para proveedores. La compra final queda a cargo de Tati.
+// @match        https://distribuidorapepino.com.ar/*
+// @match        https://www.distribuidorapepino.com.ar/*
+// @match        https://babkadistribuidora.com.ar/*
+// @match        https://www.babkadistribuidora.com.ar/*
+// @match        https://distribuidoraqtv.com.ar/*
+// @match        https://www.distribuidoraqtv.com.ar/*
+// @match        https://conscienciav.adhoc.ar/*
+// @match        https://conscienciav.com/*
+// @match        https://www.conscienciav.com/*
+// @match        https://alimentoszucchi.com.ar/*
+// @match        https://www.alimentoszucchi.com.ar/*
+// @match        https://tienda.almacendelceliaco.com.ar/*
+// @match        https://nutrerfoods.com/*
+// @match        https://www.nutrerfoods.com/*
+// @match        https://bensordistribuidora.com.ar/*
+// @match        https://www.bensordistribuidora.com.ar/*
+// @match        https://cvnatural.com/*
+// @match        https://www.cvnatural.com/*
+// @grant        none
+// ==/UserScript==
+
+(function () {
+  "use strict";
+
+  const LOCAL_SERVER = "http://127.0.0.1:8765";
+
+  const PROVIDERS = [
+    {
+      id: "pepino",
+      name: "Pepino",
+      aliases: ["PEPINO", "DISTRIBUIDORA PEPINO"],
+      engine: "odoo",
+      hosts: ["distribuidorapepino.com.ar", "www.distribuidorapepino.com.ar"],
+      themeColor: "#789270",
+    },
+    {
+      id: "babka",
+      name: "Babka",
+      aliases: ["BABKA", "DISTRIBUIDORA BABKA"],
+      engine: "odoo",
+      hosts: ["babkadistribuidora.com.ar", "www.babkadistribuidora.com.ar"],
+      themeColor: "#7a8b64",
+    },
+    {
+      id: "qtv",
+      name: "QTV",
+      aliases: ["QTV", "DISTRIBUIDORA QTV"],
+      engine: "odoo",
+      hosts: ["distribuidoraqtv.com.ar", "www.distribuidoraqtv.com.ar"],
+      themeColor: "#789270",
+    },
+    {
+      id: "conscienciav",
+      name: "Consciencia V",
+      aliases: ["CONSCIENCIA V", "CONCIENCIA VEGANA", "CONSCIENCIA VEGANA", "CONSCIENCIAV"],
+      engine: "odoo",
+      hosts: ["conscienciav.adhoc.ar", "conscienciav.com", "www.conscienciav.com"],
+      themeColor: "#6f8d77",
+    },
+    {
+      id: "zucchi",
+      name: "Zucchi",
+      aliases: ["ZUCCHI", "ALIMENTOS ZUCCHI"],
+      engine: "woocommerce",
+      hosts: ["alimentoszucchi.com.ar", "www.alimentoszucchi.com.ar"],
+      themeColor: "#789270",
+    },
+    {
+      id: "almacen_del_celiaco",
+      name: "Almacen del Celiaco",
+      aliases: ["ALMACEN DEL CELIACO"],
+      engine: "php_custom",
+      hosts: ["tienda.almacendelceliaco.com.ar"],
+      themeColor: "#8b7760",
+    },
+    {
+      id: "nutrerfoods",
+      name: "Nutrer Foods",
+      aliases: ["NUTRER FOODS"],
+      engine: "php_api_custom",
+      hosts: ["nutrerfoods.com", "www.nutrerfoods.com"],
+      themeColor: "#7f8664",
+    },
+    {
+      id: "bensor_distribuidora",
+      name: "Bensor",
+      aliases: ["BENSOR", "BENSOR DISTRIBUIDORA"],
+      engine: "woocommerce_flatsome",
+      hosts: ["bensordistribuidora.com.ar", "www.bensordistribuidora.com.ar"],
+      themeColor: "#6e8070",
+    },
+    {
+      id: "cv_natural",
+      name: "CV Natural",
+      aliases: ["CV NATURAL"],
+      engine: "php_api_custom_angular",
+      hosts: ["cvnatural.com", "www.cvnatural.com"],
+      themeColor: "#768a84",
+    },
+  ];
+
+  const provider = detectProvider();
+  if (!provider) {
+    return;
+  }
+
+  const PANEL_ID = `bv-web-panel-${provider.id}`;
+  const PREFIX = `bv-web-${provider.id}`;
+  const STORAGE_PREFIX = `buenaVidaWebAssistant:${provider.id}`;
+  const PANEL_VISIBLE_KEY = `${STORAGE_PREFIX}:panelVisible`;
+  const SEARCH_MODE_KEY = `${STORAGE_PREFIX}:searchMode`;
+  const state = {
+    pedido: loadJson(`${STORAGE_PREFIX}:pedido`, []),
+    indice: Number(localStorage.getItem(`${STORAGE_PREFIX}:indice`) || 0),
+    log: loadJson(`${STORAGE_PREFIX}:log`, []),
+    auto: loadJson(`${STORAGE_PREFIX}:auto`, null),
+    ultimoCatalogo: loadJson(`${STORAGE_PREFIX}:catalogo`, []),
+    ultimoResultadoBusqueda: loadJson(`${STORAGE_PREFIX}:busqueda`, []),
+  };
+  const runtime = {
+    dialogResolver: null,
+    activity: null,
+    health: null,
+    searchMode: localStorage.getItem(SEARCH_MODE_KEY) || "auto",
+    hydratingMatches: new Set(),
+  };
+
+  const ENGINE_ADAPTERS = {
+    odoo: createOdooAdapter(),
+    woocommerce: createWooCommerceAdapter(),
+    woocommerce_flatsome: createBensorAdapter(),
+    php_custom: createAlmacenDelCeliacoAdapter(),
+    php_api_custom: createNutrerFoodsAdapter(),
+    php_api_custom_angular: createCvNaturalAdapter(),
+  };
+
+  const adapter = ENGINE_ADAPTERS[provider.engine];
+  if (!adapter) {
+    return;
+  }
+
+  function detectProvider() {
+    const host = location.hostname.toLowerCase();
+    return PROVIDERS.find((item) => item.hosts.includes(host)) || null;
+  }
+
+  function loadJson(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "null") || fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(`${STORAGE_PREFIX}:pedido`, JSON.stringify(state.pedido));
+    localStorage.setItem(`${STORAGE_PREFIX}:indice`, String(state.indice));
+    localStorage.setItem(`${STORAGE_PREFIX}:log`, JSON.stringify(state.log));
+    if (state.auto) {
+      localStorage.setItem(`${STORAGE_PREFIX}:auto`, JSON.stringify(state.auto));
+    } else {
+      localStorage.removeItem(`${STORAGE_PREFIX}:auto`);
+    }
+    localStorage.setItem(`${STORAGE_PREFIX}:catalogo`, JSON.stringify(state.ultimoCatalogo || []));
+    localStorage.setItem(`${STORAGE_PREFIX}:busqueda`, JSON.stringify(state.ultimoResultadoBusqueda || []));
+    renderStatus();
+  }
+
+  function normalizeText(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function normalizeProductKey(value) {
+    return normalizeText(value).replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function providerLabels() {
+    return [provider.id, provider.name, ...(provider.aliases || [])]
+      .map((value) => normalizeText(String(value || "").replace(/[_-]+/g, " ")))
+      .filter(Boolean);
+  }
+
+  function providerLabelMatches(value) {
+    const normalized = normalizeText(String(value || "").replace(/[_-]+/g, " "));
+    if (!normalized) {
+      return false;
+    }
+    return providerLabels().some((label) => normalized === label || normalized.includes(label) || label.includes(normalized));
+  }
+
+  function payloadProviderLabels(payload) {
+    const providerBlock = payload?.contract?.proveedor || payload?.proveedor || {};
+    const summary = payload?.summary || {};
+    const order = payload?.order || payload?.pedido || {};
+    return [
+      providerBlock.id,
+      providerBlock.nombre,
+      providerBlock.nombre_pedido,
+      providerBlock.adaptador,
+      summary.proveedor,
+      order.proveedor,
+      payload?.order?.proveedor,
+    ].filter(Boolean);
+  }
+
+  function payloadProviderName(payload) {
+    return String(payloadProviderLabels(payload).find((value) => !["odoo", "woocommerce", "web"].includes(normalizeText(value))) || "").trim();
+  }
+
+  function payloadMatchesCurrentProvider(payload) {
+    const labels = payloadProviderLabels(payload);
+    return !labels.length || labels.some((label) => providerLabelMatches(label));
+  }
+
+  async function confirmProviderMismatch(payload, sourceLabel) {
+    if (payloadMatchesCurrentProvider(payload)) {
+      return true;
+    }
+    const pedidoProveedor = payloadProviderName(payload) || "otro proveedor";
+    return confirmPanel(
+      "Pedido de otro proveedor",
+      `Estas en ${provider.name}, pero ${sourceLabel} parece ser de ${pedidoProveedor}.\n\nLo podes cargar igual si queres usar esos productos con este proveedor, pero te aviso para no mezclar pedidos por error.`,
+      "Cargar igual",
+      "Cancelar"
+    );
+  }
+
+  function centralCatalogProductMatchesProvider(product) {
+    return [
+      product?.proveedor,
+      product?.proveedor_2,
+      product?.proveedor_dux,
+      product?.proveedor_principal,
+      product?.supplier,
+    ].some((value) => providerLabelMatches(value));
+  }
+
+  function centralCatalogProductToOrderItem(product) {
+    return {
+      producto: product.producto || product.nombre || product.descripcion || "",
+      cantidad: "",
+      observaciones: "traido desde catalogo Dux para matcheo manual",
+      codigo_buena_vida: product.codigo || product.cod_item || product.sku || "",
+      estado: "pendiente",
+      origen: "catalogo_dux_proveedor",
+    };
+  }
+
+  function escapeHtml(value) {
+    return String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function parsePedido(text) {
+    const trimmed = String(text || "").trim();
+    if (!trimmed) {
+      return [];
+    }
+
+    if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        const products = Array.isArray(parsed) ? parsed : parsed.items || parsed.productos || [];
+        return products
+          .map((item) => {
+            const match = item.match_proveedor || item.match || {};
+            return {
+              producto: item.producto_interno || item.producto || item.descripcion || item.nombre || "",
+              cantidad: item.cantidad?.texto || item.cantidad || item.cantidad_a_pedir?.texto || item.cantidad_a_pedir || "",
+              observaciones: item.observaciones || "",
+              codigo_buena_vida: item.sku_interno || item.codigo || "",
+              estado: item.estado || "pendiente",
+              match_proveedor: match && typeof match === "object" ? match : null,
+            };
+          })
+          .filter((item) => item.producto);
+      } catch {
+        notify("No pude leer el JSON pegado.");
+        return [];
+      }
+    }
+
+    return trimmed
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const parts = line.split("|").map((part) => part.trim());
+        return {
+          producto: parts[0] || "",
+          cantidad: parts[1] || "",
+          observaciones: parts.slice(2).join(" | "),
+          codigo_buena_vida: "",
+          estado: "pendiente",
+        };
+      })
+      .filter((item) => item.producto);
+  }
+
+  function mapPayloadToPedido(payload) {
+    const items = payload?.contract?.items || payload?.items || payload?.productos || [];
+    return (Array.isArray(items) ? items : [])
+      .map((item) => {
+        const match = item.match_proveedor || item.match || null;
+        return {
+          producto: item.producto_interno || item.producto || item.descripcion || item.nombre || "",
+          cantidad: item.cantidad?.texto || item.cantidad || item.cantidad_a_pedir?.texto || item.cantidad_a_pedir || "",
+          observaciones: item.observaciones || "",
+          codigo_buena_vida: item.sku_interno || item.codigo || "",
+          estado: item.estado || "pendiente",
+          match_proveedor: match && typeof match === "object" ? match : null,
+        };
+      })
+      .filter((item) => item.producto);
+  }
+
+  function currentItem() {
+    return state.pedido[state.indice] || null;
+  }
+
+  function matchForItem(item) {
+    const match = item?.match_proveedor || item?.match || null;
+    return match && typeof match === "object" ? match : null;
+  }
+
+  function isUsableSearchValue(value) {
+    const text = String(value || "").trim();
+    const normalized = normalizeText(text);
+    if (!normalized) {
+      return false;
+    }
+    if (normalized.length <= 1) {
+      return false;
+    }
+    if (normalized === "x" || normalized === "*") {
+      return false;
+    }
+    if (normalized.includes("resultados de busqueda")) {
+      return false;
+    }
+    return true;
+  }
+
+  function searchTermForItem(item) {
+    if (runtime.searchMode === "id") {
+      return searchIdForItem(item) || searchSkuForItem(item) || searchNameForItem(item);
+    }
+    if (runtime.searchMode === "sku") {
+      return searchSkuForItem(item) || searchNameForItem(item);
+    }
+    if (runtime.searchMode === "name") {
+      return searchNameForItem(item) || searchSkuForItem(item);
+    }
+    const match = matchForItem(item);
+    const candidates = [
+      match?.busqueda_usable,
+      match?.nombre,
+      match?.producto_proveedor,
+      match?.sku,
+      match?.product_id,
+      item?.producto,
+    ];
+    return String(candidates.find((candidate) => isUsableSearchValue(candidate)) || "").trim();
+  }
+
+  function setSearchMode(mode) {
+    runtime.searchMode = mode;
+    localStorage.setItem(SEARCH_MODE_KEY, mode);
+    updateSearchModeButtons();
+    setSearchDraft();
+  }
+
+  function updateSearchModeButtons() {
+    const nameButton = document.querySelector(`#${PREFIX}-search-name`);
+    const skuButton = document.querySelector(`#${PREFIX}-search-sku`);
+    const idButton = document.querySelector(`#${PREFIX}-search-id`);
+    if (nameButton) {
+      nameButton.dataset.active = runtime.searchMode === "name" ? "true" : "false";
+    }
+    if (skuButton) {
+      skuButton.dataset.active = runtime.searchMode === "sku" ? "true" : "false";
+    }
+    if (idButton) {
+      idButton.dataset.active = runtime.searchMode === "id" ? "true" : "false";
+    }
+  }
+
+  function searchNameForItem(item) {
+    const match = matchForItem(item);
+    const candidates = [
+      match?.nombre,
+      match?.producto_proveedor,
+      item?.producto,
+      match?.busqueda_usable,
+    ];
+    return String(candidates.find((candidate) => isUsableSearchValue(candidate)) || "").trim();
+  }
+
+  function cvNaturalProductIdFromUrl(url) {
+    const match = String(url || "").match(/\/producto\/(\d+)/i);
+    return match ? match[1] : "";
+  }
+
+  function searchIdForItem(item) {
+    const match = matchForItem(item);
+    const candidates = [
+      match?.product_id,
+      match?.product_id_proveedor,
+      cvNaturalProductIdFromUrl(match?.url || match?.url_proveedor),
+    ];
+    return String(candidates.find((candidate) => isUsableSearchValue(candidate)) || "").trim();
+  }
+
+  function searchSkuForItem(item) {
+    const match = matchForItem(item);
+    const candidates = provider.id === "cv_natural"
+      ? [match?.sku, match?.sku_proveedor]
+      : [
+          match?.sku,
+          match?.sku_proveedor,
+          match?.product_id,
+          match?.product_id_proveedor,
+          match?.busqueda_usable,
+          item?.codigo_buena_vida,
+        ];
+    return String(candidates.find((candidate) => isUsableSearchValue(candidate)) || "").trim();
+  }
+
+  function matchFromEquivalenceRecord(record) {
+    if (!record || typeof record !== "object") {
+      return null;
+    }
+    return {
+      estado: record.estado || "confirmado",
+      confianza: Number(record.confianza || 1),
+      requiere_revision: Boolean(record.requiere_revision),
+      busqueda_usable: record.busqueda_usable || record.sku_proveedor || record.producto_proveedor || "",
+      product_id: record.product_id_proveedor || record.product_id || cvNaturalProductIdFromUrl(record.url_proveedor || record.url),
+      sku: record.sku_proveedor || record.sku || "",
+      nombre: record.producto_proveedor || record.nombre || "",
+      descripcion: record.descripcion_proveedor || record.descripcion || "",
+      url: record.url_proveedor || record.url || "",
+      precio: record.precio_referencia || record.precio || "",
+    };
+  }
+
+  async function hydrateMatchFromGlobalEquivalences(item) {
+    if (!item) {
+      return null;
+    }
+    const existing = matchForItem(item);
+    if (existing) {
+      return existing;
+    }
+    const query = String(item.producto || item.codigo_buena_vida || "").trim();
+    if (!query) {
+      return null;
+    }
+    let payload = await getFromLocal(`/api/equivalences?provider=${encodeURIComponent(provider.name)}&q=${encodeURIComponent(query)}`);
+    let rows = Array.isArray(payload?.equivalencias) ? payload.equivalencias : [];
+    if (!rows.length && provider.id) {
+      payload = await getFromLocal(`/api/equivalences?provider=${encodeURIComponent(provider.id)}&q=${encodeURIComponent(query)}`);
+      rows = Array.isArray(payload?.equivalencias) ? payload.equivalencias : [];
+    }
+    const normalizedProduct = normalizeProductKey(item.producto || "");
+    const record =
+      rows.find((row) => normalizeProductKey(row.producto_buena_vida || "") === normalizedProduct && row.usable_directo !== false) ||
+      rows.find((row) => row.usable_directo !== false && !row.requiere_revision) ||
+      rows[0];
+    const match = matchFromEquivalenceRecord(record);
+    if (match) {
+      item.match_proveedor = match;
+      if (match.estado === "confirmado" && item.estado === "pendiente") {
+        item.estado = "equivalencia_confirmada";
+      }
+      saveState();
+    }
+    return match;
+  }
+
+  async function searchSkuForItemResolved(item) {
+    let term = searchSkuForItem(item);
+    if (term) {
+      return term;
+    }
+    await hydrateMatchFromGlobalEquivalences(item);
+    term = searchSkuForItem(item);
+    return term;
+  }
+
+  function ensureCurrentMatchHydrated() {
+    const item = currentItem();
+    if (!item || matchForItem(item)) {
+      return;
+    }
+    const key = `${provider.id}:${state.indice}:${normalizeProductKey(item.producto || "")}`;
+    if (runtime.hydratingMatches.has(key)) {
+      return;
+    }
+    runtime.hydratingMatches.add(key);
+    hydrateMatchFromGlobalEquivalences(item)
+      .then((match) => {
+        runtime.hydratingMatches.delete(key);
+        if (match) {
+          renderStatus();
+        }
+      })
+      .catch(() => runtime.hydratingMatches.delete(key));
+  }
+
+  function directIdentifierUrlForItem(item, term, mode) {
+    if (mode !== "id" || provider.id !== "cv_natural") {
+      return "";
+    }
+    const match = matchForItem(item);
+    const productId = String(match?.product_id || match?.product_id_proveedor || "").trim();
+    const typedId = String(term || "").trim();
+    if (!/^\d+$/.test(typedId)) {
+      return "";
+    }
+    return productId && typedId === productId && match?.url
+      ? match.url
+      : new URL(`/producto/${encodeURIComponent(typedId)}`, location.origin).toString();
+  }
+
+  function canOpenConfirmedUrlDirectly() {
+    return provider.engine !== "odoo";
+  }
+
+  function cartUrlForProvider() {
+    switch (provider.engine) {
+      case "odoo":
+        return `${location.origin}/shop/cart`;
+      case "woocommerce":
+      case "woocommerce_flatsome":
+        return `${location.origin}/cart`;
+      case "php_custom":
+        return `${location.origin}/carrito.php`;
+      case "php_api_custom":
+      case "php_api_custom_angular":
+        return `${location.origin}/carrito`;
+      default:
+        return "";
+    }
+  }
+
+  function inferredPendingReason(item) {
+    if (!item) return "pendiente";
+    if (item.motivo_pendiente) return item.motivo_pendiente;
+    if (item.estado === "cargado") return "";
+    const match = matchForItem(item);
+    const estado = normalizeText(`${item.estado || ""} ${match?.estado || ""}`);
+    if (!match) return "sin equivalencia confirmada";
+    if (estado.includes("confirmad")) return "pendiente de cargar o revisar en carrito";
+    if (match?.url || isUsableSearchValue(match?.nombre) || isUsableSearchValue(match?.busqueda_usable)) {
+      return "tiene sugerencia guardada para revisar";
+    }
+    return "pendiente de revisar";
+  }
+
+  function pendingItems() {
+    return state.pedido
+      .map((item, index) => ({ item, index, motivo: inferredPendingReason(item) }))
+      .filter(({ item }) => !["cargado", "equivalencia_confirmada", "confirmado", "tratado"].includes(String(item.estado || "")));
+  }
+
+  function goToPending(index) {
+    state.indice = index;
+    saveState();
+    notify(`Pendiente seleccionado: ${currentItem()?.producto || ""}`);
+  }
+
+  function choosePendingAlternative(index) {
+    goToPending(index);
+    searchCurrentItem();
+  }
+
+  function setVisible(id, visible) {
+    const node = document.querySelector(`#${id}`);
+    if (node) {
+      node.dataset.visible = visible ? "true" : "false";
+    }
+  }
+
+  function quantityNumber(raw) {
+    const match = String(raw || "").match(/([0-9]+(?:[,.][0-9]+)?)/);
+    return match ? match[1].replace(",", ".") : "";
+  }
+
+  function sleep(ms) {
+    return new Promise((resolve) => window.setTimeout(resolve, ms));
+  }
+
+  function firstDefined(...values) {
+    return values.find((value) => value !== undefined && value !== null && value !== "");
+  }
+
+  function toArray(value) {
+    if (Array.isArray(value)) {
+      return value;
+    }
+    if (value && Array.isArray(value.data)) {
+      return value.data;
+    }
+    if (value && Array.isArray(value.items)) {
+      return value.items;
+    }
+    if (value && Array.isArray(value.productos)) {
+      return value.productos;
+    }
+    return [];
+  }
+
+  function deepArrayCandidates(value, depth = 0, seen = new Set()) {
+    if (!value || depth > 5 || seen.has(value)) {
+      return [];
+    }
+    seen.add(value);
+    if (Array.isArray(value)) {
+      return [value];
+    }
+    if (typeof value !== "object") {
+      return [];
+    }
+    const arrays = [];
+    Object.values(value).forEach((entry) => {
+      arrays.push(...deepArrayCandidates(entry, depth + 1, seen));
+    });
+    return arrays;
+  }
+
+  function bestProductArray(value) {
+    const direct = toArray(value);
+    if (direct.length) {
+      return direct;
+    }
+    const arrays = deepArrayCandidates(value);
+    if (!arrays.length) {
+      return [];
+    }
+    return arrays
+      .map((array) => ({
+        array,
+        score: array.reduce((total, item) => {
+          if (!item || typeof item !== "object") {
+            return total;
+          }
+          if (firstDefined(item.nombre, item.name, item.descripcion, item.titulo, item.title, item.nombreProducto, item.producto)) {
+            return total + 3;
+          }
+          if (firstDefined(item.id, item.product_id, item.idproducto, item.codigo, item.cod)) {
+            return total + 1;
+          }
+          return total;
+        }, 0),
+      }))
+      .sort((left, right) => right.score - left.score || right.array.length - left.array.length)[0]?.array || [];
+  }
+
+  function downloadJson(filename, payload) {
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 800);
+  }
+
+  async function copyJsonToClipboard(payload, okMessage) {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+      notify(okMessage);
+    } catch {
+      notify("No pude copiar al portapapeles.");
+    }
+  }
+
+  async function postToLocal(path, payload) {
+    if (typeof chrome !== "undefined" && chrome.runtime?.sendMessage) {
+      try {
+        if (path === "/api/catalog/save") {
+          const result = await chrome.runtime.sendMessage({
+            type: "BV_SAVE_CATALOG",
+            provider: provider.id,
+            productos: payload?.productos || [],
+          });
+          return result?.ok ? result.payload || result : null;
+        }
+        if (path === "/api/equivalences/save") {
+          const result = await chrome.runtime.sendMessage({
+            type: "BV_SAVE_EQUIVALENCE",
+            equivalencia: payload || {},
+          });
+          console.warn(`[BV postToLocal] sendMessage result:`, JSON.stringify(result));
+          return result?.ok ? result.payload || result : null;
+        }
+      } catch (e) {
+        console.warn(`[BV postToLocal] sendMessage threw:`, e?.message || e);
+        // fallback al fetch directo
+      }
+    }
+    try {
+      const response = await fetch(`${LOCAL_SERVER}${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const json = await response.json().catch(() => ({}));
+      console.warn(`[BV postToLocal] direct fetch status=${response.status} ok=${response.ok} json=`, JSON.stringify(json));
+      return response.ok && json.ok ? json : null;
+    } catch (e) {
+      console.warn(`[BV postToLocal] direct fetch threw:`, e?.message || e);
+      return null;
+    }
+  }
+
+  async function getFromLocal(path) {
+    if (typeof chrome !== "undefined" && chrome.runtime?.sendMessage) {
+      try {
+        const result = await chrome.runtime.sendMessage({ type: "BV_GET", path });
+        if (result?.ok !== false && result?.payload) return result.payload;
+      } catch {}
+    }
+    try {
+      const response = await fetch(`${LOCAL_SERVER}${path}`, { cache: "no-store" });
+      const json = await response.json().catch(() => ({}));
+      return response.ok && json?.ok !== false ? json : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function getCurrentOrderFromLocal() {
+    if (typeof chrome !== "undefined" && chrome.runtime?.sendMessage) {
+      try {
+        const result = await chrome.runtime.sendMessage({ type: "BV_GET_CURRENT_ORDER" });
+        if (result?.ok && result.payload) {
+          return result.payload;
+        }
+      } catch {
+        // fallback al fetch directo
+      }
+    }
+    try {
+      const response = await fetch(`${LOCAL_SERVER}/api/current-order`, { cache: "no-store" });
+      const payload = await response.json();
+      return response.ok && payload?.ok !== false ? payload : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function parseXlsxWithLocal(file) {
+    const bytes = Array.from(new Uint8Array(await file.arrayBuffer()));
+    if (typeof chrome !== "undefined" && chrome.runtime?.sendMessage) {
+      try {
+        const result = await chrome.runtime.sendMessage({
+          type: "BV_PARSE_XLSX",
+          filename: file.name || "pedido.xlsx",
+          bytes,
+        });
+        if (result?.ok && result.payload) {
+          return result.payload;
+        }
+        throw new Error(result?.payload?.error || result?.error || "No pude leer el Excel.");
+      } catch (error) {
+        throw error;
+      }
+    }
+    const response = await fetch(`${LOCAL_SERVER}/api/parse-xlsx?filename=${encodeURIComponent(file.name || "pedido.xlsx")}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/octet-stream" },
+      body: new Uint8Array(bytes),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || payload?.ok === false) {
+      throw new Error(payload?.error || "No pude leer el Excel.");
+    }
+    return payload;
+  }
+
+  async function getDuxCatalogFromLocal() {
+    if (typeof chrome !== "undefined" && chrome.runtime?.sendMessage) {
+      try {
+        const result = await chrome.runtime.sendMessage({ type: "BV_GET_DUX_CATALOG" });
+        if (result?.ok && result.payload) {
+          return result.payload;
+        }
+      } catch {
+        // fallback al fetch directo
+      }
+    }
+    try {
+      const response = await fetch(`${LOCAL_SERVER}/api/catalog/dux`, { cache: "no-store" });
+      const payload = await response.json();
+      return response.ok && payload?.ok !== false ? payload : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function getHealthFromLocal() {
+    if (typeof chrome !== "undefined" && chrome.runtime?.sendMessage) {
+      try {
+        const result = await chrome.runtime.sendMessage({ type: "BV_GET_HEALTH" });
+        if (result?.ok && result.payload) {
+          return result.payload;
+        }
+      } catch {
+        // fallback al fetch directo
+      }
+    }
+    try {
+      const response = await fetch(`${LOCAL_SERVER}/api/health`, { cache: "no-store" });
+      const payload = await response.json();
+      return response.ok && payload?.ok !== false ? payload : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function logAction(accion, extra = {}) {
+    const item = currentItem();
+    state.log.push({
+      fecha: new Date().toISOString(),
+      accion,
+      proveedor: provider.id,
+      producto_pedido: item?.producto || "",
+      cantidad: item?.cantidad || "",
+      pagina: location.href,
+      ...extra,
+    });
+    saveState();
+  }
+
+  function addLogEntry(entry) {
+    state.log.push({ fecha: new Date().toISOString(), ...entry });
+    if (state.log.length > 80) {
+      state.log = state.log.slice(state.log.length - 80);
+    }
+  }
+
+  function findButtonByText(selectors, fragments) {
+    for (const selector of selectors) {
+      const found = Array.from(document.querySelectorAll(selector)).find((node) => {
+        if (node.tagName === "A") {
+          const href = (node.getAttribute("href") || "").trim();
+          if (/^(tel:|whatsapp:|mailto:|javascript:)/i.test(href)) return false;
+        }
+        const label = normalizeText(node.textContent);
+        return fragments.some((fragment) => label.includes(fragment));
+      });
+      if (found) {
+        return found;
+      }
+    }
+    return null;
+  }
+
+  function genericFindSearchInput() {
+    return document.querySelector('input[name="search"]')
+      || document.querySelector(".oe_search_box")
+      || document.querySelector('input[type="search"]')
+      || document.querySelector('input[name="s"]')
+      || document.querySelector('input[name="bus"]')
+      || document.querySelector('input[name="textBuscador"]')
+      || document.querySelector('input[placeholder*="Buscar" i]')
+      || document.querySelector('input[placeholder*="buscar" i]');
+  }
+
+  function genericSearch(term) {
+    const input = genericFindSearchInput();
+    if (!input) {
+      return false;
+    }
+    input.focus();
+    input.value = term;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    const form = input.closest("form");
+    if (form) {
+      form.submit();
+      return true;
+    }
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    input.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", bubbles: true }));
+    const button = findButtonByText(["button", "input[type='submit']", "a"], ["buscar", "search"]);
+    if (button) {
+      button.click();
+    }
+    return true;
+  }
+
+  function setInputLikeUser(input, value) {
+    input.focus();
+    const proto = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
+    if (setter) {
+      setter.call(input, value);
+    } else {
+      input.value = value;
+    }
+    input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
+  }
+
+  function genericFindQuantityInput() {
+    return document.querySelector("input.js_quantity")
+      || document.querySelector("input.quantity")
+      || document.querySelector("input.qty")
+      || document.querySelector("input[name='add_qty']")
+      || document.querySelector("input[name='quantity']")
+      || document.querySelector("input[type='number']");
+  }
+
+  function genericPrepareQuantity(raw) {
+    const input = genericFindQuantityInput();
+    const qty = quantityNumber(raw);
+    if (!input || !qty) {
+      return false;
+    }
+    input.focus();
+    input.value = qty;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }
+
+  function genericFindAddButton() {
+    return findButtonByText(
+      [
+        "#add_to_cart",
+        ".a-submit",
+        ".js_add_cart_json",
+        ".json-add2cart",
+        ".single_add_to_cart_button",
+        ".add_to_cart_button",
+        "button[name='add-to-cart']",
+        "a.ajax_add_to_cart",
+        "button[type='submit']",
+        "button",
+        "a.btn",
+        "button.btn",
+      ],
+      ["agregar", "anadir", "comprar", "sumar"]
+    );
+  }
+
+  function genericExtractCurrentProduct() {
+    const titleNode = document.querySelector("h1.product_title, h1[itemprop='name'], h1, .product_title, .page-title, .product-name, .nombre-producto");
+    const skuNode = document.querySelector(".sku, [itemprop='sku'], [data-product_sku]");
+    const priceNode = document.querySelector(".price .amount, .woocommerce-Price-amount, .oe_currency_value, .price");
+    const quantityInput = genericFindQuantityInput();
+    const addButton = genericFindAddButton();
+    const productId = firstDefined(
+      quantityInput?.getAttribute("data-product_id"),
+      addButton?.getAttribute("data-product_id"),
+      addButton?.value,
+      document.querySelector("input[name='add-to-cart']")?.value,
+      document.querySelector("input[name='product_id']")?.value
+    );
+    return {
+      product_id: String(productId || "").trim(),
+      sku: String(firstDefined(skuNode?.textContent, skuNode?.getAttribute("data-product_sku")) || "").trim(),
+      nombre: String(titleNode?.textContent || document.title || "").trim(),
+      precio: String(priceNode?.textContent || "").trim(),
+      url: location.href,
+      descripcion: "",
+    };
+  }
+
+  function scrapeVisibleProducts() {
+    const rows = Array.from(document.querySelectorAll(".product, .product-small, .products .type-product, .item-producto, .card-product"));
+    return rows.map((node, index) => {
+      const title = node.querySelector("h2, h3, .product-title, .woocommerce-loop-product__title, .name, .titulo, a");
+      const price = node.querySelector(".price, .amount, .precio");
+      const link = title?.closest("a") || node.querySelector("a[href]");
+      const productId = firstDefined(
+        node.getAttribute("data-product_id"),
+        node.querySelector("[data-product_id]")?.getAttribute("data-product_id"),
+        link?.getAttribute("data-product_id")
+      );
+      return {
+        product_id: String(productId || `${provider.id}-${index}`),
+        sku: "",
+        nombre: String(title?.textContent || "").trim(),
+        precio: String(price?.textContent || "").trim(),
+        moneda: "ARS",
+        url: link?.href || "",
+        imagen: node.querySelector("img")?.src || "",
+        pagina_origen: location.href,
+      };
+    }).filter((item) => item.nombre);
+  }
+
+  function scrapeProductsFromDoc(doc, pageUrl = location.href) {
+    const rows = Array.from(doc.querySelectorAll(".product, .product-small, .products .type-product, .item-producto, .card-product, li.product"));
+    return rows.map((node, index) => {
+      const title = node.querySelector("h2, h3, .product-title, .woocommerce-loop-product__title, .name, .titulo, a");
+      const price = node.querySelector(".price, .amount, .precio");
+      const link = title?.closest("a") || node.querySelector("a[href]");
+      const productId = firstDefined(
+        node.getAttribute("data-product_id"),
+        node.querySelector("[data-product_id]")?.getAttribute("data-product_id"),
+        link?.getAttribute("data-product_id")
+      );
+      return {
+        product_id: String(productId || `${provider.id}-${index}`),
+        sku: "",
+        nombre: String(title?.textContent || "").trim(),
+        precio: String(price?.textContent || "").trim(),
+        moneda: "ARS",
+        url: link ? new URL(link.getAttribute("href") || "", pageUrl).toString() : "",
+        imagen: node.querySelector("img")?.src || "",
+        pagina_origen: pageUrl,
+      };
+    }).filter((item) => item.nombre);
+  }
+
+  function scrapeNutrerProductsFromDoc(doc, pageUrl = location.href) {
+    const rows = Array.from(doc.querySelectorAll([
+      "article",
+      ".card",
+      ".item",
+      ".col",
+      ".content-productos .col",
+      ".content-productos .item",
+      ".content-productos article",
+      ".content-productos .card",
+      ".products .col",
+      ".products article",
+      ".productos .col",
+      ".productos article",
+      ".col-producto",
+      ".producto",
+      ".swiper-slide",
+      "[class*='product']",
+      "[class*='producto']",
+      "a[href*='/producto']",
+      "a[href*='/productos']",
+    ].join(", ")));
+    const products = rows.map((node, index) => {
+      const card = node.closest("article, .card, .producto, .product, .item, .col, .swiper-slide") || node;
+      const link = card.querySelector("a[href*='/producto'], a[href*='/productos/'], a[href*='detalle'], a.btn, a") || (node.tagName === "A" ? node : null);
+      const title = card.querySelector("h1, h2, h3, h4, .title, .titulo, .nombre, strong") || link;
+      const price = card.querySelector(".price, .precio, .amount, .valor, .importe, [class*='precio']");
+      const image = card.querySelector("img");
+      const maybeName = String(title?.textContent || image?.getAttribute("alt") || "").trim();
+      const href = link?.getAttribute("href") || "";
+      const productId = firstDefined(
+        card.getAttribute("data-id"),
+        card.getAttribute("data-product"),
+        link?.getAttribute("data-id"),
+        href.match(/(\d{2,})/)?.[1]
+      );
+      return {
+        product_id: String(productId || `${provider.id}-${index}`),
+        sku: "",
+        nombre: maybeName,
+        precio: String(price?.textContent || "").trim(),
+        moneda: "ARS",
+        url: href ? new URL(href, pageUrl).toString() : "",
+        imagen: image?.src || "",
+        pagina_origen: pageUrl,
+      };
+    }).filter((item) => {
+      const normalizedName = normalizeText(item.nombre);
+      const href = String(item.url || "");
+      if (!item.nombre || normalizedName === "ver mas") {
+        return false;
+      }
+      if (["comprar", "agregar", "carrito", "promociones", "productos", "snacks", "bebidas"].includes(normalizedName)) {
+        return false;
+      }
+      if (normalizedName.length <= 3) {
+        return false;
+      }
+      return href.includes("/producto") || href.includes("/productos/");
+    });
+    if (products.length) {
+      return uniqueProducts(products);
+    }
+
+    const cardsFromButtons = Array.from(doc.querySelectorAll("a, button"))
+      .filter((node) => {
+        const label = normalizeText(node.textContent || "");
+        return label === "ver mas";
+      })
+      .map((button, index) => {
+        const card = button.closest("article, .card, .col, .item, .producto, .swiper-slide, div");
+        if (!card) {
+          return null;
+        }
+        const title = card.querySelector("h2, h3, h4, strong, .title, .titulo");
+        const price = card.querySelector(".price, .precio, .amount, .valor, .importe");
+        const link = card.querySelector("a[href]") || (button.tagName === "A" ? button : null);
+        const image = card.querySelector("img");
+        const name = String(title?.textContent || "").trim();
+        if (!name) {
+          return null;
+        }
+        return {
+          product_id: String(
+            firstDefined(
+              card.getAttribute("data-id"),
+              card.getAttribute("data-product"),
+              link?.getAttribute("data-id"),
+              link?.getAttribute("href")?.match(/(\d{2,})/)?.[1]
+            ) || `${provider.id}-btn-${index}`
+          ),
+          sku: "",
+          nombre: name,
+          precio: String(price?.textContent || "").trim(),
+          moneda: "ARS",
+          url: link?.getAttribute("href") ? new URL(link.getAttribute("href"), pageUrl).toString() : "",
+          imagen: image?.src || "",
+          pagina_origen: pageUrl,
+        };
+      })
+      .filter(Boolean);
+    if (cardsFromButtons.length) {
+      return uniqueProducts(cardsFromButtons);
+    }
+    return scrapeProductsFromDoc(doc, pageUrl);
+  }
+
+  function scrapeCvNaturalProductsFromDoc(doc, pageUrl = location.href) {
+    const rows = Array.from(doc.querySelectorAll([
+      "app-product-card-landscape",
+      "mat-card.product-regular",
+      "mat-card.product-featured",
+      ".product-card",
+      ".card-producto",
+      ".producto-card",
+      ".producto",
+      ".products .col",
+      ".products article",
+      ".swiper-slide",
+      "[class*='product']",
+      "[class*='producto']",
+    ].join(", ")));
+    const products = rows.map((node, index) => {
+      const title = node.querySelector("h3.product-name a, h2, h3, h4, .title, .titulo, strong, .name");
+      const priceAmount = node.querySelector(".product-price-amount, .price, .precio, .amount, .valor, .importe");
+      const priceCurrency = node.querySelector(".product-price-currency");
+      const link = node.querySelector("a[href*='producto'], a[href*='productos'], a[href]");
+      const image = node.querySelector("img");
+      const name = String(title?.textContent || link?.textContent || "").trim();
+      const href = link?.getAttribute("href") || "";
+      const productId = firstDefined(
+        node.getAttribute("data-id"),
+        node.getAttribute("data-product"),
+        link?.getAttribute("data-id"),
+        href.match(/(\d{2,})/)?.[1]
+      );
+      return {
+        product_id: String(productId || `${provider.id}-cv-${index}`),
+        sku: "",
+        nombre: name,
+        precio: String(priceAmount?.textContent || "").trim(),
+        moneda: String(priceCurrency?.textContent || "ARS").trim() || "ARS",
+        url: href ? new URL(href, pageUrl).toString() : "",
+        imagen: image?.src || "",
+        pagina_origen: pageUrl,
+      };
+    }).filter((item) => item.nombre && normalizeText(item.nombre) !== "agregar");
+    return products.length ? uniqueProducts(products) : scrapeProductsFromDoc(doc, pageUrl);
+  }
+
+  async function fetchDoc(url) {
+    const response = await fetch(url, { credentials: "include" });
+    if (!response.ok) {
+      throw new Error(`No pude leer ${url}`);
+    }
+    const html = await response.text();
+    return new DOMParser().parseFromString(html, "text/html");
+  }
+
+  async function crawlWooCommerceCatalog(startUrl) {
+    const queue = [new URL(startUrl, location.origin).toString()];
+    const seen = new Set();
+    const products = [];
+    while (queue.length && seen.size < 80) {
+      const url = queue.shift();
+      if (!url || seen.has(url)) {
+        continue;
+      }
+      seen.add(url);
+      try {
+        const doc = await fetchDoc(url);
+        products.push(...scrapeProductsFromDoc(doc, url));
+        doc.querySelectorAll("a[href*='/product-category/'], a[href*='product_cat='], .woocommerce-pagination a[href], .page-numbers a[href]").forEach((node) => {
+          const href = node.getAttribute("href") || "";
+          if (!href) {
+            return;
+          }
+          try {
+            const nextUrl = new URL(href, url).toString();
+            if (!seen.has(nextUrl)) {
+              queue.push(nextUrl);
+            }
+          } catch {
+            // ignore invalid links
+          }
+        });
+      } catch {
+        // continue with the next page
+      }
+      await sleep(120);
+    }
+    return uniqueProducts(products);
+  }
+
+  async function crawlManyCatalogEntrypoints(startUrls) {
+    const merged = [];
+    for (const startUrl of startUrls) {
+      try {
+        const batch = await crawlWooCommerceCatalog(startUrl);
+        if (batch.length) {
+          merged.push(...batch);
+        }
+      } catch {
+        // keep trying other entrypoints
+      }
+      await sleep(120);
+    }
+    return uniqueProducts(merged);
+  }
+
+  async function fetchWooStoreApiCatalog(root = location.origin, maxPages = 40) {
+    const products = [];
+    for (let page = 1; page <= maxPages; page += 1) {
+      try {
+        const response = await fetch(`${root}/wp-json/wc/store/products?per_page=100&page=${page}`, {
+          credentials: "include",
+        });
+        if (!response.ok) {
+          break;
+        }
+        const payload = await response.json();
+        if (!Array.isArray(payload) || !payload.length) {
+          break;
+        }
+        const batch = payload.map((item) => {
+          const prices = item.prices || {};
+          let price = firstDefined(prices.price, prices.regular_price, item.price, item.regular_price) || "";
+          if (price && prices.currency_minor_unit !== undefined) {
+            price = String(Number(price) / Math.pow(10, Number(prices.currency_minor_unit || 0)));
+          }
+          return {
+            product_id: String(firstDefined(item.id, item.product_id) || "").trim(),
+            sku: String(firstDefined(item.sku) || "").trim(),
+            nombre: String(firstDefined(item.name, item.nombre, item.title) || "").trim(),
+            descripcion: String(firstDefined(item.short_description, item.description) || "").trim(),
+            precio: String(price).trim(),
+            moneda: String(firstDefined(prices.currency_code, item.currency, "ARS") || "ARS").trim(),
+            url: String(firstDefined(item.permalink, item.url, item.link) || "").trim(),
+            imagen: String(firstDefined(item.images?.[0]?.src, item.image?.src) || "").trim(),
+            categoria: Array.isArray(item.categories) ? item.categories.map((category) => category.name).filter(Boolean).join(", ") : "",
+            pagina_origen: `${root}/wp-json/wc/store/products`,
+          };
+        }).filter((item) => item.nombre);
+        if (!batch.length) {
+          break;
+        }
+        products.push(...batch);
+      } catch {
+        break;
+      }
+      await sleep(120);
+    }
+    return uniqueProducts(products);
+  }
+
+  async function fetchNutrerCatalogFromAgrupadores() {
+    const products = [];
+    let emptyStreak = 0;
+    for (let agrupadorId = 1; agrupadorId <= 80; agrupadorId += 1) {
+      try {
+        const response = await fetch(`/index/getProductoDeAgrupador/${agrupadorId}`, { credentials: "include" });
+        const text = await response.text();
+        let batch = [];
+        try {
+          const payload = JSON.parse(text);
+          batch = extractNutrerProductsFromPayload(payload);
+        } catch {
+          const html = text;
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          batch = scrapeNutrerProductsFromDoc(doc, response.url || location.href);
+        }
+        if (batch.length) {
+          products.push(...batch);
+          emptyStreak = 0;
+        } else {
+          emptyStreak += 1;
+        }
+      } catch {
+        emptyStreak += 1;
+      }
+      if (emptyStreak >= 10 && products.length) {
+        break;
+      }
+      await sleep(120);
+    }
+    return uniqueProducts(products);
+  }
+
+  function extractNutrerProductsFromPayload(payload) {
+    const rawProducts = [];
+    const agrupadorProducts = payload?.datos?.agrupadorProducto;
+    if (Array.isArray(agrupadorProducts)) {
+      agrupadorProducts.forEach((entry) => {
+        if (entry?.producto && typeof entry.producto === "object") {
+          rawProducts.push(entry.producto);
+        }
+      });
+    }
+    if (!rawProducts.length) {
+      rawProducts.push(...bestProductArray(payload));
+    }
+    return rawProducts.map(normalizeNutrerProduct).filter((item) => item.nombre);
+  }
+
+  function normalizeNutrerProduct(item) {
+    const normalized = normalizeCatalogProduct(item || {});
+    normalized.product_id = normalized.product_id || String(firstDefined(item?.idproducto, item?.id, item?.producto) || "").trim();
+    normalized.sku = normalized.sku || String(firstDefined(item?.sku, item?.codigoInterno, item?.codigoBarra) || "").trim();
+    normalized.nombre = normalized.nombre || String(firstDefined(item?.titulo, item?.descripcion, item?.nombre, item?.name) || "").trim();
+    const priceRow = Array.isArray(item?.precios) ? item.precios[0] : null;
+    normalized.precio = firstDefined(normalized.precio, priceRow?.precioFormat, priceRow?.precio, item?.precio, item?.price) || "";
+    normalized.moneda = String(firstDefined(priceRow?.moneda?.iso, normalized.moneda, "ARS") || "ARS").trim();
+    normalized.url = normalized.url || inferNutrerProductLink(item);
+    normalized.imagen = normalized.imagen || String(firstDefined(item?.imagen?.url, item?.imagen, item?.foto, item?.image) || "").trim();
+    return normalized;
+  }
+
+  function extractSessionTokenFromStorage() {
+    const candidates = [];
+    const stores = [];
+    try {
+      stores.push(window.localStorage);
+    } catch {}
+    try {
+      stores.push(window.sessionStorage);
+    } catch {}
+    for (const store of stores) {
+      try {
+        for (let index = 0; index < store.length; index += 1) {
+          const key = store.key(index);
+          if (!key) {
+            continue;
+          }
+          const value = store.getItem(key);
+          if (!value) {
+            continue;
+          }
+          candidates.push({ key, value });
+        }
+      } catch {
+        // ignore storage access issues
+      }
+    }
+    for (const candidate of candidates) {
+      const normalizedKey = normalizeText(candidate.key);
+      const looksRelevant = ["auth", "token", "authorization", "sesion", "session", "usuario"].some((fragment) =>
+        normalizedKey.includes(fragment)
+      );
+      if (!looksRelevant) {
+        continue;
+      }
+      const raw = String(candidate.value || "").trim();
+      if (!raw) {
+        continue;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        const nestedToken = firstDefined(
+          parsed?.MyAuthorization,
+          parsed?.myAuthorization,
+          parsed?.authorization,
+          parsed?.auth,
+          parsed?.token,
+          parsed?.data?.MyAuthorization,
+          parsed?.data?.token,
+          parsed?.user?.token
+        );
+        if (nestedToken) {
+          return String(nestedToken);
+        }
+        const nestedJwt = JSON.stringify(parsed).match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9._-]+\.[A-Za-z0-9._-]+/);
+        if (nestedJwt?.[0]) {
+          return nestedJwt[0];
+        }
+      } catch {
+        // plain string value below
+      }
+      const plainJwt = raw.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9._-]+\.[A-Za-z0-9._-]+/);
+      if (plainJwt?.[0]) {
+        return plainJwt[0];
+      }
+      if (raw.length > 12 && !raw.startsWith("{") && !raw.startsWith("[")) {
+        return raw;
+      }
+    }
+    return "";
+  }
+
+  function buildCvNaturalApiHeaders() {
+    const headers = {
+      "Content-Type": "application/json;charset=UTF-8",
+    };
+    const token = extractSessionTokenFromStorage();
+    if (token) {
+      headers.MyAuthorization = token;
+    }
+    return headers;
+  }
+
+  function cvNaturalFindVisibleSearchInput() {
+    const candidates = Array.from(document.querySelectorAll([
+      "input[type='search']",
+      "input[type='text']",
+      "input.mat-input-element",
+      "input[formcontrolname]",
+      "input[placeholder*='buscar' i]",
+      "textarea",
+    ].join(",")));
+    return candidates.find((input) => {
+      if (input.closest(`#${PANEL_ID}`)) return false;
+      const form = input.closest("form");
+      if (form) {
+        const meta = `${form.id || ""} ${form.className || ""} ${form.action || ""}`.toLowerCase();
+        if (/newsletter|contact|login|registro|suscri/.test(meta)) return false;
+      }
+      const rect = input.getBoundingClientRect();
+      const text = normalizeText(`${input.placeholder || ""} ${input.getAttribute("aria-label") || ""} ${input.value || ""}`);
+      const inSearchArea = Boolean(input.closest("app-nav, app-header, header, nav, [class*='search'], [class*='buscar']"));
+      return inSearchArea ? rect.width > 40 : (rect.width > 80 && rect.height > 20) || text.includes("buscar");
+    }) || null;
+  }
+
+  function cvNaturalPendingSearchKey() {
+    return `${STORAGE_PREFIX}:cvNaturalPendingVisibleSearch`;
+  }
+
+  function cvNaturalVisibleSearch(term) {
+    const cleanTerm = String(term || "").trim();
+    if (!cleanTerm) {
+      return false;
+    }
+    if (!location.pathname.includes("/buscar")) {
+      localStorage.setItem(cvNaturalPendingSearchKey(), cleanTerm);
+      location.href = `${location.origin}/buscar`;
+      return true;
+    }
+    const input = cvNaturalFindVisibleSearchInput();
+    if (!input) {
+      notify("No encontre el buscador visible de CV Natural.");
+      return false;
+    }
+    setInputLikeUser(input, cleanTerm);
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", bubbles: true, composed: true }));
+    input.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", bubbles: true, composed: true }));
+    const button = findButtonByText(["button", "a", ".mat-button-wrapper"], ["buscar"]);
+    if (button && !button.closest(`#${PANEL_ID}`)) {
+      button.click();
+    }
+    notify(`Buscando en CV Natural como si fuera manual: ${cleanTerm}`);
+    return true;
+  }
+
+  function cvNaturalOpenFirstVisibleDetail() {
+    if (provider.id !== "cv_natural") {
+      return false;
+    }
+    const candidates = Array.from(document.querySelectorAll("button, a, .mat-button-wrapper"))
+      .filter((node) => !node.closest(`#${PANEL_ID}`))
+      .filter((node) => normalizeText(node.textContent).includes("ver detalles"));
+    const target = candidates.find((node) => {
+      const rect = node.getBoundingClientRect();
+      return rect.width > 20 && rect.height > 10;
+    });
+    if (!target) {
+      return false;
+    }
+    target.click();
+    return true;
+  }
+
+  function runPendingCvNaturalVisibleSearch() {
+    if (provider.id !== "cv_natural" || !location.pathname.includes("/buscar")) return;
+    if (state.auto?.active) return; // processAutoLoad handles the search during autoload
+    const key = cvNaturalPendingSearchKey();
+    const term = localStorage.getItem(key);
+    if (!term) return;
+    window.setTimeout(() => {
+      if (cvNaturalVisibleSearch(term)) {
+        localStorage.removeItem(key);
+      }
+    }, 650);
+  }
+
+  async function fetchJsonMaybe(url, options = {}) {
+    const response = await fetch(url, {
+      credentials: "include",
+      ...options,
+    });
+    const text = await response.text();
+    let payload = null;
+    try {
+      payload = JSON.parse(text);
+    } catch {
+      payload = null;
+    }
+    return { ok: response.ok, status: response.status, payload, text, response };
+  }
+
+  function normalizeCvNaturalProduct(item) {
+    const normalized = normalizeCatalogProduct(item || {});
+    normalized.product_id = normalized.product_id || String(firstDefined(item?.id, item?.product_id, item?.idproducto, item?.productId) || "");
+    normalized.nombre = normalized.nombre || String(firstDefined(item?.nombreProducto, item?.producto, item?.denominacion, item?.name) || "").trim();
+    normalized.precio = firstDefined(normalized.precio, item?.precioVenta, item?.precioFinal, item?.importe, item?.price) || "";
+    normalized.imagen = normalized.imagen || String(firstDefined(item?.imagen, item?.image, item?.foto, item?.picture) || "").trim();
+    if (!normalized.url && normalized.product_id) {
+      const slug = normalizeText(normalized.nombre).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      normalized.url = `https://www.cvnatural.com/producto/${encodeURIComponent(normalized.product_id)}${slug ? `/${slug}` : ""}`;
+    }
+    return normalized;
+  }
+
+  function extractNumericIdsFromPayload(payload, aliases) {
+    const arrays = deepArrayCandidates(payload);
+    const ids = [];
+    arrays.forEach((array) => {
+      array.forEach((item) => {
+        if (!item || typeof item !== "object") {
+          return;
+        }
+        const value = firstDefined(...aliases.map((alias) => item?.[alias]));
+        const number = Number(value);
+        if (Number.isFinite(number) && number > 0) {
+          ids.push(number);
+        }
+      });
+    });
+    return Array.from(new Set(ids));
+  }
+
+  async function fetchCvNaturalIds(endpoint, aliases) {
+    const { ok, status, payload } = await fetchJsonMaybe(endpoint, {
+      method: "GET",
+      headers: buildCvNaturalApiHeaders(),
+    });
+    if (!ok || !payload) {
+      if (status === 401 || status === 403) {
+        throw new Error("login_required");
+      }
+      return [];
+    }
+    return extractNumericIdsFromPayload(payload, aliases);
+  }
+
+  async function fetchCvNaturalProductsBy(kind, ids, pageLimit = 8) {
+    const products = [];
+    for (const bucketId of ids) {
+      let foundInBucket = false;
+      let emptyPages = 0;
+      for (let page = 0; page < pageLimit; page += 1) {
+        try {
+          const { ok, status, payload } = await fetchJsonMaybe(`/assets/api/index.php?c=product&a=${kind}&${kind === "byCategory" ? "catId" : "brandId"}=${encodeURIComponent(bucketId)}&page=${page}`, {
+            method: "GET",
+            headers: buildCvNaturalApiHeaders(),
+          });
+          if (!ok || !payload) {
+            emptyPages += 1;
+            if (status === 401 || status === 403) {
+              throw new Error("login_required");
+            }
+            if (emptyPages >= 2) {
+              break;
+            }
+            continue;
+          }
+          const batch = bestProductArray(payload).map((item) => {
+            return normalizeCvNaturalProduct(item);
+          }).filter((item) => item.nombre);
+          if (!batch.length) {
+            emptyPages += 1;
+            if (emptyPages >= 2) {
+              break;
+            }
+          } else {
+            products.push(...batch);
+            foundInBucket = true;
+            emptyPages = 0;
+          }
+        } catch (error) {
+          if (String(error?.message || error) === "login_required" && !products.length) {
+            throw error;
+          }
+          emptyPages += 1;
+          if (emptyPages >= 2) {
+            break;
+          }
+        }
+        await sleep(120);
+      }
+      await sleep(120);
+    }
+    return uniqueProducts(products);
+  }
+
+  async function fetchCvNaturalCatalog() {
+    let categoryIds = await fetchCvNaturalIds(
+      "/assets/api/index.php?c=category&a=getEnabled",
+      ["id", "categoryId", "idCategory", "catId", "cat_id", "idcat"]
+    ).catch((error) => {
+      if (String(error?.message || error) === "login_required") {
+        throw error;
+      }
+      return [];
+    });
+    if (!categoryIds.length) {
+      categoryIds = await fetchCvNaturalIds(
+        "/assets/api/index.php?c=home&a=getAll",
+        ["id", "categoryId", "idCategory", "catId", "cat_id", "idcat"]
+      ).catch((error) => {
+        if (String(error?.message || error) === "login_required") {
+          throw error;
+        }
+        return [];
+      });
+    }
+    let brandIds = await fetchCvNaturalIds(
+      "/assets/api/index.php?c=brand&a=getEnabled",
+      ["id", "brandId", "idBrand", "idbrand"]
+    ).catch((error) => {
+      if (String(error?.message || error) === "login_required") {
+        throw error;
+      }
+      return [];
+    });
+    const categories = categoryIds.length ? await fetchCvNaturalProductsBy("byCategory", categoryIds, 12) : [];
+    const brands = brandIds.length ? await fetchCvNaturalProductsBy("byBrand", brandIds, 8) : [];
+    return uniqueProducts([...categories, ...brands]);
+  }
+
+  function normalizeCatalogProduct(raw) {
+    return {
+      product_id: String(firstDefined(raw.product_id, raw.id, raw.codigo, raw.cod, raw.ID) || "").trim(),
+      sku: String(firstDefined(raw.sku, raw.codigo_barras, raw.cod_articulo, raw.codProducto, raw.codigo) || "").trim(),
+      nombre: String(firstDefined(raw.nombre, raw.name, raw.descripcion, raw.titulo, raw.title) || "").trim(),
+      precio: firstDefined(raw.precio, raw.price, raw.precio_venta, raw.precioLista, raw.precioventa) || "",
+      moneda: String(firstDefined(raw.moneda, raw.currency, "ARS") || "ARS").trim(),
+      url: String(firstDefined(raw.url, raw.link, raw.href) || "").trim(),
+      imagen: String(firstDefined(raw.imagen, raw.image, raw.thumbnail, raw.foto) || "").trim(),
+      pagina_origen: location.href,
+    };
+  }
+
+  function inferNutrerProductLink(product) {
+    const raw = firstDefined(product.url, product.link, product.href);
+    if (raw) {
+      return String(raw);
+    }
+    const slug = firstDefined(product.slug, product.url_amigable, product.urlAmigable);
+    if (slug) {
+      return `https://nutrerfoods.com/${String(slug).replace(/^\//, "")}`;
+    }
+    return "";
+  }
+
+  function inferCvnaturalProductLink(product) {
+    const raw = firstDefined(product.url, product.link, product.href);
+    if (raw) {
+      return String(raw);
+    }
+    const id = firstDefined(product.id, product.product_id, product.idproducto, product.productId);
+    if (id) {
+      return `https://www.cvnatural.com/producto/${encodeURIComponent(id)}`;
+    }
+    return "";
+  }
+
+  function createOdooAdapter() {
+    return {
+      buscarProducto(term) {
+        return genericSearch(term);
+      },
+      prepararCantidad(raw) {
+        return genericPrepareQuantity(raw);
+      },
+      agregarAlCarrito() {
+        const button = genericFindAddButton();
+        if (!button) {
+          return false;
+        }
+        button.click();
+        return true;
+      },
+      extraerCatalogo() {
+        const visibleNow = scrapeProductsFromDoc(document, location.href);
+        if (visibleNow.length) {
+          return visibleNow;
+        }
+        return crawlManyCatalogEntrypoints(["/?post_type=product", "/shop/", "/tienda/", "/productos/"]);
+      },
+      abrirProducto(producto) {
+        if (producto?.url) {
+          location.href = producto.url;
+          return true;
+        }
+        return false;
+      },
+      isOnActionablePage() {
+        const text = normalizeText(document.body?.innerText || "");
+        if (["403", "prohibido", "forbidden", "no esta autorizado", "access denied", "registros restringidos"].some((term) => text.includes(term))) {
+          return false;
+        }
+        return Boolean(genericFindQuantityInput() && genericFindAddButton());
+      },
+      extraerProductoActual() {
+        return genericExtractCurrentProduct();
+      },
+    };
+  }
+
+  function createWooCommerceAdapter() {
+    return {
+      buscarProducto(term) {
+        return genericSearch(term);
+      },
+      prepararCantidad(raw) {
+        return genericPrepareQuantity(raw);
+      },
+      agregarAlCarrito() {
+        const button = genericFindAddButton();
+        if (!button) {
+          return false;
+        }
+        button.click();
+        return true;
+      },
+      extraerCatalogo() {
+        const visibleNow = scrapeProductsFromDoc(document, location.href);
+        if (visibleNow.length) {
+          return visibleNow;
+        }
+        return crawlManyCatalogEntrypoints(["/?post_type=product", "/shop/", "/tienda/", "/productos/"]);
+      },
+      abrirProducto(producto) {
+        if (producto?.url) {
+          location.href = producto.url;
+          return true;
+        }
+        return false;
+      },
+      isOnActionablePage() {
+        return Boolean(document.querySelector(".single-product, .product.type-product, form.cart") && genericFindAddButton());
+      },
+      extraerProductoActual() {
+        return genericExtractCurrentProduct();
+      },
+    };
+  }
+
+  function createBensorAdapter() {
+    return {
+      async buscarProducto(term) {
+        try {
+          const response = await fetch(`/wp-admin/admin-ajax.php?action=flatsome_ajax_search_products&query=${encodeURIComponent(term)}`, { credentials: "include" });
+          const html = await response.text();
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          const links = Array.from(doc.querySelectorAll("a[href]"))
+            .map((link) => link.href || link.getAttribute("href") || "")
+            .filter((href) => href && !href.includes("javascript:"));
+          const matches = links.length
+            ? links
+            : Array.from(html.matchAll(/href=['"]([^'"]+)['"]/g)).map((item) => item[1]);
+          const target = matches.find((href) => normalizeText(href).includes("/producto"))
+            || matches.find((href) => normalizeText(href).includes("product"))
+            || matches[0];
+          if (target) {
+            location.href = new URL(target, location.origin).toString();
+            return true;
+          }
+        } catch {
+          // fallback visual below
+        }
+        location.href = `/?product_cat=&s=${encodeURIComponent(term)}&post_type=product`;
+        return true;
+      },
+      prepararCantidad(raw) {
+        return genericPrepareQuantity(raw);
+      },
+      async agregarAlCarrito(raw) {
+        const current = genericExtractCurrentProduct();
+        const qty = quantityNumber(raw);
+        const nonce = document.querySelector('input[name="nonce"], input[name="_wpnonce"], [data-nonce]')?.value
+          || document.querySelector("[data-nonce]")?.getAttribute("data-nonce")
+          || window.wc_add_to_cart_params?.wc_ajax_url?.match(/nonce=([^&]+)/)?.[1]
+          || "";
+        if (current.product_id && qty && nonce) {
+          try {
+            const form = new URLSearchParams();
+            form.set("quantity", qty);
+            form.set("product_id", current.product_id);
+            form.set("action", "wooaa_add_to_cart");
+            form.set("nonce", nonce);
+            const response = await fetch("/?wc-ajax=wooaa_add_to_cart", {
+              method: "POST",
+              credentials: "include",
+              headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+              body: form.toString(),
+            });
+            if (response.ok) {
+              return true;
+            }
+          } catch {
+            // fallback visual below
+          }
+        }
+        return createWooCommerceAdapter().agregarAlCarrito(raw);
+      },
+      async extraerCatalogo() {
+        const apiCatalog = await fetchWooStoreApiCatalog(location.origin, 40);
+        if (apiCatalog.length) {
+          return apiCatalog;
+        }
+        const visibleNow = scrapeProductsFromDoc(document, location.href);
+        const crawled = await crawlManyCatalogEntrypoints([
+          "/tienda/",
+          "/shop/",
+          "/productos/",
+          "/?post_type=product",
+          "/?product_cat=&s=&post_type=product",
+          "/product-category/",
+        ]);
+        return uniqueProducts([...visibleNow, ...crawled]);
+      },
+      abrirProducto(producto) {
+        if (producto?.url) {
+          location.href = producto.url;
+          return true;
+        }
+        return false;
+      },
+      isOnActionablePage() {
+        return Boolean(document.querySelector(".single-product, .product-main, form.cart") && genericFindAddButton());
+      },
+      extraerProductoActual() {
+        return genericExtractCurrentProduct();
+      },
+    };
+  }
+
+  function createAlmacenDelCeliacoAdapter() {
+    return {
+      buscarProducto(term) {
+        location.href = `/index.php?bus=${encodeURIComponent(term)}`;
+        return true;
+      },
+      prepararCantidad(raw) {
+        return genericPrepareQuantity(raw);
+      },
+      async agregarAlCarrito(raw) {
+        const current = genericExtractCurrentProduct();
+        const qty = quantityNumber(raw);
+        const code = current.sku || current.product_id || new URL(location.href).searchParams.get("cod") || "";
+        if (!code || !qty) {
+          return createWooCommerceAdapter().agregarAlCarrito(raw);
+        }
+        const form = new URLSearchParams();
+        form.set("action", "ajax");
+        form.set("cod", code);
+        form.set("cant", qty);
+        try {
+          const response = await fetch("/add_carrito.php", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+            body: form.toString(),
+          });
+          if (response.ok) {
+            return true;
+          }
+        } catch {
+          // fallback visual below
+        }
+        return createWooCommerceAdapter().agregarAlCarrito(raw);
+      },
+      async extraerCatalogo() {
+        const response = await fetch("/json/articulos.json", { credentials: "include" });
+        const mime = String(response.headers.get("content-type") || "").toLowerCase();
+        if (!mime.includes("json")) {
+          const html = await response.text();
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          return scrapeProductsFromDoc(doc, response.url || location.href);
+        }
+        const payload = await response.json();
+        return toArray(payload).map((item) => {
+          const normalized = normalizeCatalogProduct(item);
+          normalized.product_id = normalized.product_id || String(firstDefined(item.cod, item.codigo, item.id) || "");
+          normalized.sku = normalized.sku || String(firstDefined(item.cod, item.codigo) || "");
+          if (!normalized.url && normalized.product_id) {
+            normalized.url = `/index.php?cod=${encodeURIComponent(normalized.product_id)}`;
+          }
+          return normalized;
+        }).filter((item) => item.nombre);
+      },
+      abrirProducto(producto) {
+        const url = producto?.url || (producto?.product_id ? `/index.php?cod=${encodeURIComponent(producto.product_id)}` : "");
+        if (url) {
+          location.href = url;
+          return true;
+        }
+        return false;
+      },
+      isOnActionablePage() {
+        return Boolean(new URL(location.href).searchParams.get("cod"));
+      },
+      extraerProductoActual() {
+        const current = genericExtractCurrentProduct();
+        const code = new URL(location.href).searchParams.get("cod") || current.product_id || current.sku;
+        return { ...current, product_id: String(code || ""), sku: String(code || current.sku || "") };
+      },
+    };
+  }
+
+  function createNutrerFoodsAdapter() {
+    return {
+      async buscarProducto(term) {
+        try {
+          const response = await fetch(`/buscador/getProductosBuscador/${encodeURIComponent(term)}/0`, { credentials: "include" });
+          const text = await response.text();
+          let products = [];
+          try {
+            const payload = JSON.parse(text);
+            products = extractNutrerProductsFromPayload(payload);
+          } catch {
+            const html = text;
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            products = scrapeNutrerProductsFromDoc(doc, response.url || location.href);
+          }
+          state.ultimoResultadoBusqueda = products;
+          saveState();
+          if (products[0]?.url) {
+            location.href = products[0].url;
+            return true;
+          }
+        } catch {
+          // fallback visual below
+        }
+        return genericSearch(term);
+      },
+      prepararCantidad(raw) {
+        return genericPrepareQuantity(raw);
+      },
+      async agregarAlCarrito(raw) {
+        const current = genericExtractCurrentProduct();
+        const qty = quantityNumber(raw);
+        const productId = current.product_id || state.ultimoResultadoBusqueda[0]?.product_id || "";
+        if (!productId || !qty) {
+          return createWooCommerceAdapter().agregarAlCarrito(raw);
+        }
+        const form = new URLSearchParams();
+        form.set("producto", productId);
+        form.set("cantidad", qty);
+        try {
+          const response = await fetch("/carrito/addProducto", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+            body: form.toString(),
+          });
+          if (response.ok) {
+            return true;
+          }
+        } catch {
+          // fallback visual below
+        }
+        return createWooCommerceAdapter().agregarAlCarrito(raw);
+      },
+      async extraerCatalogo() {
+        const products = [];
+        const byAgrupador = await fetchNutrerCatalogFromAgrupadores();
+        if (byAgrupador.length) {
+          products.push(...byAgrupador);
+        }
+        const terms = Array.from(new Set(
+          state.pedido.map((item) => String(item.producto || "").trim()).filter(Boolean).slice(0, 60)
+        ));
+        for (const term of terms) {
+          try {
+            const response = await fetch(`/buscador/getProductosBuscador/${encodeURIComponent(term)}/0`, { credentials: "include" });
+            const text = await response.text();
+            try {
+              const payload = JSON.parse(text);
+              products.push(...extractNutrerProductsFromPayload(payload));
+            } catch {
+              const html = text;
+              const doc = new DOMParser().parseFromString(html, "text/html");
+              products.push(...scrapeNutrerProductsFromDoc(doc, response.url || location.href));
+            }
+            await sleep(120);
+          } catch {
+            // continue
+          }
+        }
+        const visibleNow = scrapeNutrerProductsFromDoc(document, location.href);
+        if (visibleNow.length) {
+          products.push(...visibleNow);
+        }
+        return uniqueProducts(products);
+      },
+      abrirProducto(producto) {
+        if (producto?.url) {
+          location.href = producto.url;
+          return true;
+        }
+        return false;
+      },
+      isOnActionablePage() {
+        return Boolean(
+          (location.pathname.includes("/producto") || document.querySelector(".producto-detalle, .producto-single, #producto-detalle"))
+          && genericFindAddButton()
+        );
+      },
+      extraerProductoActual() {
+        const current = genericExtractCurrentProduct();
+        if (!current.product_id && state.ultimoResultadoBusqueda[0]?.product_id) {
+          current.product_id = state.ultimoResultadoBusqueda[0].product_id;
+        }
+        return current;
+      },
+    };
+  }
+
+  function createCvNaturalAdapter() {
+    return {
+      async buscarProducto(term, options = {}) {
+        if (options.mode !== "sku") {
+          return cvNaturalVisibleSearch(term);
+        }
+        try {
+          const response = await fetch("/assets/api/index.php?c=search&a=search", {
+            method: "POST",
+            credentials: "include",
+            headers: buildCvNaturalApiHeaders(),
+            body: JSON.stringify({ term }),
+          });
+          const mime = String(response.headers.get("content-type") || "").toLowerCase();
+          let products = [];
+          if (mime.includes("json")) {
+            const payload = await response.json();
+            products = bestProductArray(payload).map((item) => {
+              const normalized = normalizeCatalogProduct(item);
+              normalized.product_id = normalized.product_id || String(firstDefined(item.id, item.product_id) || "");
+              normalized.url = normalized.url || inferCvnaturalProductLink(item);
+              return normalized;
+            }).filter((item) => item.nombre);
+          } else {
+            const html = await response.text();
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            products = scrapeProductsFromDoc(doc, response.url || location.href);
+          }
+              state.ultimoResultadoBusqueda = products;
+              saveState();
+              if (products.length === 1 && products[0].url) {
+                location.href = products[0].url;
+                return true;
+              }
+              if (products.length > 0) {
+                notify(`CV Natural encontro ${products.length} resultado(s). Abrir sugerido para revisar.`);
+                return true;
+              }
+              if (options.mode === "sku") {
+                notify(`CV Natural no encontro productos por SKU/codigo: ${term}`);
+                return false;
+              }
+            } catch {
+              notify("CV Natural no respondio la busqueda interna.");
+              return false;
+            }
+            notify(`CV Natural no encontro productos para: ${term}`);
+            return false;
+          },
+      async prepararCantidad(raw) {
+        const qty = Math.max(1, Number(quantityNumber(raw) || "1"));
+        const allNumInputs = Array.from(document.querySelectorAll('input[type="number"]'))
+          .filter((el) => !el.closest(`#${PANEL_ID}`));
+        const input = document.querySelector('input[type="number"].mat-input-element')
+          || document.querySelector('.mat-form-field input[type="number"]')
+          || document.querySelector('input[type="number"][min="1"]')
+          || document.querySelector('input[type="number"][formcontrolname]')
+          || (allNumInputs.length === 1 ? allNumInputs[0] : null);
+        if (input) {
+          input.focus();
+          input.value = String(qty);
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+          return true;
+        }
+        const plus = findButtonByText(["button"], ["+", "mas"]);
+        const minus = findButtonByText(["button"], ["-"]);
+        if (!plus && !minus) {
+          return false;
+        }
+        if (minus) {
+          for (let index = 0; index < 6; index += 1) {
+            minus.click();
+            await sleep(80);
+          }
+        }
+        if (plus) {
+          for (let index = 1; index < qty; index += 1) {
+            plus.click();
+            await sleep(80);
+          }
+          return true;
+        }
+        return false;
+      },
+      async agregarAlCarrito(raw) {
+        // B8: poll up to 3s for Angular Material button to render (button only, never <a>)
+        let button = null;
+        for (let attempt = 0; attempt < 15; attempt++) {
+          button = findButtonByText(["button"], ["agregar"]);
+          if (button) break;
+          await sleep(200);
+        }
+        if (!button) return false;
+        button.click();
+        await sleep(300);
+        await this.prepararCantidad(raw);
+        // B11: confirm only inside modal/dialog overlay, not any page button
+        const confirmButton = findButtonByText(
+          ["mat-dialog-container button", ".mat-dialog-container button", ".cdk-overlay-container button"],
+          ["aceptar", "agregar", "confirmar", "listo"]
+        );
+        if (confirmButton) confirmButton.click();
+        return true;
+      },
+      async extraerCatalogo() {
+        try {
+          const catalog = await fetchCvNaturalCatalog();
+          if (catalog.length >= 100) {
+            return catalog;
+          }
+          const visible = scrapeCvNaturalProductsFromDoc(document, location.href);
+          return uniqueProducts([
+            ...catalog,
+            ...(state.ultimoResultadoBusqueda || []),
+            ...visible,
+          ]);
+        } catch (error) {
+          if (String(error?.message || error) === "login_required") {
+            notify("No pude usar la API de CV Natural con esta sesion. Sigo en modo visual.");
+          }
+        }
+        return uniqueProducts([
+          ...(state.ultimoResultadoBusqueda || []),
+          ...scrapeCvNaturalProductsFromDoc(document, location.href),
+        ]);
+      },
+      abrirProducto(producto) {
+        if (producto?.url) {
+          location.href = producto.url;
+          return true;
+        }
+        return false;
+      },
+      isOnActionablePage() {
+        const onProductRoute = location.pathname.includes("/producto/");
+        const hasProductTitle = Boolean(document.querySelector("h1, .product-name, .nombre-producto"));
+        const hasProductImage = Boolean(document.querySelector("img[src*='producto'], img[src*='product'], img"));
+        const hasAddButton = Boolean(findButtonByText(["button", "a", ".mat-button-wrapper"], ["agregar"]));
+        return Boolean(onProductRoute && (hasAddButton || (hasProductTitle && hasProductImage)));
+      },
+      extraerProductoActual() {
+        const current = genericExtractCurrentProduct();
+        const urlId = location.pathname.match(/\/producto\/([^/]+)/)?.[1] || "";
+        const title = document.querySelector("h1, .product-name, .nombre-producto")?.textContent || current.nombre;
+        const price = document.querySelector(".product-price-amount, .price, .precio, .amount")?.textContent || current.precio;
+        const description = document.querySelector("mat-expansion-panel, .mat-expansion-panel, .descripcion, .description")?.textContent || "";
+        current.nombre = String(title || current.nombre || "").trim();
+        current.precio = String(price || current.precio || "").trim();
+        current.descripcion = String(description || "").trim();
+        if (!current.product_id && urlId) {
+          current.product_id = decodeURIComponent(urlId);
+        }
+        if (!current.product_id && state.ultimoResultadoBusqueda[0]?.product_id) {
+          current.product_id = state.ultimoResultadoBusqueda[0].product_id;
+        }
+        return current;
+      },
+    };
+  }
+
+  function uniqueProducts(products) {
+    const lookup = new Map();
+    products.forEach((product, index) => {
+      const normalized = normalizeCatalogProduct(product);
+      if (!normalized.nombre) {
+        return;
+      }
+      const key = normalized.product_id || normalized.sku || `${normalized.nombre}:${index}`;
+      if (!lookup.has(key)) {
+        lookup.set(key, normalized);
+      }
+    });
+    return Array.from(lookup.values());
+  }
+
+  async function searchCurrentItem(options = {}) {
+    const item = currentItem();
+    if (!item) {
+      notify("No hay producto pendiente.");
+      return;
+    }
+    const match = matchForItem(item);
+    const mode = options.mode || runtime.searchMode || "auto";
+    const explicitMode = Boolean(options.mode);
+    const isConfirmed = (m) => m?.url && (m?.estado === "confirmado" || m?.confianza >= 1);
+    if (!explicitMode && isConfirmed(match) && canOpenConfirmedUrlDirectly()) {
+      location.href = match.url;
+      return;
+    }
+    const draft = document.querySelector(`#${PREFIX}-query`)?.value || "";
+    const term = isUsableSearchValue(draft)
+      ? String(draft).trim()
+      : mode === "id"
+        ? searchIdForItem(item)
+        : mode === "sku"
+        ? await searchSkuForItemResolved(item)
+        : mode === "name"
+          ? searchNameForItem(item)
+          : searchTermForItem(item);
+    if (!term) {
+      notify("No encontre una busqueda util para este producto.");
+      return;
+    }
+    const input = document.querySelector(`#${PREFIX}-query`);
+    if (input) {
+      input.value = term;
+    }
+    const refreshedMatch = matchForItem(item);
+    if (!explicitMode && isConfirmed(refreshedMatch) && canOpenConfirmedUrlDirectly()) {
+      location.href = refreshedMatch.url;
+      return;
+    }
+    const directUrl = directIdentifierUrlForItem(item, term, mode);
+    if (directUrl) {
+      location.href = directUrl;
+      notify(`Abriendo ficha por codigo de proveedor: ${term}`);
+      return;
+    }
+    const ok = await adapter.buscarProducto(term, { ...options, mode });
+    notify(ok ? `Buscando ${term}` : "No pude iniciar la busqueda.");
+  }
+
+  async function searchCurrentItemBy(mode) {
+    setSearchMode(mode);
+    const item = currentItem();
+    const label = mode === "id" ? "ID" : mode === "sku" ? "SKU" : "nombre";
+    if (!item) {
+      notify(`Modo ${label} activado. No hay producto pendiente.`);
+      return;
+    }
+    const term = mode === "id" ? searchIdForItem(item) : mode === "sku" ? await searchSkuForItemResolved(item) : searchNameForItem(item);
+    if (!term) {
+      notify(`Modo ${label} activado, pero no encontre ${mode === "name" ? "nombre" : "codigo"} para este producto.`);
+      return;
+    }
+    const input = document.querySelector(`#${PREFIX}-query`);
+    if (input) {
+      input.value = term;
+    }
+    const directUrl = directIdentifierUrlForItem(item, term, mode);
+    if (directUrl) {
+      if (new URL(directUrl, location.origin).href === location.href) {
+        notify(`Modo ${label} activado. Ya estas en la ficha ${term}.`);
+        return;
+      }
+      location.href = directUrl;
+      notify(`Abriendo ficha por ${label}: ${term}`);
+      return;
+    }
+    const ok = await adapter.buscarProducto(term, { mode });
+    notify(ok ? `Buscando por ${label}: ${term}` : "No pude iniciar la busqueda.");
+  }
+
+  async function loadCurrentOrder() {
+    const payload = await getCurrentOrderFromLocal();
+    if (!payload) {
+      notify("No pude traer el pedido desde el asistente local.");
+      return;
+    }
+    if (!(await confirmProviderMismatch(payload, "el pedido activo del dashboard"))) {
+      notify("Pedido no cargado.");
+      return;
+    }
+    loadPayloadIntoPanel(payload, payload.panel_text || "");
+    notify(state.pedido.length ? `Pedido cargado: ${state.pedido.length} producto(s).` : "El pedido no trajo productos para este panel.");
+  }
+
+  function loadPayloadIntoPanel(payload, panelText = "") {
+    state.pedido = mapPayloadToPedido(payload);
+    state.indice = 0;
+    state.log = [];
+    state.auto = null;
+    saveState();
+    const input = document.querySelector(`#${PREFIX}-input`);
+    if (input) {
+      input.value = panelText || payload.panel_text || "";
+    }
+    refreshAssistantHealth();
+    setSearchDraft();
+  }
+
+  async function chooseOrderExcel() {
+    const input = document.querySelector(`#${PREFIX}-file`);
+    input?.click();
+  }
+
+  async function handleOrderExcelSelected(event) {
+    const file = event.target?.files?.[0];
+    event.target.value = "";
+    if (!file) {
+      return;
+    }
+    try {
+      setActivity("Excel", 1, 2, `Leyendo ${file.name}...`);
+      notify(`Leyendo ${file.name}...`);
+      const payload = await parseXlsxWithLocal(file);
+      if (!(await confirmProviderMismatch(payload, `el Excel ${file.name}`))) {
+        clearActivity();
+        notify("Excel no cargado.");
+        return;
+      }
+      loadPayloadIntoPanel(payload, payload.panel_text || "");
+      clearActivity();
+      notify(state.pedido.length ? `Excel cargado: ${state.pedido.length} producto(s).` : "El Excel no trajo productos para este panel.");
+    } catch (error) {
+      clearActivity();
+      notify(`No pude leer el Excel: ${error.message || error}`);
+    }
+  }
+
+  async function loadDuxCatalogForProvider() {
+    try {
+      setActivity("Dux", 1, 2, `Buscando productos Dux de ${provider.name}...`);
+      notify(`Buscando productos Dux de ${provider.name}...`);
+      const payload = await getDuxCatalogFromLocal();
+      const products = Array.isArray(payload?.productos) ? payload.productos : [];
+      const assigned = products
+        .filter(centralCatalogProductMatchesProvider)
+        .map(centralCatalogProductToOrderItem)
+        .filter((item) => item.producto);
+      if (!assigned.length) {
+        clearActivity();
+        notify(`No encontre productos Dux asignados a ${provider.name}.`);
+        return;
+      }
+      // Preserve confirmed matches from previous load so they survive catalog reload
+      const prevMatches = {};
+      if (Array.isArray(state.pedido)) {
+        for (const old of state.pedido) {
+          if (old.match_proveedor?.estado === "confirmado") {
+            prevMatches[old.producto] = { match_proveedor: old.match_proveedor, estado: old.estado };
+          }
+        }
+      }
+      for (const item of assigned) {
+        const prev = prevMatches[item.producto];
+        if (prev) {
+          item.match_proveedor = prev.match_proveedor;
+          item.estado = prev.estado;
+        }
+      }
+      state.pedido = assigned;
+      state.indice = 0;
+      state.log = [];
+      state.auto = null;
+      saveState();
+      setSearchDraft();
+      clearActivity();
+      notify(`Catalogo Dux cargado para matcheo: ${assigned.length} producto(s).`);
+    } catch (error) {
+      clearActivity();
+      notify(`No pude traer catalogo Dux: ${error.message || error}`);
+    }
+  }
+
+  async function prepareQuantity() {
+    const item = currentItem();
+    if (!item) {
+      notify("No hay producto pendiente.");
+      return;
+    }
+    const ok = await adapter.prepararCantidad(item.cantidad);
+    if (!ok) {
+      notify(`No pude preparar la cantidad: ${item.cantidad}`);
+      return;
+    }
+    notify(`Cantidad preparada: ${quantityNumber(item.cantidad) || item.cantidad}`);
+  }
+
+  async function addToCart() {
+    const item = currentItem();
+    if (!item) {
+      notify("No hay producto pendiente.");
+      return;
+    }
+    await prepareQuantity();
+    const ok = await adapter.agregarAlCarrito(item.cantidad);
+    if (!ok) {
+      notify("No pude agregar el producto al carrito.");
+      return;
+    }
+    item.estado = "cargado";
+    item.url_cargada = location.href;
+    logAction("agregar_al_carrito");
+    notify("Producto agregado o preparado en carrito.");
+  }
+
+  function move(offset) {
+    if (!state.pedido.length) {
+      return;
+    }
+    state.indice = Math.max(0, Math.min(state.pedido.length - 1, state.indice + offset));
+    saveState();
+  }
+
+  function markPending() {
+    const item = currentItem();
+    if (!item) {
+      return;
+    }
+    item.estado = "agotado_o_no_cargado";
+    item.url_revision = location.href;
+    state.indice = Math.min(state.indice + 1, Math.max(0, state.pedido.length - 1));
+    logAction("marcar_pendiente");
+    notify("Producto marcado como pendiente.");
+  }
+
+  function autoCandidates() {
+    return state.pedido
+      .map((item, index) => ({ item, index }))
+      .filter(({ item }) => {
+        const match = matchForItem(item);
+        const estado = normalizeText(`${item.estado || ""} ${match?.estado || ""}`);
+        return item.estado !== "cargado"
+          && match?.url
+          && (estado.includes("confirmad") || estado.includes("equivalencia_confirmada"));
+      });
+  }
+
+  async function startAutoLoad() {
+    const candidates = autoCandidates();
+    if (!candidates.length) {
+      notify("No hay productos con equivalencia para cargar automaticamente.");
+      return;
+    }
+    const blocked = pendingItems().filter(({ item }) => item.estado !== "cargado").length - candidates.length;
+    const ok = await confirmPanel(
+      "Iniciar carga automatica",
+      `Voy a cargar ${candidates.length} producto(s) confirmados.\nDejo para revisar ${Math.max(0, blocked)} producto(s).\n\nNo voy a comprar nada; solo dejo el carrito preparado.`,
+      "Empezar",
+      "Cancelar"
+    );
+    if (!ok) {
+      notify("Carga automatica cancelada.");
+      return;
+    }
+    state.auto = {
+      active: true,
+      queue: candidates.map(({ index }) => index),
+      position: 0,
+      startedAt: new Date().toISOString(),
+    };
+    saveState();
+    renderActivity();
+    notify(`Carga automatica iniciada: ${candidates.length} producto(s).`);
+    window.setTimeout(processAutoLoad, 100);
+  }
+
+  function stopAutoLoad() {
+    state.auto = null;
+    saveState();
+    clearActivity();
+    notify("Carga automatica detenida.");
+  }
+
+  async function processAutoLoad() {
+    const auto = state.auto;
+    if (!auto?.active) {
+      return;
+    }
+    const index = auto.queue?.[auto.position];
+    const item = state.pedido[index];
+    if (!item) {
+      state.auto = null;
+      saveState();
+      clearActivity();
+      notify("Carga automatica terminada.");
+      return;
+    }
+    state.indice = index;
+    saveState();
+    setActivity("Autocarga", Math.min((Number(auto.position || 0) + 1), Math.max(1, Number(auto.queue?.length || 0))), Math.max(1, Number(auto.queue?.length || 0)), `Autocarga ${Math.min((Number(auto.position || 0) + 1), Math.max(1, Number(auto.queue?.length || 0)))}/${Math.max(1, Number(auto.queue?.length || 0))}: intentando carga`);
+
+    const match = matchForItem(item);
+    const targetUrl = match?.url || "";
+    const navKey = `${STORAGE_PREFIX}:auto-navigating`;
+    const isConfirmedMatch = match?.estado === "confirmado" || Number(match?.confianza) >= 1;
+    if (targetUrl && (canOpenConfirmedUrlDirectly() || isConfirmedMatch) && !sameCleanUrl(location.href, targetUrl)) {
+      notify(`Abriendo ficha: ${item.producto}`);
+      sessionStorage.setItem(navKey, "1");
+      location.href = sameOriginUrl(targetUrl);
+      return;
+    }
+
+    if (!canOpenConfirmedUrlDirectly() && !(isConfirmedMatch && targetUrl)) {
+      const term = searchTermForItem(item);
+      if (term) {
+        if (auto.lastSearchPosition === auto.position) {
+          auto.searchRetries = (auto.searchRetries || 0) + 1;
+        } else {
+          auto.searchRetries = 0;
+          auto.lastSearchPosition = auto.position;
+        }
+        if (auto.searchRetries >= 2) {
+          item.estado = "pendiente";
+          item.motivo_pendiente = "No se encontro ficha automaticamente tras busqueda";
+          auto.position += 1;
+          auto.searchRetries = 0;
+          saveState();
+          notify(`Quedo pendiente (sin ficha): ${item.producto}`);
+          window.setTimeout(processAutoLoad, 500);
+          return;
+        }
+        notify(`Buscando ficha: ${item.producto}`);
+        sessionStorage.setItem(navKey, "1");
+        await adapter.buscarProducto(term);
+        return;
+      }
+    }
+
+    await adapter.prepararCantidad(item.cantidad);
+    const ok = await adapter.agregarAlCarrito(item.cantidad);
+    if (!ok) {
+      item.estado = "pendiente";
+      item.motivo_pendiente = "No se pudo cargar automaticamente";
+      auto.position += 1;
+      saveState();
+      notify(`Quedo pendiente: ${item.producto}`);
+      window.setTimeout(processAutoLoad, 500);
+      return;
+    }
+    item.estado = "cargado";
+    item.url_cargada = location.href;
+    logAction("carga_automatica");
+    auto.position += 1;
+    saveState();
+    notify(`Cargado: ${item.producto}`);
+    window.setTimeout(processAutoLoad, 700);
+  }
+
+  function openSuggestedProduct() {
+    const item = currentItem();
+    if (!item) {
+      notify("No hay producto pendiente.");
+      return;
+    }
+    const match = matchForItem(item);
+    if (match?.url) {
+      location.href = match.url;
+      return;
+    }
+  const first = state.ultimoResultadoBusqueda[0];
+  if (first?.url) {
+    location.href = first.url;
+    return;
+  }
+  if (cvNaturalOpenFirstVisibleDetail()) {
+    return;
+  }
+  notify("No encontre una ficha sugerida para abrir.");
+}
+
+  function openCart() {
+    const target = cartUrlForProvider();
+    if (!target) {
+      notify("No encontre una ruta de carrito para este proveedor.");
+      return;
+    }
+    location.href = target;
+  }
+
+  async function showPanelReport(title, message) {
+    return openPanelDialog({ title, message, confirm: false, acceptLabel: "Listo" });
+  }
+
+  function localCandidatesText(candidates) {
+    const list = Array.isArray(candidates) ? candidates : [];
+    if (!list.length) {
+      return "Sin candidatos locales.";
+    }
+    return list.slice(0, 6).map((candidate, index) => {
+      const name = candidate.nombre || candidate.producto_proveedor || candidate.product || "Producto";
+      const sku = candidate.sku || candidate.product_id || "";
+      const score = Number.isFinite(Number(candidate.confianza)) ? ` | confianza ${Math.round(Number(candidate.confianza) * 100)}%` : "";
+      return `${index + 1}. ${name}${sku ? ` | ${sku}` : ""}${score}`;
+    }).join("\n");
+  }
+
+  function applyAiSuggestionToItem(item, payload) {
+    const suggestion = payload?.ia?.suggestion || {};
+    const candidate = suggestion.candidate || payload?.candidatos_locales?.[0] || null;
+    const line = suggestion.resumen || suggestion.reason || (candidate ? `IA sugirio ${candidate.nombre || candidate.producto_proveedor || "un candidato"}.` : "IA no encontro candidato claro.");
+    if (candidate) {
+      item.match_proveedor = {
+        estado: "sugerido_ia",
+        confianza: Number(candidate.confianza || suggestion.score || 0),
+        requiere_revision: true,
+        busqueda_usable: candidate.busqueda_usable || candidate.sku || candidate.nombre || item.producto,
+        product_id: candidate.product_id || candidate.product_id_proveedor || "",
+        sku: candidate.sku || candidate.sku_proveedor || "",
+        nombre: candidate.nombre || candidate.producto_proveedor || "",
+        descripcion: candidate.descripcion || candidate.descripcion_proveedor || "",
+        url: candidate.url || candidate.url_proveedor || "",
+        precio: candidate.precio || candidate.precio_referencia || "",
+      };
+      item.motivo_pendiente = "sugerido por IA: falta confirmar equivalencia";
+    } else {
+      item.motivo_pendiente = "IA no encontro candidato claro";
+    }
+    return { candidate, line };
+  }
+
+  async function suggestCurrentWithAi() {
+    const item = currentItem();
+    if (!item) {
+      notify("No hay producto pendiente.");
+      return;
+    }
+    try {
+      notify("Consultando IA para sugerir equivalencia...");
+      const result = await chrome.runtime.sendMessage({ type: "BV_AI_SUGGEST_EQUIVALENCE", item });
+      if (!result?.ok) {
+        throw new Error(result?.payload?.error || result?.error || "No se pudo consultar IA.");
+      }
+      const payload = result.payload;
+      const ai = payload.ia || {};
+      const candidatesText = localCandidatesText(payload.candidatos_locales || []);
+      if (!ai.configured) {
+        await showPanelReport("IA sugerir", `IA no configurada todavia.\n\nMientras tanto, mejores candidatos locales:\n${candidatesText}`);
+        notify("IA no configurada. Mostre candidatos locales.");
+        return;
+      }
+      if (!ai.ok) {
+        await showPanelReport("IA sugerir", `La IA no pudo responder bien.\n${ai.error || "Sin detalle"}\n\nCandidatos locales:\n${candidatesText}`);
+        notify("La IA no pudo sugerir. Mostre candidatos locales.");
+        return;
+      }
+      const { candidate, line } = applyAiSuggestionToItem(item, payload);
+      saveState();
+      showPendingSummary();
+      await showPanelReport("IA sugerir", `${line}\n\nCandidatos locales:\n${candidatesText}\n\nNo se cargo nada. Abrir sugerido y confirmar equivalencia si Tati lo valida.`);
+      notify(candidate ? "IA sugirio un producto. Abrir sugerido para revisarlo." : "IA no encontro candidato claro.");
+    } catch (error) {
+      notify(`No pude consultar IA: ${error.message}`);
+    }
+  }
+
+  async function reviewPendingWithAi() {
+    if (!state.pedido.length) {
+      notify("Primero trae el pedido desde el asistente.");
+      return;
+    }
+    const pendientes = pendingItems();
+    if (!pendientes.length) {
+      notify("No quedan pendientes para revisar con IA.");
+      showPendingSummary();
+      return;
+    }
+    const ok = await confirmPanel(
+      "IA revisar pendientes",
+      `Voy a pedirle a la IA sugerencias para ${pendientes.length} pendiente(s).\n\nNo voy a cargar nada ni confirmar equivalencias. Solo dejo sugerencias para revisar.`,
+      "Revisar",
+      "Cancelar"
+    );
+    if (!ok) {
+      return;
+    }
+    const originalIndex = state.indice;
+    let suggested = 0;
+    let failed = 0;
+    for (let position = 0; position < pendientes.length; position += 1) {
+      const { item, index } = pendientes[position];
+      state.indice = index;
+      saveState();
+      setActivity("IA pendientes", position + 1, pendientes.length, `IA revisando ${position + 1}/${pendientes.length}: ${item.producto}`);
+      notify(`IA revisando ${position + 1}/${pendientes.length}: ${item.producto}`);
+      try {
+        const result = await chrome.runtime.sendMessage({ type: "BV_AI_SUGGEST_EQUIVALENCE", item });
+        if (!result?.ok) {
+          throw new Error(result?.payload?.error || result?.error || "No se pudo consultar IA.");
+        }
+        const payload = result.payload;
+        const ai = payload.ia || {};
+        if (!ai.configured) {
+          item.motivo_pendiente = "IA no configurada";
+          failed += 1;
+        } else if (!ai.ok) {
+          item.motivo_pendiente = `IA sin respuesta: ${ai.error || "sin detalle"}`;
+          failed += 1;
+        } else {
+          const { candidate } = applyAiSuggestionToItem(item, payload);
+          if (candidate) {
+            suggested += 1;
+          } else {
+            failed += 1;
+          }
+        }
+      } catch (error) {
+        item.motivo_pendiente = `IA error: ${error.message}`;
+        failed += 1;
+      }
+      saveState();
+      showPendingSummary();
+      await sleep(700);
+    }
+    clearActivity();
+    state.indice = Math.min(originalIndex, Math.max(0, state.pedido.length - 1));
+    saveState();
+    showPendingSummary();
+    notify(`IA termino pendientes. Sugeridos: ${suggested}. Sin candidato/error: ${failed}.`);
+  }
+
+  function formatMoney(value) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) {
+      return "";
+    }
+    return `$ ${number.toLocaleString("es-AR", { maximumFractionDigits: 2 })}`;
+  }
+
+  function auditCartText(payload) {
+    const hallazgos = payload?.hallazgos || [];
+    const observaciones = payload?.observaciones || [];
+    const aiSuggestion = payload?.ia?.suggestion || {};
+    const lines = [
+      "Auditoria de carrito",
+      `Productos revisados: ${payload?.auditados || 0}`,
+      `Hallazgos: ${hallazgos.length}`,
+      `Observaciones: ${observaciones.length}`,
+    ];
+
+    if (aiSuggestion.resumen) {
+      lines.push("", `IA: ${aiSuggestion.resumen}`);
+    }
+    const actions = Array.isArray(aiSuggestion.acciones) ? aiSuggestion.acciones : [];
+    if (actions.length) {
+      lines.push("", "Recomendaciones IA:");
+      actions.slice(0, 6).forEach((action, index) => {
+        lines.push(
+          `${index + 1}. ${action.producto || "Producto"}: ${action.recomendacion || "revisar"}${Number.isFinite(Number(action.ahorro_estimado)) ? ` | ahorro aprox ${formatMoney(action.ahorro_estimado)}` : ""}${action.riesgo ? ` | ${action.riesgo}` : ""}`
+        );
+      });
+    } else if (hallazgos.length) {
+      lines.push("", "Mejores alternativas calculadas:");
+      hallazgos.slice(0, 6).forEach((finding, index) => {
+        const best = finding.alternativas?.[0] || {};
+        lines.push(
+          `${index + 1}. ${finding.producto_buena_vida}: ${best.nombre || "alternativa"} (${formatMoney(best.costo_total)}) vs actual ${formatMoney(finding.actual?.costo_total)}`
+        );
+      });
+    } else if (observaciones.length) {
+      lines.push("", "Packs equivalentes sin ahorro claro:");
+      observaciones.slice(0, 6).forEach((finding, index) => {
+        const best = finding.alternativas?.[0] || {};
+        lines.push(
+          `${index + 1}. ${finding.producto_buena_vida}: ${best.nombre || "alternativa"} (${formatMoney(best.costo_total)}) cuesta igual que lo actual`
+        );
+      });
+    } else {
+      lines.push("", "No encontre una alternativa claramente mas barata con el catalogo actual.");
+    }
+    lines.push("", "No cambie el carrito. Tati decide si corrige algo.");
+    return lines.join("\n");
+  }
+
+  async function auditCartWithAi() {
+    if (!state.pedido.length) {
+      notify("Primero trae el pedido desde el asistente.");
+      return;
+    }
+    const cargados = state.pedido.filter((item) => item.estado === "cargado" && matchForItem(item)?.nombre);
+    if (!cargados.length) {
+      notify("Todavia no hay productos cargados con equivalencia para auditar.");
+      return;
+    }
+    try {
+      notify(`IA auditando carrito: ${cargados.length} producto(s)...`);
+      const result = await chrome.runtime.sendMessage({ type: "BV_AI_AUDIT_CART", items: state.pedido });
+      if (!result?.ok) {
+        throw new Error(result?.payload?.error || result?.error || "No se pudo auditar.");
+      }
+      const text = auditCartText(result.payload);
+      await showPanelReport("IA auditar carrito", text);
+      addLogEntry({
+        accion: "ia_audita_carrito",
+        estado: `${result.payload?.hallazgos?.length || 0} hallazgos`,
+      });
+      saveState();
+      notify(`Auditoria lista: ${result.payload?.hallazgos?.length || 0} hallazgo(s).`);
+    } catch (error) {
+      notify(`No pude auditar carrito: ${error.message}`);
+    }
+  }
+
+  function sameCleanUrl(left, right) {
+    try {
+      const normalize = (u) => {
+        const url = new URL(u, location.origin);
+        return `${url.protocol}//${url.hostname.replace(/^www\./, "")}${url.pathname}`.replace(/\/+$/, "");
+      };
+      const a = normalize(left);
+      const b = normalize(right);
+      // match.url may lack slug (/producto/990) while location has full slug (/producto/990/nombre...)
+      return a === b || a.startsWith(b + "/") || b.startsWith(a + "/");
+    } catch {
+      return left === right;
+    }
+  }
+
+  function sameOriginUrl(url) {
+    try {
+      const target = new URL(url, location.origin);
+      const curr = new URL(location.href);
+      const targetBase = target.hostname.replace(/^www\./, "");
+      const currBase = curr.hostname.replace(/^www\./, "");
+      if (targetBase === currBase) {
+        target.hostname = curr.hostname;
+      }
+      return target.toString();
+    } catch {
+      return url;
+    }
+  }
+
+  function setActivity(label, current, total, detail = "") {
+    runtime.activity = { label, current, total, detail };
+    renderActivity();
+  }
+
+  function clearActivity() {
+    runtime.activity = null;
+    renderActivity();
+  }
+
+  function renderActivity() {
+    const wrap = document.querySelector(`#${PREFIX}-activity`);
+    const fill = document.querySelector(`#${PREFIX}-activity-fill`);
+    const text = document.querySelector(`#${PREFIX}-activity-text`);
+    if (!wrap || !fill || !text) {
+      return;
+    }
+
+    const auto = state.auto?.active
+      ? {
+          label: "Autocarga",
+          current: Math.min((Number(state.auto.position || 0) + 1), Math.max(1, Number(state.auto.queue?.length || 0))),
+          total: Math.max(1, Number(state.auto.queue?.length || 0)),
+          detail: `Autocarga ${Math.min((Number(state.auto.position || 0) + 1), Math.max(1, Number(state.auto.queue?.length || 0)))}/${Math.max(1, Number(state.auto.queue?.length || 0))}: intentando carga`,
+        }
+      : null;
+
+    const source = runtime.activity || auto;
+    if (!source) {
+      wrap.dataset.visible = "false";
+      fill.style.width = "0%";
+      text.textContent = "";
+      return;
+    }
+
+    const total = Math.max(1, Number(source.total || 0));
+    const current = Math.max(0, Number(source.current || 0));
+    const percent = Math.max(4, Math.min(100, Math.round((current / total) * 100)));
+    wrap.dataset.visible = "true";
+    fill.style.width = `${percent}%`;
+    text.textContent = source.detail || `${source.label}: ${current}/${total}`;
+  }
+
+  function scheduleAutoLoad() {
+    if (!state.auto?.active) {
+      return;
+    }
+    const navKey = `${STORAGE_PREFIX}:auto-navigating`;
+    const wasNavigation = sessionStorage.getItem(navKey);
+    sessionStorage.removeItem(navKey);
+    if (!wasNavigation) {
+      state.auto = null;
+      saveState();
+      return;
+    }
+    window.setTimeout(processAutoLoad, 600);
+  }
+
+  function closePanelDialog(result) {
+    const dialog = document.querySelector(`#${PREFIX}-dialog`);
+    if (dialog) {
+      dialog.dataset.open = "false";
+    }
+    const resolver = runtime.dialogResolver;
+    runtime.dialogResolver = null;
+    if (resolver) {
+      resolver(result);
+    }
+  }
+
+  function openPanelDialog({ title, message, confirm = false, acceptLabel = "Aceptar", cancelLabel = "Cancelar" }) {
+    const dialog = document.querySelector(`#${PREFIX}-dialog`);
+    if (!dialog) {
+      return Promise.resolve(false);
+    }
+    const titleNode = dialog.querySelector("[data-role='title']");
+    const bodyNode = dialog.querySelector("[data-role='body']");
+    const acceptButton = dialog.querySelector("[data-role='accept']");
+    const cancelButton = dialog.querySelector("[data-role='cancel']");
+    if (!titleNode || !bodyNode || !acceptButton || !cancelButton) {
+      return Promise.resolve(false);
+    }
+    titleNode.textContent = title || "Buena Vida";
+    bodyNode.textContent = message || "";
+    acceptButton.textContent = acceptLabel;
+    cancelButton.textContent = cancelLabel;
+    cancelButton.style.display = confirm ? "" : "none";
+    dialog.dataset.open = "true";
+    return new Promise((resolve) => {
+      runtime.dialogResolver = resolve;
+    });
+  }
+
+  function confirmPanel(title, message, acceptLabel = "Aceptar", cancelLabel = "Cancelar") {
+    return openPanelDialog({ title, message, confirm: true, acceptLabel, cancelLabel });
+  }
+
+  function setSearchDraft(force = false) {
+    const input = document.querySelector(`#${PREFIX}-query`);
+    if (!input) {
+      return;
+    }
+    if (!force && input === document.activeElement) {
+      return;
+    }
+    const item = currentItem();
+    input.value = item ? searchTermForItem(item) : "";
+  }
+
+  function renderOperationLog() {
+    const box = document.querySelector(`#${PREFIX}-log`);
+    if (!box) {
+      return;
+    }
+    const recent = state.log.slice(-8).reverse();
+    if (!recent.length) {
+      box.innerHTML = '<span class="small">Sin movimientos todavia.</span>';
+      return;
+    }
+    box.innerHTML = recent
+      .map((entry) => {
+        const label = entry.producto_pedido || entry.producto || entry.accion || "Movimiento";
+        const detail = entry.motivo || entry.cantidad_cargada || entry.cantidad || entry.estado || "";
+        return `<div class="log-row"><strong>${escapeHtml(label)}</strong><span>${escapeHtml(entry.accion || "")}${detail ? ` - ${escapeHtml(detail)}` : ""}</span></div>`;
+      })
+      .join("");
+  }
+
+  function isOnActionablePage() {
+    if (typeof adapter.isOnActionablePage === "function") {
+      return Boolean(adapter.isOnActionablePage());
+    }
+    return Boolean(genericFindQuantityInput() && genericFindAddButton());
+  }
+
+  function updateRiskyActionButtons() {
+    const actionable = isOnActionablePage();
+    for (const selector of [`#${PREFIX}-prepare`, `#${PREFIX}-add`]) {
+      const button = document.querySelector(selector);
+      if (button) {
+        button.disabled = !actionable;
+      }
+    }
+    const confirmButton = document.querySelector(`#${PREFIX}-confirm`);
+    if (confirmButton) {
+      confirmButton.disabled = false;
+    }
+
+    const guard = document.querySelector(`#${PREFIX}-page-guard`);
+    if (!guard) {
+      return;
+    }
+    if (actionable) {
+      guard.textContent = "Ficha de producto detectada";
+      guard.dataset.ready = "true";
+      return;
+    }
+    if ((state.ultimoResultadoBusqueda || []).length === 1) {
+      guard.textContent = "Unico resultado detectado. Abrir sugerido para revisar";
+      guard.dataset.ready = "false";
+      return;
+    }
+    guard.textContent = "Abrir ficha exacta antes de cargar";
+    guard.dataset.ready = "false";
+  }
+
+  function renderPanelMode() {
+    const hasOrder = state.pedido.length > 0;
+    const actionable = isOnActionablePage();
+    setVisible(`${PREFIX}-search-wrap`, hasOrder);
+    setVisible(`${PREFIX}-order-tools`, hasOrder);
+    setVisible(`${PREFIX}-product-tools`, hasOrder);
+    setVisible(`${PREFIX}-review-wrap`, hasOrder);
+    setVisible(`${PREFIX}-support-wrap`, true);
+    setVisible(`${PREFIX}-stop-auto`, Boolean(state.auto?.active));
+    const productTools = document.querySelector(`#${PREFIX}-product-tools`);
+    if (productTools) {
+      productTools.dataset.ready = actionable ? "true" : "false";
+    }
+  }
+
+  function renderHealthSummary() {
+    const node = document.querySelector(`#${PREFIX}-meta`);
+    if (!node) {
+      return;
+    }
+    if (!runtime.health?.ok) {
+      node.textContent = "Asistente local sin respuesta.";
+      return;
+    }
+    const providerCatalogField = `catalogo_${provider.id}_productos`;
+    const providerEquivalenceField = `equivalencias_${provider.id}_confirmadas`;
+    const providerCatalog = Number(runtime.health[providerCatalogField] || state.ultimoCatalogo?.length || 0);
+    const centralCatalog = Number(runtime.health.catalogo_proveedor_productos || 0);
+    const providerEquivalences = Number(runtime.health[providerEquivalenceField] || 0);
+    const globalEquivalences = Number(runtime.health.equivalencias_confirmadas || 0);
+    node.textContent = `Dux BV: ${centralCatalog} | Cat. prov.: ${providerCatalog} | Equiv. prov.: ${providerEquivalences} | Global: ${globalEquivalences}`;
+  }
+
+  async function refreshAssistantHealth() {
+    runtime.health = await getHealthFromLocal();
+    await hydrateProviderEquivalenceCount();
+    renderHealthSummary();
+  }
+
+  async function hydrateProviderEquivalenceCount() {
+    if (!runtime.health?.ok || !provider.id) {
+      return;
+    }
+    const field = `equivalencias_${provider.id}_confirmadas`;
+    if (Number(runtime.health[field] || 0) > 0) {
+      return;
+    }
+    const providerQueries = [provider.id, provider.name, ...(provider.aliases || [])].filter(Boolean);
+    for (const providerQuery of providerQueries) {
+      const payload = await getFromLocal(`/api/equivalences?provider=${encodeURIComponent(providerQuery)}`);
+      const rows = Array.isArray(payload?.equivalencias) ? payload.equivalencias : [];
+      const confirmed = rows.filter((row) => {
+        const status = String(row?.estado || "").toLowerCase();
+        return status === "confirmado" || (row?.usable_directo && !row?.requiere_revision);
+      });
+      if (confirmed.length) {
+        runtime.health[field] = confirmed.length;
+        return;
+      }
+    }
+  }
+
+  function showPendingSummary() {
+    if (!state.pedido.length) {
+      notify("Primero trae el pedido desde el asistente.");
+      return;
+    }
+    const summary = document.querySelector(`#${PREFIX}-pending-list`);
+    if (!summary) {
+      return;
+    }
+    const pendientes = pendingItems();
+    const cargados = state.pedido.filter((item) => item.estado === "cargado").length;
+    summary.dataset.open = "true";
+    if (!pendientes.length) {
+      summary.innerHTML = `<strong>No quedan pendientes.</strong><br><span class="small">Cargados: ${cargados}/${state.pedido.length}</span>`;
+      notify("No quedan pendientes.");
+      return;
+    }
+    summary.innerHTML = `
+      <div class="pending-head">
+        <strong>Pendientes: ${pendientes.length}</strong>
+        <span class="small">Cargados: ${cargados}/${state.pedido.length}</span>
+      </div>
+      ${pendientes.map(({ item, index, motivo }) => `
+        <button class="pending-row" type="button" data-index="${index}">
+          <strong>${index + 1}. ${escapeHtml(item.producto)}</strong>
+          <span>${escapeHtml(item.cantidad || "sin cantidad")}</span>
+          <small>${escapeHtml(motivo)}</small>
+          <span class="pending-actions">
+            <span data-action="go" data-index="${index}">Ir</span>
+            <span data-action="search" data-index="${index}">Buscar otra</span>
+          </span>
+        </button>
+      `).join("")}
+    `;
+    summary.querySelectorAll(".pending-row").forEach((button) => {
+      button.addEventListener("click", () => goToPending(Number(button.dataset.index)));
+    });
+    summary.querySelectorAll("[data-action]").forEach((node) => {
+      node.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const index = Number(node.dataset.index);
+        if (node.dataset.action === "go") goToPending(index);
+        if (node.dataset.action === "search") choosePendingAlternative(index);
+      });
+    });
+    notify(`Pendientes: ${pendientes.length}. Cargados: ${cargados}/${state.pedido.length}.`);
+  }
+
+  async function exportLog() {
+    const payload = {
+      proveedor: provider.name,
+      motor: provider.engine,
+      pedido: state.pedido,
+      log: state.log,
+    };
+    await copyJsonToClipboard(payload, "Resultado copiado.");
+  }
+
+  function clearAssistant() {
+    state.pedido = [];
+    state.indice = 0;
+    state.log = [];
+    state.auto = null;
+    state.ultimoCatalogo = [];
+    state.ultimoResultadoBusqueda = [];
+    saveState();
+    const input = document.querySelector(`#${PREFIX}-input`);
+    if (input) {
+      input.value = "";
+    }
+    notify("Asistente limpiado.");
+  }
+
+  function setPanelVisible(visible) {
+    const panel = document.querySelector(`#${PANEL_ID}`);
+    localStorage.setItem(PANEL_VISIBLE_KEY, visible ? "true" : "false");
+    if (panel) {
+      panel.style.display = visible ? "block" : "none";
+    }
+  }
+
+  function togglePanelVisible() {
+    const panel = document.querySelector(`#${PANEL_ID}`);
+    const current = panel ? panel.style.display !== "none" : localStorage.getItem(PANEL_VISIBLE_KEY) !== "false";
+    setPanelVisible(!current);
+  }
+
+  function setupPanelToggleMessage() {
+    if (typeof chrome === "undefined" || !chrome.runtime?.onMessage) {
+      return;
+    }
+    chrome.runtime.onMessage.addListener((message) => {
+      if (message?.type === "BV_TOGGLE_PANEL") {
+        togglePanelVisible();
+      }
+      return false;
+    });
+  }
+
+  async function updateCatalog() {
+    try {
+      setActivity("Catalogo", 1, 3, "Buscando productos del catalogo...");
+      notify("Buscando productos del catalogo...");
+      const products = uniqueProducts(await adapter.extraerCatalogo());
+      if (!products.length) {
+        clearActivity();
+        notify("No encontre productos para guardar en catalogo.");
+        return;
+      }
+      setActivity("Catalogo", 2, 3, `Guardando ${products.length} producto(s)...`);
+      state.ultimoCatalogo = products;
+      saveState();
+      const payload = { provider: provider.id, productos: products };
+      const saved = await postToLocal("/api/catalog/save", payload);
+      if (saved) {
+        clearActivity();
+        notify(`Catalogo actualizado: ${saved.cantidad || products.length} productos.`);
+        logAction("actualizar_catalogo", { catalogo_guardado: products.length });
+        return;
+      }
+      downloadJson(`catalogo_${provider.id}_aprendido.json`, {
+        ok: true,
+        proveedor: provider.id.toUpperCase(),
+        cantidad: products.length,
+        actualizado_en: new Date().toISOString(),
+        productos: products,
+      });
+      await copyJsonToClipboard(payload, "No pude hablar con la app local. Deje el catalogo descargado y copiado.");
+      logAction("actualizar_catalogo_fallback", { catalogo_guardado: products.length });
+    } catch (error) {
+      notify(`No pude actualizar catalogo: ${error.message || error}`);
+    } finally {
+      clearActivity();
+    }
+  }
+
+  async function confirmEquivalence() {
+    try { console.warn(`[BV ${provider.id}] click Confirmar equiv. recibido`); } catch {}
+    const item = currentItem();
+    if (!item) {
+      notify("No hay producto pendiente.");
+      return;
+    }
+    const product = adapter.extraerProductoActual();
+    if (!product?.nombre && !product?.url) {
+      notify("No pude leer el producto actual para confirmar equivalencia.");
+      return;
+    }
+    const providerProductId = product.product_id || (provider.id === "cv_natural" ? cvNaturalProductIdFromUrl(product.url || location.href) : "");
+    const providerSku = provider.id === "cv_natural" && product.sku && product.sku === providerProductId ? "" : (product.sku || "");
+    const usableSearch = provider.id === "cv_natural"
+      ? (providerProductId || providerSku || product.nombre || item.producto)
+      : (providerSku || providerProductId || product.nombre || item.producto);
+    const payload = {
+      proveedor: provider.name.toUpperCase(),
+      codigo_buena_vida: item.codigo_buena_vida || "",
+      producto_buena_vida: item.producto || "",
+      sku_proveedor: providerSku,
+      product_id_proveedor: providerProductId,
+      producto_proveedor: product.nombre || "",
+      descripcion_proveedor: product.descripcion || "",
+      url_proveedor: product.url || location.href,
+      precio_referencia: product.precio || "",
+      busqueda_usable: usableSearch,
+      origen: "confirmado_desde_asistente_web",
+    };
+    const saved = await postToLocal("/api/equivalences/save", payload);
+    if (saved) {
+      item.estado = "equivalencia_confirmada";
+      item.match_proveedor = {
+        estado: "confirmado",
+        confianza: 1,
+        requiere_revision: false,
+        busqueda_usable: payload.busqueda_usable,
+        product_id: payload.product_id_proveedor,
+        sku: payload.sku_proveedor,
+        nombre: payload.producto_proveedor,
+        descripcion: payload.descripcion_proveedor,
+        url: payload.url_proveedor,
+        precio: payload.precio_referencia,
+      };
+      saveState();
+      logAction("confirmar_equivalencia", { producto_proveedor: payload.producto_proveedor });
+      notify("Equivalencia confirmada y guardada.");
+      return;
+    }
+    await copyJsonToClipboard(payload, "No pude guardar en la app local. Deje la equivalencia copiada.");
+  }
+
+  function notify(message) {
+    const status = document.querySelector(`#${PREFIX}-status`);
+    if (status) {
+      status.textContent = message;
+      status.style.transition = "background-color 0.35s ease";
+      status.style.padding = "6px 8px";
+      status.style.borderRadius = "6px";
+      status.style.fontWeight = "700";
+      status.style.backgroundColor = "#fff2a8";
+      status.style.color = "#1f2933";
+      window.clearTimeout(runtime.notifyFadeTimer);
+      runtime.notifyFadeTimer = window.setTimeout(() => {
+        status.style.backgroundColor = "transparent";
+        status.style.fontWeight = "400";
+        status.style.color = "#42524b";
+      }, 1800);
+    }
+    try { console.warn(`[BV ${provider.id}]`, message); } catch {}
+  }
+
+  function shouldAutoUpdateCatalog() {
+    return String(location.hash || "").includes("bv-auto=update-catalog");
+  }
+
+  function clearAutoUpdateCatalogFlag() {
+    if (!shouldAutoUpdateCatalog()) {
+      return;
+    }
+    const cleanUrl = `${location.pathname}${location.search}`;
+    history.replaceState(null, "", cleanUrl);
+  }
+
+  function scheduleAutoCatalogUpdate() {
+    if (!shouldAutoUpdateCatalog()) {
+      return;
+    }
+    clearAutoUpdateCatalogFlag();
+    window.setTimeout(async () => {
+      notify("Campana de catalogos iniciada desde el dashboard...");
+      await updateCatalog();
+    }, 1400);
+  }
+
+  function renderStatus() {
+    const progress = document.querySelector(`#${PREFIX}-progress`);
+    const currentBox = document.querySelector(`#${PREFIX}-current`);
+    if (!progress || !currentBox) {
+      return;
+    }
+    const current = currentItem();
+    const loaded = state.pedido.filter((item) => item.estado === "cargado").length;
+    const pending = pendingItems().length;
+    progress.textContent = state.pedido.length ? `${Math.min(state.indice + 1, state.pedido.length)} / ${state.pedido.length}` : "Sin pedido";
+    currentBox.innerHTML = current
+      ? `<strong>${escapeHtml(current.producto)}</strong><br><span>${escapeHtml(current.cantidad)}</span><br><small>${escapeHtml(current.estado)}</small><br><span class="small">Cargados: ${loaded} | Pendientes: ${pending}</span>`
+      : "Pega un pedido para empezar.";
+    renderPanelMode();
+    renderHealthSummary();
+  renderActivity();
+  updateRiskyActionButtons();
+  updateSearchModeButtons();
+  setSearchDraft();
+  renderOperationLog();
+  ensureCurrentMatchHydrated();
+}
+
+  function buildPanel() {
+    if (document.querySelector(`#${PANEL_ID}`)) {
+      return;
+    }
+
+    const panel = document.createElement("section");
+    panel.id = PANEL_ID;
+    panel.innerHTML = `
+      <style>
+        #${PANEL_ID},#${PANEL_ID} *{box-sizing:border-box!important;font-family:Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+        #${PANEL_ID}{position:fixed!important;right:18px!important;bottom:18px!important;z-index:2147483647!important;width:342px!important;max-width:342px!important;max-height:82vh!important;overflow:auto!important;background:#fff!important;color:#1f2933!important;border:1px solid #c9d6c5!important;box-shadow:0 18px 44px rgba(0,0,0,.18)!important;border-radius:8px!important;font:13px/1.4 Arial,sans-serif!important}
+        #${PANEL_ID} header{display:flex!important;justify-content:space-between!important;align-items:center!important;padding:10px 12px!important;background:${provider.themeColor}!important;color:#fff!important;font-weight:700!important}
+        #${PANEL_ID} main{padding:12px!important}
+        #${PANEL_ID} .subtitle{font-size:11px!important;text-transform:uppercase!important;letter-spacing:.04em!important;opacity:.85!important}
+        #${PANEL_ID} .small{font-size:12px!important;color:#53635a!important}
+        #${PANEL_ID} textarea{width:100%!important;min-height:84px!important;box-sizing:border-box!important;resize:vertical!important;border:1px solid #cdd5cb!important;border-radius:6px!important;padding:8px!important;font:12px/1.35 Consolas,monospace!important;color:#1f2933!important;background:#fff!important}
+        #${PANEL_ID} input{width:100%!important;min-height:38px!important;border:1px solid #cdd5cb!important;border-radius:6px!important;padding:8px!important;font:12px/1.35 Arial,sans-serif!important;color:#1f2933!important;background:#fff!important}
+        #${PANEL_ID} button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;width:100%!important;border:0!important;border-radius:6px!important;padding:7px 8px!important;background:${provider.themeColor}!important;color:#fff!important;cursor:pointer!important;font-weight:700!important;font-size:12px!important;line-height:1.2!important;text-align:center!important;white-space:normal!important}
+        #${PANEL_ID} button.secondary{background:#eef3ec!important;color:#334433!important}
+        #${PANEL_ID} button.secondary[data-active='true']{background:${provider.themeColor}!important;color:#fff!important}
+        #${PANEL_ID} button.warning{background:#b7791f!important;color:#fff!important}
+        #${PANEL_ID} .grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;margin-top:8px!important}
+        #${PANEL_ID} .compact-grid{margin-top:6px!important}
+        #${PANEL_ID} .mode-grid{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:5px!important;margin-top:5px!important}
+        #${PANEL_ID} .mode-grid button{min-height:28px!important;padding:4px 5px!important;font-size:11px!important;border-radius:5px!important}
+        #${PANEL_ID} .top-gap{margin-top:8px!important}
+        #${PREFIX}-meta{margin-top:8px!important}
+        #${PREFIX}-activity[data-visible='false'],#${PREFIX}-search-wrap[data-visible='false'],#${PREFIX}-order-tools[data-visible='false'],#${PREFIX}-product-tools[data-visible='false'],#${PREFIX}-review-wrap[data-visible='false'],#${PREFIX}-support-wrap[data-visible='false'],#${PREFIX}-stop-auto[data-visible='false']{display:none!important}
+        #${PREFIX}-activity{margin-top:8px!important}
+        #${PANEL_ID} .activity-bar{height:8px!important;border-radius:999px!important;background:#dfe8dc!important;overflow:hidden!important}
+        #${PANEL_ID} .activity-bar span{display:block!important;height:100%!important;width:0!important;background:${provider.themeColor}!important}
+        #${PREFIX}-current{border:1px solid #e2e8df!important;border-radius:6px!important;padding:8px!important;margin:8px 0!important;background:#f8faf7!important;color:#1f2933!important}
+        #${PREFIX}-page-guard{margin-top:8px!important;padding:8px!important;border-radius:6px!important;background:#f6efe0!important;color:#7a5b1f!important}
+        #${PREFIX}-page-guard[data-ready='true']{background:#e8f4e7!important;color:#35613a!important}
+        #${PREFIX}-status{margin-top:8px!important;color:#42524b!important;font-size:12px!important}
+        #${PREFIX}-pending-list{display:none!important;margin-top:8px!important;border:1px solid #d8e1d5!important;border-radius:6px!important;background:#f8faf7!important;padding:8px!important}
+        #${PREFIX}-pending-list[data-open='true']{display:block!important}
+        #${PANEL_ID} .pending-head{display:flex!important;justify-content:space-between!important;gap:8px!important;align-items:center!important;margin-bottom:8px!important}
+        #${PANEL_ID} .pending-row{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;background:#fff!important;color:#243229!important;border:1px solid #d8e1d5!important;margin-top:6px!important}
+        #${PANEL_ID} .pending-actions{display:flex!important;gap:10px!important;margin-top:6px!important;font-size:12px!important;font-weight:700!important}
+        #${PANEL_ID} .pending-actions span{cursor:pointer!important;text-decoration:underline!important}
+        #${PANEL_ID} details{margin-top:8px!important}
+        #${PANEL_ID} details summary{cursor:pointer!important;font-weight:700!important;color:#1f2933!important}
+        #${PREFIX}-log{margin-top:8px!important;display:grid!important;gap:6px!important}
+        #${PANEL_ID} .log-row{display:flex!important;flex-direction:column!important;gap:2px!important;padding:7px 8px!important;border:1px solid #d8e1d5!important;border-radius:6px!important;background:#f8faf7!important}
+        #${PREFIX}-dialog{display:none!important;position:fixed!important;inset:0!important;background:rgba(15,23,18,.35)!important;align-items:center!important;justify-content:center!important;padding:18px!important;z-index:2147483647!important}
+        #${PREFIX}-dialog[data-open='true']{display:flex!important}
+        #${PANEL_ID} .dialog-card{width:min(320px,100%)!important;background:#fff!important;border-radius:8px!important;box-shadow:0 20px 50px rgba(0,0,0,.22)!important;padding:14px!important;color:#1f2933!important}
+        #${PANEL_ID} .dialog-body{white-space:pre-wrap!important;margin:8px 0 12px!important;font-size:12px!important;line-height:1.45!important}
+        #${PANEL_ID} .dialog-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+      </style>
+      <header>
+        <div>
+          <div>Buena Vida - ${provider.name}</div>
+          <div class="subtitle">Modo ${provider.engine}</div>
+        </div>
+        <span id="${PREFIX}-progress">Sin pedido</span>
+      </header>
+      <main>
+        <button id="${PREFIX}-load-current" style="width:100%">Traer pedido desde asistente</button>
+        <div class="grid compact-grid">
+          <button id="${PREFIX}-choose-excel" class="secondary">Elegir Excel</button>
+          <button id="${PREFIX}-load-dux-provider" class="secondary">Dux proveedor</button>
+        </div>
+        <input id="${PREFIX}-file" type="file" accept=".xlsx,.xls" style="display:none!important">
+        <div id="${PREFIX}-meta" class="small"></div>
+        <div id="${PREFIX}-activity" data-visible="false">
+          <div class="activity-bar"><span id="${PREFIX}-activity-fill"></span></div>
+          <div id="${PREFIX}-activity-text" class="small"></div>
+        </div>
+        <div id="${PREFIX}-current"></div>
+        <div id="${PREFIX}-search-wrap" data-visible="false">
+          <label class="small" for="${PREFIX}-query">Buscar como</label>
+          <input id="${PREFIX}-query" type="text" placeholder="Texto de busqueda">
+          <div class="mode-grid">
+            <button id="${PREFIX}-search-name" class="secondary">Nombre</button>
+            <button id="${PREFIX}-search-sku" class="secondary">SKU</button>
+            <button id="${PREFIX}-search-id" class="secondary">ID</button>
+          </div>
+          <div class="grid compact-grid">
+            <button id="${PREFIX}-search">Buscar producto</button>
+            <button id="${PREFIX}-open-match" class="secondary">Abrir sugerido</button>
+          </div>
+        </div>
+        <div id="${PREFIX}-page-guard" class="small" data-ready="false"></div>
+        <section id="${PREFIX}-order-tools" data-visible="false">
+          <div class="grid">
+            <button id="${PREFIX}-save" class="secondary" style="grid-column:1/-1">Guardar pedido pegado</button>
+            <button id="${PREFIX}-auto" style="grid-column:1/-1">Pedido automatico</button>
+            <button id="${PREFIX}-pending-summary" class="secondary" style="grid-column:1/-1">Lista de pendientes</button>
+            <button id="${PREFIX}-prev" class="secondary">Anterior</button>
+            <button id="${PREFIX}-next" class="secondary">Siguiente</button>
+          </div>
+        </section>
+        <section id="${PREFIX}-product-tools" data-visible="false" data-ready="false">
+          <div class="grid">
+            <button id="${PREFIX}-prepare" class="secondary">Preparar cantidad</button>
+            <button id="${PREFIX}-add">Agregar carrito</button>
+            <button id="${PREFIX}-confirm" class="secondary">Confirmar equiv.</button>
+            <button id="${PREFIX}-pending" class="warning">Marcar pendiente</button>
+          </div>
+        </section>
+        <section id="${PREFIX}-review-wrap" data-visible="false">
+          <details>
+            <summary>IA y revision</summary>
+            <div class="grid top-gap">
+              <button id="${PREFIX}-ai-suggest" class="secondary" style="grid-column:1/-1">IA sugerir</button>
+              <button id="${PREFIX}-ai-review" class="secondary" style="grid-column:1/-1">IA revisar pendientes</button>
+              <button id="${PREFIX}-ai-audit-cart" class="secondary" style="grid-column:1/-1">IA auditar carrito</button>
+            </div>
+          </details>
+        </section>
+        <section id="${PREFIX}-support-wrap" data-visible="true">
+          <details>
+            <summary>Soporte</summary>
+            <div class="grid top-gap">
+              <button id="${PREFIX}-catalog" class="secondary" style="grid-column:1/-1">Actualizar catalogo</button>
+              <button id="${PREFIX}-cart" class="secondary" style="grid-column:1/-1">Ver carrito</button>
+              <button id="${PREFIX}-stop-auto" class="secondary" style="grid-column:1/-1" data-visible="false">Detener autocarga</button>
+              <button id="${PREFIX}-export" class="secondary" style="grid-column:1/-1">Copiar resultado</button>
+            </div>
+            <textarea id="${PREFIX}-input" placeholder="Producto | Cantidad o pega JSON del pedido" style="margin-top:8px"></textarea>
+            <button id="${PREFIX}-clear" class="secondary" style="width:100%;margin-top:8px;">Borrar asistente</button>
+          </details>
+        </section>
+        <div id="${PREFIX}-pending-list" data-open="false"></div>
+        <details id="${PREFIX}-log-wrap">
+          <summary>Movimientos</summary>
+          <div id="${PREFIX}-log"></div>
+        </details>
+        <div id="${PREFIX}-status"></div>
+        <div id="${PREFIX}-dialog" data-open="false">
+          <div class="dialog-card">
+            <strong data-role="title">Buena Vida</strong>
+            <div class="dialog-body" data-role="body"></div>
+            <div class="dialog-actions">
+              <button type="button" class="secondary" data-role="cancel">Cancelar</button>
+              <button type="button" data-role="accept">Aceptar</button>
+            </div>
+          </div>
+        </div>
+      </main>`;
+
+    document.body.appendChild(panel);
+
+    document.querySelector(`#${PREFIX}-save`).addEventListener("click", () => {
+      const input = document.querySelector(`#${PREFIX}-input`);
+      state.pedido = parsePedido(input.value);
+      state.indice = 0;
+      state.log = [];
+      saveState();
+      setSearchDraft();
+      notify(state.pedido.length ? "Pedido guardado." : "No encontre productos para guardar.");
+    });
+    document.querySelector(`#${PREFIX}-load-current`).addEventListener("click", loadCurrentOrder);
+    document.querySelector(`#${PREFIX}-choose-excel`).addEventListener("click", chooseOrderExcel);
+    document.querySelector(`#${PREFIX}-file`).addEventListener("change", handleOrderExcelSelected);
+    document.querySelector(`#${PREFIX}-load-dux-provider`).addEventListener("click", loadDuxCatalogForProvider);
+    document.querySelector(`#${PREFIX}-auto`).addEventListener("click", startAutoLoad);
+    document.querySelector(`#${PREFIX}-stop-auto`).addEventListener("click", stopAutoLoad);
+    document.querySelector(`#${PREFIX}-search`).addEventListener("click", searchCurrentItem);
+    document.querySelector(`#${PREFIX}-search-name`).addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      searchCurrentItemBy("name").catch((error) => notify(`Error buscando por nombre: ${error?.message || error}`));
+    });
+    document.querySelector(`#${PREFIX}-search-sku`).addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      searchCurrentItemBy("sku").catch((error) => notify(`Error buscando por SKU: ${error?.message || error}`));
+    });
+    document.querySelector(`#${PREFIX}-search-id`).addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      searchCurrentItemBy("id").catch((error) => notify(`Error buscando por ID: ${error?.message || error}`));
+    });
+    document.querySelector(`#${PREFIX}-open-match`).addEventListener("click", openSuggestedProduct);
+    document.querySelector(`#${PREFIX}-pending-summary`).addEventListener("click", showPendingSummary);
+    document.querySelector(`#${PREFIX}-prepare`).addEventListener("click", prepareQuantity);
+    document.querySelector(`#${PREFIX}-add`).addEventListener("click", addToCart);
+    document.querySelector(`#${PREFIX}-catalog`).addEventListener("click", updateCatalog);
+    document.querySelector(`#${PREFIX}-cart`).addEventListener("click", openCart);
+    document.querySelector(`#${PREFIX}-confirm`).addEventListener("click", confirmEquivalence);
+    document.querySelector(`#${PREFIX}-prev`).addEventListener("click", () => move(-1));
+    document.querySelector(`#${PREFIX}-next`).addEventListener("click", () => move(1));
+    document.querySelector(`#${PREFIX}-pending`).addEventListener("click", markPending);
+    document.querySelector(`#${PREFIX}-export`).addEventListener("click", exportLog);
+    document.querySelector(`#${PREFIX}-ai-suggest`).addEventListener("click", suggestCurrentWithAi);
+    document.querySelector(`#${PREFIX}-ai-review`).addEventListener("click", reviewPendingWithAi);
+    document.querySelector(`#${PREFIX}-ai-audit-cart`).addEventListener("click", auditCartWithAi);
+    document.querySelector(`#${PREFIX}-clear`).addEventListener("click", clearAssistant);
+    document.querySelector(`#${PREFIX}-dialog [data-role='accept']`).addEventListener("click", () => closePanelDialog(true));
+    document.querySelector(`#${PREFIX}-dialog [data-role='cancel']`).addEventListener("click", () => closePanelDialog(false));
+    document.querySelector(`#${PREFIX}-dialog`).addEventListener("click", (event) => {
+      if (event.target?.id === `${PREFIX}-dialog`) {
+        closePanelDialog(false);
+      }
+    });
+    refreshAssistantHealth();
+    if (localStorage.getItem(PANEL_VISIBLE_KEY) === "false") {
+      panel.style.display = "none";
+    }
+    updateSearchModeButtons();
+    renderStatus();
+    runPendingCvNaturalVisibleSearch();
+    scheduleAutoCatalogUpdate();
+    scheduleAutoLoad();
+  }
+
+  setupPanelToggleMessage();
+  buildPanel();
+})();
+

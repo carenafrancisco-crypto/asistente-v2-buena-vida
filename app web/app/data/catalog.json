@@ -1,0 +1,87 @@
+[
+  {
+    "sku": "1001",
+    "name": "Harina integral 1kg",
+    "supplier_main": "Proveedor Norte",
+    "supplier_secondary": "Proveedor Centro",
+    "ideal_stock": {
+      "san-jorge": 12,
+      "el-trebol": 10
+    },
+    "stock_real": {
+      "san-jorge": 2,
+      "el-trebol": 4
+    },
+    "unit_cost": 2850,
+    "urgent_extra": true,
+    "status": "activo"
+  },
+  {
+    "sku": "1002",
+    "name": "Granola clasica 500g",
+    "supplier_main": "Proveedor Centro",
+    "supplier_secondary": "",
+    "ideal_stock": {
+      "san-jorge": 8,
+      "el-trebol": 6
+    },
+    "stock_real": {
+      "san-jorge": 1,
+      "el-trebol": 2
+    },
+    "unit_cost": 3200,
+    "urgent_extra": true,
+    "status": "activo"
+  },
+  {
+    "sku": "1003",
+    "name": "Mix semillas 250g",
+    "supplier_main": "",
+    "supplier_secondary": "",
+    "ideal_stock": {
+      "san-jorge": 0,
+      "el-trebol": 0
+    },
+    "stock_real": {
+      "san-jorge": 3,
+      "el-trebol": 1
+    },
+    "unit_cost": 4100,
+    "urgent_extra": false,
+    "status": "incompleto"
+  },
+  {
+    "sku": "1027",
+    "name": "Avena instantanea 400g",
+    "supplier_main": "Proveedor Fantasma",
+    "supplier_secondary": "",
+    "ideal_stock": {
+      "san-jorge": 7,
+      "el-trebol": 0
+    },
+    "stock_real": {
+      "san-jorge": 1,
+      "el-trebol": 0
+    },
+    "unit_cost": 2100,
+    "urgent_extra": false,
+    "status": "incompleto"
+  },
+  {
+    "sku": "1098",
+    "name": "Aceite de coco 360ml",
+    "supplier_main": "Proveedor Norte",
+    "supplier_secondary": "",
+    "ideal_stock": {
+      "san-jorge": 5,
+      "el-trebol": 0
+    },
+    "stock_real": {
+      "san-jorge": 5,
+      "el-trebol": 0
+    },
+    "unit_cost": 5500,
+    "urgent_extra": false,
+    "status": "incompleto"
+  }
+]

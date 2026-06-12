@@ -1,0 +1,2123 @@
+﻿from __future__ import annotations
+
+import argparse
+import copy
+import json
+import math
+import mimetypes
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import unicodedata
+import urllib.error
+import urllib.request
+import webbrowser
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+from catalog_store import (
+    catalog_path_for_provider as catalog_path_for_provider_from_store,
+    catalog_product_key as catalog_product_key_from_store,
+    load_catalog_payload as load_catalog_payload_from_store,
+)
+from dashboard_state import (
+    active_order_payload as active_order_payload_from_state,
+    dashboard_snapshot as dashboard_snapshot_from_state,
+    default_dashboard_session as default_dashboard_session_from_state,
+    load_dashboard_session as load_dashboard_session_from_state,
+    order_record_from_payload as order_record_from_payload_from_state,
+    save_dashboard_session as save_dashboard_session_from_state,
+)
+from provider_registry import (
+    default_providers_config as default_providers_config_from_registry,
+    load_providers_config as load_providers_config_from_registry,
+    provider_contract_config as provider_contract_config_from_registry,
+    provider_for_supplier as provider_for_supplier_from_registry,
+    provider_slug,
+)
+from matcher_store import (
+    build_matcher_state as build_matcher_state_from_store,
+    build_global_match_catalog as build_global_match_catalog_from_store,
+    equivalence_detail_rows as equivalence_detail_rows_from_store,
+    load_matcher_state as load_matcher_state_from_store,
+    matcher_summary as matcher_summary_from_store,
+    matcher_summary_for_order as matcher_summary_for_order_from_store,
+    refresh_matcher as refresh_matcher_from_store,
+    save_confirmed_equivalence as save_confirmed_equivalence_from_store,
+    upsert_equivalence_record as upsert_equivalence_record_from_store,
+)
+
+
+ROOT = Path(__file__).resolve().parents[1]
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+SCRIPTS_DIR = ROOT / "scripts"
+PROVIDERS_CONFIG_PATH = ROOT / "datos" / "proveedores_config.json"
+CURRENT_ORDER_PATH = ROOT / "datos" / "pedido_actual_asistente.json"
+CURRENT_SESSION_PATH = ROOT / "datos" / "sesion_dashboard_asistente.json"
+CENTRAL_CATALOG_PATH = ROOT / "datos" / "catalogo_buena_vida.json"
+SERVER_RUNTIME_PATH = ROOT / "datos" / "server_runtime.json"
+CATALOG_REFRESH_STATE_PATH = ROOT / "datos" / "estado_actualizacion_catalogos.json"
+PEPINO_CATALOG_PATH = ROOT / "datos" / "catalogo_pepino_aprendido.json"
+EQUIVALENCES_DB_PATH = ROOT / "datos" / "equivalencias_proveedores.json"
+PEPINO_EQUIVALENCES_PATH = ROOT / "datos" / "equivalencias_pepino_sugeridas.json"
+CURRENT_PAYLOAD: dict | None = None
+CURRENT_SESSION: dict | None = None
+STATE_LOCK = threading.RLock()
+CATALOG_LOCK = threading.RLock()
+EQUIVALENCES_LOCK = threading.RLock()
+PROVIDERS_LOCK = threading.RLock()
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from importar_catalogo_dux import import_items as import_dux_items, normalize_item as normalize_dux_item  # noqa: E402
+from leer_pedido_excel import order_to_panel_text, parse_order  # noqa: E402
+
+
+def load_local_env() -> None:
+    for env_path in (ROOT / ".env", ROOT.parent / ".env"):
+        if not env_path.exists():
+            continue
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+
+
+load_local_env()
+
+
+def config_value(name: str, default: str = "") -> str:
+    return os.environ.get(name, default).strip()
+
+
+def write_json_atomic(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp_path = path.with_suffix(path.suffix + ".tmp")
+    temp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    last_error: Exception | None = None
+    for attempt in range(6):
+        try:
+            temp_path.replace(path)
+            return
+        except PermissionError as exc:
+            last_error = exc
+            time.sleep(0.15 * (attempt + 1))
+    try:
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        try:
+            temp_path.unlink(missing_ok=True)
+        except Exception:
+            pass
+        return
+    except Exception:
+        if last_error is not None:
+            raise last_error
+        raise
+
+
+def save_server_runtime(port: int, host: str = "127.0.0.1") -> None:
+    write_json_atomic(
+        SERVER_RUNTIME_PATH,
+        {
+            "ok": True,
+            "host": host,
+            "port": port,
+            "base_url": f"http://{host}:{port}",
+            "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        },
+    )
+
+
+def default_providers_config() -> dict:
+    return default_providers_config_from_registry()
+
+
+def load_providers_config() -> dict:
+    with PROVIDERS_LOCK:
+        return load_providers_config_from_registry(PROVIDERS_CONFIG_PATH)
+
+
+def provider_for_supplier(supplier_name: str) -> dict:
+    return provider_for_supplier_from_registry(supplier_name, load_providers_config())
+
+
+def provider_contract_config(provider: dict) -> dict:
+    return provider_contract_config_from_registry(provider)
+
+
+def upgrade_contract_provider(payload: dict) -> dict:
+    payload_copy = copy.deepcopy(payload)
+    contract = payload_copy.get("contract")
+    if not isinstance(contract, dict):
+        return payload_copy
+    provider_block = contract.get("proveedor")
+    if not isinstance(provider_block, dict):
+        return payload_copy
+    supplier_name = str(provider_block.get("nombre_pedido") or provider_block.get("nombre") or "").strip()
+    if not supplier_name:
+        return payload_copy
+    provider = provider_for_supplier(supplier_name)
+    upgraded = {
+        **provider_contract_config(provider),
+        "nombre_pedido": supplier_name,
+    }
+    provider_block.update({key: value for key, value in upgraded.items() if value not in ("", [], None)})
+    contract["proveedor"] = provider_block
+    return payload_copy
+
+
+def build_contract(order: dict, source_name: str) -> dict:
+    supplier_name = str(order.get("proveedor") or "").strip()
+    provider = provider_for_supplier(supplier_name)
+    provider_config = provider_contract_config(provider)
+    provider_id = str(provider_config.get("id") or provider_config.get("adaptador") or "")
+
+    equivalence_lookup = load_equivalence_lookup(provider_id)
+    items = []
+    for index, item in enumerate(order.get("productos", []), start=1):
+        quantity = item.get("cantidad_a_pedir", {})
+        quantity_text = quantity.get("texto", "") if isinstance(quantity, dict) else str(quantity)
+        quantity_value = quantity.get("numero") if isinstance(quantity, dict) else None
+        quantity_unit = quantity.get("unidad", "") if isinstance(quantity, dict) else ""
+
+        product_name = item.get("producto", "")
+        internal_code = str(item.get("codigo") or item.get("sku_interno") or "").strip()
+        contract_item = {
+            "linea_id": str(index),
+            "sku_interno": internal_code,
+            "producto_interno": product_name,
+            "cantidad": {
+                "valor": quantity_value,
+                "unidad": quantity_unit,
+                "texto": quantity_text,
+            },
+            "stock_real": item.get("stock_real", ""),
+            "observaciones": item.get("observaciones", ""),
+        }
+        match = find_equivalence(product_name, equivalence_lookup, internal_code)
+        if match:
+            contract_item["match_proveedor"] = match
+        items.append(contract_item)
+
+    return {
+        "schema_version": "pedido_para_carga.v1",
+        "origen": {
+            "sistema": "app_local_excel",
+            "archivo": source_name,
+        },
+        "pedido": {
+            "id": source_name,
+            "tipo": "actual",
+            "sucursal": "",
+            "fecha_generacion": order.get("fecha", ""),
+        },
+        "proveedor": {
+            **provider_config,
+            "nombre_pedido": supplier_name,
+        },
+        "items": items,
+    }
+
+
+def build_provider_match_queue(provider_name: str) -> dict:
+    provider_name = str(provider_name or "").strip()
+    if not provider_name:
+        raise ValueError("Falta proveedor.")
+
+    provider = provider_for_supplier(provider_name)
+    provider_config = provider_contract_config(provider)
+    provider_id = str(provider_config.get("id") or provider_config.get("adaptador") or provider_slug(provider_name) or "").strip()
+
+    rows = equivalence_detail_rows_from_store(ROOT, provider_name, "", "")
+    if not rows and provider_id and provider_id != provider_name:
+        rows = equivalence_detail_rows_from_store(ROOT, provider_id, "", "")
+
+    queue_rows = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("estado") or "").strip().lower() == "descartado":
+            continue
+        if not any(
+            str(row.get(field) or "").strip()
+            for field in (
+                "codigo_buena_vida",
+                "producto_buena_vida",
+                "producto_proveedor",
+                "sku_proveedor",
+                "product_id_proveedor",
+                "busqueda_usable",
+            )
+        ):
+            continue
+        queue_rows.append(row)
+
+    if not queue_rows:
+        raise ValueError(f"No encontré equivalencias para {provider_name}.")
+
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+    source_name = f"cola-proveedor-{provider_slug(provider_name) or provider_id or 'proveedor'}-{timestamp}"
+
+    order = {
+        "proveedor": provider_name,
+        "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "contacto": "",
+        "productos": [],
+    }
+    for row in queue_rows:
+        search_term = str(
+            row.get("busqueda_usable")
+            or row.get("producto_proveedor")
+            or row.get("producto_buena_vida")
+            or ""
+        ).strip()
+        notes = [
+            f"Match {str(row.get('estado') or '').strip() or 'pendiente'}",
+            f"Confianza {row.get('confianza', 0)}",
+        ]
+        if search_term:
+            notes.insert(0, f"Busqueda sugerida: {search_term}")
+        if row.get("url_proveedor"):
+            notes.append("URL guardada en el matcheador")
+
+        order["productos"].append(
+            {
+                "codigo": str(row.get("codigo_buena_vida") or "").strip(),
+                "sku_interno": str(row.get("codigo_buena_vida") or "").strip(),
+                "producto": str(row.get("producto_buena_vida") or "").strip(),
+                "cantidad_a_pedir": {"valor": 1, "unidad": "u", "texto": "1"},
+                "stock_real": "",
+                "observaciones": " | ".join(part for part in notes if part),
+            }
+        )
+
+    contract = build_contract(order, source_name=source_name)
+    contract["origen"]["sistema"] = "matcheador"
+    contract["origen"]["archivo"] = source_name
+    contract["pedido"]["tipo"] = "cola_proveedor"
+    contract["pedido"]["id"] = source_name
+
+    response = {
+        "ok": True,
+        "order": order,
+        "contract": contract,
+        "panel_text": order_to_panel_text(order),
+        "summary": {
+            "proveedor": provider_name,
+            "fecha": order.get("fecha", ""),
+            "contacto": "",
+            "productos": len(order.get("productos", [])),
+            "adaptador": contract["proveedor"]["adaptador"],
+            "modalidad": contract["proveedor"]["modalidad"],
+            "tipo": "cola_proveedor",
+        },
+    }
+    return enrich_payload_with_matches(response)
+
+
+def default_dashboard_session() -> dict:
+    return default_dashboard_session_from_state()
+
+
+def order_record_from_payload(payload: dict) -> dict:
+    return order_record_from_payload_from_state(payload)
+
+
+def load_dashboard_session() -> dict:
+    global CURRENT_SESSION
+    with STATE_LOCK:
+        if CURRENT_SESSION is None:
+            CURRENT_SESSION = load_dashboard_session_from_state(CURRENT_SESSION_PATH, CURRENT_ORDER_PATH)
+        return CURRENT_SESSION
+
+
+def save_dashboard_session(session: dict) -> dict:
+    global CURRENT_SESSION, CURRENT_PAYLOAD
+    with STATE_LOCK:
+        CURRENT_SESSION, CURRENT_PAYLOAD = save_dashboard_session_from_state(
+            session,
+            CURRENT_SESSION_PATH,
+            CURRENT_ORDER_PATH,
+            write_json_atomic,
+        )
+        return CURRENT_SESSION
+
+
+def active_order_payload(session: dict, order_id: str = "") -> dict | None:
+    return active_order_payload_from_state(session, enrich_payload_with_matches, order_id)
+
+
+def catalog_path_for_provider(provider_id: str) -> Path:
+    return catalog_path_for_provider_from_store(ROOT, provider_id)
+
+
+def load_central_catalog_payload() -> dict:
+    with CATALOG_LOCK:
+        if CENTRAL_CATALOG_PATH.exists():
+            try:
+                payload = json.loads(CENTRAL_CATALOG_PATH.read_text(encoding="utf-8"))
+                if isinstance(payload, dict):
+                    payload.setdefault("ok", True)
+                    payload.setdefault("proveedor", "BUENA VIDA")
+                    payload.setdefault("productos", [])
+                    payload["cantidad"] = len(payload.get("productos", []))
+                    return payload
+            except json.JSONDecodeError:
+                pass
+    return {"ok": True, "proveedor": "BUENA VIDA", "cantidad": 0, "productos": []}
+
+
+def save_central_catalog_payload(payload: dict) -> None:
+    write_json_atomic(CENTRAL_CATALOG_PATH, payload)
+
+
+def refresh_central_catalog_from_dux() -> dict:
+    token = os.environ.get("DUX_TOKEN", "").strip()
+    if not token:
+        raise ValueError("Falta DUX_TOKEN en el .env o en las variables de entorno. El archivo .env existe, pero no tiene esa clave.")
+
+    raw_items = import_dux_items(token)
+    products = []
+    for raw_item in raw_items:
+        normalized = normalize_dux_item(raw_item)
+        if normalized:
+            products.append(normalized)
+
+    payload = {
+        "ok": True,
+        "origen": "dux_api",
+        "proveedor": "BUENA VIDA",
+        "actualizado_en": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "cantidad": len(products),
+        "productos": products,
+    }
+    save_central_catalog_payload(payload)
+    return payload
+
+
+def dashboard_analysis_summary(session: dict) -> dict:
+    selected = []
+    missing_catalog = []
+    ready_catalog = []
+    selected_providers = set()
+    for record in session.get("orders", []):
+        if not isinstance(record, dict) or not record.get("analysis_requested"):
+            continue
+        meta = record.get("meta", {}) if isinstance(record.get("meta"), dict) else {}
+        provider_id = str(meta.get("proveedor_id") or "")
+        provider_name = str(meta.get("proveedor") or provider_id or "Proveedor")
+        selected.append({
+            "order_id": record.get("order_id", ""),
+            "proveedor": provider_name,
+            "proveedor_id": provider_id,
+            "productos": meta.get("productos", 0),
+        })
+        if provider_id:
+            selected_providers.add(provider_id)
+        catalog = load_catalog_payload(provider_id or "pepino")
+        item = {
+            "proveedor": provider_name,
+            "proveedor_id": provider_id,
+            "catalogo_productos": len(catalog.get("productos", [])),
+        }
+        if item["catalogo_productos"] > 0:
+            ready_catalog.append(item)
+        else:
+            missing_catalog.append(item)
+
+    return {
+        "selected_orders": selected,
+        "selected_providers": sorted(selected_providers),
+        "catalog_ready": ready_catalog,
+        "catalog_missing": missing_catalog,
+        "can_compare_prices": len(ready_catalog) >= 2,
+        "summary": (
+            "Listo para comparar precios entre proveedores seleccionados."
+            if len(ready_catalog) >= 2
+            else "Hace falta relevar al menos dos catalogos de proveedores seleccionados para comparar precios."
+        ),
+    }
+
+
+def dashboard_snapshot() -> dict:
+    snapshot = dashboard_snapshot_from_state(
+        load_dashboard_session(),
+        enrich_payload_with_matches,
+        lambda provider_id="pepino": load_catalog_payload(provider_id),
+        load_providers_config(),
+    )
+    snapshot["matcher"] = matcher_summary_from_store(load_matcher_state_from_store(ROOT))
+    snapshot["catalog_refresh"] = load_catalog_refresh_state()
+    return snapshot
+
+
+def catalog_refresh_method(provider: dict) -> str:
+    engine = str(provider.get("engine") or "").strip().lower()
+    if engine in {"odoo", "woocommerce", "woocommerce_flatsome", "php_custom", "php_api_custom"}:
+        return "automatico_asistido"
+    if engine in {"php_api_custom_angular"}:
+        return "hibrido_login"
+    return "manual"
+
+
+def catalog_refresh_row(provider: dict) -> dict:
+    config = provider_contract_config(provider)
+    provider_id = str(config.get("id") or provider.get("id") or "").strip()
+    catalog = load_catalog_payload(provider_id or "pepino")
+    count = len(catalog.get("productos", []))
+    updated_at = str(catalog.get("actualizado_en") or "")
+    requires_login = bool(provider.get("requiere_login"))
+    method = catalog_refresh_method(provider)
+    status = "listo"
+    message = "Listo para actualizar desde la tienda."
+    human_action = False
+    login_hint = False
+
+    if method == "manual":
+        status = "requiere_mano_humana"
+        message = "Este proveedor todavía necesita un flujo manual o un adaptador nuevo."
+        human_action = True
+    elif requires_login:
+        login_hint = True
+        message = (
+            f"{config.get('nombre') or provider_id} usa sesion del navegador. "
+            "Abri la tienda con la sesion iniciada y ejecuta la actualizacion desde el panel."
+        )
+        if count > 0:
+            status = "catalogo_disponible"
+        else:
+            status = "listo_con_sesion"
+    elif count > 0:
+        status = "catalogo_disponible"
+        message = "Ya hay catálogo guardado. Se puede refrescar cuando quieras."
+
+    return {
+        "provider_id": provider_id,
+        "provider_name": str(config.get("nombre") or provider.get("nombre") or provider_id),
+        "engine": str(config.get("engine") or provider.get("engine") or ""),
+        "url": str(config.get("url") or provider.get("url") or ""),
+        "chrome_profile_directory": str(config.get("chrome_profile_directory") or ""),
+        "requires_login": requires_login,
+        "login_hint": login_hint,
+        "method": method,
+        "catalog_count": count,
+        "updated_at": updated_at,
+        "status": status,
+        "message": message,
+        "requires_human_action": human_action,
+    }
+
+
+def build_catalog_refresh_state() -> dict:
+    providers = [
+        provider for provider in load_providers_config().get("proveedores", [])
+        if isinstance(provider, dict) and str(provider.get("estado") or "activo").strip().lower() == "activo"
+    ]
+    rows = [catalog_refresh_row(provider) for provider in providers]
+    ok_rows = [row for row in rows if row.get("status") in {"listo", "listo_con_sesion", "catalogo_disponible"}]
+    blocked_rows = [row for row in rows if row.get("requires_human_action")]
+    summary = (
+        "Todos los proveedores activos quedaron listos para avanzar."
+        if not blocked_rows
+        else f"{len(ok_rows)} proveedor(es) listos y {len(blocked_rows)} con intervención humana pendiente."
+    )
+    return {
+        "ok": True,
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "summary": summary,
+        "all_ready": not blocked_rows,
+        "providers": rows,
+    }
+
+
+def load_catalog_refresh_state() -> dict:
+    payload = build_catalog_refresh_state()
+    write_json_atomic(CATALOG_REFRESH_STATE_PATH, payload)
+    return payload
+
+
+def refresh_catalog_refresh_state() -> dict:
+    payload = build_catalog_refresh_state()
+    write_json_atomic(CATALOG_REFRESH_STATE_PATH, payload)
+    return payload
+
+
+def normalize_text(value: str) -> str:
+    value = repair_mojibake_text(value)
+    value = unicodedata.normalize("NFD", str(value or ""))
+    value = "".join(char for char in value if unicodedata.category(char) != "Mn").lower()
+    value = re.sub(r"[^a-z0-9\s]", " ", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def repair_mojibake_text(value: str) -> str:
+    text = str(value or "")
+    if "Ã" not in text and "Â" not in text:
+        return text
+    try:
+        return text.encode("latin1").decode("utf-8")
+    except UnicodeError:
+        return text
+
+def normalize_product_key(value: str) -> str:
+    text = normalize_text(value)
+    text = re.sub(r"\bx\s*100\s*g\b", " ", text)
+    text = re.sub(r"\b100\s*g\b", " ", text)
+    text = re.sub(r"\b1\s*k\b", "1kg", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def provider_key(value: str) -> str:
+    return normalize_text(value).replace(" ", "").replace("-", "").replace("_", "")
+
+
+PROVIDER_KEY_ALIASES = {
+    "bensor": "bensordistribuidora",
+}
+
+
+def resolve_provider_key(value: str) -> str:
+    key = provider_key(value)
+    return PROVIDER_KEY_ALIASES.get(key, key)
+
+
+def sanitize_search_hint(*values: str) -> str:
+    garbage = {"", "-", "x", "×", "*", "none", "null"}
+    for value in values:
+        text = str(value or "").strip()
+        if normalize_text(text) not in garbage:
+            return text
+    return ""
+
+
+def equivalence_record_key(provider: str, code: str, product: str) -> str:
+    provider = resolve_provider_key(provider)
+    if code:
+        return f"{provider}:codigo:{normalize_text(code)}"
+    return f"{provider}:producto:{normalize_product_key(product)}"
+
+
+def match_from_stable_record(item: dict) -> dict:
+    estado = item.get("estado", "")
+    return {
+        "estado": estado,
+        "confianza": item.get("confianza", 0),
+        "requiere_revision": bool(item.get("requiere_revision", estado != "sugerido_alto")),
+        "busqueda_usable": sanitize_search_hint(
+            item.get("busqueda_usable", ""),
+            item.get("sku_proveedor", ""),
+            item.get("producto_proveedor", ""),
+        ),
+        "product_id": item.get("product_id_proveedor", ""),
+        "sku": item.get("sku_proveedor", ""),
+        "nombre": item.get("producto_proveedor", ""),
+        "descripcion": item.get("descripcion_proveedor", ""),
+        "url": item.get("url_proveedor", ""),
+        "precio": item.get("precio_referencia", ""),
+        "package_size": item.get("package_size") if isinstance(item.get("package_size"), dict) else None,
+        "producto_buena_vida": item.get("producto_buena_vida", ""),
+        "codigo_buena_vida": item.get("codigo_buena_vida", ""),
+        "origen": "equivalencias_proveedores",
+    }
+
+
+def add_lookup_entry(lookup: dict[str, dict], product: str, code: str, match: dict) -> None:
+    if code:
+        lookup[f"codigo:{normalize_text(code)}"] = match
+    if product:
+        lookup[normalize_product_key(product)] = match
+
+
+def token_set(value: str) -> set[str]:
+    stop_words = {
+        "x",
+        "de",
+        "del",
+        "la",
+        "el",
+        "los",
+        "las",
+        "con",
+        "sin",
+        "y",
+        "en",
+        "un",
+        "una",
+        "kg",
+        "g",
+        "gr",
+        "grs",
+        "ml",
+        "cc",
+        "lt",
+        "l",
+        "u",
+        "un",
+        "pack",
+        "sabor",
+        "rellena",
+        "rellenas",
+        "mila",
+        "milas",
+        "vegetariana",
+        "vegetarianas",
+        "unidades",
+        "unidad",
+    }
+    return {token for token in normalize_text(value).split() if len(token) > 1 and token not in stop_words}
+
+
+def ordered_tokens(value: str) -> list[str]:
+    stop_words = {
+        "x",
+        "de",
+        "del",
+        "la",
+        "el",
+        "los",
+        "las",
+        "con",
+        "sin",
+        "y",
+        "en",
+        "un",
+        "una",
+        "kg",
+        "g",
+        "gr",
+        "grs",
+        "ml",
+        "cc",
+        "lt",
+        "l",
+        "u",
+        "un",
+        "pack",
+        "sabor",
+        "rellena",
+        "rellenas",
+        "mila",
+        "milas",
+        "vegetariana",
+        "vegetarianas",
+        "unidades",
+        "unidad",
+    }
+    return [
+        token
+        for token in normalize_text(value).split()
+        if len(token) > 1 and token not in stop_words and not token.isdigit()
+    ]
+
+
+def likely_brand_tokens(value: str) -> list[str]:
+    tokens = ordered_tokens(value)
+    if not tokens:
+        return []
+    if len(tokens) >= 2 and len(tokens[0]) <= 3:
+        return tokens[:2]
+    return tokens[:1]
+
+
+VARIANT_TOKENS = {
+    "aceite",
+    "almendras",
+    "amargo",
+    "azucar",
+    "blanco",
+    "cacao",
+    "chocolate",
+    "coco",
+    "cremosa",
+    "dulce",
+    "extra",
+    "gluten",
+    "integral",
+    "leche",
+    "mani",
+    "miel",
+    "negro",
+    "oliva",
+    "organico",
+    "organica",
+    "oregano",
+    "pasas",
+    "sal",
+    "salado",
+    "semillas",
+    "solida",
+    "tostado",
+    "uva",
+    "vegano",
+    "virgen",
+}
+
+
+CRITICAL_VARIANT_TOKENS = {
+    "amargo",
+    "azucar",
+    "blanco",
+    "cacao",
+    "chocolate",
+    "cremosa",
+    "extra",
+    "gluten",
+    "integral",
+    "leche",
+    "negro",
+    "oliva",
+    "organico",
+    "organica",
+    "salado",
+    "solida",
+    "tostado",
+    "vegano",
+    "virgen",
+}
+
+
+def critical_variant_match(source_name: str, candidate_name: str) -> bool:
+    source_tokens = token_set(source_name)
+    candidate_tokens = token_set(candidate_name)
+    required = {token for token in source_tokens if token in CRITICAL_VARIANT_TOKENS}
+    return not required or required.issubset(candidate_tokens)
+
+
+def same_variant_family(current_name: str, candidate_name: str) -> bool:
+    """Avoid comparing a loaded product with a cheaper but different variant."""
+    current_tokens = token_set(current_name)
+    candidate_tokens = token_set(candidate_name)
+    if not current_tokens or not candidate_tokens:
+        return False
+
+    # If the current product has a defining modifier, alternatives must keep it.
+    required = {token for token in current_tokens if token in VARIANT_TOKENS}
+    if required and not required.issubset(candidate_tokens):
+        return False
+
+    # Very short products like "pasas" are too broad; require enough overlap too.
+    overlap_ratio = len(current_tokens & candidate_tokens) / max(1, len(current_tokens))
+    return overlap_ratio >= 0.5
+
+
+def normalize_unit(unit: str) -> str:
+    value = normalize_text(unit)
+    if value in {"kg", "kgs", "kilo", "kilos"}:
+        return "kg"
+    if value in {"g", "gr", "grs", "gramo", "gramos"}:
+        return "g"
+    if value in {"l", "lt", "lts", "litro", "litros"}:
+        return "l"
+    if value in {"ml", "cc"}:
+        return "ml"
+    if value in {"u", "un", "uni", "unidad", "unidades"}:
+        return "u"
+    return ""
+
+
+def to_base_amount(value: float, unit: str) -> dict | None:
+    if unit == "kg":
+        return {"value": value, "family": "peso"}
+    if unit == "g":
+        return {"value": value / 1000, "family": "peso"}
+    if unit == "l":
+        return {"value": value, "family": "volumen"}
+    if unit == "ml":
+        return {"value": value / 1000, "family": "volumen"}
+    if unit == "u":
+        return {"value": value, "family": "unidad"}
+    return None
+
+
+def requested_quantity(raw: str) -> dict | None:
+    match = re.search(r"([0-9]+(?:[,.][0-9]+)?)\s*([a-zA-Z]*)", str(raw or "").lower())
+    if not match:
+        return None
+    return {
+        "value": float(match.group(1).replace(",", ".")),
+        "unit": normalize_unit(match.group(2) or ""),
+        "text": str(raw or "").strip(),
+    }
+
+
+def package_size_from_title(title: str) -> dict | None:
+    text = normalize_text(title)
+    amount_pattern = re.compile(
+        r"(?:^|\s|x)([0-9]+(?:[,.][0-9]+)?)\s*"
+        r"(kg|kgs|kilo|kilos|g|gr|grs|l|lt|lts|litro|litros|ml|cc)\b"
+    )
+    amounts = []
+    for match in amount_pattern.finditer(text):
+        value = float(match.group(1).replace(",", "."))
+        unit = normalize_unit(match.group(2))
+        base = to_base_amount(value, unit)
+        if base:
+            amounts.append(base)
+    if not amounts:
+        return None
+
+    units_match = re.search(r"x\s*([0-9]+)\s*(u|un|unidad|unidades)\b", text)
+    multiplier = int(units_match.group(1)) if units_match else 1
+    selected = amounts[0]
+    return {
+        "value": selected["value"] * multiplier,
+        "family": selected["family"],
+        "multiplier": multiplier,
+        "title": title,
+    }
+
+
+def parse_price(value) -> float | None:
+    if isinstance(value, int | float):
+        return float(value)
+    cleaned = re.sub(r"[^0-9,.-]", "", str(value or ""))
+    if not cleaned:
+        return None
+    if "," in cleaned and "." in cleaned:
+        cleaned = cleaned.replace(".", "").replace(",", ".")
+    else:
+        cleaned = cleaned.replace(",", ".")
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def candidate_score(product: str, candidate: dict) -> float:
+    wanted = token_set(product)
+    name = repair_mojibake_text(candidate.get("nombre", ""))
+    sku = str(candidate.get("sku", ""))
+    candidate_tokens = token_set(name)
+    if not wanted or not candidate_tokens:
+        return 0
+
+    brand_tokens = likely_brand_tokens(product)
+    if brand_tokens and not set(brand_tokens).issubset(candidate_tokens):
+        return 0
+
+    overlap = len(wanted & candidate_tokens)
+    recall = overlap / max(1, len(wanted))
+    precision = overlap / max(1, len(candidate_tokens))
+    score = recall * 0.72 + precision * 0.18
+    if normalize_text(product) in normalize_text(name):
+        score += 0.45
+    if sku and normalize_text(sku) in normalize_text(product):
+        score += 0.35
+    return round(score, 4)
+
+
+def catalog_candidates(product: str, limit: int = 25, provider_id: str = "pepino") -> list[dict]:
+    catalog = load_catalog_payload(provider_id).get("productos", [])
+    scored = []
+    for candidate in catalog:
+        if not isinstance(candidate, dict):
+            continue
+        score = candidate_score(product, candidate)
+        if score <= 0:
+            continue
+        scored.append(
+            {
+                "score_local": score,
+                "sku": candidate.get("sku", ""),
+                "product_id": candidate.get("product_id", ""),
+                "nombre": repair_mojibake_text(candidate.get("nombre", "")),
+                "descripcion": repair_mojibake_text(candidate.get("descripcion", "")),
+                "precio": candidate.get("precio", ""),
+                "url": candidate.get("url", ""),
+                "package_size": package_size_from_title(str(candidate.get("nombre", ""))),
+            }
+        )
+    return sorted(scored, key=lambda item: item["score_local"], reverse=True)[:limit]
+
+
+def ai_settings() -> dict:
+    provider = os.environ.get("AI_PROVIDER", "").strip().lower()
+    if not provider:
+        if os.environ.get("OPENROUTER_API_KEY"):
+            provider = "openrouter"
+        elif os.environ.get("GROQ_API_KEY"):
+            provider = "groq"
+
+    if provider == "openrouter":
+        return {
+            "provider": provider,
+            "api_key": os.environ.get("OPENROUTER_API_KEY", ""),
+            "model": os.environ.get("OPENROUTER_MODEL") or os.environ.get("AI_MODEL", "openai/gpt-oss-120b:free"),
+            "url": "https://openrouter.ai/api/v1/chat/completions",
+        }
+    if provider == "groq":
+        return {
+            "provider": provider,
+            "api_key": os.environ.get("GROQ_API_KEY", ""),
+            "model": os.environ.get("GROQ_MODEL") or os.environ.get("AI_MODEL", ""),
+            "url": "https://api.groq.com/openai/v1/chat/completions",
+        }
+    return {"provider": "", "api_key": "", "model": "", "url": ""}
+
+
+def call_chat_completion(messages: list[dict]) -> dict:
+    settings = ai_settings()
+    if not settings["provider"] or not settings["api_key"] or not settings["model"]:
+        return {
+            "ok": False,
+            "configured": False,
+            "error": "Configurar AI_PROVIDER, API key y modelo en .env para usar IA.",
+            "settings": {"provider": settings["provider"], "model": settings["model"]},
+        }
+
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {settings['api_key']}",
+    }
+    if settings["provider"] == "openrouter":
+        headers["HTTP-Referer"] = "http://127.0.0.1:8765"
+        headers["X-Title"] = "Buena Vida Asistente"
+
+    models = [settings["model"]]
+    if settings["provider"] == "openrouter":
+        fallback_models = [
+            "google/gemma-4-31b-it:free",
+            "openai/gpt-oss-120b:free",
+            "meta-llama/llama-3.3-70b-instruct:free",
+        ]
+        for model in fallback_models:
+            if model not in models:
+                models.append(model)
+
+    errors = []
+    payload = None
+    selected_model = settings["model"]
+    for model in models:
+        body = json.dumps({"model": model, "messages": messages, "temperature": 0.1}).encode("utf-8")
+        request = urllib.request.Request(settings["url"], data=body, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            selected_model = model
+            break
+        except urllib.error.HTTPError as exc:
+            details = exc.read().decode("utf-8", errors="replace")
+            errors.append(f"{model}: HTTP {exc.code}: {details[:250]}")
+            if exc.code not in (429, 500, 502, 503, 504):
+                break
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"{model}: {exc}")
+            break
+
+    if payload is None:
+        return {"ok": False, "configured": True, "error": " | ".join(errors)}
+
+    content = payload.get("choices", [{}])[0].get("message", {}).get("content", "{}")
+    try:
+        parsed = json.loads(content)
+    except json.JSONDecodeError:
+        start = content.find("{")
+        end = content.rfind("}")
+        if start >= 0 and end > start:
+            try:
+                parsed = json.loads(content[start : end + 1])
+            except json.JSONDecodeError:
+                parsed = {"raw": content}
+        else:
+            parsed = {"raw": content}
+    return {
+        "ok": True,
+        "configured": True,
+        "provider": settings["provider"],
+        "model": selected_model,
+        "fallbacks_probados": models[: models.index(selected_model) + 1] if selected_model in models else models,
+        "suggestion": parsed,
+    }
+
+
+def suggest_with_ai(item: dict, candidates: list[dict]) -> dict:
+    compact_candidates = candidates[:18]
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "Sos un asistente para matchear productos de una dietetica con catalogos de proveedores. "
+                "No confirmes compras. Elegi el mejor candidato o marca sin_match. "
+                "Respeta que packs grandes pueden ser equivalentes si el pedido pide varias unidades o varios kilos. "
+                "Responde solo JSON con: sku, product_id, nombre, confianza 0..1, motivo, cantidad_revision."
+            ),
+        },
+        {
+            "role": "user",
+            "content": json.dumps(
+                {
+                    "producto_buena_vida": item.get("producto", ""),
+                    "codigo_buena_vida": item.get("codigo", ""),
+                    "cantidad_pedida": item.get("cantidad", ""),
+                    "candidatos_proveedor": compact_candidates,
+                },
+                ensure_ascii=False,
+            ),
+        },
+    ]
+    return call_chat_completion(messages)
+
+
+def catalog_product_by_match(match: dict) -> dict | None:
+    catalog = load_catalog_payload().get("productos", [])
+    wanted_sku = normalize_text(str(match.get("sku", "")))
+    wanted_product_id = normalize_text(str(match.get("product_id", "")))
+    wanted_name = normalize_text(str(match.get("nombre", "")))
+    wanted_url = str(match.get("url", "")).split("?", 1)[0]
+    for product in catalog:
+        if not isinstance(product, dict):
+            continue
+        if wanted_sku and normalize_text(str(product.get("sku", ""))) == wanted_sku:
+            return product
+        if wanted_product_id and normalize_text(str(product.get("product_id", ""))) == wanted_product_id:
+            return product
+        if wanted_url and str(product.get("url", "")).split("?", 1)[0] == wanted_url:
+            return product
+        if wanted_name and normalize_text(str(product.get("nombre", ""))) == wanted_name:
+            return product
+    return None
+
+
+def purchase_plan_for_candidate(requested: dict, candidate: dict) -> dict | None:
+    package = candidate.get("package_size") if isinstance(candidate.get("package_size"), dict) else None
+    if not package:
+        package = package_size_from_title(str(candidate.get("nombre", "")))
+    price = parse_price(candidate.get("precio"))
+    requested_base = to_base_amount(requested["value"], requested["unit"]) if requested.get("unit") else None
+    if not package or not requested_base or requested_base["family"] != package.get("family") or not package.get("value"):
+        return None
+    if price is None:
+        return None
+    units = max(1, math.ceil((requested_base["value"] / float(package["value"])) - 1e-9))
+    covered = units * float(package["value"])
+    return {
+        "sku": candidate.get("sku", ""),
+        "product_id": candidate.get("product_id", ""),
+        "nombre": candidate.get("nombre", ""),
+        "url": candidate.get("url", ""),
+        "precio_pack": round(price, 2),
+        "presentacion": package,
+        "unidades_a_comprar": units,
+        "cantidad_cubierta": round(covered, 4),
+        "excedente": round(covered - requested_base["value"], 4),
+        "costo_total": round(units * price, 2),
+        "precio_por_base": round(price / float(package["value"]), 4),
+    }
+
+
+def audit_cart_locally(items: list[dict]) -> dict:
+    findings = []
+    observations = []
+    audited = 0
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        if item.get("estado") != "cargado" and not item.get("match"):
+            continue
+        requested = requested_quantity(str(item.get("cantidad", "")))
+        if not requested or not requested.get("unit"):
+            continue
+        match = item.get("match") if isinstance(item.get("match"), dict) else {}
+        current_product = catalog_product_by_match(match) or {
+            "sku": match.get("sku", ""),
+            "product_id": match.get("product_id", ""),
+            "nombre": match.get("nombre", ""),
+            "url": match.get("url", ""),
+            "precio": match.get("precio", ""),
+            "package_size": match.get("package_size"),
+        }
+        current_plan = purchase_plan_for_candidate(requested, current_product)
+        if not current_plan:
+            continue
+        audited += 1
+
+        product_name = str(item.get("producto", ""))
+        if not critical_variant_match(product_name, str(current_plan.get("nombre", ""))):
+            observations.append(
+                {
+                    "producto_buena_vida": item.get("producto", ""),
+                    "cantidad_pedida": item.get("cantidad", ""),
+                    "actual": current_plan,
+                    "alternativas": [],
+                    "motivo": "La equivalencia cargada parece tener una variante distinta al producto de Buena Vida. No optimizo precios sobre un posible match incorrecto.",
+                }
+            )
+            continue
+
+        alternatives = []
+        neutral_alternatives = []
+        seen = {normalize_text(str(current_plan.get("sku") or current_plan.get("nombre") or ""))}
+        for candidate in catalog_candidates(str(item.get("producto", "")), limit=45):
+            if not critical_variant_match(product_name, str(candidate.get("nombre", ""))):
+                continue
+            if not same_variant_family(str(current_plan.get("nombre", "")), str(candidate.get("nombre", ""))):
+                continue
+            if candidate_score(str(current_plan.get("nombre", "")), candidate) < 0.55:
+                continue
+            plan = purchase_plan_for_candidate(requested, candidate)
+            if not plan:
+                continue
+            key = normalize_text(str(plan.get("sku") or plan.get("nombre") or ""))
+            if key in seen:
+                continue
+            seen.add(key)
+            if plan["costo_total"] < current_plan["costo_total"] - 0.01 or (
+                plan["precio_por_base"] < current_plan["precio_por_base"] - 0.01
+                and plan["costo_total"] <= current_plan["costo_total"] * 1.12
+            ):
+                alternatives.append(plan)
+            elif (
+                plan["unidades_a_comprar"] < current_plan["unidades_a_comprar"]
+                and abs(plan["costo_total"] - current_plan["costo_total"]) <= 0.01
+            ):
+                neutral_alternatives.append(plan)
+
+        alternatives = sorted(alternatives, key=lambda plan: (plan["costo_total"], plan["precio_por_base"]))[:5]
+        if alternatives:
+            best = alternatives[0]
+            findings.append(
+                {
+                    "producto_buena_vida": item.get("producto", ""),
+                    "cantidad_pedida": item.get("cantidad", ""),
+                    "actual": current_plan,
+                    "alternativas": alternatives,
+                    "ahorro_estimado": round(current_plan["costo_total"] - best["costo_total"], 2),
+                    "motivo": "Hay otra presentacion con menor costo total o mejor precio unitario sin subir demasiado el total.",
+                }
+            )
+        elif neutral_alternatives:
+            neutral_alternatives = sorted(
+                neutral_alternatives,
+                key=lambda plan: (plan["unidades_a_comprar"], plan["costo_total"], plan["precio_por_base"]),
+            )[:3]
+            observations.append(
+                {
+                    "producto_buena_vida": item.get("producto", ""),
+                    "cantidad_pedida": item.get("cantidad", ""),
+                    "actual": current_plan,
+                    "alternativas": neutral_alternatives,
+                    "motivo": "Hay una presentacion mas grande del mismo producto, pero no mejora el costo segun el catalogo actual.",
+                }
+            )
+
+    return {"auditados": audited, "hallazgos": findings, "observaciones": observations}
+
+
+def audit_cart_with_ai(items: list[dict], local_audit: dict) -> dict:
+    findings = local_audit.get("hallazgos", [])[:18]
+    observations = local_audit.get("observaciones", [])[:18]
+    variant_observations = [
+        item for item in observations if "variante distinta" in str(item.get("motivo", "")).lower()
+    ]
+    if variant_observations and not findings:
+        return {
+            "ok": True,
+            "configured": False,
+            "suggestion": {
+                "resumen": "Hay equivalencias con variante distinta. Conviene revisar esas equivalencias antes de comparar precios.",
+                "acciones": [
+                    {
+                        "producto": item.get("producto_buena_vida", ""),
+                        "recomendacion": f"Revisar equivalencia: el proveedor tiene {item.get('actual', {}).get('nombre', '')}.",
+                        "ahorro_estimado": 0,
+                        "riesgo": "posible producto distinto",
+                    }
+                    for item in variant_observations[:6]
+                ],
+            },
+        }
+    if not findings and not observations:
+        return {
+            "ok": True,
+            "configured": False,
+            "suggestion": {
+                "resumen": "No encontre alternativas claramente mejores dentro del catalogo actual del proveedor.",
+                "acciones": [],
+            },
+        }
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "Sos auditor de compras mayoristas para una dietetica. "
+                "No inventes productos ni precios. Usa solo los hallazgos y observaciones calculadas. "
+                "Tu tarea es explicar si conviene cambiar presentaciones para ahorrar, o si hay packs equivalentes sin ahorro. "
+                "Responde solo JSON con: resumen, acciones. acciones debe tener producto, recomendacion, ahorro_estimado, riesgo."
+            ),
+        },
+        {
+            "role": "user",
+            "content": json.dumps(
+                {
+                    "proveedor": "PROVEEDOR",
+                    "hallazgos_calculados": findings,
+                    "observaciones_calculadas": observations,
+                    "regla_negocio": "Tati confirma. La IA no cambia carrito ni compra.",
+                },
+                ensure_ascii=False,
+            ),
+        },
+    ]
+    return call_chat_completion(messages)
+
+
+def load_equivalence_lookup(adapter: str) -> dict[str, dict]:
+    if not adapter:
+        return {}
+
+    with EQUIVALENCES_LOCK:
+        if EQUIVALENCES_DB_PATH.exists():
+            try:
+                payload = json.loads(EQUIVALENCES_DB_PATH.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                payload = {}
+        else:
+            payload = None
+
+    if payload is not None:
+        lookup: dict[str, dict] = {}
+        adapter_key = resolve_provider_key(adapter)
+        for item in payload.get("equivalencias", []):
+            if resolve_provider_key(item.get("proveedor_key") or item.get("proveedor", "")) != adapter_key:
+                continue
+            if not item.get("usable_directo"):
+                continue
+            if not item.get("producto_proveedor") or not item.get("url_proveedor"):
+                continue
+            match = match_from_stable_record(item)
+            add_lookup_entry(
+                lookup,
+                item.get("producto_buena_vida", ""),
+                str(item.get("codigo_buena_vida", "") or ""),
+                match,
+            )
+        if lookup:
+            return lookup
+
+    if resolve_provider_key(adapter) != "pepino" or not PEPINO_EQUIVALENCES_PATH.exists():
+        return {}
+
+    try:
+        payload = json.loads(PEPINO_EQUIVALENCES_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+
+    lookup: dict[str, dict] = {}
+    for item in payload.get("equivalencias", []):
+        product = item.get("producto_buena_vida", "")
+        if not product:
+            continue
+        estado = item.get("estado", "")
+        if estado == "pendiente":
+            continue
+        match = item.get("match", {}) or {}
+        if not match.get("nombre") or not match.get("url"):
+            continue
+        add_lookup_entry(lookup, product, str(item.get("codigo_buena_vida", "") or ""), {
+            "estado": estado,
+            "confianza": item.get("confianza", 0),
+            "requiere_revision": estado != "sugerido_alto",
+            "busqueda_usable": sanitize_search_hint(
+                item.get("busqueda_usable", ""),
+                match.get("sku", ""),
+                match.get("nombre", ""),
+            ),
+            "product_id": match.get("product_id", ""),
+            "sku": match.get("sku", ""),
+            "nombre": match.get("nombre", ""),
+            "url": match.get("url", ""),
+            "precio": match.get("precio", ""),
+            "producto_buena_vida": product,
+            "codigo_buena_vida": item.get("codigo_buena_vida", ""),
+            "origen": "equivalencias_legacy_sugeridas",
+        })
+    return lookup
+
+
+def find_equivalence(product_name: str, lookup: dict[str, dict], internal_code: str = "") -> dict | None:
+    if internal_code:
+        code_key = f"codigo:{normalize_text(internal_code)}"
+        if code_key in lookup:
+            return lookup[code_key]
+
+    key = normalize_product_key(product_name)
+    if key in lookup:
+        return lookup[key]
+
+    return None
+
+
+def match_from_catalog_candidate(item: dict, candidate: dict, provider_id: str) -> dict:
+    score = float(candidate.get("score_local", 0) or 0)
+    estado = "sugerido_alto" if score >= 0.82 else "sugerido_medio" if score >= 0.62 else "pendiente"
+    provider_name = str(candidate.get("nombre", "") or "").strip()
+    provider_sku = str(candidate.get("sku", "") or "").strip()
+    return {
+        "estado": estado,
+        "confianza": score,
+        "requiere_revision": estado != "sugerido_alto",
+        "busqueda_usable": sanitize_search_hint(provider_sku, provider_name, item.get("producto_interno", "")),
+        "product_id": candidate.get("product_id", ""),
+        "sku": candidate.get("sku", ""),
+        "nombre": provider_name,
+        "descripcion": str(candidate.get("descripcion") or "").strip(),
+        "url": candidate.get("url", ""),
+        "precio": candidate.get("precio", ""),
+        "package_size": candidate.get("package_size") if isinstance(candidate.get("package_size"), dict) else None,
+        "producto_buena_vida": item.get("producto_interno", ""),
+        "codigo_buena_vida": item.get("sku_interno", ""),
+        "origen": f"catalogo_{provider_key(provider_id)}_aprendido",
+    }
+
+
+def search_hint_from_names(product_name: str, provider_name: str) -> str:
+    product_tokens = list(token_set(product_name))
+    provider_tokens = token_set(provider_name)
+    common = [token for token in product_tokens if token in provider_tokens]
+    if common:
+        return " ".join(common[:4])
+    return " ".join(product_tokens[:4]) or product_name
+
+
+def suggest_match_from_catalog(item: dict, provider_id: str) -> dict | None:
+    product_name = str(item.get("producto_interno", "") or "")
+    if not product_name or not provider_id:
+        return None
+    candidates = catalog_candidates(product_name, limit=1, provider_id=provider_id)
+    if not candidates:
+        return None
+    best = candidates[0]
+    if float(best.get("score_local", 0) or 0) < 0.62:
+        return None
+    match = match_from_catalog_candidate(item, best, provider_id)
+    save_suggested_equivalence(provider_id, item, match)
+    return match
+
+
+def save_suggested_equivalence(provider_id: str, item: dict, match: dict) -> None:
+    internal_product = str(item.get("producto_interno") or "").strip()
+    internal_code = str(item.get("sku_interno") or "").strip()
+    provider_product = str(match.get("nombre") or "").strip()
+    provider_url = str(match.get("url") or "").strip()
+    if not internal_product or not provider_product:
+        return
+
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    provider = str(provider_id or "").strip().upper()
+    estado = str(match.get("estado") or "pendiente")
+    record = {
+        "proveedor": provider,
+        "proveedor_key": provider_key(provider),
+        "codigo_buena_vida": internal_code,
+        "producto_buena_vida": internal_product,
+        "sku_proveedor": str(match.get("sku") or "").strip(),
+        "product_id_proveedor": str(match.get("product_id") or "").strip(),
+        "producto_proveedor": provider_product,
+        "descripcion_proveedor": str(match.get("descripcion") or "").strip(),
+        "url_proveedor": provider_url,
+        "precio_referencia": match.get("precio", ""),
+        "package_size": match.get("package_size") if isinstance(match.get("package_size"), dict) else None,
+        "busqueda_usable": str(match.get("busqueda_usable") or provider_product).strip(),
+        "estado": estado,
+        "confianza": float(match.get("confianza", 0) or 0),
+        "requiere_revision": bool(match.get("requiere_revision", estado != "sugerido_alto")),
+        "usable_directo": estado == "sugerido_alto" and not match.get("requiere_revision"),
+        "origen": match.get("origen", f"catalogo_{resolve_provider_key(provider)}_aprendido"),
+        "actualizado_en": now,
+    }
+
+    with EQUIVALENCES_LOCK:
+        db = load_equivalences_db()
+        key = equivalence_record_key(provider, internal_code, internal_product)
+        records_by_key = {
+            equivalence_record_key(existing.get("proveedor", ""), str(existing.get("codigo_buena_vida", "") or ""), existing.get("producto_buena_vida", "")): existing
+            for existing in db.get("equivalencias", [])
+            if isinstance(existing, dict)
+        }
+        current = records_by_key.get(key)
+        if current and current.get("estado") == "confirmado":
+            return
+        records_by_key[key] = record
+        db["equivalencias"] = sorted(
+            records_by_key.values(),
+            key=lambda row: (provider_key(row.get("proveedor", "")), normalize_product_key(row.get("producto_buena_vida", ""))),
+        )
+        db["actualizado_en"] = now
+        write_json_atomic(EQUIVALENCES_DB_PATH, db)
+
+
+def enrich_payload_with_matches(payload: dict) -> dict:
+    payload = upgrade_contract_provider(payload)
+    provider_block = payload.get("contract", {}).get("proveedor", {})
+    provider_id = provider_block.get("id") or provider_block.get("adaptador", "")
+    lookup = load_equivalence_lookup(provider_id)
+    for item in payload.get("contract", {}).get("items", []):
+        if not isinstance(item, dict):
+            continue
+        match = find_equivalence(
+            item.get("producto_interno", ""),
+            lookup,
+            str(item.get("sku_interno", "") or ""),
+        )
+        if match:
+            item["match_proveedor"] = match
+        else:
+            suggested = suggest_match_from_catalog(item, str(provider_id))
+            if suggested:
+                item["match_proveedor"] = suggested
+            else:
+                item.pop("match_proveedor", None)
+    return payload
+
+
+def load_equivalences_db() -> dict:
+    with EQUIVALENCES_LOCK:
+        if EQUIVALENCES_DB_PATH.exists():
+            try:
+                payload = json.loads(EQUIVALENCES_DB_PATH.read_text(encoding="utf-8"))
+                if isinstance(payload, dict):
+                    payload.setdefault("schema_version", "equivalencias_proveedor.v1")
+                    payload.setdefault("equivalencias", [])
+                    return payload
+            except json.JSONDecodeError:
+                pass
+    return {
+        "schema_version": "equivalencias_proveedor.v1",
+        "descripcion": "Mapa paralelo entre productos Buena Vida/Dux y productos de proveedores.",
+        "equivalencias": [],
+    }
+
+
+def save_confirmed_equivalence(payload: dict) -> dict:
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    provider = str(payload.get("proveedor") or "PROVEEDOR").strip().upper()
+    internal_product = str(payload.get("producto_buena_vida") or "").strip()
+    internal_code = str(payload.get("codigo_buena_vida") or "").strip()
+    provider_product = str(payload.get("producto_proveedor") or "").strip()
+    provider_url = str(payload.get("url_proveedor") or "").strip()
+
+    if not internal_product:
+        raise ValueError("Falta el producto Buena Vida.")
+    if not provider_product and not provider_url:
+        raise ValueError("Falta el producto o la URL del proveedor.")
+
+    record = {
+        "proveedor": provider,
+        "proveedor_key": provider_key(provider),
+        "codigo_buena_vida": internal_code,
+        "producto_buena_vida": internal_product,
+        "proveedor_operativo": payload.get("proveedor_operativo", provider),
+        "proveedor_operativo_2": payload.get("proveedor_operativo_2", ""),
+        "sku_proveedor": str(payload.get("sku_proveedor") or "").strip(),
+        "product_id_proveedor": str(payload.get("product_id_proveedor") or "").strip(),
+        "producto_proveedor": provider_product,
+        "descripcion_proveedor": str(payload.get("descripcion_proveedor") or "").strip(),
+        "url_proveedor": provider_url,
+        "precio_referencia": payload.get("precio_referencia", ""),
+        "package_size": payload.get("package_size") if isinstance(payload.get("package_size"), dict) else None,
+        "busqueda_usable": sanitize_search_hint(
+            payload.get("busqueda_usable"),
+            payload.get("sku_proveedor"),
+            provider_product,
+            internal_product,
+        ),
+        "estado": "confirmado",
+        "confianza": 1,
+        "requiere_revision": False,
+        "usable_directo": True,
+        "origen": "confirmado_por_usuario",
+        "actualizado_en": now,
+    }
+
+    with EQUIVALENCES_LOCK:
+        db = load_equivalences_db()
+        records_by_key = {
+            equivalence_record_key(item.get("proveedor", ""), str(item.get("codigo_buena_vida", "") or ""), item.get("producto_buena_vida", "")): item
+            for item in db.get("equivalencias", [])
+            if isinstance(item, dict)
+        }
+        records_by_key[equivalence_record_key(provider, internal_code, internal_product)] = record
+        db["equivalencias"] = sorted(
+            records_by_key.values(),
+            key=lambda item: (provider_key(item.get("proveedor", "")), normalize_product_key(item.get("producto_buena_vida", ""))),
+        )
+        db["actualizado_en"] = now
+        write_json_atomic(EQUIVALENCES_DB_PATH, db)
+    return record
+
+
+class AssistantHandler(BaseHTTPRequestHandler):
+    server_version = "BuenaVidaAssistant/0.1"
+
+    def log_message(self, format: str, *args) -> None:
+        return
+
+    def do_GET(self) -> None:
+        parsed = urlparse(self.path)
+        query = parse_qs(parsed.query)
+        if parsed.path == "/":
+            return self.send_static("index.html")
+        if parsed.path.startswith("/static/"):
+            return self.send_static(parsed.path.removeprefix("/static/"))
+        if parsed.path == "/api/health":
+            catalog = load_central_catalog_payload()
+            equivalences = load_equivalences_db().get("equivalencias", [])
+            providers_config = load_providers_config()
+            provider_catalog_counts = {}
+            provider_equivalence_counts = {}
+            for provider_item in providers_config.get("proveedores", []):
+                if not isinstance(provider_item, dict):
+                    continue
+                provider_id = str(provider_item.get("id") or provider_item.get("adaptador") or "").strip()
+                if not provider_id:
+                    continue
+                provider_catalog_counts[f"catalogo_{provider_id}_productos"] = len(
+                    load_catalog_payload(provider_id).get("productos", [])
+                )
+                provider_key_value = resolve_provider_key(provider_id)
+                provider_equivalence_counts[f"equivalencias_{provider_id}_confirmadas"] = len(
+                    [
+                        item
+                        for item in equivalences
+                        if isinstance(item, dict)
+                        and resolve_provider_key(str(item.get("proveedor_key") or item.get("proveedor") or "")) == provider_key_value
+                        and item.get("usable_directo")
+                        and not item.get("requiere_revision")
+                    ]
+                )
+            confirmed = [
+                item
+                for item in equivalences
+                if isinstance(item, dict) and item.get("usable_directo") and not item.get("requiere_revision")
+            ]
+            return self.send_json(
+                {
+                    "ok": True,
+                    "version": self.server_version,
+                    "schema_equivalencias": "equivalencias_proveedor.v1",
+                    "catalogo_proveedor_productos": len(catalog.get("productos", [])),
+                    "equivalencias_confirmadas": len(confirmed),
+                    "proveedores_configurados": len(providers_config.get("proveedores", [])),
+                    "ai_provider": ai_settings().get("provider", ""),
+                    "ai_model": ai_settings().get("model", ""),
+                    **provider_catalog_counts,
+                    **provider_equivalence_counts,
+                }
+            )
+        if parsed.path == "/api/providers":
+            return self.send_json(load_providers_config())
+        if parsed.path == "/api/dashboard-session":
+            return self.send_json(dashboard_snapshot())
+        if parsed.path == "/api/matcher/summary":
+            matcher_state = load_matcher_state_from_store(ROOT)
+            payload = matcher_summary_from_store(matcher_state)
+            global_query = query.get("q", [""])[0]
+            global_limit_raw = query.get("limit", [""])[0]
+            try:
+                global_limit = int(global_limit_raw) if global_limit_raw else None
+            except ValueError:
+                global_limit = None
+            payload["catalogo_global"] = build_global_match_catalog_from_store(
+                ROOT,
+                load_providers_config(),
+                query=global_query,
+                limit=global_limit,
+            )
+            order_id = query.get("id", [""])[0]
+            if order_id:
+                session = load_dashboard_session()
+                order_payload = active_order_payload(session, order_id)
+                order_items = []
+                if isinstance(order_payload, dict):
+                    order_items = order_payload.get("contract", {}).get("items", [])
+                payload["pedido_activo"] = matcher_summary_for_order_from_store(matcher_state, order_items)
+            return self.send_json({"ok": True, "matcher": payload})
+        if parsed.path == "/api/equivalences":
+            provider_value = query.get("provider", [""])[0]
+            status_value = query.get("status", [""])[0]
+            search_value = query.get("q", [""])[0]
+            rows = equivalence_detail_rows_from_store(ROOT, provider_value, status_value, search_value)
+            return self.send_json(
+                {
+                    "ok": True,
+                    "total": len(rows),
+                    "equivalencias": rows[:500],
+                }
+            )
+        if parsed.path == "/api/current-order":
+            session = load_dashboard_session()
+            current_payload = active_order_payload(session, query.get("id", [""])[0])
+            if current_payload is None:
+                return self.send_json({"ok": False, "error": "Todavia no hay un pedido cargado."}, status=404)
+            return self.send_json(current_payload)
+        if parsed.path == "/api/catalog/pepino":
+            return self.send_json(load_catalog_payload("pepino"))
+        if parsed.path in {"/api/catalog/dux", "/api/catalog/buena-vida"}:
+            return self.send_json(load_central_catalog_payload())
+        if parsed.path == "/api/catalog":
+            return self.send_json(load_catalog_payload(query.get("provider", ["pepino"])[0]))
+        self.send_error(404)
+
+    def do_POST(self) -> None:
+        parsed = urlparse(self.path)
+        if parsed.path == "/api/open-chrome":
+            return self.open_chrome()
+        if parsed.path == "/api/catalog/pepino/save":
+            return self.save_pepino_catalog()
+        if parsed.path == "/api/catalog/dux/refresh":
+            return self.refresh_dux_catalog()
+        if parsed.path == "/api/catalog/save":
+            return self.save_catalog()
+        if parsed.path == "/api/equivalences/save":
+            return self.save_equivalence()
+        if parsed.path == "/api/equivalences/upsert":
+            return self.upsert_equivalence()
+        if parsed.path == "/api/matcher/refresh":
+            return self.refresh_matcher()
+        if parsed.path == "/api/matcher/provider-queue":
+            return self.prepare_matcher_provider_queue()
+        if parsed.path == "/api/catalogs/refresh-all":
+            return self.refresh_all_catalogs()
+        if parsed.path == "/api/ai/suggest-equivalence":
+            return self.suggest_equivalence()
+        if parsed.path == "/api/ai/audit-cart":
+            return self.audit_cart()
+        if parsed.path == "/api/session/reset":
+            return self.reset_dashboard_session()
+        if parsed.path == "/api/session/activate":
+            return self.activate_order()
+        if parsed.path == "/api/session/remove-order":
+            return self.remove_order()
+        if parsed.path == "/api/session/set-analysis":
+            return self.set_analysis_requested()
+
+        if parsed.path != "/api/parse-xlsx":
+            self.send_error(404)
+            return
+
+        query = parse_qs(parsed.query)
+        source_name = query.get("filename", ["pedido.xlsx"])[0]
+        length = int(self.headers.get("Content-Length", "0"))
+        content = self.rfile.read(length)
+
+        if not content:
+            self.send_json({"ok": False, "error": "No llego ningun archivo."}, status=400)
+            return
+
+        try:
+            suffix = Path(source_name).suffix.lower()
+            if suffix not in {".xlsx", ".xls"}:
+                suffix = ".xlsx"
+            with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as temp_file:
+                temp_file.write(content)
+                temp_path = Path(temp_file.name)
+
+            order = parse_order(temp_path)
+            panel_text = order_to_panel_text(order)
+            contract = build_contract(order, source_name=source_name)
+            response = {
+                "ok": True,
+                "order": order,
+                "contract": contract,
+                "panel_text": panel_text,
+                "summary": {
+                    "proveedor": order.get("proveedor", ""),
+                    "fecha": order.get("fecha", ""),
+                    "contacto": order.get("contacto", ""),
+                    "productos": len(order.get("productos", [])),
+                    "adaptador": contract["proveedor"]["adaptador"],
+                    "modalidad": contract["proveedor"]["modalidad"],
+                },
+            }
+            response = enrich_payload_with_matches(response)
+            record = order_record_from_payload(response)
+            session = load_dashboard_session()
+            session["orders"] = [item for item in session.get("orders", []) if isinstance(item, dict)]
+            session["orders"].append(record)
+            session["active_order_id"] = record["order_id"]
+            save_dashboard_session(session)
+            self.send_json(response)
+        except Exception as exc:  # noqa: BLE001
+            self.send_json({"ok": False, "error": str(exc)}, status=400)
+        finally:
+            try:
+                temp_path.unlink(missing_ok=True)
+            except Exception:
+                pass
+
+    def open_chrome(self) -> None:
+        payload = self.read_json_body()
+
+        url = str(payload.get("url") or "https://distribuidorapepino.com.ar/shop")
+        profile_directory = str(payload.get("profile_directory") or "").strip()
+        if not url.startswith(("https://", "http://")):
+            self.send_json({"ok": False, "error": "URL invalida."}, status=400)
+            return
+
+        chrome_paths = [
+            Path(os.environ.get("ProgramFiles", "")) / "Google" / "Chrome" / "Application" / "chrome.exe",
+            Path(os.environ.get("ProgramFiles(x86)", "")) / "Google" / "Chrome" / "Application" / "chrome.exe",
+            Path(os.environ.get("LocalAppData", "")) / "Google" / "Chrome" / "Application" / "chrome.exe",
+        ]
+
+        chrome_path = next((path for path in chrome_paths if path.exists()), None)
+        try:
+            if chrome_path:
+                args = [str(chrome_path)]
+                if profile_directory:
+                    args.append(f"--profile-directory={profile_directory}")
+                args.append(url)
+                subprocess.Popen(args, close_fds=True)
+            else:
+                os.startfile(url)  # type: ignore[attr-defined]
+            self.send_json(
+                {
+                    "ok": True,
+                    "opened": url,
+                    "browser": "chrome" if chrome_path else "default",
+                    "profile_directory": profile_directory,
+                }
+            )
+        except Exception as exc:  # noqa: BLE001
+            self.send_json({"ok": False, "error": str(exc)}, status=500)
+
+    def save_pepino_catalog(self) -> None:
+        return self.save_catalog(default_provider="pepino")
+
+    def refresh_dux_catalog(self) -> None:
+        try:
+            with CATALOG_LOCK:
+                payload = refresh_central_catalog_from_dux()
+        except Exception as exc:  # noqa: BLE001
+            self.send_json({"ok": False, "error": str(exc)}, status=400)
+            return
+        self.send_json(
+            {
+                "ok": True,
+                "proveedor": payload.get("proveedor", "BUENA VIDA"),
+                "cantidad": payload.get("cantidad", 0),
+                "actualizado_en": payload.get("actualizado_en", ""),
+            }
+        )
+
+    def save_catalog(self, default_provider: str = "") -> None:
+        payload = self.read_json_body()
+        provider_id = str(payload.get("provider") or default_provider or "pepino").strip().lower()
+        incoming_products = payload.get("productos", [])
+        if not isinstance(incoming_products, list):
+            self.send_json({"ok": False, "error": "Formato de catalogo invalido."}, status=400)
+            return
+
+        with CATALOG_LOCK:
+            current = load_catalog_payload(provider_id)
+            products_by_key: dict[str, dict] = {}
+            for product in current.get("productos", []):
+                if isinstance(product, dict):
+                    key = catalog_product_key(product)
+                    if key:
+                        products_by_key[key] = product
+
+            for product in incoming_products:
+                if not isinstance(product, dict):
+                    continue
+                key = catalog_product_key(product)
+                if not key:
+                    continue
+                products_by_key[key] = {**products_by_key.get(key, {}), **product}
+
+            products = sorted(products_by_key.values(), key=lambda item: str(item.get("nombre", "")).lower())
+            saved = {
+                "ok": True,
+                "proveedor": provider_id.upper(),
+                "cantidad": len(products),
+                "actualizado_en": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "productos": products,
+            }
+            write_json_atomic(catalog_path_for_provider(provider_id), saved)
+            refresh_catalog_refresh_state()
+        self.send_json({"ok": True, "proveedor": provider_id.upper(), "cantidad": len(products), "guardados": len(incoming_products)})
+
+    def reset_dashboard_session(self) -> None:
+        save_dashboard_session(default_dashboard_session())
+        self.send_json({"ok": True, "dashboard": dashboard_snapshot()})
+
+    def activate_order(self) -> None:
+        payload = self.read_json_body()
+        order_id = str(payload.get("order_id") or "").strip()
+        if not order_id:
+            self.send_json({"ok": False, "error": "Falta order_id."}, status=400)
+            return
+        with STATE_LOCK:
+            session = load_dashboard_session()
+            if not any(isinstance(item, dict) and item.get("order_id") == order_id for item in session.get("orders", [])):
+                self.send_json({"ok": False, "error": "No encontré esa pestaña."}, status=404)
+                return
+            session["active_order_id"] = order_id
+            save_dashboard_session(session)
+        self.send_json({"ok": True, "dashboard": dashboard_snapshot()})
+
+    def remove_order(self) -> None:
+        payload = self.read_json_body()
+        order_id = str(payload.get("order_id") or "").strip()
+        if not order_id:
+            self.send_json({"ok": False, "error": "Falta order_id."}, status=400)
+            return
+        with STATE_LOCK:
+            session = load_dashboard_session()
+            orders = [item for item in session.get("orders", []) if isinstance(item, dict) and item.get("order_id") != order_id]
+            session["orders"] = orders
+            if session.get("active_order_id") == order_id:
+                session["active_order_id"] = orders[-1]["order_id"] if orders else ""
+            save_dashboard_session(session)
+        self.send_json({"ok": True, "dashboard": dashboard_snapshot()})
+
+    def set_analysis_requested(self) -> None:
+        payload = self.read_json_body()
+        order_id = str(payload.get("order_id") or "").strip()
+        requested = bool(payload.get("analysis_requested"))
+        with STATE_LOCK:
+            session = load_dashboard_session()
+            for item in session.get("orders", []):
+                if not isinstance(item, dict) or item.get("order_id") != order_id:
+                    continue
+                item["analysis_requested"] = requested
+                save_dashboard_session(session)
+                self.send_json({"ok": True, "dashboard": dashboard_snapshot()})
+                return
+        self.send_json({"ok": False, "error": "No encontré esa pestaña."}, status=404)
+
+    def save_equivalence(self) -> None:
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length)
+        try:
+            payload = json.loads(raw.decode("utf-8") or "{}")
+            record = save_confirmed_equivalence_from_store(ROOT, payload)
+            build_matcher_state_from_store(ROOT, load_providers_config())
+            self.send_json({"ok": True, "equivalencia": record, "matcher": matcher_summary_from_store(load_matcher_state_from_store(ROOT))})
+        except json.JSONDecodeError:
+            self.send_json({"ok": False, "error": "JSON invalido."}, status=400)
+        except Exception as exc:  # noqa: BLE001
+            self.send_json({"ok": False, "error": str(exc)}, status=400)
+
+    def upsert_equivalence(self) -> None:
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length)
+        try:
+            payload = json.loads(raw.decode("utf-8") or "{}")
+            record = upsert_equivalence_record_from_store(ROOT, payload)
+            build_matcher_state_from_store(ROOT, load_providers_config())
+            self.send_json(
+                {
+                    "ok": True,
+                    "equivalencia": record,
+                    "matcher": matcher_summary_from_store(load_matcher_state_from_store(ROOT)),
+                }
+            )
+        except json.JSONDecodeError:
+            self.send_json({"ok": False, "error": "JSON invalido."}, status=400)
+        except Exception as exc:  # noqa: BLE001
+            self.send_json({"ok": False, "error": str(exc)}, status=400)
+
+    def refresh_matcher(self) -> None:
+        try:
+            payload = refresh_matcher_from_store(ROOT, load_providers_config())
+            payload["catalogo_global"] = build_global_match_catalog_from_store(ROOT, load_providers_config())
+        except Exception as exc:  # noqa: BLE001
+            self.send_json({"ok": False, "error": str(exc)}, status=400)
+            return
+        self.send_json(payload)
+
+    def prepare_matcher_provider_queue(self) -> None:
+        payload = self.read_json_body()
+        provider_name = str(payload.get("proveedor") or payload.get("provider") or "").strip()
+        if not provider_name:
+            self.send_json({"ok": False, "error": "Falta proveedor."}, status=400)
+            return
+
+        try:
+            queue_payload = build_provider_match_queue(provider_name)
+            record = order_record_from_payload(queue_payload)
+            record.setdefault("meta", {})
+            record["meta"]["queue_kind"] = "provider_match_queue"
+            record["meta"]["queue_provider_name"] = provider_name
+            record["meta"]["queue_provider_id"] = str(record["meta"].get("proveedor_id") or "")
+            record["meta"]["queue_item_count"] = len(queue_payload.get("order", {}).get("productos", []))
+
+            with STATE_LOCK:
+                session = load_dashboard_session()
+                session["orders"] = [
+                    item
+                    for item in session.get("orders", [])
+                    if not (
+                        isinstance(item, dict)
+                        and item.get("meta", {}).get("queue_kind") == "provider_match_queue"
+                        and str(item.get("meta", {}).get("queue_provider_id") or "") == str(record["meta"].get("queue_provider_id") or "")
+                    )
+                ]
+                session["orders"].append(record)
+                session["active_order_id"] = record["order_id"]
+                save_dashboard_session(session)
+
+            self.send_json(
+                {
+                    "ok": True,
+                    "queue": {
+                        "proveedor": provider_name,
+                        "productos": record["meta"].get("productos", 0),
+                        "order_id": record["order_id"],
+                        "source_name": record["meta"].get("source_name", ""),
+                    },
+                    "dashboard": dashboard_snapshot(),
+                }
+            )
+        except Exception as exc:  # noqa: BLE001
+            self.send_json({"ok": False, "error": str(exc)}, status=400)
+
+    def refresh_all_catalogs(self) -> None:
+        payload = refresh_catalog_refresh_state()
+        self.send_json({"ok": True, "catalog_refresh": payload, "dashboard": dashboard_snapshot()})
+
+    def suggest_equivalence(self) -> None:
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length)
+        try:
+            payload = json.loads(raw.decode("utf-8") or "{}")
+        except json.JSONDecodeError:
+            self.send_json({"ok": False, "error": "JSON invalido."}, status=400)
+            return
+
+        item = payload.get("item", {})
+        if not isinstance(item, dict) or not item.get("producto"):
+            self.send_json({"ok": False, "error": "Falta producto pendiente."}, status=400)
+            return
+
+        provider_id = str(payload.get("provider") or payload.get("proveedor") or "pepino")
+        candidates = catalog_candidates(str(item.get("producto", "")), limit=25, provider_id=provider_id)
+        ai_result = suggest_with_ai(item, candidates)
+        self.send_json(
+            {
+                "ok": True,
+                "producto": item.get("producto", ""),
+                "cantidad": item.get("cantidad", ""),
+                "candidatos_locales": candidates[:10],
+                "ia": ai_result,
+            }
+        )
+
+    def audit_cart(self) -> None:
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length)
+        try:
+            payload = json.loads(raw.decode("utf-8") or "{}")
+        except json.JSONDecodeError:
+            self.send_json({"ok": False, "error": "JSON invalido."}, status=400)
+            return
+
+        items = payload.get("items", [])
+        if not isinstance(items, list):
+            self.send_json({"ok": False, "error": "Falta lista de productos."}, status=400)
+            return
+
+        local_audit = audit_cart_locally(items)
+        ai_result = audit_cart_with_ai(items, local_audit)
+        self.send_json(
+            {
+                "ok": True,
+                "proveedor": str(payload.get("provider") or payload.get("proveedor") or "PROVEEDOR").strip().upper(),
+                "auditados": local_audit.get("auditados", 0),
+                "hallazgos": local_audit.get("hallazgos", []),
+                "observaciones": local_audit.get("observaciones", []),
+                "ia": ai_result,
+                "nota": "Auditoria informativa: no modifica carrito ni equivalencias.",
+            }
+        )
+
+    def read_json_body(self) -> dict:
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length)
+        if not raw:
+            return {}
+        try:
+            payload = json.loads(raw.decode("utf-8") or "{}")
+        except json.JSONDecodeError:
+            return {}
+        return payload if isinstance(payload, dict) else {}
+
+    def send_static(self, relative_name: str) -> None:
+        safe_name = relative_name.strip("/").replace("\\", "/")
+        path = (STATIC_DIR / safe_name).resolve()
+        if not str(path).startswith(str(STATIC_DIR.resolve())) or not path.exists() or not path.is_file():
+            self.send_error(404)
+            return
+
+        content_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        data = path.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", content_type + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def send_json(self, payload: dict, status: int = 200) -> None:
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+def find_server(start_port: int) -> tuple[ThreadingHTTPServer, int]:
+    for port in range(start_port, start_port + 10):
+        try:
+            return ThreadingHTTPServer(("127.0.0.1", port), AssistantHandler), port
+        except OSError:
+            continue
+    raise RuntimeError("No encontre un puerto libre para iniciar el asistente.")
+
+
+def load_catalog_payload(provider_id: str = "pepino") -> dict:
+    with CATALOG_LOCK:
+        return load_catalog_payload_from_store(ROOT, provider_id)
+
+
+def catalog_product_key(product: dict) -> str:
+    return catalog_product_key_from_store(product)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Asistente local Buena Vida.")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--open", action="store_true")
+    args = parser.parse_args()
+
+    server, port = find_server(args.port)
+    url = f"http://{args.host}:{port}/"
+    save_server_runtime(port=port, host=args.host)
+    if args.open:
+        threading.Timer(0.8, lambda: webbrowser.open(url)).start()
+
+    print(f"Asistente Buena Vida abierto en {url}")
+    if port != args.port:
+        print(f"Puerto preferido ocupado. Se usó {port} en lugar de {args.port}.")
+    print("Cerrar esta ventana cuando termines de usarlo.")
+    server.serve_forever()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+

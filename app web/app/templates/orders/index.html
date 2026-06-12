@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Pedidos operativos</p>
+      <h2>Elegir flujo</h2>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>En V5 el pedido semanal y el extraordinario comparten la misma base de productos, stock, costos y proveedores.</p>
+    <p>Eso nos deja crecer rapido sin duplicar logica.</p>
+  </div>
+
+  <div class="mode-grid">
+    {% for item in modes %}
+    <article class="card {% if item.code == selected_mode %}selected{% endif %}">
+      <p class="card-label">{{ item.label }}</p>
+      <p class="muted">{{ item.description }}</p>
+      <a class="button primary" href="/orders/review?mode={{ item.code }}&location=san-jorge&week=1&threshold=0.3">San Jorge</a>
+      <a class="button secondary" href="/orders/review?mode={{ item.code }}&location=el-trebol&week=1&threshold=0.3">El Trebol</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Recurse)",
+      "Bash(Measure-Object)",
+      "Bash(Select-Object -ExpandProperty Count)",
+      "Bash(python scripts/generar_equivalencias_proveedor.py --proveedor \"ALMACEN DEL CELIACO\" --catalogo-bv datos/catalogo_buena_vida.json --catalogo-proveedor datos/catalogo_almacen-del-celiaco_aprendido.json --output datos/equivalencias_almacen-del-celiaco_sugeridas.json)",
+      "Bash(python -c ' *)",
+      "Bash(Copy-Item *)",
+      "PowerShell(Copy-Item *)",
+      "Bash(python scripts/consolidar_equivalencias_proveedor.py --proveedor \"ALMACEN DEL CELIACO\" --sugeridas datos/equivalencias_almacen-del-celiaco_sugeridas.json --output datos/equivalencias_proveedores.json)",
+      "Bash(ls proveedores *)",
+      "Bash(ls datos *)",
+      "Bash(ls extension_chrome_buena_vida/*.json)",
+      "Bash(git -c safe.directory='*' log --oneline -30 -- \"app generadora de pedidos buena vida/asistente para carga de productos en paginas de proveedores/extension_chrome_buena_vida/web-unified-content.js\")",
+      "Bash(tasklist /FI \"IMAGENAME eq python.exe\")",
+      "Bash(tasklist /FI \"IMAGENAME eq pythonw.exe\")",
+      "PowerShell(Get-Item *)",
+      "PowerShell(python -c \"import ast; ast.parse\\(open\\('app_local/server.py',encoding='utf-8'\\).read\\(\\)\\); print\\('server.py OK'\\)\"; python -c \"import ast; ast.parse\\(open\\('app_local/matcher_store.py',encoding='utf-8'\\).read\\(\\)\\); print\\('matcher_store.py OK'\\)\")",
+      "PowerShell(python -c \"import ast; ast.parse\\(open\\('app_local/server.py',encoding='utf-8-sig'\\).read\\(\\)\\); print\\('server.py OK'\\)\"; python -c \"import ast; ast.parse\\(open\\('app_local/matcher_store.py',encoding='utf-8-sig'\\).read\\(\\)\\); print\\('matcher_store.py OK'\\)\"; python -c \"import ast; ast.parse\\(open\\('extension_chrome_buena_vida/web-unified-content.js',encoding='utf-8-sig'\\).read\\(\\)\\) if False else None; print\\('js no parser'\\)\")",
+      "PowerShell(python -m unittest discover -s tests -p \"test_matcher_store.py\" -v 2>&1 | Select-Object -First 40)",
+      "PowerShell(Get-ChildItem 'C:\\\\Users\\\\Usuario\\\\Desktop\\\\sandbox de codex\\\\SISTEMA DE GESTION DE DIETETICAS-NEGOCIOS\\\\app generadora de pedidos buena vida\\\\asistente para carga de productos en paginas de proveedores\\\\datos' | ForEach-Object { $_.Name })",
+      "PowerShell(Get-ChildItem 'C:\\\\Users\\\\Usuario\\\\Desktop\\\\sandbox de codex\\\\SISTEMA DE GESTION DE DIETETICAS-NEGOCIOS\\\\app generadora de pedidos buena vida\\\\asistente para carga de productos en paginas de proveedores\\\\datos\\\\backups' | ForEach-Object { $_.Name })",
+      "PowerShell(Get-ChildItem 'C:\\\\Users\\\\Usuario\\\\Desktop\\\\sandbox de codex\\\\SISTEMA DE GESTION DE DIETETICAS-NEGOCIOS\\\\app generadora de pedidos buena vida\\\\asistente para carga de productos en paginas de proveedores\\\\datos\\\\backups\\\\equivalencias_proveedores' | ForEach-Object { $_.Name } | Select-Object -First 10)",
+      "Bash(git add *)",
+      "Bash(git reset *)"
+    ]
+  }
+}

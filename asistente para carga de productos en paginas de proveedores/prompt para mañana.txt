@@ -1,0 +1,185 @@
+CONTEXTO SESION 2026-05-12 - ASISTENTE BUENA VIDA
+=================================================
+
+PROYECTO
+--------
+Extension Chrome MV3 + servidor Python local (puerto 8765) para cargar pedidos de Buena Vida
+en paginas de proveedores. La app esta en uso y guarda datos valiosos. Prioridad: no romper nada.
+
+Archivos clave:
+- extension_chrome_buena_vida/web-unified-content.js  (logica extension, todos los providers)
+- extension_chrome_buena_vida/background.js           (service worker, proxy a servidor local)
+- extension_chrome_buena_vida/manifest.json
+- app_local/server.py                                 (servidor HTTP Python, puerto 8765)
+- app_local/matcher_store.py                          (logica de matching y equivalencias)
+- datos/equivalencias_proveedores.json                (DATOS CRITICOS - backup antes de tocar)
+- .env                                                (config AI provider)
+
+BUGS RESUELTOS EN SESION 2026-05-11
+------------------------------------
+1. Boton "Confirmar equiv." estaba disabled en todos los providers.
+2. write_json_atomic fallaba con PermissionError en Windows.
+3. backup_equivalences_db() bloqueaba el guardado cuando fallaba.
+4. "Buscar producto" usaba match.url de sugerencias no confirmadas.
+5. buscarProducto en celiaco usaba form.submit() a URL incorrecta.
+6. postToLocal tragaba errores silenciosamente.
+
+BUGS RESUELTOS EN SESION 2026-05-12
+------------------------------------
+Todos los cambios estan en web-unified-content.js.
+
+B1 - Loop infinito Consciencia Vegana (odoo): canOpenConfirmedUrlDirectly() retornaba false para odoo
+     -> nunca navegaba directo al producto, re-buscaba infinitamente.
+     Fix: si match.estado=="confirmado" O confianza>=1, navega directo al match.url aunque sea odoo.
+     Ademas: guard de 2 reintentos sin avance -> marca pendiente y avanza.
+     Linea ~2508-2543.
+
+B2 - Loop infinito CV Natural por www vs non-www:
+     sameCleanUrl comparaba hostname incluyendo "www.", daba false -> re-navegaba.
+     Fix: sameCleanUrl normaliza hostname.replace(/^www\./, "").
+     Linea ~2819.
+
+B3 - match.url sin slug vs URL real con slug:
+     inferCvnaturalProductLink guardaba /producto/990, URL real era /producto/990/spaghetti-...
+     Fix: sameCleanUrl admite prefix-match con separador "/".
+     Linea ~2819.
+
+B4 - Autoload se disparaba solo al abrir pagina del proveedor:
+     state.auto persistia en localStorage. scheduleAutoLoad lo leia y arrancaba sin que el usuario lo iniciara.
+     Fix: flag sessionStorage distingue navegacion-interna del autoload vs apertura-fresca.
+     Si no hay flag al cargar, limpia state.auto.
+     Linea ~2892.
+
+B5 - Pendientes inflados con catalogo DUX completo: consecuencia de B4, resuelto por B4.
+
+B6 - sessionStorage se perdia en cross-origin (www vs non-www):
+     location.href a non-www desde pagina www cambiaba origen -> sessionStorage del flag se perdia
+     -> auto se limpiaba en la nueva pagina.
+     Fix: nueva funcion sameOriginUrl(url) fuerza navegacion al mismo origen (www o non-www) que la pagina actual.
+     Linea ~2834.
+
+B7 - findButtonByText clickeaba anchors con protocol-handler href (CRITICO):
+     <a href="tel:+54..."> / <a href="whatsapp://..."> matcheaban por texto ("Llamanos", "Comprar por WhatsApp").
+     Chrome abria pestanas, mostraba dialogs "CV Natural quiere abrir esta app", search bar mostraba tel:...
+     Fix: findButtonByText filtra <a> con href que empiece en tel:/whatsapp:/mailto:/javascript:.
+     Linea ~855.
+
+B8 - agregarAlCarrito no esperaba a que Angular terminara de renderizar el boton de carrito:
+     Angular Material renderiza <button mat-raised-button> de forma asincrona.
+     Si processAutoLoad ejecutaba antes del render, findButtonByText no encontraba <button> -> caia al <a>.
+     Fix: poll hasta 3s (15 intentos x 200ms) buscando solo ["button"], no ["button", "a"].
+     Linea ~2136.
+
+B9 - prepararCantidad usaba selector generico input[type="number"]:
+     Matcheaba cualquier input numero de la pagina (telefono, codigo postal, precio).
+     Fix: selectors especificos primero: .mat-input-element, .mat-form-field input, input[min="1"],
+     input[formcontrolname], y como ultimo recurso solo si hay exactamente 1 input numero en la pagina.
+     Linea ~2095.
+
+B10 - prepararCantidad +/- buscaba en ["button", "a"]:
+     Podia clickear acordiones, redes sociales, expansores con texto "+".
+     Fix: restringido a ["button"] solamente para +/-.
+     Linea ~2105.
+
+B11 - confirmButton extremadamente generico:
+     Buscaba "aceptar/agregar/confirmar/listo" en toda la pagina -> clickeaba cookie banners,
+     newsletters, popups de promo.
+     Fix: ahora busca solo dentro de mat-dialog-container / .cdk-overlay-container (modal overlay).
+     Linea ~2144.
+
+B12 - agregarAlCarrito retornaba true aunque hubiera clickeado elemento incorrecto:
+     Resuelto como consecuencia de B8: ahora solo busca ["button"], poll garantiza que
+     se encontro un boton real. Si poll agota los 15 intentos sin encontrar button, retorna false.
+
+B14 - cvNaturalFindVisibleSearchInput podia agarrar input de newsletter/contacto:
+     Selectors genericos podian matchear cualquier input visible de la pagina.
+     Fix: filtra inputs dentro de forms con id/class/action que contengan
+     newsletter|contact|login|registro|suscri.
+     Ademas: inputs dentro de app-nav/header/nav priorizan por ancho (>40px).
+     Linea ~1436.
+
+B15 - Race condition en /buscar: processAutoLoad y runPendingCvNaturalVisibleSearch
+     ejecutaban cvNaturalVisibleSearch dos veces sobre el mismo input.
+     Fix: runPendingCvNaturalVisibleSearch devuelve inmediatamente si state.auto.active es true
+     (processAutoLoad maneja la busqueda durante autoload).
+     Linea ~1494.
+
+BUGS CONOCIDOS NO RESUELTOS (baja prioridad o fuera de scope)
+--------------------------------------------------------------
+B13 - searchCurrentItem navega directo a match.url ignorando termino manual del usuario.
+      (manual search como escape hatch para usuario; media prioridad)
+
+B16 - state.pedido se contamina al alternar "cargar pedido" / "cargar catalogo Dux".
+      (sin confirmacion al reemplazar; UX, no urgente)
+
+B17 - autoCandidates filtra por estado.includes("confirmad"), puede incluir estados inesperados.
+      (bajo impacto en la practica)
+
+B18 - Dos pestanas simultaneas del mismo proveedor compiten en localStorage.
+      (arquitectura; no trivial de resolver)
+
+B19 - position no persiste si browser crashea durante autoload.
+      (baja severidad; B4 fix ya evita el loop, el usuario tiene que re-iniciar)
+
+B20 - state.log capped a 80 entradas (ya esta implementado); notify no purga log.
+      (ya parcialmente resuelto)
+
+B21 - sameOriginUrl no normaliza match.url guardado; redirect del server puede perder sessionStorage.
+      (edge case; mitigacion: usar siempre link canonico al guardar match.url)
+
+B22 - searchTermForItem puede retornar string sin trim en casos edge.
+      (baja severidad)
+
+Bensor (woocommerce_flatsome) - busqueda parsea hrefs sin filtrar tel:/whatsapp:.
+      Si un resultado de busqueda tiene un link tel:, location.href = telLink gatilla el dialer.
+      (no reportado aun en uso real; agregar mismo filtro de B7 al parseo de hrefs de Bensor)
+
+PENDIENTE ALTA PRIORIDAD (de sesion anterior, NO HECHO)
+--------------------------------------------------------
+Validacion masiva de equivalencias con IA (GPT-4o-mini via OpenAI API):
+
+El usuario tiene 139 equivalencias sugeridas para Almacen del Celiaco con confianza alta
+(usable_directo=True, requiere_revision=False) que quiere confirmar sin hacer 1 por 1.
+
+Plan acordado (A+B):
+  A) Mandar las 139 pares (nombre BV + nombre proveedor) a GPT-4o-mini en batches
+  B) Mostrar resultado en tabla: confirmados por IA | dudosos | rechazados
+  C) Usuario puede desmarcar antes de guardar masivamente
+
+Archivos a modificar:
+  1. .env - agregar OPENAI_API_KEY y configurar AI_PROVIDER=openai
+  2. server.py - agregar OpenAI a ai_settings() + nuevo endpoint POST /api/ai/bulk-validate-equivalences
+  3. background.js - nuevo handler BV_BULK_VALIDATE
+  4. web-unified-content.js - boton "Validar masivo con IA" + modal con tabla de resultados
+
+Reglas para el prompt de IA:
+  - Mismo producto misma marca misma presentacion = SI
+  - Mismo producto diferente gramaje = NO
+  - Misma categoria diferente formato (liquido vs polvo) = DUDOSO
+  - Variaciones obvias de nombre (abreviaciones, orden palabras) = SI
+
+PENDIENTE MEDIA PRIORIDAD
+--------------------------
+- Verificar que "buscar producto" funciona correctamente en Consciencia Vegana (nunca confirmado).
+- Verificar que el fix de busqueda en Almacen del Celiaco lleva al producto correcto
+  (fix de sesion 2026-05-11 navega a /index.php?bus=TERM en vez de form.submit).
+
+NOTAS TECNICAS IMPORTANTES
+---------------------------
+- Chrome PNA bloquea fetch directo desde HTTPS a 127.0.0.1. Toda comunicacion extension->server
+  debe ir por chrome.runtime.sendMessage -> background.js -> fetch(127.0.0.1).
+- background.js tiene host_permissions http://127.0.0.1/* asi que puede hacer fetch sin problema.
+- El servidor usa write_json_atomic con retry. Si ves PermissionError en logs, es Windows bloqueando
+  el .tmp.
+- datos/ contiene datos criticos. Hacer backup dated en _backup_<date>/ antes de cualquier operacion.
+- sessionStorage es per-tab y per-origin. www.cvnatural.com != cvnatural.com (diferentes origenes).
+  sameOriginUrl() fuerza navegacion al mismo origen que la pagina actual para no perder el flag.
+- Audit completo de bugs en tasks/bugs_audit_2026-05-12.md (22 bugs, B1-B6 y B7-B15 resueltos).
+
+COMO ARRANCAR LA SESION
+------------------------
+1. Leer tasks/bugs_audit_2026-05-12.md para contexto completo de bugs.
+2. Para la validacion masiva: pedir API key de OpenAI al usuario (empieza con sk-...).
+3. Leer .env actual antes de modificar.
+4. Verificar que el servidor corre: abrir http://127.0.0.1:8765/api/health en el browser.
+5. Arrancar por el endpoint de bulk-validate en server.py antes de tocar la extension.

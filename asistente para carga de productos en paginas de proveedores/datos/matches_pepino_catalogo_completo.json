@@ -1,0 +1,2630 @@
+{
+  "proveedor": "PEPINO",
+  "pedido": "pedido_pepino_generado.json",
+  "catalogo": "catalogo_pepino_aprendido.json",
+  "matches": [
+    {
+      "producto_pedido": "ABEJA REAL MIEL PURA 1K",
+      "cantidad": {
+        "texto": "3",
+        "numero": 3,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "abeja real miel",
+      "mejor_match": {
+        "score": 0.8334,
+        "sku": "MILSPT1KG001",
+        "nombre": "Miel Solida x 1kg - Abeja Real",
+        "url": "https://distribuidorapepino.com.ar/shop/milspt1kg001-miel-solida-x-1kg-abeja-real-1749?page=47",
+        "precio": 6727.7300000000005,
+        "product_id": "1749"
+      },
+      "candidatos": [
+        {
+          "score": 0.8334,
+          "sku": "MILSPT1KG001",
+          "nombre": "Miel Solida x 1kg - Abeja Real",
+          "url": "https://distribuidorapepino.com.ar/shop/milspt1kg001-miel-solida-x-1kg-abeja-real-1749?page=47",
+          "precio": 6727.7300000000005,
+          "product_id": "1749"
+        },
+        {
+          "score": 0.8319,
+          "sku": "MILPT1KG001",
+          "nombre": "Miel Liquida x 1kg - Abeja Real",
+          "url": "https://distribuidorapepino.com.ar/shop/milpt1kg001-miel-liquida-x-1kg-abeja-real-1739?page=47",
+          "precio": 7848.1900000000005,
+          "product_id": "1739"
+        },
+        {
+          "score": 0.7994,
+          "sku": "MILSPT1KG003",
+          "nombre": "Miel Solida x 1kg x 3u - Abeja Real",
+          "url": "https://distribuidorapepino.com.ar/shop/milspt1kg003-miel-solida-x-1kg-x-3u-abeja-real-1750?page=47",
+          "precio": 20183.19,
+          "product_id": "1750"
+        },
+        {
+          "score": 0.7982,
+          "sku": "MILPT1KG003",
+          "nombre": "Miel Liquida x 1kg x 3u - Abeja Real",
+          "url": "https://distribuidorapepino.com.ar/shop/milpt1kg003-miel-liquida-x-1kg-x-3u-abeja-real-1740?page=47",
+          "precio": 23544.58,
+          "product_id": "1740"
+        },
+        {
+          "score": 0.797,
+          "sku": "MILPT1KG0012",
+          "nombre": "Miel Liquida x 1kg x 12u - Abeja Real",
+          "url": "https://distribuidorapepino.com.ar/shop/milpt1kg0012-miel-liquida-x-1kg-x-12u-abeja-real-1741?page=47",
+          "precio": 94178.31,
+          "product_id": "1741"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "ARANDANOS ROJOS",
+      "cantidad": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "stock_real": "1.3 kg",
+      "busqueda_sugerida": "arandanos rojos",
+      "mejor_match": {
+        "score": 0.7895,
+        "sku": "FSARACUPQ25001",
+        "nombre": "Arandanos Rojos Deshidratados x 250grs x 1u - Cumaná",
+        "url": "https://distribuidorapepino.com.ar/shop/fsaracupq25001-arandanos-rojos-deshidratados-x-250grs-x-1u-cumana-3409?page=11",
+        "precio": 3117.91,
+        "product_id": "3409"
+      },
+      "candidatos": [
+        {
+          "score": 0.7895,
+          "sku": "FSARACUPQ25001",
+          "nombre": "Arandanos Rojos Deshidratados x 250grs x 1u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsaracupq25001-arandanos-rojos-deshidratados-x-250grs-x-1u-cumana-3409?page=11",
+          "precio": 3117.91,
+          "product_id": "3409"
+        },
+        {
+          "score": 0.7895,
+          "sku": "FSARACUPQ25003",
+          "nombre": "Arandanos Rojos Deshidratados x 250grs x 3u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsaracupq25003-arandanos-rojos-deshidratados-x-250grs-x-3u-cumana-3410?page=11",
+          "precio": 9009.84,
+          "product_id": "3410"
+        },
+        {
+          "score": 0.7881,
+          "sku": "FSARACUPQ25010",
+          "nombre": "Arandanos Rojos Deshidratados x 250grs x 10u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsaracupq25010-arandanos-rojos-deshidratados-x-250grs-x-10u-cumana-3411?page=11",
+          "precio": 29115.77,
+          "product_id": "3411"
+        },
+        {
+          "score": 0.7793,
+          "sku": "FSARAACUPQ001",
+          "nombre": "Arandanos Rojos Deshidratados Azucarados x 1kg x 1u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsaraacupq001-arandanos-rojos-deshidratados-azucarados-x-1kg-x-1u-cumana-3865?page=11",
+          "precio": 11101.01,
+          "product_id": "3865"
+        },
+        {
+          "score": 0.7793,
+          "sku": "FSARAACUPQ003",
+          "nombre": "Arandanos Rojos Deshidratados Azucarados x 1kg x 3u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsaraacupq003-arandanos-rojos-deshidratados-azucarados-x-1kg-x-3u-cumana-3866?page=11",
+          "precio": 32078.66,
+          "product_id": "3866"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "ARROZ PARA SUSHI KOSHIHARI",
+      "cantidad": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "arroz sushi",
+      "mejor_match": {
+        "score": 0.5464,
+        "sku": "CLARFBS001",
+        "nombre": "Arroz koshihikari (Sushi) x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/clarfbs001-arroz-koshihikari-sushi-x-1kg-2262?page=12",
+        "precio": 2021.76,
+        "product_id": "2262"
+      },
+      "candidatos": [
+        {
+          "score": 0.5464,
+          "sku": "CLARFBS001",
+          "nombre": "Arroz koshihikari (Sushi) x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clarfbs001-arroz-koshihikari-sushi-x-1kg-2262?page=12",
+          "precio": 2021.76,
+          "product_id": "2262"
+        },
+        {
+          "score": 0.5432,
+          "sku": "CLARFSBS001",
+          "nombre": "Arroz Fortuna 5% (Sushi) x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clarfsbs001-arroz-fortuna-5-sushi-x-1kg-2551?page=11",
+          "precio": 1610.17,
+          "product_id": "2551"
+        },
+        {
+          "score": 0.5164,
+          "sku": "CLARFBS003",
+          "nombre": "Arroz koshihikari (Sushi) x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clarfbs003-arroz-koshihikari-sushi-x-3kg-2263?page=12",
+          "precio": 5677.75,
+          "product_id": "2263"
+        },
+        {
+          "score": 0.5143,
+          "sku": "CLARFBS030",
+          "nombre": "Arroz koshihikari (Sushi) x 30kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clarfbs030-arroz-koshihikari-sushi-x-30kg-3639?page=12",
+          "precio": 54284.880000000005,
+          "product_id": "3639"
+        },
+        {
+          "score": 0.5132,
+          "sku": "CLARFSBS003",
+          "nombre": "Arroz Fortuna 5% (Sushi) x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clarfsbs003-arroz-fortuna-5-sushi-x-3kg-2552?page=12",
+          "precio": 4488.37,
+          "product_id": "2552"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "ARROZ YAMANI",
+      "cantidad": {
+        "texto": "6 kg",
+        "numero": 6,
+        "unidad": "kg"
+      },
+      "stock_real": "4.0 kg",
+      "busqueda_sugerida": "arroz yamani",
+      "mejor_match": {
+        "score": 0.8631,
+        "sku": "CLARYIBS001",
+        "nombre": "Arroz Yamani Integral x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/claryibs001-arroz-yamani-integral-x-1kg-2528?page=12",
+        "precio": 1632.8,
+        "product_id": "2528"
+      },
+      "candidatos": [
+        {
+          "score": 0.8631,
+          "sku": "CLARYIBS001",
+          "nombre": "Arroz Yamani Integral x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/claryibs001-arroz-yamani-integral-x-1kg-2528?page=12",
+          "precio": 1632.8,
+          "product_id": "2528"
+        },
+        {
+          "score": 0.8331,
+          "sku": "CLARYIBS003",
+          "nombre": "Arroz Yamani Integral x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/claryibs003-arroz-yamani-integral-x-3kg-2269?page=12",
+          "precio": 4553.77,
+          "product_id": "2269"
+        },
+        {
+          "score": 0.83,
+          "sku": "CLARYIBS030",
+          "nombre": "Arroz Yamani integral x 30kg",
+          "url": "https://distribuidorapepino.com.ar/shop/claryibs030-arroz-yamani-integral-x-30kg-1982?page=12",
+          "precio": 43388.28,
+          "product_id": "1982"
+        },
+        {
+          "score": 0.8006,
+          "sku": "CLARYIABS001",
+          "nombre": "Arroz yamani integral agroecologico x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/claryiabs001-arroz-yamani-integral-agroecologico-x-1kg-2265?page=12",
+          "precio": 1951.04,
+          "product_id": "2265"
+        },
+        {
+          "score": 0.7826,
+          "sku": "CLARYIABS003",
+          "nombre": "Arroz yamani integral agroecologico x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/claryiabs003-arroz-yamani-integral-agroecologico-x-3kg-2266?page=12",
+          "precio": 5475.55,
+          "product_id": "2266"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "CHIPS DE BANANA",
+      "cantidad": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "stock_real": "1.6 kg",
+      "busqueda_sugerida": "chips banana",
+      "mejor_match": {
+        "score": 0.8096,
+        "sku": "FDBANCUPQ15001",
+        "nombre": "Chips de Banana x 150grs x 1u - Cumaná",
+        "url": "https://distribuidorapepino.com.ar/shop/fdbancupq15001-chips-de-banana-x-150grs-x-1u-cumana-3420?page=21",
+        "precio": 1849.3,
+        "product_id": "3420"
+      },
+      "candidatos": [
+        {
+          "score": 0.8096,
+          "sku": "FDBANCUPQ15001",
+          "nombre": "Chips de Banana x 150grs x 1u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fdbancupq15001-chips-de-banana-x-150grs-x-1u-cumana-3420?page=21",
+          "precio": 1849.3,
+          "product_id": "3420"
+        },
+        {
+          "score": 0.8096,
+          "sku": "FDBANCUPQ15003",
+          "nombre": "Chips de Banana x 150grs x 3u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fdbancupq15003-chips-de-banana-x-150grs-x-3u-cumana-3421?page=21",
+          "precio": 5343.9400000000005,
+          "product_id": "3421"
+        },
+        {
+          "score": 0.8074,
+          "sku": "FDBANCUPQ15010",
+          "nombre": "Chips de Banana x 150grs x 10u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fdbancupq15010-chips-de-banana-x-150grs-x-10u-cumana-3422?page=21",
+          "precio": 17269.21,
+          "product_id": "3422"
+        },
+        {
+          "score": 0.4427,
+          "sku": "FDBANBS001",
+          "nombre": "Bananas Chips Filipinas x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdbanbs001-bananas-chips-filipinas-x-1kg-2476?page=15",
+          "precio": 10267.710000000001,
+          "product_id": "2476"
+        },
+        {
+          "score": 0.4246,
+          "sku": "FDBANCJ068",
+          "nombre": "Bananas Chips Filipinas x 6,8kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdbancj068-bananas-chips-filipinas-x-6-8kg-3700?page=15",
+          "precio": 64666.37,
+          "product_id": "3700"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "CHOCOLART ALMENDRAS CON CHOCOLATE",
+      "cantidad": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "chocolart almendras con chocolate",
+      "mejor_match": {
+        "score": 0.7821,
+        "sku": "BSALCBS50001",
+        "nombre": "Almendras con Chocolate recubiertas con cobertura leche x 500grs x 1u - Chocolart",
+        "url": "https://distribuidorapepino.com.ar/shop/bsalcbs50001-almendras-con-chocolate-recubiertas-con-cobertura-leche-x-500grs-x-1u-chocolart-2196?page=9",
+        "precio": 12588.16,
+        "product_id": "2196"
+      },
+      "candidatos": [
+        {
+          "score": 0.7821,
+          "sku": "BSALCBS50001",
+          "nombre": "Almendras con Chocolate recubiertas con cobertura leche x 500grs x 1u - Chocolart",
+          "url": "https://distribuidorapepino.com.ar/shop/bsalcbs50001-almendras-con-chocolate-recubiertas-con-cobertura-leche-x-500grs-x-1u-chocolart-2196?page=9",
+          "precio": 12588.16,
+          "product_id": "2196"
+        },
+        {
+          "score": 0.7821,
+          "sku": "BSALCBS50003",
+          "nombre": "Almendras con Chocolate recubiertas con cobertura leche x 500grs x 3u - Chocolart",
+          "url": "https://distribuidorapepino.com.ar/shop/bsalcbs50003-almendras-con-chocolate-recubiertas-con-cobertura-leche-x-500grs-x-3u-chocolart-2197?page=9",
+          "precio": 36376.08,
+          "product_id": "2197"
+        },
+        {
+          "score": 0.7814,
+          "sku": "BSALCBS50010",
+          "nombre": "Almendras con Chocolate recubiertas con cobertura leche x 500grs x 10u - Chocolart",
+          "url": "https://distribuidorapepino.com.ar/shop/bsalcbs50010-almendras-con-chocolate-recubiertas-con-cobertura-leche-x-500grs-x-10u-chocolart-2198?page=9",
+          "precio": 117551.2,
+          "product_id": "2198"
+        },
+        {
+          "score": 0.6925,
+          "sku": "BSALCSBS10001",
+          "nombre": "Almendras con Chocolate con leche x 1kg x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/bsalcsbs10001-almendras-con-chocolate-con-leche-x-1kg-x-1u-2193?page=9",
+          "precio": 30409.600000000002,
+          "product_id": "2193"
+        },
+        {
+          "score": 0.6925,
+          "sku": "BSALCSBS10003",
+          "nombre": "Almendras con Chocolate con leche x 1kg x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/bsalcsbs10003-almendras-con-chocolate-con-leche-x-1kg-x-3u-2194?page=9",
+          "precio": 87874.8,
+          "product_id": "2194"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "CHOCOLART PASAS DE UVA CON CHOCOLATE NEGRO",
+      "cantidad": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "chocolart pasas con chocolate",
+      "mejor_match": {
+        "score": 0.5767,
+        "sku": "BSPACHBS5001",
+        "nombre": "Pasas con chocolate recubiertas con cobertura de leche x 500grs x 1u - Chocolart",
+        "url": "https://distribuidorapepino.com.ar/shop/bspachbs5001-pasas-con-chocolate-recubiertas-con-cobertura-de-leche-x-500grs-x-1u-chocolart-2255?page=54",
+        "precio": 8981.44,
+        "product_id": "2255"
+      },
+      "candidatos": [
+        {
+          "score": 0.5767,
+          "sku": "BSPACHBS5001",
+          "nombre": "Pasas con chocolate recubiertas con cobertura de leche x 500grs x 1u - Chocolart",
+          "url": "https://distribuidorapepino.com.ar/shop/bspachbs5001-pasas-con-chocolate-recubiertas-con-cobertura-de-leche-x-500grs-x-1u-chocolart-2255?page=54",
+          "precio": 8981.44,
+          "product_id": "2255"
+        },
+        {
+          "score": 0.5767,
+          "sku": "BSPACHBS5003",
+          "nombre": "Pasas con chocolate recubiertas con cobertura de leche x 500grs x 3u - Chocolart",
+          "url": "https://distribuidorapepino.com.ar/shop/bspachbs5003-pasas-con-chocolate-recubiertas-con-cobertura-de-leche-x-500grs-x-3u-chocolart-2256?page=54",
+          "precio": 25953.72,
+          "product_id": "2256"
+        },
+        {
+          "score": 0.576,
+          "sku": "BSPACHCJ50010",
+          "nombre": "Pasas con chocolate recubiertas con cobertura de leche x 500grs x 10u - Chocolart",
+          "url": "https://distribuidorapepino.com.ar/shop/bspachcj50010-pasas-con-chocolate-recubiertas-con-cobertura-de-leche-x-500grs-x-10u-chocolart-2257?page=54",
+          "precio": 83870.8,
+          "product_id": "2257"
+        },
+        {
+          "score": 0.5302,
+          "sku": "BSPACHLB10001",
+          "nombre": "Pasas con chocolate con leche x 1kg x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/bspachlb10001-pasas-con-chocolate-con-leche-x-1kg-x-1u-2252?page=54",
+          "precio": 22488.96,
+          "product_id": "2252"
+        },
+        {
+          "score": 0.5302,
+          "sku": "BSPACHLB10003",
+          "nombre": "Pasas con chocolate con leche x 1kg x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/bspachlb10003-pasas-con-chocolate-con-leche-x-1kg-x-3u-2253?page=54",
+          "precio": 67466.88,
+          "product_id": "2253"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "CIRUELAS SIN CAROZO",
+      "cantidad": {
+        "texto": "4.5 kg",
+        "numero": 4.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.7 kg",
+      "busqueda_sugerida": "ciruelas sin carozo",
+      "mejor_match": {
+        "score": 0.8613,
+        "sku": "FDCDSCBS001",
+        "nombre": "Ciruelas D`gen sin Carozo 88-110 x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/fdcdscbs001-ciruelas-d-gen-sin-carozo-88-110-x-1kg-2484?page=21",
+        "precio": 8001.85,
+        "product_id": "2484"
+      },
+      "candidatos": [
+        {
+          "score": 0.8613,
+          "sku": "FDCDSCBS001",
+          "nombre": "Ciruelas D`gen sin Carozo 88-110 x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdcdscbs001-ciruelas-d-gen-sin-carozo-88-110-x-1kg-2484?page=21",
+          "precio": 8001.85,
+          "product_id": "2484"
+        },
+        {
+          "score": 0.859,
+          "sku": "FDCDSC110BS01",
+          "nombre": "Ciruelas D`gen sin Carozo 110-132 x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdcdsc110bs01-ciruelas-d-gen-sin-carozo-110-132-x-1kg-2651?page=21",
+          "precio": 7863.2300000000005,
+          "product_id": "2651"
+        },
+        {
+          "score": 0.8433,
+          "sku": "FDCDSCBS003",
+          "nombre": "Ciruelas D`gen sin carozo 88-110 x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdcdscbs003-ciruelas-d-gen-sin-carozo-88-110-x-3kg-2485?page=21",
+          "precio": 22958.43,
+          "product_id": "2485"
+        },
+        {
+          "score": 0.8433,
+          "sku": "FDCDSCCJ005",
+          "nombre": "Ciruelas D`gen sin Carozo 88-110 x 5kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdcdsccj005-ciruelas-d-gen-sin-carozo-88-110-x-5kg-2486?page=21",
+          "precio": 37551.38,
+          "product_id": "2486"
+        },
+        {
+          "score": 0.841,
+          "sku": "FDCDSC110CJ05",
+          "nombre": "Ciruelas D`gen sin Carozo 110-132 x 5kg ",
+          "url": "https://distribuidorapepino.com.ar/shop/fdcdsc110cj05-ciruelas-d-gen-sin-carozo-110-132-x-5kg-2652?page=21",
+          "precio": 36894,
+          "product_id": "2652"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "COCO EN ESCAMAS",
+      "cantidad": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "coco en escamas",
+      "mejor_match": {
+        "score": 0.8854,
+        "sku": "FSCOEBS001",
+        "nombre": "Coco en Escamas Filipinas x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/fscoebs001-coco-en-escamas-filipinas-x-1kg-1557?page=22",
+        "precio": 12389.31,
+        "product_id": "1557"
+      },
+      "candidatos": [
+        {
+          "score": 0.8854,
+          "sku": "FSCOEBS001",
+          "nombre": "Coco en Escamas Filipinas x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fscoebs001-coco-en-escamas-filipinas-x-1kg-1557?page=22",
+          "precio": 12389.31,
+          "product_id": "1557"
+        },
+        {
+          "score": 0.8584,
+          "sku": "FSCOEBS003",
+          "nombre": "Coco en Escamas Filipinas x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fscoebs003-coco-en-escamas-filipinas-x-3kg-1558?page=23",
+          "precio": 35651.15,
+          "product_id": "1558"
+        },
+        {
+          "score": 0.8557,
+          "sku": "FSCOECJ010",
+          "nombre": "Coco en Escamas Filipinas x 10kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fscoecj010-coco-en-escamas-filipinas-x-10kg-1559?page=22",
+          "precio": 114909.6,
+          "product_id": "1559"
+        },
+        {
+          "score": 0.8557,
+          "sku": "FSCOEBS025",
+          "nombre": "Coco en Escamas Filipinas x 25kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fscoebs025-coco-en-escamas-filipinas-x-25kg-3707?page=22",
+          "precio": 287274,
+          "product_id": "3707"
+        },
+        {
+          "score": 0.6667,
+          "sku": "ESCEEBS001",
+          "nombre": "Cebolla en escamas x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/esceebs001-cebolla-en-escamas-x-1kg-2415?page=20",
+          "precio": 10212.28,
+          "product_id": "2415"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "COLINAS DEL REY ACEITE OLIVA 2L",
+      "cantidad": {
+        "texto": "2",
+        "numero": 2,
+        "unidad": ""
+      },
+      "stock_real": "1",
+      "busqueda_sugerida": "aceite oliva",
+      "mejor_match": {
+        "score": 0.3699,
+        "sku": "AYAAOEOFN00021",
+        "nombre": "Aceite de Oliva Extra Virgen Organico x 2lts x 1u - Frutos del Norte",
+        "url": "https://distribuidorapepino.com.ar/shop/ayaaoeofn00021-aceite-de-oliva-extra-virgen-organico-x-2lts-x-1u-frutos-del-norte-4168?page=4&category=10&order=name+asc",
+        "precio": 35974.91,
+        "product_id": "4168"
+      },
+      "candidatos": [
+        {
+          "score": 0.3699,
+          "sku": "AYAAOEOFN00021",
+          "nombre": "Aceite de Oliva Extra Virgen Organico x 2lts x 1u - Frutos del Norte",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaaoeofn00021-aceite-de-oliva-extra-virgen-organico-x-2lts-x-1u-frutos-del-norte-4168?page=4&category=10&order=name+asc",
+          "precio": 35974.91,
+          "product_id": "4168"
+        },
+        {
+          "score": 0.3699,
+          "sku": "AYAAOEOFN00024",
+          "nombre": "Aceite de Oliva Extra Virgen Organico x 2lts x 4u - Frutos del Norte",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaaoeofn00024-aceite-de-oliva-extra-virgen-organico-x-2lts-x-4u-frutos-del-norte-4169?page=4&category=10&order=name+asc",
+          "precio": 134376.87,
+          "product_id": "4169"
+        },
+        {
+          "score": 0.3692,
+          "sku": "AYAAOEFN25001",
+          "nombre": "Aceite de oliva extra virgen organico x 250ml x 1u - Frutos del Norte",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaaoefn25001-aceite-de-oliva-extra-virgen-organico-x-250ml-x-1u-frutos-del-norte-3158?page=5&category=10&order=name+asc",
+          "precio": 5965.12,
+          "product_id": "3158"
+        },
+        {
+          "score": 0.3692,
+          "sku": "AYAAOEFN25003",
+          "nombre": "Aceite de oliva extra virgen organico x 250ml x 3u - Frutos del Norte",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaaoefn25003-aceite-de-oliva-extra-virgen-organico-x-250ml-x-3u-frutos-del-norte-3159?page=5&category=10&order=name+asc",
+          "precio": 17237.45,
+          "product_id": "3159"
+        },
+        {
+          "score": 0.3686,
+          "sku": "AYAAOEFN25012",
+          "nombre": "Aceite de oliva extra virgen organico x 250ml x 12u - Frutos del Norte",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaaoefn25012-aceite-de-oliva-extra-virgen-organico-x-250ml-x-12u-frutos-del-norte-3160?page=5&category=10&order=name+asc",
+          "precio": 66844.47,
+          "product_id": "3160"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "EL CASTILLO AGUA DE AZAHAR X100CC",
+      "cantidad": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "castillo agua azahar",
+      "mejor_match": {
+        "score": 0.6897,
+        "sku": "VAAAZBO0001",
+        "nombre": "Agua de Azahar x 100cc x 1u - El Castillo",
+        "url": "https://distribuidorapepino.com.ar/shop/vaaazbo0001-agua-de-azahar-x-100cc-x-1u-el-castillo-2523?page=6",
+        "precio": 3883.04,
+        "product_id": "2523"
+      },
+      "candidatos": [
+        {
+          "score": 0.6897,
+          "sku": "VAAAZBO0001",
+          "nombre": "Agua de Azahar x 100cc x 1u - El Castillo",
+          "url": "https://distribuidorapepino.com.ar/shop/vaaazbo0001-agua-de-azahar-x-100cc-x-1u-el-castillo-2523?page=6",
+          "precio": 3883.04,
+          "product_id": "2523"
+        },
+        {
+          "score": 0.6897,
+          "sku": "VAAAZBO0003",
+          "nombre": "Agua de Azahar x 100cc x 3u - El Castillo",
+          "url": "https://distribuidorapepino.com.ar/shop/vaaazbo0003-agua-de-azahar-x-100cc-x-3u-el-castillo-2524?page=6",
+          "precio": 11220.83,
+          "product_id": "2524"
+        },
+        {
+          "score": 0.6881,
+          "sku": "VAAAZBO0012",
+          "nombre": "Agua de Azahar x 100cc x 12u - El Castillo",
+          "url": "https://distribuidorapepino.com.ar/shop/vaaazbo0012-agua-de-azahar-x-100cc-x-12u-el-castillo-2525?page=6",
+          "precio": 43512.86,
+          "product_id": "2525"
+        },
+        {
+          "score": 0.6773,
+          "sku": "VAAAZBT001",
+          "nombre": "Agua de Azahar x 1L x 1u - El Castillo",
+          "url": "https://distribuidorapepino.com.ar/shop/vaaazbt001-agua-de-azahar-x-1l-x-1u-el-castillo-3482?page=6",
+          "precio": 26732.16,
+          "product_id": "3482"
+        },
+        {
+          "score": 0.2929,
+          "sku": "BEAMPRBT006",
+          "nombre": "Agua de Mar x 1Lts x 6u",
+          "url": "https://distribuidorapepino.com.ar/shop/beamprbt006-agua-de-mar-x-1lts-x-6u-4216?page=6",
+          "precio": 28529.28,
+          "product_id": "4216"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "FINCAS RIOJANAS ACEITE DE OLIVA X1LT",
+      "cantidad": {
+        "texto": "5",
+        "numero": 5,
+        "unidad": ""
+      },
+      "stock_real": "1",
+      "busqueda_sugerida": "fincas riojanas aceite oliva",
+      "mejor_match": {
+        "score": 0.6989,
+        "sku": "AYAOFRBT1L01",
+        "nombre": "Aceite de Oliva Extra Virgen - Fincas Riojanas (PET) 1L x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayaofrbt1l01-aceite-de-oliva-extra-virgen-fincas-riojanas-pet-1l-x-1u-2159?page=4&category=10&order=name+asc",
+        "precio": 6619.39,
+        "product_id": "2159"
+      },
+      "candidatos": [
+        {
+          "score": 0.6989,
+          "sku": "AYAOFRBT1L01",
+          "nombre": "Aceite de Oliva Extra Virgen - Fincas Riojanas (PET) 1L x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaofrbt1l01-aceite-de-oliva-extra-virgen-fincas-riojanas-pet-1l-x-1u-2159?page=4&category=10&order=name+asc",
+          "precio": 6619.39,
+          "product_id": "2159"
+        },
+        {
+          "score": 0.6978,
+          "sku": "AYAOFRBT1L12",
+          "nombre": "Aceite de Oliva Extra Virgen - Fincas Riojanas (PET) 1L x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaofrbt1l12-aceite-de-oliva-extra-virgen-fincas-riojanas-pet-1l-x-12u-2161?page=4&category=10&order=name+asc",
+          "precio": 74176.13,
+          "product_id": "2161"
+        },
+        {
+          "score": 0.6957,
+          "sku": "AYAOFRBT5001",
+          "nombre": "Aceite de Oliva Extra Virgen - Fincas Riojanas (PET) 500ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaofrbt5001-aceite-de-oliva-extra-virgen-fincas-riojanas-pet-500ml-x-1u-2162?page=4&category=10&order=name+asc",
+          "precio": 4265.83,
+          "product_id": "2162"
+        },
+        {
+          "score": 0.6947,
+          "sku": "AYAOFRBT50012",
+          "nombre": "Aceite de Oliva Extra Virgen - Fincas Riojanas (PET) 500ml x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaofrbt50012-aceite-de-oliva-extra-virgen-fincas-riojanas-pet-500ml-x-12u-2164?page=4&category=10&order=name+asc",
+          "precio": 47802.39,
+          "product_id": "2164"
+        },
+        {
+          "score": 0.6945,
+          "sku": "AYAOFRBT1L03",
+          "nombre": "Aceite de Oliva Extra Virgen - Fincas Riojanas (PET) 1L x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaofrbt1l03-aceite-de-oliva-extra-virgen-fincas-riojanas-pet-1l-x-3u-2160?page=4&category=10&order=name+asc",
+          "precio": 19128.100000000002,
+          "product_id": "2160"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "FRUTA GLASEADA",
+      "cantidad": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "fruta",
+      "mejor_match": {
+        "score": 0.4518,
+        "sku": "FDFEBS001",
+        "nombre": "Cubos de Fruta Escurrida x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/fdfebs001-cubos-de-fruta-escurrida-x-1kg-2479?page=25",
+        "precio": 3832.19,
+        "product_id": "2479"
+      },
+      "candidatos": [
+        {
+          "score": 0.4518,
+          "sku": "FDFEBS001",
+          "nombre": "Cubos de Fruta Escurrida x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdfebs001-cubos-de-fruta-escurrida-x-1kg-2479?page=25",
+          "precio": 3832.19,
+          "product_id": "2479"
+        },
+        {
+          "score": 0.4368,
+          "sku": "FDFEBS003",
+          "nombre": "Cubos de Fruta Escurrida x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdfebs003-cubos-de-fruta-escurrida-x-3kg-2480?page=25",
+          "precio": 10920.210000000001,
+          "product_id": "2480"
+        },
+        {
+          "score": 0.435,
+          "sku": "FDFECJ010",
+          "nombre": "Cubos de Fruta Escurrida x 10kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdfecj010-cubos-de-fruta-escurrida-x-10kg-2482?page=25",
+          "precio": 35001.200000000004,
+          "product_id": "2482"
+        },
+        {
+          "score": 0.1556,
+          "sku": "FDFGCJ002",
+          "nombre": "Frutas Glaseadas x 2kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdfgcj002-frutas-glaseadas-x-2kg-2483?page=31",
+          "precio": 15558.4,
+          "product_id": "2483"
+        },
+        {
+          "score": 0.0762,
+          "sku": "ESPMBBS001",
+          "nombre": "Pimienta Blanca Molida x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/espmbbs001-pimienta-blanca-molida-x-1kg-2459?page=60",
+          "precio": 34488.28,
+          "product_id": "2459"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 500CC",
+      "cantidad": {
+        "texto": "3",
+        "numero": 3,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "frutos norte aceite oliva",
+      "mejor_match": {
+        "score": 0.6668,
+        "sku": "AYAAOEOFN00021",
+        "nombre": "Aceite de Oliva Extra Virgen Organico x 2lts x 1u - Frutos del Norte",
+        "url": "https://distribuidorapepino.com.ar/shop/ayaaoeofn00021-aceite-de-oliva-extra-virgen-organico-x-2lts-x-1u-frutos-del-norte-4168?page=4&category=10&order=name+asc",
+        "precio": 35974.91,
+        "product_id": "4168"
+      },
+      "candidatos": [
+        {
+          "score": 0.6668,
+          "sku": "AYAAOEOFN00021",
+          "nombre": "Aceite de Oliva Extra Virgen Organico x 2lts x 1u - Frutos del Norte",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaaoeofn00021-aceite-de-oliva-extra-virgen-organico-x-2lts-x-1u-frutos-del-norte-4168?page=4&category=10&order=name+asc",
+          "precio": 35974.91,
+          "product_id": "4168"
+        },
+        {
+          "score": 0.6668,
+          "sku": "AYAAOEOFN00024",
+          "nombre": "Aceite de Oliva Extra Virgen Organico x 2lts x 4u - Frutos del Norte",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaaoeofn00024-aceite-de-oliva-extra-virgen-organico-x-2lts-x-4u-frutos-del-norte-4169?page=4&category=10&order=name+asc",
+          "precio": 134376.87,
+          "product_id": "4169"
+        },
+        {
+          "score": 0.6664,
+          "sku": "AYAAOEFN25001",
+          "nombre": "Aceite de oliva extra virgen organico x 250ml x 1u - Frutos del Norte",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaaoefn25001-aceite-de-oliva-extra-virgen-organico-x-250ml-x-1u-frutos-del-norte-3158?page=5&category=10&order=name+asc",
+          "precio": 5965.12,
+          "product_id": "3158"
+        },
+        {
+          "score": 0.6664,
+          "sku": "AYAAOEFN25003",
+          "nombre": "Aceite de oliva extra virgen organico x 250ml x 3u - Frutos del Norte",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaaoefn25003-aceite-de-oliva-extra-virgen-organico-x-250ml-x-3u-frutos-del-norte-3159?page=5&category=10&order=name+asc",
+          "precio": 17237.45,
+          "product_id": "3159"
+        },
+        {
+          "score": 0.6664,
+          "sku": "AYAAOEOFN5001",
+          "nombre": "Aceite de oliva extra virgen organico x 500ml x 1u - Frutos del Norte",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaaoeofn5001-aceite-de-oliva-extra-virgen-organico-x-500ml-x-1u-frutos-del-norte-2153?page=5&category=10&order=name+asc",
+          "precio": 9900.800000000001,
+          "product_id": "2153"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "HARINA DE ALGARROBA NEGRA",
+      "cantidad": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.3 kg",
+      "busqueda_sugerida": "harina algarroba",
+      "mejor_match": {
+        "score": 0.7613,
+        "sku": "HAHALG001",
+        "nombre": "Harina de algarroba x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/hahalg001-harina-de-algarroba-x-1kg-1666?page=36",
+        "precio": 3761.4700000000003,
+        "product_id": "1666"
+      },
+      "candidatos": [
+        {
+          "score": 0.7613,
+          "sku": "HAHALG001",
+          "nombre": "Harina de algarroba x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/hahalg001-harina-de-algarroba-x-1kg-1666?page=36",
+          "precio": 3761.4700000000003,
+          "product_id": "1666"
+        },
+        {
+          "score": 0.7013,
+          "sku": "HAHALG002",
+          "nombre": "Harina de algarroba x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/hahalg002-harina-de-algarroba-x-3kg-1667?page=36",
+          "precio": 10709.26,
+          "product_id": "1667"
+        },
+        {
+          "score": 0.698,
+          "sku": "HAHALG003",
+          "nombre": "Harina de algarroba x 25kg",
+          "url": "https://distribuidorapepino.com.ar/shop/hahalg003-harina-de-algarroba-x-25kg-3846?page=36",
+          "precio": 85852,
+          "product_id": "3846"
+        },
+        {
+          "score": 0.6167,
+          "sku": "HAHRALDPQ20001",
+          "nombre": "Harina de Algarroba x 200grs x 1u - Dicomere",
+          "url": "https://distribuidorapepino.com.ar/shop/hahraldpq20001-harina-de-algarroba-x-200grs-x-1u-dicomere-3072?page=33",
+          "precio": 2699.4900000000002,
+          "product_id": "3072"
+        },
+        {
+          "score": 0.6167,
+          "sku": "HAHRALDPQ20003",
+          "nombre": "Harina de Algarroba x 200grs x 3u - Dicomere",
+          "url": "https://distribuidorapepino.com.ar/shop/hahraldpq20003-harina-de-algarroba-x-200grs-x-3u-dicomere-3073?page=33",
+          "precio": 7800.74,
+          "product_id": "3073"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "HARINA DE AVENA",
+      "cantidad": {
+        "texto": "8 kg",
+        "numero": 8,
+        "unidad": "kg"
+      },
+      "stock_real": "2.2 kg",
+      "busqueda_sugerida": "harina avena",
+      "mejor_match": {
+        "score": 0.9667,
+        "sku": "HAHAVBS001",
+        "nombre": "Harina de avena x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/hahavbs001-harina-de-avena-x-1kg-1691?page=36",
+        "precio": 1328.71,
+        "product_id": "1691"
+      },
+      "candidatos": [
+        {
+          "score": 0.9667,
+          "sku": "HAHAVBS001",
+          "nombre": "Harina de avena x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/hahavbs001-harina-de-avena-x-1kg-1691?page=36",
+          "precio": 1328.71,
+          "product_id": "1691"
+        },
+        {
+          "score": 0.9067,
+          "sku": "HAHAVBS003",
+          "nombre": "Harina de avena x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/hahavbs003-harina-de-avena-x-3kg-1692?page=36",
+          "precio": 3676.46,
+          "product_id": "1692"
+        },
+        {
+          "score": 0.9022,
+          "sku": "HAHAVBS025",
+          "nombre": "Harina de avena x 25kg",
+          "url": "https://distribuidorapepino.com.ar/shop/hahavbs025-harina-de-avena-x-25kg-4167?page=36",
+          "precio": 29057.600000000002,
+          "product_id": "4167"
+        },
+        {
+          "score": 0.5263,
+          "sku": "HAHACBS001",
+          "nombre": "Harina de centeno x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/hahacbs001-harina-de-centeno-x-1kg-1975?page=36",
+          "precio": 1852.03,
+          "product_id": "1975"
+        },
+        {
+          "score": 0.52,
+          "sku": "HAHALG001",
+          "nombre": "Harina de algarroba x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/hahalg001-harina-de-algarroba-x-1kg-1666?page=36",
+          "precio": 3761.4700000000003,
+          "product_id": "1666"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "HIGOS NEGROS",
+      "cantidad": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.4 kg",
+      "busqueda_sugerida": "higos negros",
+      "mejor_match": {
+        "score": 0.8571,
+        "sku": "FDHINNBS001",
+        "nombre": "Higos Negros Nacionales x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/fdhinnbs001-higos-negros-nacionales-x-1kg-1460?page=37",
+        "precio": 9701.95,
+        "product_id": "1460"
+      },
+      "candidatos": [
+        {
+          "score": 0.8571,
+          "sku": "FDHINNBS001",
+          "nombre": "Higos Negros Nacionales x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdhinnbs001-higos-negros-nacionales-x-1kg-1460?page=37",
+          "precio": 9701.95,
+          "product_id": "1460"
+        },
+        {
+          "score": 0.8271,
+          "sku": "FDHINNBS003",
+          "nombre": "Higos Negros Nacionales x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdhinnbs003-higos-negros-nacionales-x-3kg-1461?page=37",
+          "precio": 27982.86,
+          "product_id": "1461"
+        },
+        {
+          "score": 0.8271,
+          "sku": "FDHINNCJ005",
+          "nombre": "Higos Negros Nacionales x 5kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdhinncj005-higos-negros-nacionales-x-5kg-3945?page=37",
+          "precio": 45614.4,
+          "product_id": "3945"
+        },
+        {
+          "score": 0.52,
+          "sku": "FDHITBS001",
+          "nombre": "Higos Turcos x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdhitbs001-higos-turcos-x-1kg-1463?page=37",
+          "precio": 25967.55,
+          "product_id": "1463"
+        },
+        {
+          "score": 0.5125,
+          "sku": "CLPORNEBS001",
+          "nombre": "Porotos negros x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clpornebs001-porotos-negros-x-1kg-2327?page=63",
+          "precio": 1427.71,
+          "product_id": "2327"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "LENTEJAS",
+      "cantidad": {
+        "texto": "7 kg",
+        "numero": 7,
+        "unidad": "kg"
+      },
+      "stock_real": "2.8 kg",
+      "busqueda_sugerida": "lentejas",
+      "mejor_match": {
+        "score": 0.8503,
+        "sku": "CLLENBS001",
+        "nombre": "Lentejas turcas x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/cllenbs001-lentejas-turcas-x-1kg-2298?page=41",
+        "precio": 3529.4900000000002,
+        "product_id": "2298"
+      },
+      "candidatos": [
+        {
+          "score": 0.8503,
+          "sku": "CLLENBS001",
+          "nombre": "Lentejas turcas x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/cllenbs001-lentejas-turcas-x-1kg-2298?page=41",
+          "precio": 3529.4900000000002,
+          "product_id": "2298"
+        },
+        {
+          "score": 0.8203,
+          "sku": "CLLENBS003",
+          "nombre": "Lentejas turcas x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/cllenbs003-lentejas-turcas-x-3kg-2299?page=41",
+          "precio": 10031.99,
+          "product_id": "2299"
+        },
+        {
+          "score": 0.8167,
+          "sku": "CLLENBS025",
+          "nombre": "Lentejas turcas x 25kg",
+          "url": "https://distribuidorapepino.com.ar/shop/cllenbs025-lentejas-turcas-x-25kg-3948?page=41",
+          "precio": 77266.8,
+          "product_id": "3948"
+        },
+        {
+          "score": 0.1091,
+          "sku": "CLLENJBS001",
+          "nombre": "Lentejon x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/cllenjbs001-lentejon-x-1kg-2305?page=41",
+          "precio": 2205.63,
+          "product_id": "2305"
+        },
+        {
+          "score": 0.1091,
+          "sku": "CLLENJBS003",
+          "nombre": "Lentejon x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/cllenjbs003-lentejon-x-3kg-2306?page=41",
+          "precio": 6211.54,
+          "product_id": "2306"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "LINO SEMILLA",
+      "cantidad": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.5 kg",
+      "busqueda_sugerida": "lino",
+      "mejor_match": {
+        "score": 0.4824,
+        "sku": "SELINBS001",
+        "nombre": "Semillas de Lino x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/selinbs001-semillas-de-lino-x-1kg-1796?page=69",
+        "precio": 2375.36,
+        "product_id": "1796"
+      },
+      "candidatos": [
+        {
+          "score": 0.4824,
+          "sku": "SELINBS001",
+          "nombre": "Semillas de Lino x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/selinbs001-semillas-de-lino-x-1kg-1796?page=69",
+          "precio": 2375.36,
+          "product_id": "1796"
+        },
+        {
+          "score": 0.4524,
+          "sku": "SELINBS003",
+          "nombre": "Semillas de Lino x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/selinbs003-semillas-de-lino-x-3kg-1797?page=69",
+          "precio": 6702.2,
+          "product_id": "1797"
+        },
+        {
+          "score": 0.45,
+          "sku": "SELINBS025",
+          "nombre": "Semillas de Lino x 25kg",
+          "url": "https://distribuidorapepino.com.ar/shop/selinbs025-semillas-de-lino-x-25kg-3950?page=69",
+          "precio": 53492.4,
+          "product_id": "3950"
+        },
+        {
+          "score": 0.4159,
+          "sku": "SELINCUPQ001",
+          "nombre": "Semillas de Lino x 1kg x 1u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/selincupq001-semillas-de-lino-x-1kg-x-1u-cumana-3859?page=69",
+          "precio": 2966,
+          "product_id": "3859"
+        },
+        {
+          "score": 0.4159,
+          "sku": "SELINCUPQ003",
+          "nombre": "Semillas de Lino x 1kg x 3u  - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/selincupq003-semillas-de-lino-x-1kg-x-3u-cumana-3860?page=69",
+          "precio": 8570.86,
+          "product_id": "3860"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "MACA KALLPA X500",
+      "cantidad": {
+        "texto": "3",
+        "numero": 3,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "maca",
+      "mejor_match": {
+        "score": 0.3725,
+        "sku": "SUMAKBS500001",
+        "nombre": "Maca x 500grs x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/sumakbs500001-maca-x-500grs-x-1u-1835?page=42",
+        "precio": 1414.4,
+        "product_id": "1835"
+      },
+      "candidatos": [
+        {
+          "score": 0.3725,
+          "sku": "SUMAKBS500001",
+          "nombre": "Maca x 500grs x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/sumakbs500001-maca-x-500grs-x-1u-1835?page=42",
+          "precio": 1414.4,
+          "product_id": "1835"
+        },
+        {
+          "score": 0.3725,
+          "sku": "SUMAKBS500003",
+          "nombre": "Maca x 500grs x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/sumakbs500003-maca-x-500grs-x-3u-1836?page=42",
+          "precio": 4087.2000000000003,
+          "product_id": "1836"
+        },
+        {
+          "score": 0.3695,
+          "sku": "SUMAKBS500012",
+          "nombre": "Maca x 500grs x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/sumakbs500012-maca-x-500grs-x-12u-1837?page=42",
+          "precio": 15849.6,
+          "product_id": "1837"
+        },
+        {
+          "score": 0.3667,
+          "sku": "SUMAKBS500100",
+          "nombre": "Maca x 500grs x 100u",
+          "url": "https://distribuidorapepino.com.ar/shop/sumakbs500100-maca-x-500grs-x-100u-1838?page=42",
+          "precio": 132080,
+          "product_id": "1838"
+        },
+        {
+          "score": 0.359,
+          "sku": "SUMANBS150050",
+          "nombre": "Maca Negra x 150grs x 50u",
+          "url": "https://distribuidorapepino.com.ar/shop/sumanbs150050-maca-negra-x-150grs-x-50u-1842?page=42",
+          "precio": 62341.76,
+          "product_id": "1842"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "MANI CON CASCARA",
+      "cantidad": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.6 kg",
+      "busqueda_sugerida": "mani con cascara",
+      "mejor_match": {
+        "score": 0.8912,
+        "sku": "FSMACBS001",
+        "nombre": "Mani con Cascara Virginia x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/fsmacbs001-mani-con-cascara-virginia-x-1kg-1566?page=43",
+        "precio": 2629.9500000000003,
+        "product_id": "1566"
+      },
+      "candidatos": [
+        {
+          "score": 0.8912,
+          "sku": "FSMACBS001",
+          "nombre": "Mani con Cascara Virginia x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmacbs001-mani-con-cascara-virginia-x-1kg-1566?page=43",
+          "precio": 2629.9500000000003,
+          "product_id": "1566"
+        },
+        {
+          "score": 0.8642,
+          "sku": "FSMACBS003",
+          "nombre": "Mani con Cascara Virginia x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmacbs003-mani-con-cascara-virginia-x-3kg-1567?page=43",
+          "precio": 5966.21,
+          "product_id": "1567"
+        },
+        {
+          "score": 0.8613,
+          "sku": "FSMACBS020",
+          "nombre": "Mani con Cascara Virginia x 20kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmacbs020-mani-con-cascara-virginia-x-20kg-1568?page=43",
+          "precio": 47548.8,
+          "product_id": "1568"
+        },
+        {
+          "score": 0.8264,
+          "sku": "FSMACBS25001",
+          "nombre": "Mani con Cascara Virginia x 250grs x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmacbs25001-mani-con-cascara-virginia-x-250grs-x-1u-1565?page=43",
+          "precio": 762.9,
+          "product_id": "1565"
+        },
+        {
+          "score": 0.6543,
+          "sku": "FSNUCCBS001",
+          "nombre": "Nueces con Cascara +36 x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsnuccbs001-nueces-con-cascara-36-x-1kg-1612?page=52",
+          "precio": 7156.03,
+          "product_id": "1612"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "MANI CON CHOCOLATE",
+      "cantidad": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "stock_real": "0.1 kg",
+      "busqueda_sugerida": "mani con chocolate",
+      "mejor_match": {
+        "score": 0.832,
+        "sku": "BSMACHSBS1001",
+        "nombre": "Mani con chocolate semi amargo x 1kg x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/bsmachsbs1001-mani-con-chocolate-semi-amargo-x-1kg-x-1u-2249?page=44",
+        "precio": 18090.18,
+        "product_id": "2249"
+      },
+      "candidatos": [
+        {
+          "score": 0.832,
+          "sku": "BSMACHSBS1001",
+          "nombre": "Mani con chocolate semi amargo x 1kg x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/bsmachsbs1001-mani-con-chocolate-semi-amargo-x-1kg-x-1u-2249?page=44",
+          "precio": 18090.18,
+          "product_id": "2249"
+        },
+        {
+          "score": 0.832,
+          "sku": "BSMACHSBS1003",
+          "nombre": "Mani con chocolate semi amargo x 1kg x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/bsmachsbs1003-mani-con-chocolate-semi-amargo-x-1kg-x-3u-2250?page=44",
+          "precio": 54270.53,
+          "product_id": "2250"
+        },
+        {
+          "score": 0.83,
+          "sku": "BSMACHSBS1012",
+          "nombre": "Mani con chocolate semi amargo x 1kg x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/bsmachsbs1012-mani-con-chocolate-semi-amargo-x-1kg-x-12u-2251?page=44",
+          "precio": 217082.11000000002,
+          "product_id": "2251"
+        },
+        {
+          "score": 0.755,
+          "sku": "BSMACHBS5001",
+          "nombre": "Mani con chocolate recubierto con cobertura semiamargo x 500grs x 1u - Chocolart",
+          "url": "https://distribuidorapepino.com.ar/shop/bsmachbs5001-mani-con-chocolate-recubierto-con-cobertura-semiamargo-x-500grs-x-1u-chocolart-2246?page=44",
+          "precio": 7284.16,
+          "product_id": "2246"
+        },
+        {
+          "score": 0.755,
+          "sku": "BSMACHBS5003",
+          "nombre": "Mani con chocolate recubierto con cobertura semiamargo x 500grs x 3u - Chocolart",
+          "url": "https://distribuidorapepino.com.ar/shop/bsmachbs5003-mani-con-chocolate-recubierto-con-cobertura-semiamargo-x-500grs-x-3u-chocolart-2247?page=44",
+          "precio": 21049.08,
+          "product_id": "2247"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "MANI CON SAL TOSTADO PELADO",
+      "cantidad": {
+        "texto": "2 kg",
+        "numero": 2,
+        "unidad": "kg"
+      },
+      "stock_real": "1.2 kg",
+      "busqueda_sugerida": "mani sal tostado",
+      "mejor_match": {
+        "score": 0.5578,
+        "sku": "FSMASSVBS001",
+        "nombre": "Mani Repelado Tostado Sin Sal Virginia x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/fsmassvbs001-mani-repelado-tostado-sin-sal-virginia-x-1kg-3144?page=43",
+        "precio": 2559.23,
+        "product_id": "3144"
+      },
+      "candidatos": [
+        {
+          "score": 0.5578,
+          "sku": "FSMASSVBS001",
+          "nombre": "Mani Repelado Tostado Sin Sal Virginia x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmassvbs001-mani-repelado-tostado-sin-sal-virginia-x-1kg-3144?page=43",
+          "precio": 2559.23,
+          "product_id": "3144"
+        },
+        {
+          "score": 0.5506,
+          "sku": "FSMASSBS001",
+          "nombre": "Mani Repelado Tostado Sin Sal S1 A x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmassbs001-mani-repelado-tostado-sin-sal-s1-a-x-1kg-1574?page=43",
+          "precio": 2078.34,
+          "product_id": "1574"
+        },
+        {
+          "score": 0.5449,
+          "sku": "FSMASSVBS003",
+          "nombre": "Mani Repelado Tostado Sin Sal Virginia x 3kg ",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmassvbs003-mani-repelado-tostado-sin-sal-virginia-x-3kg-3145?page=43",
+          "precio": 7233.74,
+          "product_id": "3145"
+        },
+        {
+          "score": 0.5436,
+          "sku": "FSMASSVBS025",
+          "nombre": "Mani Repelado Tostado Sin Sal Virginia x 25kg ",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmassvbs025-mani-repelado-tostado-sin-sal-virginia-x-25kg-3146?page=43",
+          "precio": 57785,
+          "product_id": "3146"
+        },
+        {
+          "score": 0.541,
+          "sku": "FSMASSBS003",
+          "nombre": "Mani Repelado Tostado Sin Sal S1 A x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmassbs003-mani-repelado-tostado-sin-sal-s1-a-x-3kg-1575?page=43",
+          "precio": 5843.54,
+          "product_id": "1575"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "NUECES PARTIDAS EXTRALIGHT",
+      "cantidad": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "nueces",
+      "mejor_match": {
+        "score": 0.4175,
+        "sku": "FSNUCELLBS001",
+        "nombre": "Nueces cuartillos extra light x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/fsnucellbs001-nueces-cuartillos-extra-light-x-1kg-3026?page=53",
+        "precio": 17056.83,
+        "product_id": "3026"
+      },
+      "candidatos": [
+        {
+          "score": 0.4175,
+          "sku": "FSNUCELLBS001",
+          "nombre": "Nueces cuartillos extra light x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsnucellbs001-nueces-cuartillos-extra-light-x-1kg-3026?page=53",
+          "precio": 17056.83,
+          "product_id": "3026"
+        },
+        {
+          "score": 0.4158,
+          "sku": "FSNUMELBS001",
+          "nombre": "Nueces Mariposa Extra Light x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsnumelbs001-nueces-mariposa-extra-light-x-1kg-1626?page=52",
+          "precio": 18188.350000000002,
+          "product_id": "1626"
+        },
+        {
+          "score": 0.4025,
+          "sku": "FSNUCELLBS005",
+          "nombre": "Nueces cuartillos extra light x 5kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsnucellbs005-nueces-cuartillos-extra-light-x-5kg-3027?page=53",
+          "precio": 81822.29000000001,
+          "product_id": "3027"
+        },
+        {
+          "score": 0.4008,
+          "sku": "FSNUMELBS003",
+          "nombre": "Nueces Mariposa Extra Light x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsnumelbs003-nueces-mariposa-extra-light-x-3kg-1627?page=52",
+          "precio": 52446.82,
+          "product_id": "1627"
+        },
+        {
+          "score": 0.4008,
+          "sku": "FSNUMELBS005",
+          "nombre": "Nueces Mariposa Extra Light x 5kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsnumelbs005-nueces-mariposa-extra-light-x-5kg-1628?page=52",
+          "precio": 87193.6,
+          "product_id": "1628"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "NUTZ PASTA DE MANI 380G",
+      "cantidad": {
+        "texto": "3",
+        "numero": 3,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "pasta mani",
+      "mejor_match": {
+        "score": 0.536,
+        "sku": "DPPMN1801",
+        "nombre": "Pasta de Mani x 180grs x 1u ",
+        "url": "https://distribuidorapepino.com.ar/shop/dppmn1801-pasta-de-mani-x-180grs-x-1u-2868?page=56",
+        "precio": 1881.15,
+        "product_id": "2868"
+      },
+      "candidatos": [
+        {
+          "score": 0.536,
+          "sku": "DPPMN1801",
+          "nombre": "Pasta de Mani x 180grs x 1u ",
+          "url": "https://distribuidorapepino.com.ar/shop/dppmn1801-pasta-de-mani-x-180grs-x-1u-2868?page=56",
+          "precio": 1881.15,
+          "product_id": "2868"
+        },
+        {
+          "score": 0.536,
+          "sku": "DPPMN1803",
+          "nombre": "Pasta de Mani x 180grs x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/dppmn1803-pasta-de-mani-x-180grs-x-3u-2869?page=56",
+          "precio": 5435.9800000000005,
+          "product_id": "2869"
+        },
+        {
+          "score": 0.536,
+          "sku": "DPPMN3801",
+          "nombre": "Pasta de Mani x 360grs x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/dppmn3801-pasta-de-mani-x-360grs-x-1u-2380?page=57",
+          "precio": 2560.06,
+          "product_id": "2380"
+        },
+        {
+          "score": 0.536,
+          "sku": "DPPMN3803",
+          "nombre": "Pasta de Mani x 360grs x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/dppmn3803-pasta-de-mani-x-360grs-x-3u-2381?page=57",
+          "precio": 7397.83,
+          "product_id": "2381"
+        },
+        {
+          "score": 0.5333,
+          "sku": "DPPMN10001",
+          "nombre": "Pasta de Mani x 10kg x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/dppmn10001-pasta-de-mani-x-10kg-x-1u-1959?page=56",
+          "precio": 43454.32,
+          "product_id": "1959"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "PAPAYA MULTICOLOR",
+      "cantidad": {
+        "texto": "1.5 kg",
+        "numero": 1.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.5 kg",
+      "busqueda_sugerida": "papaya multicolor",
+      "mejor_match": {
+        "score": 0.7846,
+        "sku": "FDPAPBS001",
+        "nombre": "Cubos de Papaya Multicolor (ideal para mixs) x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/fdpapbs001-cubos-de-papaya-multicolor-ideal-para-mixs-x-1kg-1469?page=25",
+        "precio": 6145.74,
+        "product_id": "1469"
+      },
+      "candidatos": [
+        {
+          "score": 0.7846,
+          "sku": "FDPAPBS001",
+          "nombre": "Cubos de Papaya Multicolor (ideal para mixs) x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdpapbs001-cubos-de-papaya-multicolor-ideal-para-mixs-x-1kg-1469?page=25",
+          "precio": 6145.74,
+          "product_id": "1469"
+        },
+        {
+          "score": 0.776,
+          "sku": "FDPAPCJ007",
+          "nombre": "Cubos de Papaya Multicolor (ideal para mixs) x 7kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fdpapcj007-cubos-de-papaya-multicolor-ideal-para-mixs-x-7kg-3365?page=25",
+          "precio": 39623.96,
+          "product_id": "3365"
+        },
+        {
+          "score": 0.08,
+          "sku": "CLATRBS001",
+          "nombre": "Avena tradicional x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clatrbs001-avena-tradicional-x-1kg-2286?page=14",
+          "precio": 1427.58,
+          "product_id": "2286"
+        },
+        {
+          "score": 0.08,
+          "sku": "CLATRBS003",
+          "nombre": "Avena tradicional x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clatrbs003-avena-tradicional-x-3kg-2287?page=14",
+          "precio": 3960.7200000000003,
+          "product_id": "2287"
+        },
+        {
+          "score": 0.078,
+          "sku": "CLATRBS030",
+          "nombre": "Avena tradicional x 30kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clatrbs030-avena-tradicional-x-30kg-3647?page=14",
+          "precio": 37638.840000000004,
+          "product_id": "3647"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "PASAS DE UVA GRANDES JUMBO",
+      "cantidad": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.7 kg",
+      "busqueda_sugerida": "pasas uva jumbo",
+      "mejor_match": {
+        "score": 0.6767,
+        "sku": "FSPAJFSSBS001",
+        "nombre": "Pasas de Uva sin Semillas Jumbo Flame x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/fspajfssbs001-pasas-de-uva-sin-semillas-jumbo-flame-x-1kg-2916?page=55",
+        "precio": 4963.71,
+        "product_id": "2916"
+      },
+      "candidatos": [
+        {
+          "score": 0.6767,
+          "sku": "FSPAJFSSBS001",
+          "nombre": "Pasas de Uva sin Semillas Jumbo Flame x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fspajfssbs001-pasas-de-uva-sin-semillas-jumbo-flame-x-1kg-2916?page=55",
+          "precio": 4963.71,
+          "product_id": "2916"
+        },
+        {
+          "score": 0.6717,
+          "sku": "FSPAJSSBS001",
+          "nombre": "Pasas de Uva sin Semillas Jumbo superior x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fspajssbs001-pasas-de-uva-sin-semillas-jumbo-superior-x-1kg-1640?page=55",
+          "precio": 5034.43,
+          "product_id": "1640"
+        },
+        {
+          "score": 0.6639,
+          "sku": "FSPAJFSSBS003",
+          "nombre": "Pasas de Uva sin Semillas Jumbo Flame x 3kg ",
+          "url": "https://distribuidorapepino.com.ar/shop/fspajfssbs003-pasas-de-uva-sin-semillas-jumbo-flame-x-3kg-2917?page=55",
+          "precio": 14193.23,
+          "product_id": "2917"
+        },
+        {
+          "score": 0.6621,
+          "sku": "FSPAJFSSCJ010",
+          "nombre": "Pasas de Uva sin Semillas Jumbo Flame x 10kg ",
+          "url": "https://distribuidorapepino.com.ar/shop/fspajfsscj010-pasas-de-uva-sin-semillas-jumbo-flame-x-10kg-2918?page=55",
+          "precio": 45567.6,
+          "product_id": "2918"
+        },
+        {
+          "score": 0.6588,
+          "sku": "FSPAJSSBS003",
+          "nombre": "Pasas de Uva sin Semillas Jumbo superior x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fspajssbs003-pasas-de-uva-sin-semillas-jumbo-superior-x-3kg-1641?page=55",
+          "precio": 14383.49,
+          "product_id": "1641"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "PASAS RUBIAS",
+      "cantidad": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.4 kg",
+      "busqueda_sugerida": "pasas rubias",
+      "mejor_match": {
+        "score": 0.788,
+        "sku": "FSPASRBS001",
+        "nombre": "Pasas de Uva Rubias sin Semillas x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/fspasrbs001-pasas-de-uva-rubias-sin-semillas-x-1kg-1644?page=55",
+        "precio": 7863.2300000000005,
+        "product_id": "1644"
+      },
+      "candidatos": [
+        {
+          "score": 0.788,
+          "sku": "FSPASRBS001",
+          "nombre": "Pasas de Uva Rubias sin Semillas x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fspasrbs001-pasas-de-uva-rubias-sin-semillas-x-1kg-1644?page=55",
+          "precio": 7863.2300000000005,
+          "product_id": "1644"
+        },
+        {
+          "score": 0.776,
+          "sku": "FSPASRBS003",
+          "nombre": "Pasas de Uva Rubias sin Semillas x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fspasrbs003-pasas-de-uva-rubias-sin-semillas-x-3kg-1645?page=55",
+          "precio": 22557.89,
+          "product_id": "1645"
+        },
+        {
+          "score": 0.7741,
+          "sku": "FSPASRCJ010",
+          "nombre": "Pasas de Uva Rubias sin Semillas x 10kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fspasrcj010-pasas-de-uva-rubias-sin-semillas-x-10kg-1646?page=54",
+          "precio": 72644,
+          "product_id": "1646"
+        },
+        {
+          "score": 0.4474,
+          "sku": "FSMSPBS001",
+          "nombre": "Mix sin Pasas x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmspbs001-mix-sin-pasas-x-1kg-1601?page=51",
+          "precio": 12953.06,
+          "product_id": "1601"
+        },
+        {
+          "score": 0.4324,
+          "sku": "FSMSPBS003",
+          "nombre": "Mix sin Pasas x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmspbs003-mix-sin-pasas-x-3kg-1602?page=51",
+          "precio": 37259.39,
+          "product_id": "1602"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "POROTOS COLORADOS",
+      "cantidad": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "porotos colorados",
+      "mejor_match": {
+        "score": 0.8945,
+        "sku": "CLPCBS001",
+        "nombre": "Porotos colorados DRK x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/clpcbs001-porotos-colorados-drk-x-1kg-2321?page=62",
+        "precio": 1243.84,
+        "product_id": "2321"
+      },
+      "candidatos": [
+        {
+          "score": 0.8945,
+          "sku": "CLPCBS001",
+          "nombre": "Porotos colorados DRK x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clpcbs001-porotos-colorados-drk-x-1kg-2321?page=62",
+          "precio": 1243.84,
+          "product_id": "2321"
+        },
+        {
+          "score": 0.8645,
+          "sku": "CLPCBS003",
+          "nombre": "Porotos colorados DRK x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clpcbs003-porotos-colorados-drk-x-3kg-2322?page=62",
+          "precio": 3431.13,
+          "product_id": "2322"
+        },
+        {
+          "score": 0.8611,
+          "sku": "CLPCBS025",
+          "nombre": "Porotos colorados DRK x 25kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clpcbs025-porotos-colorados-drk-x-25kg-2323?page=62",
+          "precio": 27076.4,
+          "product_id": "2323"
+        },
+        {
+          "score": 0.5189,
+          "sku": "CLPORNEBS001",
+          "nombre": "Porotos negros x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clpornebs001-porotos-negros-x-1kg-2327?page=63",
+          "precio": 1427.71,
+          "product_id": "2327"
+        },
+        {
+          "score": 0.5128,
+          "sku": "CLPOPABS001",
+          "nombre": "Porotos pallares x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/clpopabs001-porotos-pallares-x-1kg-2330?page=63",
+          "precio": 4539.39,
+          "product_id": "2330"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "SEMILLAS DE AMAPOLA",
+      "cantidad": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.5 kg",
+      "busqueda_sugerida": "semillas amapola",
+      "mejor_match": {
+        "score": 0.8862,
+        "sku": "SEAMABS001",
+        "nombre": "Semillas de Amapola Turquia x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/seamabs001-semillas-de-amapola-turquia-x-1kg-2516?page=67",
+        "precio": 10762.75,
+        "product_id": "2516"
+      },
+      "candidatos": [
+        {
+          "score": 0.8862,
+          "sku": "SEAMABS001",
+          "nombre": "Semillas de Amapola Turquia x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/seamabs001-semillas-de-amapola-turquia-x-1kg-2516?page=67",
+          "precio": 10762.75,
+          "product_id": "2516"
+        },
+        {
+          "score": 0.8562,
+          "sku": "SEAMABS003",
+          "nombre": "Semillas de Amapola Turquia x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/seamabs003-semillas-de-amapola-turquia-x-3kg-2517?page=68",
+          "precio": 30936.65,
+          "product_id": "2517"
+        },
+        {
+          "score": 0.8534,
+          "sku": "SEAMABS025",
+          "nombre": "Semillas de Amapola Turquia x 25kg",
+          "url": "https://distribuidorapepino.com.ar/shop/seamabs025-semillas-de-amapola-turquia-x-25kg-2518?page=68",
+          "precio": 249301,
+          "product_id": "2518"
+        },
+        {
+          "score": 0.5268,
+          "sku": "SECHIBS001",
+          "nombre": "Semillas de Chia x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/sechibs001-semillas-de-chia-x-1kg-1786?page=68",
+          "precio": 6307.39,
+          "product_id": "1786"
+        },
+        {
+          "score": 0.5268,
+          "sku": "SELINBS001",
+          "nombre": "Semillas de Lino x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/selinbs001-semillas-de-lino-x-1kg-1796?page=69",
+          "precio": 2375.36,
+          "product_id": "1796"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "SEMILLAS DE ZAPALLO",
+      "cantidad": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.3 kg",
+      "busqueda_sugerida": "semillas zapallo",
+      "mejor_match": {
+        "score": 0.8026,
+        "sku": "SEZAPAACUPQ20001",
+        "nombre": "Semillas de Zapallo AA x 200grs x 1u - Cumaná",
+        "url": "https://distribuidorapepino.com.ar/shop/sezapaacupq20001-semillas-de-zapallo-aa-x-200grs-x-1u-cumana-3412?page=70",
+        "precio": 2503.38,
+        "product_id": "3412"
+      },
+      "candidatos": [
+        {
+          "score": 0.8026,
+          "sku": "SEZAPAACUPQ20001",
+          "nombre": "Semillas de Zapallo AA x 200grs x 1u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/sezapaacupq20001-semillas-de-zapallo-aa-x-200grs-x-1u-cumana-3412?page=70",
+          "precio": 2503.38,
+          "product_id": "3412"
+        },
+        {
+          "score": 0.8026,
+          "sku": "SEZAPAACUPQ20003",
+          "nombre": "Semillas de Zapallo AA x 200grs x 3u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/sezapaacupq20003-semillas-de-zapallo-aa-x-200grs-x-3u-cumana-3413?page=70",
+          "precio": 7234.03,
+          "product_id": "3413"
+        },
+        {
+          "score": 0.8006,
+          "sku": "SEZAPAACUPQ20010",
+          "nombre": "Semillas de Zapallo AA x 200grs x 10u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/sezapaacupq20010-semillas-de-zapallo-aa-x-200grs-x-10u-cumana-3414?page=70",
+          "precio": 23377.14,
+          "product_id": "3414"
+        },
+        {
+          "score": 0.5366,
+          "sku": "SELINBS001",
+          "nombre": "Semillas de Lino x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/selinbs001-semillas-de-lino-x-1kg-1796?page=69",
+          "precio": 2375.36,
+          "product_id": "1796"
+        },
+        {
+          "score": 0.5333,
+          "sku": "SEPSYBS001",
+          "nombre": "Semillas de psyllium x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/sepsybs001-semillas-de-psyllium-x-1kg-1812?page=70",
+          "precio": 10291.15,
+          "product_id": "1812"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "VITALIKA ACEITE DE LINO 250CC",
+      "cantidad": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "aceite lino 250cc",
+      "mejor_match": {
+        "score": 0.6517,
+        "sku": "AYAALVBT25001",
+        "nombre": "Aceite de lino prensado en frio x 250cc x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayaalvbt25001-aceite-de-lino-prensado-en-frio-x-250cc-x-1u-2172?page=4&category=10&order=name+asc",
+        "precio": 4647.72,
+        "product_id": "2172"
+      },
+      "candidatos": [
+        {
+          "score": 0.6517,
+          "sku": "AYAALVBT25001",
+          "nombre": "Aceite de lino prensado en frio x 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaalvbt25001-aceite-de-lino-prensado-en-frio-x-250cc-x-1u-2172?page=4&category=10&order=name+asc",
+          "precio": 4647.72,
+          "product_id": "2172"
+        },
+        {
+          "score": 0.6517,
+          "sku": "AYAALVBT25003",
+          "nombre": "Aceite de lino prensado en frio x 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaalvbt25003-aceite-de-lino-prensado-en-frio-x-250cc-x-3u-2173?page=4&category=10&order=name+asc",
+          "precio": 13430.54,
+          "product_id": "2173"
+        },
+        {
+          "score": 0.6503,
+          "sku": "AYAALVBT25016",
+          "nombre": "Aceite de lino prensado en frio x 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayaalvbt25016-aceite-de-lino-prensado-en-frio-x-250cc-x-16u-2174?page=4&category=10&order=name+asc",
+          "precio": 69442.38,
+          "product_id": "2174"
+        },
+        {
+          "score": 0.5259,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126?category=11&order=name+asc",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.5259,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127?category=11&order=name+asc",
+          "precio": 23897.49,
+          "product_id": "2127"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "DOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO",
+      "cantidad": {
+        "texto": "12",
+        "numero": 12,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "dona magdalena sin azucar",
+      "mejor_match": {
+        "score": 0.5408,
+        "sku": "DPDDLST40003",
+        "nombre": "Dulce de leche sin azucar con Stevia 400gr x 3u - Doña Magdalena",
+        "url": "https://distribuidorapepino.com.ar/shop/dpddlst40003-dulce-de-leche-sin-azucar-con-stevia-400gr-x-3u-dona-magdalena-2363?page=27",
+        "precio": 20089.41,
+        "product_id": "2363"
+      },
+      "candidatos": [
+        {
+          "score": 0.5408,
+          "sku": "DPDDLST40003",
+          "nombre": "Dulce de leche sin azucar con Stevia 400gr x 3u - Doña Magdalena",
+          "url": "https://distribuidorapepino.com.ar/shop/dpddlst40003-dulce-de-leche-sin-azucar-con-stevia-400gr-x-3u-dona-magdalena-2363?page=27",
+          "precio": 20089.41,
+          "product_id": "2363"
+        },
+        {
+          "score": 0.5402,
+          "sku": "DPDDLSP40003",
+          "nombre": "Dulce de leche sin azucar con Splenda 400gr x 3u - Doña Magdalena",
+          "url": "https://distribuidorapepino.com.ar/shop/dpddlsp40003-dulce-de-leche-sin-azucar-con-splenda-400gr-x-3u-dona-magdalena-2361?page=27",
+          "precio": 16632.04,
+          "product_id": "2361"
+        },
+        {
+          "score": 0.5402,
+          "sku": "DPDDLST40012",
+          "nombre": "Dulce de leche sin azucar con Stevia 400gr x 12u - Doña Magdalena",
+          "url": "https://distribuidorapepino.com.ar/shop/dpddlst40012-dulce-de-leche-sin-azucar-con-stevia-400gr-x-12u-dona-magdalena-2364?page=27",
+          "precio": 77903.98,
+          "product_id": "2364"
+        },
+        {
+          "score": 0.5397,
+          "sku": "DPDDLSP40012",
+          "nombre": "Dulce de leche sin azucar con Splenda 400gr x 12u - Doña Magdalena",
+          "url": "https://distribuidorapepino.com.ar/shop/dpddlsp40012-dulce-de-leche-sin-azucar-con-splenda-400gr-x-12u-dona-magdalena-2360?page=27",
+          "precio": 64496.75,
+          "product_id": "2360"
+        },
+        {
+          "score": 0.5397,
+          "sku": "DPDDLST40001",
+          "nombre": "Dulce de leche sin azucar con Stevia x 400gr x 1u - Doña Magdalena",
+          "url": "https://distribuidorapepino.com.ar/shop/dpddlst40001-dulce-de-leche-sin-azucar-con-stevia-x-400gr-x-1u-dona-magdalena-2362?page=27",
+          "precio": 6952.06,
+          "product_id": "2362"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "MIX FRUTOS ROJOS CUBITOS",
+      "cantidad": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "frutos rojos",
+      "mejor_match": {
+        "score": 0.4905,
+        "sku": "BSBLADFRPQ0012",
+        "nombre": "Barritas Frutos Rojos x 30grs x 12u ",
+        "url": "https://distribuidorapepino.com.ar/shop/bsbladfrpq0012-barritas-frutos-rojos-x-30grs-x-12u-4268?page=15",
+        "precio": 12556.69,
+        "product_id": "4268"
+      },
+      "candidatos": [
+        {
+          "score": 0.4905,
+          "sku": "BSBLADFRPQ0012",
+          "nombre": "Barritas Frutos Rojos x 30grs x 12u ",
+          "url": "https://distribuidorapepino.com.ar/shop/bsbladfrpq0012-barritas-frutos-rojos-x-30grs-x-12u-4268?page=15",
+          "precio": 12556.69,
+          "product_id": "4268"
+        },
+        {
+          "score": 0.47,
+          "sku": "FSMXFSCUPQ25001",
+          "nombre": "Mix de Frutos Secos x 250grs x 1u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmxfscupq25001-mix-de-frutos-secos-x-250grs-x-1u-cumana-3395?page=50",
+          "precio": 4138.55,
+          "product_id": "3395"
+        },
+        {
+          "score": 0.47,
+          "sku": "FSMXFSCUPQ25003",
+          "nombre": "Mix de Frutos Secos x 250grs x 3u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmxfscupq25003-mix-de-frutos-secos-x-250grs-x-3u-cumana-3396?page=50",
+          "precio": 11959.19,
+          "product_id": "3396"
+        },
+        {
+          "score": 0.4685,
+          "sku": "FSMXFSCUPQ25010",
+          "nombre": "Mix de Frutos Secos x 250grs x 10u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmxfscupq25010-mix-de-frutos-secos-x-250grs-x-10u-cumana-3397?page=50",
+          "precio": 38646.74,
+          "product_id": "3397"
+        },
+        {
+          "score": 0.4415,
+          "sku": "FSMXCPCUPQ25001",
+          "nombre": "Mix de Frutos Secos con Pasas x 250grs x 1u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsmxcpcupq25001-mix-de-frutos-secos-con-pasas-x-250grs-x-1u-cumana-3401?page=50",
+          "precio": 3332.48,
+          "product_id": "3401"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "CASTAÑAS DE CAJU PARTIDAS",
+      "cantidad": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "castanas caju partidas",
+      "mejor_match": {
+        "score": 0.9217,
+        "sku": "FSCJSP3BS001",
+        "nombre": "Castañas de Caju partidas SP3 x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/fscjsp3bs001-castanas-de-caju-partidas-sp3-x-1kg-4198?page=19",
+        "precio": 9701.95,
+        "product_id": "4198"
+      },
+      "candidatos": [
+        {
+          "score": 0.9217,
+          "sku": "FSCJSP3BS001",
+          "nombre": "Castañas de Caju partidas SP3 x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fscjsp3bs001-castanas-de-caju-partidas-sp3-x-1kg-4198?page=19",
+          "precio": 9701.95,
+          "product_id": "4198"
+        },
+        {
+          "score": 0.8947,
+          "sku": "FSCJSP3BS003",
+          "nombre": "Castañas de Caju partidas SP3 x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fscjsp3bs003-castanas-de-caju-partidas-sp3-x-3kg-4199?page=19",
+          "precio": 27871.25,
+          "product_id": "4199"
+        },
+        {
+          "score": 0.8842,
+          "sku": "FSCJSP3CJ2268",
+          "nombre": "Castañas de Caju partidas SP3 x 22,68kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fscjsp3cj2268-castanas-de-caju-partidas-sp3-x-22-68kg-4200?page=19",
+          "precio": 203699.06,
+          "product_id": "4200"
+        },
+        {
+          "score": 0.8451,
+          "sku": "FSCASP3BS001",
+          "nombre": "Castañas de Caju P3 partidas Dunorte Brasil x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fscasp3bs001-castanas-de-caju-p3-partidas-dunorte-brasil-x-1kg-2865?page=18",
+          "precio": 12813.630000000001,
+          "product_id": "2865"
+        },
+        {
+          "score": 0.8323,
+          "sku": "FSCASP3BS003",
+          "nombre": "Castañas de Caju P3 partidas Dunorte Brasil x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fscasp3bs003-castanas-de-caju-p3-partidas-dunorte-brasil-x-3kg-2866?page=18",
+          "precio": 36865.74,
+          "product_id": "2866"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "SAL ROSA GRUESA",
+      "cantidad": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.4 kg",
+      "busqueda_sugerida": "sal gruesa",
+      "mejor_match": {
+        "score": 0.621,
+        "sku": "SARGBS001",
+        "nombre": "Sal Rosada del Himalaya gruesa x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/sargbs001-sal-rosada-del-himalaya-gruesa-x-1kg-1777?page=66",
+        "precio": 2064.19,
+        "product_id": "1777"
+      },
+      "candidatos": [
+        {
+          "score": 0.621,
+          "sku": "SARGBS001",
+          "nombre": "Sal Rosada del Himalaya gruesa x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/sargbs001-sal-rosada-del-himalaya-gruesa-x-1kg-1777?page=66",
+          "precio": 2064.19,
+          "product_id": "1777"
+        },
+        {
+          "score": 0.603,
+          "sku": "SARGBS003",
+          "nombre": "Sal Rosada del Himalaya gruesa x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/sargbs003-sal-rosada-del-himalaya-gruesa-x-3kg-1778?page=66",
+          "precio": 5802.66,
+          "product_id": "1778"
+        },
+        {
+          "score": 0.6007,
+          "sku": "SARGBS025",
+          "nombre": "Sal Rosada del Himalaya gruesa x 25kg",
+          "url": "https://distribuidorapepino.com.ar/shop/sargbs025-sal-rosada-del-himalaya-gruesa-x-25kg-1779?page=66",
+          "precio": 46228,
+          "product_id": "1779"
+        },
+        {
+          "score": 0.5984,
+          "sku": "SAMGMCJ50001",
+          "nombre": "Sal Marina Gruesa x 500grs x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/samgmcj50001-sal-marina-gruesa-x-500grs-x-1u-4180?page=66",
+          "precio": 1543.1100000000001,
+          "product_id": "4180"
+        },
+        {
+          "score": 0.5984,
+          "sku": "SAMGMCJ50003",
+          "nombre": "Sal Marina Gruesa x 500grs x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/samgmcj50003-sal-marina-gruesa-x-500grs-x-3u-4181?page=66",
+          "precio": 4637.5,
+          "product_id": "4181"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "GARRAPIÑADA DE MANI",
+      "cantidad": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "stock_real": "0.1 kg",
+      "busqueda_sugerida": "garrapinada mani",
+      "mejor_match": {
+        "score": 0.9727,
+        "sku": "BSGARMABS001",
+        "nombre": "Garrapiñada de mani x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/bsgarmabs001-garrapinada-de-mani-x-1kg-1175?page=31",
+        "precio": 5388.03,
+        "product_id": "1175"
+      },
+      "candidatos": [
+        {
+          "score": 0.9727,
+          "sku": "BSGARMABS001",
+          "nombre": "Garrapiñada de mani x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/bsgarmabs001-garrapinada-de-mani-x-1kg-1175?page=31",
+          "precio": 5388.03,
+          "product_id": "1175"
+        },
+        {
+          "score": 0.9127,
+          "sku": "BSGARMABS003",
+          "nombre": "Garrapiñada de mani x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/bsgarmabs003-garrapinada-de-mani-x-3kg-1176?page=31",
+          "precio": 15420.630000000001,
+          "product_id": "1176"
+        },
+        {
+          "score": 0.9089,
+          "sku": "BSGARMABS010",
+          "nombre": "Garrapiñada de mani x 10kg",
+          "url": "https://distribuidorapepino.com.ar/shop/bsgarmabs010-garrapinada-de-mani-x-10kg-1177?page=31",
+          "precio": 49530,
+          "product_id": "1177"
+        },
+        {
+          "score": 0.4959,
+          "sku": "BSGALMPQ001",
+          "nombre": "Garrapiñada de Almendras x 1kg x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/bsgalmpq001-garrapinada-de-almendras-x-1kg-x-1u-3362?page=31",
+          "precio": 18033.600000000002,
+          "product_id": "3362"
+        },
+        {
+          "score": 0.4959,
+          "sku": "BSGALMPQ003",
+          "nombre": "Garrapiñada de Almendras x 1kg x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/bsgalmpq003-garrapinada-de-almendras-x-1kg-x-3u-3363?page=31",
+          "precio": 52111.8,
+          "product_id": "3363"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "DATILES DEGLET NOUR CON CAROZO ARGELIA R",
+      "cantidad": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "stock_real": "0.2 kg",
+      "busqueda_sugerida": "datiles deglet nour con",
+      "mejor_match": {
+        "score": 0.8971,
+        "sku": "FDDCCARBS001",
+        "nombre": "Datiles Deglet Nour con Carozo Argelia x 1kg",
+        "url": "https://distribuidorapepino.com.ar/shop/fddccarbs001-datiles-deglet-nour-con-carozo-argelia-x-1kg-1449?page=26",
+        "precio": 7863.2300000000005,
+        "product_id": "1449"
+      },
+      "candidatos": [
+        {
+          "score": 0.8971,
+          "sku": "FDDCCARBS001",
+          "nombre": "Datiles Deglet Nour con Carozo Argelia x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fddccarbs001-datiles-deglet-nour-con-carozo-argelia-x-1kg-1449?page=26",
+          "precio": 7863.2300000000005,
+          "product_id": "1449"
+        },
+        {
+          "score": 0.8714,
+          "sku": "FDDCCARBS003",
+          "nombre": "Datiles Deglet Nour con Carozo Argelia x 3kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fddccarbs003-datiles-deglet-nour-con-carozo-argelia-x-3kg-1450?page=26",
+          "precio": 22557.89,
+          "product_id": "1450"
+        },
+        {
+          "score": 0.8714,
+          "sku": "FDDCCARBS005",
+          "nombre": "Datiles Deglet Nour con Carozo Argelia x 5kg",
+          "url": "https://distribuidorapepino.com.ar/shop/fddccarbs005-datiles-deglet-nour-con-carozo-argelia-x-5kg-3714?page=26",
+          "precio": 36894,
+          "product_id": "3714"
+        },
+        {
+          "score": 0.7615,
+          "sku": "FDDCCARIBS001",
+          "nombre": "Datiles Deglet Nour con Carozo Israel x 1kg ",
+          "url": "https://distribuidorapepino.com.ar/shop/fddccaribs001-datiles-deglet-nour-con-carozo-israel-x-1kg-3416?page=26",
+          "precio": 11116.35,
+          "product_id": "3416"
+        },
+        {
+          "score": 0.7401,
+          "sku": "FDDCCARIBS005",
+          "nombre": "Datiles Deglet Nour con Carozo Israel x 5kg ",
+          "url": "https://distribuidorapepino.com.ar/shop/fddccaribs005-datiles-deglet-nour-con-carozo-israel-x-5kg-3417?page=26",
+          "precio": 51511.200000000004,
+          "product_id": "3417"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "CUMANA ARANDANOS ROJOS 250G",
+      "cantidad": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "cumana arandanos rojos",
+      "mejor_match": {
+        "score": 0.7028,
+        "sku": "FSARACUPQ25001",
+        "nombre": "Arandanos Rojos Deshidratados x 250grs x 1u - Cumaná",
+        "url": "https://distribuidorapepino.com.ar/shop/fsaracupq25001-arandanos-rojos-deshidratados-x-250grs-x-1u-cumana-3409?page=11",
+        "precio": 3117.91,
+        "product_id": "3409"
+      },
+      "candidatos": [
+        {
+          "score": 0.7028,
+          "sku": "FSARACUPQ25001",
+          "nombre": "Arandanos Rojos Deshidratados x 250grs x 1u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsaracupq25001-arandanos-rojos-deshidratados-x-250grs-x-1u-cumana-3409?page=11",
+          "precio": 3117.91,
+          "product_id": "3409"
+        },
+        {
+          "score": 0.7028,
+          "sku": "FSARACUPQ25003",
+          "nombre": "Arandanos Rojos Deshidratados x 250grs x 3u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsaracupq25003-arandanos-rojos-deshidratados-x-250grs-x-3u-cumana-3410?page=11",
+          "precio": 9009.84,
+          "product_id": "3410"
+        },
+        {
+          "score": 0.7014,
+          "sku": "FSARACUPQ25010",
+          "nombre": "Arandanos Rojos Deshidratados x 250grs x 10u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsaracupq25010-arandanos-rojos-deshidratados-x-250grs-x-10u-cumana-3411?page=11",
+          "precio": 29115.77,
+          "product_id": "3411"
+        },
+        {
+          "score": 0.6789,
+          "sku": "FSARAACUPQ001",
+          "nombre": "Arandanos Rojos Deshidratados Azucarados x 1kg x 1u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsaraacupq001-arandanos-rojos-deshidratados-azucarados-x-1kg-x-1u-cumana-3865?page=11",
+          "precio": 11101.01,
+          "product_id": "3865"
+        },
+        {
+          "score": 0.6789,
+          "sku": "FSARAACUPQ003",
+          "nombre": "Arandanos Rojos Deshidratados Azucarados x 1kg x 3u - Cumaná",
+          "url": "https://distribuidorapepino.com.ar/shop/fsaraacupq003-arandanos-rojos-deshidratados-azucarados-x-1kg-x-3u-cumana-3866?page=11",
+          "precio": 32078.66,
+          "product_id": "3866"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "MIEL BEEPURE CREMOSA PREMIUM 500G",
+      "cantidad": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "miel beepure cremosa premium",
+      "mejor_match": {
+        "score": 0.7804,
+        "sku": "MILBPCPT50001",
+        "nombre": "Miel Cremosa Premium x 500Gr x 1u - Beepure",
+        "url": "https://distribuidorapepino.com.ar/shop/milbpcpt50001-miel-cremosa-premium-x-500gr-x-1u-beepure-1733?page=46",
+        "precio": 4886.75,
+        "product_id": "1733"
+      },
+      "candidatos": [
+        {
+          "score": 0.7804,
+          "sku": "MILBPCPT50001",
+          "nombre": "Miel Cremosa Premium x 500Gr x 1u - Beepure",
+          "url": "https://distribuidorapepino.com.ar/shop/milbpcpt50001-miel-cremosa-premium-x-500gr-x-1u-beepure-1733?page=46",
+          "precio": 4886.75,
+          "product_id": "1733"
+        },
+        {
+          "score": 0.7804,
+          "sku": "MILBPCPT50003",
+          "nombre": "Miel Cremosa Premium x 500Gr x 3u - Beepure",
+          "url": "https://distribuidorapepino.com.ar/shop/milbpcpt50003-miel-cremosa-premium-x-500gr-x-3u-beepure-1734?page=47",
+          "precio": 14121.28,
+          "product_id": "1734"
+        },
+        {
+          "score": 0.7804,
+          "sku": "MILBPCPT50006",
+          "nombre": "Miel Cremosa Premium x 500Gr x 6u - Beepure",
+          "url": "https://distribuidorapepino.com.ar/shop/milbpcpt50006-miel-cremosa-premium-x-500gr-x-6u-beepure-1735?page=47",
+          "precio": 27380.18,
+          "product_id": "1735"
+        },
+        {
+          "score": 0.7786,
+          "sku": "MILBPCPT50018",
+          "nombre": "Miel Cremosa Premium x 500Gr x 18u - Beepure",
+          "url": "https://distribuidorapepino.com.ar/shop/milbpcpt50018-miel-cremosa-premium-x-500gr-x-18u-beepure-4321?page=46",
+          "precio": 82140.55,
+          "product_id": "4321"
+        },
+        {
+          "score": 0.6243,
+          "sku": "MILBPLPT50001",
+          "nombre": "Miel liquida Premium x 500Gr x 1u - Beepure",
+          "url": "https://distribuidorapepino.com.ar/shop/milbplpt50001-miel-liquida-premium-x-500gr-x-1u-beepure-1736?page=48",
+          "precio": 4415.76,
+          "product_id": "1736"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+      "cantidad": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "pasta dental encias sanas",
+      "mejor_match": {
+        "score": 0.6508,
+        "sku": "CSPDASHMCJ10001",
+        "nombre": "Pasta dental ayurvedica en gel Sudanta Encias sanas con hinojo y menta x 100grs x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/cspdashmcj10001-pasta-dental-ayurvedica-en-gel-sudanta-encias-sanas-con-hinojo-y-menta-x-100grs-x-1u-2907?page=57",
+        "precio": 4723.43,
+        "product_id": "2907"
+      },
+      "candidatos": [
+        {
+          "score": 0.6508,
+          "sku": "CSPDASHMCJ10001",
+          "nombre": "Pasta dental ayurvedica en gel Sudanta Encias sanas con hinojo y menta x 100grs x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/cspdashmcj10001-pasta-dental-ayurvedica-en-gel-sudanta-encias-sanas-con-hinojo-y-menta-x-100grs-x-1u-2907?page=57",
+          "precio": 4723.43,
+          "product_id": "2907"
+        },
+        {
+          "score": 0.6508,
+          "sku": "CSPDASHMCJ10003",
+          "nombre": "Pasta dental ayurvedica en gel Sudanta Encias sanas con hinojo y menta x 100grs x 3u ",
+          "url": "https://distribuidorapepino.com.ar/shop/cspdashmcj10003-pasta-dental-ayurvedica-en-gel-sudanta-encias-sanas-con-hinojo-y-menta-x-100grs-x-3u-2908?page=57",
+          "precio": 13649.32,
+          "product_id": "2908"
+        },
+        {
+          "score": 0.6499,
+          "sku": "CSPDASHMCJ10010",
+          "nombre": "Pasta dental ayurvedica en gel Sudanta Encias sanas con hinojo y menta x 100grs x 10u ",
+          "url": "https://distribuidorapepino.com.ar/shop/cspdashmcj10010-pasta-dental-ayurvedica-en-gel-sudanta-encias-sanas-con-hinojo-y-menta-x-100grs-x-10u-2909?page=57",
+          "precio": 44108.5,
+          "product_id": "2909"
+        },
+        {
+          "score": 0.6488,
+          "sku": "CSPDASHMC5001",
+          "nombre": "Pasta dental ayurvedica en gel Sudanta Encias sanas con hinojo y menta x 50grs x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/cspdashmc5001-pasta-dental-ayurvedica-en-gel-sudanta-encias-sanas-con-hinojo-y-menta-x-50grs-x-1u-3100?page=57",
+          "precio": 2833.78,
+          "product_id": "3100"
+        },
+        {
+          "score": 0.6488,
+          "sku": "CSPDASHMC5003",
+          "nombre": "Pasta dental ayurvedica en gel Sudanta Encias sanas con hinojo y menta x 50grs x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/cspdashmc5003-pasta-dental-ayurvedica-en-gel-sudanta-encias-sanas-con-hinojo-y-menta-x-50grs-x-3u-3101?page=58",
+          "precio": 8188.78,
+          "product_id": "3101"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "EL CASTILLO EXTRACTO DE VAINILLA 30CM",
+      "cantidad": {
+        "texto": "2",
+        "numero": 2,
+        "unidad": ""
+      },
+      "stock_real": "1",
+      "busqueda_sugerida": "castillo extracto vainilla",
+      "mejor_match": {
+        "score": 0.6674,
+        "sku": "VAEXCAST3001",
+        "nombre": "Extracto de Vainilla Natural 30 cm3 x 1u - El Castillo",
+        "url": "https://distribuidorapepino.com.ar/shop/vaexcast3001-extracto-de-vainilla-natural-30-cm3-x-1u-el-castillo-1909?page=29",
+        "precio": 3717.04,
+        "product_id": "1909"
+      },
+      "candidatos": [
+        {
+          "score": 0.6674,
+          "sku": "VAEXCAST3001",
+          "nombre": "Extracto de Vainilla Natural 30 cm3 x 1u - El Castillo",
+          "url": "https://distribuidorapepino.com.ar/shop/vaexcast3001-extracto-de-vainilla-natural-30-cm3-x-1u-el-castillo-1909?page=29",
+          "precio": 3717.04,
+          "product_id": "1909"
+        },
+        {
+          "score": 0.6617,
+          "sku": "VAEXCAS10001",
+          "nombre": "Extracto de Vainilla Natural 100 cm3 x 1u - El Castillo",
+          "url": "https://distribuidorapepino.com.ar/shop/vaexcas10001-extracto-de-vainilla-natural-100-cm3-x-1u-el-castillo-1912?page=29",
+          "precio": 5601.02,
+          "product_id": "1912"
+        },
+        {
+          "score": 0.6617,
+          "sku": "VAEXCAS5L01",
+          "nombre": "Extracto de Vainilla Natural 250 cm3 x 1u - El Castillo",
+          "url": "https://distribuidorapepino.com.ar/shop/vaexcas5l01-extracto-de-vainilla-natural-250-cm3-x-1u-el-castillo-1915?page=29",
+          "precio": 10692.86,
+          "product_id": "1915"
+        },
+        {
+          "score": 0.5119,
+          "sku": "VAEXCAST3003",
+          "nombre": "Extracto de Vainilla Natural 30 cm3 x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/vaexcast3003-extracto-de-vainilla-natural-30-cm3-x-3u-1910?page=29",
+          "precio": 10741.16,
+          "product_id": "1910"
+        },
+        {
+          "score": 0.5102,
+          "sku": "VAEXCAST3012",
+          "nombre": "Extracto de Vainilla Natural 30 cm3 x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/vaexcast3012-extracto-de-vainilla-natural-30-cm3-x-12u-1911?page=29",
+          "precio": 41652.75,
+          "product_id": "1911"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "BIO NATIVA ACEITE DE OREGANO 30CC",
+      "cantidad": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "bio nativa aceite oregano",
+      "mejor_match": {
+        "score": 0.8905,
+        "sku": "CSAORBNBT3001",
+        "nombre": "Aceite de Oregano x 30cc x 1u - Bio Nativa",
+        "url": "https://distribuidorapepino.com.ar/shop/csaorbnbt3001-aceite-de-oregano-x-30cc-x-1u-bio-nativa-4173?page=4",
+        "precio": 6930.56,
+        "product_id": "4173"
+      },
+      "candidatos": [
+        {
+          "score": 0.8905,
+          "sku": "CSAORBNBT3001",
+          "nombre": "Aceite de Oregano x 30cc x 1u - Bio Nativa",
+          "url": "https://distribuidorapepino.com.ar/shop/csaorbnbt3001-aceite-de-oregano-x-30cc-x-1u-bio-nativa-4173?page=4",
+          "precio": 6930.56,
+          "product_id": "4173"
+        },
+        {
+          "score": 0.8905,
+          "sku": "CSAORBNBT3003",
+          "nombre": "Aceite de Oregano x 30cc x 3u - Bio Nativa",
+          "url": "https://distribuidorapepino.com.ar/shop/csaorbnbt3003-aceite-de-oregano-x-30cc-x-3u-bio-nativa-4175?page=4",
+          "precio": 20027.28,
+          "product_id": "4175"
+        },
+        {
+          "score": 0.8889,
+          "sku": "CSAORBNBT3024",
+          "nombre": "Aceite de Oregano x 30cc x 24u - Bio Nativa",
+          "url": "https://distribuidorapepino.com.ar/shop/csaorbnbt3024-aceite-de-oregano-x-30cc-x-24u-bio-nativa-4176?page=4",
+          "precio": 155326.08000000002,
+          "product_id": "4176"
+        },
+        {
+          "score": 0.3736,
+          "sku": "ESOREBS001",
+          "nombre": "Oregano x 1kg",
+          "url": "https://distribuidorapepino.com.ar/shop/esorebs001-oregano-x-1kg-2447?page=53",
+          "precio": 7715.32,
+          "product_id": "2447"
+        },
+        {
+          "score": 0.2832,
+          "sku": "ESOREBS003",
+          "nombre": "Oregano x 1kg x 3un",
+          "url": "https://distribuidorapepino.com.ar/shop/esorebs003-oregano-x-1kg-x-3un-2448?page=53",
+          "precio": 22373.29,
+          "product_id": "2448"
+        }
+      ],
+      "estado": "sugerido"
+    }
+  ]
+}

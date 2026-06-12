@@ -1,0 +1,152 @@
+
+CLAUDE. ok, antes la critica: Ahora tengo una imagen completa del sistema. Acá va la crítica:
+
+Lo que entendí
+Es un sistema en dos capas: un servidor Python local (8765) que parsea el Excel de Dux, mantiene equivalencias y llama a la IA, más una extensión Chrome que actúa en la web de Pepino y le habla al servidor. La IA solo sugiere, Tati confirma, y las equivalencias confirmadas son sagradas. El diseño conceptual es sólido.
+
+Lo que está bien
+Arquitectura: el desacople por contrato (pedido_para_carga.v1) es la decisión más importante y está bien ejecutada. Cuando cambies el generador web, el asistente no necesita saber nada.
+Regla de aprendizaje: que solo se aprenda al presionar "Confirmar equiv." explícitamente es correcto y valioso. Muchos proyectos similares lo hacen automático y se arruinan solos.
+Fallback de modelos: el servidor prueba modelos en cascada si el primero falla. Bien.
+Detección de página de producto: isProductDetailPage() + matchingSingleResultCard() es defensiva y correcta. No deja que Tati cargue desde una lista de resultados por accidente.
+Cantidad: packageSizeFromTitle() + quantityForProviderInput() con requiresConfirmation cuando la conversión no es exacta es exactamente lo correcto. No inventa, pregunta.
+
+Bugs y riesgos reales
+1. Race condition en autocarga (severidad alta)
+processAutoLoad() navega con location.href = targetUrl y luego espera a que el content script se vuelva a inyectar. El estado de autocarga se guarda en localStorage, que persiste entre páginas — eso está bien. Pero el delay(1800) después de hacer click en "Agregar" es hardcodeado. Si Pepino tarda más (red lenta, producto con variantes), hace click en "Agregar" antes de que el botón esté activo, o avanza a la siguiente página sin confirmar que el producto se agregó. No hay verificación de que el carrito efectivamente cambió.
+2. CURRENT_PAYLOAD global sin lock (severidad media)
+El servidor usa ThreadingHTTPServer y tiene un global mutable CURRENT_PAYLOAD. Si dos requests llegan casi simultáneos (poco probable en uso real, pero posible), puede leer un estado parcialmente escrito. En Python, el GIL protege operaciones atómicas pero no la secuencia completa de enrich_payload_with_matches → CURRENT_PAYLOAD = response.
+3. load_local_env() silencia duplicados pero no advierte (severidad baja)
+pythonif key and key not in os.environ:
+    os.environ[key] = value
+Si el .env tiene un valor y el sistema operativo ya tiene esa variable definida, usa el del sistema sin avisar. En Windows esto puede ser confuso si alguien configura AI_PROVIDER como variable de sistema y se pregunta por qué no tiene efecto el .env.
+4. Precio parseado como Number con fallback a string vacío (severidad baja)
+jsprecio: Number(node.dataset.product_price || priceNode?.textContent || 0) || ""
+Si el precio es "0" legítimamente, queda como "". Poco probable en Pepino pero puede romper comparaciones de precio futuras.
+5. pageProductFromDom() no está visible en el código adjunto (no vi líneas 427-480)
+Esa función construye la equivalencia que se guarda. Si lee location.href directamente como url_proveedor sin limpiar query params, pueden guardarse URLs con ?debug=1 o parámetros de sesión que después no navegan bien.
+
+Fragilidades del content script
+Los selectores de Odoo son frágiles por diseño. Pepino usa Odoo eCommerce y Odoo cambia clases entre versiones. Los selectores como .o_wsale_product_btn, .o_wsale_product_grid_wrapper, #product_details, #add_to_cart son específicos de Odoo 16-17. Si Pepino actualiza, todo el flujo de detección de página, cantidad y botón se rompe silenciosamente. Considerá al menos un test de sanidad al cargar: si no encuentra ningún selector conocido, avisar en el panel.
+findAddButton() busca texto "agregar"/"anadir". Si Pepino cambia el texto del botón (en inglés, o "Comprar"), el botón no se encuentra y el error es "No encontre el boton Agregar al carrito" — no obvio para Tati.
+updateRiskyActionButtons() en setInterval(1000) — está bien como guard, pero si hay muchos items y el DOM es pesado, puede causar jank. Alternativa más limpia: MutationObserver sobre el body.
+
+UX para Tati (con poca experiencia en computadora)
+Demasiados botones visibles a la vez. El panel tiene ~14 botones, varios de los cuales no corresponden en todo momento. Para alguien con poca experiencia, esto es confuso. Sugerencia: agrupación progresiva — un estado "sin pedido" muestra solo "Traer pedido", un estado "pedido cargado" muestra el flujo principal, un estado "ficha abierta" habilita los botones de acción.
+window.alert() y window.confirm() en el flujo de IA — en algunas versiones de Chrome dentro de extensiones, los diálogos nativos pueden bloquearse o mostrarse de forma extraña. Mejor integrar esos mensajes en el propio panel (#bv-pepino-status o un área de confirmación inline).
+El mensaje de "Cantidad convertida" aparece solo en el status bar pequeño. Para una conversión no exacta que requiere confirmación, el confirm() es correcto, pero el texto técnico ("3.5 kg / presentacion Arandanos x 3kg = 1 unidad(es)") puede no ser legible para Tati. Podría simplificarse a "El pedido pide 3.5 kg. Pepino vende bolsas de 3 kg. ¿Cargo 1 bolsa?"
+
+Sugerencias de mejora sin romper el principio
+Corto plazo:
+
+Agregar un log visible en el panel al final de la autocarga: qué se cargó y qué quedó pendiente, en texto simple.
+En processAutoLoad, antes de hacer button.click(), verificar que el input de cantidad tenga el valor correcto (no que Odoo lo reseteó con JS propio).
+Guardar en la equivalencia confirmada también el package_size detectado al momento de confirmar, para no tener que re-parsear el título cada vez.
+
+Mediano plazo:
+
+El SEARCH_OVERRIDES hardcodeado en el content script debería vivir en el servidor (como parte de la equivalencia: campo busqueda_usable), no en el JS. Ya está el campo, falta migrar esa lógica.
+Agregar un endpoint /api/health que devuelva también versión del esquema de equivalencias y cantidad de productos en catálogo, para que el panel pueda mostrar "Catálogo: 340 productos | Equivalencias: 58 confirmadas".
+Test unitario mínimo para quantityForProviderInput con los 3-4 casos de borde que documentaste en MATCHING_Y_APRENDIZAJE.md.
+
+Arquitectural:
+
+El chrome_profile_directory: "Profile 6" hardcodeado en build_contract() es un dato operativo de la máquina de Tati metido en el contrato. Debería estar en .env o en un config separado, no inferido desde el nombre del proveedor.
+
+
+Resumen ejecutivo: el proyecto está bien pensado y mejor que el promedio de proyectos de automatización operativa de este tipo. Los riesgos serios son dos: la autocarga sin verificación de éxito, y la fragilidad inherente de los selectores CSS de Odoo. Todo lo demás es pulido. Para el uso que tienen —Tati revisa antes de confirmar— el nivel de riesgo es manejable.
+
+
+
+
+
+
+GEMINI:    
+
+ ¡Hola! Entiendo perfectamente el proyecto y la verdad es que está muy bien encarado. Se nota que pensaste a fondo en el flujo de trabajo real del negocio.
+
+Estás armando un "puente" semiautomático entre su sistema interno (Dux/Excel) y la tienda online de Distribuidora Pepino (que usa Odoo). El objetivo es ayudar a Tati a armar el carrito de compras leyendo un contrato JSON servido localmente, sugiriendo equivalencias de productos (con ayuda de una IA como desempatador) y cargando cantidades, pero manteniendo la regla de oro: la IA asiste, pero Tati siempre tiene la última palabra y es quien confirma la compra.
+
+Acá tenés mi crítica constructiva dividida por áreas, enfocada en mejorar la robustez y la experiencia de usuario.
+Lo que está excelente (No lo cambies)
+
+    Arquitectura desacoplada: Separar el generador del pedido (Excel/Dux) del asistente web mediante un contrato estable (pedido_para_carga.v1) es la mejor decisión a largo plazo. Si mañana cambian el sistema web, la extensión sigue funcionando.
+
+    Filosofía "Human-in-the-loop": La regla de que el asistente nunca finalice la compra ni aprenda automáticamente al agregar al carrito evita desastres financieros y de stock.
+
+    Manejo de Packs vs. Unidades: La lógica comercial de priorizar packs grandes cuando se piden varios kilos/unidades y realizar la conversión matemática está muy bien modelada.
+
+    Privacidad de las APIs: Mantener las claves de OpenRouter/Groq en el servidor local .env y no en la extensión de Chrome es la forma segura de hacerlo.
+
+Riesgos de Seguridad y Fragilidad (Bugs potenciales)
+
+    Corrupción de archivos JSON (Servidor): En 05_app_local_server.py, estás usando ThreadingHTTPServer. Si la extensión manda dos requests simultáneos para guardar equivalencias o catálogos, dos hilos podrían intentar escribir en EQUIVALENCES_DB_PATH o PEPINO_CATALOG_PATH al mismo tiempo, dejando el JSON corrupto o vacío.
+
+    Ejecución de subprocesos peligrosa: El endpoint /api/open-chrome usa subprocess.Popen pasando la URL directamente desde el payload. Aunque valide que empiece con http, un payload malicioso inyectado localmente podría intentar explotar argumentos de Chrome.
+
+    Fragilidad del DOM (Extensión): El script 08_extension_pepino_content.js depende muchísimo de clases específicas de Odoo como .o_wsale_product_btn, .oe_product_cart o #add_to_cart. Si Pepino actualiza su plantilla web, la extensión se rompe silenciosamente.
+
+    Reintentos de IA en bucle: En la función call_chat_completion, si el prompt falla por formato, iterar sobre la lista de modelos de respaldo enviará el mismo error a tres APIs distintas, demorando la respuesta.
+
+Sugerencias de Mejora y UX para Tati
+
+    Feedback visual en tareas largas: La función updateCatalog navega hasta 260 URLs con un delay de 180ms. Esto tarda minutos. El botón se deshabilita, pero notificar solo con texto en #bv-pepino-status puede hacer que Tati piense que se colgó. Necesita una barra de progreso visual.
+
+    Evitar los window.alert: Usar alertas nativas del navegador para mostrar las sugerencias de la IA es invasivo e interrumpe el flujo de trabajo. Sería mejor renderizar esa información dentro del panel #bv-pepino-panel o en un modal custom.
+
+    Mejorar el parseo de cantidades: La expresión regular ([0-9]+(?:[,.][0-9]+)?)\s*([a-z]*) asume formatos limpios. Si el Excel llega a decir "3.5 aprox" o "3,500 kg", podría fallar o capturar mal la unidad.
+
+    Botón de pánico/Reinicio: Tati necesita un botón claro en el panel para cancelar cualquier acción de "autocarga" en progreso o limpiar el estado si se confunde de pedido.
+
+Es un desarrollo súper sólido y pragmático. Para arrancar a pulir, ¿preferís que veamos cómo agregar "locks" (bloqueos) en Python para evitar que los JSON se rompan, o nos enfocamos en mejorar la captura de datos en el frontend por si Pepino cambia la web?
+
+decime que upgrades le harias a futuro? ya que este asistente no solo sera para pepino sino para varias paginas de distribuidores, muchos tienen el mismo sistema, otros similar, otros cargar un excel
+
+¡Excelente visión! Pensar en escalar desde el día uno es lo que separa un script temporal de un sistema que realmente transforma el negocio. Ya sentaste unas bases muy sólidas con el "Principio de desacople" y el contrato estable pedido_para_carga.v1.
+
+Para que este asistente soporte 5, 10 o 20 proveedores distintos (webs, Excels, WhatsApps) sin que el código se vuelva un monstruo inmanejable, estos son los upgrades arquitectónicos y funcionales que te sugiero para el futuro:
+1. Abstracción por Plataforma (No por Proveedor)
+
+Actualmente tenés la lógica acoplada a "Pepino". Si muchos usan el mismo sistema (ej. Odoo, TiendaNube, WooCommerce), no deberías repetir código.
+
+    Crear "Motores" (Engines): En lugar de pepino-content.js, deberías tener odoo-engine.js, woocommerce-engine.js, etc.
+
+    Diccionario de Proveedores: Un archivo de configuración JSON en el servidor que mapee dominios con motores. Ejemplo:
+    JSON
+
+    {
+      "distribuidorapepino.com.ar": { "engine": "odoo", "nombre": "Pepino" },
+      "otromayorista.com": { "engine": "odoo", "nombre": "Otro Mayorista", "selectors_override": { "search": "#busqueda_custom" } }
+    }
+
+    Ventaja: Si mañana sumás 3 proveedores nuevos que usan Odoo, ¡ya tenés el 95% del trabajo hecho! Solo agregás sus URLs al diccionario.
+
+2. Refactor de la Extensión de Chrome
+
+Si agregás dominios directamente en el manifest.json bajo content_scripts, vas a tener que actualizar la extensión constantemente.
+
+    Inyección Dinámica: Cambiá el enfoque. Usá el permiso activeTab o host_permissions: ["<all_urls>"] (si es solo para uso interno). Que el background.js detecte en qué página está el usuario, consulte al servidor local si ese dominio es de un proveedor conocido, y si lo es, inyecte dinámicamente el "motor" correspondiente (ej. odoo-engine.js) usando chrome.scripting.executeScript.
+
+    Migrar la UI a Web Components o un Framework ligero: Estás inyectando un bloque enorme de HTML como string. A futuro, para mantenerlo limpio, te conviene usar Web Components nativos o algo muy liviano como Preact/Svelte compilado en un solo archivo. Esto encapsula el CSS y evita que los estilos de la página del proveedor rompan tu panel.
+
+3. Soporte Multicanal (Excel / CSV / WhatsApp)
+
+El documento de arquitectura ya lo prevé, pero así es cómo deberías implementarlo a futuro:
+
+    Proveedores Excel/CSV: Si un proveedor requiere que le suban un Excel a su portal o se lo manden por mail, el asistente web no necesita abrir un panel lateral. El servidor de Python debería generar el Excel con el formato exacto que pide ese proveedor y el Asistente simplemente te muestra un botón de "Descargar Excel para Proveedor X".
+
+    Proveedores WhatsApp: El panel de la extensión puede abrirse en web.whatsapp.com. El asistente lee el pedido, formatea el texto (ej. *Producto:* Miel\n*Cantidad:* 5), busca el chat del proveedor y pega el texto en la caja de mensaje, dejando que Tati solo apriete "Enviar".
+
+4. Inteligencia de Negocio y Precios (El mayor valor agregado)
+
+Ya que estás recolectando catálogos y precios de la web logueada:
+
+    Alerta de Aumento de Costos: Tati sabe cuánto le costaba algo en Dux. Si el asistente detecta que el precio en la web de Pepino subió un 20% respecto al costo guardado en Dux, debería mostrar una alerta roja: "Ojo: Este producto subió mucho. Costo Dux: $1000 | Precio Web: $1200. ¿Cargar igual?".
+
+    Comparador Multi-Proveedor: Si el código interno "Maca 500g" está mapeado tanto en Pepino como en otro distribuidor, a futuro el asistente podría decirte: "Lo tenés pendiente en Pepino a $5000, pero en el Distribuidor B está a $4500".
+
+5. Mejora en el Motor de Búsqueda Local
+
+    Búsqueda Difusa (Fuzzy Search): La función candidate_score es un buen comienzo usando intersección de tokens. A futuro, incorporar una librería como Fuse.js (en el front) o RapidFuzz (en Python) va a hacer que detecte errores de tipeo (ej. si Dux dice "Arandanos" y la web dice "Arndanos") sin depender tanto de la IA para casos triviales.
+
+En resumen: Tu próximo gran paso, antes de sumar al segundo proveedor, debería ser extraer todo lo que dice "Pepino" del código y convertirlo en "variables". Si lográs que el asistente cargue el carrito de Pepino usando un odoo_engine.js genérico, ¡estás listo para comerte el mundo de los mayoristas!

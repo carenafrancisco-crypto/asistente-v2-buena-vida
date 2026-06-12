@@ -1,0 +1,367 @@
+{
+  "proveedor": "PEPINO",
+  "origen": "C:\\Users\\Usuario\\Desktop\\sandbox de codex\\app generadora de pedidos buena vida\\asistente para carga de productos en paginas de proveedores\\Tienda _ Distribuidora Pepino.html",
+  "cantidad": 40,
+  "productos": [
+    {
+      "product_id": "3298",
+      "sku": "CSACAN15BT12",
+      "nombre": "Aceite de Cannabis Chile 10ml 15% x 12u",
+      "precio": 95097.6,
+      "url": "https://distribuidorapepino.com.ar/shop/csacan15bt12-aceite-de-cannabis-chile-10ml-15-x-12u-3298",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[CSACAN15BT12] Aceite de Cannabis Chile 10ml 15% x 12u  .jpg",
+      "imagen_alt": "[CSACAN15BT12] Aceite de Cannabis Chile 10ml 15% x 12u"
+    },
+    {
+      "product_id": "3296",
+      "sku": "CSACAN15BT01",
+      "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+      "precio": 8486.4,
+      "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[CSACAN15BT01] Aceite de Cannabis Chile 10ml 15% x 1u .jpg",
+      "imagen_alt": "[CSACAN15BT01] Aceite de Cannabis Chile 10ml 15% x 1u"
+    },
+    {
+      "product_id": "3297",
+      "sku": "CSACAN15BT03",
+      "nombre": "Aceite de Cannabis Chile 10ml 15% x 3u",
+      "precio": 24523.2,
+      "url": "https://distribuidorapepino.com.ar/shop/csacan15bt03-aceite-de-cannabis-chile-10ml-15-x-3u-3297",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[CSACAN15BT03] Aceite de Cannabis Chile 10ml 15% x 3u .jpg",
+      "imagen_alt": "[CSACAN15BT03] Aceite de Cannabis Chile 10ml 15% x 3u"
+    },
+    {
+      "product_id": "3177",
+      "sku": "AYACAK25012",
+      "nombre": "Aceite de Canola Virgen x 250ml x 12u - Krol",
+      "precio": 59373.24,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacak25012-aceite-de-canola-virgen-x-250ml-x-12u-krol-3177",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACAK25012] Aceite de Canola Virgen x 250ml x 12u - Krol.jpg",
+      "imagen_alt": "[AYACAK25012] Aceite de Canola Virgen x 250ml x 12u - Krol"
+    },
+    {
+      "product_id": "3175",
+      "sku": "AYACAK25001",
+      "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+      "precio": 5298.400000000001,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACAK25001] Aceite de Canola Virgen x 250ml x 1u- Krol.jpg",
+      "imagen_alt": "[AYACAK25001] Aceite de Canola Virgen x 250ml x 1u- Krol"
+    },
+    {
+      "product_id": "3176",
+      "sku": "AYACAK25003",
+      "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+      "precio": 15310.81,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACAK25003] Aceite de Canola Virgen x 250ml x 3u - Krol.jpg",
+      "imagen_alt": "[AYACAK25003] Aceite de Canola Virgen x 250ml x 3u - Krol"
+    },
+    {
+      "product_id": "3180",
+      "sku": "AYACAK50012",
+      "nombre": "Aceite de Canola Virgen x 500ml x 12u - Krol",
+      "precio": 76172.73,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacak50012-aceite-de-canola-virgen-x-500ml-x-12u-krol-3180",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACAK50012] Aceite de Canola Virgen x 500ml x 12u - Krol.jpg",
+      "imagen_alt": "[AYACAK50012] Aceite de Canola Virgen x 500ml x 12u - Krol"
+    },
+    {
+      "product_id": "3178",
+      "sku": "AYACAK50001",
+      "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+      "precio": 6797.57,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACAK50001] Aceite de Canola Virgen x 500ml x 1u - Krol.jpg",
+      "imagen_alt": "[AYACAK50001] Aceite de Canola Virgen x 500ml x 1u - Krol"
+    },
+    {
+      "product_id": "3179",
+      "sku": "AYACAK50003",
+      "nombre": "Aceite de Canola Virgen x 500ml x 3u - Krol",
+      "precio": 19642.97,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacak50003-aceite-de-canola-virgen-x-500ml-x-3u-krol-3179",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACAK50003] Aceite de Canola Virgen x 500ml x 3u - Krol.jpg",
+      "imagen_alt": "[AYACAK50003] Aceite de Canola Virgen x 500ml x 3u - Krol"
+    },
+    {
+      "product_id": "2128",
+      "sku": "AYACHVBT25016",
+      "nombre": "Aceite de Chia 250cc x 16u",
+      "precio": 123561.58,
+      "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACHVBT25016] Aceite de Chia 250cc x 16u.webp",
+      "imagen_alt": "[AYACHVBT25016] Aceite de Chia 250cc x 16u"
+    },
+    {
+      "product_id": "2126",
+      "sku": "AYACHVBT25001",
+      "nombre": "Aceite de Chia 250cc x 1u",
+      "precio": 8269.87,
+      "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACHVBT25001] Aceite de Chia 250cc x 1u.webp",
+      "imagen_alt": "[AYACHVBT25001] Aceite de Chia 250cc x 1u"
+    },
+    {
+      "product_id": "2127",
+      "sku": "AYACHVBT25003",
+      "nombre": "Aceite de Chia 250cc x 3u",
+      "precio": 23897.49,
+      "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACHVBT25003] Aceite de Chia 250cc x 3u.webp",
+      "imagen_alt": "[AYACHVBT25003] Aceite de Chia 250cc x 3u"
+    },
+    {
+      "product_id": "2585",
+      "sku": "AYACGMCTP2001",
+      "nombre": "Aceite de Coco MCT Premium - God Bless You x 200ml x 1u",
+      "precio": 12304.18,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2001-aceite-de-coco-mct-premium-god-bless-you-x-200ml-x-1u-2585",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGMCTP2001] Aceite de Coco MCT Premium - God Bless You x 200ml x 1u.jpg",
+      "imagen_alt": "[AYACGMCTP2001] Aceite de Coco MCT Premium - God Bless You x 200ml x 1u"
+    },
+    {
+      "product_id": "2587",
+      "sku": "AYACGMCTP2012",
+      "nombre": "Aceite de Coco MCT Premium x 200ml x 12u",
+      "precio": 137879.16,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2012-aceite-de-coco-mct-premium-x-200ml-x-12u-2587",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGMCTP2012] Aceite de Coco MCT Premium x 200ml x 12u.jpg",
+      "imagen_alt": "[AYACGMCTP2012] Aceite de Coco MCT Premium x 200ml x 12u"
+    },
+    {
+      "product_id": "2586",
+      "sku": "AYACGMCTP2003",
+      "nombre": "Aceite de Coco MCT Premium x 200ml x 3u",
+      "precio": 35555.450000000004,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2003-aceite-de-coco-mct-premium-x-200ml-x-3u-2586",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGMCTP2003] Aceite de Coco MCT Premium x 200ml x 3u.jpg",
+      "imagen_alt": "[AYACGMCTP2003] Aceite de Coco MCT Premium x 200ml x 3u"
+    },
+    {
+      "product_id": "3312",
+      "sku": "AYACMCTEN25001",
+      "nombre": "Aceite de Coco MCT x 250cc x 1u - Entrenuts",
+      "precio": 9316.54,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacmcten25001-aceite-de-coco-mct-x-250cc-x-1u-entrenuts-3312",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACMCTEN25001] Aceite de Coco MCT x 250cc x 1u - Entrenuts.jpg",
+      "imagen_alt": "[AYACMCTEN25001] Aceite de Coco MCT x 250cc x 1u - Entrenuts"
+    },
+    {
+      "product_id": "3313",
+      "sku": "AYACMCTEN25003",
+      "nombre": "Aceite de Coco MCT x 250cc x 3u - Entrenuts",
+      "precio": 26922.07,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacmcten25003-aceite-de-coco-mct-x-250cc-x-3u-entrenuts-3313",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACMCTEN25003] Aceite de Coco MCT x 250cc x 3u - Entrenuts.jpg",
+      "imagen_alt": "[AYACMCTEN25003] Aceite de Coco MCT x 250cc x 3u - Entrenuts"
+    },
+    {
+      "product_id": "3314",
+      "sku": "AYACMCTEN25006",
+      "nombre": "Aceite de Coco MCT x 250cc x 6u - Entrenuts",
+      "precio": 52200.05,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacmcten25006-aceite-de-coco-mct-x-250cc-x-6u-entrenuts-3314",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACMCTEN25006] Aceite de Coco MCT x 250cc x 6u - Entrenuts.jpg",
+      "imagen_alt": "[AYACMCTEN25006] Aceite de Coco MCT x 250cc x 6u - Entrenuts"
+    },
+    {
+      "product_id": "2131",
+      "sku": "AYACGN1U2512",
+      "nombre": "Aceite de Coco Neutro x 125ml x 12u",
+      "precio": 43468.64,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgn1u2512-aceite-de-coco-neutro-x-125ml-x-12u-2131",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGN1U2512] Aceite de Coco Neutro x 125ml x 12u.webp",
+      "imagen_alt": "[AYACGN1U2512] Aceite de Coco Neutro x 125ml x 12u"
+    },
+    {
+      "product_id": "2129",
+      "sku": "AYACGNU12501",
+      "nombre": "Aceite de Coco Neutro x 125ml x 1u",
+      "precio": 3879.1,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12501-aceite-de-coco-neutro-x-125ml-x-1u-2129",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGNU12501] Aceite de Coco Neutro x 125ml x 1u.webp",
+      "imagen_alt": "[AYACGNU12501] Aceite de Coco Neutro x 125ml x 1u"
+    },
+    {
+      "product_id": "2130",
+      "sku": "AYACGNU12503",
+      "nombre": "Aceite de Coco Neutro x 125ml x 3u",
+      "precio": 11209.43,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12503-aceite-de-coco-neutro-x-125ml-x-3u-2130?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGNU12503] Aceite de Coco Neutro x 125ml x 3u.webp",
+      "imagen_alt": "[AYACGNU12503] Aceite de Coco Neutro x 125ml x 3u"
+    },
+    {
+      "product_id": "2140",
+      "sku": "AYACGN1L12",
+      "nombre": "Aceite de Coco Neutro x 1L x 12u",
+      "precio": 187037.48,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l12-aceite-de-coco-neutro-x-1l-x-12u-2140?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGN1L12] Aceite de Coco Neutro x 1L x 12u.webp",
+      "imagen_alt": "[AYACGN1L12] Aceite de Coco Neutro x 1L x 12u"
+    },
+    {
+      "product_id": "2138",
+      "sku": "AYACGN1L01",
+      "nombre": "Aceite de Coco Neutro x 1L x 1u",
+      "precio": 16691.010000000002,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGN1L01] Aceite de Coco Neutro x 1L x 1u.webp",
+      "imagen_alt": "[AYACGN1L01] Aceite de Coco Neutro x 1L x 1u"
+    },
+    {
+      "product_id": "2139",
+      "sku": "AYACGN1L03",
+      "nombre": "Aceite de Coco Neutro x 1L x 3u",
+      "precio": 48232.11,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l03-aceite-de-coco-neutro-x-1l-x-3u-2139?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGN1L03] Aceite de Coco Neutro x 1L x 3u.webp",
+      "imagen_alt": "[AYACGN1L03] Aceite de Coco Neutro x 1L x 3u"
+    },
+    {
+      "product_id": "2558",
+      "sku": "AYACENTN20016",
+      "nombre": "Aceite de Coco Neutro x 200cc x 16u - Entrenuts",
+      "precio": 50401.73,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacentn20016-aceite-de-coco-neutro-x-200cc-x-16u-entrenuts-2558?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACENTN20016] Aceite de Coco Neutro x 200cc x 16u - Entrenuts.jpg",
+      "imagen_alt": "[AYACENTN20016] Aceite de Coco Neutro x 200cc x 16u - Entrenuts"
+    },
+    {
+      "product_id": "2556",
+      "sku": "AYACENTN2001",
+      "nombre": "Aceite de Coco Neutro x 200cc x 1u - Entrenuts",
+      "precio": 3373.34,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacentn2001-aceite-de-coco-neutro-x-200cc-x-1u-entrenuts-2556?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACENTN2001] Aceite de Coco Neutro x 200cc x 1u - Entrenuts.jpg",
+      "imagen_alt": "[AYACENTN2001] Aceite de Coco Neutro x 200cc x 1u - Entrenuts"
+    },
+    {
+      "product_id": "2557",
+      "sku": "AYACENTN2003",
+      "nombre": "Aceite de Coco Neutro x 200cc x 3u - Entrenuts",
+      "precio": 9747.97,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacentn2003-aceite-de-coco-neutro-x-200cc-x-3u-entrenuts-2557?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACENTN2003] Aceite de Coco Neutro x 200cc x 3u - Entrenuts.jpg",
+      "imagen_alt": "[AYACENTN2003] Aceite de Coco Neutro x 200cc x 3u - Entrenuts"
+    },
+    {
+      "product_id": "2132",
+      "sku": "AYACGND22501",
+      "nombre": "Aceite de Coco Neutro x 225ml x 1u",
+      "precio": 5498.34,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgnd22501-aceite-de-coco-neutro-x-225ml-x-1u-2132?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGND22501] Aceite de Coco Neutro x 225ml x 1u.webp",
+      "imagen_alt": "[AYACGND22501] Aceite de Coco Neutro x 225ml x 1u"
+    },
+    {
+      "product_id": "2133",
+      "sku": "AYACGND22503",
+      "nombre": "Aceite de Coco Neutro x 225ml x 3u",
+      "precio": 15888.59,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgnd22503-aceite-de-coco-neutro-x-225ml-x-3u-2133?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGND22503] Aceite de Coco Neutro x 225ml x 3u.webp",
+      "imagen_alt": "[AYACGND22503] Aceite de Coco Neutro x 225ml x 3u"
+    },
+    {
+      "product_id": "4324",
+      "sku": "AYBPACNBT35018",
+      "nombre": "Aceite de Coco Neutro x 350ml x 18u - Beepure",
+      "precio": 88298.12,
+      "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35018-aceite-de-coco-neutro-x-350ml-x-18u-beepure-4324?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYBPACNBT35018] Aceite de Coco Neutro x 350ml x 18u - Beepure.jpg",
+      "imagen_alt": "[AYBPACNBT35018] Aceite de Coco Neutro x 350ml x 18u - Beepure"
+    },
+    {
+      "product_id": "4322",
+      "sku": "AYBPACNBT35001",
+      "nombre": "Aceite de Coco Neutro x 350ml x 1u - Beepure",
+      "precio": 5253.08,
+      "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35001-aceite-de-coco-neutro-x-350ml-x-1u-beepure-4322?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYBPACNBT35001] Aceite de Coco Neutro x 350ml x 1u - Beepure.jpg",
+      "imagen_alt": "[AYBPACNBT35001] Aceite de Coco Neutro x 350ml x 1u - Beepure"
+    },
+    {
+      "product_id": "4323",
+      "sku": "AYBPACNBT35003",
+      "nombre": "Aceite de Coco Neutro x 350ml x 3u - Beepure",
+      "precio": 15179.86,
+      "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35003-aceite-de-coco-neutro-x-350ml-x-3u-beepure-4323?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYBPACNBT35003] Aceite de Coco Neutro x 350ml x 3u - Beepure.jpg",
+      "imagen_alt": "[AYBPACNBT35003] Aceite de Coco Neutro x 350ml x 3u - Beepure"
+    },
+    {
+      "product_id": "2532",
+      "sku": "AYACENTN36012",
+      "nombre": "Aceite de Coco Neutro x 360cc x 12u - Entrenuts",
+      "precio": 59356.75,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacentn36012-aceite-de-coco-neutro-x-360cc-x-12u-entrenuts-2532?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACENTN36012] Aceite de Coco Neutro x 360cc x 12u - Entrenuts.jpg",
+      "imagen_alt": "[AYACENTN36012] Aceite de Coco Neutro x 360cc x 12u - Entrenuts"
+    },
+    {
+      "product_id": "2530",
+      "sku": "AYACENTN3601",
+      "nombre": "Aceite de Coco Neutro x 360cc x 1u - Entrenuts",
+      "precio": 5296.93,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacentn3601-aceite-de-coco-neutro-x-360cc-x-1u-entrenuts-2530?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACENTN3601] Aceite de Coco Neutro x 360cc x 1u - Entrenuts.jpg",
+      "imagen_alt": "[AYACENTN3601] Aceite de Coco Neutro x 360cc x 1u - Entrenuts"
+    },
+    {
+      "product_id": "2531",
+      "sku": "AYACENTN3603",
+      "nombre": "Aceite de Coco Neutro x 360cc x 3u - Entrenuts",
+      "precio": 15306.56,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacentn3603-aceite-de-coco-neutro-x-360cc-x-3u-entrenuts-2531?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACENTN3603] Aceite de Coco Neutro x 360cc x 3u - Entrenuts.jpg",
+      "imagen_alt": "[AYACENTN3603] Aceite de Coco Neutro x 360cc x 3u - Entrenuts"
+    },
+    {
+      "product_id": "2929",
+      "sku": "AYACENTN5001",
+      "nombre": "Aceite de Coco Neutro x 500cc x 1u - Entrenuts",
+      "precio": 6179.58,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacentn5001-aceite-de-coco-neutro-x-500cc-x-1u-entrenuts-2929?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACENTN5001] Aceite de Coco Neutro x 500cc x 1u - Entrenuts.jpg",
+      "imagen_alt": "[AYACENTN5001] Aceite de Coco Neutro x 500cc x 1u - Entrenuts"
+    },
+    {
+      "product_id": "2930",
+      "sku": "AYACENTN5003",
+      "nombre": "Aceite de Coco Neutro x 500cc x 3u - Entrenuts",
+      "precio": 17857.170000000002,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacentn5003-aceite-de-coco-neutro-x-500cc-x-3u-entrenuts-2930?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACENTN5003] Aceite de Coco Neutro x 500cc x 3u - Entrenuts.jpg",
+      "imagen_alt": "[AYACENTN5003] Aceite de Coco Neutro x 500cc x 3u - Entrenuts"
+    },
+    {
+      "product_id": "2931",
+      "sku": "AYACENTN5006",
+      "nombre": "Aceite de Coco Neutro x 500cc x 6u - Entrenuts",
+      "precio": 34623.83,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacentn5006-aceite-de-coco-neutro-x-500cc-x-6u-entrenuts-2931?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACENTN5006] Aceite de Coco Neutro x 500cc x 6u - Entrenuts.webp",
+      "imagen_alt": "[AYACENTN5006] Aceite de Coco Neutro x 500cc x 6u - Entrenuts"
+    },
+    {
+      "product_id": "2137",
+      "sku": "AYACGNC50012",
+      "nombre": "Aceite de Coco Neutro x 500ml x 12u",
+      "precio": 104522.24,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgnc50012-aceite-de-coco-neutro-x-500ml-x-12u-2137?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGNC50012] Aceite de Coco Neutro x 500ml x 12u.webp",
+      "imagen_alt": "[AYACGNC50012] Aceite de Coco Neutro x 500ml x 12u"
+    },
+    {
+      "product_id": "2135",
+      "sku": "AYACGNC50001",
+      "nombre": "Aceite de Coco Neutro x 500ml x 1u",
+      "precio": 9327.44,
+      "url": "https://distribuidorapepino.com.ar/shop/ayacgnc50001-aceite-de-coco-neutro-x-500ml-x-1u-2135?page=2",
+      "imagen": "./Tienda _ Distribuidora Pepino_files/[AYACGNC50001] Aceite de Coco Neutro x 500ml x 1u.webp",
+      "imagen_alt": "[AYACGNC50001] Aceite de Coco Neutro x 500ml x 1u"
+    }
+  ]
+}

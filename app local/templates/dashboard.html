@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Dashboard de Órdenes - Buena Vida</title>
+    <!-- Incluir Bootstrap y DataTables -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <style>
+      body { padding: 20px; }
+      #openSequential {
+          display: block;
+          margin: 20px 0;
+          padding: 10px 20px;
+          font-size: 16px;
+          background-color: #4CAF50;
+          color: white;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+      }
+      #openSequential:hover { background-color: #45a049; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Dashboard de Órdenes - Buena Vida</h1>
+      
+      <h2>Resumen de Acciones:</h2>
+      <ul class="list-group mb-4">
+        {% for item in resumen %}
+          <li class="list-group-item">{{ item|safe }}</li>
+        {% endfor %}
+      </ul>
+      
+      <h2>Proveedores con Órdenes Generadas:</h2>
+      <table id="providersTable" class="table table-striped">
+        <thead>
+          <tr>
+            <th>Proveedor</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for prov in proveedores %}
+            <tr>
+              <td>{{ prov }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      
+      <hr>
+      
+      <h3>Enviar Órdenes de WhatsApp</h3>
+      <div class="form-group">
+        <label for="waitTime">Tiempo de Espera entre Mensajes (ms):</label>
+        <input type="number" id="waitTime" class="form-control" value="15000">
+      </div>
+      <button id="openSequential" class="btn btn-success">Enviar Órdenes</button>
+      
+      <br><br>
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">Volver</a>
+    </div>
+    
+    <script>
+      // La lista de URLs se pasa desde Flask al template
+      var urls = {{ urls|tojson }};
+      console.log("URLs generadas:", urls);
+      
+      document.getElementById("openSequential").addEventListener("click", function() {
+          if (!confirm("¿Deseas enviar las órdenes ahora?")) {
+              return;
+          }
+          var waitTime = parseInt(document.getElementById("waitTime").value) || 15000;
+          let index = 0;
+          let currentWindow = null;
+          function openNext() {
+              if (index < urls.length) {
+                  currentWindow = window.open(urls[index], '_blank');
+                  index++;
+                  setTimeout(function() {
+                      if (currentWindow) {
+                          currentWindow.close();
+                      }
+                      openNext();
+                  }, waitTime);
+              }
+          }
+          openNext();
+      });
+      
+      // Inicializa DataTables en la tabla de proveedores
+      $(document).ready(function() {
+          $('#providersTable').DataTable();
+      });
+    </script>
+  </body>
+</html>

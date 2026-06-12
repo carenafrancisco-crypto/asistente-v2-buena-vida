@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pedido_para_carga.v1",
+  "title": "Pedido para carga en proveedor",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "origen",
+    "pedido",
+    "proveedor",
+    "items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "pedido_para_carga.v1"
+    },
+    "origen": {
+      "type": "object",
+      "required": ["sistema"],
+      "properties": {
+        "sistema": {
+          "type": "string",
+          "examples": ["generador_pedidos_web"]
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "pedido": {
+      "type": "object",
+      "required": ["id", "tipo", "sucursal"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "tipo": {
+          "type": "string",
+          "examples": ["weekly", "extraordinary"]
+        },
+        "sucursal": {
+          "type": "string",
+          "examples": ["san-jorge", "el-trebol"]
+        },
+        "semana": {
+          "type": "integer"
+        },
+        "fecha_generacion": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "proveedor": {
+      "type": "object",
+      "required": ["nombre", "modalidad"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "nombre": {
+          "type": "string"
+        },
+        "modalidad": {
+          "type": "string",
+          "enum": ["web", "whatsapp", "email", "csv", "manual"]
+        },
+        "adaptador": {
+          "type": "string",
+          "examples": ["pepino"]
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["linea_id", "producto_interno", "cantidad"],
+        "properties": {
+          "linea_id": {
+            "type": "string"
+          },
+          "sku_interno": {
+            "type": "string"
+          },
+          "producto_interno": {
+            "type": "string"
+          },
+          "proveedor_producto_id": {
+            "type": "string"
+          },
+          "proveedor_sku": {
+            "type": "string"
+          },
+          "proveedor_nombre": {
+            "type": "string"
+          },
+          "cantidad": {
+            "type": "object",
+            "required": ["valor", "texto"],
+            "properties": {
+              "valor": {
+                "type": "number"
+              },
+              "unidad": {
+                "type": "string"
+              },
+              "texto": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "stock_real": {
+            "type": ["number", "string", "null"]
+          },
+          "observaciones": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
+

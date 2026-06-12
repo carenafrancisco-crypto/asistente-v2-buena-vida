@@ -1,0 +1,50 @@
+{
+  "schema_version": "pedido_para_carga.v1",
+  "origen": {
+    "sistema": "generador_pedidos_web",
+    "version": "actual"
+  },
+  "pedido": {
+    "id": "pepino-san-jorge-semana-2-2026-04-13",
+    "tipo": "weekly",
+    "sucursal": "san-jorge",
+    "semana": 2,
+    "fecha_generacion": "2026-04-13 16:02"
+  },
+  "proveedor": {
+    "id": "pepino",
+    "nombre": "PEPINO",
+    "modalidad": "web",
+    "adaptador": "pepino",
+    "url": "https://distribuidorapepino.com.ar/shop",
+    "chrome_profile_directory": "Profile 6",
+    "chrome_profile_name": "Buena Vida Tienda"
+  },
+  "items": [
+    {
+      "linea_id": "1",
+      "sku_interno": "",
+      "producto_interno": "ARANDANOS ROJOS",
+      "cantidad": {
+        "valor": 2.5,
+        "unidad": "kg",
+        "texto": "2.5 kg"
+      },
+      "stock_real": "1.3 kg",
+      "observaciones": "Confirmar presentacion correcta en Pepino."
+    },
+    {
+      "linea_id": "2",
+      "sku_interno": "",
+      "producto_interno": "LENTEJAS",
+      "proveedor_nombre": "Lentejas turcas x 1kg",
+      "cantidad": {
+        "valor": 7,
+        "unidad": "kg",
+        "texto": "7 kg"
+      },
+      "stock_real": "2.8 kg",
+      "observaciones": ""
+    }
+  ]
+}

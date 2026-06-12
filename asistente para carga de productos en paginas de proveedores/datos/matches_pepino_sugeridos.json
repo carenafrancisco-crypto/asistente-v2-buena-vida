@@ -1,0 +1,2630 @@
+{
+  "proveedor": "PEPINO",
+  "pedido": "pedido_pepino_generado.json",
+  "catalogo": "catalogo_pepino_extraido.json",
+  "matches": [
+    {
+      "producto_pedido": "ABEJA REAL MIEL PURA 1K",
+      "cantidad": {
+        "texto": "3",
+        "numero": 3,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "abeja real miel",
+      "mejor_match": {
+        "score": 0.0688,
+        "sku": "AYACAK25001",
+        "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+        "precio": 5298.400000000001,
+        "product_id": "3175"
+      },
+      "candidatos": [
+        {
+          "score": 0.0688,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.0688,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        },
+        {
+          "score": 0.0677,
+          "sku": "AYACAK25012",
+          "nombre": "Aceite de Canola Virgen x 250ml x 12u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25012-aceite-de-canola-virgen-x-250ml-x-12u-krol-3177",
+          "precio": 59373.24,
+          "product_id": "3177"
+        },
+        {
+          "score": 0.0677,
+          "sku": "AYACAK50012",
+          "nombre": "Aceite de Canola Virgen x 500ml x 12u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50012-aceite-de-canola-virgen-x-500ml-x-12u-krol-3180",
+          "precio": 76172.73,
+          "product_id": "3180"
+        },
+        {
+          "score": 0.06,
+          "sku": "CSACAN15BT01",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+          "precio": 8486.4,
+          "product_id": "3296"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "ARANDANOS ROJOS",
+      "cantidad": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "stock_real": "1.3 kg",
+      "busqueda_sugerida": "arandanos rojos",
+      "mejor_match": {
+        "score": 0.0571,
+        "sku": "AYACAK25001",
+        "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+        "precio": 5298.400000000001,
+        "product_id": "3175"
+      },
+      "candidatos": [
+        {
+          "score": 0.0571,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.0571,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        },
+        {
+          "score": 0.0571,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        },
+        {
+          "score": 0.0571,
+          "sku": "AYACAK50003",
+          "nombre": "Aceite de Canola Virgen x 500ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50003-aceite-de-canola-virgen-x-500ml-x-3u-krol-3179",
+          "precio": 19642.97,
+          "product_id": "3179"
+        },
+        {
+          "score": 0.0561,
+          "sku": "AYACAK25012",
+          "nombre": "Aceite de Canola Virgen x 250ml x 12u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25012-aceite-de-canola-virgen-x-250ml-x-12u-krol-3177",
+          "precio": 59373.24,
+          "product_id": "3177"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "ARROZ PARA SUSHI KOSHIHARI",
+      "cantidad": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "arroz para sushi koshihari",
+      "mejor_match": {
+        "score": 0.0508,
+        "sku": "CSACAN15BT01",
+        "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+        "precio": 8486.4,
+        "product_id": "3296"
+      },
+      "candidatos": [
+        {
+          "score": 0.0508,
+          "sku": "CSACAN15BT01",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+          "precio": 8486.4,
+          "product_id": "3296"
+        },
+        {
+          "score": 0.0508,
+          "sku": "CSACAN15BT03",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt03-aceite-de-cannabis-chile-10ml-15-x-3u-3297",
+          "precio": 24523.2,
+          "product_id": "3297"
+        },
+        {
+          "score": 0.05,
+          "sku": "CSACAN15BT12",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt12-aceite-de-cannabis-chile-10ml-15-x-12u-3298",
+          "precio": 95097.6,
+          "product_id": "3298"
+        },
+        {
+          "score": 0.0456,
+          "sku": "AYACGMCTP2001",
+          "nombre": "Aceite de Coco MCT Premium - God Bless You x 200ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2001-aceite-de-coco-mct-premium-god-bless-you-x-200ml-x-1u-2585",
+          "precio": 12304.18,
+          "product_id": "2585"
+        },
+        {
+          "score": 0.0431,
+          "sku": "AYACGMCTP2003",
+          "nombre": "Aceite de Coco MCT Premium x 200ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2003-aceite-de-coco-mct-premium-x-200ml-x-3u-2586",
+          "precio": 35555.450000000004,
+          "product_id": "2586"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "ARROZ YAMANI",
+      "cantidad": {
+        "texto": "6 kg",
+        "numero": 6,
+        "unidad": "kg"
+      },
+      "stock_real": "4.0 kg",
+      "busqueda_sugerida": "arroz yamani",
+      "mejor_match": {
+        "score": 0.0435,
+        "sku": "AYACGNU12501",
+        "nombre": "Aceite de Coco Neutro x 125ml x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12501-aceite-de-coco-neutro-x-125ml-x-1u-2129",
+        "precio": 3879.1,
+        "product_id": "2129"
+      },
+      "candidatos": [
+        {
+          "score": 0.0435,
+          "sku": "AYACGNU12501",
+          "nombre": "Aceite de Coco Neutro x 125ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12501-aceite-de-coco-neutro-x-125ml-x-1u-2129",
+          "precio": 3879.1,
+          "product_id": "2129"
+        },
+        {
+          "score": 0.0435,
+          "sku": "AYACGNU12503",
+          "nombre": "Aceite de Coco Neutro x 125ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12503-aceite-de-coco-neutro-x-125ml-x-3u-2130?page=2",
+          "precio": 11209.43,
+          "product_id": "2130"
+        },
+        {
+          "score": 0.0435,
+          "sku": "AYACGND22501",
+          "nombre": "Aceite de Coco Neutro x 225ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnd22501-aceite-de-coco-neutro-x-225ml-x-1u-2132?page=2",
+          "precio": 5498.34,
+          "product_id": "2132"
+        },
+        {
+          "score": 0.0435,
+          "sku": "AYACGND22503",
+          "nombre": "Aceite de Coco Neutro x 225ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnd22503-aceite-de-coco-neutro-x-225ml-x-3u-2133?page=2",
+          "precio": 15888.59,
+          "product_id": "2133"
+        },
+        {
+          "score": 0.0435,
+          "sku": "AYACGNC50001",
+          "nombre": "Aceite de Coco Neutro x 500ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnc50001-aceite-de-coco-neutro-x-500ml-x-1u-2135?page=2",
+          "precio": 9327.44,
+          "product_id": "2135"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "CHIPS DE BANANA",
+      "cantidad": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "stock_real": "1.6 kg",
+      "busqueda_sugerida": "chips banana",
+      "mejor_match": {
+        "score": 0.0769,
+        "sku": "CSACAN15BT01",
+        "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+        "precio": 8486.4,
+        "product_id": "3296"
+      },
+      "candidatos": [
+        {
+          "score": 0.0769,
+          "sku": "CSACAN15BT01",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+          "precio": 8486.4,
+          "product_id": "3296"
+        },
+        {
+          "score": 0.0769,
+          "sku": "CSACAN15BT03",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt03-aceite-de-cannabis-chile-10ml-15-x-3u-3297",
+          "precio": 24523.2,
+          "product_id": "3297"
+        },
+        {
+          "score": 0.0755,
+          "sku": "CSACAN15BT12",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt12-aceite-de-cannabis-chile-10ml-15-x-12u-3298",
+          "precio": 95097.6,
+          "product_id": "3298"
+        },
+        {
+          "score": 0.0714,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.0714,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "CHOCOLART ALMENDRAS CON CHOCOLATE",
+      "cantidad": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "chocolart almendras con chocolate",
+      "mejor_match": {
+        "score": 0.0605,
+        "sku": "AYACGMCTP2001",
+        "nombre": "Aceite de Coco MCT Premium - God Bless You x 200ml x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2001-aceite-de-coco-mct-premium-god-bless-you-x-200ml-x-1u-2585",
+        "precio": 12304.18,
+        "product_id": "2585"
+      },
+      "candidatos": [
+        {
+          "score": 0.0605,
+          "sku": "AYACGMCTP2001",
+          "nombre": "Aceite de Coco MCT Premium - God Bless You x 200ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2001-aceite-de-coco-mct-premium-god-bless-you-x-200ml-x-1u-2585",
+          "precio": 12304.18,
+          "product_id": "2585"
+        },
+        {
+          "score": 0.0595,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.0595,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        },
+        {
+          "score": 0.0595,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        },
+        {
+          "score": 0.0595,
+          "sku": "AYACAK50003",
+          "nombre": "Aceite de Canola Virgen x 500ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50003-aceite-de-canola-virgen-x-500ml-x-3u-krol-3179",
+          "precio": 19642.97,
+          "product_id": "3179"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "CHOCOLART PASAS DE UVA CON CHOCOLATE NEGRO",
+      "cantidad": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "chocolart pasas uva con",
+      "mejor_match": {
+        "score": 0.0822,
+        "sku": "AYACGN1L01",
+        "nombre": "Aceite de Coco Neutro x 1L x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+        "precio": 16691.010000000002,
+        "product_id": "2138"
+      },
+      "candidatos": [
+        {
+          "score": 0.0822,
+          "sku": "AYACGN1L01",
+          "nombre": "Aceite de Coco Neutro x 1L x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+          "precio": 16691.010000000002,
+          "product_id": "2138"
+        },
+        {
+          "score": 0.0822,
+          "sku": "AYACGN1L03",
+          "nombre": "Aceite de Coco Neutro x 1L x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l03-aceite-de-coco-neutro-x-1l-x-3u-2139?page=2",
+          "precio": 48232.11,
+          "product_id": "2139"
+        },
+        {
+          "score": 0.0811,
+          "sku": "AYACGN1L12",
+          "nombre": "Aceite de Coco Neutro x 1L x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l12-aceite-de-coco-neutro-x-1l-x-12u-2140?page=2",
+          "precio": 187037.48,
+          "product_id": "2140"
+        },
+        {
+          "score": 0.0789,
+          "sku": "AYACGNU12501",
+          "nombre": "Aceite de Coco Neutro x 125ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12501-aceite-de-coco-neutro-x-125ml-x-1u-2129",
+          "precio": 3879.1,
+          "product_id": "2129"
+        },
+        {
+          "score": 0.0789,
+          "sku": "AYACGNU12503",
+          "nombre": "Aceite de Coco Neutro x 125ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12503-aceite-de-coco-neutro-x-125ml-x-3u-2130?page=2",
+          "precio": 11209.43,
+          "product_id": "2130"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "CIRUELAS SIN CAROZO",
+      "cantidad": {
+        "texto": "4.5 kg",
+        "numero": 4.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.7 kg",
+      "busqueda_sugerida": "ciruelas sin carozo",
+      "mejor_match": {
+        "score": 0.064,
+        "sku": "AYACGN1L01",
+        "nombre": "Aceite de Coco Neutro x 1L x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+        "precio": 16691.010000000002,
+        "product_id": "2138"
+      },
+      "candidatos": [
+        {
+          "score": 0.064,
+          "sku": "AYACGN1L01",
+          "nombre": "Aceite de Coco Neutro x 1L x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+          "precio": 16691.010000000002,
+          "product_id": "2138"
+        },
+        {
+          "score": 0.064,
+          "sku": "AYACGN1L03",
+          "nombre": "Aceite de Coco Neutro x 1L x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l03-aceite-de-coco-neutro-x-1l-x-3u-2139?page=2",
+          "precio": 48232.11,
+          "product_id": "2139"
+        },
+        {
+          "score": 0.0636,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.0636,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.0627,
+          "sku": "AYACGN1L12",
+          "nombre": "Aceite de Coco Neutro x 1L x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l12-aceite-de-coco-neutro-x-1l-x-12u-2140?page=2",
+          "precio": 187037.48,
+          "product_id": "2140"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "COCO EN ESCAMAS",
+      "cantidad": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "coco",
+      "mejor_match": {
+        "score": 0.308,
+        "sku": "AYACGNU12501",
+        "nombre": "Aceite de Coco Neutro x 125ml x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12501-aceite-de-coco-neutro-x-125ml-x-1u-2129",
+        "precio": 3879.1,
+        "product_id": "2129"
+      },
+      "candidatos": [
+        {
+          "score": 0.308,
+          "sku": "AYACGNU12501",
+          "nombre": "Aceite de Coco Neutro x 125ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12501-aceite-de-coco-neutro-x-125ml-x-1u-2129",
+          "precio": 3879.1,
+          "product_id": "2129"
+        },
+        {
+          "score": 0.308,
+          "sku": "AYACGNU12503",
+          "nombre": "Aceite de Coco Neutro x 125ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12503-aceite-de-coco-neutro-x-125ml-x-3u-2130?page=2",
+          "precio": 11209.43,
+          "product_id": "2130"
+        },
+        {
+          "score": 0.308,
+          "sku": "AYACGND22501",
+          "nombre": "Aceite de Coco Neutro x 225ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnd22501-aceite-de-coco-neutro-x-225ml-x-1u-2132?page=2",
+          "precio": 5498.34,
+          "product_id": "2132"
+        },
+        {
+          "score": 0.308,
+          "sku": "AYACGND22503",
+          "nombre": "Aceite de Coco Neutro x 225ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnd22503-aceite-de-coco-neutro-x-225ml-x-3u-2133?page=2",
+          "precio": 15888.59,
+          "product_id": "2133"
+        },
+        {
+          "score": 0.308,
+          "sku": "AYACGNC50001",
+          "nombre": "Aceite de Coco Neutro x 500ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnc50001-aceite-de-coco-neutro-x-500ml-x-1u-2135?page=2",
+          "precio": 9327.44,
+          "product_id": "2135"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "COLINAS DEL REY ACEITE OLIVA 2L",
+      "cantidad": {
+        "texto": "2",
+        "numero": 2,
+        "unidad": ""
+      },
+      "stock_real": "1",
+      "busqueda_sugerida": "aceite",
+      "mejor_match": {
+        "score": 0.2476,
+        "sku": "AYACHVBT25001",
+        "nombre": "Aceite de Chia 250cc x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+        "precio": 8269.87,
+        "product_id": "2126"
+      },
+      "candidatos": [
+        {
+          "score": 0.2476,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.2476,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.2462,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        },
+        {
+          "score": 0.2322,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.2322,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "EL CASTILLO AGUA DE AZAHAR X100CC",
+      "cantidad": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "castillo agua azahar x100cc",
+      "mejor_match": {
+        "score": 0.0759,
+        "sku": "AYACHVBT25001",
+        "nombre": "Aceite de Chia 250cc x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+        "precio": 8269.87,
+        "product_id": "2126"
+      },
+      "candidatos": [
+        {
+          "score": 0.0759,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.0759,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.0746,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        },
+        {
+          "score": 0.0703,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        },
+        {
+          "score": 0.0703,
+          "sku": "AYACAK50003",
+          "nombre": "Aceite de Canola Virgen x 500ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50003-aceite-de-canola-virgen-x-500ml-x-3u-krol-3179",
+          "precio": 19642.97,
+          "product_id": "3179"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "FINCAS RIOJANAS ACEITE DE OLIVA X1LT",
+      "cantidad": {
+        "texto": "5",
+        "numero": 5,
+        "unidad": ""
+      },
+      "stock_real": "1",
+      "busqueda_sugerida": "aceite",
+      "mejor_match": {
+        "score": 0.2674,
+        "sku": "AYACHVBT25001",
+        "nombre": "Aceite de Chia 250cc x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+        "precio": 8269.87,
+        "product_id": "2126"
+      },
+      "candidatos": [
+        {
+          "score": 0.2674,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.2658,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        },
+        {
+          "score": 0.2608,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.2496,
+          "sku": "AYACGN1L01",
+          "nombre": "Aceite de Coco Neutro x 1L x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+          "precio": 16691.010000000002,
+          "product_id": "2138"
+        },
+        {
+          "score": 0.2496,
+          "sku": "AYACGN1L03",
+          "nombre": "Aceite de Coco Neutro x 1L x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l03-aceite-de-coco-neutro-x-1l-x-3u-2139?page=2",
+          "precio": 48232.11,
+          "product_id": "2139"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "FRUTA GLASEADA",
+      "cantidad": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "fruta glaseada",
+      "mejor_match": {
+        "score": 0.0364,
+        "sku": "AYACAK25001",
+        "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+        "precio": 5298.400000000001,
+        "product_id": "3175"
+      },
+      "candidatos": [
+        {
+          "score": 0.0364,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.0364,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        },
+        {
+          "score": 0.0364,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        },
+        {
+          "score": 0.0364,
+          "sku": "AYACAK50003",
+          "nombre": "Aceite de Canola Virgen x 500ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50003-aceite-de-canola-virgen-x-500ml-x-3u-krol-3179",
+          "precio": 19642.97,
+          "product_id": "3179"
+        },
+        {
+          "score": 0.0358,
+          "sku": "AYACGMCTP2001",
+          "nombre": "Aceite de Coco MCT Premium - God Bless You x 200ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2001-aceite-de-coco-mct-premium-god-bless-you-x-200ml-x-1u-2585",
+          "precio": 12304.18,
+          "product_id": "2585"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 500CC",
+      "cantidad": {
+        "texto": "3",
+        "numero": 3,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "aceite 500cc",
+      "mejor_match": {
+        "score": 0.4003,
+        "sku": "AYACENTN5001",
+        "nombre": "Aceite de Coco Neutro x 500cc x 1u - Entrenuts",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacentn5001-aceite-de-coco-neutro-x-500cc-x-1u-entrenuts-2929?page=2",
+        "precio": 6179.58,
+        "product_id": "2929"
+      },
+      "candidatos": [
+        {
+          "score": 0.4003,
+          "sku": "AYACENTN5001",
+          "nombre": "Aceite de Coco Neutro x 500cc x 1u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacentn5001-aceite-de-coco-neutro-x-500cc-x-1u-entrenuts-2929?page=2",
+          "precio": 6179.58,
+          "product_id": "2929"
+        },
+        {
+          "score": 0.4003,
+          "sku": "AYACENTN5003",
+          "nombre": "Aceite de Coco Neutro x 500cc x 3u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacentn5003-aceite-de-coco-neutro-x-500cc-x-3u-entrenuts-2930?page=2",
+          "precio": 17857.170000000002,
+          "product_id": "2930"
+        },
+        {
+          "score": 0.4003,
+          "sku": "AYACENTN5006",
+          "nombre": "Aceite de Coco Neutro x 500cc x 6u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacentn5006-aceite-de-coco-neutro-x-500cc-x-6u-entrenuts-2931?page=2",
+          "precio": 34623.83,
+          "product_id": "2931"
+        },
+        {
+          "score": 0.255,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        },
+        {
+          "score": 0.255,
+          "sku": "AYACAK50003",
+          "nombre": "Aceite de Canola Virgen x 500ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50003-aceite-de-canola-virgen-x-500ml-x-3u-krol-3179",
+          "precio": 19642.97,
+          "product_id": "3179"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "HARINA DE ALGARROBA NEGRA",
+      "cantidad": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.3 kg",
+      "busqueda_sugerida": "harina algarroba negra",
+      "mejor_match": {
+        "score": 0.0786,
+        "sku": "AYACGN1L01",
+        "nombre": "Aceite de Coco Neutro x 1L x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+        "precio": 16691.010000000002,
+        "product_id": "2138"
+      },
+      "candidatos": [
+        {
+          "score": 0.0786,
+          "sku": "AYACGN1L01",
+          "nombre": "Aceite de Coco Neutro x 1L x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+          "precio": 16691.010000000002,
+          "product_id": "2138"
+        },
+        {
+          "score": 0.0786,
+          "sku": "AYACGN1L03",
+          "nombre": "Aceite de Coco Neutro x 1L x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l03-aceite-de-coco-neutro-x-1l-x-3u-2139?page=2",
+          "precio": 48232.11,
+          "product_id": "2139"
+        },
+        {
+          "score": 0.0772,
+          "sku": "AYACGN1L12",
+          "nombre": "Aceite de Coco Neutro x 1L x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l12-aceite-de-coco-neutro-x-1l-x-12u-2140?page=2",
+          "precio": 187037.48,
+          "product_id": "2140"
+        },
+        {
+          "score": 0.0746,
+          "sku": "AYACGNU12501",
+          "nombre": "Aceite de Coco Neutro x 125ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12501-aceite-de-coco-neutro-x-125ml-x-1u-2129",
+          "precio": 3879.1,
+          "product_id": "2129"
+        },
+        {
+          "score": 0.0746,
+          "sku": "AYACGNU12503",
+          "nombre": "Aceite de Coco Neutro x 125ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12503-aceite-de-coco-neutro-x-125ml-x-3u-2130?page=2",
+          "precio": 11209.43,
+          "product_id": "2130"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "HARINA DE AVENA",
+      "cantidad": {
+        "texto": "8 kg",
+        "numero": 8,
+        "unidad": "kg"
+      },
+      "stock_real": "2.2 kg",
+      "busqueda_sugerida": "harina avena",
+      "mejor_match": {
+        "score": 0.0714,
+        "sku": "AYACAK25001",
+        "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+        "precio": 5298.400000000001,
+        "product_id": "3175"
+      },
+      "candidatos": [
+        {
+          "score": 0.0714,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.0714,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        },
+        {
+          "score": 0.0714,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        },
+        {
+          "score": 0.0714,
+          "sku": "AYACAK50003",
+          "nombre": "Aceite de Canola Virgen x 500ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50003-aceite-de-canola-virgen-x-500ml-x-3u-krol-3179",
+          "precio": 19642.97,
+          "product_id": "3179"
+        },
+        {
+          "score": 0.0702,
+          "sku": "AYACAK25012",
+          "nombre": "Aceite de Canola Virgen x 250ml x 12u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25012-aceite-de-canola-virgen-x-250ml-x-12u-krol-3177",
+          "precio": 59373.24,
+          "product_id": "3177"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "HIGOS NEGROS",
+      "cantidad": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.4 kg",
+      "busqueda_sugerida": "higos negros",
+      "mejor_match": {
+        "score": 0.0651,
+        "sku": "AYACGN1L01",
+        "nombre": "Aceite de Coco Neutro x 1L x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+        "precio": 16691.010000000002,
+        "product_id": "2138"
+      },
+      "candidatos": [
+        {
+          "score": 0.0651,
+          "sku": "AYACGN1L01",
+          "nombre": "Aceite de Coco Neutro x 1L x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+          "precio": 16691.010000000002,
+          "product_id": "2138"
+        },
+        {
+          "score": 0.0651,
+          "sku": "AYACGN1L03",
+          "nombre": "Aceite de Coco Neutro x 1L x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l03-aceite-de-coco-neutro-x-1l-x-3u-2139?page=2",
+          "precio": 48232.11,
+          "product_id": "2139"
+        },
+        {
+          "score": 0.0636,
+          "sku": "AYACGN1L12",
+          "nombre": "Aceite de Coco Neutro x 1L x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l12-aceite-de-coco-neutro-x-1l-x-12u-2140?page=2",
+          "precio": 187037.48,
+          "product_id": "2140"
+        },
+        {
+          "score": 0.0609,
+          "sku": "AYACGNU12501",
+          "nombre": "Aceite de Coco Neutro x 125ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12501-aceite-de-coco-neutro-x-125ml-x-1u-2129",
+          "precio": 3879.1,
+          "product_id": "2129"
+        },
+        {
+          "score": 0.0609,
+          "sku": "AYACGNU12503",
+          "nombre": "Aceite de Coco Neutro x 125ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12503-aceite-de-coco-neutro-x-125ml-x-3u-2130?page=2",
+          "precio": 11209.43,
+          "product_id": "2130"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "LENTEJAS",
+      "cantidad": {
+        "texto": "7 kg",
+        "numero": 7,
+        "unidad": "kg"
+      },
+      "stock_real": "2.8 kg",
+      "busqueda_sugerida": "lentejas",
+      "mejor_match": {
+        "score": 0.0485,
+        "sku": "AYACHVBT25001",
+        "nombre": "Aceite de Chia 250cc x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+        "precio": 8269.87,
+        "product_id": "2126"
+      },
+      "candidatos": [
+        {
+          "score": 0.0485,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.0485,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.0471,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        },
+        {
+          "score": 0.0408,
+          "sku": "AYACMCTEN25001",
+          "nombre": "Aceite de Coco MCT x 250cc x 1u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacmcten25001-aceite-de-coco-mct-x-250cc-x-1u-entrenuts-3312",
+          "precio": 9316.54,
+          "product_id": "3312"
+        },
+        {
+          "score": 0.0408,
+          "sku": "AYACMCTEN25003",
+          "nombre": "Aceite de Coco MCT x 250cc x 3u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacmcten25003-aceite-de-coco-mct-x-250cc-x-3u-entrenuts-3313",
+          "precio": 26922.07,
+          "product_id": "3313"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "LINO SEMILLA",
+      "cantidad": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.5 kg",
+      "busqueda_sugerida": "lino semilla",
+      "mejor_match": {
+        "score": 0.0549,
+        "sku": "AYACGMCTP2003",
+        "nombre": "Aceite de Coco MCT Premium x 200ml x 3u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2003-aceite-de-coco-mct-premium-x-200ml-x-3u-2586",
+        "precio": 35555.450000000004,
+        "product_id": "2586"
+      },
+      "candidatos": [
+        {
+          "score": 0.0549,
+          "sku": "AYACGMCTP2003",
+          "nombre": "Aceite de Coco MCT Premium x 200ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2003-aceite-de-coco-mct-premium-x-200ml-x-3u-2586",
+          "precio": 35555.450000000004,
+          "product_id": "2586"
+        },
+        {
+          "score": 0.0541,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.0541,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.0538,
+          "sku": "AYACGMCTP2012",
+          "nombre": "Aceite de Coco MCT Premium x 200ml x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2012-aceite-de-coco-mct-premium-x-200ml-x-12u-2587",
+          "precio": 137879.16,
+          "product_id": "2587"
+        },
+        {
+          "score": 0.0526,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "MACA KALLPA X500",
+      "cantidad": {
+        "texto": "3",
+        "numero": 3,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "maca kallpa x500",
+      "mejor_match": {
+        "score": 0.064,
+        "sku": "AYACGNC50001",
+        "nombre": "Aceite de Coco Neutro x 500ml x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgnc50001-aceite-de-coco-neutro-x-500ml-x-1u-2135?page=2",
+        "precio": 9327.44,
+        "product_id": "2135"
+      },
+      "candidatos": [
+        {
+          "score": 0.064,
+          "sku": "AYACGNC50001",
+          "nombre": "Aceite de Coco Neutro x 500ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnc50001-aceite-de-coco-neutro-x-500ml-x-1u-2135?page=2",
+          "precio": 9327.44,
+          "product_id": "2135"
+        },
+        {
+          "score": 0.0632,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        },
+        {
+          "score": 0.0632,
+          "sku": "AYACAK50003",
+          "nombre": "Aceite de Canola Virgen x 500ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50003-aceite-de-canola-virgen-x-500ml-x-3u-krol-3179",
+          "precio": 19642.97,
+          "product_id": "3179"
+        },
+        {
+          "score": 0.0627,
+          "sku": "AYACGNC50012",
+          "nombre": "Aceite de Coco Neutro x 500ml x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnc50012-aceite-de-coco-neutro-x-500ml-x-12u-2137?page=2",
+          "precio": 104522.24,
+          "product_id": "2137"
+        },
+        {
+          "score": 0.0621,
+          "sku": "AYACAK50012",
+          "nombre": "Aceite de Canola Virgen x 500ml x 12u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50012-aceite-de-canola-virgen-x-500ml-x-12u-krol-3180",
+          "precio": 76172.73,
+          "product_id": "3180"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "MANI CON CASCARA",
+      "cantidad": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.6 kg",
+      "busqueda_sugerida": "mani con cascara",
+      "mejor_match": {
+        "score": 0.0683,
+        "sku": "AYACHVBT25001",
+        "nombre": "Aceite de Chia 250cc x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+        "precio": 8269.87,
+        "product_id": "2126"
+      },
+      "candidatos": [
+        {
+          "score": 0.0683,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.0683,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.0667,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        },
+        {
+          "score": 0.0604,
+          "sku": "CSACAN15BT01",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+          "precio": 8486.4,
+          "product_id": "3296"
+        },
+        {
+          "score": 0.0604,
+          "sku": "CSACAN15BT03",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt03-aceite-de-cannabis-chile-10ml-15-x-3u-3297",
+          "precio": 24523.2,
+          "product_id": "3297"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "MANI CON CHOCOLATE",
+      "cantidad": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "stock_real": "0.1 kg",
+      "busqueda_sugerida": "mani con chocolate",
+      "mejor_match": {
+        "score": 0.0653,
+        "sku": "AYACGN1L01",
+        "nombre": "Aceite de Coco Neutro x 1L x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+        "precio": 16691.010000000002,
+        "product_id": "2138"
+      },
+      "candidatos": [
+        {
+          "score": 0.0653,
+          "sku": "AYACGN1L01",
+          "nombre": "Aceite de Coco Neutro x 1L x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+          "precio": 16691.010000000002,
+          "product_id": "2138"
+        },
+        {
+          "score": 0.0653,
+          "sku": "AYACGN1L03",
+          "nombre": "Aceite de Coco Neutro x 1L x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l03-aceite-de-coco-neutro-x-1l-x-3u-2139?page=2",
+          "precio": 48232.11,
+          "product_id": "2139"
+        },
+        {
+          "score": 0.0651,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.0651,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.064,
+          "sku": "AYACGN1L12",
+          "nombre": "Aceite de Coco Neutro x 1L x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l12-aceite-de-coco-neutro-x-1l-x-12u-2140?page=2",
+          "precio": 187037.48,
+          "product_id": "2140"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "MANI CON SAL TOSTADO PELADO",
+      "cantidad": {
+        "texto": "2 kg",
+        "numero": 2,
+        "unidad": "kg"
+      },
+      "stock_real": "1.2 kg",
+      "busqueda_sugerida": "mani con sal tostado",
+      "mejor_match": {
+        "score": 0.0696,
+        "sku": "AYBPACNBT35001",
+        "nombre": "Aceite de Coco Neutro x 350ml x 1u - Beepure",
+        "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35001-aceite-de-coco-neutro-x-350ml-x-1u-beepure-4322?page=2",
+        "precio": 5253.08,
+        "product_id": "4322"
+      },
+      "candidatos": [
+        {
+          "score": 0.0696,
+          "sku": "AYBPACNBT35001",
+          "nombre": "Aceite de Coco Neutro x 350ml x 1u - Beepure",
+          "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35001-aceite-de-coco-neutro-x-350ml-x-1u-beepure-4322?page=2",
+          "precio": 5253.08,
+          "product_id": "4322"
+        },
+        {
+          "score": 0.0696,
+          "sku": "AYBPACNBT35003",
+          "nombre": "Aceite de Coco Neutro x 350ml x 3u - Beepure",
+          "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35003-aceite-de-coco-neutro-x-350ml-x-3u-beepure-4323?page=2",
+          "precio": 15179.86,
+          "product_id": "4323"
+        },
+        {
+          "score": 0.069,
+          "sku": "AYACGN1L01",
+          "nombre": "Aceite de Coco Neutro x 1L x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+          "precio": 16691.010000000002,
+          "product_id": "2138"
+        },
+        {
+          "score": 0.069,
+          "sku": "AYACGN1L03",
+          "nombre": "Aceite de Coco Neutro x 1L x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l03-aceite-de-coco-neutro-x-1l-x-3u-2139?page=2",
+          "precio": 48232.11,
+          "product_id": "2139"
+        },
+        {
+          "score": 0.0686,
+          "sku": "AYBPACNBT35018",
+          "nombre": "Aceite de Coco Neutro x 350ml x 18u - Beepure",
+          "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35018-aceite-de-coco-neutro-x-350ml-x-18u-beepure-4324?page=2",
+          "precio": 88298.12,
+          "product_id": "4324"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "NUECES PARTIDAS EXTRALIGHT",
+      "cantidad": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "nueces partidas extralight",
+      "mejor_match": {
+        "score": 0.0632,
+        "sku": "AYACGN1L01",
+        "nombre": "Aceite de Coco Neutro x 1L x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+        "precio": 16691.010000000002,
+        "product_id": "2138"
+      },
+      "candidatos": [
+        {
+          "score": 0.0632,
+          "sku": "AYACGN1L01",
+          "nombre": "Aceite de Coco Neutro x 1L x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+          "precio": 16691.010000000002,
+          "product_id": "2138"
+        },
+        {
+          "score": 0.0632,
+          "sku": "AYACGN1L03",
+          "nombre": "Aceite de Coco Neutro x 1L x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l03-aceite-de-coco-neutro-x-1l-x-3u-2139?page=2",
+          "precio": 48232.11,
+          "product_id": "2139"
+        },
+        {
+          "score": 0.0621,
+          "sku": "AYACGN1L12",
+          "nombre": "Aceite de Coco Neutro x 1L x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l12-aceite-de-coco-neutro-x-1l-x-12u-2140?page=2",
+          "precio": 187037.48,
+          "product_id": "2140"
+        },
+        {
+          "score": 0.06,
+          "sku": "AYACGNU12501",
+          "nombre": "Aceite de Coco Neutro x 125ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12501-aceite-de-coco-neutro-x-125ml-x-1u-2129",
+          "precio": 3879.1,
+          "product_id": "2129"
+        },
+        {
+          "score": 0.06,
+          "sku": "AYACGNU12503",
+          "nombre": "Aceite de Coco Neutro x 125ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12503-aceite-de-coco-neutro-x-125ml-x-3u-2130?page=2",
+          "precio": 11209.43,
+          "product_id": "2130"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "NUTZ PASTA DE MANI 380G",
+      "cantidad": {
+        "texto": "3",
+        "numero": 3,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "nutz pasta mani 380g",
+      "mejor_match": {
+        "score": 0.0667,
+        "sku": "CSACAN15BT01",
+        "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+        "precio": 8486.4,
+        "product_id": "3296"
+      },
+      "candidatos": [
+        {
+          "score": 0.0667,
+          "sku": "CSACAN15BT01",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+          "precio": 8486.4,
+          "product_id": "3296"
+        },
+        {
+          "score": 0.0667,
+          "sku": "CSACAN15BT03",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt03-aceite-de-cannabis-chile-10ml-15-x-3u-3297",
+          "precio": 24523.2,
+          "product_id": "3297"
+        },
+        {
+          "score": 0.0667,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.0667,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.0656,
+          "sku": "CSACAN15BT12",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt12-aceite-de-cannabis-chile-10ml-15-x-12u-3298",
+          "precio": 95097.6,
+          "product_id": "3298"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "PAPAYA MULTICOLOR",
+      "cantidad": {
+        "texto": "1.5 kg",
+        "numero": 1.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.5 kg",
+      "busqueda_sugerida": "papaya multicolor",
+      "mejor_match": {
+        "score": 0.0552,
+        "sku": "AYACAK25001",
+        "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+        "precio": 5298.400000000001,
+        "product_id": "3175"
+      },
+      "candidatos": [
+        {
+          "score": 0.0552,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.0552,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        },
+        {
+          "score": 0.0552,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        },
+        {
+          "score": 0.0552,
+          "sku": "AYACAK50003",
+          "nombre": "Aceite de Canola Virgen x 500ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50003-aceite-de-canola-virgen-x-500ml-x-3u-krol-3179",
+          "precio": 19642.97,
+          "product_id": "3179"
+        },
+        {
+          "score": 0.0542,
+          "sku": "AYACAK25012",
+          "nombre": "Aceite de Canola Virgen x 250ml x 12u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25012-aceite-de-canola-virgen-x-250ml-x-12u-krol-3177",
+          "precio": 59373.24,
+          "product_id": "3177"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "PASAS DE UVA GRANDES JUMBO",
+      "cantidad": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.7 kg",
+      "busqueda_sugerida": "pasas uva grandes jumbo",
+      "mejor_match": {
+        "score": 0.0709,
+        "sku": "AYACGMCTP2001",
+        "nombre": "Aceite de Coco MCT Premium - God Bless You x 200ml x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2001-aceite-de-coco-mct-premium-god-bless-you-x-200ml-x-1u-2585",
+        "precio": 12304.18,
+        "product_id": "2585"
+      },
+      "candidatos": [
+        {
+          "score": 0.0709,
+          "sku": "AYACGMCTP2001",
+          "nombre": "Aceite de Coco MCT Premium - God Bless You x 200ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2001-aceite-de-coco-mct-premium-god-bless-you-x-200ml-x-1u-2585",
+          "precio": 12304.18,
+          "product_id": "2585"
+        },
+        {
+          "score": 0.0706,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.0706,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.0692,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        },
+        {
+          "score": 0.0635,
+          "sku": "CSACAN15BT01",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+          "precio": 8486.4,
+          "product_id": "3296"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "PASAS RUBIAS",
+      "cantidad": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.4 kg",
+      "busqueda_sugerida": "pasas rubias",
+      "mejor_match": {
+        "score": 0.0432,
+        "sku": "AYACHVBT25001",
+        "nombre": "Aceite de Chia 250cc x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+        "precio": 8269.87,
+        "product_id": "2126"
+      },
+      "candidatos": [
+        {
+          "score": 0.0432,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.0432,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.0421,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        },
+        {
+          "score": 0.0408,
+          "sku": "CSACAN15BT01",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+          "precio": 8486.4,
+          "product_id": "3296"
+        },
+        {
+          "score": 0.0408,
+          "sku": "CSACAN15BT03",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt03-aceite-de-cannabis-chile-10ml-15-x-3u-3297",
+          "precio": 24523.2,
+          "product_id": "3297"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "POROTOS COLORADOS",
+      "cantidad": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "porotos colorados",
+      "mejor_match": {
+        "score": 0.0525,
+        "sku": "AYACENTN2001",
+        "nombre": "Aceite de Coco Neutro x 200cc x 1u - Entrenuts",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacentn2001-aceite-de-coco-neutro-x-200cc-x-1u-entrenuts-2556?page=2",
+        "precio": 3373.34,
+        "product_id": "2556"
+      },
+      "candidatos": [
+        {
+          "score": 0.0525,
+          "sku": "AYACENTN2001",
+          "nombre": "Aceite de Coco Neutro x 200cc x 1u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacentn2001-aceite-de-coco-neutro-x-200cc-x-1u-entrenuts-2556?page=2",
+          "precio": 3373.34,
+          "product_id": "2556"
+        },
+        {
+          "score": 0.0525,
+          "sku": "AYACENTN2003",
+          "nombre": "Aceite de Coco Neutro x 200cc x 3u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacentn2003-aceite-de-coco-neutro-x-200cc-x-3u-entrenuts-2557?page=2",
+          "precio": 9747.97,
+          "product_id": "2557"
+        },
+        {
+          "score": 0.0525,
+          "sku": "AYACENTN3601",
+          "nombre": "Aceite de Coco Neutro x 360cc x 1u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacentn3601-aceite-de-coco-neutro-x-360cc-x-1u-entrenuts-2530?page=2",
+          "precio": 5296.93,
+          "product_id": "2530"
+        },
+        {
+          "score": 0.0525,
+          "sku": "AYACENTN3603",
+          "nombre": "Aceite de Coco Neutro x 360cc x 3u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacentn3603-aceite-de-coco-neutro-x-360cc-x-3u-entrenuts-2531?page=2",
+          "precio": 15306.56,
+          "product_id": "2531"
+        },
+        {
+          "score": 0.0525,
+          "sku": "AYACENTN5001",
+          "nombre": "Aceite de Coco Neutro x 500cc x 1u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacentn5001-aceite-de-coco-neutro-x-500cc-x-1u-entrenuts-2929?page=2",
+          "precio": 6179.58,
+          "product_id": "2929"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "SEMILLAS DE AMAPOLA",
+      "cantidad": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.5 kg",
+      "busqueda_sugerida": "semillas amapola",
+      "mejor_match": {
+        "score": 0.0667,
+        "sku": "AYACAK25001",
+        "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+        "precio": 5298.400000000001,
+        "product_id": "3175"
+      },
+      "candidatos": [
+        {
+          "score": 0.0667,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.0667,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        },
+        {
+          "score": 0.0667,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        },
+        {
+          "score": 0.0667,
+          "sku": "AYACAK50003",
+          "nombre": "Aceite de Canola Virgen x 500ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50003-aceite-de-canola-virgen-x-500ml-x-3u-krol-3179",
+          "precio": 19642.97,
+          "product_id": "3179"
+        },
+        {
+          "score": 0.0656,
+          "sku": "AYACAK25012",
+          "nombre": "Aceite de Canola Virgen x 250ml x 12u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25012-aceite-de-canola-virgen-x-250ml-x-12u-krol-3177",
+          "precio": 59373.24,
+          "product_id": "3177"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "SEMILLAS DE ZAPALLO",
+      "cantidad": {
+        "texto": "2.5 kg",
+        "numero": 2.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.3 kg",
+      "busqueda_sugerida": "semillas zapallo",
+      "mejor_match": {
+        "score": 0.0714,
+        "sku": "CSACAN15BT01",
+        "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+        "precio": 8486.4,
+        "product_id": "3296"
+      },
+      "candidatos": [
+        {
+          "score": 0.0714,
+          "sku": "CSACAN15BT01",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+          "precio": 8486.4,
+          "product_id": "3296"
+        },
+        {
+          "score": 0.0714,
+          "sku": "CSACAN15BT03",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt03-aceite-de-cannabis-chile-10ml-15-x-3u-3297",
+          "precio": 24523.2,
+          "product_id": "3297"
+        },
+        {
+          "score": 0.0702,
+          "sku": "CSACAN15BT12",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt12-aceite-de-cannabis-chile-10ml-15-x-12u-3298",
+          "precio": 95097.6,
+          "product_id": "3298"
+        },
+        {
+          "score": 0.0667,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.0667,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "VITALIKA ACEITE DE LINO 250CC",
+      "cantidad": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "aceite 250cc",
+      "mejor_match": {
+        "score": 0.5259,
+        "sku": "AYACHVBT25001",
+        "nombre": "Aceite de Chia 250cc x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+        "precio": 8269.87,
+        "product_id": "2126"
+      },
+      "candidatos": [
+        {
+          "score": 0.5259,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.5259,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.5236,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        },
+        {
+          "score": 0.4671,
+          "sku": "AYACMCTEN25001",
+          "nombre": "Aceite de Coco MCT x 250cc x 1u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacmcten25001-aceite-de-coco-mct-x-250cc-x-1u-entrenuts-3312",
+          "precio": 9316.54,
+          "product_id": "3312"
+        },
+        {
+          "score": 0.4671,
+          "sku": "AYACMCTEN25003",
+          "nombre": "Aceite de Coco MCT x 250cc x 3u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacmcten25003-aceite-de-coco-mct-x-250cc-x-3u-entrenuts-3313",
+          "precio": 26922.07,
+          "product_id": "3313"
+        }
+      ],
+      "estado": "sugerido"
+    },
+    {
+      "producto_pedido": "DOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO",
+      "cantidad": {
+        "texto": "12",
+        "numero": 12,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "dona magdalena alfajor sin",
+      "mejor_match": {
+        "score": 0.075,
+        "sku": "AYACAK25001",
+        "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+        "precio": 5298.400000000001,
+        "product_id": "3175"
+      },
+      "candidatos": [
+        {
+          "score": 0.075,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.075,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        },
+        {
+          "score": 0.075,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        },
+        {
+          "score": 0.075,
+          "sku": "AYACAK50003",
+          "nombre": "Aceite de Canola Virgen x 500ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50003-aceite-de-canola-virgen-x-500ml-x-3u-krol-3179",
+          "precio": 19642.97,
+          "product_id": "3179"
+        },
+        {
+          "score": 0.0741,
+          "sku": "AYACAK25012",
+          "nombre": "Aceite de Canola Virgen x 250ml x 12u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25012-aceite-de-canola-virgen-x-250ml-x-12u-krol-3177",
+          "precio": 59373.24,
+          "product_id": "3177"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "MIX FRUTOS ROJOS CUBITOS",
+      "cantidad": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "mix frutos rojos cubitos",
+      "mejor_match": {
+        "score": 0.0459,
+        "sku": "CSACAN15BT01",
+        "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+        "precio": 8486.4,
+        "product_id": "3296"
+      },
+      "candidatos": [
+        {
+          "score": 0.0459,
+          "sku": "CSACAN15BT01",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+          "precio": 8486.4,
+          "product_id": "3296"
+        },
+        {
+          "score": 0.0459,
+          "sku": "CSACAN15BT03",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt03-aceite-de-cannabis-chile-10ml-15-x-3u-3297",
+          "precio": 24523.2,
+          "product_id": "3297"
+        },
+        {
+          "score": 0.0452,
+          "sku": "CSACAN15BT12",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt12-aceite-de-cannabis-chile-10ml-15-x-12u-3298",
+          "precio": 95097.6,
+          "product_id": "3298"
+        },
+        {
+          "score": 0.0431,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.0431,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "CASTAÑAS DE CAJU PARTIDAS",
+      "cantidad": {
+        "texto": "3 kg",
+        "numero": 3,
+        "unidad": "kg"
+      },
+      "stock_real": "0.0 kg",
+      "busqueda_sugerida": "castanas caju partidas",
+      "mejor_match": {
+        "score": 0.0727,
+        "sku": "AYACMCTEN25001",
+        "nombre": "Aceite de Coco MCT x 250cc x 1u - Entrenuts",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacmcten25001-aceite-de-coco-mct-x-250cc-x-1u-entrenuts-3312",
+        "precio": 9316.54,
+        "product_id": "3312"
+      },
+      "candidatos": [
+        {
+          "score": 0.0727,
+          "sku": "AYACMCTEN25001",
+          "nombre": "Aceite de Coco MCT x 250cc x 1u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacmcten25001-aceite-de-coco-mct-x-250cc-x-1u-entrenuts-3312",
+          "precio": 9316.54,
+          "product_id": "3312"
+        },
+        {
+          "score": 0.0727,
+          "sku": "AYACMCTEN25003",
+          "nombre": "Aceite de Coco MCT x 250cc x 3u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacmcten25003-aceite-de-coco-mct-x-250cc-x-3u-entrenuts-3313",
+          "precio": 26922.07,
+          "product_id": "3313"
+        },
+        {
+          "score": 0.0727,
+          "sku": "AYACMCTEN25006",
+          "nombre": "Aceite de Coco MCT x 250cc x 6u - Entrenuts",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacmcten25006-aceite-de-coco-mct-x-250cc-x-6u-entrenuts-3314",
+          "precio": 52200.05,
+          "product_id": "3314"
+        },
+        {
+          "score": 0.072,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.072,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "SAL ROSA GRUESA",
+      "cantidad": {
+        "texto": "0.5 kg",
+        "numero": 0.5,
+        "unidad": "kg"
+      },
+      "stock_real": "0.4 kg",
+      "busqueda_sugerida": "sal rosa gruesa",
+      "mejor_match": {
+        "score": 0.05,
+        "sku": "AYACHVBT25001",
+        "nombre": "Aceite de Chia 250cc x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+        "precio": 8269.87,
+        "product_id": "2126"
+      },
+      "candidatos": [
+        {
+          "score": 0.05,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.05,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.0488,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        },
+        {
+          "score": 0.0435,
+          "sku": "AYACGN1L01",
+          "nombre": "Aceite de Coco Neutro x 1L x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+          "precio": 16691.010000000002,
+          "product_id": "2138"
+        },
+        {
+          "score": 0.0435,
+          "sku": "AYACGN1L03",
+          "nombre": "Aceite de Coco Neutro x 1L x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l03-aceite-de-coco-neutro-x-1l-x-3u-2139?page=2",
+          "precio": 48232.11,
+          "product_id": "2139"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "GARRAPIÑADA DE MANI",
+      "cantidad": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "stock_real": "0.1 kg",
+      "busqueda_sugerida": "garrapinada mani",
+      "mejor_match": {
+        "score": 0.0643,
+        "sku": "CSACAN15BT01",
+        "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+        "precio": 8486.4,
+        "product_id": "3296"
+      },
+      "candidatos": [
+        {
+          "score": 0.0643,
+          "sku": "CSACAN15BT01",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt01-aceite-de-cannabis-chile-10ml-15-x-1u-3296",
+          "precio": 8486.4,
+          "product_id": "3296"
+        },
+        {
+          "score": 0.0643,
+          "sku": "CSACAN15BT03",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt03-aceite-de-cannabis-chile-10ml-15-x-3u-3297",
+          "precio": 24523.2,
+          "product_id": "3297"
+        },
+        {
+          "score": 0.0636,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.0636,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.0632,
+          "sku": "CSACAN15BT12",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt12-aceite-de-cannabis-chile-10ml-15-x-12u-3298",
+          "precio": 95097.6,
+          "product_id": "3298"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "DATILES DEGLET NOUR CON CAROZO ARGELIA R",
+      "cantidad": {
+        "texto": "1 kg",
+        "numero": 1,
+        "unidad": "kg"
+      },
+      "stock_real": "0.2 kg",
+      "busqueda_sugerida": "datiles deglet nour con",
+      "mejor_match": {
+        "score": 0.0845,
+        "sku": "AYACGN1L01",
+        "nombre": "Aceite de Coco Neutro x 1L x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+        "precio": 16691.010000000002,
+        "product_id": "2138"
+      },
+      "candidatos": [
+        {
+          "score": 0.0845,
+          "sku": "AYACGN1L01",
+          "nombre": "Aceite de Coco Neutro x 1L x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l01-aceite-de-coco-neutro-x-1l-x-1u-2138?page=2",
+          "precio": 16691.010000000002,
+          "product_id": "2138"
+        },
+        {
+          "score": 0.0845,
+          "sku": "AYACGN1L03",
+          "nombre": "Aceite de Coco Neutro x 1L x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l03-aceite-de-coco-neutro-x-1l-x-3u-2139?page=2",
+          "precio": 48232.11,
+          "product_id": "2139"
+        },
+        {
+          "score": 0.084,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.084,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        },
+        {
+          "score": 0.084,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "CUMANA ARANDANOS ROJOS 250G",
+      "cantidad": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "cumana arandanos rojos 250g",
+      "mejor_match": {
+        "score": 0.0706,
+        "sku": "AYACAK25001",
+        "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+        "precio": 5298.400000000001,
+        "product_id": "3175"
+      },
+      "candidatos": [
+        {
+          "score": 0.0706,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        },
+        {
+          "score": 0.0706,
+          "sku": "AYACAK25003",
+          "nombre": "Aceite de Canola Virgen x 250ml x 3u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25003-aceite-de-canola-virgen-x-250ml-x-3u-krol-3176",
+          "precio": 15310.81,
+          "product_id": "3176"
+        },
+        {
+          "score": 0.0696,
+          "sku": "AYACAK25012",
+          "nombre": "Aceite de Canola Virgen x 250ml x 12u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25012-aceite-de-canola-virgen-x-250ml-x-12u-krol-3177",
+          "precio": 59373.24,
+          "product_id": "3177"
+        },
+        {
+          "score": 0.055,
+          "sku": "AYACGMCTP2001",
+          "nombre": "Aceite de Coco MCT Premium - God Bless You x 200ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2001-aceite-de-coco-mct-premium-god-bless-you-x-200ml-x-1u-2585",
+          "precio": 12304.18,
+          "product_id": "2585"
+        },
+        {
+          "score": 0.0529,
+          "sku": "AYACAK50001",
+          "nombre": "Aceite de Canola Virgen x 500ml x 1u - Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak50001-aceite-de-canola-virgen-x-500ml-x-1u-krol-3178",
+          "precio": 6797.57,
+          "product_id": "3178"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "MIEL BEEPURE CREMOSA PREMIUM 500G",
+      "cantidad": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "premium",
+      "mejor_match": {
+        "score": 0.2333,
+        "sku": "AYACGMCTP2003",
+        "nombre": "Aceite de Coco MCT Premium x 200ml x 3u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2003-aceite-de-coco-mct-premium-x-200ml-x-3u-2586",
+        "precio": 35555.450000000004,
+        "product_id": "2586"
+      },
+      "candidatos": [
+        {
+          "score": 0.2333,
+          "sku": "AYACGMCTP2003",
+          "nombre": "Aceite de Coco MCT Premium x 200ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2003-aceite-de-coco-mct-premium-x-200ml-x-3u-2586",
+          "precio": 35555.450000000004,
+          "product_id": "2586"
+        },
+        {
+          "score": 0.232,
+          "sku": "AYACGMCTP2012",
+          "nombre": "Aceite de Coco MCT Premium x 200ml x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2012-aceite-de-coco-mct-premium-x-200ml-x-12u-2587",
+          "precio": 137879.16,
+          "product_id": "2587"
+        },
+        {
+          "score": 0.2071,
+          "sku": "AYACGMCTP2001",
+          "nombre": "Aceite de Coco MCT Premium - God Bless You x 200ml x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2001-aceite-de-coco-mct-premium-god-bless-you-x-200ml-x-1u-2585",
+          "precio": 12304.18,
+          "product_id": "2585"
+        },
+        {
+          "score": 0.1867,
+          "sku": "AYBPACNBT35001",
+          "nombre": "Aceite de Coco Neutro x 350ml x 1u - Beepure",
+          "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35001-aceite-de-coco-neutro-x-350ml-x-1u-beepure-4322?page=2",
+          "precio": 5253.08,
+          "product_id": "4322"
+        },
+        {
+          "score": 0.1867,
+          "sku": "AYBPACNBT35003",
+          "nombre": "Aceite de Coco Neutro x 350ml x 3u - Beepure",
+          "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35003-aceite-de-coco-neutro-x-350ml-x-3u-beepure-4323?page=2",
+          "precio": 15179.86,
+          "product_id": "4323"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+      "cantidad": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "sri sri pasta dental",
+      "mejor_match": {
+        "score": 0.0701,
+        "sku": "AYACGMCTP2003",
+        "nombre": "Aceite de Coco MCT Premium x 200ml x 3u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2003-aceite-de-coco-mct-premium-x-200ml-x-3u-2586",
+        "precio": 35555.450000000004,
+        "product_id": "2586"
+      },
+      "candidatos": [
+        {
+          "score": 0.0701,
+          "sku": "AYACGMCTP2003",
+          "nombre": "Aceite de Coco MCT Premium x 200ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2003-aceite-de-coco-mct-premium-x-200ml-x-3u-2586",
+          "precio": 35555.450000000004,
+          "product_id": "2586"
+        },
+        {
+          "score": 0.0694,
+          "sku": "AYACGMCTP2012",
+          "nombre": "Aceite de Coco MCT Premium x 200ml x 12u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgmctp2012-aceite-de-coco-mct-premium-x-200ml-x-12u-2587",
+          "precio": 137879.16,
+          "product_id": "2587"
+        },
+        {
+          "score": 0.0627,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.0627,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.0619,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "EL CASTILLO EXTRACTO DE VAINILLA 30CM",
+      "cantidad": {
+        "texto": "2",
+        "numero": 2,
+        "unidad": ""
+      },
+      "stock_real": "1",
+      "busqueda_sugerida": "castillo extracto vainilla 30cm",
+      "mejor_match": {
+        "score": 0.0774,
+        "sku": "AYACHVBT25001",
+        "nombre": "Aceite de Chia 250cc x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+        "precio": 8269.87,
+        "product_id": "2126"
+      },
+      "candidatos": [
+        {
+          "score": 0.0774,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.0774,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.0762,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        },
+        {
+          "score": 0.0757,
+          "sku": "CSACAN15BT03",
+          "nombre": "Aceite de Cannabis Chile 10ml 15% x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/csacan15bt03-aceite-de-cannabis-chile-10ml-15-x-3u-3297",
+          "precio": 24523.2,
+          "product_id": "3297"
+        },
+        {
+          "score": 0.0718,
+          "sku": "AYACAK25001",
+          "nombre": "Aceite de Canola Virgen x 250ml x 1u- Krol",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacak25001-aceite-de-canola-virgen-x-250ml-x-1u-krol-3175",
+          "precio": 5298.400000000001,
+          "product_id": "3175"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    },
+    {
+      "producto_pedido": "BIO NATIVA ACEITE DE OREGANO 30CC",
+      "cantidad": {
+        "texto": "1",
+        "numero": 1,
+        "unidad": ""
+      },
+      "stock_real": "0",
+      "busqueda_sugerida": "aceite",
+      "mejor_match": {
+        "score": 0.2724,
+        "sku": "AYACHVBT25001",
+        "nombre": "Aceite de Chia 250cc x 1u",
+        "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+        "precio": 8269.87,
+        "product_id": "2126"
+      },
+      "candidatos": [
+        {
+          "score": 0.2724,
+          "sku": "AYACHVBT25001",
+          "nombre": "Aceite de Chia 250cc x 1u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25001-aceite-de-chia-250cc-x-1u-2126",
+          "precio": 8269.87,
+          "product_id": "2126"
+        },
+        {
+          "score": 0.2724,
+          "sku": "AYACHVBT25003",
+          "nombre": "Aceite de Chia 250cc x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25003-aceite-de-chia-250cc-x-3u-2127",
+          "precio": 23897.49,
+          "product_id": "2127"
+        },
+        {
+          "score": 0.2707,
+          "sku": "AYACHVBT25016",
+          "nombre": "Aceite de Chia 250cc x 16u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayachvbt25016-aceite-de-chia-250cc-x-16u-2128",
+          "precio": 123561.58,
+          "product_id": "2128"
+        },
+        {
+          "score": 0.2475,
+          "sku": "AYACGN1L03",
+          "nombre": "Aceite de Coco Neutro x 1L x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgn1l03-aceite-de-coco-neutro-x-1l-x-3u-2139?page=2",
+          "precio": 48232.11,
+          "product_id": "2139"
+        },
+        {
+          "score": 0.2436,
+          "sku": "AYACGNU12503",
+          "nombre": "Aceite de Coco Neutro x 125ml x 3u",
+          "url": "https://distribuidorapepino.com.ar/shop/ayacgnu12503-aceite-de-coco-neutro-x-125ml-x-3u-2130?page=2",
+          "precio": 11209.43,
+          "product_id": "2130"
+        }
+      ],
+      "estado": "sin_match_confiable"
+    }
+  ]
+}

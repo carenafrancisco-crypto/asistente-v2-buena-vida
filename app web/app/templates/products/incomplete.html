@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Calidad de datos</p>
+      <h2>Productos incompletos</h2>
+    </div>
+    <a class="button secondary" href="/products">Volver a productos</a>
+  </div>
+
+  <p class="lead">Esta pantalla reemplaza una parte muy valiosa de la desktop: detectar rapido lo que falta completar antes de pedir.</p>
+
+  {% if notice %}
+  <div class="callout success">
+    <p>{{ notice }}</p>
+  </div>
+  {% endif %}
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Codigo</th>
+          <th>Producto</th>
+          <th>Problema</th>
+          <th>Localidad</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in products %}
+        <tr>
+          <td>{{ item.sku }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.issue }}</td>
+          <td>{{ item.location }}</td>
+          <td><a class="button secondary" href="/products/{{ item.sku }}/edit">Corregir</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

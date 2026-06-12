@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Catalogo</p>
+      <h2>Productos base</h2>
+    </div>
+    <a class="button secondary" href="/products/incomplete">Ver incompletos</a>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Codigo</th>
+          <th>Producto</th>
+          <th>Proveedor 1</th>
+          <th>Proveedor 2</th>
+          <th>Ideal SJ</th>
+          <th>Ideal ET</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in products %}
+        <tr>
+          <td>{{ item.sku }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.supplier_main or "-" }}</td>
+          <td>{{ item.supplier_secondary or "-" }}</td>
+          <td>{{ item.ideal_san_jorge }}</td>
+          <td>{{ item.ideal_el_trebol }}</td>
+          <td><span class="badge">{{ item.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

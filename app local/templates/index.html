@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Subir Archivo Excel - Buena Vida</title>
+    <!-- Incluir Bootstrap desde CDN -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+      body { padding: 20px; }
+      .container { max-width: 600px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="mb-4">Subir Archivo Excel</h1>
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="alert alert-info">
+            <ul>
+              {% for message in messages %}
+                <li>{{ message }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      {% endwith %}
+      <form method="post" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="file">Selecciona el archivo Excel:</label>
+          <input type="file" name="file" id="file" class="form-control-file" required>
+        </div>
+        <div class="form-group">
+          <label for="local">Selecciona el local:</label>
+          <select name="local" id="local" class="form-control">
+            <option value="BUENA VIDA SAN JORGE">BUENA VIDA SAN JORGE</option>
+            <option value="BUENA VIDA EL TREBOL">BUENA VIDA EL TREBOL</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Subir Archivo</button>
+      </form>
+    </div>
+  </body>
+</html>
