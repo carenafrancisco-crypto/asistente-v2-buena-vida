@@ -1,252 +1,338 @@
 # ROADMAP - Asistente para carga de productos en paginas de proveedores
 
-Autor: sesion 2026-06-11 con Claude Opus 4.7
-Estado: borrador inicial, validado con lectura de codigo real (no especulacion).
+Sesion inicial: 2026-06-11, Claude Opus 4.7
+Commit baseline: `9ccc1c5 chore: baseline snapshot pre-roadmap 2026-06-11`
 Objetivo macro: pasar de "Tati confirma 1 producto cada 30-60 seg" a "Tati confirma carrito completo con >98% de confianza en 5 min".
 
 ---
 
-## 0. Reglas de oro (no cambian nunca)
+## 0. Vision del ecosistema (contexto raiz)
 
-- El asistente NUNCA confirma compras. Tati siempre confirma.
-- `datos/` es zona sagrada. Backup fechado antes de tocar.
-- Aprendizaje solo con confirmacion explicita.
-- v17 (app local generadora) NO se toca en esta etapa. Sigue siendo fuente verdad.
-- No perder lo que ya anda. Lo que se agrega es transparente para Tati.
-- Cobertura proveedores intacta: los 9 actuales siguen.
+Esto NO es un proyecto suelto. Es parte de un ecosistema Buena Vida:
 
----
+```
++----------------------+    +----------------------+    +----------------------+
+| ERP BUENA VIDA 1.0   |    | App gestion (V5 web) |    | Asistente pedidos    |
+| (en construccion)    |    | FastAPI + Supabase   |    | Extension Chrome +   |
+| reemplaza Dux        | <- | dashboard, calculo,  | -> | servidor backend     |
+|                      |    | pedidos por sucursal |    | (local hoy, cloud)   |
++----------------------+    +----------------------+    +----------------------+
+                                       ^                          |
+                                       |                          v
+                              +----------------+         +----------------------+
+                              | v17 local      |         | Webs proveedores     |
+                              | (genera Excel) |         | (Odoo, Woo, PHP API) |
+                              | congelado      |         +----------------------+
+                              +----------------+
+```
 
-## 1. Diagnostico real (lo que vi en el codigo)
-
-### Lo que YA esta bien y se aprovecha
-
-| Componente | Estado | Comentario |
-|---|---|---|
-| Contrato `pedido_para_carga.v1` | Solido | 132 LOC schema JSON. Desacopla generador y asistente. |
-| `bv-shared.js` | Existe (109 LOC) | Funciones compartidas. NO se usa todavia en `web-unified-content.js` (deuda confirmada en comentario interno). |
-| `pepino-shared.js` | Activo (184 LOC) | Logica `packageSizeFromTitle` + `quantityForProviderInput` con `requiresConfirmation`. Bien hecha. |
-| Servidor local `server.py` | 2123 LOC | Tiene IA integrada (`call_chat_completion`, fallback openrouter/groq), auditoria de carrito local + IA, write atomic + journal.jsonl en equivalencias. |
-| `matcher_store.py` | 1320 LOC | Logica matcheador con backup automatico. |
-| `proveedores_config.json` | ORO | Endpoints API documentados para Almacen, Nutrer, Bensor, CV Natural. Viene de analisis de .HAR. |
-| `datos/equivalencias_proveedores.json` | 127k LOC | Conocimiento acumulado real. Tiene journal.jsonl (write-ahead log). |
-| Backup `_backup_datos_2026-05-07/` | OK | Existe respaldo previo. |
-
-### Lo que duele
-
-| Problema | Severidad | Linea de evidencia |
-|---|---|---|
-| Bug "chia 1kg x5u" | Alta | `suggest_match_from_catalog` (server.py:1393) acepta primer candidato con score>=0.62, sin validar que package_size case con cantidad pedida. |
-| Codigo duplicado 7-way | Alta | `normalizeText`, `addToCart`, `parsePedido` repetidos en `web-unified-content.js`, 5 userscripts standalone, extension Pepino, userscript unificado. |
-| `web-unified-content.js` no usa `bv-shared.js` | Media | Comentario interno: "Fase 2b lo resuelve". Pendiente. |
-| Autocarga `delay(1800)` ciego | Media | No verifica que el carrito haya recibido el producto. Race conditions documentadas en `criticas de revisores.txt`. |
-| Selectores Odoo fragiles | Media | `.o_wsale_product_btn`, `#add_to_cart`. Rompe silencioso si proveedor actualiza. |
-| Userscripts standalone vs extension | Media | 1328 LOC en userscripts legacy + 3561 LOC en extension. PROJECT.md dice "CONFIRMAR si legacy". |
-| Adapter stubs (4 proveedores) | Baja | `proveedores/*/adapter.js` con 4 LOC. Logica real esta inline en `web-unified-content.js`. |
-| `chrome_profile_directory` en config | Baja | Dato operativo de la maquina de Tati en el archivo del proveedor. Deberia ir en `.env`. |
-| v17 -> asistente flujo manual | Media | v17 genera Excel. Tati corre `leer_pedido_excel.py`. Podria generar contrato JSON directo. |
+Producto final = un solo producto, end-to-end. Sin Dux. Sin script local atado a una compu. Sin scraping fragil.
 
 ---
 
-## 2. Arquitectura objetivo (de aca a 6-8 meses)
+## 1. Principios raiz
+
+### 1.1. IA-first como puente, no como atajo
+
+- IA pesada (Sonnet 4.6 / GPT-5 / similar) hoy resuelve TODO lo que la heuristica no resuelve.
+- Esto permite OPERAR YA, no esperar 6 meses a tener motores perfectos.
+- PARALELO: codigo limpio + motores API + datos limpios se siguen puliendo. No se barre nada abajo de la alfombra.
+
+### 1.2. Distillation: IA pesada ensena, baby-IA hereda
+
+- Cada decision que la IA pesada toma + Tati confirma = se persiste estructurada:
+  - Equivalencia producto interno -> producto proveedor (campo: `producto_interno`, `proveedor_producto_id`, `package_size`, `cantidad_aprendida`, `razonamiento_breve`, `confianza`, `fecha_confirmacion`).
+  - Reglas aprendidas (sinonimos, packs, variantes confusas).
+  - Casos borde resueltos (ej: "chia 1kg x5u" != "chia 5kg suelto").
+- `datos/` crece su certeza propia. Cada semana, mas casos resueltos sin IA.
+- Meta 6-12 meses: IA pesada se invoca solo en productos nuevos o casos genuinamente unicos. El resto lo resuelve:
+  - Lookup directo en equivalencias confirmadas (regla > IA, gratis).
+  - Modelo chico / barato (baby-IA: Haiku, gpt-4-mini, o local) para casos similares.
+  - Sin IA si la regla aprendida es suficiente.
+- Costo IA tendiendo a 0. Operacion no depende de IA externa.
+
+### 1.3. Cloud-friendly desde el dia 1
+
+- Backend del asistente expone API REST (ya lo hace: `/api/...` en `server.py`).
+- Extension Chrome consulta `BV_BACKEND_URL` configurable (hoy `http://127.0.0.1:8765`, manana `https://api.buenavida.app`).
+- Misma logica corre local o cloud. Solo cambia URL + auth.
+- Capa repositorios (donde viven equivalencias y catalogos): hoy JSON files, manana Supabase. Patron repositorio ya planteado en blueprint V5.
+
+### 1.4. Restricciones fisicas que no van a cambiar
+
+- Cookies del proveedor viven en Chrome de quien hace la carga. Extension Chrome es el unico brazo ejecutor en el navegador. No es removible.
+- Tati confirma siempre la compra final. No se automatiza ese click ultimo.
+- Productos siempre puede haber alguno nuevo. Catalogo no es estatico.
+
+---
+
+## 2. Diagnostico real (basado en lectura de codigo, no especulacion)
+
+### 2.1. Lo que YA esta bien
+
+| Componente | Linea de evidencia | Comentario |
+|---|---|---|
+| Contrato `pedido_para_carga.v1` | `contratos/pedido_para_carga.v1.schema.json` | 132 LOC. Solido. Desacopla generador y asistente. |
+| Backend con IA integrada | `app_local/server.py:944-1043` | `call_chat_completion` con fallback openrouter/groq. Ya existe. |
+| Auditoria de carrito con IA | `app_local/server.py:1119-1274` | `audit_cart_locally` + `audit_cart_with_ai`. Busca alternativas mas baratas. |
+| Persistencia segura | `app_local/server.py:104, 1440-1457` | `write_json_atomic` + `EQUIVALENCES_LOCK` + journal.jsonl. |
+| Shared lib JS Pepino | `extension_chrome_buena_vida/pepino-shared.js` | 184 LOC. `packageSizeFromTitle` + `quantityForProviderInput` bien hechas. |
+| Shared lib JS generica | `extension_chrome_buena_vida/bv-shared.js` | 109 LOC. Pero `web-unified-content.js` NO la usa todavia. |
+| `proveedores_config.json` | `datos/proveedores_config.json` | ORO. Endpoints API documentados para 4 proveedores PHP custom. |
+| Datos sagrados | `datos/equivalencias_proveedores.json` + journal | 127k LOC. Conocimiento acumulado real. |
+
+### 2.2. Lo que duele
+
+| Problema | Severidad | Evidencia | Como ataca este roadmap |
+|---|---|---|---|
+| Bug "chia 1kg x5u" | Alta | `server.py:1393` acepta primer candidato score>=0.62 sin validar package_size vs cantidad pedida | Fase 2 (IA-first valida) |
+| Selectores Odoo fragiles | Alta | `pepino-content.js` depende de `.o_wsale_*`, `#add_to_cart` | Fase 4-5 (motor API > DOM) |
+| Autocarga `delay(1800)` ciego | Media | `pepino-content.js` documentado en `criticas de revisores.txt` | Fase 4 (verificacion post-add real) |
+| Codigo duplicado 7-way | Media | `PROJECT.md:187` | Fase 6 (cuando IA + motores limpios validan que la base anda) |
+| `web-unified-content.js` sin `bv-shared.js` | Media | Comentario interno: "Fase 2b lo resuelve" | Fase 6 |
+| v17 -> Excel -> asistente paso manual | Media | `app local/app_buena_vida_v4_17.py` no genera contrato JSON | Fase 7 (v17 exporta JSON ademas de Excel) |
+| Chrome Profile en config | Baja | `proveedores_config.json:18` | Fase 0 (mover a `.env`) |
+| Submodulo `pedidos online` no documentado | Baja | `git ls-files` muestra `160000` mode | Pendiente decision usuario |
+
+---
+
+## 3. Arquitectura objetivo (de aca a 6-8 meses)
 
 ```
 +----------------------+
-| v17 / V5 web         |  Genera contrato pedido_para_carga.v1
-| (decide QUE pedir)   |  por proveedor, por sucursal
+| ERP propio (V1)      |  Reemplaza Dux. Stock real por sucursal.
+| o v17 / V5 web       |  Decide QUE pedir basado en ventas + prioridad.
 +----------+-----------+
-           |
+           | contrato pedido_para_carga.v1
            v
 +----------------------+
-| Servidor local       |  Recibe contrato. Enriquece con:
-| (Python 8765)        |  - Equivalencias confirmadas (sagradas)
-|                      |  - Sugerencias matcheo local
+| Backend asistente    |  Recibe contrato. Enriquece con:
+| (Python, hoy local,  |  - Equivalencias confirmadas (lookup, sin IA, gratis)
+|  manana cloud)       |  - Sugerencias matcheo local (heuristica)
 |                      |  - Validacion package_size vs cantidad
-|                      |  - IA solo cuando hay duda (confianza < umbral)
+|                      |  - IA pesada SOLO cuando confianza < umbral
+|                      |  - Cada confirmacion Tati -> persiste reglas
++----------+-----------+
+           | comando por linea (que pedir, cuanto, en que producto)
+           v
++----------------------+
+| Motor por proveedor  |  Brazo ejecutor. Capa fina.
+| (extension Chrome)   |  - Prefiere API directa (proveedores con API)
+|                      |  - DOM como fallback (Odoo, Woo si API no expuesta)
+|                      |  - Sin logica de negocio aca, solo ejecucion
 +----------+-----------+
            |
            v
 +----------------------+
-| Motor por proveedor  |  Elige canal: API directa (preferido) o DOM
-|                      |  Por proveedor:
-|                      |   - API: Almacen, Nutrer, Bensor, CV Natural
-|                      |   - DOM: Pepino, Babka, QTV, ConscienciaV (Odoo)
-|                      |   - DOM: Zucchi (Woo) -> migrar a API si .HAR lo permite
-+----------+-----------+
-           |
-           v
-+----------------------+
-| Carrito armado       |  Tati revisa pantalla unica con totales,
-|                      |  alertas (variante distinta, precio anomalo),
-|                      |  confirma con 1 click.
+| Carrito armado       |  Tati ve pantalla unica con:
+|                      |  - Productos cargados con confianza
+|                      |  - Alertas (variante distinta, precio anomalo)
+|                      |  - Pendientes que requieren su revision
+|                      |  - 1 click final para confirmar compra
 +----------------------+
 ```
 
 ---
 
-## 3. Plan por fases
+## 4. Plan por fases
 
-Cada fase tiene: objetivo, archivos tocados, criterio de aceptacion, riesgo y como verificar.
+Principio que se aplica a TODAS las fases:
+> Cada vez que IA pesada resuelve un caso + Tati confirma -> se persiste estructurado.
+> Cada vez que un caso queda resuelto -> en el futuro lo resuelve la baby-IA / lookup directo.
+> Cada fase agrega capacidad sin perder lo que ya anda.
 
-### Fase 0 - Salvavidas (BLOQUEANTE, antes de tocar nada)
+### Fase 0 - Salvavidas [DONE PARCIAL 2026-06-11]
 
 Objetivo: snapshot completo + repo git operativo.
 
-Tareas:
-1. Usuario corre: `git config --global --add safe.directory "C:/Users/Usuario/Desktop/sandbox de codex/SISTEMA DE GESTION DE DIETETICAS-NEGOCIOS"` ← PENDIENTE
-2. Commit baseline en monorepo: "snapshot pre-roadmap 2026-06-11".
-3. Backup nuevo `datos/_backup_2026-06-11/` antes de cualquier cambio en archivos criticos.
-4. Mover v4_10 a v4_16 a `app local/_archivo_versiones_anteriores/` (NO borrar). v17 queda activa.
-5. Documentar en CLAUDE.md de cada modulo: "el repo es monorepo, .git esta en SISTEMA DE GESTION...".
+| Tarea | Estado |
+|---|---|
+| `safe.directory` git config | [X DONE] (usuario corrio comando) |
+| `.gitignore` expandido para todo el ecosistema | [X DONE] |
+| Commit baseline `9ccc1c5` | [X DONE] |
+| Mover v4_10 a v4_16 a `_archivo_versiones_anteriores/` | PENDIENTE (no urgente, esta documentado) |
+| Mover Chrome Profile de `proveedores_config.json` a `.env` | PENDIENTE Fase 0b (5 min) |
 
-Criterio aceptacion:
-- `git log` muestra commit baseline.
-- v17 sigue corriendo igual (test: Tati genera un pedido como siempre).
-- `datos/` con backup nuevo del dia.
-
-Riesgo: bajo. No se toca codigo. Solo orden + foto de seguridad.
-
-Verificacion: `ls app local/_archivo_versiones_anteriores/` muestra 8 archivos. `app local/app_buena_vida_v4_17.py` sigue ahi.
+Criterio aceptacion (cumplido): `git log` muestra commit baseline, v17 sigue corriendo igual, codigo y datos sagrados estan trackeados.
 
 ---
 
-### Fase 1 - Inventario LEGACY vs VIVO (sin tocar codigo)
+### Fase 1 - Inventario LEGACY vs VIVO
 
-Objetivo: confirmar que userscripts standalone son legacy. Que solo se usa la extension Chrome.
+Objetivo: confirmar que usamos extension Chrome (no userscripts standalone).
 
-Tareas:
-1. Tati confirma: ¿usa extension Chrome o userscripts Tampermonkey?
-2. Si extension: marcar los 5 userscripts standalone como `LEGACY_2026-06-11` (mover a `proveedores/_legacy_userscripts/`, no borrar).
-3. Si userscripts: confirmar cual proveedor con cual userscript. Marcar el resto.
-4. Documentar en `PROJECT.md` la decision con fecha.
+| Tarea | Estado |
+|---|---|
+| Tati confirma uso: extension Chrome | [X DONE] (respondio en chat 2026-06-11) |
+| Mover los 5 userscripts standalone a `proveedores/_legacy_userscripts/` | PENDIENTE Fase 1b (proxima sesion, simple mv) |
+| Mover `asistente_web_unificado.user.js` a `_legacy_userscripts/` si no se usa | PENDIENTE confirmar |
+| Actualizar `PROJECT.md` con decision | PENDIENTE Fase 1b |
 
-Criterio aceptacion:
-- 1 sola fuente de verdad de motor web por proveedor.
-- README de cada proveedor dice cual es el motor vivo.
+Riesgo: bajo. Solo organizacion. No se borra nada.
 
-Riesgo: bajo. Solo organizacion.
-
-PENDIENTE TATI: confirmar uso real (extension vs userscripts).
+PENDIENTE TATI: confirmar si `asistente_web_unificado.user.js` (Tampermonkey) tambien es legacy. Default: si.
 
 ---
 
-### Fase 2 - Matar el bug "chia 1kg x5u" (el dolor mas concreto hoy)
+### Fase 2 - Bug "chia 1kg x5u" via IA pesada [PROXIMA SESION]
 
-Objetivo: que el matcheador NO acepte un producto con package_size incompatible con la cantidad pedida.
+Objetivo: el matcheador NO confunde producto cuando el package_size es incompatible con la cantidad pedida. IA pesada decide. Si confirma Tati, regla se persiste.
 
-Diagnostico:
-- `server.py:1393` `suggest_match_from_catalog` acepta primer candidato con score>=0.62 sin chequear package_size.
-- Resultado: si Tati pide "5kg de chia" y el catalogo tiene "Chia 1kg x 5u" (= pack de 5 unidades de 1kg = 5kg total), el matcheador puede confundirse con "Chia 5kg" si ambos tienen score similar, y pedir 5 packs (= 25kg).
+Diagnostico exacto:
+- `server.py:1393` `suggest_match_from_catalog` toma best candidate por score local (tokens) y lo da por match si score >= 0.62. NO valida package_size.
+- Ejemplo concreto: Tati pide `5kg de chia`. Catalogo tiene `CHIA 1KG X 5U` (pack 5 unidades de 1kg = 5kg total) y `CHIA 5KG` (bolsa de 5kg). Score similar. Sistema elige el primero. Si carga 5 packs, son 25kg, no 5kg.
 
-Solucion:
-1. En `suggest_match_from_catalog`, despues de elegir best candidate, calcular `purchase_plan_for_candidate(requested, best)`. Si el plan da `unidades_a_comprar` ridiculo (>3x lo razonable) o `requiresConfirmation`, NO devolver como match automatico. Devolver como "requiere revision IA" o "requiere confirmacion Tati".
-2. Endpoint nuevo `/api/match/validate` que recibe `producto_interno + cantidad + best_candidate` y devuelve veredicto: `ok` / `pedir_confirmacion` / `descartar`.
-3. Para los `pedir_confirmacion`: si IA configurada, llamar IA con el contexto (producto pedido, cantidad, candidato, package_size). Si no, mostrar a Tati dialogo claro.
-4. Test unitario en `tests/test_matcher_store.py` con caso "chia 1kg x5u" + "chia 5kg" + cantidad pedida "5kg" -> debe pedir confirmacion.
+Solucion IA-first:
+1. En `suggest_match_from_catalog`, despues del best candidate, calcular `purchase_plan_for_candidate(requested, best)`. Si el plan da `unidades_a_comprar` x `package_size.value` muy distinto de lo pedido, NO devolver como match directo.
+2. Si confianza baja: invocar IA pesada con prompt estructurado:
+   ```
+   Input:
+     producto_pedido: "5kg chia"
+     cantidad_pedida: {valor: 5, unidad: "kg", texto: "5kg"}
+     candidatos_top: [{nombre, sku, package_size, score_local}, ...]
+   Output esperado:
+     {
+       mejor_candidato_index: int,
+       cantidad_a_pedir: number,
+       razonamiento: string (1 linea),
+       confianza: float [0-1],
+       pedir_confirmacion_humana: bool
+     }
+   ```
+3. Cuando Tati confirma la sugerencia de IA, persistir:
+   - Equivalencia (ya pasa hoy con `save_confirmed_equivalence`).
+   - NUEVO: regla aprendida `{producto_buena_vida, proveedor, package_size_correcto, cantidad_correcta_por_unidad_pedida}` en archivo `datos/reglas_aprendidas_<proveedor>.jsonl`.
+4. Antes de invocar IA, consultar `reglas_aprendidas_*.jsonl` por si ya hay regla. Si si: lookup directo, sin IA.
+5. Test unitario en `tests/test_matcher_store.py` con caso "chia 1kg x5u" + "chia 5kg" + cantidad "5kg" -> debe pedir confirmacion o devolver "chia 5kg" como prefferido.
 
-Archivos a tocar (4 archivos, dentro del scope autonomo segun CLAUDE.md):
-- `app_local/server.py` (modificar `suggest_match_from_catalog` + endpoint nuevo)
-- `app_local/matcher_store.py` (logica auxiliar)
+Archivos a tocar (4, dentro del scope autonomo):
+- `app_local/server.py` (modificar `suggest_match_from_catalog`, agregar endpoint `/api/match/validate`)
+- `app_local/matcher_store.py` (logica `purchase_plan_for_candidate` + lookup reglas aprendidas)
 - `tests/test_matcher_store.py` (nuevo caso)
-- (opcional) `extension_chrome_buena_vida/pepino-content.js` (mostrar dialogo nuevo)
+- `extension_chrome_buena_vida/pepino-content.js` (mostrar veredicto IA en panel claro, no `window.alert`)
+
+Modo SHADOW (semana 1):
+- IA corre y guarda lo que hubiera sugerido en `datos/sombra_decisiones.jsonl`.
+- Comportamiento del sistema NO cambia para Tati.
+- Tati confirma como siempre. Al final de la semana se compara: cuando coincide IA con Tati = la IA habria acertado.
+- Si tasa coincidencia > 90%, activar IA en modo ACTIVO. Si no, ajustar prompt.
 
 Criterio aceptacion:
-- Test "chia 1kg x5u" + cantidad "5kg" pasa: matcheador NO sugiere "Chia 1kg x5u" como match automatico.
-- Si Tati pide manualmente, el sistema muestra advertencia clara: "Esta presentacion da 25kg, vos pediste 5kg. Confirmas?".
+- Test "chia 1kg x5u" + cantidad "5kg" pasa.
+- Modo SHADOW corre 1 semana en pedidos reales sin afectar Tati.
+- Tasa coincidencia IA vs Tati > 90%.
+- Cada confirmacion Tati graba regla aprendida en `reglas_aprendidas_*.jsonl`.
+- Tras 4 semanas, % de casos que NO necesitan llamar IA (resueltos por regla aprendida) > 60%.
 
-Riesgo: medio. Cambia comportamiento del matcheador. Posible regresion en matches que antes funcionaban. Mitigacion: correr matching en SHADOW MODE primero (loggear que hubiera pasado) antes de cambiar comportamiento real.
+Riesgo: medio. Mitigacion: SHADOW mode.
 
-PENDIENTE TATI: 1 a 2 ejemplos reales mas de productos que confundieron al matcheador (no solo chia). Para armar test suite real.
+PENDIENTE TATI: 1-2 ejemplos mas similares al de chia (ya confirmaste que tenes ejemplos parecidos. Hace falta el detalle: producto_pedido + cantidad_pedida + lo que el sistema cargo mal + lo que tendria que haber cargado).
 
 ---
 
-### Fase 3 - Unificar codigo duplicado (sin cambiar UX visible)
+### Fase 3 - Motor por proveedor con IA delante (decide IA, motor ejecuta)
 
-Objetivo: que `web-unified-content.js` use `bv-shared.js`. Reducir 7-way duplicacion a 1.
+Objetivo: por cada proveedor, definir contrato motor `ejecutar_comando(producto_proveedor_id, cantidad)` -> resultado. Que la IA arme la lista, el motor solo ejecute.
 
-Tareas:
-1. Migrar `normalizeText`, `loadJson`, `parsePedido`, `escapeHtml` de `web-unified-content.js` a usar `globalThis.BVShared.*`.
-2. Verificar que la extension carga `bv-shared.js` ANTES (manifest.json content_scripts orden).
-3. Eliminar copias locales en `web-unified-content.js`.
-4. Mismo para `pepino-content.js` con `BVPepinoShared`.
+Motor por proveedor (engines):
+- `motor_pepino` (Odoo, DOM hoy, API en Fase 5)
+- `motor_babka_qtv_conscienciav` (Odoo unificado)
+- `motor_zucchi` (Woo)
+- `motor_almacen_celiaco` (PHP custom API, ver `notas_tecnicas`)
+- `motor_nutrer` (PHP API custom)
+- `motor_bensor` (Woo + Flatsome API)
+- `motor_cv_natural` (PHP API custom Angular)
+
+Cada motor expone:
+- `search(termino)` -> [{id, nombre, sku, precio, package_size_estimado, url}]
+- `add_to_cart(producto_id, cantidad)` -> {ok, cart_total_items, error?}
+- `get_cart_state()` -> {items: [{producto_id, cantidad, precio}], total}
+
+Backend orquesta:
+- Lee contrato.
+- Para cada item: lookup equivalencias confirmadas / regla aprendida -> si no resuelve, candidatos locales -> si confianza baja, IA pesada.
+- Manda comando al motor (extension).
+- Verifica con `get_cart_state()` que el cambio ocurrio (no `delay(1800)` ciego).
+- Reporta al panel: cargado / pendiente / fallo.
 
 Archivos a tocar:
-- `extension_chrome_buena_vida/manifest.json` (orden carga)
-- `extension_chrome_buena_vida/web-unified-content.js` (sacar duplicado)
-- `extension_chrome_buena_vida/pepino-content.js` (sacar duplicado)
-- `extension_chrome_buena_vida/bv-shared.js` (agregar `packageSizeFromTitle`, `quantityForProviderInput` si se quiere unificar con pepino-shared)
+- `extension_chrome_buena_vida/motors/motor_<proveedor>.js` (uno por proveedor o por engine compartido).
+- `extension_chrome_buena_vida/orchestrator.js` (recibe comandos desde backend).
+- `app_local/server.py` (endpoint `/api/orchestrator/next-command`, `/api/orchestrator/report-result`).
 
 Criterio aceptacion:
-- Tati prueba flujo Pepino: identico a hoy.
-- Tati prueba flujo Babka: identico a hoy.
-- LOC totales bajan ~15-20%.
+- Sin tocar v17, Tati abre Pepino, ve panel, le da "Cargar todo".
+- Carrito se llena automaticamente con cada item que tiene equivalencia confirmada.
+- Items dudosos quedan en lista de pendientes con sugerencia clara.
+- Tati confirma pendientes uno a uno (no producto a producto, los dudosos solamente).
+- Confianza > 98% en los items confirmados sin intervencion.
 
-Riesgo: medio. Tocar codigo que funciona. Hacer en una rama git separada `fase-3-shared`. Si rompe, revertir.
+Riesgo: alto. Es el cambio mas grande. Mitigacion: shadow + flag por proveedor (activar Pepino primero, ver semana, despues Babka, etc).
 
 ---
 
-### Fase 4 - Motores via API directa (donde el .HAR lo permite)
+### Fase 4 - Motores API directa para los 4 proveedores con endpoints documentados
 
-Objetivo: para los 4 proveedores con API documentada en `proveedores_config.json`, dejar de scrapear DOM. Hablar API directo.
+Objetivo: ditch DOM scraping para Almacen del Celiaco, Nutrer, Bensor, CV Natural. Usar APIs documentadas en `proveedores_config.json:notas_tecnicas`.
 
-Proveedores objetivo:
+Estado endpoints (ya documentado en config):
 - Almacen del Celiaco: `GET /json/articulos.json`, `POST /add_carrito.php`.
 - Nutrer Foods: `GET /buscador/getProductosBuscador/<termino>/0`, `POST /carrito/addProducto`.
 - Bensor: `GET /wp-admin/admin-ajax.php?action=flatsome_ajax_search_products`, `POST /?wc-ajax=wooaa_add_to_cart`.
-- CV Natural: `POST /assets/api/index.php?c=search&a=search` (requiere login).
+- CV Natural: `POST /assets/api/index.php?c=search&a=search`.
 
-Como funciona:
-1. Servidor local (Python) HACE las llamadas API en lugar de la extension.
-2. La extension solo muestra panel y confirma con Tati.
-3. Sesion (cookies) sigue siendo de Chrome de Tati. La extension le pasa al servidor las cookies por mensaje, o el servidor levanta sesion compartida.
-
-Decision tecnica pendiente: como se comparten cookies. Opciones:
-- A) Extension manda cookies al servidor en cada call (rapido, simple, expone cookies a localhost).
-- B) Servidor usa Selenium headless con perfil Chrome de Tati (mas complejo, mas robusto).
-- C) Extension hace el call API directo en su contexto (mas simple, pero deja codigo en JS).
-
-Recomendacion: empezar con C (extension hace call API). Eso mata DOM scraping pero mantiene la sesion en Chrome. Servidor solo recibe resultado.
+Decision tecnica: extension hace fetch directo en su contexto. Tiene cookies de Chrome de Tati. Servidor no toca cookies.
 
 Archivos:
-- `proveedores/<id>/api_engine.js` (motor API por proveedor, ~150 LOC cada uno).
-- `extension_chrome_buena_vida/web-unified-content.js` (orquestar: si proveedor tiene `api_engine`, usar; si no, DOM).
+- `extension_chrome_buena_vida/motors/motor_almacen_celiaco.js`
+- `extension_chrome_buena_vida/motors/motor_nutrer.js`
+- `extension_chrome_buena_vida/motors/motor_bensor.js`
+- `extension_chrome_buena_vida/motors/motor_cv_natural.js`
 
 Criterio aceptacion:
-- Buscar producto en Bensor pasa de "click + esperar render + parsear DOM" a "fetch API + parsear JSON". Mas rapido. Mas confiable.
-- Test: cambiar tema/template del proveedor en local, motor sigue funcionando.
+- Carga producto via API es 5-10x mas rapida que via DOM.
+- Si proveedor cambia template visual, motor no se rompe.
+- Fallback DOM si API rompe.
 
-Riesgo: medio. APIs no oficiales pueden cambiar sin aviso. Mitigacion: si API rompe, fallback a DOM (mantener motor DOM como respaldo).
+Riesgo: medio. APIs no oficiales pueden cambiar. Mitigacion: telemetria simple (cuantas calls fallaron por dia) + alerta a Tati si tasa > 5%.
 
-PENDIENTE TATI: confirmar que sesion (login) en Bensor y CV Natural se mantiene en Chrome semanas (cookies persisten).
-
-PENDIENTE: leer .HAR completo de NutrerFoods + Bensor para confirmar payload exacto de POST add cart.
+PENDIENTE TATI: 4 ya respondida (sesion siempre, hay que loguearse): no es problema, las cookies estan en Chrome cada vez que entra.
 
 ---
 
-### Fase 5 - Motor Odoo unificado por API (Pepino, Babka, QTV, ConscienciaV)
+### Fase 5 - Motor Odoo unificado (Pepino, Babka, QTV, ConscienciaV)
 
-Objetivo: 4 proveedores Odoo comparten endpoints internos (Odoo eCommerce 16-17 expone `/shop/cart/update_json`, `/shop?search=`). Un solo motor Odoo, 4 configs.
+Objetivo: 4 proveedores Odoo comparten endpoints internos. Un solo motor Odoo, 4 configs.
 
 Tareas:
-1. Leer .HAR de Pepino, ConscienciaV. Identificar endpoints reales.
-2. Implementar `motor_odoo.js` con: `searchProduct(term)`, `getProductDetail(id)`, `addToCart(productId, qty)`.
-3. Refactor Pepino + Babka + QTV + ConscienciaV para usar motor unificado con config por proveedor.
-4. Verificar fallback DOM si endpoint rompe.
+1. Capturar trafico en Pepino, identificar endpoints reales (`/shop/cart/update_json`, `/shop?search=...`).
+2. Implementar `motor_odoo.js` con `search`, `add_to_cart`, `get_cart_state`.
+3. Migrar Pepino primero. Babka, QTV, ConscienciaV con misma logica, configs distintas.
 
 Criterio aceptacion:
-- Pepino sigue funcionando IGUAL para Tati visualmente.
-- LOC `pepino-content.js` cae a ~800 (vs 2668 hoy).
-- Si Pepino cambia template Odoo, Babka/QTV/ConscienciaV NO se rompen.
+- Pepino sigue visualmente igual para Tati.
+- LOC `pepino-content.js` cae de 2668 a ~800.
+- Si proveedor cambia DOM, motor sigue funcionando.
 
-Riesgo: alto. Pepino es el motor mas usado. Cambio puede regresionar. Mitigacion: hacer en rama separada, probar 1 semana en paralelo (Tati elige cual usar con flag), apagar el viejo solo cuando confianza.
+Riesgo: alto. Pepino es el motor mas usado. Mitigacion: flag de "usar motor nuevo / usar motor viejo" por proveedor, rollback rapido.
 
 ---
 
-### Fase 6 - WooCommerce Zucchi
+### Fase 6 - Refactor JS compartido (al final, no al principio)
 
-Objetivo: motor Woo limpio. Si Zucchi expone REST API estandar Woo (`/wp-json/wc/store/cart/add-item`), atacar API. Si no, DOM.
+Objetivo: eliminar duplicacion 7-way de `normalizeText`, `parsePedido`, etc.
 
-PENDIENTE: capturar .HAR de Zucchi (hoy no hay). Tati hace una carga real y exporta .HAR del DevTools.
+Por que va al final:
+- Con motores nuevos (Fase 3-5), gran parte del codigo viejo cae naturalmente.
+- Hacer Fase 6 antes seria optimizar codigo que se va a borrar.
+- Una vez que motores estan limpios, queda claro que es realmente compartido.
+
+Tareas:
+1. Migrar `web-unified-content.js` a `bv-shared.js`.
+2. Migrar `pepino-content.js` a `bv-shared.js` + `BVPepinoShared`.
+3. Borrar duplicados.
+
+Criterio aceptacion: LOC total cae 40%+. Tests siguen pasando.
 
 ---
 
@@ -254,103 +340,128 @@ PENDIENTE: capturar .HAR de Zucchi (hoy no hay). Tati hace una carga real y expo
 
 Objetivo: eliminar paso intermedio Excel.
 
-Hoy: v17 genera Excel -> Tati corre `leer_pedido_excel.py` -> JSON -> asistente.
-Manana: v17 genera JSON `pedido_para_carga.v1` directo -> asistente lo levanta del filesystem.
+Hoy: v17 -> Excel -> Tati corre script -> JSON -> asistente.
+Manana: v17 -> Excel + JSON contrato -> asistente lo levanta automatico.
 
-Tareas:
-1. En `app_buena_vida_v4_17.py` agregar funcion `exportar_contrato_v1(pedido, proveedor, sucursal)` que escribe JSON al lado del Excel.
-2. Servidor del asistente detecta archivos nuevos en directorio convenido y los ofrece en dashboard.
-3. No reemplazar Excel. Se mantiene como entregable visual para Tati / archivo.
+Archivos:
+- `app local/app_buena_vida_v4_17.py` agregar funcion `exportar_contrato_v1(...)`.
+- `asistente/app_local/server.py` detectar archivos nuevos en directorio convenido.
 
-Criterio aceptacion:
-- v17 sigue generando Excel.
-- v17 ademas genera JSON.
-- Asistente puede levantar de cualquiera de los dos.
-- Tati no nota diferencia salvo "ahora aparecen automaticamente en el dashboard".
-
-Riesgo: bajo. Solo se agrega funcion nueva. No se toca lo viejo.
+Riesgo: bajo. No se toca lo viejo. Se agrega export adicional.
 
 ---
 
-### Fase 8 - Meta-orquestador IA (lo que pidio Tati explicitamente)
+### Fase 8 - Meta-orquestador IA (corazon de la vision de Tati)
 
-Objetivo: IA mira Dux por sucursal + ventas historicas + prioridad producto y genera lista de pedidos por proveedor con cantidades correctas.
+Objetivo: IA mira stock ERP/Dux por sucursal + ventas + prioridad y genera lista de pedidos por proveedor.
 
-Esto NO es parte del asistente. Es parte de V5 web (FastAPI + Supabase). Va aca como recordatorio.
+Esto NO es asistente. Es la app gestion (V5 web). Va aca como recordatorio.
 
-Mision concreta para la IA en V5:
-- Input: stock real Dux por sucursal, stock ideal, ventas ultimo mes, prioridad producto (Pareto), proveedores activos por semana.
-- Razonamiento: "que faltante urgente, que pedir semanal, que proveedor tiene mejor precio (cross-catalogo), que pack size minimiza costo".
-- Output: 1 contrato `pedido_para_carga.v1` por proveedor por sucursal. Tati revisa.
+Mision:
+- Input: stock real por sucursal, stock ideal, ventas ultimo mes, prioridad producto, proveedores activos esta semana.
+- Razonamiento IA: "que urgente, que semanal, que proveedor con mejor precio cross-catalogo, que pack minimiza costo".
+- Output: contratos `pedido_para_carga.v1` por proveedor por sucursal.
 
-Recien aca el dolor "armar el pedido tarda horas" muere.
+Recien aca el dolor "armar pedido tarda horas" muere.
 
-PENDIENTE: armar este modulo en `app generadora de pedidos buena vida/app web/` (V5). NO antes que Fase 0-3.
+PENDIENTE: armar en V5 web. NO antes de Fase 2-5 del asistente.
 
 ---
 
-## 4. Orden recomendado de ejecucion
+### Fase 9 - Migracion local -> cloud
+
+Objetivo: backend deja de correr en compu de Tati. Corre en cloud (Supabase Edge o servidor propio).
+
+Por que va al final:
+- Toda la complejidad nueva (Fases 2-8) ya se valido en local.
+- Solo cambia `BV_BACKEND_URL` en extension.
+- Si todo el codigo es portable (es), la migracion es trivial.
+
+Pendientes:
+- Auth (hoy 127.0.0.1 sin auth, manana token).
+- Migrar JSON files a Supabase tables (mantener compatibilidad write atomic).
+- Configurar HTTPS, CORS, rate limit.
+
+---
+
+## 5. Orden recomendado de ejecucion
 
 ```
-Fase 0 (Salvavidas)            [DIA 1]
-  -> Fase 1 (Inventario)        [DIA 1-2]
-  -> Fase 2 (Bug chia)          [SEMANA 1-2]  *** golpe rapido de dolor
-  -> Fase 3 (Unificar JS)       [SEMANA 2-3]
-  -> Fase 4 (Motores API)       [SEMANA 3-5]  *** mas robustez por proveedor
-  -> Fase 5 (Odoo unificado)    [SEMANA 5-7]  *** golpe grande en mantenimiento
-  -> Fase 6 (Zucchi)            [SEMANA 7-8]
-  -> Fase 7 (v17 -> JSON)       [SEMANA 8-9]
-  -> Fase 8 (Meta IA en V5)     [MES 3-6]    *** valor maximo final
+Fase 0     [DONE 2026-06-11]
+Fase 1     [SEMANA 1]    *** organizacion limpia, simple
+Fase 2     [SEMANA 1-3]  *** golpe rapido de dolor, mata bug chia
+Fase 3     [SEMANA 3-6]  *** orquestador IA, motor fino
+Fase 4     [SEMANA 6-8]  *** robustez 4 proveedores via API
+Fase 5     [SEMANA 8-11] *** Odoo unificado, mantenimiento bajo
+Fase 6     [SEMANA 11-12]*** refactor JS limpio (al final)
+Fase 7     [SEMANA 12-14]*** v17 exporta JSON directo
+Fase 8     [MES 4-6]     *** meta-IA en V5, valor maximo
+Fase 9     [MES 6-9]     *** migracion cloud
 ```
 
-Si tuvieras tiempo solo para 1 fase: Fase 2 (bug chia). Es el que mas dolor causa hoy y es contenido.
-Si pudieras 2: 2 + 4 (motores API). Da robustez real a 4 proveedores en 1 mes.
+Si solo pudieras hacer 1 fase: Fase 2 (bug chia + distillation arranca).
+Si pudieras 2: 2 + 3 (orquestador IA hace que carrito se arme solo).
+Si pudieras 3: 2 + 3 + 4 (4 proveedores robustos en 2 meses).
 
 ---
 
-## 5. Pendientes que necesito de Tati (los voy anotando aca)
+## 6. Pendientes de Tati (se actualiza cada sesion)
 
-| Pendiente | Para fase |
-|---|---|
-| Correr `git config --global --add safe.directory ...` | Fase 0 |
-| Confirmar: extension Chrome vs userscripts (cual usa hoy) | Fase 1 |
-| 1-2 ejemplos reales mas de matches confundidos (no solo chia) | Fase 2 |
-| Confirmar: sesion en Bensor y CV Natural persiste semanas | Fase 4 |
-| Capturar .HAR de Zucchi en una carga real | Fase 6 |
+| Pendiente | Para fase | Estado |
+|---|---|---|
+| Correr `safe.directory` | Fase 0 | [X DONE 2026-06-11] |
+| Confirmar extension Chrome (vs userscripts) | Fase 1 | [X DONE 2026-06-11] |
+| 1-2 ejemplos similares al de chia (detalle) | Fase 2 | PENDIENTE |
+| Confirmar si `asistente_web_unificado.user.js` es legacy | Fase 1b | PENDIENTE |
+| .HAR de Zucchi en carga real | Fase 5 | PENDIENTE (mañana segun confirmaste) |
+| Confirmar si `pedidos online` (submodulo) debe quedar como submodulo o embebido | - | PENDIENTE |
 
 ---
 
-## 6. Criterios de aceptacion globales (cuando estamos "listos")
+## 7. Distillation: medir progreso de aprendizaje
+
+Metrica clave: **% de items resueltos SIN llamar IA pesada**.
+
+Tracking semanal:
+- `datos/sombra_decisiones.jsonl` registra cada decision con flag `fuente: ["lookup_equivalencia", "regla_aprendida", "heuristica_local", "ia_pesada"]`.
+- Tablero simple en panel asistente: "Esta semana: 87% sin IA, 13% con IA pesada (-3% vs semana anterior)".
+- Meta semestre 1: pasar de 0% (hoy todo IA o heuristica) a 70% sin IA.
+- Meta semestre 2: > 90% sin IA. IA pesada solo productos nuevos.
+
+---
+
+## 8. Criterios de aceptacion globales (sistema "listo")
 
 - Tati arma pedido completo (1 proveedor, ~50 items) en < 5 min, no en horas.
-- Productos pedidos coinciden con generador con >98% confianza (validable comparando: pedido_v17.xlsx vs lo que el carrito tiene).
-- Si hay match dudoso, IA o Tati lo resuelven en < 30 seg cada uno.
-- Si proveedor cambia DOM, no se rompe todo (API fallback).
-- Equivalencias confirmadas: 0 perdida historica garantizada (journal + backups).
-- Codigo: 1 motor Odoo, 1 motor Woo, 1 motor PHP custom por proveedor PHP, mas adapters de selectores/payload por proveedor. No mas duplicacion 7-way.
+- Productos pedidos coinciden con generador con > 98% confianza.
+- Cuando hay match dudoso, IA o Tati lo resuelven en < 30 seg cada uno.
+- Si proveedor cambia DOM, no se rompe (API fallback).
+- 0 perdida de equivalencias confirmadas (journal + backups + repo).
+- Codigo: motor unificado por engine + adapters de selectores/payload por proveedor. No mas duplicacion 7-way.
+- % decisiones sin IA pesada > 90%.
+- Sistema funciona local O cloud sin reescritura.
 
 ---
 
-## 7. Lo que NO entra en este roadmap (y por que)
+## 9. Lo que NO entra (y por que)
 
-- Reescribir v17 desde cero -> ya anda, congelar. V5 web lo reemplaza gradual.
-- Cambiar contrato `pedido_para_carga.v1` -> esta bien, no tocar.
-- Migrar extension a Manifest V3 puro / Web Components -> mejora estetica, no impacto operativo. Despues.
-- Bot WhatsApp completo -> Fase 8+. Hoy WhatsApp se asiste con texto formateado y Tati pega.
-- Cualquier proveedor nuevo (DARIDIET, TAHONA, RAIZ, etc) -> despues de Fase 5 cuando el motor base sea solido.
-
----
-
-## 8. Comentarios de las criticas externas que se incorporaron
-
-Del `criticas de revisores.txt`:
-- Race condition autocarga (Claude) -> Fase 2 y Fase 5 incluyen verificacion post-add real.
-- ThreadingHTTPServer sin lock (Gemini) -> `EQUIVALENCES_LOCK` ya existe (server.py:1440). Confirmado. Otros writes a JSON usan `write_json_atomic` (server.py:104). OK.
-- Selectores Odoo fragiles -> Fase 5 con API + fallback DOM.
-- `window.alert/confirm` invasivos -> Fase 3 incluye reemplazo por dialogo en panel.
-- Barra de progreso en `updateCatalog` -> entrara en Fase 3.
-- Chrome Profile hardcodeado en config -> Fase 0 lo pasa a `.env` (5 min, no es bloqueante).
+- Reescribir v17 desde cero -> ya anda. V5 web reemplaza gradual.
+- Cambiar contrato `pedido_para_carga.v1` -> esta bien.
+- Manifest V3 puro / Web Components -> mejora estetica, no impacto operativo. Despues.
+- Bot WhatsApp completo automatizado -> Fase 8+. Hoy mensaje formateado y Tati pega.
+- Proveedores nuevos (DARIDIET, TAHONA, RAIZ, etc) -> despues de Fase 5.
 
 ---
 
-Cierre: este documento se actualiza cada sesion. Cada fase completada se marca con `[X DONE 2026-MM-DD]` al final del titulo. Cada bug nuevo que aparezca se agrega al diagnostico (seccion 1).
+## 10. Comentarios de criticas externas que se incorporaron
+
+Del `criticas de revisores.txt` (Claude y Gemini):
+- Race condition autocarga -> Fase 3 (motor verifica `get_cart_state` post-add).
+- ThreadingHTTPServer sin lock -> `EQUIVALENCES_LOCK` ya existe. OK.
+- Selectores Odoo fragiles -> Fase 4-5 (API > DOM con fallback).
+- `window.alert/confirm` invasivos -> Fase 3 (panel propio).
+- Chrome Profile hardcodeado -> Fase 0b.
+
+---
+
+Documento se actualiza cada sesion. Cada fase completada marcar `[X DONE YYYY-MM-DD]`. Cada bug nuevo agregar a seccion 2.2. Cada pendiente Tati resuelto marcar `[X DONE]`.
