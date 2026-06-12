@@ -28,6 +28,18 @@ Esto NO es un proyecto suelto. Es parte de un ecosistema Buena Vida:
 
 Producto final = un solo producto, end-to-end. Sin Dux. Sin script local atado a una compu. Sin scraping fragil.
 
+**IMPORTANTE: "un producto" = vision/UX/operacion unificada. NO = monolito en codigo.**
+
+A nivel codigo, separacion estricta:
+- Cada modulo es independiente. Tiene su propio README, tests, deploy.
+- Modulos hablan entre si SOLO via contratos versionados (ej: `pedido_para_carga.v1`).
+- Tocar un modulo no rompe otros. Cambios romper contrato = bump version + periodo de transicion.
+- Reglas para evitar "choclo":
+  - Sin imports cross-modulo (ej: asistente no importa de v17, lee JSON).
+  - Capa repositorios desacopla almacenamiento (hoy JSON, manana Supabase) de logica.
+  - Cada modulo testeable solo, sin levantar el resto.
+  - Si un mismo concepto vive en 2 modulos (ej: producto, proveedor), cada uno tiene su modelo local + transformacion en frontera. No tipo compartido global.
+
 ---
 
 ## 1. Principios raiz
@@ -58,7 +70,14 @@ Producto final = un solo producto, end-to-end. Sin Dux. Sin script local atado a
 - Misma logica corre local o cloud. Solo cambia URL + auth.
 - Capa repositorios (donde viven equivalencias y catalogos): hoy JSON files, manana Supabase. Patron repositorio ya planteado en blueprint V5.
 
-### 1.4. Restricciones fisicas que no van a cambiar
+### 1.4. Modularidad estricta (no choclo)
+
+- Cada fase de este roadmap respeta limites de modulo. No "metemos esto aca rapido" si pertenece a otro modulo.
+- Antes de tocar codigo: identificar el modulo dueño. Si no esta claro -> crear contrato + ticket de coordinacion en lugar de cruzar limites.
+- Refactor cross-modulo solo si: (a) contrato esta obsoleto y (b) hay test del contrato que vive y se actualiza junto.
+- "Funciona" no alcanza. Tiene que estar en el modulo correcto.
+
+### 1.5. Restricciones fisicas que no van a cambiar
 
 - Cookies del proveedor viven en Chrome de quien hace la carga. Extension Chrome es el unico brazo ejecutor en el navegador. No es removible.
 - Tati confirma siempre la compra final. No se automatiza ese click ultimo.
