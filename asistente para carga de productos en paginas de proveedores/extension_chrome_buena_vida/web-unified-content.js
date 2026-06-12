@@ -957,7 +957,7 @@
 
   function readCartCount() {
     const nodes = document.querySelectorAll(
-      ".my_cart_quantity, .o_wsale_my_cart_quantity, .cart-contents .count, .wc-block-mini-cart__badge, .cart-count, .basket-item-count, [data-cart-count], .header-cart-count, .fa-shopping-cart + sup, .header-cart .count"
+      ".my_cart_quantity, .o_wsale_my_cart_quantity, .cart-contents .count, .wc-block-mini-cart__badge, .cart-count, .basket-item-count, [data-cart-count], .header-cart-count, .fa-shopping-cart + sup, .header-cart .count, .mat-badge-content, app-cart-icon .badge, [class*='cart'] [class*='badge']"
     );
     for (const node of nodes) {
       const raw = (node.textContent || node.getAttribute("data-cart-count") || "").replace(/[^0-9]/g, "");
@@ -2138,10 +2138,7 @@
           || document.querySelector('input[type="number"][formcontrolname]')
           || (allNumInputs.length === 1 ? allNumInputs[0] : null);
         if (input) {
-          input.focus();
-          input.value = String(qty);
-          input.dispatchEvent(new Event("input", { bubbles: true }));
-          input.dispatchEvent(new Event("change", { bubbles: true }));
+          setInputLikeUser(input, String(qty));
           return true;
         }
         const plus = findButtonByText(["button"], ["+", "mas"]);
@@ -2173,16 +2170,21 @@
           await sleep(200);
         }
         if (!button) return false;
+        // CV3 fix: set cantidad ANTES de click agregar (no despues)
+        await this.prepararCantidad(raw);
+        const baseline = readCartCount();
         button.click();
         await sleep(300);
-        await this.prepararCantidad(raw);
         // B11: confirm only inside modal/dialog overlay, not any page button
         const confirmButton = findButtonByText(
           ["mat-dialog-container button", ".mat-dialog-container button", ".cdk-overlay-container button"],
           ["aceptar", "agregar", "confirmar", "listo"]
         );
-        if (confirmButton) confirmButton.click();
-        return true;
+        if (confirmButton) {
+          confirmButton.click();
+        }
+        // CV2 fix: esperar cart count subir (hasta 6s) en vez de devolver true ciego
+        return await waitForCartIncrement(baseline, 6000);
       },
       async extraerCatalogo() {
         try {

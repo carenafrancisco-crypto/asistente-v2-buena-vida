@@ -231,8 +231,9 @@ Fixes y sprints:
 
 Sprints:
 - **Sprint 1** [2026-06-12 esta sesion]: F1 + F2 + F4 -> arregla #2 ConscienciaV + #3 Zucchi + bonus #7 Babka + #9 QTV
+- **Sprint 1b** [2026-06-12 esta sesion]: CV1 + CV2 + CV3 fixes especificos CV Natural (prepararCantidad usa setter, agregarAlCarrito ordena prepara->click->confirm->verifica carrito) - Tati lo necesita semana que viene (2026-06-15 a 2026-06-19)
 - **Sprint 2** [proxima sesion]: F3 + F5 -> arregla #4 Bensor + #5 Almacen + #10 Nutrer
-- **Sprint 3** [proxima sesion]: F6 -> arregla #6 CV Natural
+- **Sprint 3** [proxima sesion]: F6 (CV Natural login refresh) + bug HAR "BUSQUEDA SKU VUELVE A NOMBRE" si reproduce
 - **Sprint 4** [post-fase 2]: agregar #8 Grupo Natural (proveedor nuevo, scope aparte)
 
 **Principio extensibilidad (Tati pidio 2026-06-12):** los fixes F1-F6 son cambios en `web-unified-content.js` ENGINE-LEVEL, no proveedor-especificos. Cualquier proveedor nuevo que use uno de los 6 engines existentes (odoo, woocommerce, woocommerce_flatsome, php_custom, php_api_custom, php_api_custom_angular) hereda los fixes automaticamente.
