@@ -1,3 +1,25 @@
+# Continuacion de sesion (LEER PRIMERO)
+
+Este proyecto tiene un `ROADMAP.md` en esta carpeta con plan de fases, diagnostico de codigo con lineas exactas, y pendientes pendientes.
+
+**Reglas para esta carpeta:**
+
+1. Si el usuario abre sesion con frases tipo "seguimos", "seguimos desde ayer", "dale", "donde quedamos", "continuamos", o "hola" como unico mensaje:
+   - Leer `ROADMAP.md` completo de esta carpeta.
+   - Leer `git log --oneline -5` para ver ultimos commits.
+   - Reportar en <= 10 lineas: (a) ultima fase completada, (b) siguiente fase a arrancar, (c) pendientes que necesita del usuario, (d) primera accion concreta propuesta.
+   - Esperar OK del usuario antes de ejecutar.
+
+2. Al cerrar cualquier tarea relevante (fase completada, sub-fase, bug arreglado), actualizar `ROADMAP.md` marcando `[X DONE YYYY-MM-DD]` en la fase correspondiente y hacer commit con mensaje claro.
+
+3. Pendientes de Tati (usuario) van en la seccion 6 de `ROADMAP.md`, no en archivos sueltos.
+
+4. Vision del ecosistema (raiz de todo): ERP propio + V5 web + asistente carga = un solo producto end-to-end. No tratar este modulo como pieza aislada.
+
+5. Caveman mode esta activo por defecto. Para analisis de arquitectura (lo dice el CLAUDE.md de abajo), prosa permitida.
+
+---
+
 # Output
 
 - Answer is always line 1. Reasoning comes after, never before.
