@@ -194,6 +194,71 @@ Riesgo: bajo. Solo organizacion. No se borra nada.
 
 ---
 
+### Fase 1c - Reparar manos rotas (extension) [PRIORITARIO 2026-06-12]
+
+Objetivo: 8 proveedores no-Pepino tienen extension rota. Diagnostico via lectura de `extension_chrome_buena_vida/web-unified-content.js` (sin probar a mano). Fixes concretos sin necesidad de QA presencial.
+
+Bugs identificados (linea-evidencia):
+- **B1** `genericPrepareQuantity` (web-unified-content.js:928-938) asigna `input.value = qty` directo. En Odoo OWL / Woo React-Vue NO actualiza modelo reactivo. Funcion `setInputLikeUser` (linea 906) tiene fix con setter nativo, pero NUNCA se invoca.
+- **B2** `createOdooAdapter().agregarAlCarrito()` (1705-1712) clickea boton sin await ni verificar carrito cambio. Extension avanza al siguiente item antes que Odoo proceso.
+- **B3** `genericFindAddButton` (941-959) busca texto "agregar/comprar/sumar" en cualquier lugar. En listado catalogo hay multiples botones agregar (1 por tarjeta), clickea el primero, posiblemente no el correcto.
+- **B4** `crawlManyCatalogEntrypoints` (1718, 1761) recorre TODAS las URLs aunque una funcione. Si Odoo paginina 200 productos = 30+ pags. Tati ve "se tilda" minutos.
+- **B5** Adapters API (Bensor flatsome 1835, Almacen Celiaco 1902, Nutrer 1994) fallback a `createWooCommerceAdapter().agregarAlCarrito()` cuando API falla. Ese fallback tiene B1+B2+B3.
+- **B6** CV Natural `requiere_login: true` (proveedores_config.json:169). Sesion expira, POST devuelve 401/302, no hay manejo.
+
+Orden prioridad por uso real Tati (sesion 2026-06-12):
+1. Pepino - YA ANDA (motor propio)
+2. ConscienciaV - Odoo, afectado B1+B2+B4
+3. Zucchi - Woo, afectado B1+B2+B4
+4. Bensor - flatsome, afectado B5
+5. Almacen Celiaco - PHP API, afectado B5 (fallback)
+6. CV Natural - PHP API Angular, afectado B6
+7. Babka - Odoo, B1+B2+B4
+8. **Grupo Natural - NUEVO PROVEEDOR, falta soporte total (manifest, config, adapter)**
+9. QTV - Odoo, B1+B2+B4
+10. Nutrer - PHP API, B5
+
+Fixes y sprints:
+
+| Fix | Que arregla | Proveedores beneficiados | Lineas | Riesgo |
+|---|---|---|---|---|
+| **F1** Usar `setInputLikeUser` en `genericPrepareQuantity` | B1 | ConscienciaV, Zucchi, Babka, QTV + fallback de los API | 5 | Bajo |
+| **F2** `agregarAlCarrito` Odoo/Woo: await + verificar cart count | B2 | ConscienciaV, Zucchi, Babka, QTV | 30 | Bajo |
+| **F4** `crawlManyCatalogEntrypoints` parar al primer entrypoint con >5 productos | B4 | ConscienciaV, Zucchi, Babka, QTV | 10 | Bajo |
+| **F3** `genericFindAddButton` restringir a `.single-product`, `#product_details`, `form.cart` | B3 | todos los DOM | 15 | Medio (puede romper alguna lista) |
+| **F5** Fallback API->pendiente con mensaje, no DOM | B5 | Bensor, Almacen, Nutrer | 20 | Bajo |
+| **F6** CV Natural detectar 401/redirect login | B6 | CV Natural | 15 | Bajo |
+
+Sprints:
+- **Sprint 1** [2026-06-12 esta sesion]: F1 + F2 + F4 -> arregla #2 ConscienciaV + #3 Zucchi + bonus #7 Babka + #9 QTV
+- **Sprint 2** [proxima sesion]: F3 + F5 -> arregla #4 Bensor + #5 Almacen + #10 Nutrer
+- **Sprint 3** [proxima sesion]: F6 -> arregla #6 CV Natural
+- **Sprint 4** [post-fase 2]: agregar #8 Grupo Natural (proveedor nuevo, scope aparte)
+
+**Principio extensibilidad (Tati pidio 2026-06-12):** los fixes F1-F6 son cambios en `web-unified-content.js` ENGINE-LEVEL, no proveedor-especificos. Cualquier proveedor nuevo que use uno de los 6 engines existentes (odoo, woocommerce, woocommerce_flatsome, php_custom, php_api_custom, php_api_custom_angular) hereda los fixes automaticamente.
+
+**Checklist agregar proveedor nuevo (post-Sprint 1):**
+
+1. `datos/proveedores_config.json`: agregar bloque `{id, nombre, aliases, dominios, engine, adaptador, url, estado: "activo"}`.
+2. `extension_chrome_buena_vida/manifest.json`: agregar dominios a `host_permissions` y a `content_scripts[1].matches`.
+3. `extension_chrome_buena_vida/web-unified-content.js`: agregar entry a `PROVIDERS` array (linea 32) con engine que mapee a ENGINE_ADAPTERS existente. Si engine nuevo: crear `createXxxAdapter()` (referencia: 1697-1996).
+4. (Opcional) `extension_chrome_buena_vida/web-unified-content.js` linea 6-23: agregar `@match` URLs.
+5. Recargar extension en chrome://extensions.
+6. Validar: abrir tienda del proveedor, ver panel BV. Apretar generar automatico con 1 producto de prueba.
+
+Si el proveedor usa Odoo o Woo standard -> 0 codigo nuevo, solo config + manifest.
+
+Criterio aceptacion Sprint 1: Tati abre asistente en ConscienciaV o Zucchi, aprieta "generar automatico", al menos 1 producto se carga al carrito y el contador del carrito sube. Si no -> rollback inmediato y diagnostico.
+
+Riesgo: bajo-medio. Tati prueba post-fix, si rompe vuelve al estado actual (que ya esta roto, no perdemos nada).
+
+PENDIENTE TATI:
+- [X DONE 2026-06-12] orden prioridad uso real
+- PENDIENTE: confirmar URL real Grupo Natural + dominio + engine (Odoo? Woo? PHP?)
+- PENDIENTE: probar post-Sprint 1 si arranca ConscienciaV o Zucchi
+
+---
+
 ### Fase 2 - Bug "chia 1kg x5u" via IA pesada [PROXIMA SESION]
 
 Objetivo: el matcheador NO confunde producto cuando el package_size es incompatible con la cantidad pedida. IA pesada decide. Si confirma Tati, regla se persiste.
@@ -449,6 +514,7 @@ Pendientes:
 ```
 Fase 0     [DONE 2026-06-11]
 Fase 1     [DONE 2026-06-12] organizacion limpia, simple
+Fase 1c    [SEMANA 1]    *** PRIORITARIO: arreglar manos de 8 proveedores rotos
 Fase 2     [SEMANA 1-3]  *** golpe rapido de dolor, mata bug chia + duplicados Pepino + min compra
 Fase 2.5   [SEMANA 3-4]  *** snapshot diario, alerta producto nuevo, opt-in mejor precio
 Fase 3     [SEMANA 4-6]  *** orquestador IA, motor fino

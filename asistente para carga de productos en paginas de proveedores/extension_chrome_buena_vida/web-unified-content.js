@@ -931,10 +931,7 @@
     if (!input || !qty) {
       return false;
     }
-    input.focus();
-    input.value = qty;
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    input.dispatchEvent(new Event("change", { bubbles: true }));
+    setInputLikeUser(input, String(qty));
     return true;
   }
 
@@ -956,6 +953,35 @@
       ],
       ["agregar", "anadir", "comprar", "sumar"]
     );
+  }
+
+  function readCartCount() {
+    const nodes = document.querySelectorAll(
+      ".my_cart_quantity, .o_wsale_my_cart_quantity, .cart-contents .count, .wc-block-mini-cart__badge, .cart-count, .basket-item-count, [data-cart-count], .header-cart-count, .fa-shopping-cart + sup, .header-cart .count"
+    );
+    for (const node of nodes) {
+      const raw = (node.textContent || node.getAttribute("data-cart-count") || "").replace(/[^0-9]/g, "");
+      if (raw) {
+        return Number(raw) || 0;
+      }
+    }
+    return null;
+  }
+
+  async function waitForCartIncrement(baseline, timeoutMs = 5000) {
+    if (baseline == null) {
+      await sleep(1200);
+      return true;
+    }
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      const current = readCartCount();
+      if (current != null && current > baseline) {
+        return true;
+      }
+      await sleep(200);
+    }
+    return false;
   }
 
   function genericExtractCurrentProduct() {
@@ -1230,6 +1256,9 @@
         const batch = await crawlWooCommerceCatalog(startUrl);
         if (batch.length) {
           merged.push(...batch);
+          if (batch.length > 5) {
+            break;
+          }
         }
       } catch {
         // keep trying other entrypoints
@@ -1702,13 +1731,14 @@
       prepararCantidad(raw) {
         return genericPrepareQuantity(raw);
       },
-      agregarAlCarrito() {
+      async agregarAlCarrito() {
         const button = genericFindAddButton();
         if (!button) {
           return false;
         }
+        const baseline = readCartCount();
         button.click();
-        return true;
+        return await waitForCartIncrement(baseline, 6000);
       },
       extraerCatalogo() {
         const visibleNow = scrapeProductsFromDoc(document, location.href);
@@ -1745,13 +1775,14 @@
       prepararCantidad(raw) {
         return genericPrepareQuantity(raw);
       },
-      agregarAlCarrito() {
+      async agregarAlCarrito() {
         const button = genericFindAddButton();
         if (!button) {
           return false;
         }
+        const baseline = readCartCount();
         button.click();
-        return true;
+        return await waitForCartIncrement(baseline, 6000);
       },
       extraerCatalogo() {
         const visibleNow = scrapeProductsFromDoc(document, location.href);
