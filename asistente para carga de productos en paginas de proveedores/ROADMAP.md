@@ -183,13 +183,11 @@ Objetivo: confirmar que usamos extension Chrome (no userscripts standalone).
 | Tarea | Estado |
 |---|---|
 | Tati confirma uso: extension Chrome | [X DONE] (respondio en chat 2026-06-11) |
-| Mover los 5 userscripts standalone a `proveedores/_legacy_userscripts/` | PENDIENTE Fase 1b (proxima sesion, simple mv) |
-| Mover `asistente_web_unificado.user.js` a `_legacy_userscripts/` si no se usa | PENDIENTE confirmar |
+| Mover los 5 userscripts standalone a `proveedores/_legacy_userscripts/` | [X DONE 2026-06-12] |
+| Mover `asistente_web_unificado.user.js` a `_legacy_userscripts/` si no se usa | [X DONE 2026-06-12] (default: legacy) |
 | Actualizar `PROJECT.md` con decision | PENDIENTE Fase 1b |
 
 Riesgo: bajo. Solo organizacion. No se borra nada.
-
-PENDIENTE TATI: confirmar si `asistente_web_unificado.user.js` (Tampermonkey) tambien es legacy. Default: si.
 
 ---
 
@@ -431,7 +429,7 @@ Si pudieras 3: 2 + 3 + 4 (4 proveedores robustos en 2 meses).
 | Correr `safe.directory` | Fase 0 | [X DONE 2026-06-11] |
 | Confirmar extension Chrome (vs userscripts) | Fase 1 | [X DONE 2026-06-11] |
 | 1-2 ejemplos similares al de chia (detalle) | Fase 2 | PENDIENTE |
-| Confirmar si `asistente_web_unificado.user.js` es legacy | Fase 1b | PENDIENTE |
+| Confirmar si `asistente_web_unificado.user.js` es legacy | Fase 1b | [X DONE 2026-06-12] (default si, movido) |
 | .HAR de Zucchi en carga real | Fase 5 | PENDIENTE (mañana segun confirmaste) |
 | Confirmar si `pedidos online` (submodulo) debe quedar como submodulo o embebido | - | PENDIENTE |
 
