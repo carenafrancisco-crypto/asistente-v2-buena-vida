@@ -593,3 +593,70 @@ Del `criticas de revisores.txt` (Claude y Gemini):
 ---
 
 Documento se actualiza cada sesion. Cada fase completada marcar `[X DONE YYYY-MM-DD]`. Cada bug nuevo agregar a seccion 2.2. Cada pendiente Tati resuelto marcar `[X DONE]`.
+
+---
+
+## 11. HANDOFF SESION 2026-06-12 -> PROXIMA SESION
+
+### Lo que se hizo
+
+| Commit | Que |
+|---|---|
+| `2fe6934` | Fase 1b: 6 userscripts legacy movidos a `proveedores/_legacy_userscripts/` |
+| `b4f934f` | ROADMAP v2 actualizado: bug duplicados Pepino, min compra 3u, ejemplos chia recibidos, Fase 2.5 snapshot, convencion "mira SS" |
+| `e16c00a` | Fase 1c Sprint 1: F1 (setInputLikeUser en genericPrepareQuantity) + F2 (await + waitForCartIncrement en Odoo/Woo adapters) + F4 (crawl corta al primer entrypoint con >5 productos). Manifest 0.1.3 -> 0.1.4 |
+| `ecdf0f8` | Fase 1c Sprint 1b: CV1 + CV2 + CV3 en createCvNaturalAdapter (cantidad setter nativo, verificacion cart count Angular Material, orden prepara->click->confirm->verifica). Manifest 0.1.4 -> 0.1.5 |
+
+### Lo que ESPERA VERIFICACION de Tati antes de declarar Sprint 1 done
+
+1. **Recargar extension** chrome://extensions -> Buena Vida Asistente -> Actualizar.
+2. **Probar CV Natural** (PRIORITARIO semana 2026-06-15):
+   - Login en cvnatural.com.
+   - Cargar pedido, agregar 1 producto manual.
+   - Reportar: badge carrito subio N -> N+1? Cantidad correcta o queda en 1? Espera 6s funciona?
+   - Si badge no se detecta: pasar selector exacto del badge en HTML de CV Natural.
+3. **Probar ConscienciaV o Zucchi** (apretar generar automatico con 1 item, ver si sube cart count).
+
+### Pendientes Tati activos
+
+| Pendiente | Para | Bloquea |
+|---|---|---|
+| URL/dominio/engine Grupo Natural | Sprint 4 sumar proveedor nuevo | Solo Sprint 4 |
+| Que boton apretas en panel para "Buscar por SKU" en CV Natural | Sprint 3 bug HAR SKU vuelve a NOMBRE | Sprint 3 |
+| Probar Sprint 1 (ConscienciaV/Zucchi/Babka/QTV) y reportar | validar fixes F1+F2+F4 | Sprint 2 (no urgente) |
+| Probar Sprint 1b (CV Natural) y reportar | validar CV1+CV2+CV3 | Sprint 3 |
+| Decision submodulo `pedidos online` | - | - |
+| Confirmar 1-2 ejemplos chia ya recibidos -> activar Fase 2 backend | Fase 2 | Fase 2 |
+| Diagnostico Pepino: que falla EXACTO en Pepino (carga, cantidad, selector roto) | Sprint Pepino aparte | Pepino fixes |
+
+### Proximo trabajo en orden recomendado
+
+1. **Esperar feedback Tati post-prueba CV Natural** (la semana que viene la necesita). Si bug -> diagnostico iterativo.
+2. **Sprint 2 - F3 + F5**: restringir `genericFindAddButton` a fichas de producto, mejorar fallback API->pendiente (no DOM roto). Beneficia Bensor (#4), Almacen Celiaco (#5), Nutrer (#10).
+3. **Sprint 3 - F6 + bug HAR SKU**: CV Natural detectar 401/redirect login + investigar HAR `cvnatural.com ERROR BUSQUEDA SKU VUELVE A NOMBRE.har` (13MB) para diagnostico modo SKU.
+4. **Sprint Pepino**: Tati reporta que falla. Leer `pepino-content.js` (2668 LOC, motor propio) y fixear puntual.
+5. **Sprint 4**: agregar Grupo Natural (proveedor nuevo). Requiere config + manifest + posible adapter nuevo.
+6. **Fase 2 backend (matcher)**: arrancar shadow logging para bug chia + duplicados Pepino + min compra. NO depende de manos.
+7. **Fase 2.5 snapshot**: refresh on-startup catalogo + alertas heuristica precio anomalo + producto nuevo.
+
+### Cosas a NO olvidar
+
+- `cv_natural` requiere login activo. Si Tati cierra sesion, API falla silencioso (Sprint 3 F6 lo arregla).
+- HAR `cvnatural.com ERROR.har` (42MB) y `cvnatural.com ERROR BUSQUEDA SKU VUELVE A NOMBRE.har` (13MB) son evidencia para Sprint 3.
+- Convencion "mira SS": leer 3 PNG mas recientes en `C:\Users\Usuario\Pictures\Screenshots\`.
+- Compu de Tati se apaga de noche por cortes de luz -> snapshot es refresh on-startup, NO cron nocturno (Fase 2.5).
+- Datos sagrados (`equivalencias_proveedores.json`, journal, catalogos) -> backup antes de tocar.
+- **Feature ecosistema dev-reminders** (CLAUDE.md raiz lineas 135+): widget flotante "DevReminders" + `dev-reminders.json` por proyecto. FUERA de scope del asistente. Pertenece a app gestion (V5 web) o herramienta cross-proyecto. Ya agregado a `.gitignore`.
+
+### Estado git
+
+- Branch `main`, 5 commits ahead de origin/main.
+- No pusheado. Tati decide cuando push.
+- `.claude/settings.local.json` y submodulo `pedidos online` modificados, NO commiteados (ajenos a sesion).
+
+### Como retomar (si el modelo de la proxima sesion no es el mismo)
+
+1. Leer `app generadora de pedidos buena vida/asistente para carga de productos en paginas de proveedores/CLAUDE.md` (handoff de sesion).
+2. Leer este ROADMAP entero, especialmente seccion 11 (esta).
+3. `git log --oneline -10` para ver ultimos commits.
+4. Si Tati saluda con "seguimos" / "hola" / "donde quedamos" -> aplicar ritual de seccion 1 del CLAUDE.md del asistente.
