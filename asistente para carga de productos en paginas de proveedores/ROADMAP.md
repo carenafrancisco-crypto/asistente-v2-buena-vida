@@ -105,6 +105,9 @@ A nivel codigo, separacion estricta:
 | Problema | Severidad | Evidencia | Como ataca este roadmap |
 |---|---|---|---|
 | Bug "chia 1kg x5u" | Alta | `server.py:1393` acepta primer candidato score>=0.62 sin validar package_size vs cantidad pedida | Fase 2 (IA-first valida) |
+| Bug duplicados Pepino (mismo nombre, precio 5-10x distinto) | Alta | SS 073118 (arandanos) + SS 27 (harina arroz). Pepino lista `Arandanos Ocean Spray USA x1kg` 2 veces, $102k vs $14k. Score local los empata, sistema puede elegir el caro. | Fase 2 (IA + heuristica: precio anomalo > 3x mediana = pedir confirmacion) |
+| Bug minimo de compra (pack minimo > 1) | Alta | SS 27 (harina arroz x1kg viene en x3u, carrito acepta minimo 3). Si pedido es 2kg, sistema debe cargar 3kg (3u), no 2u. | Fase 2 (purchase_plan respeta min_compra del proveedor) |
+| Pepino cambia productos sin avisar | Alta | Ej Arandanos Ocean Spray (registrado) -> aparece Arandanos rojos enteros Chile mas barato (no registrado). Sistema no detecta el nuevo. | Fase 2.5 (snapshot diario + alerta producto nuevo similar) |
 | Selectores Odoo fragiles | Alta | `pepino-content.js` depende de `.o_wsale_*`, `#add_to_cart` | Fase 4-5 (motor API > DOM) |
 | Autocarga `delay(1800)` ciego | Media | `pepino-content.js` documentado en `criticas de revisores.txt` | Fase 4 (verificacion post-add real) |
 | Codigo duplicado 7-way | Media | `PROJECT.md:187` | Fase 6 (cuando IA + motores limpios validan que la base anda) |
@@ -185,7 +188,7 @@ Objetivo: confirmar que usamos extension Chrome (no userscripts standalone).
 | Tati confirma uso: extension Chrome | [X DONE] (respondio en chat 2026-06-11) |
 | Mover los 5 userscripts standalone a `proveedores/_legacy_userscripts/` | [X DONE 2026-06-12] |
 | Mover `asistente_web_unificado.user.js` a `_legacy_userscripts/` si no se usa | [X DONE 2026-06-12] (default: legacy) |
-| Actualizar `PROJECT.md` con decision | PENDIENTE Fase 1b |
+| Actualizar `PROJECT.md` con decision | [X DONE 2026-06-12] |
 
 Riesgo: bajo. Solo organizacion. No se borra nada.
 
@@ -243,7 +246,47 @@ Criterio aceptacion:
 
 Riesgo: medio. Mitigacion: SHADOW mode.
 
-PENDIENTE TATI: 1-2 ejemplos mas similares al de chia (ya confirmaste que tenes ejemplos parecidos. Hace falta el detalle: producto_pedido + cantidad_pedida + lo que el sistema cargo mal + lo que tendria que haber cargado).
+PENDIENTE TATI: [X DONE 2026-06-12] Ejemplos recibidos en sesion 2026-06-12:
+- Arandanos Ocean Spray USA x1kg (viene pack x3u). Pedido 5kg -> sistema deberia cargar 2 packs (6kg, sobra 1kg) o avisar.
+- Arandanos Pepino con duplicados nombre identico, precios $102k vs $14k. Sistema puede elegir cualquiera por score igual.
+- Harina arroz x1kg viene en x3u con min compra 3. Si pedido es 2kg -> cargar 3kg minimo.
+- Aceite Chia 250cc x 16u Vitalika $137k. Pack 16u oculta package_size.
+- Pepino renombra productos sin avisar (caso "Arandanos rojos enteros Chile" nuevo, no registrado).
+
+---
+
+### Fase 2.5 - Comparacion de precios via snapshot diario [POST-FASE-2]
+
+Objetivo: detectar productos nuevos / mas baratos sin gastar IA en cada pedido.
+
+Modelo:
+- `datos/snapshot_catalogo_<proveedor>.json` = foto del catalogo (nombre, precio, package_size, url, sku).
+- Refresh on-startup: cuando Tati abre asistente, si snapshot tiene > 12h, se refresca automatico (~30 seg/proveedor). 0 IA, solo scraping API o DOM.
+- Heuristica de alertas en panel (sin IA):
+  - Equivalencia existente subio precio > 20% vs snapshot anterior -> alerta "Pepino aumento esto, mira alternativas".
+  - Producto nuevo en snapshot cuyo nombre matchea > 0.8 con producto en lista de Tati -> alerta "producto nuevo similar a X aparecio".
+  - Equivalencia existente desaparecio del catalogo -> alerta critica.
+- Boton opt-in en panel: "buscar mejor precio cross-proveedor para este item" -> IA pesada compara 2-3 candidatos. Costo: ~$0.02 por click.
+
+Cuando Tati confirma migracion a equivalencia nueva: se actualiza `equivalencias_proveedores.json` (vieja queda en journal). 0 perdida.
+
+Archivos a tocar:
+- `app_local/snapshot_catalogo.py` (nuevo: scraping snapshot por proveedor)
+- `app_local/server.py` (endpoint `/api/snapshot/refresh`, `/api/snapshot/alerts`, `/api/snapshot/compare-cross`)
+- `extension_chrome_buena_vida/orchestrator.js` (panel de alertas)
+- `datos/snapshot_catalogo_<proveedor>.json` (output)
+
+Criterio aceptacion:
+- Snapshot refresh < 1 min total para 4 proveedores con API.
+- Tati ve alertas en panel al arrancar.
+- 0 IA usada por defecto. Boton opt-in cobra solo cuando Tati lo activa.
+- Tras 1 mes corriendo: > 5 productos detectados como "mas baratos" que migracion redujo costo.
+
+Riesgo: bajo (lectura, no escritura). Mitigacion: snapshot solo lee, nunca escribe en proveedor.
+
+Por que va entre Fase 2 y 3:
+- Necesita estructura `package_size` que Fase 2 estabiliza.
+- Da senal valiosa a Tati antes de meter motores nuevos (Fase 3+).
 
 ---
 
@@ -405,9 +448,10 @@ Pendientes:
 
 ```
 Fase 0     [DONE 2026-06-11]
-Fase 1     [SEMANA 1]    *** organizacion limpia, simple
-Fase 2     [SEMANA 1-3]  *** golpe rapido de dolor, mata bug chia
-Fase 3     [SEMANA 3-6]  *** orquestador IA, motor fino
+Fase 1     [DONE 2026-06-12] organizacion limpia, simple
+Fase 2     [SEMANA 1-3]  *** golpe rapido de dolor, mata bug chia + duplicados Pepino + min compra
+Fase 2.5   [SEMANA 3-4]  *** snapshot diario, alerta producto nuevo, opt-in mejor precio
+Fase 3     [SEMANA 4-6]  *** orquestador IA, motor fino
 Fase 4     [SEMANA 6-8]  *** robustez 4 proveedores via API
 Fase 5     [SEMANA 8-11] *** Odoo unificado, mantenimiento bajo
 Fase 6     [SEMANA 11-12]*** refactor JS limpio (al final)
@@ -428,9 +472,9 @@ Si pudieras 3: 2 + 3 + 4 (4 proveedores robustos en 2 meses).
 |---|---|---|
 | Correr `safe.directory` | Fase 0 | [X DONE 2026-06-11] |
 | Confirmar extension Chrome (vs userscripts) | Fase 1 | [X DONE 2026-06-11] |
-| 1-2 ejemplos similares al de chia (detalle) | Fase 2 | PENDIENTE |
+| 1-2 ejemplos similares al de chia (detalle) | Fase 2 | [X DONE 2026-06-12] (ver Fase 2 ejemplos: arandanos Ocean Spray, duplicados Pepino, harina arroz min 3u, aceite chia x16u, producto nuevo Chile) |
 | Confirmar si `asistente_web_unificado.user.js` es legacy | Fase 1b | [X DONE 2026-06-12] (default si, movido) |
-| .HAR de Zucchi en carga real | Fase 5 | PENDIENTE (mañana segun confirmaste) |
+| .HAR de Zucchi en carga real | Fase 5 | [X DONE 2026-06-12] (`alimentoszucchi.com.ar.har` 8MB, jun 12 07:28) |
 | Confirmar si `pedidos online` (submodulo) debe quedar como submodulo o embebido | - | PENDIENTE |
 
 ---

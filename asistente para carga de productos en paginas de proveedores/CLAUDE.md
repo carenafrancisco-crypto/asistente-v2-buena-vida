@@ -18,6 +18,8 @@ Este proyecto tiene un `ROADMAP.md` en esta carpeta con plan de fases, diagnosti
 
 5. Caveman mode esta activo por defecto. Para analisis de arquitectura (lo dice el CLAUDE.md de abajo), prosa permitida.
 
+6. Convencion "mira SS" (screenshot): cuando Tati dice "mira SS" o "mira los SS" o "fijate en los screenshots", leer los archivos PNG mas recientes (por timestamp) en `C:\Users\Usuario\Pictures\Screenshots\`. Default: los 3 mas recientes. Cada SS se anota como evidencia concreta en seccion 2.2 de `ROADMAP.md` o en Fase correspondiente. No suponer contenido sin leer.
+
 ---
 
 # Output

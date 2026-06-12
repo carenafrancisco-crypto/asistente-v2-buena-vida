@@ -93,21 +93,22 @@ extension_chrome_buena_vida/             <- extension Chrome instalada en Chrome
   pepino-panel.css.bak
 
 proveedores/
-  asistente_web_unificado.user.js (1125 LOC)  <- userscript unificado 9 proveedores (Tampermonkey)
+  _legacy_userscripts/                   <- 6 userscripts Tampermonkey movidos 2026-06-12 (Fase 1b)
+    asistente_web_unificado.user.js (1125 LOC)   <- LEGACY (Tampermonkey unificado)
+    asistente_pepino.user.js (386 LOC)           <- LEGACY (standalone Pepino)
+    asistente_babka.user.js (387 LOC)            <- LEGACY (standalone Babka)
+    asistente_qtv.user.js (221 LOC)              <- LEGACY (standalone QTV)
+    asistente_conscienciav.user.js (166 LOC)     <- LEGACY (standalone ConscienciaV)
+    asistente_zucchi.user.js (168 LOC)           <- LEGACY (standalone Zucchi)
   pepino/
-    asistente_pepino.user.js (386 LOC)   <- standalone Pepino (estado: CONFIRMAR si legacy)
     README.md
   babka/
-    asistente_babka.user.js (387 LOC)    <- standalone Babka (estado: CONFIRMAR si legacy)
     README.md
   qtv/
-    asistente_qtv.user.js (221 LOC)      <- standalone QTV (estado: CONFIRMAR si legacy)
     README.md
   conscienciav/
-    asistente_conscienciav.user.js (166 LOC)  <- standalone (estado: CONFIRMAR si legacy)
     README.md
   zucchi/
-    asistente_zucchi.user.js (168 LOC)   <- standalone WooCommerce (estado: CONFIRMAR si legacy)
     README.md
   php_custom_almacen_del_celiaco/
     adapter.js (stub 4 LOC)              <- logica real esta inline en unificado
