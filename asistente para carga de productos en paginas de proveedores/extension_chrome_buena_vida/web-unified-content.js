@@ -855,6 +855,9 @@
   function findButtonByText(selectors, fragments) {
     for (const selector of selectors) {
       const found = Array.from(document.querySelectorAll(selector)).find((node) => {
+        // BV-FIX: never match buttons inside our own panel - infinite recursion when
+        // the page button has not rendered yet and the panel's "Agregar" matched.
+        if (node.closest && node.closest(`#${PANEL_ID}`)) return false;
         if (node.tagName === "A") {
           const href = (node.getAttribute("href") || "").trim();
           if (/^(tel:|whatsapp:|mailto:|javascript:)/i.test(href)) return false;
@@ -2162,28 +2165,78 @@
         return false;
       },
       async agregarAlCarrito(raw) {
-        // B8: poll up to 3s for Angular Material button to render (button only, never <a>)
-        let button = null;
+        // CV6 fix: CV Natural Angular flow:
+        // 1. Pagina muestra boton "Agregar al carrito" (rojo) si producto NO esta en carrito.
+        //    Click agrega 1 unidad. Boton cambia a "Editar la cantidad".
+        // 2. Para qty>1: click "Editar la cantidad" abre modal con input qty.
+        //    Set input + click "Agregar otros productos" (cierra modal).
+        const qty = Math.max(1, Number(quantityNumber(raw) || "1"));
+        const inPanel = (node) => node && node.closest && node.closest(`#${PANEL_ID}`);
+        const findVisible = (selector) => {
+          const nodes = Array.from(document.querySelectorAll(selector));
+          return nodes.find((node) => !inPanel(node)) || null;
+        };
+
+        // Step 1: find current state - Agregar button or Cantidad button
+        let agregarBtn = null;
+        let cantidadBtn = null;
         for (let attempt = 0; attempt < 15; attempt++) {
-          button = findButtonByText(["button"], ["agregar"]);
-          if (button) break;
+          agregarBtn = findVisible('button[aria-label="Agregar al carrito."]:not([disabled])');
+          cantidadBtn = findVisible('button[aria-label="Editar la cantidad."]:not([disabled])');
+          if (agregarBtn || cantidadBtn) break;
           await sleep(200);
         }
-        if (!button) return false;
-        // CV3 fix: set cantidad ANTES de click agregar (no despues)
-        await this.prepararCantidad(raw);
+        if (!agregarBtn && !cantidadBtn) return false;
+
         const baseline = readCartCount();
-        button.click();
-        await sleep(300);
-        // B11: confirm only inside modal/dialog overlay, not any page button
-        const confirmButton = findButtonByText(
-          ["mat-dialog-container button", ".mat-dialog-container button", ".cdk-overlay-container button"],
-          ["aceptar", "agregar", "confirmar", "listo"]
-        );
-        if (confirmButton) {
-          confirmButton.click();
+
+        // Step 2: if Agregar visible, click it (adds 1 unit, transitions to Cantidad state)
+        if (agregarBtn) {
+          agregarBtn.click();
+          // Wait for page UI to update to "Editar la cantidad" state
+          for (let attempt = 0; attempt < 20; attempt++) {
+            await sleep(150);
+            cantidadBtn = findVisible('button[aria-label="Editar la cantidad."]:not([disabled])');
+            if (cantidadBtn) break;
+          }
         }
-        // CV2 fix: esperar cart count subir (hasta 6s) en vez de devolver true ciego
+
+        // Step 3: if qty>1, open modal and set quantity
+        if (qty > 1 && cantidadBtn) {
+          cantidadBtn.click();
+          // Wait for modal to appear with qty input
+          let modalInput = null;
+          for (let attempt = 0; attempt < 25; attempt++) {
+            modalInput = document.querySelector('mat-dialog-container input[aria-label="Cantidad de unidades a comprar."]');
+            if (modalInput) break;
+            await sleep(150);
+          }
+          if (modalInput) {
+            // Respect max attribute (CV Natural's stock limit)
+            const maxVal = Number(modalInput.getAttribute("max")) || qty;
+            const targetQty = Math.min(qty, Math.max(1, maxVal));
+            setInputLikeUser(modalInput, String(targetQty));
+            // Blur to commit Angular form value
+            try { modalInput.dispatchEvent(new Event("blur", { bubbles: true })); } catch {}
+            await sleep(400);
+            // Click "Agregar otros productos" to close modal and confirm
+            const closeBtn = document.querySelector(
+              'mat-dialog-container button[aria-label="Cierra y continua agregando más productos."]'
+            );
+            if (closeBtn) {
+              closeBtn.click();
+            } else {
+              // Fallback: any close button inside dialog
+              const fallback = document.querySelector("mat-dialog-container button[mat-dialog-close]");
+              if (fallback) fallback.click();
+            }
+            await sleep(500);
+            if (targetQty < qty) {
+              notify(`CV Natural: ${raw} pidio ${qty} pero stock max ${maxVal}. Cargo ${targetQty}.`);
+            }
+          }
+        }
+
         return await waitForCartIncrement(baseline, 6000);
       },
       async extraerCatalogo() {
@@ -2592,8 +2645,29 @@
       }
     }
 
+    // CV4 fix: wait for SPA page to be actionable before preparing/adding,
+    // pero intentar igual aunque no llegue (Angular puede mentir).
+    const actionableStart = Date.now();
+    let actionable = false;
+    while (Date.now() - actionableStart < 8000) {
+      try {
+        if (typeof adapter.isOnActionablePage === "function" && adapter.isOnActionablePage()) {
+          actionable = true;
+          break;
+        }
+      } catch (err) {
+        console.warn("[BV autoload] isOnActionablePage threw", err);
+      }
+      await sleep(250);
+    }
+    console.log(`[BV autoload] item=${item.producto} actionable=${actionable} elapsed=${Date.now() - actionableStart}ms url=${location.href}`);
+
     await adapter.prepararCantidad(item.cantidad);
+    // CV5 fix: tras navegar y preparar, esperar un toque extra para que Angular
+    // procese el cambio de cantidad antes de buscar el boton agregar.
+    await sleep(400);
     const ok = await adapter.agregarAlCarrito(item.cantidad);
+    console.log(`[BV autoload] item=${item.producto} agregar=${ok}`);
     if (!ok) {
       item.estado = "pendiente";
       item.motivo_pendiente = "No se pudo cargar automaticamente";

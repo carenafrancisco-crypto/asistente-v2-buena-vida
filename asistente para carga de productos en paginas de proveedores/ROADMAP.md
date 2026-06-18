@@ -596,6 +596,43 @@ Documento se actualiza cada sesion. Cada fase completada marcar `[X DONE YYYY-MM
 
 ---
 
+## 12. HANDOFF SESION 2026-06-18 -> PROXIMA SESION
+
+### Lo que paso
+
+- Tati probo CV Natural en cvnatural.com con pedido cargado (37 productos confirmados + 22 para revisar).
+- Diagnostico manual: si apreta "Agregar al carrito" solo -> NO PASA NADA. Si apreta primero "Buscar producto" + despues "Agregar al carrito" -> SI funciona.
+- Tati apreto "Generar automatico" -> aparecio dialog confirmacion ("Voy a cargar 37 producto(s) confirmados. Dejo para revisar 22.") -> apreto "Empezar" -> SE TILDO.
+- No se confirmo si cart count subio antes del tilde ni cuantos productos llego a cargar.
+
+### Hipotesis del bug
+
+1. Flow automatico no encadena "buscar producto" antes de "agregar al carrito" para cada item del pedido.
+2. O se traba en el primer item (loop infinito, espera selector que no aparece, fetch que no resuelve).
+3. Sprint 1b CV1+CV2+CV3 arreglo cantidad + verificacion cart count para 1 item manual, pero el orquestador del flow batch puede estar roto aparte.
+
+### Proximo paso concreto
+
+1. Leer `extension_chrome_buena_vida/web-unified-content.js` createCvNaturalAdapter completo (linea ~1994+).
+2. Buscar el handler de "Generar automatico" / "Empezar" - probablemente en orchestrator.js o en panel del asistente.
+3. Confirmar si el flow batch hace `search -> prepareQuantity -> addToCart` por cada item, o si saltea search.
+4. Pedir a Tati que mande Consola DevTools (F12 -> Console) cuando se tilda para ver errores.
+
+### Otras pendientes activas (de handoff anterior 2026-06-12, siguen)
+
+- Probar ConscienciaV o Zucchi (no probado todavia).
+- URL/dominio/engine Grupo Natural.
+- Sprint 2 (F3+F5) disponible si CV Natural sigue bloqueado.
+- Sprint 3 (F6 + bug HAR SKU vuelve a NOMBRE).
+- Memanto instalado en proyecto (`.claude/skills/memanto/SKILL.md`) pero requiere `memanto agent activate <id>` antes de usar. Pendiente: activarlo o ignorar.
+
+### Estado git
+
+- 0 commits nuevos esta sesion. Solo actualizacion de este ROADMAP + instalacion memanto + skill file.
+- Sin push.
+
+---
+
 ## 11. HANDOFF SESION 2026-06-12 -> PROXIMA SESION
 
 ### Lo que se hizo
