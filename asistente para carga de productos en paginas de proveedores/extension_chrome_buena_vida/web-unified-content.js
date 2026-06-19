@@ -2212,9 +2212,38 @@
             await sleep(150);
           }
           if (modalInput) {
-            // Respect max attribute (CV Natural's stock limit)
-            const maxVal = Number(modalInput.getAttribute("max")) || qty;
-            const targetQty = Math.min(qty, Math.max(1, maxVal));
+            // Respect max attribute (CV Natural's stock limit). max="-1" significa sin limite.
+            const rawMax = Number(modalInput.getAttribute("max"));
+            const maxVal = (Number.isFinite(rawMax) && rawMax > 0) ? rawMax : Infinity;
+            const subtitle = document.querySelector('mat-dialog-container .mat-card-subtitle')?.textContent?.trim() || "";
+            const itemNow = state.pedido[state.indice] || {};
+            // CV9: decidir cuantos packs via backend (3 capas: regla aprendida -> heuristica -> IA).
+            // Cada decision confidence>=0.85 persiste como regla, proxima vez resuelve sin IA.
+            let targetQty = Math.min(qty, Math.max(1, maxVal));
+            try {
+              const decision = await new Promise((resolve) => {
+                let settled = false;
+                const timer = setTimeout(() => { if (!settled) { settled = true; resolve({ ok: false, error: "timeout 8s" }); } }, 8000);
+                chrome.runtime.sendMessage({
+                  type: "BV_DECIDE_QUANTITY",
+                  item_producto: itemNow.producto || "",
+                  item_cantidad: itemNow.cantidad || String(qty),
+                  candidate_nombre: subtitle,
+                  stock_max: Number.isFinite(maxVal) ? maxVal : 0,
+                }, (response) => {
+                  if (!settled) { settled = true; clearTimeout(timer); resolve(response || { ok: false, error: "no response" }); }
+                });
+              });
+              const units = Number(decision?.payload?.units_to_buy);
+              if (decision?.ok && Number.isFinite(units) && units >= 1) {
+                targetQty = Math.min(units, Math.max(1, maxVal));
+                console.log(`[BV cv_natural decide] producto="${itemNow.producto}" pedido_qty=${qty} cantidad_texto="${itemNow.cantidad}" candidate="${subtitle}" -> units=${units} clamp=${targetQty} fuente=${decision.payload.source} conf=${decision.payload.confidence} razon="${decision.payload.reasoning}"`);
+              } else {
+                console.warn(`[BV cv_natural decide] backend no resolvio, uso qty literal ${targetQty}`, decision);
+              }
+            } catch (err) {
+              console.warn(`[BV cv_natural decide] error sendMessage, uso qty literal ${targetQty}`, err);
+            }
             setInputLikeUser(modalInput, String(targetQty));
             // Blur to commit Angular form value
             try { modalInput.dispatchEvent(new Event("blur", { bubbles: true })); } catch {}
@@ -2269,11 +2298,10 @@
         return false;
       },
       isOnActionablePage() {
-        const onProductRoute = location.pathname.includes("/producto/");
-        const hasProductTitle = Boolean(document.querySelector("h1, .product-name, .nombre-producto"));
-        const hasProductImage = Boolean(document.querySelector("img[src*='producto'], img[src*='product'], img"));
-        const hasAddButton = Boolean(findButtonByText(["button", "a", ".mat-button-wrapper"], ["agregar"]));
-        return Boolean(onProductRoute && (hasAddButton || (hasProductTitle && hasProductImage)));
+        // CV Natural es Angular SPA. URL /producto/ALGO es signal suficiente.
+        // El boton "Agregar" puede no estar montado todavia (Rocket Loader + Angular tardio).
+        // El flujo de agregarAlCarrito ya tiene retries propios para esperar el modal.
+        return location.pathname.includes("/producto/");
       },
       extraerProductoActual() {
         const current = genericExtractCurrentProduct();

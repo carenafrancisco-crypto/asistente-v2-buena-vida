@@ -66,6 +66,8 @@ CATALOG_REFRESH_STATE_PATH = ROOT / "datos" / "estado_actualizacion_catalogos.js
 PEPINO_CATALOG_PATH = ROOT / "datos" / "catalogo_pepino_aprendido.json"
 EQUIVALENCES_DB_PATH = ROOT / "datos" / "equivalencias_proveedores.json"
 PEPINO_EQUIVALENCES_PATH = ROOT / "datos" / "equivalencias_pepino_sugeridas.json"
+LEARNED_PACK_SIZES_PATH = ROOT / "datos" / "pack_sizes_aprendidos.jsonl"
+SOMBRA_DECISIONES_PATH = ROOT / "datos" / "sombra_decisiones_pack_size.jsonl"
 CURRENT_PAYLOAD: dict | None = None
 CURRENT_SESSION: dict | None = None
 STATE_LOCK = threading.RLock()
@@ -864,11 +866,37 @@ def package_size_from_title(title: str) -> dict | None:
         base = to_base_amount(value, unit)
         if base:
             amounts.append(base)
-    if not amounts:
-        return None
 
-    units_match = re.search(r"x\s*([0-9]+)\s*(u|un|unidad|unidades)\b", text)
-    multiplier = int(units_match.group(1)) if units_match else 1
+    units_match = re.search(
+        r"x\s*([0-9]+)\s*(u|un|uni|unidad|unidades|caps|capsulas|saches|saquitos|sobres|bolsitas|barras|barritas|tabletas|comprimidos)\b",
+        text,
+    )
+    pack_match = re.search(
+        r"\b(?:pack|caja|estuche|blister|display|pote|frasco)\s*(?:de|x)?\s*([0-9]+)\b",
+        text,
+    )
+
+    if not amounts:
+        units_value = None
+        if units_match:
+            units_value = int(units_match.group(1))
+        elif pack_match:
+            units_value = int(pack_match.group(1))
+        if not units_value:
+            return None
+        return {
+            "value": float(units_value),
+            "family": "unidad",
+            "multiplier": units_value,
+            "title": title,
+            "kind": "units_only",
+        }
+
+    multiplier = 1
+    if units_match:
+        multiplier = int(units_match.group(1))
+    elif pack_match:
+        multiplier = int(pack_match.group(1))
     selected = amounts[0]
     return {
         "value": selected["value"] * multiplier,
@@ -944,11 +972,20 @@ def catalog_candidates(product: str, limit: int = 25, provider_id: str = "pepino
 def ai_settings() -> dict:
     provider = os.environ.get("AI_PROVIDER", "").strip().lower()
     if not provider:
-        if os.environ.get("OPENROUTER_API_KEY"):
+        if os.environ.get("DEEPSEEK_API_KEY"):
+            provider = "deepseek"
+        elif os.environ.get("OPENROUTER_API_KEY"):
             provider = "openrouter"
         elif os.environ.get("GROQ_API_KEY"):
             provider = "groq"
 
+    if provider == "deepseek":
+        return {
+            "provider": provider,
+            "api_key": os.environ.get("DEEPSEEK_API_KEY", ""),
+            "model": os.environ.get("DEEPSEEK_MODEL") or os.environ.get("AI_MODEL", "deepseek-chat"),
+            "url": "https://api.deepseek.com/v1/chat/completions",
+        }
     if provider == "openrouter":
         return {
             "provider": provider,
@@ -1087,6 +1124,286 @@ def catalog_product_by_match(match: dict) -> dict | None:
         if wanted_name and normalize_text(str(product.get("nombre", ""))) == wanted_name:
             return product
     return None
+
+
+def _candidate_lookup_key(name: str) -> str:
+    return normalize_text(str(name or ""))
+
+
+def _append_jsonl(path: Path, record: dict) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as fp:
+            fp.write(json.dumps(record, ensure_ascii=False) + "\n")
+    except OSError as exc:
+        print(f"[learn] no pude escribir {path}: {exc}")
+
+
+def lookup_learned_pack_size(candidate_nombre: str) -> dict | None:
+    """Capa 0 distillation: pack_size aprendido previamente para este producto.
+
+    Recorre el JSONL completo, queda con el ULTIMO match (mas reciente).
+    Costo: O(n) lineas. Para n<10k es <50ms. Si crece, indexar.
+    """
+    if not LEARNED_PACK_SIZES_PATH.exists():
+        return None
+    key = _candidate_lookup_key(candidate_nombre)
+    if not key:
+        return None
+    latest = None
+    try:
+        with LEARNED_PACK_SIZES_PATH.open("r", encoding="utf-8") as fp:
+            for line in fp:
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if rec.get("candidate_key") == key or _candidate_lookup_key(rec.get("candidate_nombre", "")) == key:
+                    latest = rec
+    except OSError as exc:
+        print(f"[learn] no pude leer {LEARNED_PACK_SIZES_PATH}: {exc}")
+        return None
+    return latest
+
+
+def persist_learned_pack_size(
+    candidate_nombre: str,
+    package: dict,
+    source: str,
+    confidence: float,
+    extra: dict | None = None,
+) -> None:
+    if not candidate_nombre or not isinstance(package, dict) or not package.get("value"):
+        return
+    record = {
+        "candidate_nombre": candidate_nombre,
+        "candidate_key": _candidate_lookup_key(candidate_nombre),
+        "package": package,
+        "source": source,
+        "confidence": confidence,
+        "ts": datetime.now(timezone.utc).isoformat(),
+    }
+    if extra:
+        record["extra"] = extra
+    _append_jsonl(LEARNED_PACK_SIZES_PATH, record)
+
+
+def append_sombra_decision(record: dict) -> None:
+    payload = {**record, "ts": datetime.now(timezone.utc).isoformat()}
+    _append_jsonl(SOMBRA_DECISIONES_PATH, payload)
+
+
+def _clamp_units(units: int, stock_max: int | None) -> int:
+    units_int = max(1, int(units))
+    if stock_max and units_int > int(stock_max):
+        units_int = max(1, int(stock_max))
+    return units_int
+
+
+def _compute_units_from_pack(requested: dict, package: dict, stock_max: int | None) -> dict | None:
+    if not requested or not package or not package.get("value"):
+        return None
+    # Si el pedido no trae unidad ("14" pelado) y el pack es por unidades, asumi unidades sueltas.
+    if not requested.get("unit") and package.get("family") == "unidad":
+        requested_base = {"value": float(requested["value"]), "unit": "u", "family": "unidad"}
+    elif requested.get("unit"):
+        requested_base = to_base_amount(requested["value"], requested["unit"])
+    else:
+        return None
+    if not requested_base or requested_base["family"] != package.get("family"):
+        return None
+    units = max(1, math.ceil((requested_base["value"] / float(package["value"])) - 1e-9))
+    units = _clamp_units(units, stock_max)
+    covered = units * float(package["value"])
+    excedente = covered - requested_base["value"]
+    return {
+        "units": units,
+        "covered": covered,
+        "excedente": excedente,
+        "requested_base": requested_base,
+    }
+
+
+def decide_purchase_units(
+    item_producto: str,
+    item_cantidad: str,
+    candidate_nombre: str,
+    stock_max: int | None = None,
+) -> dict:
+    """Decide cuantos packs comprar. 3 capas distillation Fase 1.2.
+
+    Capa 0: regla aprendida (pack_size persistido en sesiones anteriores)
+    Capa 1: heuristica local (package_size_from_title)
+    Capa 2: IA DeepSeek/openrouter
+
+    Cualquier decision con confidence>=0.85 persiste como regla aprendida
+    (auto-evolucion: futuras consultas mismos productos resuelven en capa 0).
+    Todas las decisiones se loggean en sombra_decisiones_pack_size.jsonl.
+    """
+    requested = requested_quantity(item_cantidad)
+    input_snapshot = {
+        "item_producto": item_producto,
+        "item_cantidad": item_cantidad,
+        "candidate_nombre": candidate_nombre,
+        "stock_max": stock_max,
+    }
+
+    # Capa 0: regla aprendida
+    learned = lookup_learned_pack_size(candidate_nombre)
+    if learned and isinstance(learned.get("package"), dict):
+        computed = _compute_units_from_pack(requested, learned["package"], stock_max)
+        if computed:
+            result = {
+                "units_to_buy": computed["units"],
+                "source": "learned_rule",
+                "reasoning": (
+                    f"Regla aprendida pack={learned['package'].get('value')} {learned['package'].get('family')}. "
+                    f"ceil({computed['requested_base']['value']:g}/{learned['package']['value']:g}) = {computed['units']}."
+                ),
+                "confidence": float(learned.get("confidence", 0.95)),
+                "package_detected": learned["package"],
+                "requested_parsed": requested,
+                "learned_origin": learned.get("source"),
+                "learned_ts": learned.get("ts"),
+            }
+            append_sombra_decision({"input": input_snapshot, "output": result})
+            return result
+
+    # Capa 1: heuristica local
+    package = package_size_from_title(candidate_nombre)
+    if package:
+        computed = _compute_units_from_pack(requested, package, stock_max)
+        if computed:
+            result = {
+                "units_to_buy": computed["units"],
+                "source": "local_rule",
+                "reasoning": (
+                    f"Pedido {requested['value']:g} {requested['unit']}, "
+                    f"pack x{package['value']:g} ({package.get('kind') or package.get('family')}). "
+                    f"ceil({computed['requested_base']['value']:g}/{package['value']:g}) = {computed['units']}."
+                    + (f" Sobra {computed['excedente']:g}." if computed["excedente"] > 0 else "")
+                ),
+                "confidence": 0.93,
+                "package_detected": package,
+                "requested_parsed": requested,
+            }
+            persist_learned_pack_size(candidate_nombre, package, "local_rule", 0.93)
+            append_sombra_decision({"input": input_snapshot, "output": result})
+            return result
+
+    # Capa 2: IA
+    settings = ai_settings()
+    if not settings["provider"] or not settings["api_key"]:
+        fallback_units = int(requested["value"]) if requested and requested.get("value") else 1
+        fallback_units = _clamp_units(fallback_units, stock_max)
+        result = {
+            "units_to_buy": fallback_units,
+            "source": "fallback_raw",
+            "reasoning": "Heuristica no resolvio y no hay IA configurada. Cargo cantidad pedida literal.",
+            "confidence": 0.3,
+            "package_detected": package,
+            "requested_parsed": requested,
+        }
+        append_sombra_decision({"input": input_snapshot, "output": result})
+        return result
+
+    prompt_system = (
+        "Sos un asistente que decide cuantos PACKS (unidades de venta del proveedor) sumar al carrito. "
+        "Respondes SOLO con JSON valido, sin texto extra."
+    )
+    prompt_user = json.dumps(
+        {
+            "definiciones": {
+                "cantidad_pedida": "Lo que necesita el cliente. Puede ser en unidades sueltas, kg, g, l o ml.",
+                "pack_size": "Cuantas unidades del cliente trae UN pack del proveedor. Si el nombre dice '10U' o 'pack 6' o 'caja 12', pack_size es ese numero. Si NO lo dice explicito, pack_size=1.",
+                "packs_a_comprar": "ESTO ES LO QUE TENES QUE DEVOLVER. Es cuantos packs hay que CLICKEAR en el carrito. = ceil(cantidad_pedida / pack_size). Cargar un poco de mas (redondear arriba) esta OK. Cargar menos NO.",
+            },
+            "ejemplos": [
+                {"pedido": "14 unidades", "candidato": "BARRAS - 10U", "razonamiento": "pack_size=10, 14/10=1.4, ceil=2", "packs_a_comprar": 2},
+                {"pedido": "5 kg", "candidato": "ARROZ x 1KG", "razonamiento": "pack_size=1 (no dice multi-pack), 5kg/1kg=5", "packs_a_comprar": 5},
+                {"pedido": "3 unidades", "candidato": "GALLETITAS 200G", "razonamiento": "pack_size=1 (200g es peso unitario, NO multi-pack), 3/1=3", "packs_a_comprar": 3},
+                {"pedido": "5 kg", "candidato": "CHIA 1KG X 5U", "razonamiento": "pack_size=5 (5 unidades de 1kg = 5kg), 5kg/5kg=1", "packs_a_comprar": 1},
+            ],
+            "reglas": [
+                "REGLA 1: SOLO extraes pack_size del nombre real del candidato. NUNCA inventes.",
+                "REGLA 2: Si el nombre NO dice multi-pack (ej '10U', 'pack 6', 'caja 12', 'x N U'), pack_size=1.",
+                "REGLA 3: packs_a_comprar = ceil(cantidad_pedida / pack_size). SIEMPRE redondea arriba.",
+                "REGLA 4: Si stock_max>0, packs_a_comprar no lo supera.",
+                "REGLA 5: Devolver packs_a_comprar (numero de clicks en carrito), NO devolver unidades totales.",
+            ],
+            "pedido": {"producto_nombre": item_producto, "cantidad_pedida": item_cantidad},
+            "candidato_proveedor": {"nombre": candidate_nombre},
+            "stock_max": stock_max or 0,
+            "formato_respuesta_estricto": {
+                "packs_a_comprar": "int >= 1 (lo que va al carrito)",
+                "pack_size_value": "number, 0 si no podes inferirlo del nombre",
+                "pack_size_unit": "string: u|kg|g|l|ml, vacio si no podes",
+                "reasoning": "string corta explicando pack_size detectado y la division",
+                "confidence": "float 0-1",
+            },
+        },
+        ensure_ascii=False,
+    )
+    ia = call_chat_completion(
+        [
+            {"role": "system", "content": prompt_system},
+            {"role": "user", "content": prompt_user},
+        ]
+    )
+    suggestion = ia.get("suggestion", {}) if isinstance(ia, dict) else {}
+    # Compat: prompt nuevo devuelve "packs_a_comprar". Fallback a "units_to_buy" si modelo viejo aun usa ese nombre.
+    units_raw = suggestion.get("packs_a_comprar")
+    if units_raw is None:
+        units_raw = suggestion.get("units_to_buy")
+    try:
+        units_int = max(1, int(units_raw))
+    except (TypeError, ValueError):
+        units_int = int(requested["value"]) if requested and requested.get("value") else 1
+        units_int = max(1, units_int)
+    units_int = _clamp_units(units_int, stock_max)
+    confidence = float(suggestion.get("confidence") or 0.7)
+
+    inferred_package = None
+    try:
+        ps_value = float(suggestion.get("pack_size_value") or 0)
+        ps_unit_raw = str(suggestion.get("pack_size_unit") or "").strip()
+        ps_unit = normalize_unit(ps_unit_raw) if ps_unit_raw else ""
+        if ps_value > 0 and ps_unit:
+            base = to_base_amount(ps_value, ps_unit)
+            if base:
+                inferred_package = {
+                    "value": base["value"],
+                    "family": base["family"],
+                    "multiplier": 1,
+                    "title": candidate_nombre,
+                    "kind": "ia_inferred",
+                }
+    except (TypeError, ValueError):
+        inferred_package = None
+
+    result = {
+        "units_to_buy": units_int,
+        "source": "ia",
+        "reasoning": str(suggestion.get("reasoning", "")) or "IA decidio sin razonamiento explicito.",
+        "confidence": confidence,
+        "package_detected": inferred_package or package,
+        "requested_parsed": requested,
+        "ia_model": ia.get("model"),
+        "ia_provider": ia.get("provider"),
+        "ia_ok": ia.get("ok"),
+    }
+
+    # Aprendizaje: si IA dio pack con confianza alta, persistir como regla
+    if inferred_package and confidence >= 0.85:
+        persist_learned_pack_size(
+            candidate_nombre,
+            inferred_package,
+            f"ia_{ia.get('model','desconocido')}",
+            confidence,
+            extra={"reasoning": result["reasoning"]},
+        )
+    append_sombra_decision({"input": input_snapshot, "output": result})
+    return result
 
 
 def purchase_plan_for_candidate(requested: dict, candidate: dict) -> dict | None:
@@ -1693,6 +2010,8 @@ class AssistantHandler(BaseHTTPRequestHandler):
             return self.suggest_equivalence()
         if parsed.path == "/api/ai/audit-cart":
             return self.audit_cart()
+        if parsed.path == "/api/match/decide-quantity":
+            return self.decide_quantity()
         if parsed.path == "/api/session/reset":
             return self.reset_dashboard_session()
         if parsed.path == "/api/session/activate":
@@ -2042,6 +2361,25 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 "nota": "Auditoria informativa: no modifica carrito ni equivalencias.",
             }
         )
+
+    def decide_quantity(self) -> None:
+        payload = self.read_json_body()
+        item_producto = str(payload.get("item_producto") or payload.get("producto") or "").strip()
+        item_cantidad = str(payload.get("item_cantidad") or payload.get("cantidad") or "").strip()
+        candidate_nombre = str(payload.get("candidate_nombre") or payload.get("candidato") or "").strip()
+        stock_max_raw = payload.get("stock_max")
+        try:
+            stock_max = int(stock_max_raw) if stock_max_raw not in (None, "", 0, "0") else None
+        except (TypeError, ValueError):
+            stock_max = None
+        if not item_cantidad or not candidate_nombre:
+            self.send_json(
+                {"ok": False, "error": "Falta item_cantidad o candidate_nombre."},
+                status=400,
+            )
+            return
+        result = decide_purchase_units(item_producto, item_cantidad, candidate_nombre, stock_max)
+        self.send_json({"ok": True, **result})
 
     def read_json_body(self) -> dict:
         length = int(self.headers.get("Content-Length", "0"))

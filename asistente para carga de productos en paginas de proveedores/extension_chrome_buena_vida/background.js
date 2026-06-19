@@ -186,6 +186,26 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message.type === "BV_DECIDE_QUANTITY") {
+    apiFetch("/api/match/decide-quantity", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        item_producto: message.item_producto || "",
+        item_cantidad: message.item_cantidad || "",
+        candidate_nombre: message.candidate_nombre || "",
+        stock_max: message.stock_max || 0,
+      }),
+    })
+      .then(({ response, payload, baseUrl }) => {
+        sendResponse({ ok: response.ok && payload.ok !== false, payload, baseUrl });
+      })
+      .catch((error) => {
+        sendResponse({ ok: false, error: error.message });
+      });
+    return true;
+  }
+
   if (message.type === "BV_AI_AUDIT_CART") {
     apiFetch("/api/ai/audit-cart", {
       method: "POST",
