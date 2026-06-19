@@ -596,14 +596,117 @@ Documento se actualiza cada sesion. Cada fase completada marcar `[X DONE YYYY-MM
 
 ---
 
+## 13. HANDOFF SESION 2026-06-19 -> PROXIMA SESION
+
+### Logros sesion 2026-06-19 (commits 7b777d1 + 83c9894)
+
+1. **Memanto cloud configurado** - API key Tati cargada en `~/.memanto/.env` como MOORCHEH_API_KEY. Truststore instalado para SSL Windows. Agente "buena-vida-asistente" creado. Memoria persistente activa cross-sesion.
+2. **Fix CV Natural panel guard "Abrir ficha exacta"** - isOnActionablePage exigia title+image+button rendered antes que panel BV evaluara. Angular SPA mount race lo dejaba bloqueado. Aflojado: con `/producto/` en pathname es suficiente.
+3. **Wire IA decide-quantity al flow CV Natural** - web-unified-content.js llamaba `bvPackSizeFromTitle` que NO EXISTIA. Fallback silencioso cargaba 14 cajas literal (en vez de 2 con pack 10). Reemplazado por chrome.runtime.sendMessage a BV_DECIDE_QUANTITY (3 capas: regla -> heuristica -> IA).
+4. **Fix prompt IA ambiguo** - IA respondia razonamiento "2 packs" pero campo `units_to_buy=14`. Renombrado a `packs_a_comprar`, agregados 4 ejemplos concretos + 5 reglas explicitas en prompt. Reader tiene fallback a units_to_buy para compat.
+5. **Fix capa 0 con unidad vacia** - `_compute_units_from_pack` rechazaba "14" sin "unidades", forzando todo a capa 2 (IA). Ahora asume family="unidad" si pack es por unidades.
+6. **Precalentador catalogos** - `app_local/precalentador.py` recorre 11.200 productos de 9 catalogos, detecta multi-pack via regex, persiste 1.902 reglas en `pack_sizes_aprendidos.jsonl`. Endpoint POST `/api/preheat/run`. Tiempo: 1.3s.
+7. **Manifest extension 0.1.10 -> 0.1.12** - panel guard + decide-quantity wire.
+8. **Validado end-to-end** - 14 barritas pedido + candidato "BARRAS PROTEICAS - 10U - INTEGRA" -> units=2 via learned_rule (capa 0), CERO IA.
+
+### Validacion realista (fin sesion 2026-06-19)
+
+Tati pregunto si el sistema esta listo para matcheo masivo Buena Vida<->proveedor + tabla revision IA. Auditoria via cavecrew-investigator confirmo: NO esta listo. % implementado del flujo:
+
+| Componente | % | Estado |
+|---|---|---|
+| Backend matcheo local | 100% | catalog_candidates, scoring OK |
+| IA pesada 1 producto | 100% | /api/ai/suggest-equivalence OK |
+| IA decide packs (3 capas) | 100% | decide_purchase_units, hoy validado |
+| Precalentador packs | 100% | hoy, 1902 reglas pre-grabadas |
+| **Matcheo BATCH (lote)** | **0%** | falta endpoint /api/match/batch-suggest |
+| **UI tabla revision** | **5%** | HTML estructura existe, sin datos |
+| **Aprobacion batch atomica** | **0%** | falta endpoint /api/equivalences/confirm-batch |
+| **Validacion pack vs cantidad** | **BUG** | suggest_match_from_catalog no valida |
+
+Decision Tati: hacerlo BIEN en proxima sesion (no parche). Esta sesion: cargar pedido Almacen al estilo viejo (panel BV + confirmaciones a mano).
+
+### Plan proxima sesion (Fase 2 SPRINT batch matcheo)
+
+Orden de implementacion:
+
+1. **Fix bug "chia 1kg x5u"** (`server.py:1710 suggest_match_from_catalog`)
+   - Validar package_size vs cantidad pedida antes de aceptar best candidate
+   - Si confianza baja, no devolver match directo, requerir IA o revision
+   - Test unitario: chia 1kg x5u + cantidad "5kg" debe priorizar "chia 5kg"
+
+2. **Endpoint /api/match/batch-suggest** (POST)
+   - Input: `{proveedor_id, items: [{producto_bv, sku_interno, cantidad}]}`
+   - Pre-filtro local por score tokens (skip items sin candidato razonable)
+   - Llamada IA en batch (DeepSeek): por cada item, top 5 candidatos + responder match + confianza + razon
+   - Persistir TODO en `datos/sombra_matcheo_<proveedor>.jsonl` (NO toca equivalencias_proveedores.json)
+   - Output: `{total, propuestas: [...], stats: {conf_alta, conf_media, conf_baja, sin_candidato}}`
+   - Background mode si lote > 100
+
+3. **Endpoint /api/equivalences/confirm-batch** (POST)
+   - Input: `{proveedor_id, sombra_path, decisiones: [{idx, ok|no|skip}]}`
+   - Para cada OK: grabar como equivalencia confirmada (igual que confirmacion individual)
+   - Para cada NO: registrar en `rechazos_<proveedor>.jsonl` (la IA aprende)
+   - Atomico: o todas, o ninguna (rollback si falla mitad)
+   - Output: `{aprobadas: N, rechazadas: M, errores: []}`
+
+4. **UI tabla revision batch** (web-unified-content.js + CSS)
+   - Pantalla nueva "Revisar lote IA"
+   - Tabla scrolleable: producto BV | candidato | conf% | razon corta | [OK] [NO] [SKIP]
+   - Atajos teclado: -> OK, <- NO, espacio SKIP, Enter siguiente
+   - Filtros: solo conf >=95%, conf 80-95%, conf <80%
+   - Contador en vivo: aprobadas / rechazadas
+   - Boton final "Confirmar lote" -> llama /api/equivalences/confirm-batch
+   - Boton "Exportar a Excel" como respaldo
+
+5. **Probar con Almacen del Celiaco** (siguiente pedido Tati)
+   - Refresh catalogo Almacen (esta de 2026-05-01, ya viejo)
+   - Correr batch-suggest sobre los ~1500 productos sin equivalencia
+   - Tati revisa tabla, aprueba lote
+   - Mide cobertura post-revision (esperado 75-85%)
+
+### Costos esperados Almacen del Celiaco
+
+- Productos sin equivalencia: ~1500
+- Despues de pre-filtro local: ~600-900 candidatos para IA
+- DeepSeek $0.0005-0.001 / llamada -> **$0.30 - $1.00 USD total**
+- Tiempo IA background: 20-40 min
+- Tiempo revision Tati: 30-60 min (con atajos teclado)
+
+### Cosas a NO olvidar para proxima sesion
+
+- DeepSeek key cargada en `.env`. Memanto cloud key en `~/.memanto/.env`.
+- Truststore instalado en Python (sitecustomize.py auto-inject).
+- Precalentador YA corrio. 1.902 reglas pack-size ya estan. Re-correr SOLO despues de actualizar catalogos.
+- Equivalencia "INTEGRA BARRA PROTEICA MANI CON CHOCOLATE" -> CV Natural id 919 esta CONFIRMADA + regla pack=10 aprendida.
+- Carrito CV Natural quedo con 14 cajas de barritas mal cargadas el 2026-06-19. Tati vacia a mano.
+
+### Estado git al cierre 2026-06-19
+
+- Branch main, ahora ahead origin/main por 7 commits.
+- Sin push pendiente. Tati decide cuando.
+- Commits sesion:
+  - `7b777d1` fix(fase-2 sprint-1): wire decide-quantity IA + prompt clarity + unidad vacia
+  - `83c9894` feat(fase-2): precalentador catalogos detecta pack-sizes via regex
+
+---
+
 ## 12. HANDOFF SESION 2026-06-18 -> PROXIMA SESION
 
-### Lo que paso
+### Logros sesion 2026-06-18 (commit 61952d8 + sigue)
 
-- Tati probo CV Natural en cvnatural.com con pedido cargado (37 productos confirmados + 22 para revisar).
-- Diagnostico manual: si apreta "Agregar al carrito" solo -> NO PASA NADA. Si apreta primero "Buscar producto" + despues "Agregar al carrito" -> SI funciona.
-- Tati apreto "Generar automatico" -> aparecio dialog confirmacion ("Voy a cargar 37 producto(s) confirmados. Dejo para revisar 22.") -> apreto "Empezar" -> SE TILDO.
-- No se confirmo si cart count subio antes del tilde ni cuantos productos llego a cargar.
+1. **Fix recursion infinita CV Natural autoload** - findButtonByText matcheaba boton del panel BV, generaba loop addToCart->agregarAlCarrito->addToCart. Solucion: excluir nodos dentro del panel. Validado con log de 2M lineas reducido a 71.
+2. **Fix qty=1 fijo CV Natural** - Reescribi agregarAlCarrito CV Natural respetando flujo Angular Material: click "Agregar al carrito" (rojo) -> click "Editar la cantidad" -> abre modal `mat-dialog-container` -> set input `aria-label="Cantidad de unidades a comprar."` -> click "Agregar otros productos" para cerrar. Validado: 49 de 59 items cargados con cantidades correctas.
+3. **Endpoint /api/match/decide-quantity** (capa IA-first + distillation) - decide cuantos packs comprar via 3 capas: (a) regla aprendida en `datos/pack_sizes_aprendidos.jsonl`, (b) heuristica `package_size_from_title` extendida para "x10u/pack 6/caja 12", (c) IA DeepSeek-chat V3.2 con prompt JSON estructurado. Cada decision: persiste como regla si confidence>=0.85, loggea en `datos/sombra_decisiones_pack_size.jsonl`.
+4. **Backend agnostico de proveedor** - decide_purchase_units es generico. Frontend de hoy solo cv_natural pero el backend ya queda listo para Pepino/Zucchi/Bensor/etc enchufandolo desde sus adapters.
+5. **DeepSeek como provider #1 en ai_settings** - api.deepseek.com (openai-compatible), DEEPSEEK_API_KEY en .env, fallback a openrouter/groq si falla.
+
+### Estado open al cierre de sesion
+
+- Falta test E2E con autoload real - Tati estaba probando cuando paro la sesion (corre Generar Automatico -> Empezar, mira sombra_decisiones.jsonl para verificar IA decidio bien).
+- Manifest extension 0.1.5 -> 0.1.9 (4 versiones de fix).
+
+### Bugs anteriores (handoff sesion 2026-06-12, algunos resueltos)
 
 ### Hipotesis del bug
 
