@@ -2786,6 +2786,251 @@
     return { candidate, line };
   }
 
+  // ----- Batch matcheo IA (estado + funciones) -----
+  const batchState = {
+    propuestas: [],          // raw del backend (cada uno con item, propuesta, candidatos_locales_top5, etc)
+    decisiones: new Map(),   // idx -> "ok" | "no" | "skip"
+    filter: "alta",          // "alta" | "media" | "baja" | "todas"
+    activeIdx: 0,            // indice activo dentro de la lista filtrada
+    counters: { alta: 0, media: 0, baja: 0, todas: 0 },
+  };
+
+  function batchTierForConf(conf) {
+    const c = Number(conf || 0);
+    if (c >= 0.95) return "alta";
+    if (c >= 0.80) return "media";
+    return "baja";
+  }
+
+  function batchFilteredList() {
+    if (batchState.filter === "todas") return batchState.propuestas;
+    return batchState.propuestas.filter((p) => batchTierForConf(p.propuesta?.confianza) === batchState.filter);
+  }
+
+  function batchSetFilter(filter) {
+    batchState.filter = filter;
+    batchState.activeIdx = 0;
+    batchRender();
+  }
+
+  async function batchGenerateMatches() {
+    if (!provider?.id) {
+      notify("Falta proveedor activo.");
+      return;
+    }
+    const items = state.pedido.map((p) => ({ producto: p.producto, codigo: p.codigo || "", cantidad: p.cantidad || "" }));
+    if (!items.length) {
+      notify("Cargá un pedido primero para usar matcheo masivo.");
+      return;
+    }
+    const ok = await confirmPanel(
+      "Generar matcheo masivo",
+      `Se van a procesar ${items.length} items contra el catalogo de ${provider.name}. La IA propone candidatos, vos los revisas en una tabla. NO graba equivalencias hasta que aprobes el lote.\n\nCosto IA estimado: $0.05 - $0.30 USD.\n\nContinuar?`,
+      "Si, generar",
+      "Cancelar"
+    );
+    if (!ok) return;
+    notify(`Procesando ${items.length} items con IA... puede tardar varios minutos.`);
+    try {
+      const result = await chrome.runtime.sendMessage({
+        type: "BV_BATCH_SUGGEST",
+        proveedor_id: provider.id,
+        items,
+        use_ia: true,
+      });
+      if (!result?.ok) {
+        notify(`Error batch-suggest: ${result?.error || result?.payload?.error || "sin respuesta"}`);
+        return;
+      }
+      const s = result.payload?.stats || {};
+      notify(`Lote listo. IA OK: ${s.ia_ok||0}. Conf alta: ${s.conf_alta_95||0} | media: ${s.conf_media_80_95||0} | baja: ${s.conf_baja_menos_80||0}. Apreta "Revisar lote IA pendiente".`);
+    } catch (err) {
+      notify(`Error: ${err.message}`);
+    }
+  }
+
+  async function batchOpenReview() {
+    if (!provider?.id) {
+      notify("Falta proveedor activo.");
+      return;
+    }
+    try {
+      const result = await chrome.runtime.sendMessage({
+        type: "BV_BATCH_SOMBRA",
+        proveedor_id: provider.id,
+      });
+      if (!result?.ok) {
+        notify(`Error cargando lote: ${result?.error || result?.payload?.error || "sin respuesta"}`);
+        return;
+      }
+      batchState.propuestas = result.payload?.propuestas || [];
+      if (!batchState.propuestas.length) {
+        notify("No hay propuestas pendientes para este proveedor. Primero apreta 'Generar matcheo masivo IA'.");
+        return;
+      }
+      batchState.decisiones = new Map();
+      batchState.filter = "alta";
+      batchState.activeIdx = 0;
+      batchUpdateCounters();
+      document.querySelector(`#${PREFIX}-batch-overlay`).dataset.open = "true";
+      batchRender();
+    } catch (err) {
+      notify(`Error: ${err.message}`);
+    }
+  }
+
+  function batchCloseOverlay() {
+    document.querySelector(`#${PREFIX}-batch-overlay`).dataset.open = "false";
+  }
+
+  function batchUpdateCounters() {
+    const c = { alta: 0, media: 0, baja: 0, todas: batchState.propuestas.length };
+    for (const p of batchState.propuestas) {
+      c[batchTierForConf(p.propuesta?.confianza)]++;
+    }
+    batchState.counters = c;
+  }
+
+  function batchRender() {
+    const overlay = document.querySelector(`#${PREFIX}-batch-overlay`);
+    if (!overlay || overlay.dataset.open !== "true") return;
+    const list = batchFilteredList();
+    const container = overlay.querySelector(`#${PREFIX}-batch-table`);
+    if (!list.length) {
+      container.innerHTML = `<div style="padding:30px;text-align:center;color:#888">No hay propuestas en este filtro.</div>`;
+    } else {
+      container.innerHTML = list.map((p, i) => {
+        const conf = Number(p.propuesta?.confianza || 0);
+        const tier = batchTierForConf(conf);
+        const decision = batchState.decisiones.get(p.idx) || "";
+        const isActive = i === batchState.activeIdx;
+        const pName = p.item?.producto || "";
+        const candName = p.propuesta?.nombre || "(IA sin match)";
+        const motivo = p.propuesta?.motivo || "";
+        return `
+          <div class="batch-row" data-list-idx="${i}" data-prop-idx="${p.idx}" data-active="${isActive ? 'true' : 'false'}" data-decision="${decision}">
+            <div class="col-bv">${escapeHtml(pName)}<div class="row-meta">${escapeHtml(p.item?.cantidad || '')}</div></div>
+            <div class="col-prov">${escapeHtml(candName)}<div class="row-meta">${escapeHtml(motivo).slice(0,140)}</div></div>
+            <div class="col-conf" data-tier="${tier}">${(conf*100).toFixed(0)}%</div>
+            <div class="col-acciones">
+              <button class="btn-ok" data-action="ok" data-on="${decision==='ok'?'true':'false'}">OK</button>
+              <button class="btn-no" data-action="no" data-on="${decision==='no'?'true':'false'}">NO</button>
+              <button class="btn-skip" data-action="skip" data-on="${decision==='skip'?'true':'false'}">Saltar</button>
+            </div>
+          </div>`;
+      }).join("");
+      // Wire clicks
+      container.querySelectorAll(".batch-row").forEach((row) => {
+        row.addEventListener("click", (event) => {
+          const btn = event.target.closest("button[data-action]");
+          if (btn) {
+            const propIdx = Number(row.dataset.propIdx);
+            batchSetDecision(propIdx, btn.dataset.action);
+            event.stopPropagation();
+            return;
+          }
+          batchState.activeIdx = Number(row.dataset.listIdx);
+          batchRender();
+        });
+      });
+      // Scroll into active
+      const activeRow = container.querySelector(`.batch-row[data-active='true']`);
+      if (activeRow) activeRow.scrollIntoView({ block: "nearest" });
+    }
+    // Toolbar counters + active filter
+    overlay.querySelectorAll(`[data-batch-filter]`).forEach((b) => {
+      b.dataset.active = (b.dataset.batchFilter === batchState.filter) ? "true" : "false";
+    });
+    Object.keys(batchState.counters).forEach((k) => {
+      const span = overlay.querySelector(`[data-counter='${k}']`);
+      if (span) span.textContent = batchState.counters[k];
+    });
+    // Counters
+    const okCount = Array.from(batchState.decisiones.values()).filter((v) => v === "ok").length;
+    const noCount = Array.from(batchState.decisiones.values()).filter((v) => v === "no").length;
+    const skipCount = Array.from(batchState.decisiones.values()).filter((v) => v === "skip").length;
+    const head = document.querySelector(`#${PREFIX}-batch-counters`);
+    if (head) head.textContent = `Total: ${batchState.propuestas.length} | Aprobadas: ${okCount} | Rechazadas: ${noCount} | Saltadas: ${skipCount}`;
+    const progress = document.querySelector(`#${PREFIX}-batch-progress`);
+    if (progress) progress.textContent = `${batchState.activeIdx+1} de ${list.length} (filtro: ${batchState.filter})`;
+    const confirmBtn = document.querySelector(`#${PREFIX}-batch-confirm-all`);
+    if (confirmBtn) confirmBtn.textContent = `Grabar aprobadas (${okCount})`;
+  }
+
+  function batchSetDecision(propIdx, action) {
+    if (!["ok","no","skip"].includes(action)) return;
+    batchState.decisiones.set(propIdx, action);
+    // Avanzar al siguiente en la lista filtrada
+    const list = batchFilteredList();
+    if (batchState.activeIdx < list.length - 1) {
+      batchState.activeIdx++;
+    }
+    batchRender();
+  }
+
+  function batchKeyHandler(event) {
+    const overlay = document.querySelector(`#${PREFIX}-batch-overlay`);
+    if (!overlay || overlay.dataset.open !== "true") return;
+    const list = batchFilteredList();
+    if (!list.length) return;
+    const activePropIdx = list[batchState.activeIdx]?.idx;
+    if (activePropIdx == null) return;
+    switch (event.key) {
+      case "ArrowRight": event.preventDefault(); batchSetDecision(activePropIdx, "ok"); break;
+      case "ArrowLeft": event.preventDefault(); batchSetDecision(activePropIdx, "no"); break;
+      case " ": event.preventDefault(); batchSetDecision(activePropIdx, "skip"); break;
+      case "ArrowDown":
+      case "Enter": event.preventDefault();
+        if (batchState.activeIdx < list.length - 1) { batchState.activeIdx++; batchRender(); }
+        break;
+      case "ArrowUp": event.preventDefault();
+        if (batchState.activeIdx > 0) { batchState.activeIdx--; batchRender(); }
+        break;
+      case "Escape": event.preventDefault(); batchCloseOverlay(); break;
+    }
+  }
+
+  async function batchConfirmAll() {
+    if (!provider?.id) return;
+    const decisiones = [];
+    for (const [propIdx, accion] of batchState.decisiones.entries()) {
+      const entry = batchState.propuestas.find((p) => p.idx === propIdx);
+      if (!entry) continue;
+      decisiones.push({ idx: propIdx, accion, sombra_entry: entry });
+    }
+    if (!decisiones.length) {
+      notify("No hay decisiones tomadas todavia.");
+      return;
+    }
+    const okCount = decisiones.filter((d) => d.accion === "ok").length;
+    const ok = await confirmPanel(
+      "Grabar aprobaciones",
+      `Vas a grabar ${okCount} equivalencias confirmadas + ${decisiones.length-okCount} rechazos/saltos. Esta operacion NO se puede deshacer facil.\n\nContinuar?`,
+      "Si, grabar",
+      "Cancelar"
+    );
+    if (!ok) return;
+    try {
+      const result = await chrome.runtime.sendMessage({
+        type: "BV_CONFIRM_BATCH",
+        proveedor_id: provider.id,
+        decisiones,
+      });
+      if (!result?.ok) {
+        notify(`Error confirm-batch: ${result?.error || result?.payload?.error || "sin respuesta"}`);
+        return;
+      }
+      const p = result.payload || {};
+      notify(`Hecho. Aprobadas: ${p.aprobadas||0} | Rechazadas: ${p.rechazadas||0} | Saltadas: ${p.saltadas||0}`);
+      batchCloseOverlay();
+      await refreshAssistantHealth();
+    } catch (err) {
+      notify(`Error: ${err.message}`);
+    }
+  }
+
+  // ----- end batch matcheo -----
+
   async function suggestCurrentWithAi() {
     const item = currentItem();
     if (!item) {
@@ -3531,6 +3776,34 @@
         #${PANEL_ID} .dialog-card{width:min(320px,100%)!important;background:#fff!important;border-radius:8px!important;box-shadow:0 20px 50px rgba(0,0,0,.22)!important;padding:14px!important;color:#1f2933!important}
         #${PANEL_ID} .dialog-body{white-space:pre-wrap!important;margin:8px 0 12px!important;font-size:12px!important;line-height:1.45!important}
         #${PANEL_ID} .dialog-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+        #${PREFIX}-batch-overlay{display:none!important;position:fixed!important;inset:0!important;background:rgba(15,23,18,.55)!important;align-items:center!important;justify-content:center!important;padding:20px!important;z-index:2147483647!important}
+        #${PREFIX}-batch-overlay[data-open='true']{display:flex!important}
+        #${PREFIX}-batch-overlay .batch-card{width:min(940px,98vw)!important;max-height:92vh!important;background:#fff!important;border-radius:10px!important;box-shadow:0 24px 60px rgba(0,0,0,.3)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;font:13px/1.4 Arial,sans-serif!important}
+        #${PREFIX}-batch-overlay header{display:flex!important;align-items:center!important;gap:10px!important;padding:10px 14px!important;border-bottom:1px solid #e3e8de!important;background:#f4f7f1!important}
+        #${PREFIX}-batch-overlay header strong{flex:1!important;font-size:14px!important}
+        #${PREFIX}-batch-overlay .batch-toolbar{display:flex!important;gap:6px!important;padding:8px 14px!important;border-bottom:1px solid #eee!important;flex-wrap:wrap!important;align-items:center!important}
+        #${PREFIX}-batch-overlay .batch-toolbar button{font-size:11px!important;padding:5px 10px!important}
+        #${PREFIX}-batch-overlay .batch-toolbar button[data-active='true']{background:#1f2933!important;color:#fff!important;border-color:#1f2933!important}
+        #${PREFIX}-batch-table{flex:1!important;overflow:auto!important;padding:0!important}
+        #${PREFIX}-batch-table .batch-row{display:grid!important;grid-template-columns:1fr 1fr 60px 110px!important;gap:10px!important;padding:9px 14px!important;border-bottom:1px solid #f0f0f0!important;align-items:center!important;cursor:pointer!important}
+        #${PREFIX}-batch-table .batch-row[data-active='true']{background:#fffbe6!important;border-left:4px solid #faad14!important;padding-left:10px!important}
+        #${PREFIX}-batch-table .batch-row[data-decision='ok']{background:#f6ffed!important}
+        #${PREFIX}-batch-table .batch-row[data-decision='no']{background:#fff1f0!important;text-decoration:line-through!important;opacity:.65!important}
+        #${PREFIX}-batch-table .batch-row[data-decision='skip']{background:#fafafa!important;opacity:.55!important}
+        #${PREFIX}-batch-table .col-bv{font-weight:600!important;color:#1f2933!important}
+        #${PREFIX}-batch-table .col-prov{color:#395239!important}
+        #${PREFIX}-batch-table .col-conf{text-align:center!important;font-weight:700!important;border-radius:4px!important;padding:3px 0!important}
+        #${PREFIX}-batch-table .col-conf[data-tier='alta']{background:#d9f7be!important;color:#237804!important}
+        #${PREFIX}-batch-table .col-conf[data-tier='media']{background:#fff7e6!important;color:#ad6800!important}
+        #${PREFIX}-batch-table .col-conf[data-tier='baja']{background:#fff1f0!important;color:#a8071a!important}
+        #${PREFIX}-batch-table .col-acciones{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4px!important}
+        #${PREFIX}-batch-table .col-acciones button{font-size:11px!important;padding:4px 0!important;border-radius:4px!important;cursor:pointer!important;border:1px solid #d9d9d9!important;background:#fff!important}
+        #${PREFIX}-batch-table .col-acciones .btn-ok[data-on='true']{background:#52c41a!important;color:#fff!important;border-color:#52c41a!important}
+        #${PREFIX}-batch-table .col-acciones .btn-no[data-on='true']{background:#f5222d!important;color:#fff!important;border-color:#f5222d!important}
+        #${PREFIX}-batch-table .col-acciones .btn-skip[data-on='true']{background:#bfbfbf!important;color:#fff!important;border-color:#bfbfbf!important}
+        #${PREFIX}-batch-table .row-meta{grid-column:1/-1!important;font-size:11px!important;color:#666!important;padding-top:4px!important}
+        #${PREFIX}-batch-overlay footer{display:flex!important;gap:10px!important;align-items:center!important;padding:10px 14px!important;border-top:1px solid #e3e8de!important;background:#fafafa!important}
+        #${PREFIX}-batch-overlay footer #${PREFIX}-batch-progress{flex:1!important}
       </style>
       <header>
         <div>
@@ -3590,6 +3863,8 @@
               <button id="${PREFIX}-ai-suggest" class="secondary" style="grid-column:1/-1">IA sugerir</button>
               <button id="${PREFIX}-ai-review" class="secondary" style="grid-column:1/-1">IA revisar pendientes</button>
               <button id="${PREFIX}-ai-audit-cart" class="secondary" style="grid-column:1/-1">IA auditar carrito</button>
+              <button id="${PREFIX}-batch-generate" class="secondary" style="grid-column:1/-1;background:#fff7e6;border-color:#d48806">Generar matcheo masivo IA</button>
+              <button id="${PREFIX}-batch-review" class="secondary" style="grid-column:1/-1;background:#e6f7ff;border-color:#1890ff">Revisar lote IA pendiente</button>
             </div>
           </details>
         </section>
@@ -3620,6 +3895,28 @@
               <button type="button" class="secondary" data-role="cancel">Cancelar</button>
               <button type="button" data-role="accept">Aceptar</button>
             </div>
+          </div>
+        </div>
+        <div id="${PREFIX}-batch-overlay" data-open="false">
+          <div class="batch-card">
+            <header>
+              <strong>Revisar matcheos propuestos por IA</strong>
+              <span id="${PREFIX}-batch-counters" class="small"></span>
+              <button type="button" class="secondary" id="${PREFIX}-batch-close">X cerrar</button>
+            </header>
+            <div class="batch-toolbar">
+              <button type="button" class="secondary" data-batch-filter="alta">Solo conf >= 95% <span data-counter="alta">0</span></button>
+              <button type="button" class="secondary" data-batch-filter="media">Media 80-95% <span data-counter="media">0</span></button>
+              <button type="button" class="secondary" data-batch-filter="baja">Baja < 80% <span data-counter="baja">0</span></button>
+              <button type="button" class="secondary" data-batch-filter="todas">Todas <span data-counter="todas">0</span></button>
+              <span class="small">Atajos: -> OK | <- NO | Espacio Saltar | Enter siguiente</span>
+            </div>
+            <div id="${PREFIX}-batch-table"></div>
+            <footer>
+              <span class="small" id="${PREFIX}-batch-progress">0 de 0</span>
+              <button type="button" class="secondary" id="${PREFIX}-batch-cancel">Cancelar</button>
+              <button type="button" id="${PREFIX}-batch-confirm-all">Grabar aprobadas (0)</button>
+            </footer>
           </div>
         </div>
       </main>`;
@@ -3671,6 +3968,15 @@
     document.querySelector(`#${PREFIX}-ai-suggest`).addEventListener("click", suggestCurrentWithAi);
     document.querySelector(`#${PREFIX}-ai-review`).addEventListener("click", reviewPendingWithAi);
     document.querySelector(`#${PREFIX}-ai-audit-cart`).addEventListener("click", auditCartWithAi);
+    document.querySelector(`#${PREFIX}-batch-generate`).addEventListener("click", batchGenerateMatches);
+    document.querySelector(`#${PREFIX}-batch-review`).addEventListener("click", batchOpenReview);
+    document.querySelector(`#${PREFIX}-batch-close`).addEventListener("click", batchCloseOverlay);
+    document.querySelector(`#${PREFIX}-batch-cancel`).addEventListener("click", batchCloseOverlay);
+    document.querySelector(`#${PREFIX}-batch-confirm-all`).addEventListener("click", batchConfirmAll);
+    document.querySelectorAll(`#${PREFIX}-batch-overlay [data-batch-filter]`).forEach((btn) => {
+      btn.addEventListener("click", (event) => batchSetFilter(event.currentTarget.dataset.batchFilter));
+    });
+    document.addEventListener("keydown", batchKeyHandler);
     document.querySelector(`#${PREFIX}-clear`).addEventListener("click", clearAssistant);
     document.querySelector(`#${PREFIX}-dialog [data-role='accept']`).addEventListener("click", () => closePanelDialog(true));
     document.querySelector(`#${PREFIX}-dialog [data-role='cancel']`).addEventListener("click", () => closePanelDialog(false));

@@ -42,6 +42,7 @@ from provider_registry import (
     provider_slug,
 )
 from matcher_store import (
+    append_equivalence_journal as append_equivalence_journal_from_store,
     build_matcher_state as build_matcher_state_from_store,
     build_global_match_catalog as build_global_match_catalog_from_store,
     equivalence_detail_rows as equivalence_detail_rows_from_store,
@@ -68,6 +69,9 @@ EQUIVALENCES_DB_PATH = ROOT / "datos" / "equivalencias_proveedores.json"
 PEPINO_EQUIVALENCES_PATH = ROOT / "datos" / "equivalencias_pepino_sugeridas.json"
 LEARNED_PACK_SIZES_PATH = ROOT / "datos" / "pack_sizes_aprendidos.jsonl"
 SOMBRA_DECISIONES_PATH = ROOT / "datos" / "sombra_decisiones_pack_size.jsonl"
+SOMBRA_MATCHEO_DIR = ROOT / "datos"
+REJECTED_MATCHES_DIR = ROOT / "datos"
+BATCH_MATCH_LOCK = threading.RLock()
 CURRENT_PAYLOAD: dict | None = None
 CURRENT_SESSION: dict | None = None
 STATE_LOCK = threading.RLock()
@@ -1406,6 +1410,347 @@ def decide_purchase_units(
     return result
 
 
+def _sombra_matcheo_path(provider_id: str) -> Path:
+    key = (provider_id or "unknown").replace("/", "_").replace(" ", "_").lower()
+    return SOMBRA_MATCHEO_DIR / f"sombra_matcheo_{key}.jsonl"
+
+
+def _rejected_matches_path(provider_id: str) -> Path:
+    key = (provider_id or "unknown").replace("/", "_").replace(" ", "_").lower()
+    return REJECTED_MATCHES_DIR / f"rechazos_matcheo_{key}.jsonl"
+
+
+def _items_pendientes_para_proveedor(provider_id: str, items: list[dict]) -> list[dict]:
+    """Filtra items que NO tienen ya equivalencia confirmada para este proveedor."""
+    if not items:
+        return []
+    provider_norm = provider_key(provider_id)
+    confirmed_keys: set[str] = set()
+    try:
+        with EQUIVALENCES_LOCK:
+            db = load_equivalences_db()
+        for record in db.get("equivalencias", []) or []:
+            if not isinstance(record, dict):
+                continue
+            if provider_key(record.get("proveedor", "")) != provider_norm:
+                continue
+            if not record.get("usable_directo") or record.get("requiere_revision"):
+                continue
+            producto_bv = normalize_product_key(record.get("producto_buena_vida", ""))
+            sku_bv = normalize_text(str(record.get("codigo_buena_vida", "") or ""))
+            confirmed_keys.add(f"{sku_bv}|{producto_bv}")
+    except Exception as exc:
+        print(f"[batch] no pude cargar equivalencias confirmadas: {exc}")
+
+    pendientes = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        producto = item.get("producto") or item.get("producto_interno") or ""
+        sku = item.get("codigo") or item.get("sku_interno") or item.get("sku") or ""
+        if not producto:
+            continue
+        key = f"{normalize_text(str(sku))}|{normalize_product_key(str(producto))}"
+        if key in confirmed_keys:
+            continue
+        pendientes.append({
+            "producto": str(producto),
+            "codigo": str(sku),
+            "cantidad": str(item.get("cantidad") or item.get("cantidad_pedida") or ""),
+        })
+    return pendientes
+
+
+def batch_suggest_matches(
+    provider_id: str,
+    items: list[dict],
+    score_min_local: float = 0.30,
+    score_cutoff_skip_ia: float = 0.30,
+    use_ia: bool = True,
+) -> dict:
+    """Procesa lote items Buena Vida vs catalogo del proveedor.
+
+    Por cada item:
+      1. Pre-filtro local: catalog_candidates limit=5. Si top < score_cutoff_skip_ia, skip IA.
+      2. Llama IA con candidates -> obtiene match propuesto + confianza + motivo.
+      3. Persiste decision en sombra_matcheo_<provider>.jsonl (NO equivalencias_proveedores.json).
+
+    Devuelve stats agregados + ruta del jsonl sombra.
+    """
+    inicio = datetime.now(timezone.utc).isoformat()
+    sombra_path = _sombra_matcheo_path(provider_id)
+    pendientes = _items_pendientes_para_proveedor(provider_id, items)
+    stats = {
+        "total_items_input": len(items),
+        "total_ya_confirmados": len(items) - len(pendientes),
+        "total_a_procesar": len(pendientes),
+        "sin_candidatos_locales": 0,
+        "score_local_bajo_skip_ia": 0,
+        "ia_ok": 0,
+        "ia_falla": 0,
+        "conf_alta_95": 0,
+        "conf_media_80_95": 0,
+        "conf_baja_menos_80": 0,
+        "sin_match_ia": 0,
+        "errores": [],
+    }
+
+    with BATCH_MATCH_LOCK:
+        for idx, item in enumerate(pendientes):
+            try:
+                candidates = catalog_candidates(item["producto"], limit=5, provider_id=provider_id)
+                top_score = float(candidates[0].get("score_local", 0) or 0) if candidates else 0.0
+                requested = requested_quantity(item["cantidad"])
+                propuesta: dict | None = None
+                fuente = "skip"
+
+                if not candidates:
+                    stats["sin_candidatos_locales"] += 1
+                elif top_score < score_cutoff_skip_ia:
+                    stats["score_local_bajo_skip_ia"] += 1
+                elif use_ia:
+                    ia_input_item = {
+                        "producto": item["producto"],
+                        "codigo": item["codigo"],
+                        "cantidad": item["cantidad"],
+                    }
+                    ia_result = suggest_with_ai(ia_input_item, candidates)
+                    suggestion = ia_result.get("suggestion") if isinstance(ia_result, dict) else None
+                    if ia_result and ia_result.get("ok") and isinstance(suggestion, dict):
+                        stats["ia_ok"] += 1
+                        propuesta = {
+                            "sku": str(suggestion.get("sku") or ""),
+                            "product_id": str(suggestion.get("product_id") or ""),
+                            "nombre": str(suggestion.get("nombre") or ""),
+                            "confianza": float(suggestion.get("confianza") or 0),
+                            "motivo": str(suggestion.get("motivo") or "")[:300],
+                            "cantidad_revision": suggestion.get("cantidad_revision"),
+                            "ia_model": ia_result.get("model"),
+                        }
+                        fuente = "ia"
+                        c = propuesta["confianza"]
+                        if c >= 0.95:
+                            stats["conf_alta_95"] += 1
+                        elif c >= 0.80:
+                            stats["conf_media_80_95"] += 1
+                        else:
+                            stats["conf_baja_menos_80"] += 1
+                        if propuesta["nombre"].strip().lower() in {"sin_match", "ninguno", "none", ""}:
+                            stats["sin_match_ia"] += 1
+                    else:
+                        stats["ia_falla"] += 1
+                else:
+                    fuente = "skip_no_ia"
+
+                record = {
+                    "idx": idx,
+                    "ts": datetime.now(timezone.utc).isoformat(),
+                    "proveedor_id": provider_id,
+                    "item": item,
+                    "score_local_top": top_score,
+                    "candidatos_locales_top5": [
+                        {
+                            "sku": str(c.get("sku") or ""),
+                            "product_id": str(c.get("product_id") or ""),
+                            "nombre": str(c.get("nombre") or ""),
+                            "precio": c.get("precio"),
+                            "score_local": float(c.get("score_local", 0) or 0),
+                            "package_size": c.get("package_size") if isinstance(c.get("package_size"), dict) else None,
+                            "url": str(c.get("url") or ""),
+                        }
+                        for c in (candidates or [])[:5]
+                    ],
+                    "requested_parsed": requested,
+                    "propuesta": propuesta,
+                    "fuente": fuente,
+                    "estado_sombra": "pendiente_revision",
+                }
+                _append_jsonl(sombra_path, record)
+            except Exception as exc:
+                stats["errores"].append({"idx": idx, "item": item.get("producto"), "error": str(exc)})
+
+    fin = datetime.now(timezone.utc).isoformat()
+    return {
+        "ok": True,
+        "inicio": inicio,
+        "fin": fin,
+        "proveedor_id": provider_id,
+        "sombra_path": str(sombra_path.relative_to(ROOT)),
+        "stats": stats,
+    }
+
+
+def load_sombra_matcheo(provider_id: str) -> list[dict]:
+    """Lee el jsonl sombra completo y devuelve lista de propuestas pendientes."""
+    path = _sombra_matcheo_path(provider_id)
+    if not path.exists():
+        return []
+    rows = []
+    try:
+        with path.open("r", encoding="utf-8") as fp:
+            for line in fp:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+    except OSError:
+        return []
+    # Solo devuelvo las pendientes (no las ya resueltas en otra pasada)
+    return [r for r in rows if r.get("estado_sombra") == "pendiente_revision"]
+
+
+def confirm_batch_decisions(provider_id: str, decisiones: list[dict]) -> dict:
+    """Aplica decisiones del lote.
+
+    decisiones: [{idx, ok|no|skip, sombra_entry}]
+      - ok: graba como equivalencia confirmada en equivalencias_proveedores.json.
+      - no: registra en rechazos_matcheo_<provider>.jsonl (IA aprende lo que NO).
+      - skip: solo marca estado_sombra=postpuesto (queda para proxima revision).
+
+    Atomico bajo EQUIVALENCES_LOCK + BATCH_MATCH_LOCK.
+    """
+    provider = str(provider_id or "").strip().upper()
+    inicio = datetime.now(timezone.utc).isoformat()
+    aprobadas = 0
+    rechazadas = 0
+    saltadas = 0
+    errores: list[dict] = []
+    rejected_path = _rejected_matches_path(provider_id)
+
+    with BATCH_MATCH_LOCK, EQUIVALENCES_LOCK:
+        db = load_equivalences_db()
+        records_by_key = {
+            equivalence_record_key(
+                str(existing.get("proveedor", "")),
+                str(existing.get("codigo_buena_vida", "") or ""),
+                str(existing.get("producto_buena_vida", "")),
+            ): existing
+            for existing in db.get("equivalencias", [])
+            if isinstance(existing, dict)
+        }
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+        for d in decisiones:
+            if not isinstance(d, dict):
+                continue
+            accion = str(d.get("accion") or d.get("decision") or "").lower()
+            entry = d.get("sombra_entry") if isinstance(d.get("sombra_entry"), dict) else None
+            if not entry:
+                errores.append({"idx": d.get("idx"), "error": "Falta sombra_entry"})
+                continue
+            item = entry.get("item", {}) if isinstance(entry.get("item"), dict) else {}
+            propuesta = entry.get("propuesta") if isinstance(entry.get("propuesta"), dict) else None
+            producto_bv = str(item.get("producto") or "").strip()
+            codigo_bv = str(item.get("codigo") or "").strip()
+
+            if accion == "ok":
+                if not propuesta or not propuesta.get("nombre"):
+                    errores.append({"idx": d.get("idx"), "error": "OK sin propuesta valida"})
+                    continue
+                # Encontrar el candidato detallado para preservar url, precio, package_size
+                propuesta_sku = normalize_text(str(propuesta.get("sku") or ""))
+                propuesta_pid = normalize_text(str(propuesta.get("product_id") or ""))
+                propuesta_nombre_norm = normalize_text(str(propuesta.get("nombre") or ""))
+                full_candidate = None
+                for cand in entry.get("candidatos_locales_top5", []) or []:
+                    if not isinstance(cand, dict):
+                        continue
+                    if propuesta_sku and normalize_text(str(cand.get("sku") or "")) == propuesta_sku:
+                        full_candidate = cand
+                        break
+                    if propuesta_pid and normalize_text(str(cand.get("product_id") or "")) == propuesta_pid:
+                        full_candidate = cand
+                        break
+                    if propuesta_nombre_norm and normalize_text(str(cand.get("nombre") or "")) == propuesta_nombre_norm:
+                        full_candidate = cand
+                        break
+                if not full_candidate:
+                    full_candidate = {
+                        "sku": propuesta.get("sku"),
+                        "product_id": propuesta.get("product_id"),
+                        "nombre": propuesta.get("nombre"),
+                    }
+                record = {
+                    "proveedor": provider,
+                    "proveedor_key": provider_key(provider),
+                    "codigo_buena_vida": codigo_bv,
+                    "producto_buena_vida": producto_bv,
+                    "sku_proveedor": str(full_candidate.get("sku") or ""),
+                    "product_id_proveedor": str(full_candidate.get("product_id") or ""),
+                    "producto_proveedor": str(full_candidate.get("nombre") or ""),
+                    "descripcion_proveedor": "",
+                    "url_proveedor": str(full_candidate.get("url") or ""),
+                    "precio_referencia": full_candidate.get("precio", ""),
+                    "package_size": full_candidate.get("package_size") if isinstance(full_candidate.get("package_size"), dict) else None,
+                    "busqueda_usable": str(full_candidate.get("product_id") or full_candidate.get("sku") or full_candidate.get("nombre") or "").strip(),
+                    "estado": "confirmado",
+                    "confianza": float(propuesta.get("confianza") or 0),
+                    "requiere_revision": False,
+                    "usable_directo": True,
+                    "origen": "batch_ia_revisado",
+                    "ia_motivo": propuesta.get("motivo"),
+                    "actualizado_en": now,
+                }
+                key = equivalence_record_key(provider, codigo_bv, producto_bv)
+                records_by_key[key] = record
+                # Journal append (mismo formato que confirmacion individual)
+                try:
+                    append_equivalence_journal_from_store(ROOT, "save_confirmed_equivalence", {
+                        "proveedor": provider,
+                        "proveedor_key": provider_key(provider),
+                        "codigo_buena_vida": codigo_bv,
+                        "producto_buena_vida": producto_bv,
+                        "estado": "confirmado",
+                        "sku_proveedor": record["sku_proveedor"],
+                        "product_id_proveedor": record["product_id_proveedor"],
+                        "producto_proveedor": record["producto_proveedor"],
+                        "url_proveedor": record["url_proveedor"],
+                        "busqueda_usable": record["busqueda_usable"],
+                        "origen": "batch_ia_revisado",
+                    })
+                except Exception as journal_exc:
+                    print(f"[batch confirm] journal warning: {journal_exc}")
+                aprobadas += 1
+            elif accion == "no":
+                _append_jsonl(rejected_path, {
+                    "ts": now,
+                    "proveedor": provider,
+                    "producto_buena_vida": producto_bv,
+                    "codigo_buena_vida": codigo_bv,
+                    "candidato_rechazado": propuesta or {},
+                    "candidatos_alternativos": entry.get("candidatos_locales_top5", [])[:5],
+                    "motivo": "revisado_tati_rechazo",
+                })
+                rechazadas += 1
+            elif accion == "skip":
+                saltadas += 1
+            else:
+                errores.append({"idx": d.get("idx"), "error": f"Accion invalida: {accion}"})
+
+        if aprobadas > 0:
+            db["equivalencias"] = sorted(
+                records_by_key.values(),
+                key=lambda row: (provider_key(row.get("proveedor", "")), normalize_product_key(row.get("producto_buena_vida", ""))),
+            )
+            db["actualizado_en"] = now
+            write_json_atomic(EQUIVALENCES_DB_PATH, db)
+
+    fin = datetime.now(timezone.utc).isoformat()
+    return {
+        "ok": True,
+        "inicio": inicio,
+        "fin": fin,
+        "proveedor_id": provider_id,
+        "aprobadas": aprobadas,
+        "rechazadas": rechazadas,
+        "saltadas": saltadas,
+        "errores": errores,
+    }
+
+
 def purchase_plan_for_candidate(requested: dict, candidate: dict) -> dict | None:
     package = candidate.get("package_size") if isinstance(candidate.get("package_size"), dict) else None
     if not package:
@@ -1708,16 +2053,94 @@ def search_hint_from_names(product_name: str, provider_name: str) -> str:
 
 
 def suggest_match_from_catalog(item: dict, provider_id: str) -> dict | None:
+    """Bug chia 1kg x5u: si pedido 5kg y candidato pack 1kgx5u (=5kg total),
+    score tokens lo empata con "CHIA 5KG" suelta. Validar pack_size vs
+    cantidad pedida antes de aceptar el best candidate.
+
+    Estrategia:
+    - Traer top 5, no solo 1.
+    - Por cada uno, computar purchase_plan_for_candidate (cuanto cubre el pack).
+    - Penalizar score si el plan da excedente alto (sobra mas del 50% del pedido).
+    - Si top-1 y top-2 quedan cerca (delta < 0.08), marcar requiere_revision.
+    - Si NO se puede calcular plan pero pedido tiene unidad, marcar dudoso.
+    """
     product_name = str(item.get("producto_interno", "") or "")
     if not product_name or not provider_id:
         return None
-    candidates = catalog_candidates(product_name, limit=1, provider_id=provider_id)
+    candidates = catalog_candidates(product_name, limit=5, provider_id=provider_id)
     if not candidates:
         return None
-    best = candidates[0]
-    if float(best.get("score_local", 0) or 0) < 0.62:
+
+    requested = requested_quantity(str(item.get("cantidad", "") or ""))
+    has_request_unit = bool(requested and requested.get("unit"))
+
+    scored = []
+    for cand in candidates:
+        score = float(cand.get("score_local", 0) or 0)
+        if score < 0.62:
+            continue
+        plan = purchase_plan_for_candidate(requested, cand) if has_request_unit else None
+        penalty = 0.0
+        if plan:
+            excedente = float(plan.get("excedente", 0) or 0)
+            cubierta = float(plan.get("cantidad_cubierta", 0) or 0)
+            requested_value = max(cubierta - excedente, 1e-6)
+            ratio = excedente / requested_value
+            if ratio > 1.0:
+                penalty = 0.25
+            elif ratio > 0.5:
+                penalty = 0.15
+            elif ratio > 0.2:
+                penalty = 0.05
+        scored.append({
+            "candidate": cand,
+            "score_raw": score,
+            "score_adjusted": max(score - penalty, 0.0),
+            "plan": plan,
+            "penalty": penalty,
+        })
+
+    if not scored:
         return None
+
+    scored.sort(key=lambda x: x["score_adjusted"], reverse=True)
+    top = scored[0]
+    best = top["candidate"]
     match = match_from_catalog_candidate(item, best, provider_id)
+
+    notas = []
+    forzar_revision = False
+
+    if top["plan"]:
+        excedente = float(top["plan"].get("excedente", 0) or 0)
+        cubierta = float(top["plan"].get("cantidad_cubierta", 0) or 0)
+        requested_value = max(cubierta - excedente, 1e-6)
+        ratio = excedente / requested_value
+        if ratio > 0.5:
+            notas.append(
+                f"Pack cubre {cubierta:g} pero pedido {requested_value:g} ({top['plan']['presentacion'].get('family','?')}). "
+                f"Sobra {excedente:g} ({ratio*100:.0f}% extra)."
+            )
+            forzar_revision = True
+    elif has_request_unit:
+        notas.append("No se pudo validar pack vs cantidad pedida.")
+        forzar_revision = True
+
+    if len(scored) > 1:
+        delta = top["score_adjusted"] - scored[1]["score_adjusted"]
+        if delta < 0.08:
+            notas.append(
+                f"Top-2 candidato cercano (delta {delta:.2f}): \"{scored[1]['candidate'].get('nombre','')[:50]}\"."
+            )
+            forzar_revision = True
+
+    if forzar_revision:
+        match["requiere_revision"] = True
+        if match.get("estado") == "sugerido_alto":
+            match["estado"] = "sugerido_medio"
+    if notas:
+        match["nota_pack_validation"] = " ".join(notas)
+
     save_suggested_equivalence(provider_id, item, match)
     return match
 
@@ -1936,6 +2359,12 @@ class AssistantHandler(BaseHTTPRequestHandler):
             return self.send_json(load_providers_config())
         if parsed.path == "/api/dashboard-session":
             return self.send_json(dashboard_snapshot())
+        if parsed.path == "/api/match/batch-sombra":
+            provider_q = (query.get("proveedor", [""])[0] or query.get("provider", [""])[0] or "").strip()
+            if not provider_q:
+                return self.send_json({"ok": False, "error": "Falta proveedor."}, status=400)
+            rows = load_sombra_matcheo(provider_q)
+            return self.send_json({"ok": True, "proveedor_id": provider_q, "total": len(rows), "propuestas": rows})
         if parsed.path == "/api/matcher/summary":
             matcher_state = load_matcher_state_from_store(ROOT)
             payload = matcher_summary_from_store(matcher_state)
@@ -2014,6 +2443,10 @@ class AssistantHandler(BaseHTTPRequestHandler):
             return self.decide_quantity()
         if parsed.path == "/api/preheat/run":
             return self.run_preheater()
+        if parsed.path == "/api/match/batch-suggest":
+            return self.batch_suggest()
+        if parsed.path == "/api/equivalences/confirm-batch":
+            return self.confirm_batch()
         if parsed.path == "/api/session/reset":
             return self.reset_dashboard_session()
         if parsed.path == "/api/session/activate":
@@ -2387,6 +2820,33 @@ class AssistantHandler(BaseHTTPRequestHandler):
         from precalentador import precalentar_todos
         try:
             result = precalentar_todos()
+            self.send_json(result)
+        except Exception as exc:
+            self.send_json({"ok": False, "error": str(exc)}, status=500)
+
+    def batch_suggest(self) -> None:
+        payload = self.read_json_body()
+        provider_id = str(payload.get("proveedor_id") or payload.get("provider") or "").strip()
+        items_raw = payload.get("items")
+        use_ia = bool(payload.get("use_ia", True))
+        if not provider_id or not isinstance(items_raw, list) or not items_raw:
+            self.send_json({"ok": False, "error": "Falta proveedor_id o items."}, status=400)
+            return
+        try:
+            result = batch_suggest_matches(provider_id, items_raw, use_ia=use_ia)
+            self.send_json(result)
+        except Exception as exc:
+            self.send_json({"ok": False, "error": str(exc)}, status=500)
+
+    def confirm_batch(self) -> None:
+        payload = self.read_json_body()
+        provider_id = str(payload.get("proveedor_id") or payload.get("provider") or "").strip()
+        decisiones = payload.get("decisiones")
+        if not provider_id or not isinstance(decisiones, list):
+            self.send_json({"ok": False, "error": "Falta proveedor_id o decisiones."}, status=400)
+            return
+        try:
+            result = confirm_batch_decisions(provider_id, decisiones)
             self.send_json(result)
         except Exception as exc:
             self.send_json({"ok": False, "error": str(exc)}, status=500)

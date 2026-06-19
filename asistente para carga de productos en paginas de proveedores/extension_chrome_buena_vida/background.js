@@ -206,6 +206,42 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message.type === "BV_BATCH_SUGGEST") {
+    apiFetch("/api/match/batch-suggest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        proveedor_id: message.proveedor_id || "",
+        items: message.items || [],
+        use_ia: message.use_ia !== false,
+      }),
+    })
+      .then(({ response, payload }) => sendResponse({ ok: response.ok && payload?.ok !== false, payload }))
+      .catch((error) => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+
+  if (message.type === "BV_BATCH_SOMBRA") {
+    apiFetch(`/api/match/batch-sombra?proveedor=${encodeURIComponent(message.proveedor_id || "")}`, { cache: "no-store" })
+      .then(({ response, payload }) => sendResponse({ ok: response.ok && payload?.ok !== false, payload }))
+      .catch((error) => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+
+  if (message.type === "BV_CONFIRM_BATCH") {
+    apiFetch("/api/equivalences/confirm-batch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        proveedor_id: message.proveedor_id || "",
+        decisiones: message.decisiones || [],
+      }),
+    })
+      .then(({ response, payload }) => sendResponse({ ok: response.ok && payload?.ok !== false, payload }))
+      .catch((error) => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+
   if (message.type === "BV_AI_AUDIT_CART") {
     apiFetch("/api/ai/audit-cart", {
       method: "POST",
