@@ -2012,6 +2012,8 @@ class AssistantHandler(BaseHTTPRequestHandler):
             return self.audit_cart()
         if parsed.path == "/api/match/decide-quantity":
             return self.decide_quantity()
+        if parsed.path == "/api/preheat/run":
+            return self.run_preheater()
         if parsed.path == "/api/session/reset":
             return self.reset_dashboard_session()
         if parsed.path == "/api/session/activate":
@@ -2380,6 +2382,14 @@ class AssistantHandler(BaseHTTPRequestHandler):
             return
         result = decide_purchase_units(item_producto, item_cantidad, candidate_nombre, stock_max)
         self.send_json({"ok": True, **result})
+
+    def run_preheater(self) -> None:
+        from precalentador import precalentar_todos
+        try:
+            result = precalentar_todos()
+            self.send_json(result)
+        except Exception as exc:
+            self.send_json({"ok": False, "error": str(exc)}, status=500)
 
     def read_json_body(self) -> dict:
         length = int(self.headers.get("Content-Length", "0"))
