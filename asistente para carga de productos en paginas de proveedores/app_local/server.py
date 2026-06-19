@@ -1703,7 +1703,11 @@ def load_sombra_matcheo(provider_id: str) -> list[dict]:
             estado = str(e.get("estado", "") or "").lower()
             if estado.startswith("confirmad") or estado == "equivalencia_confirmada":
                 continue
-            if not estado:
+            # Solo incluir sugerencias REALES (tienen producto_proveedor asignado).
+            # "pendiente" sin producto_proveedor = item sin match, no es sugerencia.
+            if estado not in ("sugerido_alto", "sugerido_medio"):
+                continue
+            if not e.get("producto_proveedor"):
                 continue
             codigo_bv = str(e.get("codigo_buena_vida", "") or "").strip()
             producto_bv = str(e.get("producto_buena_vida", "") or "").strip()
