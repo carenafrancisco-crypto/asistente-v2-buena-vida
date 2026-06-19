@@ -2836,14 +2836,16 @@
       return;
     }
 
-    // Elegir fuente
+    // Elegir fuente. Antes calcular cuantos ya estan confirmados para no asustar con costo inflado.
+    const skipMsgDux = duxItems.length ? `\n(El sistema saltea las que ya tengan equivalencia confirmada. Si tenes muchas confirmadas, lo real a procesar es menor.)` : "";
+
     let useSource = "dux";
     if (duxItems.length && pedidoItems.length) {
       const choice = await confirmPanel(
         "Elegir productos a matchear",
-        `Hay 2 opciones:\n\n1) Todos los productos Dux asignados a ${provider.name}: ${duxItems.length} productos. (RECOMENDADO - inversion unica)\n\n2) Solo los items del pedido actual: ${pedidoItems.length} items.\n\nAceptar = OPCION 1 (Dux completo). Cancelar = OPCION 2 (solo pedido).`,
-        `OPCION 1 (Dux ${duxItems.length})`,
-        `OPCION 2 (pedido ${pedidoItems.length})`
+        `OPCION 1: ${duxItems.length} productos Dux asignados a ${provider.name}. RECOMENDADO inversion unica.\nOPCION 2: ${pedidoItems.length} items del pedido cargado. Rapido para el pedido de hoy.${skipMsgDux}\n\nAceptar = OPCION 1. Cancelar = OPCION 2.`,
+        `OPCION 1 (${duxItems.length})`,
+        `OPCION 2 (${pedidoItems.length})`
       );
       useSource = choice ? "dux" : "pedido";
     } else if (!duxItems.length) {
@@ -2949,9 +2951,9 @@
             <div class="col-prov">${escapeHtml(candName)}<div class="row-meta">${escapeHtml(motivo).slice(0,140)}</div></div>
             <div class="col-conf" data-tier="${tier}">${(conf*100).toFixed(0)}%</div>
             <div class="col-acciones">
-              <button class="btn-ok" data-action="ok" data-on="${decision==='ok'?'true':'false'}">OK</button>
-              <button class="btn-no" data-action="no" data-on="${decision==='no'?'true':'false'}">NO</button>
-              <button class="btn-skip" data-action="skip" data-on="${decision==='skip'?'true':'false'}">Saltar</button>
+              <button class="btn-no" data-action="no" data-on="${decision==='no'?'true':'false'}" title="Flecha izquierda">NO</button>
+              <button class="btn-skip" data-action="skip" data-on="${decision==='skip'?'true':'false'}" title="Espacio">Saltar</button>
+              <button class="btn-ok" data-action="ok" data-on="${decision==='ok'?'true':'false'}" title="Flecha derecha">OK</button>
             </div>
           </div>`;
       }).join("");
@@ -3004,6 +3006,32 @@
     batchRender();
   }
 
+  function batchBulkAction(kind) {
+    if (kind === "approve-filter") {
+      // Aprueba TODAS las visibles del filtro actual, incluso las que estaban en NO/SKIP (sobreescribe).
+      const list = batchFilteredList();
+      const confirmar = window.confirm(`Aprobar TODAS las ${list.length} propuestas visibles del filtro "${batchState.filter}"? Esto va a sobrescribir cualquier decision previa en ese filtro.`);
+      if (!confirmar) return;
+      for (const p of list) batchState.decisiones.set(p.idx, "ok");
+      batchRender();
+      return;
+    }
+    if (kind === "approve-undecided") {
+      // Aprueba TODAS las del filtro actual que NO tienen decision todavia. Respeta OK/NO/SKIP previos.
+      const list = batchFilteredList();
+      const sinDecidir = list.filter((p) => !batchState.decisiones.has(p.idx));
+      if (!sinDecidir.length) {
+        notify("No hay propuestas sin decidir en este filtro.");
+        return;
+      }
+      const confirmar = window.confirm(`Aprobar ${sinDecidir.length} propuestas SIN DECIDIR del filtro "${batchState.filter}"? Las que ya marcaste NO/SKIP/OK no se tocan.`);
+      if (!confirmar) return;
+      for (const p of sinDecidir) batchState.decisiones.set(p.idx, "ok");
+      batchRender();
+      return;
+    }
+  }
+
   function batchKeyHandler(event) {
     const overlay = document.querySelector(`#${PREFIX}-batch-overlay`);
     if (!overlay || overlay.dataset.open !== "true") return;
@@ -3027,40 +3055,53 @@
   }
 
   async function batchConfirmAll() {
-    if (!provider?.id) return;
+    console.log("[BV batch] confirm clicked. provider:", provider?.id);
+    if (!provider?.id) {
+      alert("BV ERROR: provider.id vacio. No puedo grabar.");
+      return;
+    }
     const decisiones = [];
     for (const [propIdx, accion] of batchState.decisiones.entries()) {
       const entry = batchState.propuestas.find((p) => p.idx === propIdx);
       if (!entry) continue;
       decisiones.push({ idx: propIdx, accion, sombra_entry: entry });
     }
+    console.log("[BV batch] decisiones armadas:", decisiones.length);
     if (!decisiones.length) {
-      notify("No hay decisiones tomadas todavia.");
+      alert("BV: no hay decisiones tomadas todavia. Aprobas algo primero.");
       return;
     }
     const okCount = decisiones.filter((d) => d.accion === "ok").length;
-    const ok = await confirmPanel(
-      "Grabar aprobaciones",
-      `Vas a grabar ${okCount} equivalencias confirmadas + ${decisiones.length-okCount} rechazos/saltos. Esta operacion NO se puede deshacer facil.\n\nContinuar?`,
-      "Si, grabar",
-      "Cancelar"
+    const noCount = decisiones.filter((d) => d.accion === "no").length;
+    // Usar window.confirm nativo: aparece arriba de todo, no depende del overlay.
+    const goAhead = window.confirm(
+      `GRABAR APROBACIONES BUENA VIDA\n\nProveedor: ${provider.name || provider.id}\nA grabar:\n  - ${okCount} equivalencias confirmadas\n  - ${noCount} rechazos\n\nNo se puede deshacer facil. Continuar?`
     );
-    if (!ok) return;
+    if (!goAhead) { console.log("[BV batch] usuario cancelo"); return; }
+    notify(`Grabando ${okCount} equivalencias... espera el resultado.`);
     try {
+      console.log("[BV batch] enviando sendMessage BV_CONFIRM_BATCH...");
       const result = await chrome.runtime.sendMessage({
         type: "BV_CONFIRM_BATCH",
         proveedor_id: provider.id,
         decisiones,
       });
+      console.log("[BV batch] respuesta:", result);
       if (!result?.ok) {
-        notify(`Error confirm-batch: ${result?.error || result?.payload?.error || "sin respuesta"}`);
+        const errMsg = result?.error || result?.payload?.error || "sin respuesta";
+        alert(`BV ERROR confirm-batch: ${errMsg}\n\nMira la consola DevTools.`);
+        notify(`Error confirm-batch: ${errMsg}`);
         return;
       }
       const p = result.payload || {};
-      notify(`Hecho. Aprobadas: ${p.aprobadas||0} | Rechazadas: ${p.rechazadas||0} | Saltadas: ${p.saltadas||0}`);
+      const msg = `LISTO. Aprobadas: ${p.aprobadas||0} | Rechazadas: ${p.rechazadas||0} | Saltadas: ${p.saltadas||0}`;
+      alert(`BV: ${msg}`);
+      notify(msg);
       batchCloseOverlay();
-      await refreshAssistantHealth();
+      try { await refreshAssistantHealth(); } catch {}
     } catch (err) {
+      console.error("[BV batch] error:", err);
+      alert(`BV ERROR JS: ${err.message}\n\nMira consola DevTools.`);
       notify(`Error: ${err.message}`);
     }
   }
@@ -3820,6 +3861,7 @@
         #${PREFIX}-batch-overlay .batch-toolbar{display:flex!important;gap:6px!important;padding:8px 14px!important;border-bottom:1px solid #eee!important;flex-wrap:wrap!important;align-items:center!important}
         #${PREFIX}-batch-overlay .batch-toolbar button{font-size:11px!important;padding:5px 10px!important}
         #${PREFIX}-batch-overlay .batch-toolbar button[data-active='true']{background:#1f2933!important;color:#fff!important;border-color:#1f2933!important}
+        #${PREFIX}-batch-overlay .batch-shortcuts-help{padding:5px 14px!important;background:#f0f5ec!important;border-bottom:1px solid #e3e8de!important;font-size:11px!important;color:#555!important;text-align:center!important}
         #${PREFIX}-batch-table{flex:1!important;overflow:auto!important;padding:0!important}
         #${PREFIX}-batch-table .batch-row{display:grid!important;grid-template-columns:1fr 1fr 60px 110px!important;gap:10px!important;padding:9px 14px!important;border-bottom:1px solid #f0f0f0!important;align-items:center!important;cursor:pointer!important}
         #${PREFIX}-batch-table .batch-row[data-active='true']{background:#fffbe6!important;border-left:4px solid #faad14!important;padding-left:10px!important}
@@ -3941,12 +3983,15 @@
               <button type="button" class="secondary" id="${PREFIX}-batch-close">X cerrar</button>
             </header>
             <div class="batch-toolbar">
-              <button type="button" class="secondary" data-batch-filter="alta">Solo conf >= 95% <span data-counter="alta">0</span></button>
-              <button type="button" class="secondary" data-batch-filter="media">Media 80-95% <span data-counter="media">0</span></button>
-              <button type="button" class="secondary" data-batch-filter="baja">Baja < 80% <span data-counter="baja">0</span></button>
+              <button type="button" class="secondary" data-batch-filter="alta">>= 95% <span data-counter="alta">0</span></button>
+              <button type="button" class="secondary" data-batch-filter="media">80-95% <span data-counter="media">0</span></button>
+              <button type="button" class="secondary" data-batch-filter="baja">< 80% <span data-counter="baja">0</span></button>
               <button type="button" class="secondary" data-batch-filter="todas">Todas <span data-counter="todas">0</span></button>
-              <span class="small">Atajos: -> OK | <- NO | Espacio Saltar | Enter siguiente</span>
+              <span style="flex:1"></span>
+              <button type="button" class="secondary" data-bulk="approve-filter" style="background:#d9f7be;border-color:#52c41a">Aprobar TODAS visibles</button>
+              <button type="button" class="secondary" data-bulk="approve-undecided" style="background:#bae7ff;border-color:#1890ff">Aprobar las sin decidir</button>
             </div>
+            <div class="batch-shortcuts-help"><- NO | espacio Saltar | -> OK | flecha arriba/abajo o Enter para mover | Esc cierra</div>
             <div id="${PREFIX}-batch-table"></div>
             <footer>
               <span class="small" id="${PREFIX}-batch-progress">0 de 0</span>
@@ -4011,6 +4056,9 @@
     document.querySelector(`#${PREFIX}-batch-confirm-all`).addEventListener("click", batchConfirmAll);
     document.querySelectorAll(`#${PREFIX}-batch-overlay [data-batch-filter]`).forEach((btn) => {
       btn.addEventListener("click", (event) => batchSetFilter(event.currentTarget.dataset.batchFilter));
+    });
+    document.querySelectorAll(`#${PREFIX}-batch-overlay [data-bulk]`).forEach((btn) => {
+      btn.addEventListener("click", (event) => batchBulkAction(event.currentTarget.dataset.bulk));
     });
     document.addEventListener("keydown", batchKeyHandler);
     document.querySelector(`#${PREFIX}-clear`).addEventListener("click", clearAssistant);

@@ -1420,6 +1420,33 @@ def _rejected_matches_path(provider_id: str) -> Path:
     return REJECTED_MATCHES_DIR / f"rechazos_matcheo_{key}.jsonl"
 
 
+def _resolved_matches_path(provider_id: str) -> Path:
+    key = provider_key(provider_id) or "unknown"
+    return SOMBRA_MATCHEO_DIR / f"sombra_resueltos_{key}.jsonl"
+
+
+def _load_resolved_idx(provider_id: str) -> set[int]:
+    """idx de propuestas ya procesadas (OK/NO/SKIP grabado)."""
+    path = _resolved_matches_path(provider_id)
+    if not path.exists():
+        return set()
+    out: set[int] = set()
+    try:
+        with path.open("r", encoding="utf-8") as fp:
+            for line in fp:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                    out.add(int(rec.get("idx")))
+                except (json.JSONDecodeError, TypeError, ValueError):
+                    continue
+    except OSError:
+        pass
+    return out
+
+
 def _items_pendientes_para_proveedor(provider_id: str, items: list[dict]) -> list[dict]:
     """Filtra items que NO tienen ya equivalencia confirmada para este proveedor."""
     if not items:
@@ -1622,7 +1649,12 @@ def batch_suggest_matches(
 
 
 def load_sombra_matcheo(provider_id: str) -> list[dict]:
-    """Lee el jsonl sombra completo y devuelve lista de propuestas pendientes."""
+    """Lee el jsonl sombra y devuelve solo las propuestas NO resueltas todavia.
+
+    Filtra por estado_sombra=="pendiente_revision" Y por idx no presente en
+    sombra_resueltos_<provider>.jsonl. Asi las propuestas ya OK/NO/SKIP no
+    aparecen de nuevo en la tabla de revision.
+    """
     path = _sombra_matcheo_path(provider_id)
     if not path.exists():
         return []
@@ -1639,8 +1671,13 @@ def load_sombra_matcheo(provider_id: str) -> list[dict]:
                     continue
     except OSError:
         return []
-    # Solo devuelvo las pendientes (no las ya resueltas en otra pasada)
-    return [r for r in rows if r.get("estado_sombra") == "pendiente_revision"]
+    resolved = _load_resolved_idx(provider_id)
+    pendientes = [
+        r for r in rows
+        if r.get("estado_sombra") == "pendiente_revision"
+        and int(r.get("idx", -1)) not in resolved
+    ]
+    return pendientes
 
 
 def confirm_batch_decisions(provider_id: str, decisiones: list[dict]) -> dict:
@@ -1660,6 +1697,8 @@ def confirm_batch_decisions(provider_id: str, decisiones: list[dict]) -> dict:
     saltadas = 0
     errores: list[dict] = []
     rejected_path = _rejected_matches_path(provider_id)
+    resolved_path = _resolved_matches_path(provider_id)
+    resolved_to_append: list[dict] = []
 
     with BATCH_MATCH_LOCK, EQUIVALENCES_LOCK:
         db = load_equivalences_db()
@@ -1755,6 +1794,7 @@ def confirm_batch_decisions(provider_id: str, decisiones: list[dict]) -> dict:
                 except Exception as journal_exc:
                     print(f"[batch confirm] journal warning: {journal_exc}")
                 aprobadas += 1
+                resolved_to_append.append({"idx": d.get("idx"), "accion": "ok", "ts": now})
             elif accion == "no":
                 _append_jsonl(rejected_path, {
                     "ts": now,
@@ -1766,8 +1806,10 @@ def confirm_batch_decisions(provider_id: str, decisiones: list[dict]) -> dict:
                     "motivo": "revisado_tati_rechazo",
                 })
                 rechazadas += 1
+                resolved_to_append.append({"idx": d.get("idx"), "accion": "no", "ts": now})
             elif accion == "skip":
                 saltadas += 1
+                resolved_to_append.append({"idx": d.get("idx"), "accion": "skip", "ts": now})
             else:
                 errores.append({"idx": d.get("idx"), "error": f"Accion invalida: {accion}"})
 
@@ -1778,6 +1820,10 @@ def confirm_batch_decisions(provider_id: str, decisiones: list[dict]) -> dict:
             )
             db["actualizado_en"] = now
             write_json_atomic(EQUIVALENCES_DB_PATH, db)
+
+        # Persistir resueltos para que load_sombra_matcheo no los muestre de nuevo
+        for r in resolved_to_append:
+            _append_jsonl(resolved_path, r)
 
     fin = datetime.now(timezone.utc).isoformat()
     return {
