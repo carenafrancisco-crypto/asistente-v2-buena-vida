@@ -1461,6 +1461,47 @@ def _items_pendientes_para_proveedor(provider_id: str, items: list[dict]) -> lis
     return pendientes
 
 
+def buena_vida_products_for_provider(provider_id: str) -> list[dict]:
+    """Lista productos del catalogo Buena Vida (Dux) cuyo proveedor o proveedor_2
+    matchea el provider_id (normalizado).
+    """
+    if not provider_id:
+        return []
+    provider_norm = provider_key(provider_id)
+    # Mapear provider_id de la extension al nombre Dux. Probamos con el config.
+    providers_config = load_providers_config()
+    target_names: set[str] = set()
+    for p in providers_config.get("proveedores", []) or []:
+        if provider_key(p.get("id", "")) == provider_norm or provider_key(p.get("nombre", "")) == provider_norm:
+            for alias in [p.get("nombre"), p.get("id")] + (p.get("aliases") or []):
+                if alias:
+                    target_names.add(normalize_text(str(alias)))
+            break
+    # Tambien aceptar el provider_id como nombre directo
+    target_names.add(normalize_text(str(provider_id)))
+
+    if not CENTRAL_CATALOG_PATH.exists():
+        return []
+    try:
+        bv = json.loads(CENTRAL_CATALOG_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return []
+    out = []
+    for prod in bv.get("productos", []) or []:
+        if not isinstance(prod, dict):
+            continue
+        p1 = normalize_text(str(prod.get("proveedor") or ""))
+        p2 = normalize_text(str(prod.get("proveedor_2") or ""))
+        if p1 in target_names or p2 in target_names:
+            out.append({
+                "producto": str(prod.get("producto") or ""),
+                "codigo": str(prod.get("codigo") or ""),
+                "cantidad": "",
+                "proveedor_dux": prod.get("proveedor"),
+            })
+    return out
+
+
 def batch_suggest_matches(
     provider_id: str,
     items: list[dict],
@@ -2365,6 +2406,12 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 return self.send_json({"ok": False, "error": "Falta proveedor."}, status=400)
             rows = load_sombra_matcheo(provider_q)
             return self.send_json({"ok": True, "proveedor_id": provider_q, "total": len(rows), "propuestas": rows})
+        if parsed.path == "/api/dux/products-by-provider":
+            provider_q = (query.get("proveedor", [""])[0] or query.get("provider", [""])[0] or "").strip()
+            if not provider_q:
+                return self.send_json({"ok": False, "error": "Falta proveedor."}, status=400)
+            products = buena_vida_products_for_provider(provider_q)
+            return self.send_json({"ok": True, "proveedor_id": provider_q, "total": len(products), "productos": products})
         if parsed.path == "/api/matcher/summary":
             matcher_state = load_matcher_state_from_store(ROOT)
             payload = matcher_summary_from_store(matcher_state)

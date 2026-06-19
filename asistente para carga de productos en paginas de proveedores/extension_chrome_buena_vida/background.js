@@ -228,6 +228,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message.type === "BV_DUX_PRODUCTS_BY_PROVIDER") {
+    apiFetch(`/api/dux/products-by-provider?proveedor=${encodeURIComponent(message.proveedor_id || "")}`, { cache: "no-store" })
+      .then(({ response, payload }) => sendResponse({ ok: response.ok && payload?.ok !== false, payload }))
+      .catch((error) => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+
   if (message.type === "BV_CONFIRM_BATCH") {
     apiFetch("/api/equivalences/confirm-batch", {
       method: "POST",

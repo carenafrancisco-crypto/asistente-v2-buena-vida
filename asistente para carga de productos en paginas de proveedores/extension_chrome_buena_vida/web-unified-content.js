@@ -2818,19 +2818,55 @@
       notify("Falta proveedor activo.");
       return;
     }
-    const items = state.pedido.map((p) => ({ producto: p.producto, codigo: p.codigo || "", cantidad: p.cantidad || "" }));
-    if (!items.length) {
-      notify("Cargá un pedido primero para usar matcheo masivo.");
+    // Primero traer cuantos productos Dux estan asignados a este proveedor
+    let duxItems = [];
+    try {
+      const duxResult = await chrome.runtime.sendMessage({
+        type: "BV_DUX_PRODUCTS_BY_PROVIDER",
+        proveedor_id: provider.id,
+      });
+      if (duxResult?.ok) {
+        duxItems = duxResult.payload?.productos || [];
+      }
+    } catch {}
+    const pedidoItems = (state.pedido || []).map((p) => ({ producto: p.producto, codigo: p.codigo || "", cantidad: p.cantidad || "" }));
+
+    if (!duxItems.length && !pedidoItems.length) {
+      notify("No hay productos Dux asignados a este proveedor ni pedido cargado.");
       return;
     }
-    const ok = await confirmPanel(
-      "Generar matcheo masivo",
-      `Se van a procesar ${items.length} items contra el catalogo de ${provider.name}. La IA propone candidatos, vos los revisas en una tabla. NO graba equivalencias hasta que aprobes el lote.\n\nCosto IA estimado: $0.05 - $0.30 USD.\n\nContinuar?`,
+
+    // Elegir fuente
+    let useSource = "dux";
+    if (duxItems.length && pedidoItems.length) {
+      const choice = await confirmPanel(
+        "Elegir productos a matchear",
+        `Hay 2 opciones:\n\n1) Todos los productos Dux asignados a ${provider.name}: ${duxItems.length} productos. (RECOMENDADO - inversion unica)\n\n2) Solo los items del pedido actual: ${pedidoItems.length} items.\n\nAceptar = OPCION 1 (Dux completo). Cancelar = OPCION 2 (solo pedido).`,
+        `OPCION 1 (Dux ${duxItems.length})`,
+        `OPCION 2 (pedido ${pedidoItems.length})`
+      );
+      useSource = choice ? "dux" : "pedido";
+    } else if (!duxItems.length) {
+      useSource = "pedido";
+    }
+
+    const items = useSource === "dux" ? duxItems : pedidoItems;
+    if (!items.length) {
+      notify("Sin items para procesar.");
+      return;
+    }
+
+    const costEstimateLow = (items.length * 0.0005).toFixed(2);
+    const costEstimateHigh = (items.length * 0.001).toFixed(2);
+
+    const goAhead = await confirmPanel(
+      "Confirmar matcheo masivo",
+      `Fuente: ${useSource === "dux" ? "Productos Dux asignados a " + provider.name : "Pedido actual"}\nItems: ${items.length}\nCosto IA estimado: $${costEstimateLow} - $${costEstimateHigh} USD\nTiempo: ~${Math.ceil(items.length / 4)} segundos a varios minutos\n\nNO graba equivalencias hasta que vos aprobes lote en la tabla de revision.\n\nContinuar?`,
       "Si, generar",
       "Cancelar"
     );
-    if (!ok) return;
-    notify(`Procesando ${items.length} items con IA... puede tardar varios minutos.`);
+    if (!goAhead) return;
+    notify(`Procesando ${items.length} items con IA... puede tardar.`);
     try {
       const result = await chrome.runtime.sendMessage({
         type: "BV_BATCH_SUGGEST",
@@ -2843,7 +2879,7 @@
         return;
       }
       const s = result.payload?.stats || {};
-      notify(`Lote listo. IA OK: ${s.ia_ok||0}. Conf alta: ${s.conf_alta_95||0} | media: ${s.conf_media_80_95||0} | baja: ${s.conf_baja_menos_80||0}. Apreta "Revisar lote IA pendiente".`);
+      notify(`Lote listo. Procesados: ${s.total_a_procesar||0}. IA OK: ${s.ia_ok||0}. Conf alta: ${s.conf_alta_95||0} | media: ${s.conf_media_80_95||0} | baja: ${s.conf_baja_menos_80||0}. Ya confirmados (skip): ${s.total_ya_confirmados||0}. Apreta "Revisar lote IA pendiente".`);
     } catch (err) {
       notify(`Error: ${err.message}`);
     }
