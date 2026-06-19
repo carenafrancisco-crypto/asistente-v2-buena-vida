@@ -1411,12 +1411,12 @@ def decide_purchase_units(
 
 
 def _sombra_matcheo_path(provider_id: str) -> Path:
-    key = (provider_id or "unknown").replace("/", "_").replace(" ", "_").lower()
+    key = provider_key(provider_id) or "unknown"
     return SOMBRA_MATCHEO_DIR / f"sombra_matcheo_{key}.jsonl"
 
 
 def _rejected_matches_path(provider_id: str) -> Path:
-    key = (provider_id or "unknown").replace("/", "_").replace(" ", "_").lower()
+    key = provider_key(provider_id) or "unknown"
     return REJECTED_MATCHES_DIR / f"rechazos_matcheo_{key}.jsonl"
 
 
