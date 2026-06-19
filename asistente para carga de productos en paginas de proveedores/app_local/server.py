@@ -1649,34 +1649,109 @@ def batch_suggest_matches(
 
 
 def load_sombra_matcheo(provider_id: str) -> list[dict]:
-    """Lee el jsonl sombra y devuelve solo las propuestas NO resueltas todavia.
+    """Lee propuestas pendientes de revision. Fuente doble:
+    1. sombra_matcheo_<provider>.jsonl (batch IA).
+    2. equivalencias_proveedores.json con estado != confirmado (sugerencias locales
+       que el script generó pero Tati no aprobó).
 
-    Filtra por estado_sombra=="pendiente_revision" Y por idx no presente en
-    sombra_resueltos_<provider>.jsonl. Asi las propuestas ya OK/NO/SKIP no
-    aparecen de nuevo en la tabla de revision.
+    Filtra: estado_sombra == "pendiente_revision" AND idx no resuelto.
+    Las del archivo de equivalencias se mapean a formato sombra con idx negativo
+    (-1, -2, ...) para no chocar con los del batch.
     """
-    path = _sombra_matcheo_path(provider_id)
-    if not path.exists():
-        return []
     rows = []
-    try:
-        with path.open("r", encoding="utf-8") as fp:
-            for line in fp:
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    rows.append(json.loads(line))
-                except json.JSONDecodeError:
-                    continue
-    except OSError:
-        return []
+    path = _sombra_matcheo_path(provider_id)
+    if path.exists():
+        try:
+            with path.open("r", encoding="utf-8") as fp:
+                for line in fp:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rows.append(json.loads(line))
+                    except json.JSONDecodeError:
+                        continue
+        except OSError:
+            pass
+
     resolved = _load_resolved_idx(provider_id)
     pendientes = [
         r for r in rows
         if r.get("estado_sombra") == "pendiente_revision"
         and int(r.get("idx", -1)) not in resolved
     ]
+
+    # Fuente 2: equivalencias_proveedores.json con estado sugerido_*
+    try:
+        provider_norm = provider_key(provider_id)
+        with EQUIVALENCES_LOCK:
+            db = load_equivalences_db()
+        equivalencias = db.get("equivalencias", []) or []
+        # Construir set de (codigo_bv, producto_bv) ya cubiertos por el batch sombra para no duplicar
+        cubiertos = set()
+        for r in pendientes:
+            item = r.get("item") or {}
+            cubiertos.add((str(item.get("codigo") or "").strip(), str(item.get("producto") or "").strip()))
+        # Tambien tomar las resueltas en batch para no re-mostrar
+        resolved_keys: set[tuple] = set()
+        next_neg_idx = -1
+        for e in equivalencias:
+            if not isinstance(e, dict):
+                continue
+            if provider_key(str(e.get("proveedor", ""))) != provider_norm:
+                continue
+            estado = str(e.get("estado", "") or "").lower()
+            if estado.startswith("confirmad") or estado == "equivalencia_confirmada":
+                continue
+            if not estado:
+                continue
+            codigo_bv = str(e.get("codigo_buena_vida", "") or "").strip()
+            producto_bv = str(e.get("producto_buena_vida", "") or "").strip()
+            if not producto_bv:
+                continue
+            if (codigo_bv, producto_bv) in cubiertos:
+                continue
+            # Mapear a formato sombra
+            propuesta_nombre = str(e.get("producto_proveedor", "") or "")
+            row = {
+                "idx": next_neg_idx,
+                "ts": e.get("actualizado_en"),
+                "proveedor_id": provider_id,
+                "item": {
+                    "producto": producto_bv,
+                    "codigo": codigo_bv,
+                    "cantidad": "",
+                },
+                "score_local_top": float(e.get("confianza", 0) or 0),
+                "candidatos_locales_top5": [{
+                    "sku": str(e.get("sku_proveedor") or ""),
+                    "product_id": str(e.get("product_id_proveedor") or ""),
+                    "nombre": propuesta_nombre,
+                    "precio": e.get("precio_referencia") or "",
+                    "score_local": float(e.get("confianza", 0) or 0),
+                    "package_size": e.get("package_size") if isinstance(e.get("package_size"), dict) else None,
+                    "url": str(e.get("url_proveedor") or ""),
+                }],
+                "requested_parsed": None,
+                "propuesta": {
+                    "sku": str(e.get("sku_proveedor") or ""),
+                    "product_id": str(e.get("product_id_proveedor") or ""),
+                    "nombre": propuesta_nombre,
+                    "confianza": float(e.get("confianza", 0) or 0),
+                    "motivo": f"Sugerencia local (origen={e.get('origen','?')}, estado={estado}). NO aprobada por Tati.",
+                    "cantidad_revision": 1,
+                    "ia_model": None,
+                },
+                "fuente": "local_sugerido",
+                "estado_sombra": "pendiente_revision",
+                "origen_equivalencia_existente": True,
+            }
+            pendientes.append(row)
+            cubiertos.add((codigo_bv, producto_bv))
+            next_neg_idx -= 1
+    except Exception as exc:
+        print(f"[load_sombra_matcheo] no pude leer equivalencias sugeridas: {exc}")
+
     return pendientes
 
 
@@ -2258,8 +2333,8 @@ def save_suggested_equivalence(provider_id: str, item: dict, match: dict) -> Non
         "busqueda_usable": str(match.get("busqueda_usable") or provider_product).strip(),
         "estado": estado,
         "confianza": float(match.get("confianza", 0) or 0),
-        "requiere_revision": bool(match.get("requiere_revision", estado != "sugerido_alto")),
-        "usable_directo": estado == "sugerido_alto" and not match.get("requiere_revision"),
+        "requiere_revision": True,
+        "usable_directo": False,
         "origen": match.get("origen", f"catalogo_{resolve_provider_key(provider)}_aprendido"),
         "actualizado_en": now,
     }
