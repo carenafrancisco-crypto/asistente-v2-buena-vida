@@ -1,8 +1,8 @@
 {
   "schema_version": "matcheador_productos.v1",
   "fuente_buena_vida": "dux_api",
-  "actualizado_en": "2026-06-11T22:17:45+00:00",
-  "productos_comparables": 361,
+  "actualizado_en": "2026-06-19T16:37:03+00:00",
+  "productos_comparables": 363,
   "proveedores_analizados": [
     {
       "proveedor_id": "pepino",
@@ -47,7 +47,7 @@
       "catalogo_productos": 921,
       "equivalencias_confirmadas": 35,
       "equivalencias_sugeridas": 9,
-      "equivalencias_pendientes": 460
+      "equivalencias_pendientes": 461
     },
     {
       "proveedor_id": "almacen_del_celiaco",
@@ -55,8 +55,8 @@
       "engine": "php_custom",
       "catalogo_productos": 1936,
       "equivalencias_confirmadas": 6,
-      "equivalencias_sugeridas": 140,
-      "equivalencias_pendientes": 895
+      "equivalencias_sugeridas": 73,
+      "equivalencias_pendientes": 962
     },
     {
       "proveedor_id": "nutrerfoods",
@@ -73,17 +73,17 @@
       "engine": "woocommerce_flatsome",
       "catalogo_productos": 239,
       "equivalencias_confirmadas": 69,
-      "equivalencias_sugeridas": 32,
-      "equivalencias_pendientes": 244
+      "equivalencias_sugeridas": 34,
+      "equivalencias_pendientes": 247
     },
     {
       "proveedor_id": "cv_natural",
       "proveedor": "CV NATURAL",
       "engine": "php_api_custom_angular",
       "catalogo_productos": 1121,
-      "equivalencias_confirmadas": 95,
-      "equivalencias_sugeridas": 40,
-      "equivalencias_pendientes": 511
+      "equivalencias_confirmadas": 98,
+      "equivalencias_sugeridas": 41,
+      "equivalencias_pendientes": 512
     }
   ],
   "comparaciones": [
@@ -186,7 +186,7 @@
       "mejor_opcion": {
         "proveedor": "QTV",
         "proveedor_key": "qtv",
-        "producto_proveedor": "Felices Las Vacas - Yogurt colchon de frutas sabor mango y maracuyÃ¡ (190gr)",
+        "producto_proveedor": "Felices Las Vacas - Yogurt colchon de frutas sabor mango y maracuyá (190gr)",
         "sku_proveedor": "",
         "product_id_proveedor": "11849",
         "url_proveedor": "https://distribuidoraqtv.com.ar/shop/felic084-felices-las-vacas-yogurt-colchon-de-frutas-sabor-mango-y-maracuya-190gr-11849?page=2&category=360&tags=8",
@@ -200,7 +200,7 @@
           "value": 0.19,
           "family": "peso",
           "multiplier": 1,
-          "title": "Felices Las Vacas - Yogurt colchon de frutas sabor mango y maracuyÃ¡ (190gr)"
+          "title": "Felices Las Vacas - Yogurt colchon de frutas sabor mango y maracuyá (190gr)"
         }
       },
       "segunda_opcion": {
@@ -228,7 +228,7 @@
         {
           "proveedor": "QTV",
           "proveedor_key": "qtv",
-          "producto_proveedor": "Felices Las Vacas - Yogurt colchon de frutas sabor mango y maracuyÃ¡ (190gr)",
+          "producto_proveedor": "Felices Las Vacas - Yogurt colchon de frutas sabor mango y maracuyá (190gr)",
           "sku_proveedor": "",
           "product_id_proveedor": "11849",
           "url_proveedor": "https://distribuidoraqtv.com.ar/shop/felic084-felices-las-vacas-yogurt-colchon-de-frutas-sabor-mango-y-maracuya-190gr-11849?page=2&category=360&tags=8",
@@ -242,7 +242,7 @@
             "value": 0.19,
             "family": "peso",
             "multiplier": 1,
-            "title": "Felices Las Vacas - Yogurt colchon de frutas sabor mango y maracuyÃ¡ (190gr)"
+            "title": "Felices Las Vacas - Yogurt colchon de frutas sabor mango y maracuyá (190gr)"
           }
         },
         {
@@ -366,7 +366,7 @@
       "mejor_opcion": {
         "proveedor": "BABKA",
         "proveedor_key": "babka",
-        "producto_proveedor": "Galletitas CHÃA y ARÃNDANOS x 200g INTEGRA",
+        "producto_proveedor": "Galletitas CHÍA y ARÁNDANOS x 200g INTEGRA",
         "sku_proveedor": "",
         "product_id_proveedor": "",
         "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/intg22087442-galletitas-chia-y-arandanos-x-200g-integra-2450?page=4&category=2",
@@ -380,7 +380,7 @@
           "value": 0.2,
           "family": "peso",
           "multiplier": 1,
-          "title": "Galletitas CHÃA y ARÃNDANOS x 200g INTEGRA"
+          "title": "Galletitas CHÍA y ARÁNDANOS x 200g INTEGRA"
         }
       },
       "segunda_opcion": {
@@ -408,7 +408,7 @@
         {
           "proveedor": "BABKA",
           "proveedor_key": "babka",
-          "producto_proveedor": "Galletitas CHÃA y ARÃNDANOS x 200g INTEGRA",
+          "producto_proveedor": "Galletitas CHÍA y ARÁNDANOS x 200g INTEGRA",
           "sku_proveedor": "",
           "product_id_proveedor": "",
           "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/intg22087442-galletitas-chia-y-arandanos-x-200g-integra-2450?page=4&category=2",
@@ -422,7 +422,7 @@
             "value": 0.2,
             "family": "peso",
             "multiplier": 1,
-            "title": "Galletitas CHÃA y ARÃNDANOS x 200g INTEGRA"
+            "title": "Galletitas CHÍA y ARÁNDANOS x 200g INTEGRA"
           }
         },
         {
@@ -456,7 +456,7 @@
       "mejor_opcion": {
         "proveedor": "BABKA",
         "proveedor_key": "babka",
-        "producto_proveedor": "Galletitas MANÃ y ALMENDRAS x 200g INTEGRA",
+        "producto_proveedor": "Galletitas MANÍ y ALMENDRAS x 200g INTEGRA",
         "sku_proveedor": "",
         "product_id_proveedor": "",
         "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/integ22087383-galletitas-mani-y-almendras-x-200g-integra-2451?page=4&category=2",
@@ -470,7 +470,7 @@
           "value": 0.2,
           "family": "peso",
           "multiplier": 1,
-          "title": "Galletitas MANÃ y ALMENDRAS x 200g INTEGRA"
+          "title": "Galletitas MANÍ y ALMENDRAS x 200g INTEGRA"
         }
       },
       "segunda_opcion": {
@@ -498,7 +498,7 @@
         {
           "proveedor": "BABKA",
           "proveedor_key": "babka",
-          "producto_proveedor": "Galletitas MANÃ y ALMENDRAS x 200g INTEGRA",
+          "producto_proveedor": "Galletitas MANÍ y ALMENDRAS x 200g INTEGRA",
           "sku_proveedor": "",
           "product_id_proveedor": "",
           "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/integ22087383-galletitas-mani-y-almendras-x-200g-integra-2451?page=4&category=2",
@@ -512,7 +512,7 @@
             "value": 0.2,
             "family": "peso",
             "multiplier": 1,
-            "title": "Galletitas MANÃ y ALMENDRAS x 200g INTEGRA"
+            "title": "Galletitas MANÍ y ALMENDRAS x 200g INTEGRA"
           }
         },
         {
@@ -816,7 +816,7 @@
       "mejor_opcion": {
         "proveedor": "QTV",
         "proveedor_key": "qtv",
-        "producto_proveedor": "Soyana - Tofu clÃ¡sico orgÃ¡nico (350 gr)",
+        "producto_proveedor": "Soyana - Tofu clásico orgánico (350 gr)",
         "sku_proveedor": "",
         "product_id_proveedor": "9090",
         "url_proveedor": "https://distribuidoraqtv.com.ar/shop/soyan002-soyana-tofu-clasico-organico-350-gr-9090?category=360",
@@ -830,7 +830,7 @@
           "value": 0.35,
           "family": "peso",
           "multiplier": 1,
-          "title": "Soyana - Tofu clÃ¡sico orgÃ¡nico (350 gr)"
+          "title": "Soyana - Tofu clásico orgánico (350 gr)"
         }
       },
       "segunda_opcion": {
@@ -858,7 +858,7 @@
         {
           "proveedor": "QTV",
           "proveedor_key": "qtv",
-          "producto_proveedor": "Soyana - Tofu clÃ¡sico orgÃ¡nico (350 gr)",
+          "producto_proveedor": "Soyana - Tofu clásico orgánico (350 gr)",
           "sku_proveedor": "",
           "product_id_proveedor": "9090",
           "url_proveedor": "https://distribuidoraqtv.com.ar/shop/soyan002-soyana-tofu-clasico-organico-350-gr-9090?category=360",
@@ -872,7 +872,7 @@
             "value": 0.35,
             "family": "peso",
             "multiplier": 1,
-            "title": "Soyana - Tofu clÃ¡sico orgÃ¡nico (350 gr)"
+            "title": "Soyana - Tofu clásico orgánico (350 gr)"
           }
         },
         {
@@ -906,7 +906,7 @@
       "mejor_opcion": {
         "proveedor": "BABKA",
         "proveedor_key": "babka",
-        "producto_proveedor": "Granola SIN TACC almendras, semillas y arÃ¡ndanos 250g INTEGRA",
+        "producto_proveedor": "Granola SIN TACC almendras, semillas y arándanos 250g INTEGRA",
         "sku_proveedor": "",
         "product_id_proveedor": "",
         "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/integ9480086-granola-sin-tacc-almendras-semillas-y-arandanos-250g-integra-2918?category=8",
@@ -920,7 +920,7 @@
           "value": 0.25,
           "family": "peso",
           "multiplier": 1,
-          "title": "Granola SIN TACC almendras, semillas y arÃ¡ndanos 250g INTEGRA"
+          "title": "Granola SIN TACC almendras, semillas y arándanos 250g INTEGRA"
         }
       },
       "segunda_opcion": {
@@ -948,7 +948,7 @@
         {
           "proveedor": "BABKA",
           "proveedor_key": "babka",
-          "producto_proveedor": "Granola SIN TACC almendras, semillas y arÃ¡ndanos 250g INTEGRA",
+          "producto_proveedor": "Granola SIN TACC almendras, semillas y arándanos 250g INTEGRA",
           "sku_proveedor": "",
           "product_id_proveedor": "",
           "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/integ9480086-granola-sin-tacc-almendras-semillas-y-arandanos-250g-integra-2918?category=8",
@@ -962,7 +962,7 @@
             "value": 0.25,
             "family": "peso",
             "multiplier": 1,
-            "title": "Granola SIN TACC almendras, semillas y arÃ¡ndanos 250g INTEGRA"
+            "title": "Granola SIN TACC almendras, semillas y arándanos 250g INTEGRA"
           }
         },
         {
@@ -1376,7 +1376,7 @@
       "segunda_opcion": {
         "proveedor": "NUTRERFOODS",
         "proveedor_key": "nutrerfoods",
-        "producto_proveedor": "Barra de Chocolate con Pasta de ManÃ­ 41 gr 12 u - Ãntegra",
+        "producto_proveedor": "Barra de Chocolate con Pasta de Maní 41 gr 12 u - Íntegra",
         "sku_proveedor": "2122",
         "product_id_proveedor": "2344",
         "url_proveedor": "",
@@ -1390,7 +1390,7 @@
           "value": 0.041,
           "family": "peso",
           "multiplier": 1,
-          "title": "Barra de Chocolate con Pasta de ManÃ­ 41 gr 12 u - Ãntegra"
+          "title": "Barra de Chocolate con Pasta de Maní 41 gr 12 u - Íntegra"
         }
       },
       "diferencia_mejor_vs_segunda": 193275.8699,
@@ -1418,7 +1418,7 @@
         {
           "proveedor": "NUTRERFOODS",
           "proveedor_key": "nutrerfoods",
-          "producto_proveedor": "Barra de Chocolate con Pasta de ManÃ­ 41 gr 12 u - Ãntegra",
+          "producto_proveedor": "Barra de Chocolate con Pasta de Maní 41 gr 12 u - Íntegra",
           "sku_proveedor": "2122",
           "product_id_proveedor": "2344",
           "url_proveedor": "",
@@ -1432,7 +1432,7 @@
             "value": 0.041,
             "family": "peso",
             "multiplier": 1,
-            "title": "Barra de Chocolate con Pasta de ManÃ­ 41 gr 12 u - Ãntegra"
+            "title": "Barra de Chocolate con Pasta de Maní 41 gr 12 u - Íntegra"
           }
         }
       ]
@@ -3333,7 +3333,7 @@
       "mejor_opcion": {
         "proveedor": "NUTRERFOODS",
         "proveedor_key": "nutrerfoods",
-        "producto_proveedor": "Leche Vegetal de Almendra sin AzÃºcar 1 L - La SerenÃ­sima",
+        "producto_proveedor": "Leche Vegetal de Almendra sin Azúcar 1 L - La Serenísima",
         "sku_proveedor": "1615",
         "product_id_proveedor": "1756",
         "url_proveedor": "",
@@ -3347,7 +3347,7 @@
           "value": 1.0,
           "family": "volumen",
           "multiplier": 1,
-          "title": "Leche Vegetal de Almendra sin AzÃºcar 1 L - La SerenÃ­sima"
+          "title": "Leche Vegetal de Almendra sin Azúcar 1 L - La Serenísima"
         }
       },
       "segunda_opcion": null,
@@ -3356,7 +3356,7 @@
         {
           "proveedor": "NUTRERFOODS",
           "proveedor_key": "nutrerfoods",
-          "producto_proveedor": "Leche Vegetal de Almendra sin AzÃºcar 1 L - La SerenÃ­sima",
+          "producto_proveedor": "Leche Vegetal de Almendra sin Azúcar 1 L - La Serenísima",
           "sku_proveedor": "1615",
           "product_id_proveedor": "1756",
           "url_proveedor": "",
@@ -3370,7 +3370,7 @@
             "value": 1.0,
             "family": "volumen",
             "multiplier": 1,
-            "title": "Leche Vegetal de Almendra sin AzÃºcar 1 L - La SerenÃ­sima"
+            "title": "Leche Vegetal de Almendra sin Azúcar 1 L - La Serenísima"
           }
         }
       ]
@@ -3384,7 +3384,7 @@
       "mejor_opcion": {
         "proveedor": "NUTRERFOODS",
         "proveedor_key": "nutrerfoods",
-        "producto_proveedor": "Leche 100 vegetal de Coco sin Endulzar 1 L - La SerenÃ­sima",
+        "producto_proveedor": "Leche 100 vegetal de Coco sin Endulzar 1 L - La Serenísima",
         "sku_proveedor": "1616",
         "product_id_proveedor": "1757",
         "url_proveedor": "",
@@ -3398,7 +3398,7 @@
           "value": 1.0,
           "family": "volumen",
           "multiplier": 1,
-          "title": "Leche 100 vegetal de Coco sin Endulzar 1 L - La SerenÃ­sima"
+          "title": "Leche 100 vegetal de Coco sin Endulzar 1 L - La Serenísima"
         }
       },
       "segunda_opcion": null,
@@ -3407,7 +3407,7 @@
         {
           "proveedor": "NUTRERFOODS",
           "proveedor_key": "nutrerfoods",
-          "producto_proveedor": "Leche 100 vegetal de Coco sin Endulzar 1 L - La SerenÃ­sima",
+          "producto_proveedor": "Leche 100 vegetal de Coco sin Endulzar 1 L - La Serenísima",
           "sku_proveedor": "1616",
           "product_id_proveedor": "1757",
           "url_proveedor": "",
@@ -3421,7 +3421,7 @@
             "value": 1.0,
             "family": "volumen",
             "multiplier": 1,
-            "title": "Leche 100 vegetal de Coco sin Endulzar 1 L - La SerenÃ­sima"
+            "title": "Leche 100 vegetal de Coco sin Endulzar 1 L - La Serenísima"
           }
         }
       ]
@@ -7048,6 +7048,57 @@
       ]
     },
     {
+      "clave": "producto:blue patna fideos dedalitos 500g sin tacc",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "BLUE PATNA FIDEOS DEDALITOS 500G SIN TACC",
+      "familia": "peso",
+      "cantidad_opciones": 1,
+      "mejor_opcion": {
+        "proveedor": "CV NATURAL",
+        "proveedor_key": "cvnatural",
+        "producto_proveedor": "dedalitos de harina de arroz con huevo x 500 grs sin tac - blue patna",
+        "sku_proveedor": "1477",
+        "product_id_proveedor": "987",
+        "url_proveedor": "https://cvnatural.com/producto/987/dedalitos-de-harina-de-arroz-con-huevo-x-500-grs-sin-tac-blue-patna",
+        "precio_referencia": 4537.5,
+        "estado_match": "confirmado",
+        "confianza": 1.0,
+        "familia": "peso",
+        "tamano_base": 0.5,
+        "precio_por_base": 9075.0,
+        "presentacion": {
+          "value": 0.5,
+          "family": "peso",
+          "multiplier": 1,
+          "title": "dedalitos de harina de arroz con huevo x 500 grs sin tac - blue patna"
+        }
+      },
+      "segunda_opcion": null,
+      "diferencia_mejor_vs_segunda": 0,
+      "opciones": [
+        {
+          "proveedor": "CV NATURAL",
+          "proveedor_key": "cvnatural",
+          "producto_proveedor": "dedalitos de harina de arroz con huevo x 500 grs sin tac - blue patna",
+          "sku_proveedor": "1477",
+          "product_id_proveedor": "987",
+          "url_proveedor": "https://cvnatural.com/producto/987/dedalitos-de-harina-de-arroz-con-huevo-x-500-grs-sin-tac-blue-patna",
+          "precio_referencia": 4537.5,
+          "estado_match": "confirmado",
+          "confianza": 1.0,
+          "familia": "peso",
+          "tamano_base": 0.5,
+          "precio_por_base": 9075.0,
+          "presentacion": {
+            "value": 0.5,
+            "family": "peso",
+            "multiplier": 1,
+            "title": "dedalitos de harina de arroz con huevo x 500 grs sin tac - blue patna"
+          }
+        }
+      ]
+    },
+    {
       "clave": "codigo:565",
       "codigo_buena_vida": "565",
       "producto_buena_vida": "BLUE PATNA FIDEOS FETTUCCINI 500G SIN TACC",
@@ -9249,7 +9300,7 @@
       "mejor_opcion": {
         "proveedor": "BABKA",
         "proveedor_key": "babka",
-        "producto_proveedor": "Galletita de Algarroba y frutos del bosque sin azÃºcar x 200g LA ZARANDA",
+        "producto_proveedor": "Galletita de Algarroba y frutos del bosque sin azúcar x 200g LA ZARANDA",
         "sku_proveedor": "",
         "product_id_proveedor": "",
         "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/lazar5958659-galletita-de-algarroba-y-frutos-del-bosque-sin-azucar-x-200g-la-zaranda-3068?page=2&category=2",
@@ -9263,7 +9314,7 @@
           "value": 0.2,
           "family": "peso",
           "multiplier": 1,
-          "title": "Galletita de Algarroba y frutos del bosque sin azÃºcar x 200g LA ZARANDA"
+          "title": "Galletita de Algarroba y frutos del bosque sin azúcar x 200g LA ZARANDA"
         }
       },
       "segunda_opcion": null,
@@ -9272,7 +9323,7 @@
         {
           "proveedor": "BABKA",
           "proveedor_key": "babka",
-          "producto_proveedor": "Galletita de Algarroba y frutos del bosque sin azÃºcar x 200g LA ZARANDA",
+          "producto_proveedor": "Galletita de Algarroba y frutos del bosque sin azúcar x 200g LA ZARANDA",
           "sku_proveedor": "",
           "product_id_proveedor": "",
           "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/lazar5958659-galletita-de-algarroba-y-frutos-del-bosque-sin-azucar-x-200g-la-zaranda-3068?page=2&category=2",
@@ -9286,7 +9337,7 @@
             "value": 0.2,
             "family": "peso",
             "multiplier": 1,
-            "title": "Galletita de Algarroba y frutos del bosque sin azÃºcar x 200g LA ZARANDA"
+            "title": "Galletita de Algarroba y frutos del bosque sin azúcar x 200g LA ZARANDA"
           }
         }
       ]
@@ -9300,7 +9351,7 @@
       "mejor_opcion": {
         "proveedor": "BABKA",
         "proveedor_key": "babka",
-        "producto_proveedor": "GALLETITAS Jengibre y canela sin AzÃºcar x 200g LA ZARANDA",
+        "producto_proveedor": "GALLETITAS Jengibre y canela sin Azúcar x 200g LA ZARANDA",
         "sku_proveedor": "",
         "product_id_proveedor": "",
         "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/lazar5958690-galletitas-jengibre-y-canela-sin-azucar-x-200g-la-zaranda-3067?page=2&category=2",
@@ -9314,7 +9365,7 @@
           "value": 0.2,
           "family": "peso",
           "multiplier": 1,
-          "title": "GALLETITAS Jengibre y canela sin AzÃºcar x 200g LA ZARANDA"
+          "title": "GALLETITAS Jengibre y canela sin Azúcar x 200g LA ZARANDA"
         }
       },
       "segunda_opcion": null,
@@ -9323,7 +9374,7 @@
         {
           "proveedor": "BABKA",
           "proveedor_key": "babka",
-          "producto_proveedor": "GALLETITAS Jengibre y canela sin AzÃºcar x 200g LA ZARANDA",
+          "producto_proveedor": "GALLETITAS Jengibre y canela sin Azúcar x 200g LA ZARANDA",
           "sku_proveedor": "",
           "product_id_proveedor": "",
           "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/lazar5958690-galletitas-jengibre-y-canela-sin-azucar-x-200g-la-zaranda-3067?page=2&category=2",
@@ -9337,7 +9388,7 @@
             "value": 0.2,
             "family": "peso",
             "multiplier": 1,
-            "title": "GALLETITAS Jengibre y canela sin AzÃºcar x 200g LA ZARANDA"
+            "title": "GALLETITAS Jengibre y canela sin Azúcar x 200g LA ZARANDA"
           }
         }
       ]
@@ -9810,7 +9861,7 @@
       "mejor_opcion": {
         "proveedor": "BABKA",
         "proveedor_key": "babka",
-        "producto_proveedor": "Galletitas Integrales VEGANAS Avena Chia y LimÃ³n x 145gr BOCCONE",
+        "producto_proveedor": "Galletitas Integrales VEGANAS Avena Chia y Limón x 145gr BOCCONE",
         "sku_proveedor": "",
         "product_id_proveedor": "",
         "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/bocco316363-galletitas-integrales-veganas-avena-chia-y-limon-x-145gr-boccone-3188?category=2",
@@ -9824,7 +9875,7 @@
           "value": 0.145,
           "family": "peso",
           "multiplier": 1,
-          "title": "Galletitas Integrales VEGANAS Avena Chia y LimÃ³n x 145gr BOCCONE"
+          "title": "Galletitas Integrales VEGANAS Avena Chia y Limón x 145gr BOCCONE"
         }
       },
       "segunda_opcion": null,
@@ -9833,7 +9884,7 @@
         {
           "proveedor": "BABKA",
           "proveedor_key": "babka",
-          "producto_proveedor": "Galletitas Integrales VEGANAS Avena Chia y LimÃ³n x 145gr BOCCONE",
+          "producto_proveedor": "Galletitas Integrales VEGANAS Avena Chia y Limón x 145gr BOCCONE",
           "sku_proveedor": "",
           "product_id_proveedor": "",
           "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/bocco316363-galletitas-integrales-veganas-avena-chia-y-limon-x-145gr-boccone-3188?category=2",
@@ -9847,7 +9898,7 @@
             "value": 0.145,
             "family": "peso",
             "multiplier": 1,
-            "title": "Galletitas Integrales VEGANAS Avena Chia y LimÃ³n x 145gr BOCCONE"
+            "title": "Galletitas Integrales VEGANAS Avena Chia y Limón x 145gr BOCCONE"
           }
         }
       ]
@@ -9963,7 +10014,7 @@
       "mejor_opcion": {
         "proveedor": "BABKA",
         "proveedor_key": "babka",
-        "producto_proveedor": "Galletitas Integrales VEGANAS de Avena Cacao y ManÃ­ x 145gr BOCCONE",
+        "producto_proveedor": "Galletitas Integrales VEGANAS de Avena Cacao y Maní x 145gr BOCCONE",
         "sku_proveedor": "",
         "product_id_proveedor": "",
         "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/bocco316384-galletitas-integrales-veganas-de-avena-cacao-y-mani-x-145gr-boccone-3186?category=2",
@@ -9977,7 +10028,7 @@
           "value": 0.145,
           "family": "peso",
           "multiplier": 1,
-          "title": "Galletitas Integrales VEGANAS de Avena Cacao y ManÃ­ x 145gr BOCCONE"
+          "title": "Galletitas Integrales VEGANAS de Avena Cacao y Maní x 145gr BOCCONE"
         }
       },
       "segunda_opcion": null,
@@ -9986,7 +10037,7 @@
         {
           "proveedor": "BABKA",
           "proveedor_key": "babka",
-          "producto_proveedor": "Galletitas Integrales VEGANAS de Avena Cacao y ManÃ­ x 145gr BOCCONE",
+          "producto_proveedor": "Galletitas Integrales VEGANAS de Avena Cacao y Maní x 145gr BOCCONE",
           "sku_proveedor": "",
           "product_id_proveedor": "",
           "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/bocco316384-galletitas-integrales-veganas-de-avena-cacao-y-mani-x-145gr-boccone-3186?category=2",
@@ -10000,7 +10051,7 @@
             "value": 0.145,
             "family": "peso",
             "multiplier": 1,
-            "title": "Galletitas Integrales VEGANAS de Avena Cacao y ManÃ­ x 145gr BOCCONE"
+            "title": "Galletitas Integrales VEGANAS de Avena Cacao y Maní x 145gr BOCCONE"
           }
         }
       ]
@@ -11289,7 +11340,7 @@
       "mejor_opcion": {
         "proveedor": "BABKA",
         "proveedor_key": "babka",
-        "producto_proveedor": "TOSTADAS 100 % integrales y OrgÃ¡nicas x 200gr PADROS",
+        "producto_proveedor": "TOSTADAS 100 % integrales y Orgánicas x 200gr PADROS",
         "sku_proveedor": "",
         "product_id_proveedor": "",
         "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/padro4810119-tostadas-100-integrales-y-organicas-x-200gr-padros-3084?category=2",
@@ -11303,7 +11354,7 @@
           "value": 0.2,
           "family": "peso",
           "multiplier": 1,
-          "title": "TOSTADAS 100 % integrales y OrgÃ¡nicas x 200gr PADROS"
+          "title": "TOSTADAS 100 % integrales y Orgánicas x 200gr PADROS"
         }
       },
       "segunda_opcion": null,
@@ -11312,7 +11363,7 @@
         {
           "proveedor": "BABKA",
           "proveedor_key": "babka",
-          "producto_proveedor": "TOSTADAS 100 % integrales y OrgÃ¡nicas x 200gr PADROS",
+          "producto_proveedor": "TOSTADAS 100 % integrales y Orgánicas x 200gr PADROS",
           "sku_proveedor": "",
           "product_id_proveedor": "",
           "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/padro4810119-tostadas-100-integrales-y-organicas-x-200gr-padros-3084?category=2",
@@ -11326,7 +11377,7 @@
             "value": 0.2,
             "family": "peso",
             "multiplier": 1,
-            "title": "TOSTADAS 100 % integrales y OrgÃ¡nicas x 200gr PADROS"
+            "title": "TOSTADAS 100 % integrales y Orgánicas x 200gr PADROS"
           }
         }
       ]
@@ -11340,7 +11391,7 @@
       "mejor_opcion": {
         "proveedor": "BABKA",
         "proveedor_key": "babka",
-        "producto_proveedor": "Tostadas SIN SAL 100% integrales y orgÃ¡nicas x 200 gr PADROS",
+        "producto_proveedor": "Tostadas SIN SAL 100% integrales y orgánicas x 200 gr PADROS",
         "sku_proveedor": "",
         "product_id_proveedor": "",
         "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/padro4810135-tostadas-sin-sal-100-integrales-y-organicas-x-200-gr-padros-3083?category=2",
@@ -11354,7 +11405,7 @@
           "value": 0.2,
           "family": "peso",
           "multiplier": 1,
-          "title": "Tostadas SIN SAL 100% integrales y orgÃ¡nicas x 200 gr PADROS"
+          "title": "Tostadas SIN SAL 100% integrales y orgánicas x 200 gr PADROS"
         }
       },
       "segunda_opcion": null,
@@ -11363,7 +11414,7 @@
         {
           "proveedor": "BABKA",
           "proveedor_key": "babka",
-          "producto_proveedor": "Tostadas SIN SAL 100% integrales y orgÃ¡nicas x 200 gr PADROS",
+          "producto_proveedor": "Tostadas SIN SAL 100% integrales y orgánicas x 200 gr PADROS",
           "sku_proveedor": "",
           "product_id_proveedor": "",
           "url_proveedor": "https://www.babkadistribuidora.com.ar/shop/padro4810135-tostadas-sin-sal-100-integrales-y-organicas-x-200-gr-padros-3083?category=2",
@@ -11377,7 +11428,7 @@
             "value": 0.2,
             "family": "peso",
             "multiplier": 1,
-            "title": "Tostadas SIN SAL 100% integrales y orgÃ¡nicas x 200 gr PADROS"
+            "title": "Tostadas SIN SAL 100% integrales y orgánicas x 200 gr PADROS"
           }
         }
       ]
@@ -12760,6 +12811,57 @@
       ]
     },
     {
+      "clave": "producto:zelfa bandeja pepas de arandanos con inulina 180g",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "ZELFA BANDEJA PEPAS DE ARANDANOS CON INULINA 180G",
+      "familia": "peso",
+      "cantidad_opciones": 1,
+      "mejor_opcion": {
+        "proveedor": "CV NATURAL",
+        "proveedor_key": "cvnatural",
+        "producto_proveedor": "bandeja pepas de arandanos y chia - 180g - zelfa",
+        "sku_proveedor": "3052",
+        "product_id_proveedor": "277",
+        "url_proveedor": "https://www.cvnatural.com/producto/277/bandeja-pepas-de-arandanos-y-chia-180g-zelfa",
+        "precio_referencia": 2647.14,
+        "estado_match": "confirmado",
+        "confianza": 1.0,
+        "familia": "peso",
+        "tamano_base": 0.18,
+        "precio_por_base": 14706.3333,
+        "presentacion": {
+          "value": 0.18,
+          "family": "peso",
+          "multiplier": 1,
+          "title": "bandeja pepas de arandanos y chia - 180g - zelfa"
+        }
+      },
+      "segunda_opcion": null,
+      "diferencia_mejor_vs_segunda": 0,
+      "opciones": [
+        {
+          "proveedor": "CV NATURAL",
+          "proveedor_key": "cvnatural",
+          "producto_proveedor": "bandeja pepas de arandanos y chia - 180g - zelfa",
+          "sku_proveedor": "3052",
+          "product_id_proveedor": "277",
+          "url_proveedor": "https://www.cvnatural.com/producto/277/bandeja-pepas-de-arandanos-y-chia-180g-zelfa",
+          "precio_referencia": 2647.14,
+          "estado_match": "confirmado",
+          "confianza": 1.0,
+          "familia": "peso",
+          "tamano_base": 0.18,
+          "precio_por_base": 14706.3333,
+          "presentacion": {
+            "value": 0.18,
+            "family": "peso",
+            "multiplier": 1,
+            "title": "bandeja pepas de arandanos y chia - 180g - zelfa"
+          }
+        }
+      ]
+    },
+    {
       "clave": "codigo:468113",
       "codigo_buena_vida": "468113",
       "producto_buena_vida": "ZELFA BANDEJA PEPAS DE ARANDANOS Y CHIA 180G",
@@ -13227,7 +13329,7 @@
       "mejor_opcion": {
         "proveedor": "NUTRERFOODS",
         "proveedor_key": "nutrerfoods",
-        "producto_proveedor": "Dulce de Leche Zero Lactosa 250 gr - La SerenÃ­sima",
+        "producto_proveedor": "Dulce de Leche Zero Lactosa 250 gr - La Serenísima",
         "sku_proveedor": "1942",
         "product_id_proveedor": "2116",
         "url_proveedor": "",
@@ -13241,7 +13343,7 @@
           "value": 0.25,
           "family": "peso",
           "multiplier": 1,
-          "title": "Dulce de Leche Zero Lactosa 250 gr - La SerenÃ­sima"
+          "title": "Dulce de Leche Zero Lactosa 250 gr - La Serenísima"
         }
       },
       "segunda_opcion": null,
@@ -13250,7 +13352,7 @@
         {
           "proveedor": "NUTRERFOODS",
           "proveedor_key": "nutrerfoods",
-          "producto_proveedor": "Dulce de Leche Zero Lactosa 250 gr - La SerenÃ­sima",
+          "producto_proveedor": "Dulce de Leche Zero Lactosa 250 gr - La Serenísima",
           "sku_proveedor": "1942",
           "product_id_proveedor": "2116",
           "url_proveedor": "",
@@ -13264,7 +13366,7 @@
             "value": 0.25,
             "family": "peso",
             "multiplier": 1,
-            "title": "Dulce de Leche Zero Lactosa 250 gr - La SerenÃ­sima"
+            "title": "Dulce de Leche Zero Lactosa 250 gr - La Serenísima"
           }
         }
       ]
@@ -18990,7 +19092,7 @@
       "mejor_opcion": {
         "proveedor": "QTV",
         "proveedor_key": "qtv",
-        "producto_proveedor": "Felices Las Vacas - Bits manÃ­ y datiles (display de 12 unidades de 22gr c/u)",
+        "producto_proveedor": "Felices Las Vacas - Bits maní y datiles (display de 12 unidades de 22gr c/u)",
         "sku_proveedor": "",
         "product_id_proveedor": "14665",
         "url_proveedor": "https://distribuidoraqtv.com.ar/shop/felic089-felices-las-vacas-bits-mani-y-datiles-display-de-12-unidades-de-22gr-c-u-14717?category=281&tags=8",
@@ -19004,7 +19106,7 @@
           "value": 0.022,
           "family": "peso",
           "multiplier": 1,
-          "title": "Felices Las Vacas - Bits manÃ­ y datiles (display de 12 unidades de 22gr c/u)"
+          "title": "Felices Las Vacas - Bits maní y datiles (display de 12 unidades de 22gr c/u)"
         }
       },
       "segunda_opcion": null,
@@ -19013,7 +19115,7 @@
         {
           "proveedor": "QTV",
           "proveedor_key": "qtv",
-          "producto_proveedor": "Felices Las Vacas - Bits manÃ­ y datiles (display de 12 unidades de 22gr c/u)",
+          "producto_proveedor": "Felices Las Vacas - Bits maní y datiles (display de 12 unidades de 22gr c/u)",
           "sku_proveedor": "",
           "product_id_proveedor": "14665",
           "url_proveedor": "https://distribuidoraqtv.com.ar/shop/felic089-felices-las-vacas-bits-mani-y-datiles-display-de-12-unidades-de-22gr-c-u-14717?category=281&tags=8",
@@ -19027,7 +19129,7 @@
             "value": 0.022,
             "family": "peso",
             "multiplier": 1,
-            "title": "Felices Las Vacas - Bits manÃ­ y datiles (display de 12 unidades de 22gr c/u)"
+            "title": "Felices Las Vacas - Bits maní y datiles (display de 12 unidades de 22gr c/u)"
           }
         }
       ]

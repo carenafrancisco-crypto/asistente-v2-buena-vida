@@ -1563,8 +1563,23 @@ def batch_suggest_matches(
         "errores": [],
     }
 
+    # Calcular max idx existente para no reusar idx entre runs
+    max_existing_idx = -1
+    if sombra_path.exists():
+        try:
+            with sombra_path.open("r", encoding="utf-8") as fp:
+                for line in fp:
+                    try:
+                        r = json.loads(line)
+                        max_existing_idx = max(max_existing_idx, int(r.get("idx", -1)))
+                    except Exception:
+                        pass
+        except OSError:
+            pass
+
     with BATCH_MATCH_LOCK:
-        for idx, item in enumerate(pendientes):
+        for idx_offset, item in enumerate(pendientes):
+            idx = max_existing_idx + 1 + idx_offset
             try:
                 candidates = catalog_candidates(item["producto"], limit=5, provider_id=provider_id)
                 top_score = float(candidates[0].get("score_local", 0) or 0) if candidates else 0.0
@@ -1673,6 +1688,24 @@ def load_sombra_matcheo(provider_id: str) -> list[dict]:
                         continue
         except OSError:
             pass
+
+    # Dedup por idx: si hubo dos runs con idx solapados, quedarse con la entrada de mayor confianza
+    if rows:
+        best_by_idx: dict[int, dict] = {}
+        for r in rows:
+            try:
+                idx_key = int(r.get("idx", -999999))
+            except (TypeError, ValueError):
+                idx_key = -999999
+            existing = best_by_idx.get(idx_key)
+            if existing is None:
+                best_by_idx[idx_key] = r
+            else:
+                existing_conf = float((existing.get("propuesta") or {}).get("confianza", 0) or 0)
+                new_conf = float((r.get("propuesta") or {}).get("confianza", 0) or 0)
+                if new_conf > existing_conf:
+                    best_by_idx[idx_key] = r
+        rows = list(best_by_idx.values())
 
     resolved = _load_resolved_idx(provider_id)
     pendientes = [
@@ -1888,7 +1921,6 @@ def confirm_batch_decisions(provider_id: str, decisiones: list[dict]) -> dict:
                 resolved_to_append.append({"idx": d.get("idx"), "accion": "no", "ts": now})
             elif accion == "skip":
                 saltadas += 1
-                resolved_to_append.append({"idx": d.get("idx"), "accion": "skip", "ts": now})
             else:
                 errores.append({"idx": d.get("idx"), "error": f"Accion invalida: {accion}"})
 

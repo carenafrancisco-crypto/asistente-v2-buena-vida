@@ -1901,6 +1901,26 @@
   }
 
   function createAlmacenDelCeliacoAdapter() {
+    async function readCartSnapshot() {
+      try {
+        const response = await fetch(`/carritoJson.php?action=show&_=${Date.now()}`, {
+          credentials: "include",
+          cache: "no-store",
+        });
+        if (!response.ok) {
+          return null;
+        }
+        const cart = await response.json();
+        const quantities = new Map();
+        Object.values(cart?.articulos || {}).forEach((article) => {
+          quantities.set(String(article?.codigo || ""), Number(article?.cantidad) || 0);
+        });
+        return { quantities };
+      } catch {
+        return null;
+      }
+    }
+
     return {
       buscarProducto(term) {
         location.href = `/index.php?bus=${encodeURIComponent(term)}`;
@@ -1910,12 +1930,25 @@
         return genericPrepareQuantity(raw);
       },
       async agregarAlCarrito(raw) {
+        const match = matchForItem(currentItem());
         const current = genericExtractCurrentProduct();
         const qty = quantityNumber(raw);
-        const code = current.sku || current.product_id || new URL(location.href).searchParams.get("cod") || "";
+        const code = match?.sku || match?.product_id || current.sku || current.product_id
+          || new URL(location.href).searchParams.get("cod") || "";
         if (!code || !qty) {
-          return createWooCommerceAdapter().agregarAlCarrito(raw);
+          return false;
         }
+
+        const before = await readCartSnapshot();
+        if (!before) {
+          return false;
+        }
+        const beforeQty = before.quantities.get(String(code)) || 0;
+        const requestedQty = Number(qty) || 0;
+        if (beforeQty >= requestedQty) {
+          return true;
+        }
+
         const form = new URLSearchParams();
         form.set("action", "ajax");
         form.set("cod", code);
@@ -1927,13 +1960,21 @@
             headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
             body: form.toString(),
           });
-          if (response.ok) {
-            return true;
+          if (!response.ok) {
+            return false;
+          }
+          for (let attempt = 0; attempt < 8; attempt += 1) {
+            await sleep(250);
+            const after = await readCartSnapshot();
+            const afterQty = after?.quantities.get(String(code)) || 0;
+            if (afterQty > beforeQty || afterQty >= requestedQty) {
+              return true;
+            }
           }
         } catch {
-          // fallback visual below
+          return false;
         }
-        return createWooCommerceAdapter().agregarAlCarrito(raw);
+        return false;
       },
       async extraerCatalogo() {
         const response = await fetch("/json/articulos.json", { credentials: "include" });
@@ -3294,7 +3335,10 @@
     try {
       const normalize = (u) => {
         const url = new URL(u, location.origin);
-        return `${url.protocol}//${url.hostname.replace(/^www\./, "")}${url.pathname}`.replace(/\/+$/, "");
+        const productQuery = provider.id === "almacen_del_celiaco" && url.searchParams.get("cod")
+          ? `?cod=${url.searchParams.get("cod")}`
+          : "";
+        return `${url.protocol}//${url.hostname.replace(/^www\./, "")}${url.pathname}${productQuery}`.replace(/\/+$/, "");
       };
       const a = normalize(left);
       const b = normalize(right);
@@ -3567,7 +3611,7 @@
     }
     summary.innerHTML = `
       <div class="pending-head">
-        <strong>Pendientes: ${pendientes.length}</strong>
+        <strong>No mapeados aun: ${pendientes.length}</strong>
         <span class="small">Cargados: ${cargados}/${state.pedido.length}</span>
       </div>
       ${pendientes.map(({ item, index, motivo }) => `
@@ -3593,7 +3637,7 @@
         if (node.dataset.action === "search") choosePendingAlternative(index);
       });
     });
-    notify(`Pendientes: ${pendientes.length}. Cargados: ${cargados}/${state.pedido.length}.`);
+    notify(`No mapeados aun: ${pendientes.length}. Cargados: ${cargados}/${state.pedido.length}.`);
   }
 
   async function exportLog() {
@@ -3791,7 +3835,7 @@
     const pending = pendingItems().length;
     progress.textContent = state.pedido.length ? `${Math.min(state.indice + 1, state.pedido.length)} / ${state.pedido.length}` : "Sin pedido";
     currentBox.innerHTML = current
-      ? `<strong>${escapeHtml(current.producto)}</strong><br><span>${escapeHtml(current.cantidad)}</span><br><small>${escapeHtml(current.estado)}</small><br><span class="small">Cargados: ${loaded} | Pendientes: ${pending}</span>`
+      ? `<strong>${escapeHtml(current.producto)}</strong><br><span>${escapeHtml(current.cantidad)}</span><br><small>${escapeHtml(current.estado)}</small><br><span class="small">Cargados: ${loaded} | No mapeados aun: ${pending}</span>`
       : "Pega un pedido para empezar.";
     renderPanelMode();
     renderHealthSummary();

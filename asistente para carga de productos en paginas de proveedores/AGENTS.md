@@ -130,3 +130,9 @@ User instructions always override this file.
 - For critical data: create a dated backup in _backup_<date>/ before touching anything. No backup = no execution.
 - If the user did not explicitly request touching critical data, do not touch it even if it seems necessary.
 - When in doubt whether a file is critical: ask before acting.
+
+# Dev reminders
+
+- Antes de cualquier trabajo, leer `ROADMAP.md` y despues `dev-reminders.json` si existe.
+- Cuando el usuario diga "lee las notas", "lee nota" o "mira las notas", leer inmediatamente `dev-reminders.json` completo y mostrar todas las notas sin preguntar.
+- `dev-reminders.json` es local del usuario y debe permanecer ignorado por Git.

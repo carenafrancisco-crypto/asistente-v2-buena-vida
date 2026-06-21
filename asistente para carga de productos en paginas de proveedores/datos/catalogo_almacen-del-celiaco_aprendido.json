@@ -1,9 +1,39 @@
 {
   "ok": true,
   "proveedor": "ALMACEN_DEL_CELIACO",
-  "cantidad": 1936,
-  "actualizado_en": "2026-05-01T13:07:37+00:00",
+  "cantidad": 2067,
+  "actualizado_en": "2026-06-19T17:32:44+00:00",
   "productos": [
+    {
+      "product_id": "32503",
+      "sku": "32503",
+      "nombre": "2X1 BARRITA ARROZ SABOR LIMON C/SEMI X12g FRANKS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32503",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22616",
+      "sku": "22616",
+      "nombre": "2x1 PACK TOSTADAS DULCES X 3U X 50g INTIPAN",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22616",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22617",
+      "sku": "22617",
+      "nombre": "2x1 PACK TOSTADAS SIN SAL X 3U X 50g INTIPAN",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22617",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
     {
       "product_id": "50510",
       "sku": "50510",
@@ -295,6 +325,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "01708",
+      "sku": "01708",
+      "nombre": "ALF CHOCO NEGRO RELL DDL S/AZU x60g DOÑA MAGDALENA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01708",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "01145",
       "sku": "01145",
       "nombre": "ALF DE ARROZ  LIMON BAÑ CHOCOLATE 24GR 4:8",
@@ -325,22 +365,22 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
-      "product_id": "01708",
-      "sku": "01708",
-      "nombre": "ALF DE DDL BAÑ.CH S/AZU X60g DOÑA MAGDALENA",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=01708",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
       "product_id": "01718",
       "sku": "01718",
       "nombre": "ALF. BAÑ CHOCO D.DE LECHE S/AZUCAR x50g CERRO AZUL",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=01718",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "01722",
+      "sku": "01722",
+      "nombre": "ALF. BAÑ MOUS.CHOCO S/AZUC VEGAN x50g CERRO AZUL",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01722",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -371,6 +411,26 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=01266",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "01307",
+      "sku": "01307",
+      "nombre": "ALF. CHOCO BLANCO RELLENO D.D.LECHE X75g DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01307",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "01234",
+      "sku": "01234",
+      "nombre": "ALF. CHOCO NEGRO RELL.DULCE DE LECHE X75g DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01234",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -411,6 +471,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=01222",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "01720",
+      "sku": "01720",
+      "nombre": "ALF.BAÑ MOUSSE LIMON S/AZU VEGAN x50g CERRO AZUL",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01720",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -545,6 +615,26 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "01201",
+      "sku": "01201",
+      "nombre": "ALFAJOR C/ DDL BAÑ CHOCO TRIPLE X 81G SMAMS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01201",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "01240",
+      "sku": "01240",
+      "nombre": "ALFAJOR CHOCOLATE X 50 G SANTA MARIA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01240",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "01381",
       "sku": "01381",
       "nombre": "ALFAJOR CON BAÑO DE GLACE BLANCO X 70g THEMBA",
@@ -665,6 +755,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "01249",
+      "sku": "01249",
+      "nombre": "ALFAJOR NEGRO RELLENO DULCE DE LECHE X60g 4:8",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01249",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "01210",
       "sku": "01210",
       "nombre": "ALFAJOR NEGRO S/AZUCAR X 50 GR CHOCOLEIT",
@@ -735,6 +835,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "01270",
+      "sku": "01270",
+      "nombre": "ALFAJOR RELL.PASTA DE MANI BAÑ.CHOCO x50g FRANKS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01270",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "01505",
       "sku": "01505",
       "nombre": "ALFAJOR RELLENO DE MOUSSE DE LIMON X 35g FRANKS",
@@ -781,6 +891,26 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=01400",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "25423",
+      "sku": "25423",
+      "nombre": "ALMENDRAS BAÑ.CHOCOLATE CON LECHE X125g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=25423",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "25425",
+      "sku": "25425",
+      "nombre": "ALMENDRAS BAÑADAS CHOCOLATE NEGRO X125g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=25425",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -885,6 +1015,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "32089",
+      "sku": "32089",
+      "nombre": "ANILLITOS CEREAL SABOR FRUTAL X 150g SMAMS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32089",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "32045",
       "sku": "32045",
       "nombre": "ANILLITOS CEREAL SABOR FRUTAL X 200 GR PURA VIDA",
@@ -931,6 +1071,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=24603",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "25421",
+      "sku": "25421",
+      "nombre": "ARANDANOS BAÑADOS C/CHOCOLATE X 125g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=25421",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -1055,6 +1205,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "63305",
+      "sku": "63305",
+      "nombre": "ARROZ INTEGRAL ORGANICO X 500G YIN YANG",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=63305",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "63300",
       "sku": "63300",
       "nombre": "ARROZ LARGO FINO X 500g LUCCHETTI",
@@ -1085,12 +1245,32 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "63239",
+      "sku": "63239",
+      "nombre": "ARVEJAS x 400g ALITAN",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=63239",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "63233",
       "sku": "63233",
       "nombre": "ARVEJAS X 400g LA MOROCHA",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=63233",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "58311",
+      "sku": "58311",
+      "nombre": "ATUN AL NATURAL 170g PUGLISI",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=58311",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -1121,6 +1301,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=11342",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "11343",
+      "sku": "11343",
+      "nombre": "AVENA INTEGRAL INSTANTANEA X 350g DICOMERE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=11343",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -1485,16 +1675,6 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
-      "product_id": "32503",
-      "sku": "32503",
-      "nombre": "BARRITA ARROZ SABOR LIMON C/SEMILLAS X12g FRANKS",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=32503",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
       "product_id": "31235",
       "sku": "31235",
       "nombre": "BARRITA CHOC.C/LECHEYCROCANTE S/AZUCAR X17G BENOT",
@@ -1567,7 +1747,7 @@
     {
       "product_id": "32129",
       "sku": "32129",
-      "nombre": "BARRITA DE FRUTOS SECOS,PERA,FRUTILLA X 45g BYZEN",
+      "nombre": "BARRITA DE FRUTILLA X 45g BYZEN",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=32129",
@@ -1611,6 +1791,46 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=32106",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "32143",
+      "sku": "32143",
+      "nombre": "BARRITA PROTEICA CHOCO MANI x 45g ENTRENUTS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32143",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "32145",
+      "sku": "32145",
+      "nombre": "BARRITA PROTEICA FRUTILLA x 45g ENTRENUTS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32145",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "32139",
+      "sku": "32139",
+      "nombre": "BARRITA PROTEICA LEMON PIE x 45g ENTRENUTS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32139",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "32141",
+      "sku": "32141",
+      "nombre": "BARRITA PROTEICA NARAN CHOC x 45g ENTRENUTS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32141",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -2105,6 +2325,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "30823",
+      "sku": "30823",
+      "nombre": "BOCADITO CHOC BIZCOCHUEL LIMON RELL.DDL x80g SMAMS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=30823",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "31260",
       "sku": "31260",
       "nombre": "BOCADITO DE CHOCO S/AZUCAR AGREG. X 10G CERRO AZUL",
@@ -2361,6 +2591,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=60702",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "02801",
+      "sku": "02801",
+      "nombre": "BOLSA SNACK OBLEA DULCE RELL BON O BON X800G ARCOR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=02801",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -2655,6 +2895,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "23187",
+      "sku": "23187",
+      "nombre": "BUDIN S/AZUC. AGREG. MARMOLADO X 200 GRS SMAMS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=23187",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "23108",
       "sku": "23108",
       "nombre": "BUDIN SABOR LIMON X 250 GRS SMAMS",
@@ -2795,6 +3045,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "55206",
+      "sku": "55206",
+      "nombre": "CACAO AMARGO X200G DICOMERE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=55206",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "55103",
       "sku": "55103",
       "nombre": "CACAO DESGRASADO X 200 G EL QUILLA",
@@ -2911,6 +3171,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=01149",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "01723",
+      "sku": "01723",
+      "nombre": "CAJA ALF BAÑ MOUS. CHOCO S/A VEGAN x12u CERRO AZUL",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01723",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -3045,6 +3315,26 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "01150",
+      "sku": "01150",
+      "nombre": "CAJA ALF.ARROZ BAÑ.CHOCO BLANCO x12u RELLC/DDL 4:8",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01150",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "01721",
+      "sku": "01721",
+      "nombre": "CAJA ALF.BAÑ MOUS.LIMON S/A VEGA x12u CERRO AZUL",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01721",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "01215",
       "sku": "01215",
       "nombre": "CAJA ALF.CHOCO MOUSSE CHOCO X12 U HAPPY FOOD",
@@ -3085,6 +3375,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "01271",
+      "sku": "01271",
+      "nombre": "CAJA ALF.PASTA DE MANI BAÑ.CHOCOLATE x 8u FRANKS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01271",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "01289",
       "sku": "01289",
       "nombre": "CAJA ALF.RELL. S/LIMON BAÑ.CHOCO X50G X12U ANGIOLA",
@@ -3121,6 +3421,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=01311",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "01241",
+      "sku": "01241",
+      "nombre": "CAJA ALFAJOR CHOCOLATE 6 unidades X50g SANTA MARIA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01241",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -3415,6 +3725,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "32101",
+      "sku": "32101",
+      "nombre": "CAJA BARRITAS CACAO Y COCO X 12 unid BYZEN",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32101",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "31213",
       "sku": "31213",
       "nombre": "CAJA BARRITAS CHOCOL C/ LECHE X 24 U  BENOT",
@@ -3425,9 +3745,19 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "32100",
+      "sku": "32100",
+      "nombre": "CAJA BARRITAS DE ARANDANOS X 12 unid BYZEN",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32100",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "32132",
       "sku": "32132",
-      "nombre": "CAJA BARRITAS SURTIDAS X 12 unid BYZEN",
+      "nombre": "CAJA BARRITAS DE FRUTILLA X 12 unid BYZEN",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=32132",
@@ -3581,6 +3911,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=32121",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "32120",
+      "sku": "32120",
+      "nombre": "CAJA CEREAL BAR FRUTILLA Y AMPAPOLA X16 U CROWIE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32120",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -3741,6 +4081,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=11452",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "30906",
+      "sku": "30906",
+      "nombre": "CAJA EDICION MUNDIAL LENTEJAS CHOCOLAT x15u LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=30906",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -3967,7 +4317,7 @@
     {
       "product_id": "04002",
       "sku": "04002",
-      "nombre": "CAJA GALLETA LIGHT S/A DE ARROZ verdeX 18 U CARILO",
+      "nombre": "CAJA GALLETA BALANCE DE ARROZ verde x 18u CARILO",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=04002",
@@ -4375,6 +4725,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "12089",
+      "sku": "12089",
+      "nombre": "CAJA REBOZADOR X 12U DELICEL",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=12089",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "12031",
       "sku": "12031",
       "nombre": "CAJA REBOZADOR X 450 GR X 25 U AGLU",
@@ -4605,12 +4965,72 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "04223",
+      "sku": "04223",
+      "nombre": "CAJA x 24u TOSTADA DE ARROZ C/SEMILLAS RISKY-DIT",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=04223",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "04122",
+      "sku": "04122",
+      "nombre": "CAJA x 24u TOSTADA DE ARROZ DULCES RISKY-DIT",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=04122",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "04003",
+      "sku": "04003",
+      "nombre": "CAJA x 24u TOSTADA DE ARROZ INTEGRAL RISKY DIT",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=04003",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "04305",
+      "sku": "04305",
+      "nombre": "CAJA x 24u TOSTADA DE ARROZ SIN SAL RISKY-DIT",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=04305",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "01102",
       "sku": "01102",
       "nombre": "CAJA X 30u CHOCOARROZ DE PISTACHO X28g GALLO",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=01102",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "02233",
+      "sku": "02233",
+      "nombre": "CAJA x 36u GALLE. DE CHOCOLATE C/CHIPS DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=02233",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "01235",
+      "sku": "01235",
+      "nombre": "CAJA X 6u ALF DULCE.D.LECHE BAÑ.CHOCO X75g DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01235",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -4635,6 +5055,46 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "32144",
+      "sku": "32144",
+      "nombre": "CAJA x10u BAR.PROTEI CHOCO MANI x45g ENTRENUTS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32144",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "32146",
+      "sku": "32146",
+      "nombre": "CAJA x10u BAR.PROTEI FRUTILLA x45g ENTRENUTS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32146",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "32142",
+      "sku": "32142",
+      "nombre": "CAJA x10u BAR.PROTEICA NARAN CHOC x45g ENTRENUTS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32142",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "32140",
+      "sku": "32140",
+      "nombre": "CAJA x10u BARR.PROTEICA LEMON PIE x45g ENTRENUTS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32140",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "01715",
       "sku": "01715",
       "nombre": "CAJA x12u ALF. BAÑ.CHOC VAINILLA S/AZ CERRO AZUL",
@@ -4655,12 +5115,12 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
-      "product_id": "01150",
-      "sku": "01150",
-      "nombre": "CAJA x12u ALF.ARROZ BAÑ.CHOCO BLANCO RELLC/DDL 4:8",
+      "product_id": "01709",
+      "sku": "01709",
+      "nombre": "CAJA X12u ALF. CHOCO NEGRO DDL S/AZ DOÑA MAGDALENA",
       "precio": "",
       "moneda": "ARS",
-      "url": "/index.php?cod=01150",
+      "url": "/index.php?cod=01709",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -4675,12 +5135,22 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
-      "product_id": "01709",
-      "sku": "01709",
-      "nombre": "CAJA X12u ALF.S/AZ DDL BAÑ.CH DOÑA MAGDALENA",
+      "product_id": "01309",
+      "sku": "01309",
+      "nombre": "CAJA X12u ALF.BLANCO RELLENO DULCE D.LECHE 4:8",
       "precio": "",
       "moneda": "ARS",
-      "url": "/index.php?cod=01709",
+      "url": "/index.php?cod=01309",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "01269",
+      "sku": "01269",
+      "nombre": "CAJA x12u ALF.NEGRO RELLENO DULCE DE LECHE 4:8",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01269",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -4935,6 +5405,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "30824",
+      "sku": "30824",
+      "nombre": "CAJA x18u BOCADITO CHOC BIZ.LIMON RELL.DDL SMAMS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=30824",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "04254",
       "sku": "04254",
       "nombre": "CAJA X18u GALLETA DE ARROZ C/SAL CUADRARA ARROZEN",
@@ -5035,6 +5515,116 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "04224",
+      "sku": "04224",
+      "nombre": "CAJA x24u TOST.DE ARROZ CLASICAS C/SAL RISKY-DIT",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=04224",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "23142",
+      "sku": "23142",
+      "nombre": "CAJA x36u BUDIN DE CHOCOLATE C/ CHIPS DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=23142",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "23143",
+      "sku": "23143",
+      "nombre": "CAJA x36u BUDIN DE VAINILLA C/ CHIPS DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=23143",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "02000",
+      "sku": "02000",
+      "nombre": "CAJA x36u GALLE. SURTIDAS PEPAS Y CON CHIPS DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=02000",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "02234",
+      "sku": "02234",
+      "nombre": "CAJA x36u GALLETITAS VAINILLA C/CHIPS DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=02234",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "23602",
+      "sku": "23602",
+      "nombre": "CAJA x36u PASTAFROLA DE BATATA DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=23602",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "23603",
+      "sku": "23603",
+      "nombre": "CAJA x36u PASTAFROLA DE MEMBRILLO DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=23603",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "02108",
+      "sku": "02108",
+      "nombre": "CAJA x36u PEPAS DE MEMBRILLO DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=02108",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "23400",
+      "sku": "23400",
+      "nombre": "CAJA x40u MUFFIN DE CHOCOLATE C/ CHIP DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=23400",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "23401",
+      "sku": "23401",
+      "nombre": "CAJA x40u MUFFIN DE VAINILLA C/ CHIPS DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=23401",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "01308",
+      "sku": "01308",
+      "nombre": "CAJA X6u ALF.D.D.LECHE BAÑ.CHOC BLANCO X75g DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=01308",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "24720",
       "sku": "24720",
       "nombre": "CAJA X6u BARRITA HELADA AGUILA AMERICANA ARCOR",
@@ -5061,6 +5651,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=24719",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "30909",
+      "sku": "30909",
+      "nombre": "CAJA x9u TOY C/VENTILADOR+LENTEJAS CHOCOLAT LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=30909",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -5325,6 +5925,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "20737",
+      "sku": "20737",
+      "nombre": "CAPADOCIA PAPPARDELLE LAM. ESP & KALE X 250 GR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=20737",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "20735",
       "sku": "20735",
       "nombre": "CAPADOCIA PAPPARDELLE LAMINADA HUEVO X 250 GR",
@@ -5341,16 +5951,6 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=20736",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
-      "product_id": "20737",
-      "sku": "20737",
-      "nombre": "CAPADOCIA PAPPPARDELLLE LAM. ESP & KALE X 250 GR",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=20737",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -5445,6 +6045,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "25420",
+      "sku": "25420",
+      "nombre": "CASCARITAS DE NARANJA BAÑADAS CHOCO X125g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=25420",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "32097",
       "sku": "32097",
       "nombre": "CASTAÑAS DE CAJU TOST FRUTAZO X 150 G YIN YANG",
@@ -5495,6 +6105,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "32119",
+      "sku": "32119",
+      "nombre": "CEREAL BAR FRUTILLA Y AMAPOLA X 35g CROWIE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=32119",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "02898",
       "sku": "02898",
       "nombre": "CEREAL BAR ORIGINAL C/QUI/GIR/MAN/SES X25GR CROWIE",
@@ -5521,16 +6141,6 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=58116",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
-      "product_id": "50135",
-      "sku": "50135",
-      "nombre": "CERVEZA BOTELLA 275ml PACK 6 unid MICHELOB ULTRA",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=50135",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -5915,6 +6525,26 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "31115",
+      "sku": "31115",
+      "nombre": "CHOCO RAMA BLANCO-CHOCO X 260g ESTACION LA FINCA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31115",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "31112",
+      "sku": "31112",
+      "nombre": "CHOCO SURTIDO C/FR.SECOS x250g ESTACION LA FINCA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31112",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "01111",
       "sku": "01111",
       "nombre": "CHOCOARROZ ALFAJOR DE ARROZ SAB. MARROC X22g GALLO",
@@ -5935,12 +6565,52 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "31205",
+      "sku": "31205",
+      "nombre": "CHOCOLATE 32% CACAO S/AZUCAR x16g CHOCOLATORY",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31205",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "31204",
+      "sku": "31204",
+      "nombre": "CHOCOLATE 51%CACAO S/AZUCAR x16g CHOCOLATORY",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31204",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "31106",
       "sku": "31106",
       "nombre": "CHOCOLATE 60% CACAO CON NARANJA X 100G AGUILA",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=31106",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "31116",
+      "sku": "31116",
+      "nombre": "CHOCOLATE AIREADO MIX X 50g TODDY GEORGALOS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31116",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "31533",
+      "sku": "31533",
+      "nombre": "CHOCOLATE AMARGO 70% CACAO x 100g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31533",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -5965,6 +6635,36 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "31513",
+      "sku": "31513",
+      "nombre": "CHOCOLATE AMARGO 85% CACAO x 100g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31513",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "31527",
+      "sku": "31527",
+      "nombre": "CHOCOLATE AMARGO 92% CACAO X 100g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31527",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "31536",
+      "sku": "31536",
+      "nombre": "CHOCOLATE BLANCO RELL.DDL TOKKE x 72g GEORGALOS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31536",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "31114",
       "sku": "31114",
       "nombre": "CHOCOLATE C/ALMEDRAS X 82 G CADBURY",
@@ -5981,6 +6681,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=31108",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "31528",
+      "sku": "31528",
+      "nombre": "CHOCOLATE CON LECHE CON PISTACHOS X90g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31528",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -6005,6 +6715,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "31514",
+      "sku": "31514",
+      "nombre": "CHOCOLATE TOKKE C/LECHE Y MANI 62g GEORGALOS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31514",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "31127",
       "sku": "31127",
       "nombre": "CHOCOLATE TRES SUEÑOS X 25 GR CADBURY",
@@ -6021,6 +6741,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=31109",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "31508",
+      "sku": "31508",
+      "nombre": "CHOCOLATIN BLANCO X 8g GEORGALOS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31508",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -6555,6 +7285,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "04294",
+      "sku": "04294",
+      "nombre": "CRACKEADAS DE ARROZ X 100 GR GALLO",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=04294",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "03320",
       "sku": "03320",
       "nombre": "CRACKERS CON 5 SEMILLAS X 150g ANGIOLA",
@@ -6571,6 +7311,36 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=03322",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "03334",
+      "sku": "03334",
+      "nombre": "CRACKERS CON SAL MARINA x 100g LENNYS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=03334",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "03335",
+      "sku": "03335",
+      "nombre": "CRACKERS CON SESAMO NEGRO x 100g LENNYS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=03335",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "04213",
+      "sku": "04213",
+      "nombre": "CRACKERS DE ARROZ 100g MOLINOS ALA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=04213",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -6595,6 +7365,26 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "03333",
+      "sku": "03333",
+      "nombre": "CRACKERS DE GARBANZO CAPRESE x100g VIA VITA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=03333",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "03332",
+      "sku": "03332",
+      "nombre": "CRACKERS DE GARBANZO TOMILLO-CURRY x100g VIA VITA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=03332",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "03309",
       "sku": "03309",
       "nombre": "CRACKERS DE PUERRO X 90g CRUDENCIO",
@@ -6611,6 +7401,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=03308",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "03336",
+      "sku": "03336",
+      "nombre": "CRACKERS MULTICEREAL x 100g LENNYS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=03336",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -6985,6 +7785,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "02302",
+      "sku": "02302",
+      "nombre": "DIGESTIVE GALLETITAS DULCES x 150g SCHÄR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=02302",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "20450",
       "sku": "20450",
       "nombre": "DISCOS EMPANADAS X 12 U 360G DIMAX",
@@ -7071,6 +7881,26 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=57501",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "56201",
+      "sku": "56201",
+      "nombre": "DULCE DE BATATA CON CHOCOLATE X 500g ARCOR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=56201",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "56200",
+      "sku": "56200",
+      "nombre": "DULCE DE BATATA X 500g ARCOR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=56200",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -7225,6 +8055,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "56718",
+      "sku": "56718",
+      "nombre": "DULCE ORGANICO DE CAYOTE X 210g DULCES DEL JARDIN",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=56718",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "56714",
       "sku": "56714",
       "nombre": "DULCE ORGANICO DE ZAPALLO X 210g DULCES DEL JARDIN",
@@ -7315,6 +8155,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "30905",
+      "sku": "30905",
+      "nombre": "EDICION MUNDIAL LENTEJAS CHOCOLATE X20g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=30905",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "21411",
       "sku": "21411",
       "nombre": "EMPANADA DE CARNE X 3 U CELIMARKET",
@@ -7341,6 +8191,26 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=21421",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "21407",
+      "sku": "21407",
+      "nombre": "EMPANADAS DE CARNE x3u MANGIAMO",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=21407",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "21408",
+      "sku": "21408",
+      "nombre": "EMPANADAS DE JAMON Y QUESO x 3u MANGIAMO",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=21408",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -7401,6 +8271,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=21400",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "53101",
+      "sku": "53101",
+      "nombre": "ERITRITOL x 200g DICOMERE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=53101",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -7497,7 +8377,7 @@
     {
       "product_id": "11726",
       "sku": "11726",
-      "nombre": "EXQUISITA POLVO P/ BROWNIES CHOCOLATE X 400 GR",
+      "nombre": "EXQUISITA POLVO P/ BROWNIES X 400 GR",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=11726",
@@ -9037,7 +9917,7 @@
     {
       "product_id": "04001",
       "sku": "04001",
-      "nombre": "GALLETA LIGHT S/A DE ARROZ verde X 150 GR CARILO",
+      "nombre": "GALLETA BALANCE DE ARROZ verde x 150g CARILO",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=04001",
@@ -9077,7 +9957,7 @@
     {
       "product_id": "04116",
       "sku": "04116",
-      "nombre": "GALLETAS ARROZ DULCE roja  X 150 GR CARILO",
+      "nombre": "GALLETAS ARROZ DULCE roja  x 150g CARILO",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=04116",
@@ -9097,7 +9977,7 @@
     {
       "product_id": "04007",
       "sku": "04007",
-      "nombre": "GALLETAS ARROZ INTEGRAL  X 150 GR CARILO",
+      "nombre": "GALLETAS ARROZ INTEGRAL  x 150g CARILO",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=04007",
@@ -9127,7 +10007,7 @@
     {
       "product_id": "04309",
       "sku": "04309",
-      "nombre": "GALLETAS ARROZ SIN SAL  X 150 GR CARILO",
+      "nombre": "GALLETAS ARROZ SIN SAL  x 150g CARILO",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=04309",
@@ -9137,7 +10017,7 @@
     {
       "product_id": "04203",
       "sku": "04203",
-      "nombre": "GALLETAS DE ARROZ CLASICA X 150g CARILO",
+      "nombre": "GALLETAS DE ARROZ CLASICA x 150g CARILO",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=04203",
@@ -9485,6 +10365,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "02700",
+      "sku": "02700",
+      "nombre": "GALLETITAS DE LIMON x 200g DENALE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=02700",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "02741",
       "sku": "02741",
       "nombre": "GALLETITAS DE LIMON X120GR FRANKS",
@@ -9651,6 +10541,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=03130",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "02209",
+      "sku": "02209",
+      "nombre": "GALLETITAS SABOR VAINILLA C/CHIPS X 130g ANGIOLA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=02209",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -10415,6 +11315,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "11353",
+      "sku": "11353",
+      "nombre": "HARINA DE ALGARROBA x 200g DICOMERE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=11353",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "11307",
       "sku": "11307",
       "nombre": "HARINA DE ALGARROBA X250G YIN YANG",
@@ -10605,6 +11515,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "11382",
+      "sku": "11382",
+      "nombre": "HARINA DE MANI x 450g NATURAL POP",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=11382",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "11373",
       "sku": "11373",
       "nombre": "HARINA DE QUINOA X 250 G STURLA",
@@ -10671,6 +11591,36 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=24301",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "24323",
+      "sku": "24323",
+      "nombre": "HELADO BITES BON O BON X18u ARCOR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=24323",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "24324",
+      "sku": "24324",
+      "nombre": "HELADO BITES COFLER BLOCK CHOCO C/MANI X18u ARCOR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=24324",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "24716",
+      "sku": "24716",
+      "nombre": "HELADO BITES COFLER DULCE DE LECHE X18u ARCOR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=24716",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -11455,6 +12405,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "10051",
+      "sku": "10051",
+      "nombre": "LAPIZ COLOR AZUL GLACE LISTO P/USAR X130g PASTELAR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=10051",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "10052",
       "sku": "10052",
       "nombre": "LAPIZ COLOR ROJO GLACE LISTO P/USAR X130g PASTELAR",
@@ -11655,6 +12615,26 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "30901",
+      "sku": "30901",
+      "nombre": "LENTEJAS DE CHOCOLATE C/LECHE X 190g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=30901",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "30907",
+      "sku": "30907",
+      "nombre": "LENTEJAS DE CHOCOLATE C/LECHE x1kg LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=30907",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "30903",
       "sku": "30903",
       "nombre": "LENTEJAS DE CHOCOLATE C/LECHE X20g LACASA",
@@ -11671,6 +12651,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=63230",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "63238",
+      "sku": "63238",
+      "nombre": "LENTEJON x 400g ALITAN",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=63238",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -11725,6 +12715,36 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "04225",
+      "sku": "04225",
+      "nombre": "LIBERA CAJA X 12u TOSTADA DE ARROZ CLASICA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=04225",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "04123",
+      "sku": "04123",
+      "nombre": "LIBERA CAJA x 12u TOSTADA DE ARROZ DULCES",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=04123",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "04306",
+      "sku": "04306",
+      "nombre": "LIBERA CAJA x 12u TOSTADA DE ARROZ SIN SAL",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=04306",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "04202",
       "sku": "04202",
       "nombre": "LIBERA TOSTADA DE ARROZ CLASICA X 140 GR",
@@ -11751,26 +12771,6 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=04303",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
-      "product_id": "04206",
-      "sku": "04206",
-      "nombre": "LIBERA TOSTADITA DE ARROZ CLASICA X 100 GR",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=04206",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
-      "product_id": "04304",
-      "sku": "04304",
-      "nombre": "LIBERA TOSTADITA DE ARROZ SIN SAL X 100 GR",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=04304",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -11815,6 +12815,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "43108",
+      "sku": "43108",
+      "nombre": "LOMO DE CERDO TIPO IBERICO X KILO 214",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=43108",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "58221",
       "sku": "58221",
       "nombre": "LUPINES EN SALMUERA X 160g MARVAVIC",
@@ -11831,6 +12841,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=57305",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "11709",
+      "sku": "11709",
+      "nombre": "MAIZ BLANCO MOLIDO PRESTO PRONTA AREPAS x1Kg ARCOR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=11709",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -13385,6 +14405,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "60602",
+      "sku": "60602",
+      "nombre": "MIX PARA HAMBURGUESAS  x 25g ALICANTE",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=60602",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "11400",
       "sku": "11400",
       "nombre": "MIX PREMIUM PREMEZCLA UNIVERSAL X 500g SCHAR",
@@ -13435,6 +14465,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "02023",
+      "sku": "02023",
+      "nombre": "MOROCHITAS GALLE.DULCES HOJALDRADAS x150g MADOVIC",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=02023",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "58220",
       "sku": "58220",
       "nombre": "MORRONES CON PIEL EN VINAGRE X 150g MARVAVIC",
@@ -13461,6 +14501,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=43222",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "43209",
+      "sku": "43209",
+      "nombre": "MORTADELA FETEADA X 200 GR MAGRET",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=43209",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -13907,30 +14957,10 @@
     {
       "product_id": "03045",
       "sku": "03045",
-      "nombre": "PACK TOSTADAS C/SEMILLAS VEGANAS X3U X50g INTIPAN",
+      "nombre": "PACK TOSTADAS C/SEMILL VEG X3U X50g INTIPAN",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=03045",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
-      "product_id": "22616",
-      "sku": "22616",
-      "nombre": "PACK TOSTADAS DULCES  X 3 unid  X 50g INTIPAN",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=22616",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
-      "product_id": "22617",
-      "sku": "22617",
-      "nombre": "PACK TOSTADAS SIN SAL X 3 unid  X 50g INTIPAN\r\nP",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=22617",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -14045,6 +15075,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "22040",
+      "sku": "22040",
+      "nombre": "PALITOS QUESO SALADOS X 200G SANTA MARIA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22040",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "05350",
       "sku": "05350",
       "nombre": "PALITOS SALADOS COPETIN X 75 G DIMAX",
@@ -14115,9 +15155,29 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "22018",
+      "sku": "22018",
+      "nombre": "PAN CHIPA ARABE X 4 UNIDADES (220g) CHIPSY",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22018",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22201",
+      "sku": "22201",
+      "nombre": "PAN CON SEMILLAS DE LINO Y QUINOA X 200G SCHÄR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22201",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "22224",
       "sku": "22224",
-      "nombre": "PAN CON SEMILLAS LINO Y SESAMO X 480 GR CERRO AZUL",
+      "nombre": "PAN CON SEMILLAS LINO Y SESAMO X480GR CERRO AZUL",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=22224",
@@ -14131,16 +15191,6 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=22340",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
-      "product_id": "22310",
-      "sku": "22310",
-      "nombre": "PAN DE HAMBURGUESA X 2 u (120g) SMAMS",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=22310",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -14265,6 +15315,26 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "22302",
+      "sku": "22302",
+      "nombre": "PAN HAMBURGUESA X UNIDAD x60g FRANKS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22302",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22270",
+      "sku": "22270",
+      "nombre": "PAN INTEGRAL C/CHIA, SESAMO Y LINO x 490g DIMAX",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22270",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "22006",
       "sku": "22006",
       "nombre": "PAN MINI PEVET (5 UNIDADES) X150G SCHAR",
@@ -14285,6 +15355,26 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "22223",
+      "sku": "22223",
+      "nombre": "PAN MOLDE CON SEMILLAS X 500 GR DESTACCADOS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22223",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22118",
+      "sku": "22118",
+      "nombre": "PAN MOLDE REBANADO x 245g DIMAX",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22118",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "22125",
       "sku": "22125",
       "nombre": "PAN MOLDE REBANADO X 500 GR FRANKS",
@@ -14301,36 +15391,6 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=22110",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
-      "product_id": "22126",
-      "sku": "22126",
-      "nombre": "PAN MOLDE X 200g SMAMS",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=22126",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
-      "product_id": "22111",
-      "sku": "22111",
-      "nombre": "PAN MOLDE X 450 GRS CERRO AZUL",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=22111",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
-      "product_id": "22010",
-      "sku": "22010",
-      "nombre": "PAN PARA LOMITO X 2 U PANMANA",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=22010",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -14407,10 +15467,20 @@
     {
       "product_id": "22198",
       "sku": "22198",
-      "nombre": "PAN REBAN C/TR.SARRACEN-SEMILLAS LINO X300g FRANKS",
+      "nombre": "PAN REBAN C/TR.SARRAC-SEM LINO X300g FRANKS",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=22198",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22117",
+      "sku": "22117",
+      "nombre": "PAN REBANADO x245g INTEGRAL CHIA,SESA,LINO DIMAX",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22117",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -14421,16 +15491,6 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=22082",
-      "imagen": "",
-      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
-    },
-    {
-      "product_id": "22112",
-      "sku": "22112",
-      "nombre": "PAN VEGANO DE MOLDE X 450 GR CERRO AZUL",
-      "precio": "",
-      "moneda": "ARS",
-      "url": "/index.php?cod=22112",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -14457,10 +15517,20 @@
     {
       "product_id": "21887",
       "sku": "21887",
-      "nombre": "PANCHIPA ( TOSTADO ARABE) CHIPSY",
+      "nombre": "PANCHIPA C/JAMON Y QUESO X1U CHIPSY",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=21887",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22017",
+      "sku": "22017",
+      "nombre": "PANCITO X 4 UNIDADES (200g) CHIPSY",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22017",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -14641,6 +15711,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=05107",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "25422",
+      "sku": "25422",
+      "nombre": "PASAS DE UVA BAÑADAS CHOCOLATE X150g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=25422",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -15195,6 +16275,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "25424",
+      "sku": "25424",
+      "nombre": "PISTACHOS BAÑADOS CHOCOLATE C/LECHE X100g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=25424",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "03065",
       "sku": "03065",
       "nombre": "PITA CHIPS CON SAL MARINA HORNEADAS X150g LENNYS",
@@ -15255,6 +16345,26 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "21545",
+      "sku": "21545",
+      "nombre": "PIZZA DE MOZZARELLA x 300g MANGIAMO",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=21545",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "21543",
+      "sku": "21543",
+      "nombre": "PIZZA DE MOZZARELLA Y JAMON x 300g MANGIAMO",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=21543",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "21554",
       "sku": "21554",
       "nombre": "PIZZA JAMON Y QUESO BASE H.ARROZ X300g NATURALRROZ",
@@ -15281,6 +16391,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=21552",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "21544",
+      "sku": "21544",
+      "nombre": "PIZZA MOZZARELLAY CEBOLLA x 300g MANGIAMO",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=21544",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -15615,6 +16735,26 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "11501",
+      "sku": "11501",
+      "nombre": "POLVO PARA PANCAKE DE CHOCOLATE x 240g MUUNO",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=11501",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "11500",
+      "sku": "11500",
+      "nombre": "POLVO PARA PANCAKE DE VAINILLA x 240g MUUNO",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=11500",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "11526",
       "sku": "11526",
       "nombre": "POLVO PARA ÑOQUIS DE PAPA X 500 GRS DELICEL",
@@ -15761,6 +16901,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=24529",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "25609",
+      "sku": "25609",
+      "nombre": "POSTRE DE MANI X 111 GR MANTECOL",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=25609",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -15981,6 +17131,26 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=22582",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22504",
+      "sku": "22504",
+      "nombre": "PRE PIZZA MASA DE ESPINACA x2u NATURALRROZ",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22504",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22501",
+      "sku": "22501",
+      "nombre": "PRE PIZZA MASA DE ZANAHORIA x2u NATURALRROZ",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22501",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -16745,12 +17915,72 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
-      "product_id": "22302",
-      "sku": "22302",
-      "nombre": "PROMO PAN HAMBURGUESA X UNIDAD X 55 GR FRANKS",
+      "product_id": "04206",
+      "sku": "04206",
+      "nombre": "PROMO LIBERA TOSTADITA DE ARROZ CLASICA X 100 GR",
       "precio": "",
       "moneda": "ARS",
-      "url": "/index.php?cod=22302",
+      "url": "/index.php?cod=04206",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "04304",
+      "sku": "04304",
+      "nombre": "PROMO LIBERA TOSTADITA DE ARROZ SIN SAL X 100 GR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=04304",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22310",
+      "sku": "22310",
+      "nombre": "PROMO PAN DE HAMBURGUESA X 2 u (120g) SMAMS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22310",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22126",
+      "sku": "22126",
+      "nombre": "PROMO PAN MOLDE X 200g SMAMS",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22126",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22111",
+      "sku": "22111",
+      "nombre": "PROMO PAN MOLDE X 450 GRS CERRO AZUL",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22111",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22010",
+      "sku": "22010",
+      "nombre": "PROMO PAN PARA LOMITO X 2 U PANMANA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22010",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "22112",
+      "sku": "22112",
+      "nombre": "PROMO PAN VEGANO DE MOLDE X 450 GR CERRO AZUL",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22112",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -17231,6 +18461,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=12003",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "91088",
+      "sku": "91088",
+      "nombre": "RECOVERY DRINK ANANA X 900g NUTREMAX",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=91088",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -17855,6 +19095,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "50135",
+      "sku": "50135",
+      "nombre": "SIX PACK CERVEZA BOTELLA 275ml  MICHELOB ULTRA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=50135",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "02001",
       "sku": "02001",
       "nombre": "SMAMS BIZCOCHITOS DULCES X 150 GR",
@@ -18315,6 +19565,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "54224",
+      "sku": "54224",
+      "nombre": "SOPA DE FIDEOS SAB.POLLO INST X64g BON WERT",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=54224",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "54210",
       "sku": "54210",
       "nombre": "SOPA DE FIDEOS SAB.VERDUR INST X64g BON WERT",
@@ -18511,6 +19771,26 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=31176",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "31310",
+      "sku": "31310",
+      "nombre": "TABLETA CHOC.BLANCO REL.DDL X50g ESTACION LA FINCA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31310",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "31308",
+      "sku": "31308",
+      "nombre": "TABLETA CHOCOLATE RELL DDL X 50g ESTACION LA FINCA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31308",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
@@ -18735,6 +20015,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "22015",
+      "sku": "22015",
+      "nombre": "TARTELETAS SALADAS X 90g THEMBA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=22015",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "52143",
       "sku": "52143",
       "nombre": "TE DE TILO X  20U TARAGÜI",
@@ -18797,7 +20087,7 @@
     {
       "product_id": "01480",
       "sku": "01480",
-      "nombre": "THEMBA CAJA ALFAJOR DE MAICENA X 12 U",
+      "nombre": "THEMBA CAJA MINI ALFAJOR DE MAICENA X 12 U",
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=01480",
@@ -19015,6 +20305,16 @@
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },
     {
+      "product_id": "31908",
+      "sku": "31908",
+      "nombre": "TOY C/VENTILADOR + LENTEJAS CHOCOLATE x20g LACASA",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=31908",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
       "product_id": "55201",
       "sku": "55201",
       "nombre": "TRINI CACAO SIN AZUCAR CON STEVIA X 100g",
@@ -19211,6 +20511,16 @@
       "precio": "",
       "moneda": "ARS",
       "url": "/index.php?cod=62302",
+      "imagen": "",
+      "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
+    },
+    {
+      "product_id": "02832",
+      "sku": "02832",
+      "nombre": "WAFERS (OBLEAS) DE CHOCOLATE x 125g SCHÄR",
+      "precio": "",
+      "moneda": "ARS",
+      "url": "/index.php?cod=02832",
       "imagen": "",
       "pagina_origen": "https://tienda.almacendelceliaco.com.ar/"
     },

@@ -1528,7 +1528,7 @@
       const skipped = auto.skipped?.length || 0;
       saveAuto(null);
       clearActivity();
-      notify(`Autocarga terminada. Cargados: ${added}. Pendientes: ${skipped}.`);
+      notify(`Autocarga terminada. Cargados: ${added}. No mapeados aun: ${skipped}.`);
       updateRiskyActionButtons();
       return;
     }
@@ -1946,7 +1946,7 @@
     summary.dataset.open = "true";
     summary.innerHTML = `
       <div class="pending-head">
-        <strong>Pendientes: ${pendientes.length}</strong>
+        <strong>No mapeados aun: ${pendientes.length}</strong>
         <span class="small">Cargados: ${cargados}/${state.pedido.length}</span>
       </div>
       ${pendientes
@@ -1989,7 +1989,7 @@
         if (node.dataset.action === "choose") chooseAnotherSuggestion(index);
       });
     });
-    notify(`Pendientes: ${pendientes.length}. Cargados: ${cargados}/${state.pedido.length}.`);
+    notify(`No mapeados aun: ${pendientes.length}. Cargados: ${cargados}/${state.pedido.length}.`);
   }
 
   function aiCandidateFromSuggestion(payload) {

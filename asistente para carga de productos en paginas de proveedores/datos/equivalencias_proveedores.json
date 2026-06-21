@@ -25,7 +25,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:27+00:00"
+      "actualizado_en": "2026-06-21T11:28:35+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -227,6 +227,31 @@
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
       "actualizado_en": "2026-06-19T16:31:27+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "123 LISTO! PREMEZCLA PARA PIZZA 500G",
+      "sku_proveedor": "11572",
+      "product_id_proveedor": "11572",
+      "producto_proveedor": "PREMEZCLA PARA PIZZA X 500g 123 LISTO",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=11572",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.5,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "PREMEZCLA PARA PIZZA X 500g 123 LISTO"
+      },
+      "busqueda_usable": "11572",
+      "estado": "sugerido_alto",
+      "confianza": 0.9,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-19T22:16:41+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -1072,12 +1097,13 @@
         "title": "AMADDA PAN RALLADO X 500 GR"
       },
       "busqueda_usable": "12095",
-      "estado": "sugerido_alto",
+      "estado": "confirmado",
       "confianza": 1.305,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T16:31:32+00:00"
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Sugerencia local (origen=catalogo_almacendelceliaco_aprendido, estado=sugerido_alto). NO aprobada por Tati.",
+      "actualizado_en": "2026-06-20T19:25:53+00:00"
     },
     {
       "proveedor": "ALMACEN DEL CELIACO",
@@ -2430,6 +2456,31 @@
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
       "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "ARROZEN GALLETAS CUADRADAS DE ARROZ CON SAL",
+      "sku_proveedor": "04291",
+      "product_id_proveedor": "04291",
+      "producto_proveedor": "GALLETAS ARROZ CON SAL CUADRADAS X 95g ARROZEN",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=04291",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.095,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "GALLETAS ARROZ CON SAL CUADRADAS X 95g ARROZEN"
+      },
+      "busqueda_usable": "04291",
+      "estado": "sugerido_medio",
+      "confianza": 0.87,
+      "requiere_revision": true,
+      "usable_directo": false,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-21T11:28:24+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "2211",
       "producto_buena_vida": "ARROZEN GALLETAS CUADRADAS DE ARROZ SIN SAL",
       "sku_proveedor": "04291",
@@ -2451,6 +2502,31 @@
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
       "actualizado_en": "2026-06-19T16:31:38+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "ARROZEN GALLETAS CUADRADAS DE ARROZ SIN SAL",
+      "sku_proveedor": "04291",
+      "product_id_proveedor": "04291",
+      "producto_proveedor": "GALLETAS ARROZ CON SAL CUADRADAS X 95g ARROZEN",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=04291",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.095,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "GALLETAS ARROZ CON SAL CUADRADAS X 95g ARROZEN"
+      },
+      "busqueda_usable": "04291",
+      "estado": "sugerido_medio",
+      "confianza": 0.87,
+      "requiere_revision": true,
+      "usable_directo": false,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-21T11:28:25+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -2501,6 +2577,31 @@
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
       "actualizado_en": "2026-06-19T16:31:38+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "ARROZEN GALLETAS REDONDAS DE ARROZ SIN SAL",
+      "sku_proveedor": "04292",
+      "product_id_proveedor": "04292",
+      "producto_proveedor": "GALLETAS ARROZ CON SAL REDONDAS X 100g ARROZEN",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=04292",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.1,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "GALLETAS ARROZ CON SAL REDONDAS X 100g ARROZEN"
+      },
+      "busqueda_usable": "04292",
+      "estado": "sugerido_medio",
+      "confianza": 0.87,
+      "requiere_revision": true,
+      "usable_directo": false,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-21T11:28:25+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -3898,7 +3999,61 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:17+00:00"
+      "actualizado_en": "2026-06-19T22:17:34+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "3874",
+      "producto_buena_vida": "BON WERT CALDO VERDURA 10U",
+      "sku_proveedor": "54103",
+      "product_id_proveedor": "54103",
+      "producto_proveedor": "CALDO DE VERDURA X 10 U BON WERT",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=54103",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 10,
+        "family": "unidad",
+        "multiplier": 10,
+        "title": "CALDO DE VERDURA X 10 U BON WERT",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "54103",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta de marca (Bon Wert), tipo de producto (caldo de verdura) y presentación (10 unidades).",
+      "actualizado_en": "2026-06-20T19:48:43+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "3875",
+      "producto_buena_vida": "BON WERT CALDO VERDURA SIN SAL 10U",
+      "sku_proveedor": "54105",
+      "product_id_proveedor": "54105",
+      "producto_proveedor": "CALDO DE VERDURA SIN SAL X 10 U BON WERT",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=54105",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 10,
+        "family": "unidad",
+        "multiplier": 10,
+        "title": "CALDO DE VERDURA SIN SAL X 10 U BON WERT",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "54105",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta de marca, tipo (caldo de verdura sin sal) y presentación (10 unidades).",
+      "actualizado_en": "2026-06-20T19:48:43+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -3924,7 +4079,34 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:18+00:00"
+      "actualizado_en": "2026-06-19T22:17:36+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "3872",
+      "producto_buena_vida": "BON WERT SOPA ESPINACA 5U",
+      "sku_proveedor": "54201",
+      "product_id_proveedor": "54201",
+      "producto_proveedor": "SOPA DE ESPINACA X 5 U BON WERT",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=54201",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 5,
+        "family": "unidad",
+        "multiplier": 5,
+        "title": "SOPA DE ESPINACA X 5 U BON WERT",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "54201",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta en marca (Bon Wert), tipo de producto (sopa de espinaca) y presentación (5 unidades).",
+      "actualizado_en": "2026-06-20T19:48:43+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -3970,7 +4152,33 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:16+00:00"
+      "actualizado_en": "2026-06-21T11:28:29+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "3877",
+      "producto_buena_vida": "BON WERT SOPA FIDEOS Y VERDURAS 64G",
+      "sku_proveedor": "54210",
+      "product_id_proveedor": "54210",
+      "producto_proveedor": "SOPA DE FIDEOS SAB.VERDUR INST X64g BON WERT",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=54210",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.064,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "SOPA DE FIDEOS SAB.VERDUR INST X64g BON WERT"
+      },
+      "busqueda_usable": "54210",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta de marca, tipo de producto (sopa de fideos con verduras) y peso (64g).",
+      "actualizado_en": "2026-06-20T19:48:43+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -3996,7 +4204,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:21+00:00"
+      "actualizado_en": "2026-06-21T11:28:31+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -4022,7 +4230,34 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:17+00:00"
+      "actualizado_en": "2026-06-19T22:17:35+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "3873",
+      "producto_buena_vida": "BON WERT SOPA ZAPALLO 5U",
+      "sku_proveedor": "54202",
+      "product_id_proveedor": "54202",
+      "producto_proveedor": "SOPA DE ZAPALLO X 5 U BON WERT",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=54202",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 5,
+        "family": "unidad",
+        "multiplier": 5,
+        "title": "SOPA DE ZAPALLO X 5 U BON WERT",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "54202",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta en producto (sopa de zapallo), marca (Bon Wert) y presentación (5 unidades).",
+      "actualizado_en": "2026-06-20T19:48:43+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -5311,10 +5546,10 @@
       "busqueda_usable": "11520",
       "estado": "sugerido_alto",
       "confianza": 0.864,
-      "requiere_revision": true,
-      "usable_directo": false,
+      "requiere_revision": false,
+      "usable_directo": true,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:23:10+00:00"
+      "actualizado_en": "2026-06-19T22:17:19+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -5835,7 +6070,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:25+00:00"
+      "actualizado_en": "2026-06-21T11:28:33+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -8770,6 +9005,31 @@
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
       "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "DIMAX BIZCOCHITOS SABOR QUESO",
+      "sku_proveedor": "03150",
+      "product_id_proveedor": "03150",
+      "producto_proveedor": "BIZCOCHITOS SABOR QUESO CAJA X200G DIMAX",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=03150",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.2,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "BIZCOCHITOS SABOR QUESO CAJA X200G DIMAX"
+      },
+      "busqueda_usable": "03150",
+      "estado": "sugerido_alto",
+      "confianza": 0.828,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-19T22:16:44+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "5312",
       "producto_buena_vida": "DIMAX BIZCOCHITOS SALADOS CON SEMILLAS",
       "sku_proveedor": "03092",
@@ -8791,6 +9051,31 @@
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
       "actualizado_en": "2026-06-19T16:32:08+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "DIMAX BIZCOCHITOS SALADOS CON SEMILLAS",
+      "sku_proveedor": "03092",
+      "product_id_proveedor": "03092",
+      "producto_proveedor": "BIZCOCHITOS CON SEMILLAS SALADOS X 150 GR DIMAX",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=03092",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.15,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "BIZCOCHITOS CON SEMILLAS SALADOS X 150 GR DIMAX"
+      },
+      "busqueda_usable": "03092",
+      "estado": "sugerido_alto",
+      "confianza": 0.864,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-19T22:16:45+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -9108,20 +9393,21 @@
       "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "2406",
       "producto_buena_vida": "DIMAX GALLETITAS QUESITAS",
-      "sku_proveedor": "11393",
-      "product_id_proveedor": "11393",
-      "producto_proveedor": "ALMIDON DE MAIZ X 1 K DIMAX",
+      "sku_proveedor": "sin_match",
+      "product_id_proveedor": "sin_match",
+      "producto_proveedor": "sin_match",
       "descripcion_proveedor": "",
-      "url_proveedor": "/index.php?cod=11393",
+      "url_proveedor": "",
       "precio_referencia": "",
       "package_size": null,
-      "busqueda_usable": "11393",
-      "estado": "pendiente",
-      "confianza": 0.3,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T16:32:09+00:00"
+      "busqueda_usable": "sin_match",
+      "estado": "confirmado",
+      "confianza": 0.0,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Ningún candidato corresponde a galletitas de queso; todos son productos DIMAX de otras categorías (almidón, fécula, harina, pan, pionono).",
+      "actualizado_en": "2026-06-19T22:23:54+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -10104,7 +10390,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:10+00:00"
+      "actualizado_en": "2026-06-21T11:28:26+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -10402,12 +10688,13 @@
         "title": "GALL. DONINAS SALADAS C/SEMILLAS X 180 GR JULICROC"
       },
       "busqueda_usable": "03042",
-      "estado": "sugerido_alto",
+      "estado": "confirmado",
       "confianza": 1.26,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T16:32:12+00:00"
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Sugerencia local (origen=catalogo_almacendelceliaco_aprendido, estado=sugerido_alto). NO aprobada por Tati.",
+      "actualizado_en": "2026-06-20T19:25:53+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -12122,12 +12409,12 @@
         "title": "GALL. AVENTURA CHOCO RELL.CHOCO BLANCO X85g PRAAT"
       },
       "busqueda_usable": "02435",
-      "estado": "sugerido_alto",
+      "estado": "sugerido_medio",
       "confianza": 0.8229,
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-05-09T14:41:07+00:00"
+      "actualizado_en": "2026-06-21T11:28:34+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -12845,12 +13132,39 @@
         "title": "HAPPY FOOD CHALITAS QUESO X 100 GR"
       },
       "busqueda_usable": "03018",
-      "estado": "sugerido_alto",
+      "estado": "confirmado",
       "confianza": 1.314,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T16:32:28+00:00"
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Sugerencia local (origen=catalogo_almacendelceliaco_aprendido, estado=sugerido_alto). NO aprobada por Tati.",
+      "actualizado_en": "2026-06-20T19:25:53+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "HAPPY FOOD CHALITAS QUESO",
+      "sku_proveedor": "03018",
+      "product_id_proveedor": "03018",
+      "producto_proveedor": "HAPPY FOOD CHALITAS QUESO X 100 GR",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=03018",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.1,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "HAPPY FOOD CHALITAS QUESO X 100 GR"
+      },
+      "busqueda_usable": "03018",
+      "estado": "confirmado",
+      "confianza": 1.314,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Sugerencia local (origen=catalogo_almacendelceliaco_aprendido, estado=sugerido_alto). NO aprobada por Tati.",
+      "actualizado_en": "2026-06-20T19:25:53+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -14238,6 +14552,31 @@
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
       "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "KAPAC ALMIDON DE MAIZ 500G",
+      "sku_proveedor": "11320",
+      "product_id_proveedor": "11320",
+      "producto_proveedor": "ALMIDON DE MAIZ X 500G KAPAC",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=11320",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.5,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "ALMIDON DE MAIZ X 500G KAPAC"
+      },
+      "busqueda_usable": "11320",
+      "estado": "sugerido_alto",
+      "confianza": 0.9,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-19T22:16:47+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "50006",
       "producto_buena_vida": "KAPAC BUDIN DE VAINILLA CON COOKIES X 180G",
       "sku_proveedor": "23101",
@@ -14264,6 +14603,31 @@
       "proveedor": "ALMACEN_DEL_CELIACO",
       "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "",
+      "producto_buena_vida": "KAPAC BUDIN DE VAINILLA CON COOKIES X 180G",
+      "sku_proveedor": "23101",
+      "product_id_proveedor": "23101",
+      "producto_proveedor": "BUDIN DE VAINILLA CON COOKIES X 180g KAPAC",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=23101",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.18,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "BUDIN DE VAINILLA CON COOKIES X 180g KAPAC"
+      },
+      "busqueda_usable": "23101",
+      "estado": "sugerido_alto",
+      "confianza": 0.9,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-19T22:16:48+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
       "producto_buena_vida": "KAPAC CRACKITAS CLASICAS 100G",
       "sku_proveedor": "03004",
       "product_id_proveedor": "03004",
@@ -14280,10 +14644,10 @@
       "busqueda_usable": "03004",
       "estado": "sugerido_alto",
       "confianza": 0.9,
-      "requiere_revision": true,
-      "usable_directo": false,
+      "requiere_revision": false,
+      "usable_directo": true,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-05-09T14:41:03+00:00"
+      "actualizado_en": "2026-06-19T22:17:09+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -14333,7 +14697,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:14+00:00"
+      "actualizado_en": "2026-06-21T11:28:29+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -14355,10 +14719,10 @@
       "busqueda_usable": "03063",
       "estado": "sugerido_alto",
       "confianza": 0.9,
-      "requiere_revision": true,
-      "usable_directo": false,
+      "requiere_revision": false,
+      "usable_directo": true,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-05-09T14:41:04+00:00"
+      "actualizado_en": "2026-06-19T22:17:10+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -14484,7 +14848,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:20+00:00"
+      "actualizado_en": "2026-06-21T11:28:30+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -14559,7 +14923,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:28+00:00"
+      "actualizado_en": "2026-06-21T11:28:36+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -14636,6 +15000,31 @@
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
       "actualizado_en": "2026-06-19T16:32:40+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "KAPAC POLVO HORNEAR 200G",
+      "sku_proveedor": "11255",
+      "product_id_proveedor": "11255",
+      "producto_proveedor": "POLVO DE HORNEAR X 200G KAPAC",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=11255",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.2,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "POLVO DE HORNEAR X 200G KAPAC"
+      },
+      "busqueda_usable": "11255",
+      "estado": "sugerido_alto",
+      "confianza": 0.9,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-19T22:16:49+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -14840,7 +15229,33 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:13+00:00"
+      "actualizado_en": "2026-06-19T22:17:30+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "0003520452187",
+      "producto_buena_vida": "KETSAL NACHOS SABOR QUESO X70",
+      "sku_proveedor": "05209",
+      "product_id_proveedor": "05209",
+      "producto_proveedor": "NACHOS SABOR QUESO X 70g KETSAL",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=05209",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.07,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "NACHOS SABOR QUESO X 70g KETSAL"
+      },
+      "busqueda_usable": "05209",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta de marca, sabor (queso) y peso (70g). El score local alto (0.675) y el nombre del producto son casi idénticos al solicitado.",
+      "actualizado_en": "2026-06-19T22:23:54+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -15396,7 +15811,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:24+00:00"
+      "actualizado_en": "2026-06-21T11:28:33+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -15416,12 +15831,13 @@
         "title": "LIBERA TOSTADITA DE ARROZ CLASICA X 100 GR"
       },
       "busqueda_usable": "04206",
-      "estado": "sugerido_alto",
+      "estado": "confirmado",
       "confianza": 1.314,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-05-09T14:41:00+00:00"
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Sugerencia local (origen=catalogo_almacendelceliaco_aprendido, estado=sugerido_alto). NO aprobada por Tati.",
+      "actualizado_en": "2026-06-20T19:25:53+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -15716,7 +16132,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:26+00:00"
+      "actualizado_en": "2026-06-21T11:28:35+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -15741,7 +16157,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:22+00:00"
+      "actualizado_en": "2026-06-21T11:28:32+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -15766,7 +16182,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:22+00:00"
+      "actualizado_en": "2026-06-21T11:28:31+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -17259,10 +17675,10 @@
       "busqueda_usable": "04213",
       "estado": "sugerido_alto",
       "confianza": 0.864,
-      "requiere_revision": true,
-      "usable_directo": false,
+      "requiere_revision": false,
+      "usable_directo": true,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:23:09+00:00"
+      "actualizado_en": "2026-06-19T22:17:18+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -17685,7 +18101,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:20+00:00"
+      "actualizado_en": "2026-06-21T11:28:30+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -18367,20 +18783,21 @@
       "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "1082",
       "producto_buena_vida": "NATURALRROZ MEDALLONES DE LENTEJAS",
-      "sku_proveedor": "42274",
-      "product_id_proveedor": "42274",
-      "producto_proveedor": "BASTONCITOS DE MOZZARELLA X 3 U NATURALRROZ",
+      "sku_proveedor": "sin_match",
+      "product_id_proveedor": "sin_match",
+      "producto_proveedor": "NATURALRROZ MEDALLONES DE LENTEJAS",
       "descripcion_proveedor": "",
-      "url_proveedor": "/index.php?cod=42274",
+      "url_proveedor": "",
       "precio_referencia": "",
       "package_size": null,
-      "busqueda_usable": "42274",
-      "estado": "pendiente",
-      "confianza": 0.3,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T16:33:09+00:00"
+      "busqueda_usable": "sin_match",
+      "estado": "confirmado",
+      "confianza": 0.0,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Ningún candidato coincide con el producto solicitado (medallones de lentejas). Los candidatos son bastoncitos de mozzarella, nuggets veganos y pizzas veganas, todos de la misma marca pero de categorías diferentes.",
+      "actualizado_en": "2026-06-20T19:36:01+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -18881,6 +19298,31 @@
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
       "actualizado_en": "2026-06-19T16:33:11+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "NATUZEN PREMEZCLA P/PAND Y REP X 1KG",
+      "sku_proveedor": "11486",
+      "product_id_proveedor": "11486",
+      "producto_proveedor": "PREMEZCLA P/PAND Y REP X 1KG NATUZEN",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=11486",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 1.0,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "PREMEZCLA P/PAND Y REP X 1KG NATUZEN"
+      },
+      "busqueda_usable": "11486",
+      "estado": "sugerido_alto",
+      "confianza": 0.9,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-19T22:16:50+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -20603,7 +21045,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:26+00:00"
+      "actualizado_en": "2026-06-21T11:28:34+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -20625,10 +21067,10 @@
       "busqueda_usable": "02332",
       "estado": "sugerido_alto",
       "confianza": 0.8325,
-      "requiere_revision": true,
-      "usable_directo": false,
+      "requiere_revision": false,
+      "usable_directo": true,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-05-19T12:25:38+00:00"
+      "actualizado_en": "2026-06-19T22:17:10+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -20653,7 +21095,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:24+00:00"
+      "actualizado_en": "2026-06-21T11:28:33+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -20675,10 +21117,10 @@
       "busqueda_usable": "03328",
       "estado": "sugerido_alto",
       "confianza": 0.9,
-      "requiere_revision": true,
-      "usable_directo": false,
+      "requiere_revision": false,
+      "usable_directo": true,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-05-19T12:25:40+00:00"
+      "actualizado_en": "2026-06-19T22:17:14+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -20700,10 +21142,36 @@
       "busqueda_usable": "02329",
       "estado": "sugerido_alto",
       "confianza": 0.87,
-      "requiere_revision": true,
-      "usable_directo": false,
+      "requiere_revision": false,
+      "usable_directo": true,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-05-09T14:41:06+00:00"
+      "actualizado_en": "2026-06-19T22:17:13+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "5001",
+      "producto_buena_vida": "PREFERIDO REBOZADOR X 350G SIN TACC",
+      "sku_proveedor": "12016",
+      "product_id_proveedor": "12016",
+      "producto_proveedor": "REBOZADOR X 350g PREFERIDO",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=12016",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.35,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "REBOZADOR X 350g PREFERIDO"
+      },
+      "busqueda_usable": "12016",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta en nombre, marca y peso (350g). Sin TACC implícito en la descripción del producto.",
+      "actualizado_en": "2026-06-19T22:23:54+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -21535,6 +22003,31 @@
       "actualizado_en": "2026-06-19T16:33:29+00:00"
     },
     {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "REINA FOOD PREMEZCLA KETO BROWNIE",
+      "sku_proveedor": "11532",
+      "product_id_proveedor": "11532",
+      "producto_proveedor": "PREMEZCLA KETO PARA BROWNIE X 200g REINA FOOD",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=11532",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.2,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "PREMEZCLA KETO PARA BROWNIE X 200g REINA FOOD"
+      },
+      "busqueda_usable": "11532",
+      "estado": "sugerido_alto",
+      "confianza": 0.8486,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-19T22:16:51+00:00"
+    },
+    {
       "proveedor": "ALMACEN-DEL-CELIACO",
       "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "3613",
@@ -21614,6 +22107,31 @@
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
       "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "REINA FOOD PREMEZCLA KETO MUFFINS",
+      "sku_proveedor": "11510",
+      "product_id_proveedor": "11510",
+      "producto_proveedor": "PREMEZCLA KETO PARA MUFFINS X 200g REINA FOOD",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=11510",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.2,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "PREMEZCLA KETO PARA MUFFINS X 200g REINA FOOD"
+      },
+      "busqueda_usable": "11510",
+      "estado": "sugerido_alto",
+      "confianza": 0.8486,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-19T22:16:52+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "3609",
       "producto_buena_vida": "REINA FOOD PREMEZCLA KETO PAN Y PIZZA",
       "sku_proveedor": "11508",
@@ -21679,7 +22197,33 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:19+00:00"
+      "actualizado_en": "2026-06-19T22:17:37+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "1466",
+      "producto_buena_vida": "RISKY DIT GALLETA DE ARROZ REDONDA SIN SAL",
+      "sku_proveedor": "04313",
+      "product_id_proveedor": "04313",
+      "producto_proveedor": "GALL. REDONDA ARROZ S/SAL INTEGRAL X100g RISKY-DIT",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=04313",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.1,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "GALL. REDONDA ARROZ S/SAL INTEGRAL X100g RISKY-DIT"
+      },
+      "busqueda_usable": "04313",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincide exactamente en tipo (galleta redonda de arroz), sin sal, marca Risky-Dit, y tamaño 100g. Es la opción más directa y sin diferencias relevantes.",
+      "actualizado_en": "2026-06-19T22:23:54+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -21984,7 +22528,33 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:15+00:00"
+      "actualizado_en": "2026-06-19T22:17:32+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "5002",
+      "producto_buena_vida": "SAM MILLS FIDEOS DE LETRAS 300G SIN TACC",
+      "sku_proveedor": "20199",
+      "product_id_proveedor": "20199",
+      "producto_proveedor": "FIDEOS DE LETRAS X 300g SAM MILLS",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=20199",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.3,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "FIDEOS DE LETRAS X 300g SAM MILLS"
+      },
+      "busqueda_usable": "20199",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta en marca, tipo de pasta (letras), peso (300g) y característica sin TACC (implícita en la marca Sam Mills).",
+      "actualizado_en": "2026-06-19T22:23:54+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -22588,7 +23158,34 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:16+00:00"
+      "actualizado_en": "2026-06-19T22:17:33+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "400107",
+      "producto_buena_vida": "SANTA MARIA VAINILLA X12U",
+      "sku_proveedor": "02341",
+      "product_id_proveedor": "02341",
+      "producto_proveedor": "VAINILLA X 12 U SANTA MARIA",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=02341",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 12,
+        "family": "unidad",
+        "multiplier": 12,
+        "title": "VAINILLA X 12 U SANTA MARIA",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "02341",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta de marca, producto y presentación (pack de 12 unidades).",
+      "actualizado_en": "2026-06-19T22:23:54+00:00"
     },
     {
       "proveedor": "ALMACEN DEL CELIACO",
@@ -23696,6 +24293,31 @@
       "actualizado_en": "2026-06-19T16:33:52+00:00"
     },
     {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "THEMBA ALFAJOR DE MAICENA",
+      "sku_proveedor": "01483",
+      "product_id_proveedor": "01483",
+      "producto_proveedor": "ALFAJOR DE MAICENA X  60 GR THEMBA",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=01483",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.06,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "ALFAJOR DE MAICENA X  60 GR THEMBA"
+      },
+      "busqueda_usable": "01483",
+      "estado": "sugerido_medio",
+      "confianza": 0.855,
+      "requiere_revision": true,
+      "usable_directo": false,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-21T11:28:28+00:00"
+    },
+    {
       "proveedor": "ALMACEN-DEL-CELIACO",
       "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "71",
@@ -23798,6 +24420,31 @@
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
       "actualizado_en": "2026-06-19T16:33:52+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "THEMBA PAN DE MOLDE",
+      "sku_proveedor": "22180",
+      "product_id_proveedor": "22180",
+      "producto_proveedor": "PAN DE MOLDE REBANADO 700g THEMBA",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=22180",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.7,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "PAN DE MOLDE REBANADO 700g THEMBA"
+      },
+      "busqueda_usable": "22180",
+      "estado": "sugerido_medio",
+      "confianza": 0.828,
+      "requiere_revision": true,
+      "usable_directo": false,
+      "origen": "catalogo_almacendelceliaco_aprendido",
+      "actualizado_en": "2026-06-21T11:28:28+00:00"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -24816,6 +25463,33 @@
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
       "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "5244",
+      "producto_buena_vida": "VITA MEDALLONES DE LENTEJA Y ARROZ YAMANI X4",
+      "sku_proveedor": "21004",
+      "product_id_proveedor": "21004",
+      "producto_proveedor": "MEDALLON DE LENTEJA Y ARROZ YAMANI X4U VITA 1000",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=21004",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 4,
+        "family": "unidad",
+        "multiplier": 4,
+        "title": "MEDALLON DE LENTEJA Y ARROZ YAMANI X4U VITA 1000",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "21004",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta en nombre, marca y presentación (4 unidades).",
+      "actualizado_en": "2026-06-19T22:23:54+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "1627",
       "producto_buena_vida": "WAKAS PASTA DE LEGUMBRES ALUBIA Y QUINOA X250G",
       "sku_proveedor": "20701",
@@ -25191,6 +25865,32 @@
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
       "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "1180",
+      "producto_buena_vida": "YIN YANG PAQUETE DE QUINOA POP CLASICA CON AZUCAR 80G",
+      "sku_proveedor": "32003",
+      "product_id_proveedor": "32003",
+      "producto_proveedor": "QUINOA POP X 80g YIN YANG",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=32003",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.08,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "QUINOA POP X 80g YIN YANG"
+      },
+      "busqueda_usable": "32003",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta en marca (YIN YANG), producto (quinoa pop) y peso (80g). El nombre del candidato incluye 'clásica' implícitamente al no especificar sabor adicional.",
+      "actualizado_en": "2026-06-19T22:23:54+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "",
       "producto_buena_vida": "YIN YANG PAQUETE DE QUINOA POP CON ALGARROBA 80G",
       "sku_proveedor": "32005",
@@ -25211,7 +25911,33 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:12+00:00"
+      "actualizado_en": "2026-06-19T22:17:29+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "1181",
+      "producto_buena_vida": "YIN YANG PAQUETE DE QUINOA POP CON ALGARROBA 80G",
+      "sku_proveedor": "32005",
+      "product_id_proveedor": "32005",
+      "producto_proveedor": "QUINOA ALGARROBA POP X 80G YIN YANG",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=32005",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.08,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "QUINOA ALGARROBA POP X 80G YIN YANG"
+      },
+      "busqueda_usable": "32005",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta de marca (YIN YANG), producto (quinoa pop con algarroba) y peso (80g).",
+      "actualizado_en": "2026-06-19T22:23:54+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -25236,7 +25962,33 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-06-19T21:43:13+00:00"
+      "actualizado_en": "2026-06-19T22:17:30+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "1182",
+      "producto_buena_vida": "YIN YANG PAQUETE DE QUINOA POP CON ARANDANOS 80G",
+      "sku_proveedor": "32004",
+      "product_id_proveedor": "32004",
+      "producto_proveedor": "QUINOA ARANDANOS POP X 80G YIN YANG",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=32004",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.08,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "QUINOA ARANDANOS POP X 80G YIN YANG"
+      },
+      "busqueda_usable": "32004",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta en marca (Yin Yang), producto (quinoa pop con arándanos) y peso (80g).",
+      "actualizado_en": "2026-06-19T22:23:54+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -25291,6 +26043,32 @@
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
       "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "1669",
+      "producto_buena_vida": "YIN YANG QUINOA POP KIDS DE COLORES 50G",
+      "sku_proveedor": "32006",
+      "product_id_proveedor": "32006",
+      "producto_proveedor": "QUINOA KIDS POP X 50 GRS YIN YANG",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=32006",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.05,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "QUINOA KIDS POP X 50 GRS YIN YANG"
+      },
+      "busqueda_usable": "32006",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta de marca (Yin Yang), producto (Quinoa Pop Kids) y peso (50g).",
+      "actualizado_en": "2026-06-19T22:23:54+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "1300",
       "producto_buena_vida": "YIN YANG QUINOA POP SUELTA X100G",
       "sku_proveedor": "32003",
@@ -25312,6 +26090,32 @@
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
       "actualizado_en": "2026-06-19T16:34:06+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "1684",
+      "producto_buena_vida": "YIN YANG SORGO POP 80G",
+      "sku_proveedor": "32008",
+      "product_id_proveedor": "32008",
+      "producto_proveedor": "SORGO POP X 80 GR YIN YANG",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=32008",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.08,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "SORGO POP X 80 GR YIN YANG"
+      },
+      "busqueda_usable": "32008",
+      "estado": "confirmado",
+      "confianza": 0.95,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "batch_ia_revisado",
+      "ia_motivo": "Coincidencia exacta en producto (sorgo pop), marca (Yin Yang) y peso (80g).",
+      "actualizado_en": "2026-06-19T22:23:54+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -70060,7 +70864,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-06-19T21:42:42+00:00"
+      "actualizado_en": "2026-06-21T11:28:09+00:00"
     },
     {
       "proveedor": "CV NATURAL",
@@ -73188,7 +73992,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-06-19T21:42:43+00:00"
+      "actualizado_en": "2026-06-21T11:28:10+00:00"
     },
     {
       "proveedor": "CV_NATURAL",
@@ -73208,7 +74012,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-06-19T21:42:44+00:00"
+      "actualizado_en": "2026-06-21T11:28:10+00:00"
     },
     {
       "proveedor": "CV_NATURAL",
@@ -73225,10 +74029,10 @@
       "busqueda_usable": "BARRA CHOCOLATE Y AVELLANAS - 12U - SOMOS INTEGRA",
       "estado": "sugerido_alto",
       "confianza": 0.84,
-      "requiere_revision": true,
-      "usable_directo": false,
+      "requiere_revision": false,
+      "usable_directo": true,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-05-12T17:56:55+00:00"
+      "actualizado_en": "2026-06-19T22:16:26+00:00"
     },
     {
       "proveedor": "CV NATURAL",
@@ -73289,10 +74093,10 @@
       "busqueda_usable": "BARRA AFA DOBLE CHOCOLATE - 12U - SOMOS INTEGRA",
       "estado": "sugerido_alto",
       "confianza": 0.8229,
-      "requiere_revision": true,
-      "usable_directo": false,
+      "requiere_revision": false,
+      "usable_directo": true,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-06-18T19:49:50+00:00"
+      "actualizado_en": "2026-06-19T22:16:27+00:00"
     },
     {
       "proveedor": "CV NATURAL",
@@ -73844,7 +74648,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-06-19T21:42:44+00:00"
+      "actualizado_en": "2026-06-21T11:28:10+00:00"
     },
     {
       "proveedor": "CV NATURAL",
@@ -74118,7 +74922,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-06-19T21:42:46+00:00"
+      "actualizado_en": "2026-06-21T11:28:11+00:00"
     },
     {
       "proveedor": "CV_NATURAL",
@@ -74143,7 +74947,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-06-19T21:42:45+00:00"
+      "actualizado_en": "2026-06-21T11:28:11+00:00"
     },
     {
       "proveedor": "CV_NATURAL",
@@ -75836,6 +76640,32 @@
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
       "actualizado_en": "2026-06-19T16:36:16+00:00"
+    },
+    {
+      "proveedor": "CV_NATURAL",
+      "proveedor_key": "cvnatural",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "NATIER CAPSULAS DE K2 + D3",
+      "sku_proveedor": "",
+      "product_id_proveedor": "529",
+      "producto_proveedor": "VITAMINA K2 + D3 X 50  CAPSULAS - NATIER",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://www.cvnatural.com/producto/529/vitamina-k2-d3-x-50-capsulas-natier",
+      "precio_referencia": 29370.11,
+      "package_size": {
+        "value": 50.0,
+        "family": "unidad",
+        "multiplier": 50,
+        "title": "VITAMINA K2 + D3 X 50  CAPSULAS - NATIER",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "VITAMINA K2 + D3 X 50  CAPSULAS - NATIER",
+      "estado": "sugerido_alto",
+      "confianza": 0.84,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_cvnatural_aprendido",
+      "actualizado_en": "2026-06-19T22:16:18+00:00"
     },
     {
       "proveedor": "CV_NATURAL",
@@ -78776,6 +79606,26 @@
     {
       "proveedor": "CV_NATURAL",
       "proveedor_key": "cvnatural",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "SATYA INCIENSO CHAMPA 12U",
+      "sku_proveedor": "",
+      "product_id_proveedor": "1014",
+      "producto_proveedor": "SATYA - INCIENSO CHAMPA - 12U - PARISI",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://www.cvnatural.com/producto/1014/satya-incienso-champa-12u-parisi",
+      "precio_referencia": 1688.24,
+      "package_size": null,
+      "busqueda_usable": "SATYA - INCIENSO CHAMPA - 12U - PARISI",
+      "estado": "sugerido_alto",
+      "confianza": 1.314,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_cvnatural_aprendido",
+      "actualizado_en": "2026-06-19T22:16:19+00:00"
+    },
+    {
+      "proveedor": "CV_NATURAL",
+      "proveedor_key": "cvnatural",
       "codigo_buena_vida": "3511",
       "producto_buena_vida": "SATYA INCIENSO DRAGONS BLOOD 12U",
       "sku_proveedor": "",
@@ -78811,7 +79661,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-06-19T21:42:40+00:00"
+      "actualizado_en": "2026-06-21T11:28:08+00:00"
     },
     {
       "proveedor": "CV_NATURAL",
@@ -78851,7 +79701,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-06-19T21:42:41+00:00"
+      "actualizado_en": "2026-06-21T11:28:09+00:00"
     },
     {
       "proveedor": "CV_NATURAL",
@@ -78872,6 +79722,26 @@
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
       "actualizado_en": "2026-06-19T16:36:36+00:00"
+    },
+    {
+      "proveedor": "CV_NATURAL",
+      "proveedor_key": "cvnatural",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "SATYA INCIENSO NAG CHAMPA 12U",
+      "sku_proveedor": "",
+      "product_id_proveedor": "1009",
+      "producto_proveedor": "SATYA - INCIENSO NAG CHAMPA - 12U - PARISI",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://www.cvnatural.com/producto/1009/satya-incienso-nag-champa-12u-parisi",
+      "precio_referencia": 1688.24,
+      "package_size": null,
+      "busqueda_usable": "SATYA - INCIENSO NAG CHAMPA - 12U - PARISI",
+      "estado": "sugerido_alto",
+      "confianza": 1.32,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_cvnatural_aprendido",
+      "actualizado_en": "2026-06-19T22:16:21+00:00"
     },
     {
       "proveedor": "CV_NATURAL",
@@ -78912,6 +79782,26 @@
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
       "actualizado_en": "2026-06-19T16:36:36+00:00"
+    },
+    {
+      "proveedor": "CV_NATURAL",
+      "proveedor_key": "cvnatural",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "SATYA INCIENSO SUPER HIT 12U",
+      "sku_proveedor": "",
+      "product_id_proveedor": "1006",
+      "producto_proveedor": "SATYA - INCIENSO SUPER HIT- 12U - PARISI",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://www.cvnatural.com/producto/1006/satya-incienso-super-hit-12u-parisi",
+      "precio_referencia": 1688.24,
+      "package_size": null,
+      "busqueda_usable": "SATYA - INCIENSO SUPER HIT- 12U - PARISI",
+      "estado": "sugerido_alto",
+      "confianza": 1.32,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "catalogo_cvnatural_aprendido",
+      "actualizado_en": "2026-06-19T22:16:22+00:00"
     },
     {
       "proveedor": "CV_NATURAL",
@@ -118887,7 +119777,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
-      "actualizado_en": "2026-06-19T21:42:24+00:00"
+      "actualizado_en": "2026-06-21T11:27:58+00:00"
     },
     {
       "proveedor": "ZUCCHI",
@@ -120647,7 +121537,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
-      "actualizado_en": "2026-06-19T21:42:25+00:00"
+      "actualizado_en": "2026-06-21T11:27:59+00:00"
     },
     {
       "proveedor": "ZUCCHI",
@@ -122924,12 +123814,12 @@
         "title": "0383 -Harina Integral de Trigo x 2 kilos"
       },
       "busqueda_usable": "0383 -Harina Integral de Trigo x 2 kilos",
-      "estado": "sugerido_alto",
+      "estado": "sugerido_medio",
       "confianza": 1.242,
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
-      "actualizado_en": "2026-04-25T01:05:18+00:00"
+      "actualizado_en": "2026-06-21T11:27:56+00:00"
     },
     {
       "proveedor": "ZUCCHI",
@@ -123156,7 +124046,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
-      "actualizado_en": "2026-06-19T21:42:27+00:00"
+      "actualizado_en": "2026-06-21T11:28:01+00:00"
     },
     {
       "proveedor": "ZUCCHI",
@@ -124290,7 +125180,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
-      "actualizado_en": "2026-06-19T21:42:21+00:00"
+      "actualizado_en": "2026-06-21T11:27:56+00:00"
     },
     {
       "proveedor": "ZUCCHI",
@@ -125259,7 +126149,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
-      "actualizado_en": "2026-06-19T21:42:25+00:00"
+      "actualizado_en": "2026-06-21T11:27:59+00:00"
     },
     {
       "proveedor": "ZUCCHI",
@@ -125384,7 +126274,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
-      "actualizado_en": "2026-06-19T21:42:22+00:00"
+      "actualizado_en": "2026-06-21T11:27:57+00:00"
     },
     {
       "proveedor": "ZUCCHI",
@@ -125409,7 +126299,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
-      "actualizado_en": "2026-06-19T21:42:23+00:00"
+      "actualizado_en": "2026-06-21T11:27:58+00:00"
     },
     {
       "proveedor": "ZUCCHI",
@@ -125901,12 +126791,12 @@
         "title": "0158-Mix de Semillas x 1 kilo"
       },
       "busqueda_usable": "0158-Mix de Semillas x 1 kilo",
-      "estado": "sugerido_alto",
+      "estado": "sugerido_medio",
       "confianza": 1.26,
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
-      "actualizado_en": "2026-04-25T01:05:19+00:00"
+      "actualizado_en": "2026-06-21T11:27:57+00:00"
     },
     {
       "proveedor": "ZUCCHI",
@@ -126070,12 +126960,12 @@
         "title": "0160-Mix Tropical Power x 1 kilo"
       },
       "busqueda_usable": "0160-Mix Tropical Power x 1 kilo",
-      "estado": "sugerido_alto",
+      "estado": "sugerido_medio",
       "confianza": 1.278,
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
-      "actualizado_en": "2026-05-19T18:18:00+00:00"
+      "actualizado_en": "2026-06-21T11:28:00+00:00"
     },
     {
       "proveedor": "ZUCCHI",
@@ -128817,7 +129707,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
-      "actualizado_en": "2026-06-19T21:42:26+00:00"
+      "actualizado_en": "2026-06-21T11:27:59+00:00"
     },
     {
       "proveedor": "ZUCCHI",
@@ -129395,5 +130285,5 @@
       "actualizado_en": "2026-06-19T16:31:19+00:00"
     }
   ],
-  "actualizado_en": "2026-06-19T21:43:28+00:00"
+  "actualizado_en": "2026-06-21T11:28:36+00:00"
 }
