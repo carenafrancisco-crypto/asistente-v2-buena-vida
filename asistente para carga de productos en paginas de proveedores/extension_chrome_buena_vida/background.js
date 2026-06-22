@@ -162,6 +162,21 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message.type === "BV_UNDO_EQUIVALENCE") {
+    apiFetch("/api/equivalences/undo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(message.undo || {}),
+    })
+      .then(({ response, payload, baseUrl }) => {
+        sendResponse({ ok: response.ok && payload.ok !== false, payload, baseUrl });
+      })
+      .catch((error) => {
+        sendResponse({ ok: false, error: error.message });
+      });
+    return true;
+  }
+
   if (message.type === "BV_AI_SUGGEST_EQUIVALENCE") {
     apiFetch("/api/ai/suggest-equivalence", {
       method: "POST",

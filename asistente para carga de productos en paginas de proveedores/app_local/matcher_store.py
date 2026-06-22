@@ -1,6 +1,7 @@
 ﻿from __future__ import annotations
 
 import json
+import hashlib
 import re
 import time
 import unicodedata
@@ -20,6 +21,11 @@ EQUIVALENCES_JOURNAL_FILENAME = "equivalencias_proveedores.journal.jsonl"
 
 def iso_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def equivalence_record_fingerprint(record: dict) -> str:
+    encoded = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
 
 
 def repair_mojibake_text(value: str) -> str:
@@ -96,6 +102,7 @@ def match_from_stable_record(item: dict) -> dict:
             item.get("sku_proveedor", ""),
             item.get("producto_proveedor", ""),
         ),
+        "metodo_busqueda": str(item.get("metodo_busqueda") or "").strip().lower(),
         "product_id": item.get("product_id_proveedor", ""),
         "sku": item.get("sku_proveedor", ""),
         "nombre": item.get("producto_proveedor", ""),
@@ -106,7 +113,49 @@ def match_from_stable_record(item: dict) -> dict:
         "producto_buena_vida": item.get("producto_buena_vida", ""),
         "codigo_buena_vida": item.get("codigo_buena_vida", ""),
         "origen": "equivalencias_proveedores",
+        "probable_fuera_de_catalogo": False,
+        "ultima_vez_visto": "",
+        "reaparecido_pendiente_revision": False,
     }
+
+
+def build_catalog_status_index(root: Path, provider_id: str) -> dict:
+    catalog = load_catalog_payload(root, provider_id).get("productos", [])
+    index: dict[str, dict] = {}
+    for product in catalog:
+        if not isinstance(product, dict):
+            continue
+        status = {
+            "probable_fuera_de_catalogo": bool(product.get("probable_fuera_de_catalogo")),
+            "ultima_vez_visto": str(product.get("ultima_vez_visto") or ""),
+            "reaparecido_pendiente_revision": bool(product.get("reaparecido_pendiente_revision")),
+        }
+        for field in ("product_id", "sku"):
+            value = str(product.get(field) or "").strip()
+            if value:
+                index[f"{field}:{value}"] = status
+        url = str(product.get("url") or "").strip()
+        if url:
+            index[f"url:{url}"] = status
+    return index
+
+
+def enrich_match_with_catalog_status(match: dict, catalog_index: dict) -> dict:
+    if not match or not catalog_index:
+        return match
+    for field in ("product_id", "sku"):
+        value = str(match.get(field) or "").strip()
+        if value:
+            status = catalog_index.get(f"{field}:{value}")
+            if status:
+                match.update(status)
+                return match
+    url = str(match.get("url") or "").strip()
+    if url:
+        status = catalog_index.get(f"url:{url}")
+        if status:
+            match.update(status)
+    return match
 
 
 def token_set(value: str) -> set[str]:
@@ -637,7 +686,6 @@ def save_confirmed_equivalence(root: Path, payload: dict) -> dict:
         raise ValueError("Falta el producto Buena Vida.")
     if not provider_product and not provider_url:
         raise ValueError("Falta el producto o la URL del proveedor.")
-
     record = {
         "proveedor": provider,
         "proveedor_key": resolve_provider_key(provider),
@@ -658,6 +706,7 @@ def save_confirmed_equivalence(root: Path, payload: dict) -> dict:
             provider_product,
             internal_product,
         ),
+        "metodo_busqueda": str(payload.get("metodo_busqueda") or "").strip().lower(),
         "estado": "confirmado",
         "confianza": 1,
         "requiere_revision": False,
@@ -682,6 +731,80 @@ def save_confirmed_equivalence(root: Path, payload: dict) -> dict:
     save_equivalences_db(root, db)
     append_equivalence_journal(root, "save_confirmed_equivalence", record)
     return record
+
+
+def find_equivalence_record(root: Path, payload: dict) -> dict | None:
+    key = equivalence_record_key(
+        str(payload.get("proveedor") or ""),
+        str(payload.get("codigo_buena_vida") or ""),
+        str(payload.get("producto_buena_vida") or ""),
+    )
+    for record in load_equivalences_db(root).get("equivalencias", []):
+        if not isinstance(record, dict):
+            continue
+        record_key = equivalence_record_key(
+            str(record.get("proveedor") or ""),
+            str(record.get("codigo_buena_vida") or ""),
+            str(record.get("producto_buena_vida") or ""),
+        )
+        if record_key == key:
+            return dict(record)
+    return None
+
+
+def undo_confirmed_equivalence(root: Path, payload: dict) -> dict:
+    provider = str(payload.get("proveedor") or "").strip()
+    internal_code = str(payload.get("codigo_buena_vida") or "").strip()
+    internal_product = str(payload.get("producto_buena_vida") or "").strip()
+    expected_updated_at = str(payload.get("saved_actualizado_en") or "").strip()
+    expected_fingerprint = str(payload.get("saved_fingerprint") or "").strip()
+    expected_product_id = str(payload.get("saved_product_id") or "").strip()
+    expected_url = str(payload.get("saved_url") or "").strip()
+    previous_record = payload.get("previous_record")
+    if previous_record is not None and not isinstance(previous_record, dict):
+        raise ValueError("El estado anterior de la equivalencia es invalido.")
+    if not provider or not internal_product or not expected_updated_at or not expected_fingerprint:
+        raise ValueError("Faltan datos para deshacer la equivalencia.")
+
+    key = equivalence_record_key(provider, internal_code, internal_product)
+    db = load_equivalences_db(root)
+    records_by_key = {
+        equivalence_record_key(
+            item.get("proveedor", ""),
+            str(item.get("codigo_buena_vida", "") or ""),
+            item.get("producto_buena_vida", ""),
+        ): item
+        for item in db.get("equivalencias", [])
+        if isinstance(item, dict)
+    }
+    current = records_by_key.get(key)
+    if not current:
+        raise ValueError("La equivalencia ya no existe; no se modifico nada.")
+    if (
+        str(current.get("actualizado_en") or "") != expected_updated_at
+        or equivalence_record_fingerprint(current) != expected_fingerprint
+        or str(current.get("product_id_proveedor") or "") != expected_product_id
+        or str(current.get("url_proveedor") or "") != expected_url
+    ):
+        raise ValueError("La equivalencia cambio despues de confirmarla; no se modifico nada.")
+
+    if previous_record is None:
+        records_by_key.pop(key, None)
+    else:
+        previous_key = equivalence_record_key(
+            str(previous_record.get("proveedor") or ""),
+            str(previous_record.get("codigo_buena_vida") or ""),
+            str(previous_record.get("producto_buena_vida") or ""),
+        )
+        if previous_key != key:
+            raise ValueError("El estado anterior no corresponde a esta equivalencia.")
+        records_by_key[key] = dict(previous_record)
+
+    db["equivalencias"] = sort_equivalence_records(records_by_key.values())
+    db["actualizado_en"] = iso_now()
+    save_equivalences_db(root, db)
+    append_equivalence_journal(root, "undo_confirmed_equivalence", current)
+    return {"ok": True, "equivalencia": previous_record, "eliminada": previous_record is None}
 
 
 def upsert_equivalence_record(root: Path, payload: dict) -> dict:
@@ -1317,4 +1440,3 @@ def matcher_summary_for_order(state: dict, order_items: list[dict]) -> dict:
         "productos_comparables": len(comparisons),
         "comparaciones": comparisons[:120],
     }
-

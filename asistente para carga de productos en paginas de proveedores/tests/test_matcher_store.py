@@ -13,10 +13,13 @@ if str(APP_LOCAL_DIR) not in sys.path:
 
 from matcher_store import (  # noqa: E402
     build_matcher_state,
+    equivalence_record_fingerprint,
+    find_equivalence_record,
     load_equivalences_db,
     mass_match_supported_providers,
     matcher_summary_for_order,
     save_confirmed_equivalence,
+    undo_confirmed_equivalence,
 )
 
 
@@ -171,6 +174,84 @@ class MatcherStoreTests(unittest.TestCase):
         )
         self.assertEqual(summary["productos_comparables"], 1)
         self.assertEqual(summary["comparaciones"][0]["codigo_buena_vida"], "100")
+
+    def test_undo_new_equivalence_removes_only_saved_record(self) -> None:
+        payload = {
+            "proveedor": "ALMACEN DEL CELIACO",
+            "producto_buena_vida": "MARINERITAS",
+            "sku_proveedor": "03327",
+            "product_id_proveedor": "03327",
+            "producto_proveedor": "MARINERITAS PRAAT",
+            "url_proveedor": "https://tienda.almacendelceliaco.com.ar/articulo.php?codigo=03327",
+            "busqueda_usable": "03327",
+            "metodo_busqueda": "codigo",
+        }
+        previous = find_equivalence_record(self.root, payload)
+        saved = save_confirmed_equivalence(self.root, payload)
+        result = undo_confirmed_equivalence(
+            self.root,
+            {
+                "proveedor": saved["proveedor"],
+                "codigo_buena_vida": saved["codigo_buena_vida"],
+                "producto_buena_vida": saved["producto_buena_vida"],
+                "saved_actualizado_en": saved["actualizado_en"],
+                "saved_fingerprint": equivalence_record_fingerprint(saved),
+                "saved_product_id": saved["product_id_proveedor"],
+                "saved_url": saved["url_proveedor"],
+                "previous_record": previous,
+            },
+        )
+        self.assertTrue(result["eliminada"])
+        self.assertIsNone(find_equivalence_record(self.root, payload))
+        backup_dir = self.root / "datos" / "backups" / "equivalencias_proveedores"
+        self.assertTrue(list(backup_dir.glob("equivalencias_*.json")))
+
+    def test_undo_replacement_restores_previous_and_rejects_stale_token(self) -> None:
+        base = {
+            "proveedor": "ALMACEN DEL CELIACO",
+            "producto_buena_vida": "MARINERITAS",
+            "sku_proveedor": "100",
+            "product_id_proveedor": "100",
+            "producto_proveedor": "MARINERITAS ANTERIORES",
+            "url_proveedor": "https://tienda.almacendelceliaco.com.ar/articulo.php?codigo=100",
+        }
+        original = save_confirmed_equivalence(self.root, base)
+        replacement_payload = {
+            **base,
+            "sku_proveedor": "200",
+            "product_id_proveedor": "200",
+            "producto_proveedor": "MARINERITAS CORRECTAS",
+            "url_proveedor": "https://tienda.almacendelceliaco.com.ar/articulo.php?codigo=200",
+        }
+        previous = find_equivalence_record(self.root, replacement_payload)
+        saved = save_confirmed_equivalence(self.root, replacement_payload)
+        token = {
+            "proveedor": saved["proveedor"],
+            "codigo_buena_vida": saved["codigo_buena_vida"],
+            "producto_buena_vida": saved["producto_buena_vida"],
+            "saved_actualizado_en": saved["actualizado_en"],
+            "saved_fingerprint": equivalence_record_fingerprint(saved),
+            "saved_product_id": saved["product_id_proveedor"],
+            "saved_url": saved["url_proveedor"],
+            "previous_record": previous,
+        }
+        changed = {**replacement_payload, "producto_proveedor": "CAMBIO POSTERIOR"}
+        save_confirmed_equivalence(self.root, changed)
+        with self.assertRaisesRegex(ValueError, "cambio despues"):
+            undo_confirmed_equivalence(self.root, token)
+
+        current = find_equivalence_record(self.root, changed)
+        current_token = {
+            **token,
+            "saved_actualizado_en": current["actualizado_en"],
+            "saved_fingerprint": equivalence_record_fingerprint(current),
+            "saved_product_id": current["product_id_proveedor"],
+            "saved_url": current["url_proveedor"],
+            "previous_record": original,
+        }
+        undo_confirmed_equivalence(self.root, current_token)
+        restored = find_equivalence_record(self.root, base)
+        self.assertEqual(restored["producto_proveedor"], "MARINERITAS ANTERIORES")
 
 
 if __name__ == "__main__":

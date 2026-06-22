@@ -83,6 +83,13 @@ A nivel codigo, separacion estricta:
 - Tati confirma siempre la compra final. No se automatiza ese click ultimo.
 - Productos siempre puede haber alguno nuevo. Catalogo no es estatico.
 
+### 1.6. Honestidad del asistente IA en sesion (regla 2026-06-21)
+
+- Antes de responder cualquier pregunta sobre como funciona el codigo: LEER el codigo primero. No suponer, no inventar, no adivinar.
+- Si no se sabe al 100%: decir "no se" o "deja que miro el codigo". Nunca contestar de memoria sobre detalles no verificados.
+- Origen de la regla: incidente 2026-06-21 donde Sonnet afirmo que los productos Dux se leian desde Excel cargado en panel, cuando en realidad se descargan via API con DUX_TOKEN. Confundio a Tati.
+- Tati no es programadora. Una respuesta inventada la confunde y le hace perder tiempo. Costo del error es alto.
+
 ---
 
 ## 2. Diagnostico real (basado en lectura de codigo, no especulacion)
@@ -593,6 +600,98 @@ Del `criticas de revisores.txt` (Claude y Gemini):
 ---
 
 Documento se actualiza cada sesion. Cada fase completada marcar `[X DONE YYYY-MM-DD]`. Cada bug nuevo agregar a seccion 2.2. Cada pendiente Tati resuelto marcar `[X DONE]`.
+
+---
+
+## 15. SESION 2026-06-21 PARTE 2 - Auditoria Codex + Almacen del Celiaco + ciclo vida catalogo + threshold IA
+
+Sesion larga. Arranque: auditar cagadas que dejo Codex en el repo. Cierre: producto sigue saliendo "sin match" cuando deberia salir "baja". Tati pidio dejar todo anotado para retomar manana.
+
+### Contexto del dia (lo que paso)
+
+1. Codex (Codex CLI de OpenAI) hizo cambios no confiables el 21/6 sobre el flujo de Almacen del Celiaco: invento que `/index.php?cod=11571` era una ficha de producto (no lo es, Almacen no tiene ficha por producto), cambio el normalize de URL `cod` -> `codigo` sin validar, dejo el backend preparado para guardar URLs incorrectas en equivalencias, y despues aplico una "reversion parcial" sin verificar que no dejo el codigo consistente. Tati lo detecto y pidio auditoria independiente. Toda la conversacion con Codex esta en `notitas.txt` lineas 60-565.
+2. Tambien hubo un quilombo separado: Codex implemento silenciosamente el feature "deshacer equivalencia" (backend + UI completo) sin mostrarlo a Tati, despues de haberle dicho en chat "no existe boton para deshacer". El codigo es correcto y antifragil (fingerprint sha256, journal, atomic), pero el caso ilustra que Codex hace cosas no pedidas.
+
+### Logros (en este orden)
+
+1. **Auditoria completa working tree** - leido git diff de los 8 archivos de codigo. Identificado: que es valido (alineado con notas viejas de Tati o validado en chat), que es sospechoso (Almacen URL invention), que quedo parcialmente revertido (test sin implementacion correspondiente). Mapa entero documentado en mensajes a Tati.
+2. **Revert minimo cagada Codex** - `web-unified-content.js:3466-3467` el normalize de URL Almacen volvio a `?cod=` (Codex lo habia cambiado a `?codigo=`, que no existe). Despues, al probar y descubrir que el HAR real usa `?bus=` (no `cod`), se cambio brevemente a `bus`, pero rompio la navegacion porque las equivalencias guardadas usan `?cod=`. Re-revertido a `cod` (estado pre-Codex).
+3. **Borrado test sin implementacion** - `tests/test_matcher_store.py` tenia `test_almacen_rejects_search_page_as_equivalence` que esperaba ValueError pero la validacion correspondiente no existe (Codex propuso en todo.md, agrego el test, nunca implemento). Eliminado.
+4. **Diagnostico carrito Almacen no se carga** - Tati probo con producto "123 LISTO! PREMEZCLA PARA PAN 385G" (codigo 11571). POST a `/add_carrito.php` devolvia body `0` (no agrega). Investigacion: HAR funcional del 2026-04-30 mostro que el POST debe incluir header `X-Requested-With: XMLHttpRequest`. Agregado al fetch del adapter Almacen. Re-test: sigue body `0`. Probado manualmente con codigo `01015` (que Tati sabia que existe) -> funciona. Probado de nuevo 11571 -> falla. Conclusion: el codigo 11571 esta de baja en el catalogo real de Almacen. Sistema funciona; data desactualizada.
+5. **Renombrado UX confuso** - `web-unified-content.js:4003` "Cargados: X | No mapeados aun: Y" -> "Cargados al carrito: X | Falta cargar al carrito: Y". El "no mapeados" confundia (Tati pensaba que no habia equivalencia cuando en realidad la equivalencia estaba pero faltaba agregar al carrito).
+6. **Ciclo de vida producto en catalogo (antifragil)** - este es el cambio mas importante. Diseño acordado con Tati: cada producto en catalogo aprendido lleva `ultima_vez_visto` (ISO) + `probable_fuera_de_catalogo` (bool) + `reaparecido_pendiente_revision` (bool). Al refrescar catalogo, productos en el batch incoming = visto hoy, no fuera. Productos que estaban y no vinieron en el incoming = marcados como `probable_fuera_de_catalogo`. Productos que estaban fuera y reaparecen = clear flag + se marcan `reaparecido_pendiente_revision=true` para que IA re-evalue equivalencia. En extension se renderiza tag amarillo "OJO" en items cuya equivalencia apunta a producto fuera. Implementado en: `app_local/catalog_store.py` (helper `merge_catalog_with_freshness`), `app_local/server.py` (save_catalog usa helper, devuelve contadores), `app_local/matcher_store.py` (`build_catalog_status_index` + `enrich_match_with_catalog_status` enriquecen match con flags), `extension/web-unified-content.js` (mapPayloadToPedido propaga flags + renderStatus muestra warning total + tag por item + CSS). 3 tests en `tests/test_catalog_lifecycle.py` (incoming nuevo, producto desaparece, producto reaparece). Backup catalogo Almacen pre-cambio en `datos/catalogo_almacen-del-celiaco_aprendido.json.backup_2026-06-21_pre_lifecycle`.
+7. **Tests** - 8 tests pasan al cierre (5 matcher + 3 lifecycle).
+8. **Threshold IA bajado de 0.30 a 0.10** - `server.py:1541-1542`. Antes, items con score local top < 30% no se mandaban a IA y se mostraban como "sin match". Tati pidio bajar el umbral (caso real: "DIMAX PRE-MEZCLA BASE" matchea 17% con "premezcla basica x 1kg dimax" - obvio para humano, no para tokenizer local).
+9. **Fallback propuesta local cuando IA se salta o falla** - cuando hay candidatos pero score < threshold (salteamos IA), se popula propuesta con el top local candidate, confianza = score local, motivo "Candidato local con baja similaridad". Igual cuando IA falla. Asi va al filtro "baja" en la tabla, no a "sin match". Tati: "sin match = no hay producto. Si hay candidato con bajo porcentaje, va al rango de baja".
+10. **Manifest version** 0.1.16 -> 0.1.23 acumulado de toda la sesion.
+
+### Lo que NO ANDA al cierre (urgente para manana)
+
+1. **CRITICO: tabla de revision sigue mostrando "sin match" para items con score < 30%.** Tati reporta ejemplo con producto "CARILO TOSTADAS DE ARROZ MOLINOS DEL BOSQUE DULCES SIN AZUCAR" (score 27.77%, candidato existe en el catalogo). Sigue saliendo el mensaje "El candidato mas parecido alcanzo solo 28%; era demasiado diferente para consultar a la IA. Sin match". Investigacion al cierre: `sombra_matcheo_almacendelceliaco.jsonl` tiene 5 records de CARILO (idx 30, 4, 16, 315, 417) TODOS con `fuente=skip` + `propuesta=null`. Eso es comportamiento VIEJO (pre-fix threshold). Hipotesis posibles:
+   - **(A)** Server no se reinicio efectivamente. Tati dice que reinicio pero el ultimo record idx=504 ts=20:58:38 sigue con `fuente=skip` para items que con threshold=0.10 deberian ir a IA. Verificar la proxima sesion HOW Tati reinicia el asistente; si solo recarga la extension o el navegador, el server Python sigue con codigo viejo en memoria.
+   - **(B)** Aun reiniciando server, los records VIEJOS (idx 4, 16, 30, 315, 417 de CARILO) persisten en sombra y la tabla los muestra. Cada run de batch agrega lineas nuevas con idx distinto, no reemplaza. El dedup actual en `load_sombra_matcheo` es por idx, no por item, asi que ambos coexisten.
+   - **(C)** Aunque corra el codigo nuevo, IA puede responder con `nombre: "sin_match"` para items que considere demasiado diferentes. En ese caso propuesta queda con name="sin_match" y `batchIsNoMatch` en JS devuelve true, mostrando el motivo score-based del fallback. Esto es comportamiento esperado, pero parece "no andar".
+2. **Limpieza ORGANICA del sombra_matcheo.** Tati dijo explicitamente: "VOS NO BORRES NADA A MANO, ESTO TIENE QUE ANDAR ORGANICAMENTE. COMO HAGO PARA QUE QUEDE SIN RESTOS DE LO ANTERIOR LA EXTENSION?". Necesita un mecanismo que limpie los records stale sin que Tati ni el agente tengan que borrar a mano. Propuesta: cuando batch genera record nuevo para un item con misma identidad (`codigo|producto`), marcar todos los records previos no resueltos para ese item como `estado_sombra="superseded"` o eliminarlos del archivo. O dedup por item_key en `load_sombra_matcheo` quedandose con el de mayor idx (mas reciente). Pendiente diseñar y elegir.
+
+### Pendientes que quedaron sin tocar (segundo pedido del dia)
+
+1. **Asignar equivalencia manual personalizada en la extension.** Tati: "TAMPOCO TENEMOS MECANISMO DE ASIGNAR MANUALMENTE EL CODIGO EN PRODUCTOS EN LA MISMA EXTENSION. CODIGO O URL, O NOMBRE CORRECTO. ESTARIA BUENO PODER FIJAR EQUIVALENCIA A UN TIPEO PUNTUAL EN EL BUSCADOR. NO? OSEA, PONGO ID Y EL CODIGO, Y LE CONFIRMO EQUIVALENCIA A MANO Y EL SISTEMA DEBE RECORDAR QUE SI BUSCA CON ID Y CON LITERAL LO QUE DICE AHI EL PRODUCTO SE ENCUENTRA". Requeriria: input manual en el panel de la extension (codigo + url + nombre o termino busqueda) + boton confirmar equivalencia + backend que guarde la equivalencia con `metodo_busqueda` segun lo que Tati ingreso (codigo / url / nombre).
+2. **Reaparecido pendiente_revision flow** - en el ciclo de vida del catalogo agregue el flag `reaparecido_pendiente_revision=true` pero NO implemente el flow que toma esos productos y los manda a IA para re-evaluar la equivalencia + entrar a la tabla de revision. Solo se setea el flag.
+3. **Probar carrito otros proveedores** - solo se probo Almacen. CV Natural, Bensor, Nutrer pueden necesitar headers/parametros propios al agregar (como X-Requested-With en Almacen). Mirar HAR de cada uno si fallan.
+
+### Decisiones de Tati en la sesion (importantes para recordar)
+
+- "Sin match" = NO hay producto candidato en el catalogo. Si hay candidato con bajo porcentaje, va al filtro "baja", no a "sin match".
+- Rechaza borrado manual: "esto tiene que andar organicamente".
+- Rechaza hacer cambios que tengan probabilidad de romper algo (regla guardada en MEMANTO 2026-06-21).
+- Habla en criollo, sin jerga tecnica. Es regla guardada en MEMANTO.
+
+### Archivos modificados en la sesion (working tree pre-commit)
+
+- `app_local/server.py` (save_catalog usa helper, load_equivalence_lookup enriquece matches, threshold IA 0.10, fallback propuesta local skip y falla IA)
+- `app_local/matcher_store.py` (build_catalog_status_index, enrich_match_with_catalog_status, match_from_stable_record incluye flags catalogo)
+- `app_local/catalog_store.py` (merge_catalog_with_freshness)
+- `extension_chrome_buena_vida/web-unified-content.js` (revert URL normalize cod, header X-Requested-With, rename UX cartel, mapPayloadToPedido flags, renderStatus warning + tag, CSS)
+- `extension_chrome_buena_vida/manifest.json` (0.1.16 -> 0.1.23)
+- `tests/test_matcher_store.py` (borrado test sin implementacion)
+- `tests/test_catalog_lifecycle.py` (nuevo, 3 tests)
+- `datos/catalogo_almacen-del-celiaco_aprendido.json` (backup hecho, no modificado a mano)
+- `datos/equivalencias_proveedores.json` (1 prueba breve 11571 -> 01015 y revertida)
+- `tasks/todo.md` (actualizado con plan ciclo vida marcado completo)
+
+### Como retomar manana (primer paso concreto)
+
+1. Leer este handoff entero.
+2. Decirle a Tati: "Manana arrancamos chequeando si el server se reinicia bien y limpieza organica del sombra". 
+3. Pedirle a Tati: COMO reinicia el asistente (cmd, script, doble click, etc) para descartar hipotesis (A) de pendiente 1.
+4. Verificar que el codigo de `server.py:1541-1542` tenga `score_cutoff_skip_ia: float = 0.10`.
+5. Diseñar limpieza organica del sombra y proponerla antes de codear.
+
+---
+
+## 14. SESION 2026-06-21 - UX cleanup extension (notitas.txt 1, 2, 3)
+
+### Cambios
+
+1. **Fix score > 100% en matcheador local** (`server.py:949`) - `candidate_score` podia devolver hasta 1.70 por bonus de nombre/SKU. Capped a `min(score, 1.0)`.
+2. **Renombrado boton tramposo dashboard** (`static/index.html`) - "Actualizar todos los catalogos" -> "Ver estado de catalogos". No descargaba nada, solo muestra estado de cada catalogo guardado.
+3. **Unificacion tabla de revision** (`extension/web-unified-content.js`)
+   - "Revisar lote IA pendiente" -> **"Tabla de revision y confirmacion"**.
+   - "Generar matcheo masivo IA" -> "Pedir sugerencias IA".
+   - Eliminado boton "Lista de pendientes" + funcion `showPendingSummary` + div `pending-list` + CSS asociado. Era version inferior de la tabla.
+4. **Orden del pedido por grupo** (`web-unified-content.js`) - nueva `sortPedidoByMatchGroup` aplicada en los 3 puntos donde se carga el pedido. Orden: (0) con coincidencia confirmada, (1) con sugerencia, (2) sin match.
+5. **Buscador dentro de la extension** (`web-unified-content.js`) - input `#${PREFIX}-find-in-order` en la seccion order-tools. Filtra en vivo por nombre o codigo, click salta al item.
+6. **Manifest** 0.1.16 -> 0.1.17.
+
+### Pendientes (notitas.txt 4, 5, 6)
+
+- Nota 4: bug "cargo 72 fideos Blue Patna Cditos" - falta info de Tati.
+- Nota 5: per-proveedor "buscar por nombre/ID/SKU" - ya hay logica pero falta entender problema concreto.
+- Nota 6: extension aparece inactiva - necesita consola DevTools cuando ocurre.
+
+### Reglas de sesion (incidente honestidad)
+
+Ver seccion 1.6. Tati corrigio que en sesion 2026-06-19 yo afirme cosas sobre el codigo sin haberlo leido (Excel/Dux, refresh-all). Regla activa: leer codigo antes de afirmar.
 
 ---
 

@@ -447,12 +447,16 @@
       confianza: Number(record.confianza || 1),
       requiere_revision: Boolean(record.requiere_revision),
       busqueda_usable: record.busqueda_usable || record.sku_proveedor || record.producto_proveedor || "",
+      metodo_busqueda: record.metodo_busqueda || "",
       product_id: record.product_id_proveedor || record.product_id || cvNaturalProductIdFromUrl(record.url_proveedor || record.url),
       sku: record.sku_proveedor || record.sku || "",
       nombre: record.producto_proveedor || record.nombre || "",
       descripcion: record.descripcion_proveedor || record.descripcion || "",
       url: record.url_proveedor || record.url || "",
       precio: record.precio_referencia || record.precio || "",
+      probable_fuera_de_catalogo: Boolean(record.probable_fuera_de_catalogo),
+      ultima_vez_visto: record.ultima_vez_visto || "",
+      reaparecido_pendiente_revision: Boolean(record.reaparecido_pendiente_revision),
     };
   }
 
@@ -539,6 +543,13 @@
     return provider.engine !== "odoo";
   }
 
+  function shouldOpenConfirmedMatchDirectly(match) {
+    if (provider.id === "almacen_del_celiaco" && match?.metodo_busqueda === "nombre") {
+      return false;
+    }
+    return canOpenConfirmedUrlDirectly();
+  }
+
   function cartUrlForProvider() {
     switch (provider.engine) {
       case "odoo":
@@ -574,6 +585,107 @@
     return state.pedido
       .map((item, index) => ({ item, index, motivo: inferredPendingReason(item) }))
       .filter(({ item }) => !["cargado", "equivalencia_confirmada", "confirmado", "tratado"].includes(String(item.estado || "")));
+  }
+
+  function matchGroupOrder(item) {
+    const estado = String(item?.estado || "").toLowerCase();
+    const match = matchForItem(item);
+    const matchEstado = String(match?.estado || "").toLowerCase();
+    const matchConfirmado = matchEstado === "confirmado" || (Number(match?.confianza) >= 1 && match?.requiere_revision !== true);
+    if (estado === "equivalencia_confirmada" || estado === "confirmado" || estado === "tratado" || matchConfirmado) {
+      return 0;
+    }
+    if (match && (match.url || isUsableSearchValue(match.nombre) || isUsableSearchValue(match.busqueda_usable))) {
+      return 1;
+    }
+    return 2;
+  }
+
+  function matchCoverage() {
+    const counts = [0, 0, 0];
+    state.pedido.forEach((item) => {
+      counts[matchGroupOrder(item)] += 1;
+    });
+    const total = state.pedido.length;
+    const percentages = total
+      ? counts.map((count) => Math.round((count / total) * 100))
+      : [0, 0, 0];
+    const widths = total
+      ? counts.map((count) => (count / total) * 100)
+      : [0, 0, 0];
+    return { counts, percentages, widths, total };
+  }
+
+  function sortPedidoByMatchGroup(pedido) {
+    if (!Array.isArray(pedido) || pedido.length <= 1) return pedido;
+    const indexed = pedido.map((item, originalIndex) => ({ item, originalIndex, group: matchGroupOrder(item) }));
+    indexed.sort((a, b) => {
+      if (a.group !== b.group) return a.group - b.group;
+      return a.originalIndex - b.originalIndex;
+    });
+    return indexed.map(({ item }) => item);
+  }
+
+  function groupLabel(group) {
+    if (group === 0) return "Coincide";
+    if (group === 1) return "Sugerencia";
+    return "Sin match";
+  }
+
+  function findInOrder(query) {
+    const q = normalizeText(String(query || ""));
+    if (!q || q.length < 2) return [];
+    return state.pedido
+      .map((item, index) => ({ item, index }))
+      .filter(({ item }) => {
+        const name = normalizeText(item.producto || "");
+        const code = normalizeText(item.codigo_buena_vida || item.codigo || "");
+        return name.includes(q) || code.includes(q);
+      })
+      .slice(0, 25);
+  }
+
+  function renderFindResults(query) {
+    const container = document.querySelector(`#${PREFIX}-find-results`);
+    if (!container) return;
+    if (!query || !String(query).trim()) {
+      container.dataset.open = "false";
+      container.innerHTML = "";
+      return;
+    }
+    const results = findInOrder(query);
+    if (!results.length) {
+      container.dataset.open = "true";
+      container.innerHTML = `<div class="small" style="padding:6px;color:#888">Sin coincidencias en el pedido.</div>`;
+      return;
+    }
+    container.dataset.open = "true";
+    container.innerHTML = results.map(({ item, index }) => {
+      const group = matchGroupOrder(item);
+      return `
+        <button class="find-row" type="button" data-index="${index}">
+          <span class="find-group" data-group="${group}">${escapeHtml(groupLabel(group))}</span>
+          <span>
+            <strong>${escapeHtml(item.producto || "")}</strong>
+            <div class="find-meta">${escapeHtml(item.cantidad || "sin cantidad")}${item.codigo_buena_vida ? ` &middot; ${escapeHtml(item.codigo_buena_vida)}` : ""}</div>
+          </span>
+        </button>`;
+    }).join("");
+    container.querySelectorAll(".find-row").forEach((node) => {
+      node.addEventListener("click", () => {
+        const idx = Number(node.dataset.index);
+        if (Number.isFinite(idx)) {
+          state.indice = idx;
+          saveState();
+          renderStatus();
+          const input = document.querySelector(`#${PREFIX}-find-in-order`);
+          if (input) input.value = "";
+          container.dataset.open = "false";
+          container.innerHTML = "";
+          notify(`Saltando a: ${state.pedido[idx]?.producto || ""}`);
+        }
+      });
+    });
   }
 
   function goToPending(index) {
@@ -704,6 +816,13 @@
             equivalencia: payload || {},
           });
           console.warn(`[BV postToLocal] sendMessage result:`, JSON.stringify(result));
+          return result?.ok ? result.payload || result : null;
+        }
+        if (path === "/api/equivalences/undo") {
+          const result = await chrome.runtime.sendMessage({
+            type: "BV_UNDO_EQUIVALENCE",
+            undo: payload || {},
+          });
           return result?.ok ? result.payload || result : null;
         }
       } catch (e) {
@@ -1935,17 +2054,22 @@
         const qty = quantityNumber(raw);
         const code = match?.sku || match?.product_id || current.sku || current.product_id
           || new URL(location.href).searchParams.get("cod") || "";
+        console.log("[BV almacen agregar] match=", match, "current=", current, "code=", code, "qty=", qty);
         if (!code || !qty) {
+          console.warn("[BV almacen agregar] FAIL: code o qty vacio. code=", code, "qty=", qty);
           return false;
         }
 
         const before = await readCartSnapshot();
+        console.log("[BV almacen agregar] readCartSnapshot before=", before);
         if (!before) {
+          console.warn("[BV almacen agregar] FAIL: no pude leer carrito (sesion no activa?)");
           return false;
         }
         const beforeQty = before.quantities.get(String(code)) || 0;
         const requestedQty = Number(qty) || 0;
         if (beforeQty >= requestedQty) {
+          console.log("[BV almacen agregar] OK: ya estaba en carrito con cantidad suficiente");
           return true;
         }
 
@@ -1957,21 +2081,30 @@
           const response = await fetch("/add_carrito.php", {
             method: "POST",
             credentials: "include",
-            headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+              "X-Requested-With": "XMLHttpRequest",
+            },
             body: form.toString(),
           });
+          const respText = await response.clone().text().catch(() => "");
+          console.log("[BV almacen agregar] POST /add_carrito.php status=", response.status, "ok=", response.ok, "body=", respText.slice(0, 300));
           if (!response.ok) {
+            console.warn("[BV almacen agregar] FAIL: POST devolvio status no-ok");
             return false;
           }
           for (let attempt = 0; attempt < 8; attempt += 1) {
             await sleep(250);
             const after = await readCartSnapshot();
             const afterQty = after?.quantities.get(String(code)) || 0;
+            console.log(`[BV almacen agregar] verificacion attempt=${attempt} afterQty=${afterQty} beforeQty=${beforeQty} requestedQty=${requestedQty}`);
             if (afterQty > beforeQty || afterQty >= requestedQty) {
               return true;
             }
           }
-        } catch {
+          console.warn("[BV almacen agregar] FAIL: carrito no se actualizo en 8 intentos");
+        } catch (err) {
+          console.warn("[BV almacen agregar] FAIL: excepcion en fetch", err);
           return false;
         }
         return false;
@@ -2389,7 +2522,7 @@
     const mode = options.mode || runtime.searchMode || "auto";
     const explicitMode = Boolean(options.mode);
     const isConfirmed = (m) => m?.url && (m?.estado === "confirmado" || m?.confianza >= 1);
-    if (!explicitMode && isConfirmed(match) && canOpenConfirmedUrlDirectly()) {
+    if (!explicitMode && isConfirmed(match) && shouldOpenConfirmedMatchDirectly(match)) {
       location.href = match.url;
       return;
     }
@@ -2412,7 +2545,7 @@
       input.value = term;
     }
     const refreshedMatch = matchForItem(item);
-    if (!explicitMode && isConfirmed(refreshedMatch) && canOpenConfirmedUrlDirectly()) {
+    if (!explicitMode && isConfirmed(refreshedMatch) && shouldOpenConfirmedMatchDirectly(refreshedMatch)) {
       location.href = refreshedMatch.url;
       return;
     }
@@ -2472,7 +2605,7 @@
   }
 
   function loadPayloadIntoPanel(payload, panelText = "") {
-    state.pedido = mapPayloadToPedido(payload);
+    state.pedido = sortPedidoByMatchGroup(mapPayloadToPedido(payload));
     state.indice = 0;
     state.log = [];
     state.auto = null;
@@ -2545,7 +2678,7 @@
           item.estado = prev.estado;
         }
       }
-      state.pedido = assigned;
+      state.pedido = sortPedidoByMatchGroup(assigned);
       state.indice = 0;
       state.log = [];
       state.auto = null;
@@ -2681,7 +2814,10 @@
     const targetUrl = match?.url || "";
     const navKey = `${STORAGE_PREFIX}:auto-navigating`;
     const isConfirmedMatch = match?.estado === "confirmado" || Number(match?.confianza) >= 1;
-    if (targetUrl && (canOpenConfirmedUrlDirectly() || isConfirmedMatch) && !sameCleanUrl(location.href, targetUrl)) {
+    const canNavigateToMatch = provider.id === "almacen_del_celiaco"
+      ? match?.metodo_busqueda !== "nombre"
+      : (canOpenConfirmedUrlDirectly() || isConfirmedMatch);
+    if (targetUrl && canNavigateToMatch && !sameCleanUrl(location.href, targetUrl)) {
       notify(`Abriendo ficha: ${item.producto}`);
       sessionStorage.setItem(navKey, "1");
       location.href = sameOriginUrl(targetUrl);
@@ -2831,21 +2967,20 @@
   const batchState = {
     propuestas: [],          // raw del backend (cada uno con item, propuesta, candidatos_locales_top5, etc)
     decisiones: new Map(),   // idx -> "ok" | "no" | "skip"
-    filter: "alta",          // "alta" | "media" | "baja" | "todas"
+    filter: "alta",          // "alta" | "media" | "baja" | "sin_match" | "todas"
     activeIdx: 0,            // indice activo dentro de la lista filtrada
-    counters: { alta: 0, media: 0, baja: 0, todas: 0 },
+    counters: { alta: 0, media: 0, baja: 0, sin_match: 0, todas: 0 },
   };
 
-  function batchTierForConf(conf) {
-    const c = Number(conf || 0);
-    if (c >= 0.95) return "alta";
-    if (c >= 0.80) return "media";
-    return "baja";
+  function batchTierForEntry(entry) {
+    return BVShared.batchTier(entry);
   }
 
   function batchFilteredList() {
-    if (batchState.filter === "todas") return batchState.propuestas;
-    return batchState.propuestas.filter((p) => batchTierForConf(p.propuesta?.confianza) === batchState.filter);
+    const filtered = batchState.filter === "todas"
+      ? batchState.propuestas
+      : batchState.propuestas.filter((entry) => batchTierForEntry(entry) === batchState.filter);
+    return BVShared.sortBatchEntries(filtered);
   }
 
   function batchSetFilter(filter) {
@@ -2963,9 +3098,9 @@
   }
 
   function batchUpdateCounters() {
-    const c = { alta: 0, media: 0, baja: 0, todas: batchState.propuestas.length };
+    const c = { alta: 0, media: 0, baja: 0, sin_match: 0, todas: batchState.propuestas.length };
     for (const p of batchState.propuestas) {
-      c[batchTierForConf(p.propuesta?.confianza)]++;
+      c[batchTierForEntry(p)]++;
     }
     batchState.counters = c;
   }
@@ -2980,21 +3115,22 @@
     } else {
       container.innerHTML = list.map((p, i) => {
         const conf = Number(p.propuesta?.confianza || 0);
-        const tier = batchTierForConf(conf);
+        const tier = batchTierForEntry(p);
+        const noMatch = tier === "sin_match";
         const decision = batchState.decisiones.get(p.idx) || "";
         const isActive = i === batchState.activeIdx;
         const pName = p.item?.producto || "";
         const candName = p.propuesta?.nombre || "(IA sin match)";
-        const motivo = p.propuesta?.motivo || "";
+        const motivo = noMatch ? BVShared.batchNoMatchReason(p) : (p.propuesta?.motivo || "Sin explicacion de la IA.");
         return `
           <div class="batch-row" data-list-idx="${i}" data-prop-idx="${p.idx}" data-active="${isActive ? 'true' : 'false'}" data-decision="${decision}">
             <div class="col-bv">${escapeHtml(pName)}<div class="row-meta">${escapeHtml(p.item?.cantidad || '')}</div></div>
             <div class="col-prov">${escapeHtml(candName)}<div class="row-meta">${escapeHtml(motivo).slice(0,140)}</div></div>
-            <div class="col-conf" data-tier="${tier}">${(conf*100).toFixed(0)}%</div>
+            <div class="col-conf" data-tier="${tier}">${noMatch ? "Sin match" : `${(conf*100).toFixed(0)}%`}</div>
             <div class="col-acciones">
               <button class="btn-no" data-action="no" data-on="${decision==='no'?'true':'false'}" title="Flecha izquierda">NO</button>
               <button class="btn-skip" data-action="skip" data-on="${decision==='skip'?'true':'false'}" title="Espacio">Saltar</button>
-              <button class="btn-ok" data-action="ok" data-on="${decision==='ok'?'true':'false'}" title="Flecha derecha">OK</button>
+              <button class="btn-ok" data-action="ok" data-on="${decision==='ok'?'true':'false'}" title="Flecha derecha" ${noMatch ? "disabled" : ""}>OK</button>
             </div>
           </div>`;
       }).join("");
@@ -3024,6 +3160,10 @@
       const span = overlay.querySelector(`[data-counter='${k}']`);
       if (span) span.textContent = batchState.counters[k];
     });
+    overlay.querySelectorAll(`[data-bulk]`).forEach((button) => {
+      button.disabled = batchState.filter === "sin_match";
+      button.title = batchState.filter === "sin_match" ? "Los productos sin match no se pueden aprobar." : "";
+    });
     // Counters
     const okCount = Array.from(batchState.decisiones.values()).filter((v) => v === "ok").length;
     const noCount = Array.from(batchState.decisiones.values()).filter((v) => v === "no").length;
@@ -3038,6 +3178,11 @@
 
   function batchSetDecision(propIdx, action) {
     if (!["ok","no","skip"].includes(action)) return;
+    const entry = batchState.propuestas.find((proposal) => proposal.idx === propIdx);
+    if (action === "ok" && BVShared.batchIsNoMatch(entry)) {
+      notify("Un producto sin match no se puede aprobar. Marcalo NO o Saltar.");
+      return;
+    }
     batchState.decisiones.set(propIdx, action);
     // Avanzar al siguiente en la lista filtrada
     const list = batchFilteredList();
@@ -3176,7 +3321,7 @@
       }
       const { candidate, line } = applyAiSuggestionToItem(item, payload);
       saveState();
-      showPendingSummary();
+      renderStatus();
       await showPanelReport("IA sugerir", `${line}\n\nCandidatos locales:\n${candidatesText}\n\nNo se cargo nada. Abrir sugerido y confirmar equivalencia si Tati lo valida.`);
       notify(candidate ? "IA sugirio un producto. Abrir sugerido para revisarlo." : "IA no encontro candidato claro.");
     } catch (error) {
@@ -3192,7 +3337,7 @@
     const pendientes = pendingItems();
     if (!pendientes.length) {
       notify("No quedan pendientes para revisar con IA.");
-      showPendingSummary();
+      renderStatus();
       return;
     }
     const ok = await confirmPanel(
@@ -3239,13 +3384,13 @@
         failed += 1;
       }
       saveState();
-      showPendingSummary();
+      renderStatus();
       await sleep(700);
     }
     clearActivity();
     state.indice = Math.min(originalIndex, Math.max(0, state.pedido.length - 1));
     saveState();
-    showPendingSummary();
+    renderStatus();
     notify(`IA termino pendientes. Sugeridos: ${suggested}. Sin candidato/error: ${failed}.`);
   }
 
@@ -3509,6 +3654,8 @@
     }
     const confirmButton = document.querySelector(`#${PREFIX}-confirm`);
     if (confirmButton) {
+      const canUndo = Boolean(currentItem()?.equivalence_undo?.server);
+      confirmButton.textContent = canUndo ? "Deshacer equivalencia" : "Confirmar equiv.";
       confirmButton.disabled = false;
     }
 
@@ -3590,54 +3737,6 @@
         return;
       }
     }
-  }
-
-  function showPendingSummary() {
-    if (!state.pedido.length) {
-      notify("Primero trae el pedido desde el asistente.");
-      return;
-    }
-    const summary = document.querySelector(`#${PREFIX}-pending-list`);
-    if (!summary) {
-      return;
-    }
-    const pendientes = pendingItems();
-    const cargados = state.pedido.filter((item) => item.estado === "cargado").length;
-    summary.dataset.open = "true";
-    if (!pendientes.length) {
-      summary.innerHTML = `<strong>No quedan pendientes.</strong><br><span class="small">Cargados: ${cargados}/${state.pedido.length}</span>`;
-      notify("No quedan pendientes.");
-      return;
-    }
-    summary.innerHTML = `
-      <div class="pending-head">
-        <strong>No mapeados aun: ${pendientes.length}</strong>
-        <span class="small">Cargados: ${cargados}/${state.pedido.length}</span>
-      </div>
-      ${pendientes.map(({ item, index, motivo }) => `
-        <button class="pending-row" type="button" data-index="${index}">
-          <strong>${index + 1}. ${escapeHtml(item.producto)}</strong>
-          <span>${escapeHtml(item.cantidad || "sin cantidad")}</span>
-          <small>${escapeHtml(motivo)}</small>
-          <span class="pending-actions">
-            <span data-action="go" data-index="${index}">Ir</span>
-            <span data-action="search" data-index="${index}">Buscar otra</span>
-          </span>
-        </button>
-      `).join("")}
-    `;
-    summary.querySelectorAll(".pending-row").forEach((button) => {
-      button.addEventListener("click", () => goToPending(Number(button.dataset.index)));
-    });
-    summary.querySelectorAll("[data-action]").forEach((node) => {
-      node.addEventListener("click", (event) => {
-        event.stopPropagation();
-        const index = Number(node.dataset.index);
-        if (node.dataset.action === "go") goToPending(index);
-        if (node.dataset.action === "search") choosePendingAlternative(index);
-      });
-    });
-    notify(`No mapeados aun: ${pendientes.length}. Cargados: ${cargados}/${state.pedido.length}.`);
   }
 
   async function exportLog() {
@@ -3728,11 +3827,46 @@
     }
   }
 
+  async function undoEquivalence(item) {
+    const undo = item?.equivalence_undo;
+    if (!undo?.server) {
+      notify("No hay una reversion segura disponible para esta equivalencia.");
+      return;
+    }
+    const ok = await confirmPanel(
+      "Deshacer equivalencia",
+      `Se restaurara el estado anterior de:\n\n${item.producto}\n\nEl servidor creara un backup antes de modificar las equivalencias.`,
+      "Deshacer",
+      "Cancelar"
+    );
+    if (!ok) return;
+    const result = await postToLocal("/api/equivalences/undo", undo.server);
+    if (!result?.ok) {
+      notify("No se pudo deshacer. La equivalencia actual no fue modificada.");
+      return;
+    }
+    const previous = undo.previous_ui || {};
+    item.estado = previous.estado || "pendiente";
+    if (previous.match_proveedor) item.match_proveedor = previous.match_proveedor;
+    else delete item.match_proveedor;
+    if (previous.match) item.match = previous.match;
+    else delete item.match;
+    if (previous.motivo_pendiente) item.motivo_pendiente = previous.motivo_pendiente;
+    else delete item.motivo_pendiente;
+    delete item.equivalence_undo;
+    saveState();
+    logAction("deshacer_equivalencia");
+    notify("Equivalencia deshecha. Se restauro el estado anterior.");
+  }
+
   async function confirmEquivalence() {
-    try { console.warn(`[BV ${provider.id}] click Confirmar equiv. recibido`); } catch {}
     const item = currentItem();
     if (!item) {
       notify("No hay producto pendiente.");
+      return;
+    }
+    if (item.equivalence_undo?.server) {
+      await undoEquivalence(item);
       return;
     }
     const product = adapter.extraerProductoActual();
@@ -3758,6 +3892,19 @@
       busqueda_usable: usableSearch,
       origen: "confirmado_desde_asistente_web",
     };
+    const confirmed = await confirmPanel(
+      "Confirmar equivalencia",
+      `Producto Buena Vida:\n${payload.producto_buena_vida}\n\nProducto proveedor:\n${payload.producto_proveedor}\n\nCodigo: ${payload.product_id_proveedor || payload.sku_proveedor || "sin codigo"}\nURL: ${payload.url_proveedor}`,
+      "Confirmar",
+      "Cancelar"
+    );
+    if (!confirmed) return;
+    const previousUi = {
+      estado: item.estado,
+      match_proveedor: item.match_proveedor ? JSON.parse(JSON.stringify(item.match_proveedor)) : null,
+      match: item.match ? JSON.parse(JSON.stringify(item.match)) : null,
+      motivo_pendiente: item.motivo_pendiente || "",
+    };
     const saved = await postToLocal("/api/equivalences/save", payload);
     if (saved) {
       item.estado = "equivalencia_confirmada";
@@ -3773,12 +3920,15 @@
         url: payload.url_proveedor,
         precio: payload.precio_referencia,
       };
+      if (saved.undo) {
+        item.equivalence_undo = { server: saved.undo, previous_ui: previousUi };
+      }
       saveState();
       logAction("confirmar_equivalencia", { producto_proveedor: payload.producto_proveedor });
       notify("Equivalencia confirmada y guardada.");
       return;
     }
-    await copyJsonToClipboard(payload, "No pude guardar en la app local. Deje la equivalencia copiada.");
+    notify("No pude guardar la equivalencia. No se modifico ningun dato.");
   }
 
   function notify(message) {
@@ -3827,15 +3977,36 @@
   function renderStatus() {
     const progress = document.querySelector(`#${PREFIX}-progress`);
     const currentBox = document.querySelector(`#${PREFIX}-current`);
-    if (!progress || !currentBox) {
+    const coverage = document.querySelector(`#${PREFIX}-match-coverage`);
+    if (!progress || !currentBox || !coverage) {
       return;
     }
     const current = currentItem();
     const loaded = state.pedido.filter((item) => item.estado === "cargado").length;
     const pending = pendingItems().length;
+    const { counts, percentages, widths, total } = matchCoverage();
+    const fueraCount = state.pedido.filter((item) => matchForItem(item)?.probable_fuera_de_catalogo).length;
     progress.textContent = state.pedido.length ? `${Math.min(state.indice + 1, state.pedido.length)} / ${state.pedido.length}` : "Sin pedido";
+    coverage.dataset.visible = total ? "true" : "false";
+    coverage.innerHTML = total
+      ? `<div class="match-coverage-bar" aria-label="Confirmadas ${percentages[0]}%, sugerencias ${percentages[1]}%, sin match ${percentages[2]}%">
+          <span class="confirmed" style="width:${widths[0]}%"></span>
+          <span class="suggested" style="width:${widths[1]}%"></span>
+          <span class="unmatched" style="width:${widths[2]}%"></span>
+        </div>
+        <div class="match-coverage-legend">
+          <span class="confirmed">Confirmadas ${percentages[0]}% (${counts[0]})</span>
+          <span class="suggested">Sugerencias ${percentages[1]}% (${counts[1]})</span>
+          <span class="unmatched">Sin match ${percentages[2]}% (${counts[2]})</span>
+        </div>
+        ${fueraCount ? `<div class="match-coverage-warning">OJO: ${fueraCount} producto(s) con equivalencia a items que pueden no estar mas en el catalogo del proveedor.</div>` : ""}`
+      : "";
+    const currentMatch = current ? matchForItem(current) : null;
+    const fueraTag = currentMatch?.probable_fuera_de_catalogo
+      ? `<div class="fuera-de-catalogo-tag">OJO: el producto del proveedor puede no estar mas en el catalogo. Verificar antes de cargar.</div>`
+      : "";
     currentBox.innerHTML = current
-      ? `<strong>${escapeHtml(current.producto)}</strong><br><span>${escapeHtml(current.cantidad)}</span><br><small>${escapeHtml(current.estado)}</small><br><span class="small">Cargados: ${loaded} | No mapeados aun: ${pending}</span>`
+      ? `<strong>${escapeHtml(current.producto)}</strong><br><span>${escapeHtml(current.cantidad)}</span><br><small>${escapeHtml(current.estado)}</small><br><span class="small">Cargados al carrito: ${loaded} | Falta cargar al carrito: ${pending}</span>${fueraTag}`
       : "Pega un pedido para empezar.";
     renderPanelMode();
     renderHealthSummary();
@@ -3864,6 +4035,7 @@
         #${PANEL_ID} .small{font-size:12px!important;color:#53635a!important}
         #${PANEL_ID} textarea{width:100%!important;min-height:84px!important;box-sizing:border-box!important;resize:vertical!important;border:1px solid #cdd5cb!important;border-radius:6px!important;padding:8px!important;font:12px/1.35 Consolas,monospace!important;color:#1f2933!important;background:#fff!important}
         #${PANEL_ID} input{width:100%!important;min-height:38px!important;border:1px solid #cdd5cb!important;border-radius:6px!important;padding:8px!important;font:12px/1.35 Arial,sans-serif!important;color:#1f2933!important;background:#fff!important}
+        #${PANEL_ID} select{width:100%!important;min-height:34px!important;border:1px solid #cdd5cb!important;border-radius:6px!important;padding:6px!important;font:12px/1.35 Arial,sans-serif!important;color:#1f2933!important;background:#fff!important}
         #${PANEL_ID} button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;width:100%!important;border:0!important;border-radius:6px!important;padding:7px 8px!important;background:${provider.themeColor}!important;color:#fff!important;cursor:pointer!important;font-weight:700!important;font-size:12px!important;line-height:1.2!important;text-align:center!important;white-space:normal!important}
         #${PANEL_ID} button.secondary{background:#eef3ec!important;color:#334433!important}
         #${PANEL_ID} button.secondary[data-active='true']{background:${provider.themeColor}!important;color:#fff!important}
@@ -3878,16 +4050,33 @@
         #${PREFIX}-activity{margin-top:8px!important}
         #${PANEL_ID} .activity-bar{height:8px!important;border-radius:999px!important;background:#dfe8dc!important;overflow:hidden!important}
         #${PANEL_ID} .activity-bar span{display:block!important;height:100%!important;width:0!important;background:${provider.themeColor}!important}
+        #${PREFIX}-match-coverage[data-visible='false']{display:none!important}
+        #${PREFIX}-match-coverage{margin:8px 0!important}
+        #${PANEL_ID} .match-coverage-bar{display:flex!important;width:100%!important;height:12px!important;overflow:hidden!important;border-radius:999px!important;background:#e5e7eb!important}
+        #${PANEL_ID} .match-coverage-bar span{display:block!important;height:100%!important}
+        #${PANEL_ID} .match-coverage-bar .confirmed{background:#52c41a!important}
+        #${PANEL_ID} .match-coverage-bar .suggested{background:#fadb14!important}
+        #${PANEL_ID} .match-coverage-bar .unmatched{background:#ff4d4f!important}
+        #${PANEL_ID} .match-coverage-legend{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:4px!important;margin-top:5px!important;font-size:10px!important;font-weight:700!important;text-align:center!important}
+        #${PANEL_ID} .match-coverage-legend .confirmed{color:#389e0d!important}
+        #${PANEL_ID} .match-coverage-legend .suggested{color:#ad8b00!important}
+        #${PANEL_ID} .match-coverage-legend .unmatched{color:#cf1322!important}
+        #${PANEL_ID} .match-coverage-warning{margin-top:6px!important;padding:6px 8px!important;background:#fffbe6!important;border:1px solid #ffe58f!important;border-radius:6px!important;color:#7a5b1f!important;font-size:11px!important;font-weight:700!important;text-align:center!important}
+        #${PANEL_ID} .fuera-de-catalogo-tag{margin-top:6px!important;padding:6px 8px!important;background:#fffbe6!important;border:1px solid #ffe58f!important;border-radius:6px!important;color:#7a5b1f!important;font-size:11px!important;font-weight:700!important}
         #${PREFIX}-current{border:1px solid #e2e8df!important;border-radius:6px!important;padding:8px!important;margin:8px 0!important;background:#f8faf7!important;color:#1f2933!important}
         #${PREFIX}-page-guard{margin-top:8px!important;padding:8px!important;border-radius:6px!important;background:#f6efe0!important;color:#7a5b1f!important}
         #${PREFIX}-page-guard[data-ready='true']{background:#e8f4e7!important;color:#35613a!important}
         #${PREFIX}-status{margin-top:8px!important;color:#42524b!important;font-size:12px!important}
-        #${PREFIX}-pending-list{display:none!important;margin-top:8px!important;border:1px solid #d8e1d5!important;border-radius:6px!important;background:#f8faf7!important;padding:8px!important}
-        #${PREFIX}-pending-list[data-open='true']{display:block!important}
-        #${PANEL_ID} .pending-head{display:flex!important;justify-content:space-between!important;gap:8px!important;align-items:center!important;margin-bottom:8px!important}
-        #${PANEL_ID} .pending-row{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;background:#fff!important;color:#243229!important;border:1px solid #d8e1d5!important;margin-top:6px!important}
-        #${PANEL_ID} .pending-actions{display:flex!important;gap:10px!important;margin-top:6px!important;font-size:12px!important;font-weight:700!important}
-        #${PANEL_ID} .pending-actions span{cursor:pointer!important;text-decoration:underline!important}
+        #${PREFIX}-find-results{display:none!important;max-height:240px!important;overflow:auto!important;border:1px solid #d8e1d5!important;border-radius:6px!important;background:#f8faf7!important;padding:6px!important}
+        #${PREFIX}-find-results[data-open='true']{display:block!important}
+        #${PANEL_ID} .find-row{display:grid!important;grid-template-columns:auto 1fr!important;gap:6px!important;align-items:center!important;padding:6px 8px!important;margin-top:4px!important;background:#fff!important;border:1px solid #d8e1d5!important;border-radius:5px!important;cursor:pointer!important;color:#243229!important;text-align:left!important}
+        #${PANEL_ID} .find-row:hover{background:#eaf3e3!important}
+        #${PANEL_ID} .find-row strong{font-size:12px!important;color:#1f2933!important}
+        #${PANEL_ID} .find-row .find-meta{font-size:11px!important;color:#5b6b62!important}
+        #${PANEL_ID} .find-row .find-group{font-size:10px!important;font-weight:700!important;padding:2px 6px!important;border-radius:3px!important;background:#eef3ec!important;color:#395239!important}
+        #${PANEL_ID} .find-row .find-group[data-group='0']{background:#d9f7be!important;color:#237804!important}
+        #${PANEL_ID} .find-row .find-group[data-group='1']{background:#fff7e6!important;color:#ad6800!important}
+        #${PANEL_ID} .find-row .find-group[data-group='2']{background:#fff1f0!important;color:#a8071a!important}
         #${PANEL_ID} details{margin-top:8px!important}
         #${PANEL_ID} details summary{cursor:pointer!important;font-weight:700!important;color:#1f2933!important}
         #${PREFIX}-log{margin-top:8px!important;display:grid!important;gap:6px!important}
@@ -3918,8 +4107,10 @@
         #${PREFIX}-batch-table .col-conf[data-tier='alta']{background:#d9f7be!important;color:#237804!important}
         #${PREFIX}-batch-table .col-conf[data-tier='media']{background:#fff7e6!important;color:#ad6800!important}
         #${PREFIX}-batch-table .col-conf[data-tier='baja']{background:#fff1f0!important;color:#a8071a!important}
+        #${PREFIX}-batch-table .col-conf[data-tier='sin_match']{background:#f5f5f5!important;color:#595959!important}
         #${PREFIX}-batch-table .col-acciones{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4px!important}
         #${PREFIX}-batch-table .col-acciones button{font-size:11px!important;padding:4px 0!important;border-radius:4px!important;cursor:pointer!important;border:1px solid #d9d9d9!important;background:#fff!important}
+        #${PREFIX}-batch-table .col-acciones button:disabled,#${PREFIX}-batch-overlay .batch-toolbar button:disabled{opacity:.4!important;cursor:not-allowed!important}
         #${PREFIX}-batch-table .col-acciones .btn-ok[data-on='true']{background:#52c41a!important;color:#fff!important;border-color:#52c41a!important}
         #${PREFIX}-batch-table .col-acciones .btn-no[data-on='true']{background:#f5222d!important;color:#fff!important;border-color:#f5222d!important}
         #${PREFIX}-batch-table .col-acciones .btn-skip[data-on='true']{background:#bfbfbf!important;color:#fff!important;border-color:#bfbfbf!important}
@@ -3942,6 +4133,7 @@
         </div>
         <input id="${PREFIX}-file" type="file" accept=".xlsx,.xls" style="display:none!important">
         <div id="${PREFIX}-meta" class="small"></div>
+        <div id="${PREFIX}-match-coverage" data-visible="false"></div>
         <div id="${PREFIX}-activity" data-visible="false">
           <div class="activity-bar"><span id="${PREFIX}-activity-fill"></span></div>
           <div id="${PREFIX}-activity-text" class="small"></div>
@@ -3963,14 +4155,21 @@
         <div id="${PREFIX}-page-guard" class="small" data-ready="false"></div>
         <section id="${PREFIX}-order-tools" data-visible="false">
           <div class="grid">
+            <input id="${PREFIX}-find-in-order" type="search" placeholder="Buscar producto en el pedido..." style="grid-column:1/-1;margin-bottom:4px">
+            <div id="${PREFIX}-find-results" data-open="false" style="grid-column:1/-1"></div>
             <button id="${PREFIX}-save" class="secondary" style="grid-column:1/-1">Guardar pedido pegado</button>
             <button id="${PREFIX}-auto" style="grid-column:1/-1">Pedido automatico</button>
-            <button id="${PREFIX}-pending-summary" class="secondary" style="grid-column:1/-1">Lista de pendientes</button>
             <button id="${PREFIX}-prev" class="secondary">Anterior</button>
             <button id="${PREFIX}-next" class="secondary">Siguiente</button>
           </div>
         </section>
         <section id="${PREFIX}-product-tools" data-visible="false" data-ready="false">
+          ${provider.id === "almacen_del_celiaco" ? `<label class="small" for="${PREFIX}-equivalence-search-method">Al confirmar, buscar despues por</label>
+          <select id="${PREFIX}-equivalence-search-method">
+            <option value="codigo" selected>Codigo (recomendado)</option>
+            <option value="nombre">Nombre</option>
+            <option value="url">URL</option>
+          </select>` : ""}
           <div class="grid">
             <button id="${PREFIX}-prepare" class="secondary">Preparar cantidad</button>
             <button id="${PREFIX}-add">Agregar carrito</button>
@@ -3985,8 +4184,8 @@
               <button id="${PREFIX}-ai-suggest" class="secondary" style="grid-column:1/-1">IA sugerir</button>
               <button id="${PREFIX}-ai-review" class="secondary" style="grid-column:1/-1">IA revisar pendientes</button>
               <button id="${PREFIX}-ai-audit-cart" class="secondary" style="grid-column:1/-1">IA auditar carrito</button>
-              <button id="${PREFIX}-batch-generate" class="secondary" style="grid-column:1/-1;background:#fff7e6;border-color:#d48806">Generar matcheo masivo IA</button>
-              <button id="${PREFIX}-batch-review" class="secondary" style="grid-column:1/-1;background:#e6f7ff;border-color:#1890ff">Revisar lote IA pendiente</button>
+              <button id="${PREFIX}-batch-generate" class="secondary" style="grid-column:1/-1;background:#fff7e6;border-color:#d48806">Pedir sugerencias IA</button>
+              <button id="${PREFIX}-batch-review" class="secondary" style="grid-column:1/-1;background:#e6f7ff;border-color:#1890ff">Tabla de revision y confirmacion</button>
             </div>
           </details>
         </section>
@@ -4003,7 +4202,6 @@
             <button id="${PREFIX}-clear" class="secondary" style="width:100%;margin-top:8px;">Borrar asistente</button>
           </details>
         </section>
-        <div id="${PREFIX}-pending-list" data-open="false"></div>
         <details id="${PREFIX}-log-wrap">
           <summary>Movimientos</summary>
           <div id="${PREFIX}-log"></div>
@@ -4022,7 +4220,7 @@
         <div id="${PREFIX}-batch-overlay" data-open="false">
           <div class="batch-card">
             <header>
-              <strong>Revisar matcheos propuestos por IA</strong>
+              <strong>Tabla de revision y confirmacion</strong>
               <span id="${PREFIX}-batch-counters" class="small"></span>
               <button type="button" class="secondary" id="${PREFIX}-batch-close">X cerrar</button>
             </header>
@@ -4030,6 +4228,7 @@
               <button type="button" class="secondary" data-batch-filter="alta">>= 95% <span data-counter="alta">0</span></button>
               <button type="button" class="secondary" data-batch-filter="media">80-95% <span data-counter="media">0</span></button>
               <button type="button" class="secondary" data-batch-filter="baja">< 80% <span data-counter="baja">0</span></button>
+              <button type="button" class="secondary" data-batch-filter="sin_match">Sin match <span data-counter="sin_match">0</span></button>
               <button type="button" class="secondary" data-batch-filter="todas">Todas <span data-counter="todas">0</span></button>
               <span style="flex:1"></span>
               <button type="button" class="secondary" data-bulk="approve-filter" style="background:#d9f7be;border-color:#52c41a">Aprobar TODAS visibles</button>
@@ -4050,13 +4249,17 @@
 
     document.querySelector(`#${PREFIX}-save`).addEventListener("click", () => {
       const input = document.querySelector(`#${PREFIX}-input`);
-      state.pedido = parsePedido(input.value);
+      state.pedido = sortPedidoByMatchGroup(parsePedido(input.value));
       state.indice = 0;
       state.log = [];
       saveState();
       setSearchDraft();
       notify(state.pedido.length ? "Pedido guardado." : "No encontre productos para guardar.");
     });
+    const findInput = document.querySelector(`#${PREFIX}-find-in-order`);
+    if (findInput) {
+      findInput.addEventListener("input", (event) => renderFindResults(event.target.value));
+    }
     document.querySelector(`#${PREFIX}-load-current`).addEventListener("click", loadCurrentOrder);
     document.querySelector(`#${PREFIX}-choose-excel`).addEventListener("click", chooseOrderExcel);
     document.querySelector(`#${PREFIX}-file`).addEventListener("change", handleOrderExcelSelected);
@@ -4080,7 +4283,6 @@
       searchCurrentItemBy("id").catch((error) => notify(`Error buscando por ID: ${error?.message || error}`));
     });
     document.querySelector(`#${PREFIX}-open-match`).addEventListener("click", openSuggestedProduct);
-    document.querySelector(`#${PREFIX}-pending-summary`).addEventListener("click", showPendingSummary);
     document.querySelector(`#${PREFIX}-prepare`).addEventListener("click", prepareQuantity);
     document.querySelector(`#${PREFIX}-add`).addEventListener("click", addToCart);
     document.querySelector(`#${PREFIX}-catalog`).addEventListener("click", updateCatalog);
@@ -4127,4 +4329,3 @@
   setupPanelToggleMessage();
   buildPanel();
 })();
-

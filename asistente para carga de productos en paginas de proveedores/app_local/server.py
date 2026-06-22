@@ -25,6 +25,7 @@ from catalog_store import (
     catalog_path_for_provider as catalog_path_for_provider_from_store,
     catalog_product_key as catalog_product_key_from_store,
     load_catalog_payload as load_catalog_payload_from_store,
+    merge_catalog_with_freshness as merge_catalog_with_freshness_from_store,
 )
 from dashboard_state import (
     active_order_payload as active_order_payload_from_state,
@@ -43,14 +44,19 @@ from provider_registry import (
 )
 from matcher_store import (
     append_equivalence_journal as append_equivalence_journal_from_store,
+    build_catalog_status_index as build_catalog_status_index_from_store,
     build_matcher_state as build_matcher_state_from_store,
     build_global_match_catalog as build_global_match_catalog_from_store,
+    enrich_match_with_catalog_status as enrich_match_with_catalog_status_from_store,
     equivalence_detail_rows as equivalence_detail_rows_from_store,
+    equivalence_record_fingerprint as equivalence_record_fingerprint_from_store,
+    find_equivalence_record as find_equivalence_record_from_store,
     load_matcher_state as load_matcher_state_from_store,
     matcher_summary as matcher_summary_from_store,
     matcher_summary_for_order as matcher_summary_for_order_from_store,
     refresh_matcher as refresh_matcher_from_store,
     save_confirmed_equivalence as save_confirmed_equivalence_from_store,
+    undo_confirmed_equivalence as undo_confirmed_equivalence_from_store,
     upsert_equivalence_record as upsert_equivalence_record_from_store,
 )
 
@@ -946,7 +952,7 @@ def candidate_score(product: str, candidate: dict) -> float:
         score += 0.45
     if sku and normalize_text(sku) in normalize_text(product):
         score += 0.35
-    return round(score, 4)
+    return round(min(score, 1.0), 4)
 
 
 def catalog_candidates(product: str, limit: int = 25, provider_id: str = "pepino") -> list[dict]:
@@ -1532,8 +1538,8 @@ def buena_vida_products_for_provider(provider_id: str) -> list[dict]:
 def batch_suggest_matches(
     provider_id: str,
     items: list[dict],
-    score_min_local: float = 0.30,
-    score_cutoff_skip_ia: float = 0.30,
+    score_min_local: float = 0.10,
+    score_cutoff_skip_ia: float = 0.10,
     use_ia: bool = True,
 ) -> dict:
     """Procesa lote items Buena Vida vs catalogo del proveedor.
@@ -1591,6 +1597,18 @@ def batch_suggest_matches(
                     stats["sin_candidatos_locales"] += 1
                 elif top_score < score_cutoff_skip_ia:
                     stats["score_local_bajo_skip_ia"] += 1
+                    top = candidates[0]
+                    propuesta = {
+                        "sku": str(top.get("sku") or ""),
+                        "product_id": str(top.get("product_id") or ""),
+                        "nombre": str(top.get("nombre") or ""),
+                        "confianza": float(top_score),
+                        "motivo": f"Candidato local con baja similaridad ({round(top_score * 100)}%). No se consulto a la IA. Revisar manualmente.",
+                        "cantidad_revision": None,
+                        "ia_model": None,
+                    }
+                    fuente = "local_bajo_skip_ia"
+                    stats["conf_baja_menos_80"] += 1
                 elif use_ia:
                     ia_input_item = {
                         "producto": item["producto"],
@@ -1622,6 +1640,18 @@ def batch_suggest_matches(
                             stats["sin_match_ia"] += 1
                     else:
                         stats["ia_falla"] += 1
+                        top = candidates[0]
+                        propuesta = {
+                            "sku": str(top.get("sku") or ""),
+                            "product_id": str(top.get("product_id") or ""),
+                            "nombre": str(top.get("nombre") or ""),
+                            "confianza": float(top_score),
+                            "motivo": f"IA fallo al evaluar. Quedo el candidato local con {round(top_score * 100)}% de similaridad para revision manual.",
+                            "cantidad_revision": None,
+                            "ia_model": None,
+                        }
+                        fuente = "local_ia_fallo"
+                        stats["conf_baja_menos_80"] += 1
                 else:
                     fuente = "skip_no_ia"
 
@@ -2148,6 +2178,7 @@ def load_equivalence_lookup(adapter: str) -> dict[str, dict]:
     if payload is not None:
         lookup: dict[str, dict] = {}
         adapter_key = resolve_provider_key(adapter)
+        catalog_index = build_catalog_status_index_from_store(ROOT, adapter)
         for item in payload.get("equivalencias", []):
             if resolve_provider_key(item.get("proveedor_key") or item.get("proveedor", "")) != adapter_key:
                 continue
@@ -2156,6 +2187,7 @@ def load_equivalence_lookup(adapter: str) -> dict[str, dict]:
             if not item.get("producto_proveedor") or not item.get("url_proveedor"):
                 continue
             match = match_from_stable_record(item)
+            enrich_match_with_catalog_status_from_store(match, catalog_index)
             add_lookup_entry(
                 lookup,
                 item.get("producto_buena_vida", ""),
@@ -2631,6 +2663,8 @@ class AssistantHandler(BaseHTTPRequestHandler):
             return self.save_catalog()
         if parsed.path == "/api/equivalences/save":
             return self.save_equivalence()
+        if parsed.path == "/api/equivalences/undo":
+            return self.undo_equivalence()
         if parsed.path == "/api/equivalences/upsert":
             return self.upsert_equivalence()
         if parsed.path == "/api/matcher/refresh":
@@ -2779,32 +2813,31 @@ class AssistantHandler(BaseHTTPRequestHandler):
 
         with CATALOG_LOCK:
             current = load_catalog_payload(provider_id)
-            products_by_key: dict[str, dict] = {}
-            for product in current.get("productos", []):
-                if isinstance(product, dict):
-                    key = catalog_product_key(product)
-                    if key:
-                        products_by_key[key] = product
-
-            for product in incoming_products:
-                if not isinstance(product, dict):
-                    continue
-                key = catalog_product_key(product)
-                if not key:
-                    continue
-                products_by_key[key] = {**products_by_key.get(key, {}), **product}
-
-            products = sorted(products_by_key.values(), key=lambda item: str(item.get("nombre", "")).lower())
+            now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            products = merge_catalog_with_freshness_from_store(
+                current.get("productos", []),
+                incoming_products,
+                now_iso=now_iso,
+            )
+            fuera_count = sum(1 for p in products if p.get("probable_fuera_de_catalogo"))
+            reaparecidos_count = sum(1 for p in products if p.get("reaparecido_pendiente_revision"))
             saved = {
                 "ok": True,
                 "proveedor": provider_id.upper(),
                 "cantidad": len(products),
-                "actualizado_en": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "actualizado_en": now_iso,
                 "productos": products,
             }
             write_json_atomic(catalog_path_for_provider(provider_id), saved)
             refresh_catalog_refresh_state()
-        self.send_json({"ok": True, "proveedor": provider_id.upper(), "cantidad": len(products), "guardados": len(incoming_products)})
+        self.send_json({
+            "ok": True,
+            "proveedor": provider_id.upper(),
+            "cantidad": len(products),
+            "guardados": len(incoming_products),
+            "probable_fuera_de_catalogo": fuera_count,
+            "reaparecidos_pendiente_revision": reaparecidos_count,
+        })
 
     def reset_dashboard_session(self) -> None:
         save_dashboard_session(default_dashboard_session())
@@ -2860,13 +2893,40 @@ class AssistantHandler(BaseHTTPRequestHandler):
         raw = self.rfile.read(length)
         try:
             payload = json.loads(raw.decode("utf-8") or "{}")
-            record = save_confirmed_equivalence_from_store(ROOT, payload)
+            with EQUIVALENCES_LOCK:
+                previous_record = find_equivalence_record_from_store(ROOT, payload)
+                record = save_confirmed_equivalence_from_store(ROOT, payload)
             build_matcher_state_from_store(ROOT, load_providers_config())
-            self.send_json({"ok": True, "equivalencia": record, "matcher": matcher_summary_from_store(load_matcher_state_from_store(ROOT))})
+            undo = {
+                "proveedor": record.get("proveedor", ""),
+                "codigo_buena_vida": record.get("codigo_buena_vida", ""),
+                "producto_buena_vida": record.get("producto_buena_vida", ""),
+                "saved_actualizado_en": record.get("actualizado_en", ""),
+                "saved_fingerprint": equivalence_record_fingerprint_from_store(record),
+                "saved_product_id": record.get("product_id_proveedor", ""),
+                "saved_url": record.get("url_proveedor", ""),
+                "previous_record": previous_record,
+            }
+            self.send_json({"ok": True, "equivalencia": record, "undo": undo, "matcher": matcher_summary_from_store(load_matcher_state_from_store(ROOT))})
         except json.JSONDecodeError:
             self.send_json({"ok": False, "error": "JSON invalido."}, status=400)
         except Exception as exc:  # noqa: BLE001
             self.send_json({"ok": False, "error": str(exc)}, status=400)
+
+    def undo_equivalence(self) -> None:
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length)
+        try:
+            payload = json.loads(raw.decode("utf-8") or "{}")
+            with EQUIVALENCES_LOCK:
+                result = undo_confirmed_equivalence_from_store(ROOT, payload)
+            build_matcher_state_from_store(ROOT, load_providers_config())
+            result["matcher"] = matcher_summary_from_store(load_matcher_state_from_store(ROOT))
+            self.send_json(result)
+        except json.JSONDecodeError:
+            self.send_json({"ok": False, "error": "JSON invalido."}, status=400)
+        except Exception as exc:  # noqa: BLE001
+            self.send_json({"ok": False, "error": str(exc)}, status=409)
 
     def upsert_equivalence(self) -> None:
         length = int(self.headers.get("Content-Length", "0"))
@@ -3131,5 +3191,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-
