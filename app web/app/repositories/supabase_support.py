@@ -8,6 +8,10 @@ def should_use_supabase() -> bool:
     return get_platform_status()["data_backend"] == "supabase"
 
 
+def should_use_sheets() -> bool:
+    return get_platform_status()["data_backend"] == "sheets"
+
+
 def get_data_client() -> Any | None:
     return get_supabase_admin_client()
 

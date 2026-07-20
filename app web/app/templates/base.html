@@ -16,12 +16,13 @@
         </div>
         <nav class="nav">
           <a href="/dashboard">Dashboard</a>
-          <a href="/setup">Setup</a>
-          <a href="/products">Productos</a>
-          <a href="/products/incomplete">Incompletos</a>
-          <a href="/sync">Sync Dux</a>
           <a href="/orders?mode=weekly">Pedido semanal</a>
+          <a href="/control">Control rapido stock</a>
           <a href="/orders?mode=extraordinary">Extraordinario</a>
+          <a href="/sync">Sync Dux</a>
+          <a href="/products/incomplete">Productos sin datos</a>
+          <a href="/products">Productos</a>
+          <a href="/setup">Setup</a>
         </nav>
         <div class="status-box">
           <div class="status-row">
@@ -29,8 +30,8 @@
             <strong>{{ platform.data_backend }}</strong>
           </div>
           <div class="status-row">
-            <span>Supabase</span>
-            <strong>{{ "Listo" if platform.supabase_ready else "Pendiente" }}</strong>
+            <span>Sheet</span>
+            <strong>{{ "Listo" if platform.sheets_ready else "Pendiente" }}</strong>
           </div>
           <div class="status-row">
             <span>Dux</span>

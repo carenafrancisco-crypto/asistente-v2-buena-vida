@@ -1,7 +1,13 @@
 from collections import defaultdict
 
 from app.repositories.mock_data import load_catalog
-from app.repositories.supabase_support import fetch_all_rows, get_data_client, should_use_supabase, with_fallback
+from app.repositories.supabase_support import (
+    fetch_all_rows,
+    get_data_client,
+    should_use_sheets,
+    should_use_supabase,
+    with_fallback,
+)
 
 
 LOCATIONS = {
@@ -26,6 +32,11 @@ def list_order_modes() -> list[dict]:
 
 
 def build_order_review(mode: str, location: str, week: int, threshold: float) -> dict:
+    if should_use_sheets():
+        # Fuente real. NO caer a mock en silencio: un pedido con datos mock seria
+        # un pedido equivocado. Si la lectura falla, que el error se vea.
+        from app.repositories import sheets_orders
+        return sheets_orders.build_order_review(mode=mode, location=location, week=week, threshold=threshold)
     if should_use_supabase():
         return with_fallback(
             lambda: _build_order_review_from_supabase(mode=mode, location=location, week=week, threshold=threshold),

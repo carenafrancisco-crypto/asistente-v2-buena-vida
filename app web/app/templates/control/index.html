@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">Control rapido de stock</p>
+  <h2>Muestreo de productos prioritarios</h2>
+  <p class="lead">
+    Lista corta de productos para revisar fisico en gondola o deposito. No cambia
+    nada en la Sheet: solo ayuda a detectar diferencias rapido.
+  </p>
+</section>
+
+<section class="panel">
+  <form class="filters" method="get" action="/control">
+    <div class="field">
+      <label>Localidad</label>
+      <div class="radio-row">
+        {% for code, name in locations.items() %}
+        <label class="radio">
+          <input type="radio" name="location" value="{{ code }}" {{ "checked" if location == code else "" }}>
+          {{ name }}
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="field">
+      <label>Muestra</label>
+      <div class="radio-row">
+        {% for c in cantidades %}
+        <label class="radio">
+          <input type="radio" name="cantidad" value="{{ c }}" {{ "checked" if cantidad == c else "" }}>
+          {{ c }}
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    <button class="button" type="submit">Generar control rapido</button>
+  </form>
+
+  {% if no_data %}
+  <p class="notice">Falta configurar el acceso a la Sheet (GOOGLE_CREDENTIALS_PATH en .env) para ver datos reales.</p>
+  {% else %}
+  <p class="muted">{{ location_label }} - {{ items | length }} productos. Prioriza Critico y Atencion.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Prioridad</th>
+          <th>Codigo</th>
+          <th>Producto</th>
+          <th>Proveedor</th>
+          <th>Stock sistema</th>
+          <th>Stock ideal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td><span class="badge badge-{{ item.priority | lower }}">{{ item.priority }}</span></td>
+          <td>{{ item.sku }}</td>
+          <td>{{ item.product }}</td>
+          <td>{{ item.supplier }}</td>
+          <td>{{ item.stock_system }}</td>
+          <td>{{ item.stock_ideal }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

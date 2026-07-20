@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     supabase_db_url: str = ""
     supabase_storage_bucket: str = "exports"
 
+    # Google Sheet (misma que usa la desktop). Solo lectura.
+    google_credentials_path: str = ""
+    google_spreadsheet_id: str = "1Isz4MZANJNHm_NUhZH2VTuyENli8LUXykWdSL_-oO0I"
+
     dux_base_url: str = "https://erp.duxsoftware.com.ar/WSERP/rest/services"
     dux_token: str = ""
 

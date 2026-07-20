@@ -1,17 +1,18 @@
 from fastapi import APIRouter, Form, Query, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
 from app.core.db import get_platform_status
 from app.core.setup import build_setup_summary
 from app.services.dashboard_service import build_dashboard_context
-from app.services.order_service import build_order_review, list_order_modes
+from app.services.order_service import build_order_export, build_order_review, list_order_modes
 from app.services.product_service import (
     get_product_editor,
     list_incomplete_products,
     list_products,
     save_product_editor,
 )
+from app.services.stock_control_service import build_stock_control_context
 from app.services.sync_service import build_sync_context
 from app.services.sync_runtime import start_dux_sync_in_background
 
@@ -133,6 +134,17 @@ def sync_run() -> RedirectResponse:
     return RedirectResponse(url=f"/sync?notice={notice}", status_code=303)
 
 
+@router.get("/control", response_class=HTMLResponse)
+def control_page(
+    request: Request,
+    location: str = Query(default="san-jorge"),
+    cantidad: int = Query(default=8),
+) -> HTMLResponse:
+    context = build_stock_control_context(location=location, cantidad=cantidad)
+    context["request"] = request
+    return templates.TemplateResponse("control/index.html", context)
+
+
 @router.get("/orders", response_class=HTMLResponse)
 def orders_page(
     request: Request,
@@ -166,3 +178,23 @@ def order_review_page(
     )
     context["request"] = request
     return templates.TemplateResponse("orders/review.html", context)
+
+
+@router.get("/orders/export")
+def order_export(
+    mode: str = Query(default="weekly"),
+    location: str = Query(default="san-jorge"),
+    week: int = Query(default=1),
+    threshold: float = Query(default=0.3),
+) -> Response:
+    zip_bytes, filename = build_order_export(
+        mode=mode,
+        location=location,
+        week=week,
+        threshold=threshold,
+    )
+    return Response(
+        content=zip_bytes,
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )

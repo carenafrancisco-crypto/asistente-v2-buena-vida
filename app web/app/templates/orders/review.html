@@ -28,7 +28,10 @@
 <section class="panel">
   <div class="panel-header">
     <h3>Revision antes de exportar</h3>
-    <a class="button secondary" href="/orders?mode={{ mode }}">Cambiar flujo</a>
+    <div class="panel-actions">
+      <a class="button" href="/orders/export?mode={{ mode }}&location={{ location }}&week={{ week }}&threshold={{ threshold }}">Exportar Excel (zip)</a>
+      <a class="button secondary" href="/orders?mode={{ mode }}">Cambiar flujo</a>
+    </div>
   </div>
 
   <div class="table-wrap">

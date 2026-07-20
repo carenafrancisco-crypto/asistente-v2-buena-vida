@@ -1,8 +1,11 @@
+from datetime import datetime
+
 from app.core.db import get_platform_status
 from app.repositories.order_repository import (
     build_order_review as repo_build_order_review,
 )
 from app.repositories.order_repository import list_order_modes as repo_list_order_modes
+from app.services.order_export import build_orders_zip
 
 
 def list_order_modes() -> list[dict]:
@@ -14,3 +17,13 @@ def build_order_review(mode: str, location: str, week: int, threshold: float) ->
     context["page_title"] = context["mode_label"]
     context["platform"] = get_platform_status()
     return context
+
+
+def build_order_export(mode: str, location: str, week: int, threshold: float) -> tuple[bytes, str]:
+    review = repo_build_order_review(mode=mode, location=location, week=week, threshold=threshold)
+    zip_bytes = build_orders_zip(review, datetime.now().strftime("%d/%m/%Y"))
+    filename = (
+        f"pedidos_{review['location']}_sem{review['week']}_{review['mode']}_"
+        f"{datetime.now().strftime('%Y-%m-%d')}.zip"
+    )
+    return zip_bytes, filename
