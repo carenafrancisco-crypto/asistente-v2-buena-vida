@@ -294,4 +294,52 @@ RESPUESTA:
 
 ---
 
+### [ ] PENDIENTE - P-009 - PIMIENTA NEGRA EN GRANO: dos opciones de 1 kg, 44% de diferencia
+
+Pedis 0,5 kg. La bolsa mas chica que hay es de 1 kg, asi que va 1 unidad. El tema es cual:
+
+```
+Pimienta Negra en Grano x 1kg x 1u - Cumana     $20.025
+Pimienta Negra Grano x 1kg  (sin marca)         $28.832
+```
+
+Mismo producto, mismo tamano, 44% de diferencia. No me animo a elegir solo: puede ser que
+la mas cara sea de mejor calidad, o que la barata sea de otra procedencia.
+
+Pregunta: cual llevas normalmente? Y si no te acordas: cuando vea dos iguales con esta
+diferencia, agarro la barata o te pregunto?
+
+RESPUESTA:
+
+
+---
+
+## CONSCIENCIA VEGANA
+
+### [ ] PENDIENTE - P-010 - DAHI YOGUR PROTEICO: batido o bebible?
+
+Pedis "DAHI YOGUR PROTEICO FRUTOS ROJOS" y "DAHI YOGUR PROTEICO NEUTRO".
+
+En la web de Consciencia Vegana, Dahi tiene los dos en **dos formatos distintos**:
+
+```
+Yogur BATIDO PROTEICO FRUTOS ROJOS - Dahi      $2.850
+Yogur BEBIBLE PROTEICO FRUTOS ROJOS - Dahi     $2.850
+
+Yogur BATIDO PROTEICO s/AZUCAR - Dahi          $2.850
+Yogur BEBIBLE PROTEICO s/AZUCAR - Dahi         $2.850
+```
+
+Mismo precio, pero son productos distintos (uno se come con cuchara, el otro se toma).
+
+Pregunta: cual de los dos llevas? Es siempre el mismo formato, o depende?
+
+Y otra: cuando decis "NEUTRO", te referis al "s/AZUCAR"? Porque Dahi no tiene ninguno que
+diga "neutro" pero si tiene "s/AZUCAR" y "NATURAL".
+
+RESPUESTA:
+
+
+---
+
 _Ultima actualizacion: 2026-09-13_
