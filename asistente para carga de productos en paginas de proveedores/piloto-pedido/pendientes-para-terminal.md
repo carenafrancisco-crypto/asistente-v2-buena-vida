@@ -9,6 +9,41 @@ Formato por entrada: que paso, que intente, que hace falta.
 
 ## Abierto
 
+### P-003 - 10 equivalencias confirmadas apuntan a "sin_match"
+
+**Que pasa:** hay 10 registros en `datos/equivalencias_proveedores.json` con
+`estado: "confirmado"` y `sku_proveedor: "sin_match"`. Son equivalencias que dicen estar
+confirmadas y no apuntan a ningun producto.
+
+Ejemplos (todos de almacendelceliaco):
+```
+DIMAX GALLETITAS QUESITAS
+KAPAC KIDS GALLETAS FRUTILLAS SIN TACC 150G
+KETSAL NACHOS SABOR CHILE Y LIMON PICANTE X70G
+NATURALRROZ MEDALLONES DE LENTEJAS
+NATUZEN ALMIDON DE MAIZ 1KG
+NATUZEN HARINA DE ARROZ 1KG
+SANA MUNDI REBOZADOR DE GARBANZO Y SEMILLAS   (duplicado)
+```
+
+**Como se detecto:** al cargar el carrito, el POST salia con `cod=sin_match`.
+
+**Causa probable:** cuando la IA responde `nombre: "sin_match"` (o sea "no encontre nada"),
+ese valor se guardo como si fuera un producto real en vez de dejarlo como no resuelto.
+
+**Que hace falta:**
+1. Que `confirm_batch_decisions` y `upsert_equivalence_record` **rechacen** guardar un
+   record confirmado cuyo sku/product_id/nombre sea "sin_match", "ninguno", "none" o vacio.
+   Ya existe esa lista de valores en `server.py` (se usa para contar `sin_match_ia`), solo
+   hay que usarla tambien como validacion al escribir.
+2. Limpiar los 10 que ya estan: pasarlos a `pendiente` para que vuelvan a la cola de
+   revision, sin borrarlos.
+
+**Bloquea:** que esos 10 productos se puedan cargar nunca. Hoy fallan en silencio.
+
+---
+
+
 
 ### P-002 - [RESUELTO 2026-09-13] El buscador de Almacen del Celiaco
 

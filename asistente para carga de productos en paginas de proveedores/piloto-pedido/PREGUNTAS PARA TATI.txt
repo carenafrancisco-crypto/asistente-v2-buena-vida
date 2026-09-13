@@ -833,4 +833,44 @@ RESPUESTA:
 
 ---
 
+### [ ] PENDIENTE - P-029 - ALMACEN: 5 productos que el proveedor ya no vende
+
+Al cargar el carrito de Almacen, estos 5 los rechazo la web. Busque cada uno y **ya no
+existen en la tienda**:
+
+```
+KAPAC BUDIN DE VAINILLA CON COOKIES X 180g
+SANA MUNDI PREMEZCLA PAN Y PIZZA X 500 GR
+KAPAC CRACKITAS CLASICAS X 100g
+KAPAC CRACKITAS CON SEMILLAS X 100g
+KAPAC GALLETITAS PEPAS MEMBRILLO X 200 G
+```
+
+Tenes equivalencia confirmada para los 5, o sea que alguna vez los compraste ahi.
+
+Pregunta: los seguis comprando en otro proveedor, o los sacamos del pedido?
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-030 - ALMACEN: CERRO AZUL ALFAJOR MOUSSE FRESA, cantidad peligrosa
+
+**No lo cargue a proposito.** Pedis 6 unidades y la equivalencia apunta a:
+
+```
+CAJA x12u ALF.BAÑ CHOCO MOU.FRESA S/AZUCAR - CERRO AZUL
+```
+
+Si cargaba 6, te llegaban **6 cajas = 72 alfajores**.
+
+Pregunta: cuando pedis 6 de eso, queres 6 alfajores (o sea media caja, que capaz no se
+puede) o 6 cajas? Si el proveedor solo lo vende por caja, cuantas cajas va?
+
+RESPUESTA:
+
+
+---
+
 _Ultima actualizacion: 2026-09-13_
