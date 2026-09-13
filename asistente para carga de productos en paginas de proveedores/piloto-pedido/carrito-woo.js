@@ -120,15 +120,23 @@ const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").tr
   const tabs = await get("/json");
   const pws = new WebSocket(tabs.find((x) => x.id === tid).webSocketDebuggerUrl);
   await new Promise((r) => (pws.onopen = r));
+
+  // Toda salida pasa por aca: si no, la pestaña queda abierta y se acumulan en Chrome.
+  async function salir(codigo) {
+    try { pws.close(); } catch (e) {}
+    try { await cmd(bws, 99999, "Target.closeTarget", { targetId: tid }); } catch (e) {}
+    try { bws.close(); } catch (e) {}
+    process.exit(codigo || 0);
+  }
   let id = 10;
 
   const antes = await ev(pws, id++, VER);
-  if (!antes.ok) { console.log(`\n  No pude leer el carrito: ${antes.motivo}`); process.exit(1); }
+  if (!antes.ok) { console.log(`\n  No pude leer el carrito: ${antes.motivo}`); await salir(1); }
   console.log(`\n=== CARRITO ACTUAL (${antes.items.length} productos) ===`);
   antes.items.forEach((i) => console.log(`   ${String(i.id).padEnd(7)} x${String(i.cant).padEnd(4)} ${i.nombre}`));
   if (!antes.items.length) console.log("   (vacio)");
 
-  if (ACCION === "ver") process.exit(0);
+  if (ACCION === "ver") await salir(0);
 
   if (ACCION === "buscar") {
     const terms = JSON.parse(fs.readFileSync(ARCHIVO, "utf8"));
@@ -142,14 +150,14 @@ const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").tr
       await sleep(500);
     }
     fs.writeFileSync("woo_api_busq.json", JSON.stringify(salida, null, 1), "utf8");
-    process.exit(0);
+    await salir(0);
   }
 
   const items = JSON.parse(fs.readFileSync(ARCHIVO, "utf8"));
   console.log(`\n=== A CARGAR (${items.length}) ===`);
   items.forEach((i) => console.log(`   ${String(i.id).padEnd(7)} x${String(i.cant).padEnd(4)} ${String(i.nombre || "").slice(0, 54)}`));
   if (antes.items.length) console.log(`\n  ATENCION: el carrito ya tiene ${antes.items.length} productos. Zucchi y Bensor comparten cuenta entre sucursales.`);
-  if (!CONFIRMAR) { console.log("\n  MODO ESPEJO: no se cargo nada. Para cargar de verdad, --confirmar\n"); process.exit(0); }
+  if (!CONFIRMAR) { console.log("\n  MODO ESPEJO: no se cargo nada. Para cargar de verdad, --confirmar\n"); await salir(0); }
 
   console.log("\n=== CARGANDO ===");
   let ok = 0, fallo = 0;
@@ -170,9 +178,5 @@ const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").tr
   const fin = await ev(pws, id++, VER);
   console.log(`\n  cargados ${ok} | fallaron ${fallo} | el carrito quedo con ${fin.items.length} productos`);
   console.log("  La compra la confirma Tati.\n");
-
-  pws.close();
-  await cmd(bws, 999, "Target.closeTarget", { targetId: tid });
-  bws.close();
-  process.exit(0);
+  await salir(0);
 })();

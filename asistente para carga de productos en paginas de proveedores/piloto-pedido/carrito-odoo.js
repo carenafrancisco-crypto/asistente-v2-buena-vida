@@ -98,15 +98,23 @@ async function evaluar(pws, id, expr) {
   const tabs = await get("/json");
   const pws = new WebSocket(tabs.find((x) => x.id === tid).webSocketDebuggerUrl);
   await new Promise((r) => (pws.onopen = r));
+
+  // Toda salida pasa por aca: si no, la pestaña queda abierta y se acumulan en Chrome.
+  async function salir(codigo) {
+    try { pws.close(); } catch (e) {}
+    try { await cmd(bws, 99999, "Target.closeTarget", { targetId: tid }); } catch (e) {}
+    try { bws.close(); } catch (e) {}
+    process.exit(codigo || 0);
+  }
   let id = 10;
 
   const antes = await evaluar(pws, id++, LEER);
-  if (!antes.ok) { console.log(`\n  No pude leer el carrito: ${antes.motivo}`); process.exit(1); }
+  if (!antes.ok) { console.log(`\n  No pude leer el carrito: ${antes.motivo}`); await salir(1); }
   console.log(`\n=== CARRITO ACTUAL: ${antes.total} unidades ===`);
   (antes.items || []).slice(0, 30).forEach((i) => console.log(`   x${String(i.cant).padEnd(4)} ${i.nombre}`));
   if (!antes.total) console.log("   (vacio)");
 
-  if (ACCION === "ver") process.exit(0);
+  if (ACCION === "ver") await salir(0);
 
   const items = JSON.parse(fs.readFileSync(ARCHIVO, "utf8"));
   console.log(`\n=== A CARGAR (${items.length}) ===`);
@@ -116,7 +124,7 @@ async function evaluar(pws, id, expr) {
     console.log(`\n  ATENCION: el carrito ya tiene ${antes.total} unidades.`);
     console.log("  Si es un pedido de la otra sucursal sin comprar, se van a mezclar.");
   }
-  if (!CONFIRMAR) { console.log("\n  MODO ESPEJO: no se cargo nada. Para cargar de verdad, --confirmar\n"); process.exit(0); }
+  if (!CONFIRMAR) { console.log("\n  MODO ESPEJO: no se cargo nada. Para cargar de verdad, --confirmar\n"); await salir(0); }
 
   console.log("\n=== CARGANDO ===");
   let ok = 0, fallo = 0;
@@ -146,9 +154,5 @@ async function evaluar(pws, id, expr) {
   const despues = await evaluar(pws, id++, LEER);
   console.log(`\n  cargados ${ok} | fallaron ${fallo} | el carrito quedo con ${despues.total} unidades`);
   console.log("  La compra la confirma Tati.\n");
-
-  pws.close();
-  await cmd(bws, 999, "Target.closeTarget", { targetId: tid });
-  bws.close();
-  process.exit(0);
+  await salir(0);
 })();

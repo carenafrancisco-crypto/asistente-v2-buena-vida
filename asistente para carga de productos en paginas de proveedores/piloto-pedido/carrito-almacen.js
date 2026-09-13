@@ -87,18 +87,26 @@ async function evaluar(pws, id, expr) {
   const tabs = await get("/json");
   const pws = new WebSocket(tabs.find((x) => x.id === tid).webSocketDebuggerUrl);
   await new Promise((r) => (pws.onopen = r));
+
+  // Toda salida pasa por aca: si no, la pestaña queda abierta y se acumulan en Chrome.
+  async function salir(codigo) {
+    try { pws.close(); } catch (e) {}
+    try { await cmd(bws, 99999, "Target.closeTarget", { targetId: tid }); } catch (e) {}
+    try { bws.close(); } catch (e) {}
+    process.exit(codigo || 0);
+  }
   let id = 10;
 
   const antes = await evaluar(pws, id++, LEER_CARRITO);
   if (!antes.ok) {
     console.log(`\n  No pude leer el carrito: ${antes.motivo}. Probablemente no hay sesion.`);
-    process.exit(1);
+    await salir(1);
   }
   console.log(`\n=== CARRITO ACTUAL (${antes.items.length} productos) ===`);
   antes.items.forEach((i) => console.log(`   ${i.cod.padEnd(8)} x${String(i.cant).padEnd(4)} ${i.nombre.slice(0, 54)}`));
   if (!antes.items.length) console.log("   (vacio)");
 
-  if (ACCION === "ver") { process.exit(0); }
+  if (ACCION === "ver") { await salir(0); }
 
   const items = JSON.parse(fs.readFileSync(ARCHIVO, "utf8"));
   console.log(`\n=== A CARGAR (${items.length}) ===`);
@@ -111,7 +119,7 @@ async function evaluar(pws, id, expr) {
   }
   if (!CONFIRMAR) {
     console.log("\n  MODO ESPEJO: no se cargo nada. Para cargar de verdad, agregar --confirmar\n");
-    process.exit(0);
+    await salir(0);
   }
 
   console.log("\n=== CARGANDO ===");
@@ -130,9 +138,5 @@ async function evaluar(pws, id, expr) {
   }
   console.log(`\n  cargados ${ok} | fallaron ${fallo}`);
   console.log("  El carrito queda armado. La compra la confirma Tati.\n");
-
-  pws.close();
-  await cmd(bws, 999, "Target.closeTarget", { targetId: tid });
-  bws.close();
-  process.exit(0);
+  await salir(0);
 })();
