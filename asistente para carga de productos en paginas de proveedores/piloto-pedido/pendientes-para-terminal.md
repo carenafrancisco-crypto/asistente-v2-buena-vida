@@ -202,3 +202,22 @@ exista, el piloto propone y Tati confirma.
 ## Resuelto
 
 _(se mueven aca con la fecha y el commit que lo arreglo)_
+
+## P-008 - 37 equivalencias confirmadas sin identificador (2026-09-13)
+
+Se grabaron hoy con `origen: ia_navegacion` guardando solo el nombre, sin sku, sin
+product_id y sin url. La ficha se miro (eso pide la CONSTITUCION seccion 3), pero al no
+quedar el identificador guardado, el cargador tiene que volver a buscarlas por nombre,
+que es justo el camino por donde se rompio Ebenezer.
+
+De las 71 que estaban asi, 34 se rellenaron desde el catalogo aprendido por nombre exacto
+(conscienciav 10, pepino 4, zucchi 20). Las otras 37 no estan en el catalogo:
+
+- conscienciav 24, pepino 7, bensordistribuidora 4, almacendelceliaco 2
+
+La lista completa quedo en `piloto-pedido/sin-identificador.json`.
+
+**Como se cierra**: con el Chrome de la sucursal abierto y logueado, correr
+`resolver-id-odoo.js` / `resolver-id-woo.js` sobre esa lista y grabar el id que devuelve.
+Se puede hacer durante la proxima corrida de pedido, no hace falta una tarea aparte.
+Hasta entonces siguen `confirmado`: son matcheos correctos, lo que falta es el identificador.

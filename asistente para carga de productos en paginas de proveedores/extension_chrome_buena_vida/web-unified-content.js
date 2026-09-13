@@ -987,6 +987,21 @@
     return Boolean(form && PURCHASE_HREF_RE.test(form.getAttribute("action") || ""));
   }
 
+  // Todo click del asistente pasa por aca. Los adaptadores por proveedor eligen sus
+  // botones con selectores propios (aria-label, mat-dialog-close) y se salteaban el
+  // control de compra: un solo selector generico que enganche el boton equivocado y
+  // el asistente compra solo. Nunca llamar node.click() directo.
+  function clickSeguro(node, donde) {
+    if (!node) return false;
+    if (isPurchaseControl(node)) {
+      console.error(`[BV] BLOQUEADO: ${donde || "click"} apuntaba a un control de compra:`,
+        (node.getAttribute && node.getAttribute("aria-label")) || node.textContent || node);
+      return false;
+    }
+    node.click();
+    return true;
+  }
+
   function findButtonByText(selectors, fragments) {
     for (const selector of selectors) {
       const found = Array.from(document.querySelectorAll(selector)).find((node) => {
@@ -1819,8 +1834,7 @@
     if (!target) {
       return false;
     }
-    target.click();
-    return true;
+    return clickSeguro(target, "cv_natural ver detalles");
   }
 
   function runPendingCvNaturalVisibleSearch() {
@@ -2566,7 +2580,7 @@
 
         // Step 2: if Agregar visible, click it (adds 1 unit, transitions to Cantidad state)
         if (agregarBtn) {
-          agregarBtn.click();
+          if (!clickSeguro(agregarBtn, "cv_natural agregar")) return false;
           // Wait for page UI to update to "Editar la cantidad" state
           for (let attempt = 0; attempt < 20; attempt++) {
             await sleep(150);
@@ -2577,7 +2591,7 @@
 
         // Step 3: if qty>1, open modal and set quantity
         if (qty > 1 && cantidadBtn) {
-          cantidadBtn.click();
+          if (!clickSeguro(cantidadBtn, "cv_natural editar cantidad")) return false;
           // Wait for modal to appear with qty input
           let modalInput = null;
           for (let attempt = 0; attempt < 25; attempt++) {
@@ -2627,11 +2641,12 @@
               'mat-dialog-container button[aria-label="Cierra y continua agregando más productos."]'
             );
             if (closeBtn) {
-              closeBtn.click();
+              clickSeguro(closeBtn, "cv_natural cerrar modal");
             } else {
-              // Fallback: any close button inside dialog
+              // Fallback: cualquier boton de cierre del dialogo. Es un selector generico,
+              // asi que pasa si o si por el control de compra.
               const fallback = document.querySelector("mat-dialog-container button[mat-dialog-close]");
-              if (fallback) fallback.click();
+              clickSeguro(fallback, "cv_natural cerrar modal (fallback)");
             }
             await sleep(500);
             if (targetQty < qty) {
