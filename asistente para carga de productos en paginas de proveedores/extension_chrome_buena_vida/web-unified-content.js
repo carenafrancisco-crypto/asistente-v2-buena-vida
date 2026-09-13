@@ -971,12 +971,29 @@
     }
   }
 
+  // El asistente NUNCA compra: deja el carrito armado y Tati confirma. Ningun buscador de
+  // botones puede devolver un control de compra/checkout, aunque los selectores especificos
+  // fallen y se caiga al fallback por texto.
+  const PURCHASE_TEXT_RE = /\b(comprar|finalizar|checkout|pagar|pago|confirmar\s+(pedido|compra)|realizar\s+pedido|procesar\s+pedido|enviar\s+pedido|proceder)\b/;
+  const PURCHASE_HREF_RE = /(checkout|payment|\/pago|confirmar|finalizar|order\/confirm)/i;
+
+  function isPurchaseControl(node) {
+    if (!node) return false;
+    const label = normalizeText(`${node.textContent || ""} ${node.getAttribute("aria-label") || ""} ${node.getAttribute("title") || ""} ${node.getAttribute("name") || ""}`);
+    if (PURCHASE_TEXT_RE.test(label)) return true;
+    const href = node.getAttribute && node.getAttribute("href");
+    if (href && PURCHASE_HREF_RE.test(href)) return true;
+    const form = node.closest && node.closest("form[action]");
+    return Boolean(form && PURCHASE_HREF_RE.test(form.getAttribute("action") || ""));
+  }
+
   function findButtonByText(selectors, fragments) {
     for (const selector of selectors) {
       const found = Array.from(document.querySelectorAll(selector)).find((node) => {
         // BV-FIX: never match buttons inside our own panel - infinite recursion when
         // the page button has not rendered yet and the panel's "Agregar" matched.
         if (node.closest && node.closest(`#${PANEL_ID}`)) return false;
+        if (isPurchaseControl(node)) return false;
         if (node.tagName === "A") {
           const href = (node.getAttribute("href") || "").trim();
           if (/^(tel:|whatsapp:|mailto:|javascript:)/i.test(href)) return false;
@@ -1093,6 +1110,7 @@
       const nodes = Array.from(document.querySelectorAll(selector));
       const node = nodes.find((el) => {
         if (el.closest(`#${PANEL_ID}`)) return false;
+        if (isPurchaseControl(el)) return false;
         if (el.tagName === "A") {
           const href = (el.getAttribute("href") || "").trim();
           if (/^(tel:|whatsapp:|mailto:|javascript:)/i.test(href)) return false;
@@ -1103,6 +1121,7 @@
         return node;
       }
     }
+    // "comprar" NO va en esta lista: en la pagina del carrito ese boton compra de verdad.
     return findButtonByText(
       [
         ".a-submit",
@@ -1111,7 +1130,7 @@
         "a.btn",
         "button.btn",
       ],
-      ["agregar", "anadir", "añadir", "comprar", "sumar"]
+      ["agregar", "anadir", "añadir", "sumar", "al carrito"]
     );
   }
 

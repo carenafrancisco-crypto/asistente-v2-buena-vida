@@ -817,6 +817,95 @@ Guardas acordadas:
 | Con que proveedor arranca el piloto | Sugerencia: Pepino (26% top-1) o QTV (0%), donde la heuristica no sirve y la IA mas aporta. Almacen sirve para comparar contra ground truth pero ahi la IA aporta menos. |
 | Donde va el selector de modo | Panel de la extension (donde Tati arma el pedido) o dashboard del asistente. |
 
+### 16.9. SESION 2026-09-13 (cont.) - Decision: Claude Code (Opus) como piloto del escalon 3
+
+Tati propuso usar un agente de Claude Code, no un bucle propio en `server.py`, como cabeza del
+escalon 3. Verificado en esta sesion: Playwright MCP disponible; `claude-in-chrome` instalado pero
+NO conectado; `open_chrome()` (`server.py:2906-2930`) lanza Chrome con `--profile-directory` pero
+sin puerto de debug; `web-unified-content.js` no tiene NINGUNA funcion de compra/checkout (grep
+sobre todo el archivo, cero matches) - la extension estructuralmente no puede comprar, solo
+buscar y agregar al carrito.
+
+**Decision:** arrancar con Claude Code (Opus) como piloto, migrar a bucle propio en `server.py`
+cuando (a) las corridas dejen de generar ramas de recuperacion nuevas (la secuencia se estabiliza
+y se puede scriptear sin criterio caso a caso), o (b) arranque la Fase 9 (nube) - ahi deja de
+existir el concepto de "Chrome real del usuario" y hace falta un browser remoto administrado,
+que es trabajo de infraestructura para un bucle propio, no para un agente interactivo. Claude
+Code queda igual como herramienta de debug del bucle productivo (spec punto 8), no se descarta.
+
+**Cookies:** conectar por CDP al Chrome real (Profile 6), no usar el browser propio de Playwright
+ni storageState ni login manual por corrida - los tres dejan al agente en un browser sin la
+extension, que rompe el constraint "la extension es la unica mano" (16.6). Ojo: Chrome ignora
+`--remote-debugging-port` si ya hay una instancia corriendo (el flag solo aplica al proceso que
+arranca el browser) - hay que cerrar Chrome antes de levantar la instancia con debug.
+
+**Garantia dura de "no compra" (spec punto 10):** no es una regla de prompt. El agente no recibe
+`browser_click` / `browser_type` / `browser_evaluate` / `browser_run_code_unsafe` sobre la pestaña
+autenticada - solo lectura (`browser_snapshot`, `browser_console_messages`,
+`browser_take_screenshot`, `browser_network_requests`, navegacion). Toda mutacion del DOM del
+proveedor pasa por una cola de acciones nueva (`/api/pilot/action`, enum cerrado
+`{buscar, agregar_carrito, leer_resultado}`, sin rama default/eval) que consume la extension ya
+existente. El vocabulario de acciones no tiene miembro "comprar": no existe la funcion que lo
+haria posible, ni en el bridge ni en la extension.
+
+**Escritura de equivalencias autonoma:** el agente no tiene Write/Edit ni acceso a filesystem.
+Todo pasa por el endpoint unico ya existente (mismo patron que `assign_manual_equivalence`,
+`server.py:1883`, que ya valida SKU contra catalogo server-side en vez de confiar en el caller).
+Bloqueante: arreglar primero el bug de `16.5` #1 (`estado="equivalencia_confirmada"` vs
+`upsert_equivalence_record` que solo reconoce `"confirmado"`) - si no, todo record
+`ia_navegacion` queda `requiere_revision=true` y el proximo batch lo pisa.
+
+**UX (corregido - Tati SI usa terminal, se le ensena):** un solo comando, `/pedido <proveedor>`,
+definido como slash command de Claude Code en `.claude/commands/pedido.md`. Se prefirio comando
+sobre Skill porque un comando se expande de forma deterministica (texto fijo, sin que el modelo
+"decida" si corresponde invocarlo), lo cual importa para algo que tiene que fallar de forma obvia
+y segura con una usuaria no tecnica. Secuencia completa que se le ensena a Tati: doble click en un
+`.bat` (mismo patron que `abrir_asistente.bat`) que abre una terminal ya parada en la carpeta del
+modulo con `claude` corriendo -> escribe `/pedido pepino` -> Enter -> espera sin tocar nada ->
+lee el informe final -> si el piloto dice "para" en algun punto, avisa y no sigue sola -> revisa
+el carrito ella misma antes de comprar.
+
+**Primera corrida (plan, no ejecutado aun):** proveedor Pepino (26% top-1, 89 confirmadas -
+mejor que QTV, que no tiene contra que comparar por catalogo fosil, 16.1). Alcance realista para
+una sola sesion: conectividad CDP + Playwright + lectura autenticada de Pepino, mas juicio del
+agente llamando a los endpoints existentes de escalones 0-2, en modo DRY RUN (vuelca propuestas a
+un archivo, cero POST a `/api/equivalences/*`, cero accion de carrito). La cola de acciones
+cerrada (`/api/pilot/action`) queda para la sesion siguiente, no es alcance de hoy.
+Exito medible: 0 tool calls de escritura/click en el log de la corrida; al menos 1 snapshot real
+autenticado de Pepino; contrato unico completo por item sin inventar campos; tiempo y costo USD
+registrados; acierto comparado contra las equivalencias confirmadas reales de Pepino (no
+auto-reportado por el modelo).
+
+**Packaging (sesion 2026-09-13, cont. 2 - auditoria de la carpeta del piloto):**
+- Carpeta renombrada `asistente de pedido claude/` -> `piloto-pedido/` (sin espacios). Motivo
+  medido en la sesion: heredoc + `open()` de Python rotos hoy mismo por espacios + largo de path.
+  El path completo hasta un archivo de proveedor ya da 237 caracteres sobre el limite de 260 de
+  Windows sin contar el nombre real de archivo mas largo que pueda salir despues (bitacoras) -
+  margen finito, no se puede estirar mas sin tocar carpetas fuera de este alcance.
+- `CLAUDE.md` interno -> `CONSTITUCION.md`. Medido: la ruta hasta este modulo encadena 4
+  `CLAUDE.md` reales (14077+6579+7817+6579 = 35052 bytes) antes de que el harness llegue a
+  cualquier contenido del piloto. Un 5to `CLAUDE.md` anidado se hubiera sumado a esa cadena
+  pasiva; un archivo con otro nombre en cambio se lee de forma explicita y deliberada, primero,
+  por el comando `/pedido` (ver mas abajo) - la regla "no comprar" queda como el primer contenido
+  de dominio que el piloto procesa, no enterrada en la cola de una cadena que crece sola.
+- `piloto-pedido/memoria/lecciones.md` NO se fusiona con `tasks/lessons.md`. Se evaluo y se
+  descarta: son lectores distintos (el piloto navegando en vivo vs. una sesion de codigo
+  arreglando el repo) y fusionarlos reproduce el mismo problema de dilucion que motivo el punto
+  anterior. Se agrego en cambio una referencia cruzada de una linea en `tasks/lessons.md`.
+- Se agrego `.claude/commands/pedido.md` (slash command, no Skill) como frente invocable: lee
+  `CONSTITUCION.md` -> `lecciones.md` -> memoria del proveedor -> recien ahi arranca el ciclo.
+  La carpeta `piloto-pedido/` queda como almacen de referencia (constitucion + memoria); el
+  comando es la puerta de entrada. Ver seccion 16.9 para el detalle de la secuencia que aprende
+  Tati.
+- Pendiente, no ejecutado hoy por tocar config compartida de todas las sesiones del repo: sumar
+  a `.claude/settings.json` un `permissions.deny` de los tools de escritura/click de Playwright
+  (`browser_click`, `browser_type`, `browser_fill_form`, `browser_press_key`, `browser_drag`,
+  `browser_drop`, `browser_handle_dialog`, `browser_select_option`, `browser_file_upload`,
+  `browser_evaluate`, `browser_run_code_unsafe`) para que la corrida de HOY (dry run, seccion
+  16.9) sea de solo lectura de forma estructural y no por buena conducta del prompt. Verificar el
+  nombre exacto de cada tool tal como lo carga la sesion (hoy con prefijo
+  `mcp__plugin_playwright_playwright__`) antes de escribirlo.
+
 ---
 
 ## 15. SESION 2026-06-21 PARTE 2 - Auditoria Codex + Almacen del Celiaco + ciclo vida catalogo + threshold IA

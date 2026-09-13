@@ -26,6 +26,7 @@ from catalog_store import (
     catalog_product_key as catalog_product_key_from_store,
     load_catalog_payload as load_catalog_payload_from_store,
     merge_catalog_with_freshness as merge_catalog_with_freshness_from_store,
+    scrape_looks_truncated as scrape_looks_truncated_from_store,
 )
 from dashboard_state import (
     active_order_payload as active_order_payload_from_state,
@@ -1932,7 +1933,9 @@ def assign_manual_equivalence(
         "product_id_proveedor": sku_norm,
         "url_proveedor": url,
         "precio_referencia": precio,
-        "estado": "equivalencia_confirmada",
+        # "confirmado" es el unico estado que el resto del sistema reconoce: protege el record
+        # de ser pisado por el batch (matcher_store.py:657 y :1164) y lo hace usable_directo.
+        "estado": "confirmado",
         "confianza": 1.0,
         "origen": "manual_tati",
         "busqueda_usable": sku_norm,
@@ -2966,8 +2969,19 @@ class AssistantHandler(BaseHTTPRequestHandler):
             self.send_json({"ok": False, "error": "Formato de catalogo invalido."}, status=400)
             return
 
+        forzar = bool(payload.get("forzar") or payload.get("force"))
+
         with CATALOG_LOCK:
             current = load_catalog_payload(provider_id)
+            truncado = None if forzar else scrape_looks_truncated_from_store(
+                current.get("productos", []), incoming_products
+            )
+            if truncado:
+                self.send_json(
+                    {"ok": False, "error": truncado["motivo"], "detalle": truncado},
+                    status=409,
+                )
+                return
             now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
             products = merge_catalog_with_freshness_from_store(
                 current.get("productos", []),

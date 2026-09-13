@@ -37,6 +37,45 @@ def catalog_product_key(product: dict) -> str:
     return ""
 
 
+MIN_INCOMING_RATIO = 0.6
+
+
+def scrape_looks_truncated(
+    current_products: list,
+    incoming_products: list,
+    min_ratio: float = MIN_INCOMING_RATIO,
+) -> dict | None:
+    """Detecta un scrape que trajo mucho menos de lo que el catalogo ya tenia.
+
+    Caso real: el catalogo de QTV quedo en 233 productos sin una sola entrada "Alkimyk",
+    pese a tener 18 equivalencias confirmadas apuntando ahi. Un scrape parcial piso el
+    catalogo bueno y nadie se entero.
+
+    Sin esta guarda, `merge_catalog_with_freshness` marca todo lo que falta como
+    `probable_fuera_de_catalogo`, o sea amplifica el scrape roto en vez de frenarlo.
+
+    Devuelve None si el incoming es aceptable, o un dict con el motivo si es sospechoso.
+    """
+    current_count = sum(1 for p in current_products if isinstance(p, dict))
+    incoming_count = sum(1 for p in incoming_products if isinstance(p, dict))
+    if current_count == 0:
+        return None
+    if incoming_count >= current_count * min_ratio:
+        return None
+    return {
+        "actuales": current_count,
+        "entrantes": incoming_count,
+        "ratio": round(incoming_count / current_count, 3),
+        "minimo_esperado": int(current_count * min_ratio),
+        "motivo": (
+            f"El scrape trajo {incoming_count} productos y el catalogo guardado tiene "
+            f"{current_count}. Es menos del {int(min_ratio * 100)}% de lo que habia. "
+            "No se piso el catalogo. Si el proveedor realmente achico el catalogo, "
+            "volve a guardar con forzar=true."
+        ),
+    }
+
+
 def merge_catalog_with_freshness(current_products: list, incoming_products: list, now_iso: str | None = None) -> list:
     """Merge catalog products tracking freshness.
 
