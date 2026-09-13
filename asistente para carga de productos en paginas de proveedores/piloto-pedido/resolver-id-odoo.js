@@ -56,6 +56,23 @@ function ficha(tid) {
 }
 
 const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+// Comparar solo los primeros N caracteres no alcanza. Los tres aceites Ebenezer
+// (2LT / 1LT / 500ML) comparten los primeros 34 caracteres: con una ventana corta
+// se confunden entre si, que es justo donde esta la diferencia de precio.
+// Se exige el nombre completo, o que uno contenga al otro (los nombres guardados
+// vienen truncados a 44 caracteres de pantallas viejas, leccion L-005).
+function mismoNombre(a, b) {
+  const x = norm(a).split(" ").join(""), y = norm(b).split(" ").join("");
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const corto = x.length < y.length ? x : y;
+  const largo = x.length < y.length ? y : x;
+  if (!largo.startsWith(corto)) return false;
+  // El nombre corto puede ser el mismo producto truncado ("... x 2LT" vs "... x 2LT bidon"),
+  // pero si lo que sobra tiene numeros es otra presentacion ("x 40 g" vs "x 40 g x 10 u").
+  return !/[0-9]/.test(largo.slice(corto.length));
+}
+
 
 (async () => {
   const items = JSON.parse(fs.readFileSync(ENTRADA, "utf8"));
@@ -82,8 +99,7 @@ const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").tr
 
     const cambio = String(o.product_id) !== String(it.product_id);
     if (cambio) distintos++;
-    const mismoNombre = norm(o.nombre).slice(0, 22) === norm(it.nombre).slice(0, 22);
-    if (!mismoNombre) {
+    if (!mismoNombre(o.nombre, it.nombre)) {
       problemas.push({ ...it, product_id_real: o.product_id, nombre_real: o.nombre,
         motivo: "el nombre de la ficha no coincide con el guardado en la equivalencia" });
       continue;

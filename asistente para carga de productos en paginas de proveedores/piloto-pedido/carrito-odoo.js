@@ -21,6 +21,10 @@ const BASE = process.argv[3];
 const ACCION = process.argv[4] || "ver";
 const ARCHIVO = process.argv[5];
 const CONFIRMAR = process.argv.includes("--confirmar");
+// Cargar arriba de un carrito que ya tiene cosas mezcla dos pedidos sin vuelta atras.
+// Por eso frena y sale con codigo 2. Solo sigue si alguien lo decidio a mano despues
+// de hablar con Tati, que es la unica que sabe si ese carrito ya se compro.
+const IGUAL_CARGAR = process.argv.includes("--igual-cargar");
 
 const get = (p) => new Promise((res, rej) => {
   http.get(`http://127.0.0.1:${PORT}${p}`, (r) => {
@@ -29,6 +33,25 @@ const get = (p) => new Promise((res, rej) => {
   }).on("error", rej);
 });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+// Comparar solo los primeros N caracteres no alcanza. Los tres aceites Ebenezer
+// (2LT / 1LT / 500ML) comparten los primeros 34 caracteres: con una ventana corta
+// se confunden entre si, que es justo donde esta la diferencia de precio.
+// Se exige el nombre completo, o que uno contenga al otro (los nombres guardados
+// vienen truncados a 44 caracteres de pantallas viejas, leccion L-005).
+function mismoNombre(a, b) {
+  const x = norm(a).split(" ").join(""), y = norm(b).split(" ").join("");
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const corto = x.length < y.length ? x : y;
+  const largo = x.length < y.length ? y : x;
+  if (!largo.startsWith(corto)) return false;
+  // El nombre corto puede ser el mismo producto truncado ("... x 2LT" vs "... x 2LT bidon"),
+  // pero si lo que sobra tiene numeros es otra presentacion ("x 40 g" vs "x 40 g x 10 u").
+  return !/[0-9]/.test(largo.slice(corto.length));
+}
+
 function cmd(ws, id, method, params) {
   return new Promise((res) => {
     const h = (m) => { const r = JSON.parse(m.data); if (r.id === id) { ws.removeEventListener("message", h); res(r); } };
@@ -120,11 +143,14 @@ async function evaluar(pws, id, expr) {
   console.log(`\n=== A CARGAR (${items.length}) ===`);
   items.forEach((i) => console.log(`   ${String(i.product_id).padEnd(8)} x${String(i.cant).padEnd(4)} ${String(i.nombre || "").slice(0, 54)}`));
 
-  if (antes.total) {
-    console.log(`\n  ATENCION: el carrito ya tiene ${antes.total} unidades.`);
-    console.log("  Si es un pedido de la otra sucursal sin comprar, se van a mezclar.");
-  }
   if (!CONFIRMAR) { console.log("\n  MODO ESPEJO: no se cargo nada. Para cargar de verdad, --confirmar\n"); await salir(0); }
+  if (antes.total && !IGUAL_CARGAR) {
+    console.log(`\n  FRENO: el carrito ya tiene ${antes.total} unidades.`);
+    console.log("  Puede ser un pedido de la otra sucursal sin comprar todavia. Si se carga");
+    console.log("  arriba, los dos pedidos quedan mezclados y no hay como separarlos despues.");
+    console.log("  Preguntale a Tati. Si dice que se puede cargar igual: agregar --igual-cargar\n");
+    await salir(2);
+  }
 
   console.log("\n=== CARGANDO ===");
   let ok = 0, fallo = 0;
@@ -133,10 +159,7 @@ async function evaluar(pws, id, expr) {
     await sleep(700);
     // No alcanza con que la cantidad suba: hay que confirmar que entro ESTE producto.
     // El 2026-09-13 se cargaron 28 productos equivocados porque el chequeo era quantity>0.
-    const nombreCargado = String(r.nombre_linea || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-    const nombreEsperado = String(it.nombre || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-    const mismoProducto = nombreCargado && nombreEsperado
-      && nombreCargado.slice(0, 22) === nombreEsperado.slice(0, 22);
+    const mismoProducto = mismoNombre(r.nombre_linea, it.nombre);
     const subio = r.ok && Number(r.quantity) > 0;
     if (subio && mismoProducto) {
       ok++;

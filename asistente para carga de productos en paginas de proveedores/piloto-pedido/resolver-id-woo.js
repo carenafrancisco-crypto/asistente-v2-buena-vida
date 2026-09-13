@@ -48,6 +48,23 @@ function buscar(term) {
 const norm = (s) => String(s || "").toLowerCase()
   .normalize("NFD").replace(/[̀-ͯ]/g, "")
   .replace(/[^a-z0-9]+/g, " ").trim();
+// Comparar solo los primeros N caracteres no alcanza. Los tres aceites Ebenezer
+// (2LT / 1LT / 500ML) comparten los primeros 34 caracteres: con una ventana corta
+// se confunden entre si, que es justo donde esta la diferencia de precio.
+// Se exige el nombre completo, o que uno contenga al otro (los nombres guardados
+// vienen truncados a 44 caracteres de pantallas viejas, leccion L-005).
+function mismoNombre(a, b) {
+  const x = norm(a).split(" ").join(""), y = norm(b).split(" ").join("");
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const corto = x.length < y.length ? x : y;
+  const largo = x.length < y.length ? y : x;
+  if (!largo.startsWith(corto)) return false;
+  // El nombre corto puede ser el mismo producto truncado ("... x 2LT" vs "... x 2LT bidon"),
+  // pero si lo que sobra tiene numeros es otra presentacion ("x 40 g" vs "x 40 g x 10 u").
+  return !/[0-9]/.test(largo.slice(corto.length));
+}
+
 
 // La Store API busca con AND sobre todas las palabras: con frases largas no encuentra nada.
 // Se usa la palabra mas distintiva (la mas larga que no sea generica).
@@ -83,7 +100,15 @@ function termino(nombre) {
     const cands = cache[term];
     const objetivo = norm(it.nombre);
     let elegido = cands.find((c) => norm(c.nombre) === objetivo);
-    if (!elegido) elegido = cands.find((c) => norm(c.nombre).slice(0, 28) === objetivo.slice(0, 28));
+    if (!elegido) {
+      const parecidos = cands.filter((c) => mismoNombre(c.nombre, it.nombre));
+      // Si mas de uno encaja, no se elige: asi se pisaron los tres aceites Ebenezer.
+      if (parecidos.length > 1) {
+        problemas.push({ ...it, termino: term, motivo: `"${it.nombre.slice(0,44)}" encaja con ${parecidos.length} productos distintos, no elijo solo` });
+        continue;
+      }
+      elegido = parecidos[0];
+    }
     if (!elegido) { problemas.push({ ...it, termino: term, motivo: `no encontre "${it.nombre.slice(0,44)}" buscando "${term}" (${cands.length} resultados)` }); continue; }
     if (!elegido.comprable) { problemas.push({ ...it, id: elegido.id, motivo: "el proveedor lo marca NO DISPONIBLE" }); continue; }
     listos.push({ id: elegido.id, cant: it.cant, nombre: elegido.nombre, precio: elegido.precio, stock: elegido.stock });

@@ -21,6 +21,10 @@ const PORT = Number(process.argv[2] || 9223);
 const ACCION = process.argv[3] || "ver";
 const ARCHIVO = process.argv[4];
 const CONFIRMAR = process.argv.includes("--confirmar");
+// Cargar arriba de un carrito que ya tiene cosas mezcla dos pedidos sin vuelta atras.
+// Por eso frena y sale con codigo 2. Solo sigue si alguien lo decidio a mano despues
+// de hablar con Tati, que es la unica que sabe si ese carrito ya se compro.
+const IGUAL_CARGAR = process.argv.includes("--igual-cargar");
 const HOME = "https://tienda.almacendelceliaco.com.ar/";
 
 const get = (p) => new Promise((res, rej) => {
@@ -112,14 +116,16 @@ async function evaluar(pws, id, expr) {
   console.log(`\n=== A CARGAR (${items.length}) ===`);
   items.forEach((i) => console.log(`   ${String(i.cod).padEnd(8)} x${String(i.cant).padEnd(4) } ${String(i.nombre || "").slice(0, 54)}`));
 
-  if (antes.items.length) {
-    console.log(`\n  ATENCION: el carrito ya tiene ${antes.items.length} productos.`);
-    console.log("  Si es un pedido de la otra sucursal sin comprar, se van a mezclar.");
-    console.log("  Reviselo con Tati antes de seguir.");
-  }
   if (!CONFIRMAR) {
     console.log("\n  MODO ESPEJO: no se cargo nada. Para cargar de verdad, agregar --confirmar\n");
     await salir(0);
+  }
+  if (antes.items.length && !IGUAL_CARGAR) {
+    console.log(`\n  FRENO: el carrito ya tiene ${antes.items.length} productos.`);
+    console.log("  Puede ser un pedido de la otra sucursal sin comprar todavia. Si se carga");
+    console.log("  arriba, los dos pedidos quedan mezclados y no hay como separarlos despues.");
+    console.log("  Preguntale a Tati. Si dice que se puede cargar igual: agregar --igual-cargar\n");
+    await salir(2);
   }
 
   console.log("\n=== CARGANDO ===");
