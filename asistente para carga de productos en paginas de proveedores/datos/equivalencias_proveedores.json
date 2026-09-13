@@ -126844,6 +126844,102 @@
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
       "codigo_buena_vida": "",
+      "producto_buena_vida": "ANDEAN VALLEY PASTA 95% QUINOA FUSSILI X227G (BLANCA, PAQUETE VERDE)",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "837 – Pasta 95% Quinoa Real Blanca x 227gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "5131.80",
+      "package_size": {
+        "value": 0.227,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "837 – Pasta 95% Quinoa Real Blanca x 227gr"
+      },
+      "busqueda_usable": "837 – Pasta 95% Quinoa Real Blanca x 227gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:30:29+00:00",
+      "criterio_decision": {
+        "motivo": "idem, blanca",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "ANDEAN VALLEY PASTA 95% QUINOA FUSSILI X227G (NEGRA)",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "838 – Pasta 95% Quinoa Real Negra x 227gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "5131.80",
+      "package_size": {
+        "value": 0.227,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "838 – Pasta 95% Quinoa Real Negra x 227gr"
+      },
+      "busqueda_usable": "838 – Pasta 95% Quinoa Real Negra x 227gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:30:28+00:00",
+      "criterio_decision": {
+        "motivo": "95% quinoa, 227g, negra: coincide exacto. En la web la marca figura como 'Quinoa Real', no Andean Valley",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "ANDEAN VALLEY PASTA 95% QUINOA FUSSILI X227G (ROJA)",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "839 – Pasta 95% Quinoa Real Roja x 227gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "5131.80",
+      "package_size": {
+        "value": 0.227,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "839 – Pasta 95% Quinoa Real Roja x 227gr"
+      },
+      "busqueda_usable": "839 – Pasta 95% Quinoa Real Roja x 227gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:30:29+00:00",
+      "criterio_decision": {
+        "motivo": "idem, roja",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
       "producto_buena_vida": "ANILLITOS ARITOS DE AVENA Y MIEL",
       "proveedor_operativo": "Zucchi",
       "proveedor_operativo_2": "",
@@ -128161,6 +128257,33 @@
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
       "actualizado_en": "2026-06-19T16:30:09+00:00"
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "CALDO DE VERDURAS CON SAL MARINA 10 SOBRES",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "0337 -Caldo de Verdura con Sal x 10 sobres",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "1664.00",
+      "package_size": null,
+      "busqueda_usable": "0337 -Caldo de Verdura con Sal x 10 sobres",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:30:29+00:00",
+      "criterio_decision": {
+        "motivo": "con sal, 10 sobres: coincide. Hay tambien version sin sal y presentaciones de 170g y 198g",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "ZUCCHI",
@@ -129678,6 +129801,38 @@
     {
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "DICOMERE FECULA DE PAPA X500G",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "0677 Fécula de Papa x 450gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "3299.00",
+      "package_size": {
+        "value": 0.45,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "0677 Fécula de Papa x 450gr"
+      },
+      "busqueda_usable": "0677 Fécula de Papa x 450gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:30:30+00:00",
+      "criterio_decision": {
+        "motivo": "el pedido dice 500g y la web solo tiene 450g: el proveedor cambio la presentacion, igual que paso con San Lucas (250g->230g). Unidad suelta, no el pack x12",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
       "codigo_buena_vida": "5467867",
       "producto_buena_vida": "DICOMERE GARBANZO TEXTURIZADO 350G",
       "sku_proveedor": "",
@@ -129799,6 +129954,38 @@
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
       "actualizado_en": "2026-06-19T16:30:18+00:00"
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "DICOMERE LECHE DE COCO 150G",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Leche de Coco Clasica Vegana Sin Tacc “Dicomere” x 150gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "5918.00",
+      "package_size": {
+        "value": 0.15,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Leche de Coco Clasica Vegana Sin Tacc “Dicomere” x 150gr"
+      },
+      "busqueda_usable": "Leche de Coco Clasica Vegana Sin Tacc “Dicomere” x 150gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:30:28+00:00",
+      "criterio_decision": {
+        "motivo": "150g exacto, Dicomere, unidad suelta (el otro candidato era el pack x12 a $67.466)",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "ZUCCHI",
@@ -139085,5 +139272,5 @@
       "actualizado_en": "2026-06-19T16:31:19+00:00"
     }
   ],
-  "actualizado_en": "2026-09-13T21:25:11+00:00"
+  "actualizado_en": "2026-09-13T21:30:30+00:00"
 }

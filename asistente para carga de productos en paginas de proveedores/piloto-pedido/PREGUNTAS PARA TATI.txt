@@ -761,4 +761,76 @@ RESPUESTA:
 
 ---
 
+### [ ] PENDIENTE - P-027 - ZUCCHI: tamaños que no coinciden
+
+Estos existen en Zucchi pero en otro tamaño del que pedis:
+
+```
+DICOMERE HARINA GARBANZO 450G
+   en la web: 0379 -Harina de Garbanzo x 2 kilos    $2.450
+   pedis 450g y el unico que hay es de 2 kilos (4 veces mas)
+
+DICOMERE AZUCAR MASCABO 500G
+   en la web: 0502-Azucar de Mascabo x 1 kilo       $4.011
+              0501-Azucar de Mascabo x 10 kilos     $36.102
+   pedis 500g, el mas chico es de 1 kilo
+
+DICOMERE AVENA INSTANTANEA 350G
+   en la web: 0360 Avena Instantanea x 2 kilos       $3.590
+              0358 Avena Instantanea SIN GLUTEN x 5 kg
+              0361 Avena Instantanea x 25 kilos
+              Avena Instantanea Flow pack x 400gr x 10u "cumana"
+   pedis 350g. Lo mas parecido es el flow pack de 400g pero viene de a 10.
+```
+
+Pregunta: en cada uno, te sirve el tamaño grande o eso lo comprás en otro lado?
+
+Nota: la fecula de papa la cargue igual (pedis 500g, hay 450g) porque la diferencia es
+chica y parece que el proveedor cambio la presentacion. Si me equivoque, avisame.
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-028 - ZUCCHI: productos que no encontre
+
+```
+DICOMERE SAL MARINA CON FINAS HIERBAS AHUMADA 450G
+   Zucchi tiene sal marina fina premium 1kg, y Macrozen fina y gruesa de 500g.
+   Con finas hierbas ahumada no hay.
+
+DICOMERE PREMEZCLA UNIVERSAL INTEGRAL PROTEICA X450G
+   Hay "Premezcla Universal con Psyllium Husk x 450gr" ($1.762). Mismo tamaño y mismo
+   nombre base, pero dice "con Psyllium Husk" y no "integral proteica". No la cargue por
+   las dudas: es la misma?
+
+PARTY BECK REBOZADOR DE ARROZ (sin sal / con sal / con especias, 200g)
+   Party Beck en Zucchi tiene solo galletas de arroz de 70g (dulces, sin sal, con sal) y
+   los spaguetti de arroz. Rebozador no.
+
+ZANNAS BARRA COCO Y CACAO / BARRA ARANDANOS
+   La marca Zannas no aparece en la web de Zucchi.
+
+RECETAS DE ENTONCES ACETO BALSAMICO 250CC
+   Hay "0222 -Aceto Balsamico tipo Modena La Tranquilina x 250" ($3.737) pero esta
+   SIN STOCK, y ademas es otra marca.
+
+LA TRANQUILINA MERMELADA CON STEVIA ARANDANOS 250G
+LA TRANQUILINA MERMELADA CON STEVIA FRUTILLA 250G
+   De la linea Light (la sin azucar) no hay arandano ni frutilla. Solo estan "con Azucar
+   Organica" x400g.
+```
+
+Pregunta: cuales de estos comprás en Zucchi con otro nombre, y cuales van a otro proveedor?
+
+Un detalle aparte: en el pedido aparece **ZANNAS BARRA ARANDANOS X UN** y **ZANNAS BARRA
+ARANDANOS X1**, que parecen el mismo producto cargado dos veces con distinto nombre. Si es
+asi, conviene unificarlo en el generador.
+
+RESPUESTA:
+
+
+---
+
 _Ultima actualizacion: 2026-09-13_
