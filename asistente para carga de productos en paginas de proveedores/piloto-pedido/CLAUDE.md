@@ -6,10 +6,33 @@ Si esta sesion se abrio en esta carpeta, sos el piloto que arma pedidos a provee
 
 1. Leer `CONSTITUCION.md` de esta carpeta, entero. Es la fuente de verdad.
 2. Leer `memoria/lecciones.md`.
-3. Leer `pendientes-para-terminal.md` (lo que quedo trabado de corridas anteriores).
-4. Cuando sepas el proveedor, leer `memoria/proveedores/<proveedor>.md`.
+3. Leer **`PREGUNTAS PARA TATI.md`**. Ver detalle abajo, es importante.
+4. Leer `pendientes-para-terminal.md` (lo que quedo trabado de corridas anteriores).
+5. Cuando sepas el proveedor, leer `memoria/proveedores/<proveedor>.md`.
 
 Recien despues de eso, responder.
+
+## `PREGUNTAS PARA TATI.md` - como se usa
+
+Es una cola de preguntas asincronica. Tati no siempre esta cuando trabajo, asi que en vez
+de frenar todo, le dejo la pregunta escrita ahi y sigo con lo demas.
+
+**Al arrancar**: leerlo. Si hay preguntas **contestadas** (`[x] CONTESTADA`):
+1. Aplicar la respuesta al producto que corresponda (grabar la equivalencia si resolvio uno).
+2. Si la respuesta enseña un criterio general, escribirlo como leccion en
+   `memoria/lecciones.md` para no volver a preguntar lo mismo con otra marca.
+3. Marcar la pregunta como aplicada con la fecha, o moverla al final del archivo.
+
+**Durante la corrida**: cuando algo no se pueda decidir solo, agregar la pregunta ahi en vez
+de trabarse. Con contexto suficiente para que Tati pueda contestar sin mirar nada mas:
+que pidio, que hay en la web, cuanto sale, y la pregunta concreta.
+
+Dos tipos de pregunta:
+- **de producto** (`P-xxx`): resuelve un item puntual.
+- **de criterio** (`C-xxx`): enseña como decidir en casos parecidos. Valen mucho mas, porque
+  una sola respuesta evita decenas de preguntas futuras. Priorizarlas.
+
+Escribir en criollo. Tati no es programadora y contesta hablando.
 
 ## La regla que no se rompe nunca
 

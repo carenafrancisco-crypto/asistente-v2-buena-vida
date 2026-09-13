@@ -103798,6 +103798,38 @@
     {
       "proveedor": "PEPINO",
       "proveedor_key": "pepino",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "CACAO AMARGO ALCALINO R",
+      "proveedor_operativo": "PEPINO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Cacao amargo en polvo alcalino x 1kg",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "9227.94",
+      "package_size": {
+        "value": 1.0,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Cacao amargo en polvo alcalino x 1kg"
+      },
+      "busqueda_usable": "Cacao amargo en polvo alcalino x 1kg",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T19:04:42+00:00",
+      "criterio_decision": {
+        "motivo": "el catalogo guardado decia x3kg pero en la web ya no existe: hay 1kg y 25kg. Pide 3kg -> 3 unidades de 1kg",
+        "fuente": "busqueda en vivo en la web del proveedor",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "PEPINO",
+      "proveedor_key": "pepino",
       "codigo_buena_vida": "287",
       "producto_buena_vida": "CACAO AMARGO NATURAL URUGUAY X100G",
       "sku_proveedor": "HACACPNBS001",
@@ -107701,6 +107733,38 @@
     {
       "proveedor": "PEPINO",
       "proveedor_key": "pepino",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "DURAZNO PELON",
+      "proveedor_operativo": "PEPINO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Pelon x 1kg",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "8745.90",
+      "package_size": {
+        "value": 1.0,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Pelon x 1kg"
+      },
+      "busqueda_usable": "Pelon x 1kg",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T19:04:41+00:00",
+      "criterio_decision": {
+        "motivo": "pelon es el durazno pelado, tamano 1kg coincide",
+        "fuente": "busqueda en vivo en la web del proveedor",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "PEPINO",
+      "proveedor_key": "pepino",
       "codigo_buena_vida": "5328",
       "producto_buena_vida": "EL CASTILLO AGUA DE AZAHAR X100CC",
       "proveedor_operativo": "PEPINO",
@@ -107871,6 +107935,33 @@
       "usable_directo": false,
       "origen": "catalogo_pepino_aprendido",
       "actualizado_en": "2026-06-19T16:20:11+00:00"
+    },
+    {
+      "proveedor": "PEPINO",
+      "proveedor_key": "pepino",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "EXTRACTO DE VAINILLA X250CC EL CASTILLO",
+      "proveedor_operativo": "PEPINO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Extracto de Vainilla Natural 250 cm3 x 1u - El Castillo",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "13234.87",
+      "package_size": null,
+      "busqueda_usable": "Extracto de Vainilla Natural 250 cm3 x 1u - El Castillo",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T19:04:43+00:00",
+      "criterio_decision": {
+        "motivo": "250cc exacto, la heuristica proponia el de 100cc",
+        "fuente": "busqueda en vivo en la web del proveedor",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "PEPINO",
@@ -108253,25 +108344,32 @@
       "proveedor_key": "pepino",
       "codigo_buena_vida": "",
       "producto_buena_vida": "GARRAPIÑADA DE MANI",
-      "sku_proveedor": "BSGARMABS010",
-      "product_id_proveedor": "1177",
-      "producto_proveedor": "Garrapiñada de mani x 10kg",
+      "proveedor_operativo": "PEPINO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Garrapiñada de mani x 1kg",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://distribuidorapepino.com.ar/shop/bsgarmabs010-garrapinada-de-mani-x-10kg-1177?page=31",
-      "precio_referencia": 49530,
+      "url_proveedor": "",
+      "precio_referencia": "6448.18",
       "package_size": {
-        "value": 10.0,
+        "value": 1.0,
         "family": "peso",
         "multiplier": 1,
-        "title": "Garrapiñada de mani x 10kg"
+        "title": "Garrapiñada de mani x 1kg"
       },
-      "busqueda_usable": "BSGARMABS010",
-      "estado": "sugerido_medio",
-      "confianza": 1.0,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_pepino_aprendido",
-      "actualizado_en": "2026-09-09T19:48:27+00:00"
+      "busqueda_usable": "Garrapiñada de mani x 1kg",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T19:04:43+00:00",
+      "criterio_decision": {
+        "motivo": "pide 1kg y existe el de 1kg; la heuristica proponia la bolsa de 10kg",
+        "fuente": "busqueda en vivo en la web del proveedor",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "PEPINO",
@@ -112386,6 +112484,38 @@
       "proveedor": "PEPINO",
       "proveedor_key": "pepino",
       "codigo_buena_vida": "",
+      "producto_buena_vida": "PETALOS DE ROSA R",
+      "proveedor_operativo": "PEPINO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Petalos de Rosas x 500grs",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "16659.81",
+      "package_size": {
+        "value": 0.5,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Petalos de Rosas x 500grs"
+      },
+      "busqueda_usable": "Petalos de Rosas x 500grs",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T19:04:42+00:00",
+      "criterio_decision": {
+        "motivo": "el catalogo guardado decia x1kg pero en la web ya no existe: hay 500grs y 10kg. Pide 1kg -> 2 unidades de 500grs",
+        "fuente": "busqueda en vivo en la web del proveedor",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "PEPINO",
+      "proveedor_key": "pepino",
+      "codigo_buena_vida": "",
       "producto_buena_vida": "PIMENTON AHUMADO",
       "proveedor_operativo": "PEPINO",
       "proveedor_operativo_2": "",
@@ -112682,6 +112812,38 @@
       "usable_directo": false,
       "origen": "matching_automatico",
       "actualizado_en": "2026-04-22T19:14:30+00:00"
+    },
+    {
+      "proveedor": "PEPINO",
+      "proveedor_key": "pepino",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "POROTO ADUKI",
+      "proveedor_operativo": "PEPINO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Porotos Aduki x 1kg",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "1829.24",
+      "package_size": {
+        "value": 1.0,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Porotos Aduki x 1kg"
+      },
+      "busqueda_usable": "Porotos Aduki x 1kg",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T19:04:41+00:00",
+      "criterio_decision": {
+        "motivo": "pide 2.5 kg, la bolsa es de 1kg -> 3 unidades",
+        "fuente": "busqueda en vivo en la web del proveedor",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "PEPINO",
@@ -114044,6 +114206,38 @@
       "usable_directo": false,
       "origen": "matching_automatico",
       "actualizado_en": "2026-04-22T19:14:30+00:00"
+    },
+    {
+      "proveedor": "PEPINO",
+      "proveedor_key": "pepino",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "SERVIO GHEE X300GR",
+      "proveedor_operativo": "PEPINO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Ghee Manteca Clarificada x 300grs x 1u - Servio",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "8495.62",
+      "package_size": {
+        "value": 0.3,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Ghee Manteca Clarificada x 300grs x 1u - Servio"
+      },
+      "busqueda_usable": "Ghee Manteca Clarificada x 300grs x 1u - Servio",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T19:04:41+00:00",
+      "criterio_decision": {
+        "motivo": "tamano exacto 300grs, pide 2 -> 2 unidades",
+        "fuente": "busqueda en vivo en la web del proveedor",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "PEPINO",
@@ -137138,5 +137332,5 @@
       "actualizado_en": "2026-06-19T16:31:19+00:00"
     }
   ],
-  "actualizado_en": "2026-09-13T15:11:01+00:00"
+  "actualizado_en": "2026-09-13T19:04:43+00:00"
 }
