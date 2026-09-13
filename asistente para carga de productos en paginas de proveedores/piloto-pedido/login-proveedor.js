@@ -1,11 +1,11 @@
-// Loguea una sucursal en la web de un proveedor, usando las credenciales del .env.
+// Loguea una sucursal en la web de un proveedor, con las credenciales del .env.
 //
-//   node login-proveedor.js conscienciav sj
-//   node login-proveedor.js pepino et
+//   node login-proveedor.js almacen_del_celiaco sj
 //   node login-proveedor.js --todos
+//   node login-proveedor.js --verificar          (solo mira, no loguea)
 //
-// Requiere el Chrome de pedidos abierto (abrir-chrome-pedidos.bat).
-// Nunca imprime contraseñas. Verifica la cuenta despues de entrar.
+// Requiere el Chrome de la sucursal abierto (HACER PEDIDO.bat o abrir-chrome-pedidos.bat).
+// Nunca imprime contraseñas. Verifica el resultado leyendo la pagina.
 
 const fs = require("fs");
 const http = require("http");
@@ -13,23 +13,10 @@ const path = require("path");
 
 const PUERTOS = { sj: 9223, et: 9222 };
 const NOMBRE_SUC = { sj: "SAN JORGE", et: "EL TREBOL" };
-
-const PROVEEDORES = {
-  conscienciav: {
-    nombre: "CONSCIENCIA VEGANA",
-    login: "https://conscienciav.adhoc.ar/web/login",
-    verificar: "https://conscienciav.adhoc.ar/my/account",
-  },
-  pepino: {
-    nombre: "PEPINO",
-    login: "https://distribuidorapepino.com.ar/web/login",
-    verificar: "https://distribuidorapepino.com.ar/my/account",
-  },
-};
+const CFG = JSON.parse(fs.readFileSync(path.join(__dirname, "proveedores-login.json"), "utf8")).proveedores;
 
 function leerEnv() {
   const p = path.join(__dirname, "..", ".env");
-  if (!fs.existsSync(p)) throw new Error("No encontre el archivo .env");
   const env = {};
   for (const linea of fs.readFileSync(p, "utf8").split(/\r?\n/)) {
     const t = linea.trim();
@@ -40,58 +27,57 @@ function leerEnv() {
   return env;
 }
 
-const get = (port, ruta) =>
-  new Promise((res, rej) => {
-    http
-      .get(`http://127.0.0.1:${port}${ruta}`, (r) => {
-        let d = "";
-        r.on("data", (c) => (d += c));
-        r.on("end", () => { try { res(JSON.parse(d)); } catch (e) { res(d); } });
-      })
-      .on("error", rej);
-  });
-
+const get = (port, ruta) => new Promise((res, rej) => {
+  http.get(`http://127.0.0.1:${port}${ruta}`, (r) => {
+    let d = ""; r.on("data", (c) => (d += c));
+    r.on("end", () => { try { res(JSON.parse(d)); } catch (e) { res(d); } });
+  }).on("error", rej);
+});
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function cmd(ws, id, method, params) {
   return new Promise((res) => {
-    const h = (m) => {
-      const r = JSON.parse(m.data);
-      if (r.id === id) { ws.removeEventListener("message", h); res(r); }
-    };
+    const h = (m) => { const r = JSON.parse(m.data); if (r.id === id) { ws.removeEventListener("message", h); res(r); } };
     ws.addEventListener("message", h);
     ws.send(JSON.stringify({ id, method, params }));
   });
 }
 
-// Se arma como expresion JS que corre DENTRO de la pagina. El usuario y la clave
-// viajan por el canal de debug local, nunca se escriben en consola ni en disco.
-function exprLogin(user, pass) {
-  const esc = (s) => JSON.stringify(String(s));
-  return `(function () {
-    var u = document.querySelector("input[name=login]");
-    var p = document.querySelector("input[name=password]");
-    if (!u || !p) return JSON.stringify({ ok: false, motivo: "no encontre el formulario" });
-    var set = function (el, val) {
-      var d = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value");
-      d.set.call(el, val);
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-    };
-    set(u, ${esc(user)});
-    set(p, ${esc(pass)});
-    var f = u.form || document.querySelector("form");
-    if (!f) return JSON.stringify({ ok: false, motivo: "no encontre el form" });
-    var b = f.querySelector("button[type=submit], input[type=submit], .btn-primary");
-    if (b) b.click(); else f.submit();
-    return JSON.stringify({ ok: true });
-  })()`;
+const esc = (s) => JSON.stringify(String(s));
+
+// Setea un input como si lo hubiera tipeado una persona, para que el framework se entere.
+const SETTER = `function(el,val){var d=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value");d.set.call(el,val);el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));}`;
+
+function exprOdoo(user, pass) {
+  return `(function(){var set=${SETTER};
+    var u=document.querySelector("input[name=login]"),p=document.querySelector("input[name=password]");
+    if(!u||!p) return JSON.stringify({ok:false,motivo:"no encontre el formulario de login"});
+    set(u,${esc(user)}); set(p,${esc(pass)});
+    var f=u.form||document.querySelector("form");
+    var b=f&&f.querySelector("button[type=submit], input[type=submit], .btn-primary");
+    if(b) b.click(); else if(f) f.submit(); else return JSON.stringify({ok:false,motivo:"no encontre el boton"});
+    return JSON.stringify({ok:true});})()`;
+}
+
+function exprModalCuit(cuit, modal, campo, botonTexto) {
+  return `(function(){var set=${SETTER};
+    var m=document.querySelector(${esc(modal)});
+    if(!m) return JSON.stringify({ok:false,motivo:"no encontre la ventana de ingreso"});
+    var i=m.querySelector("input[name="+${esc(campo)}+"]")||m.querySelector("input[type=text]");
+    if(!i) return JSON.stringify({ok:false,motivo:"no encontre el campo del CUIT"});
+    set(i,${esc(cuit)});
+    var bs=Array.from(m.querySelectorAll("button, input[type=submit], a"));
+    var b=bs.find(function(x){return ((x.innerText||x.value||"").trim().toLowerCase()===${esc(botonTexto)}.toLowerCase());});
+    if(!b) return JSON.stringify({ok:false,motivo:"no encontre el boton de ingresar"});
+    b.click();
+    return JSON.stringify({ok:true});})()`;
 }
 
 const EXPR_ESTADO = `JSON.stringify({
   url: location.href,
-  mail: (document.querySelector("input[name=email]") || {}).value || "",
-  error: ((document.querySelector(".alert-danger, .alert-error, .o_notification_content") || {}).innerText || "").trim().slice(0, 120)
+  mail: (document.querySelector("input[name=email]")||{}).value || "",
+  texto: (document.body.innerText||"").replace(/\\s+/g," ").slice(0,400),
+  error: ((document.querySelector(".alert-danger, .alert-error, .o_notification_content")||{}).innerText||"").trim().slice(0,140)
 })`;
 
 async function enPestania(port, url, fn) {
@@ -100,83 +86,92 @@ async function enPestania(port, url, fn) {
   await new Promise((r) => (bws.onopen = r));
   const t = await cmd(bws, 1, "Target.createTarget", { url });
   const tid = t.result.targetId;
-  await sleep(7000);
-  let salida = null;
+  await sleep(9000);
+  let out = null;
   const tabs = await get(port, "/json");
   const tab = tabs.find((x) => x.id === tid);
   if (tab && tab.webSocketDebuggerUrl) {
     const pws = new WebSocket(tab.webSocketDebuggerUrl);
     await new Promise((r) => (pws.onopen = r));
-    salida = await fn(pws, port, tid);
+    out = await fn(pws, port, tid);
     pws.close();
   }
   await cmd(bws, 9, "Target.closeTarget", { targetId: tid });
   bws.close();
-  return salida;
+  return out;
 }
 
-async function loguear(prov, suc, env) {
-  const cfg = PROVEEDORES[prov];
-  const etiqueta = `${cfg.nombre} / ${NOMBRE_SUC[suc]}`;
-  const user = env[`BV_LOGIN_${prov.toUpperCase()}_${suc.toUpperCase()}_USER`];
-  const pass = env[`BV_LOGIN_${prov.toUpperCase()}_${suc.toUpperCase()}_PASS`];
-  if (!user || !pass) { console.log(`  ${etiqueta.padEnd(34)} sin credenciales en .env, salteado`); return; }
+function logueado(cfg, st) {
+  if (!st) return false;
+  if (cfg.señal_logueado) return String(st.texto || "").toUpperCase().includes(cfg.señal_logueado.toUpperCase());
+  return !/\/web\/login|\/login|\/signin/i.test(st.url || "");
+}
 
+async function loguear(pid, suc, env, soloVerificar) {
+  const cfg = CFG[pid];
+  if (!cfg) { console.log(`  proveedor desconocido: ${pid}`); return; }
+  const et = `${cfg.nombre} / ${NOMBRE_SUC[suc]}`.padEnd(38);
+  const compartida = cfg.cuenta_compartida ? " [cuenta compartida]" : "";
   const port = PUERTOS[suc];
   try { await get(port, "/json/version"); }
-  catch (e) { console.log(`  ${etiqueta.padEnd(34)} el Chrome de ${NOMBRE_SUC[suc]} no esta abierto (puerto ${port})`); return; }
+  catch (e) { console.log(`  ${et}Chrome de ${NOMBRE_SUC[suc]} cerrado (puerto ${port})`); return; }
 
-  const r = await enPestania(port, cfg.login, async (pws, p, tid) => {
-    const env1 = await cmd(pws, 2, "Runtime.evaluate", { expression: exprLogin(user, pass), returnByValue: true });
-    const v1 = env1.result && env1.result.result && env1.result.result.value;
-    const paso1 = v1 ? JSON.parse(v1) : { ok: false, motivo: "sin respuesta" };
-    if (!paso1.ok) return paso1;
-    await sleep(8000);
-    const tabs = await get(p, "/json");
-    const tab = tabs.find((x) => x.id === tid);
-    const env2 = await cmd(pws, 3, "Runtime.evaluate", { expression: EXPR_ESTADO, returnByValue: true });
-    const v2 = env2.result && env2.result.result && env2.result.result.value;
-    const st = v2 ? JSON.parse(v2) : { url: tab ? tab.url : "?" };
-    return { ok: !/\/web\/login|\/login/i.test(st.url), ...st };
-  });
+  if (!soloVerificar) {
+    const u = env[`BV_LOGIN_${cfg.env_prefijo}_${suc.toUpperCase()}_USER`];
+    const p = env[`BV_LOGIN_${cfg.env_prefijo}_${suc.toUpperCase()}_PASS`];
+    if (!u) { console.log(`  ${et}sin credenciales en .env${compartida}`); return; }
 
-  if (!r) { console.log(`  ${etiqueta.padEnd(34)} no pude abrir la pestaña`); return; }
-  if (r.ok) console.log(`  ${etiqueta.padEnd(34)} OK`);
-  else console.log(`  ${etiqueta.padEnd(34)} FALLO  ${r.error || r.motivo || r.url || ""}`);
-}
+    let expr;
+    if (cfg.tipo_login === "odoo") expr = exprOdoo(u, p);
+    else if (cfg.tipo_login === "modal_cuit") expr = exprModalCuit(u, cfg.modal, cfg.campo, cfg.boton_texto);
+    else { console.log(`  ${et}tipo de login todavia sin mapear (${cfg.tipo_login})`); return; }
 
-async function verificar(prov, suc) {
-  const cfg = PROVEEDORES[prov];
-  const etiqueta = `${cfg.nombre} / ${NOMBRE_SUC[suc]}`;
-  const port = PUERTOS[suc];
-  try { await get(port, "/json/version"); } catch (e) { console.log(`  ${etiqueta.padEnd(34)} Chrome cerrado`); return; }
-  const r = await enPestania(port, cfg.verificar, async (pws) => {
+    const r = await enPestania(port, cfg.url_login, async (pws) => {
+      const e1 = await cmd(pws, 2, "Runtime.evaluate", { expression: expr, returnByValue: true });
+      const v1 = e1.result && e1.result.result && e1.result.result.value;
+      const paso = v1 ? JSON.parse(v1) : { ok: false, motivo: "sin respuesta" };
+      if (!paso.ok) return paso;
+      await sleep(8000);
+      const e2 = await cmd(pws, 3, "Runtime.evaluate", { expression: EXPR_ESTADO, returnByValue: true });
+      const v2 = e2.result && e2.result.result && e2.result.result.value;
+      return { ok: true, estado: v2 ? JSON.parse(v2) : null };
+    });
+    if (r && !r.ok) { console.log(`  ${et}FALLO  ${r.motivo}${compartida}`); return; }
+    if (r && r.estado && !logueado(cfg, r.estado) && r.estado.error) {
+      console.log(`  ${et}FALLO  ${r.estado.error}${compartida}`); return;
+    }
+  }
+
+  const st = await enPestania(port, cfg.url_verificar, async (pws) => {
     const e = await cmd(pws, 2, "Runtime.evaluate", { expression: EXPR_ESTADO, returnByValue: true });
     const v = e.result && e.result.result && e.result.result.value;
     return v ? JSON.parse(v) : null;
   });
-  if (!r) { console.log(`  ${etiqueta.padEnd(34)} sin lectura`); return; }
-  const dentro = !/\/web\/login|\/login/i.test(r.url);
-  console.log(`  ${etiqueta.padEnd(34)} ${dentro ? "SESION OK   " + (r.mail || "") : "SIN SESION"}`);
+  if (!st) { console.log(`  ${et}sin lectura${compartida}`); return; }
+  const ok = logueado(cfg, st);
+  const quien = st.mail || (cfg.señal_logueado && ok ? cfg.señal_logueado : "");
+  console.log(`  ${et}${ok ? "OK   " + quien : "SIN SESION  " + (st.error || st.url.slice(0, 46))}${compartida}`);
 }
 
 (async () => {
   const env = leerEnv();
   const args = process.argv.slice(2);
+  const soloVerificar = args.includes("--verificar");
+  const lista = args.filter((a) => !a.startsWith("--"));
   const pares = [];
-  if (args[0] === "--todos" || args.length === 0) {
-    for (const prov of Object.keys(PROVEEDORES)) for (const suc of ["sj", "et"]) pares.push([prov, suc]);
-  } else {
-    const prov = String(args[0] || "").toLowerCase();
-    const suc = String(args[1] || "").toLowerCase();
-    if (!PROVEEDORES[prov]) { console.log(`Proveedor desconocido: ${prov}. Conocidos: ${Object.keys(PROVEEDORES).join(", ")}`); process.exit(1); }
-    if (!PUERTOS[suc]) { console.log(`Sucursal desconocida: ${suc}. Usa sj o et.`); process.exit(1); }
-    pares.push([prov, suc]);
+  if (lista.length >= 2) pares.push([lista[0], lista[1].toLowerCase()]);
+  else {
+    for (const pid of Object.keys(CFG)) {
+      for (const suc of ["sj", "et"]) {
+        const cfg = CFG[pid];
+        if (cfg.cuenta_compartida && suc === "et") continue; // la cuenta es la misma
+        if (!env[`BV_LOGIN_${cfg.env_prefijo}_${suc.toUpperCase()}_USER`]) continue;
+        pares.push([pid, suc]);
+      }
+    }
   }
-  console.log("\n=== LOGIN ===");
-  for (const [prov, suc] of pares) await loguear(prov, suc, env);
-  console.log("\n=== VERIFICACION ===");
-  for (const [prov, suc] of pares) await verificar(prov, suc);
+  console.log(soloVerificar ? "\n=== VERIFICACION ===" : "\n=== LOGIN + VERIFICACION ===");
+  for (const [pid, suc] of pares) await loguear(pid, suc, env, soloVerificar);
   console.log("");
   process.exit(0);
 })();
