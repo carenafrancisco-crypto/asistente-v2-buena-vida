@@ -603,6 +603,164 @@ Documento se actualiza cada sesion. Cada fase completada marcar `[X DONE YYYY-MM
 
 ---
 
+## 17. SESION 2026-09-13 (cont.) - Corrida real sobre pedido Pepino + diseño del aprendizaje
+
+Se corrio el diagnostico contra un pedido REAL: `PEDIDOS GENERADOS SAN JORGE/Pedido semanal -
+Semana 4 - 2026-04-20 10.03/PEDIDO - PEPINO.xlsx`, 47 items, sucursal San Jorge.
+
+### 17.1. La escalera, medida sobre un pedido real
+
+```
+escalon 0 (gratis, equivalencia ya confirmada)   38   81%
+escalon 1 heuristica alta (>=62%)                 6
+escalon 1 heuristica BAJA (<62%)                  3
+sin candidatos                                    0
+                                                ---
+TOTAL                                            47
+```
+
+La destilacion de la seccion 1.2 YA funciona: 81% del pedido se resuelve sin pagar un peso.
+El costo de IA por pedido es de unos pocos items, no de 47.
+
+### 17.2. Sobre-compra por tamaño de pack (plata real)
+
+`purchase_plan_for_candidate` (`server.py:2130`) ya calcula `excedente`, `unidades_a_comprar`,
+`cantidad_cubierta` y `costo_total`. Funciona. **Nadie mira el excedente.** Solo se usa dentro
+de `audit_cart_locally`, que corre DESPUES de que el match ya se decidio.
+
+8 de los 47 items tienen excedente mayor a lo pedido:
+
+```
+COCO EN ESCAMAS              pide 1 kg    -> bolsa 10 kg    sobra 9      $114.910
+FRUTA GLASEADA               pide 1 kg    -> 10 kg          sobra 9      $ 35.001
+HONGOS DE PINO SECOS         pide 0.5 kg  -> 15 kg          sobra 14.5   $401.490
+NUECES PARTIDAS EXTRALIGHT   pide 3 kg    -> 10 kg          sobra 7      $158.496
+PASAS DE UVA JUMBO           pide 2.5 kg  -> 10 kg          sobra 7.5    $ 45.568
+PASAS RUBIAS                 pide 0.5 kg  -> 10 kg          sobra 9.5    $ 72.644
+MIX FRUTOS ROJOS CUBITOS     pide 1 kg    -> 2.5 kg         sobra 1.5    $ 38.647
+GARRAPIÑADA DE MANI          pide 1 kg    -> bolsa 10 kg    sobra 9      $ 49.530
+```
+
+**En 5 de los 8, Tati YA habia confirmado a mano el producto chico correcto** y la heuristica
+elegiria el grande. El escalon 0 la protege hoy:
+
+```
+confirmado por Tati                              la heuristica elegiria
+Hongos Secos de Pino Boletus Peru x 1kg      ->  el mismo x 15kg
+Pasas de Uva Rubias sin Semillas x 1kg       ->  el mismo x 10kg
+Nueces Cuartos Extra light                   ->  Nueces cuartillos x 10kg
+Pasas de Uva Jumbo superior                  ->  Jumbo Flame (otra variedad)
+Frutas Glaseadas x 2kg                       ->  Cubos de Fruta Escurrida x 10kg
+```
+
+Los 3 que NO tienen equivalencia confirmada van sueltos, y dos de ellos con score 100%:
+COCO EN ESCAMAS y GARRAPIÑADA DE MANI ($164.440 combinados). El nombre coincide entero, el
+"x 10kg" es ruido para el comparador lexico.
+
+MIX FRUTOS ROJOS CUBITOS -> "Mix de Frutos SECOS x 250grs" es directamente otro producto
+(42%, cae en revision).
+
+### 17.3. El sistema no recuerda lo que Tati rechaza
+
+```
+1231 equivalencias confirmadas  ->  se usan (escalon 0, 81% del pedido gratis)
+  63 rechazos de Tati           ->  se escriben y NO LOS LEE NADIE
+```
+
+`server.py:1449` define `_rejected_matches_path`. `server.py:1978` tiene el docstring
+"registra en rechazos_matcheo_<provider>.jsonl (IA aprende lo que NO)". El lector nunca se
+escribio: grep de "rechazo" sobre `app_local/*.py` da 3 hits y ninguno lee el archivo.
+
+**53 de 62 rechazos (85%) el sistema los volveria a proponer hoy como candidato #1.**
+
+```
+pedido    : AGLU ANILLOS DE VAINILLA PAQUETE FAMILIAR 500G
+rechazaste: CAJA ANILLOS VAINILLA X 500G X 10 U AGLU
+lo vuelve a ofrecer al 60%
+```
+
+Es exactamente la clase de error que mas duele: caja x10 unidades en vez de la unidad suelta.
+
+### 17.4. Que se puede aprender con reglas, medido
+
+Toda regla se midio contra las 1231 confirmadas antes de proponerla, por la leccion de 16.1
+(hallazgo 5: el gate simetrico rompia 76 para arreglar 9).
+
+**Regla "el pedido manda el tamaño"**: si el nombre BV dice un tamaño, priorizar candidatos con
+ese tamaño.
+```
+acierta el 1ro HOY          910/1170  (77.8%)
+acierta el 1ro CON LA REGLA 932/1170  (79.7%)
+rescatados 52 | rotos 30 | BALANCE +22
+```
+Los 30 rotos son casos donde el proveedor cambio la presentacion (BV pide 250g, hoy viene 500g).
+
+**Cuando el nombre BV dice tamaño, el producto confirmado lo respeta el 84%** (433 de 516).
+El 16% restante son cambios de presentacion del proveedor, no errores de Tati.
+
+**Preferencia de tamaño cuando hay varios**: de 116 confirmadas con multiples tamaños
+disponibles, Tati eligio el mas chico 65%, uno del medio 18%, el mas grande 17%. O sea
+"siempre el mas chico" NO es regla.
+
+CONCLUSION: las reglas suman poco y NO pueden decidir el caso central. Criterio de Tati, textual:
+> "es comun que el proveedor de la nada cambie la presentacion. Si el producto es de un kilo y
+> el proveedor ya no vende de un kilo y ahora vende de 3 kilos, compramos ese. Ya si vende mas
+> grande, no. Hay que ver. Otras veces vende de un kilo pero lo vende de a 5 paquetes juntos."
+
+Eso depende de que vende HOY el proveedor, de la rotacion y del criterio comercial. No es una
+regla, es juicio. Por eso las reglas **marcan**, no deciden: su trabajo es separar lo obvio de
+lo que necesita cabeza, y la IA entra solo en lo marcado.
+
+### 17.5. Arquitectura del aprendizaje acordada
+
+El sistema tiene que recordar TRES cosas, hoy recuerda una.
+
+| Que | Estado | Costo |
+|---|---|---|
+| Lo que SI (1231 confirmadas) | funciona, 81% del pedido | gratis |
+| Lo que NO (63 rechazos) | se escribe, nadie lo lee | gratis arreglarlo |
+| **El POR QUE** (razonamiento) | no se guarda en ningun lado | es lo que abarata la IA |
+
+El tercero es la clave del objetivo declarado ("al principio mucha IA, despues menos"): si se
+guarda *"acepte el de 3kg porque el proveedor dejo de vender el de 1kg"*, ese razonamiento sirve
+como ejemplo few-shot la proxima vez que haya un cambio de presentacion, y lo resuelve un modelo
+barato en vez de uno caro. Hoy `suggest_with_ai` (`server.py:1113`) no usa NINGUN ejemplo de las
+1231 confirmadas.
+
+### 17.6. Otros hallazgos de la corrida
+
+- **La sucursal esta en el Excel.** Primera fila: `ORDEN DE COMPRA - BUENA VIDA SAN JORGE`.
+  Tambien en la carpeta (`app local/app_buena_vida_v4_17.py:197` -> `"PEDIDOS GENERADOS " + localidad`).
+  El asistente recibe solo `filename` (`server.py:2860`), pierde la ruta, y escribe
+  `"sucursal": ""` fijo (`server.py:235`). Esa es la UNICA aparicion de sucursal en todo el
+  asistente y la extension.
+- **Buena Vida es cliente DOS veces de cada proveedor**: El Trebol y San Jorge, cuentas
+  distintas. 9 proveedores = 18 logins. El generador si es consciente
+  (`app_buena_vida_v4_17.py:35-36`, depositos Dux San Jorge 10752 / El Trebol 10754, stock real
+  e ideal por sucursal). El asistente no.
+- **Se puede verificar en que cuenta esta el navegador**: `/my/account` de Pepino devuelve el
+  mail de la cuenta (`buenavida.sanjorge@gmail.com`). El piloto puede validar sucursal contra
+  cuenta antes de cargar, sin confiar en nada.
+- **Chrome 152 ignora `--remote-debugging-port` en el perfil por defecto** (proteccion anti robo
+  de cookies desde Chrome 136). Verificado con `--profile-directory` solo y pasando la carpeta
+  real explicita en `--user-data-dir`: fallan las dos. A un Chrome ya abierto no se puede
+  enganchar. Copiar el perfil TAMPOCO traslada la sesion (se copiaron Cookies, Local State,
+  Preferences y Local Storage; `/my/account` redirigio a `/web/login`).
+  Solucion: Chrome dedicado con perfil propio por sucursal, login una sola vez.
+  `piloto-pedido/abrir-chrome-pedidos.bat` + `piloto-pedido/PRIMERA-VEZ.md`.
+- **Catalogos sin precio**: almacen-del-celiaco (0 de 2067) y zucchi (0 de 921). Sin precio,
+  `purchase_plan_for_candidate` devuelve None y no hay control de excedente ni auditoria de
+  carrito para esos dos proveedores.
+
+### 17.7. Orden de trabajo acordado
+
+1. Leer los rechazos. Gratis, saca el 85% de repeticiones.
+2. Regla del excedente: nada se auto-acepta si sobra mas de lo que se pidio.
+3. Guardar el POR QUE y usarlo como few-shot en `suggest_with_ai`.
+4. Piloto IA sobre lo poco que queda marcado.
+
+---
+
 ## 16. SESION 2026-09-13 - ARQUITECTURA ACORDADA: Piloto IA + escalera de autonomia
 
 Sesion de diagnostico medido + decision de arquitectura. Tati pidio "que el sistema pase de
