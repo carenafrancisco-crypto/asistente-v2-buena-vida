@@ -1,0 +1,98 @@
+{
+  "_que_es": "Como se entra a cada proveedor y si la cuenta es propia por sucursal o compartida. Lo lee login-proveedor.js y lo tiene que leer el piloto antes de cargar un carrito.",
+  "_cuenta_compartida": "true = Tati usa UNA sola cuenta para las dos sucursales. Ahi el carrito es uno solo: NO se pueden armar los dos pedidos a la vez, se mezclan. Hay que hacer uno, que Tati lo compre, y recien despues el otro. Y hay que aclarar la sucursal en el campo de observaciones del carrito.",
+  "actualizado_en": "2026-09-13",
+
+  "proveedores": {
+    "pepino": {
+      "nombre": "PEPINO",
+      "tipo_login": "odoo",
+      "url_login": "https://distribuidorapepino.com.ar/web/login",
+      "url_verificar": "https://distribuidorapepino.com.ar/my/account",
+      "url_tienda": "https://distribuidorapepino.com.ar/shop",
+      "cuenta_compartida": false,
+      "env_prefijo": "PEPINO"
+    },
+    "conscienciav": {
+      "nombre": "CONSCIENCIA V",
+      "tipo_login": "odoo",
+      "url_login": "https://conscienciav.adhoc.ar/web/login",
+      "url_verificar": "https://conscienciav.adhoc.ar/my/account",
+      "url_tienda": "https://conscienciav.adhoc.ar/shop",
+      "cuenta_compartida": false,
+      "env_prefijo": "CONSCIENCIAV"
+    },
+    "almacen_del_celiaco": {
+      "nombre": "ALMACEN DEL CELIACO",
+      "tipo_login": "modal_cuit",
+      "url_login": "https://tienda.almacendelceliaco.com.ar/",
+      "url_verificar": "https://tienda.almacendelceliaco.com.ar/",
+      "url_tienda": "https://tienda.almacendelceliaco.com.ar/",
+      "modal": "#usuarioMayorista",
+      "campo": "cuit",
+      "boton_texto": "Ingresar",
+      "señal_logueado": "MAYORISTA",
+      "cuenta_compartida": false,
+      "env_prefijo": "ALMACEN",
+      "nota": "No tiene contraseña: se entra solo con el CUIT, en una ventana emergente de la misma pagina. Sin loguear muestra precios MINORISTA."
+    },
+    "babka": {
+      "nombre": "BABKA",
+      "tipo_login": "odoo",
+      "url_login": "https://www.babkadistribuidora.com.ar/web/login",
+      "url_verificar": "https://www.babkadistribuidora.com.ar/my/account",
+      "url_tienda": "https://www.babkadistribuidora.com.ar/shop",
+      "cuenta_compartida": true,
+      "env_prefijo": "BABKA"
+    },
+    "qtv": {
+      "nombre": "QTV",
+      "tipo_login": "odoo",
+      "url_login": "https://distribuidoraqtv.com.ar/web/login",
+      "url_verificar": "https://distribuidoraqtv.com.ar/my/account",
+      "url_tienda": "https://distribuidoraqtv.com.ar/shop",
+      "cuenta_compartida": true,
+      "env_prefijo": "QTV"
+    },
+    "zucchi": {
+      "nombre": "ZUCCHI",
+      "tipo_login": "desconocido",
+      "url_login": "https://alimentoszucchi.com.ar/mi-cuenta/",
+      "url_verificar": "https://alimentoszucchi.com.ar/mi-cuenta/",
+      "url_tienda": "https://alimentoszucchi.com.ar/tienda/",
+      "cuenta_compartida": true,
+      "env_prefijo": "ZUCCHI",
+      "nota": "WooCommerce. Falta verificar los nombres de los campos del formulario."
+    },
+    "bensor_distribuidora": {
+      "nombre": "BENSOR DISTRIBUIDORA",
+      "tipo_login": "desconocido",
+      "url_login": "https://bensordistribuidora.com.ar/mi-cuenta/",
+      "url_verificar": "https://bensordistribuidora.com.ar/mi-cuenta/",
+      "url_tienda": "https://bensordistribuidora.com.ar/",
+      "cuenta_compartida": true,
+      "env_prefijo": "BENSOR",
+      "nota": "WooCommerce. Falta verificar los nombres de los campos del formulario."
+    },
+    "cv_natural": {
+      "nombre": "CV NATURAL",
+      "tipo_login": "desconocido",
+      "url_login": "https://www.cvnatural.com/",
+      "url_verificar": "https://www.cvnatural.com/",
+      "url_tienda": "https://www.cvnatural.com/",
+      "cuenta_compartida": null,
+      "env_prefijo": "CVNATURAL",
+      "nota": "Sin credenciales cargadas todavia."
+    },
+    "nutrerfoods": {
+      "nombre": "NUTRER FOODS",
+      "tipo_login": "desconocido",
+      "url_login": "https://nutrerfoods.com/",
+      "url_verificar": "https://nutrerfoods.com/",
+      "url_tienda": "https://nutrerfoods.com/",
+      "cuenta_compartida": null,
+      "env_prefijo": "NUTRER",
+      "nota": "Sin credenciales cargadas todavia."
+    }
+  }
+}

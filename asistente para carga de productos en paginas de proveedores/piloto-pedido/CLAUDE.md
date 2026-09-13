@@ -131,6 +131,41 @@ abrir-chrome-pedidos.bat <el-trebol|san-jorge>  abrir el Chrome a mano
 Antes de cargar nada, verifica que la cuenta del navegador sea la de la sucursal correcta
 (entrar a `/my/account` del proveedor y leer el mail). Nunca lo supongas.
 
+## Cuentas compartidas entre sucursales - RIESGO DE MEZCLAR PEDIDOS
+
+En **Babka, QTV, Zucchi y Bensor**, Tati usa **una sola cuenta para las dos sucursales**.
+Lo esta en `proveedores-login.json` como `cuenta_compartida: true`. Leerlo SIEMPRE antes de
+empezar a cargar.
+
+El problema: si la cuenta es una, **el carrito tambien es uno**. Si se carga el pedido de San
+Jorge y despues el de El Trebol sin que Tati haya comprado el primero, los dos pedidos quedan
+mezclados en el mismo carrito y no hay forma de separarlos despues.
+
+Como lo maneja Tati hoy sin el asistente: hace un pedido, aclara la sucursal en el campo de
+observaciones del carrito o les manda un mensaje aparte, y recien despues hace el otro.
+
+**Reglas, sin excepcion, cuando `cuenta_compartida` es true:**
+
+1. **Una sucursal por vez.** Nunca cargar las dos seguidas.
+2. **Antes de cargar el primer producto, mirar el carrito.** Si tiene algo adentro, PARAR y
+   avisarle a Tati: puede ser un pedido de la otra sucursal sin comprar todavia. No cargar
+   arriba de eso ni vaciarlo por cuenta propia.
+3. **Escribir la sucursal en el campo de observaciones del carrito**, con el texto que use
+   Tati (preguntarselo la primera vez y guardarlo en `memoria/criterios.json`).
+4. Al terminar, decirle explicitamente: *"este carrito es de SAN JORGE. Compralo antes de que
+   armemos el de El Trebol, porque comparten cuenta y se mezclarian."*
+
+En **Pepino, Consciencia Vegana y Almacen del Celiaco** cada sucursal tiene su propia cuenta
+(verificado leyendo el mail de cada una), asi que ahi no hay riesgo y se pueden armar los dos.
+
+## Almacen del Celiaco entra distinto
+
+No tiene contraseña: se entra **solo con el CUIT**, en una ventana emergente de la misma
+pagina (`#usuarioMayorista`, campo `cuit`, boton "Ingresar").
+
+Si no estas logueado, la tienda te muestra **precios MINORISTA**, que no son los que paga
+Buena Vida. Antes de mirar un precio de Almacen, verifica que diga MAYORISTA.
+
 ## El catalogo guardado es memoria, no verdad
 
 Los catalogos de `datos/catalogo_*_aprendido.json` son un atajo para no buscar todo en la
