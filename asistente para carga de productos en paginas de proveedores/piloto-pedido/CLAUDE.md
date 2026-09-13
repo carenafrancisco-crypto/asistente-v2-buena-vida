@@ -12,6 +12,54 @@ Si esta sesion se abrio en esta carpeta, sos el piloto que arma pedidos a provee
 
 Recien despues de eso, responder.
 
+## El sistema de aprendizaje - las tres memorias
+
+El sistema tiene que recordar tres cosas distintas. Hoy recordaba una sola.
+
+| Que | Donde vive | Que resuelve |
+|---|---|---|
+| Lo que SI | `datos/equivalencias_proveedores.json` | producto BV -> producto proveedor |
+| Lo que NO | `datos/rechazos_matcheo_<prov>.jsonl` | no volver a proponer lo que Tati rechazo |
+| **El POR QUE** | `memoria/criterios.json` + `memoria/lecciones.md` | decidir solo en casos nuevos |
+
+El tercero es el que hace que con el tiempo se necesite menos IA. Una equivalencia resuelve
+un producto. Un criterio resuelve **todos los productos parecidos que vengan despues**.
+
+### `memoria/criterios.json` - los criterios de Tati en forma usable
+
+Cada campo sale de una respuesta suya a una pregunta `C-xxx`. Mientras `respondido` sea
+`false`, se usa `default_provisorio` **y el caso va a revision en vez de resolverse solo**.
+
+Al contestar una pregunta de criterio:
+1. Cargar el valor en el campo correspondiente, `respondido: true`, la fecha, y la
+   **cita textual** de lo que dijo Tati.
+2. La cita no es decorativa: si manana el valor no cierra, se relee lo que dijo en vez de
+   volver a preguntarle.
+3. Si el criterio se puede aplicar en codigo (un umbral, una politica), decirlo en
+   `efecto_hoy` y dejar dicho que funcion lo usa.
+
+### El ciclo completo del aprendizaje
+
+```
+1. Aparece un caso que no se puede decidir solo
+2. Se anota en PREGUNTAS PARA TATI.md, con contexto suficiente, y se sigue
+3. Tati contesta cuando puede
+4. Al arrancar la proxima corrida:
+      respuesta de producto  -> se graba la equivalencia   (resuelve 1 caso)
+      respuesta de criterio  -> se carga en criterios.json (resuelve N casos futuros)
+                             -> y si enseña algo general, va a lecciones.md
+5. La proxima vez, ese caso ya no llega hasta aca: lo resuelve el escalon 0 o el criterio
+```
+
+Medido el 2026-09-13: al grabar 7 equivalencias de Pepino San Jorge, los pendientes de
+Pepino El Trebol bajaron solos de 22 a 16. Las equivalencias se comparten entre sucursales.
+
+### Que NO es aprendizaje
+
+Guardar una equivalencia sin el motivo es guardar la mitad. Siempre con `criterio_decision`:
+que se eligio, por que, y de donde salio el dato (catalogo o web en vivo). Sin el motivo,
+dentro de tres meses nadie sabe si esa equivalencia sigue teniendo sentido.
+
 ## `PREGUNTAS PARA TATI.md` - como se usa
 
 Es una cola de preguntas asincronica. Tati no siempre esta cuando trabajo, asi que en vez

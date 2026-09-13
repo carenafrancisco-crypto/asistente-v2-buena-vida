@@ -342,4 +342,248 @@ RESPUESTA:
 
 ---
 
+### [ ] PENDIENTE - P-011 - VENTO dejo de vender casi todo lo que le pedis
+
+De los 10 productos Vento del pedido, en la web de Consciencia Vegana **solo queda uno**
+(las donas de frutos rojos, ya resuelto).
+
+Estos 9 no existen mas ahi:
+
+```
+VENTO BUDIN CACAO NUEZ X500GR
+VENTO BUDIN LIMON Y GLASE X500
+VENTO COOKIES CHIP DE CHOCOLATE
+VENTO PEPAS CON MEMBRILLO KETO
+VENTO PEPAS DE CACAO CON FRUTOS ROJOS
+VENTO TIRAMISU KETO
+VENTO REBOZADOR PROTEICO 500G
+VENTO MUFFINS KETO FRUTOS ROJOS Y NUECES
+VENTO PEPA CON DULCE DE LECHE
+```
+
+Vento hoy vende ahi: alfajores keto, fideos keto, ñoquis, pascualina, premezclas, crackers,
+granola, pan de almendras, muffins (chocolate y frutos rojos / marmolado y DDL / vainilla y
+pasta de mani), tortas, pizza, chipa.
+
+Pregunta: Vento cambio su linea, o Consciencia Vegana dejo de traer esos productos y los
+conseguis en otro proveedor?
+
+Nota: hay "Caja x3u - Muffin KETO CHOCOLATE y FRUTOS ROJOS" que se parece a tus muffins de
+frutos rojos y nueces, pero lleva chocolate en vez de nueces. No lo cargue por las dudas.
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-012 - SRI SRI: la web no dice el sabor de las pastas dentales
+
+Pedis 8 pastas dentales Sri Sri distintas, cada una con su sabor y tamaño.
+
+Pero Consciencia Vegana las lista **solo por tamaño**, sin decir el sabor:
+
+```
+Pasta dental x50g - Sri Sri
+Pasta dental x100g - Sri Sri
+Pasta dental x200g - Sri Sri
+Pasta dental EXTRA FRESH x100g - Sri Sri
+Ultra blanqueadora x100g - Sri Sri
+```
+
+Asi no puedo saber cual es la de menta, cual la de encias sanas, etc.
+
+Lo que pedis:
+```
+EN GEL SABOR MENTA 50G
+EN GEL SABOR MENTA NEGRO 100G
+ULTRA BLANQUEADORA NARANJA 50G
+ULTRA BLANQUEADORA NARANJA 200G
+ENCIAS SANAS HINOJO Y MENTA LILA 50G
+ENCIAS SANAS HINOJO Y MENTA LILA 200G
+EN GEL ENCIAS SANAS CON HINOJO
+EXTRA FRESH PIMIENTA ROJO 50G
+```
+
+Pregunta: en Consciencia Vegana, "Pasta dental x100g" a secas es siempre la misma? O hay que
+entrar a cada ficha para ver el sabor? Si sabes cual es cual, contame.
+
+Dato: la "Ultra blanqueadora" solo esta en 100g, y vos pedis de 50g y de 200g. Y la
+"EXTRA FRESH" solo en 100g, y vos pedis de 50g.
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-013 - Marcas que directamente no estan en Consciencia Vegana
+
+Busque por marca y no aparece ninguna:
+
+```
+FOLIVORA    6 productos  (milanesas de quinoa/espinaca/kale/calabaza, nuggets brocoli y garbanzo)
+FITCREAM    3 productos  (helados de chocolate amargo, dulce de leche, volcan de chocolate)
+JULICROC    1 producto   (palitos salados 150g)
+```
+
+Pregunta: esas marcas las comprás en otro proveedor? Si es asi, las saco de la lista de
+Consciencia Vegana asi no las busco todas las semanas al pedo.
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-014 - CRUDDA: pedis yogur, la web solo tiene barritas
+
+Pedis:
+```
+CRUDDA COCO IOGO YOGUR DE LECHE DE COCO ARANDANOS CON AZUCAR
+CRUDDA COCO IOGO YOGUR DE LECHE DE COCO DURAZNO SIN AZUCAR
+```
+
+En Consciencia Vegana, Crudda solo tiene barritas (arandanos y nuez, banana toffee, brownie,
+peanut caramel, avellanas y chocolate, coco y chocolate). Yogur no.
+
+Pregunta: el yogur Coco Iogo lo traes de otro lado?
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-015 - FELICES LAS VACAS: los yogures no estan
+
+Pedis:
+```
+FELICES LAS VACAS YOGUR WHOLE LIFE COCURT -300G-
+FELICES LAS VACAS YOGURT COCO 300GR
+FELICES LAS VACAS BARRAS PROTEICAS CAJU Y DATILES
+FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES
+```
+
+Las barras SI estan: "Caja x12 barritas PROTEICAS - CAJU y DATILES" y "PISTACHO y DATILES".
+Pero pedis cantidad suelta y vienen en caja de 12.
+
+Los dos yogures no los encontre.
+
+Preguntas:
+1. Las barras te sirven en caja de 12?
+2. Los yogures Whole Life y de coco, siguen existiendo? Los traes de otro lado?
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-016 - NOTCO: tres productos que no encontre
+
+Pedis 4 productos NotCo. Uno lo resolvi (Not Chicken Crispy). Estos tres no aparecen:
+
+```
+NOTCO NOT DULCE DE LECHE 250G
+NOTCO NOT ICE CREAM SABORES SURTIDOS GRANDE 330G
+NOTCO NOT MILA MEAT X2
+```
+
+NotCo en Consciencia Vegana tiene: barritas proteicas (varios sabores), NotBurger, NotMilk
+(avena y original), NotChicken (crispy, crispy rellena espinaca, crispy rellena champis,
+burger).
+
+Pregunta: el dulce de leche, el helado y la milanesa de carne los traes de otro proveedor?
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-017 - LADDU y LADDUBAR: son la misma marca?
+
+Pedis con los dos nombres:
+```
+LADDU ALFAJOR PROTEICO RELLENO PISTACHO / MANI / CHOCOLATE
+LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS
+LADDUBAR BARRITA PROTEICA PROBIOTICO COCO
+```
+
+En la web todo figura como **LadduBar**. Y las barritas estan en dos versiones que no dicen
+"probiotico": "Caja x10 barritas proteicas COCO" y "Caja x12 barritas RAW COCO".
+
+Preguntas:
+1. Laddu y LadduBar son la misma marca?
+2. La barrita "probiotica" de coco, es la proteica o la RAW?
+3. Los alfajores rellenos de pistacho/mani/chocolate, los ves en la web? Yo no los encontre
+   con esos nombres.
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-018 - NATURALRROZ: pizza con muzzarella comun
+
+Pedis dos pizzas:
+```
+NATURALRROZ PIZZA VEGAN MOZZARELLA VEGETAL   -> resuelta (Pizza c/QUESO VEGAN x300g)
+NATURALRROZ PIZZA DE ARROZ SABOR MUZZARELLA  -> no la encontre
+```
+
+En la web solo hay la vegana. La de muzzarella comun no aparece.
+
+Pregunta: siguen haciendo la de muzzarella comun, o ahora es todo vegano?
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-019 - Sueltos que no encontre
+
+Estos quedaron sin resolver, cada uno por su cuenta:
+
+```
+INTEGRA GALLETITAS MANI Y ALMENDRA 72G
+ALUNEXA RESVERATROL 50CAP
+SOYLAND QUESOJA 360G
+NUTRIRAW BARRA PROTEICA DE MANI S/AZUCAR X1
+CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC
+SOYANA NUGGETS DE TOFU X300GR S/TACC
+PONT BARRA PROTEICA VEGANA 17G DE PROTEINA
+HOLSOM BARRA PROTEICA DE CHOCOLATE
+MUNDO VEGETAL PANCAKES PROTEICOS AVENA Y ALMENDRAS
+SNACK CROWIE GREEN CROP PAPINES
+```
+
+De algunos la marca si esta en la web pero no ese producto puntual. De otros directamente no
+aparece la marca.
+
+Pregunta: mirá la lista y decime cuales de estos **si** los comprás en Consciencia Vegana.
+Con eso vuelvo a buscar esos, y los demas los saco de la lista de ese proveedor.
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - C-013 - Cajas cerradas cuando pedis pocas unidades
+
+Me paso muchas veces hoy: pedis 4 barritas y el proveedor solo las vende en caja de 10 o 12.
+
+Ejemplos reales de hoy:
+```
+pedis 4    LADDUBAR BARRITA COCO        -> caja de 10
+pedis 10   INTEGRA BARRA BANANA         -> caja de 10  (justo)
+pedis 2    NUTRIRAW ALFAJOR             -> pack de 8
+pedis 10   2GOOD y VANCOUVER            -> cajas de 10
+```
+
+Pregunta: cuando pedis menos de lo que trae la caja, que hago?
+- a) cargo la caja igual
+- b) te aviso y decidis vos
+- c) depende de cuanto sea la diferencia
+
+RESPUESTA:
+
+
+---
+
 _Ultima actualizacion: 2026-09-13_

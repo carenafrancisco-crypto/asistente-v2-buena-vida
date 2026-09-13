@@ -1,0 +1,120 @@
+{
+  "_que_es": "Los criterios de Tati, en forma que el codigo y el piloto pueden leer. Cada campo sale de una respuesta suya en PREGUNTAS PARA TATI.md. Mientras 'respondido' sea false, se usa 'default_provisorio' y el caso va a revision en vez de resolverse solo.",
+  "_como_se_llena": "Cuando Tati contesta una pregunta C-xxx, se carga aca el valor, se pone respondido=true, se anota la fecha y la cita textual de lo que dijo. La cita importa: si manana el valor no cierra, se vuelve a leer que dijo en vez de re-preguntar.",
+  "actualizado_en": "2026-09-13",
+
+  "tamano_maximo_aceptable": {
+    "pregunta": "C-001",
+    "respondido": false,
+    "descripcion": "Cuantas veces mas grande que lo pedido puede ser el envase antes de que deje de servir",
+    "valor": null,
+    "default_provisorio": 1.0,
+    "efecto_hoy": "si sobra mas de lo pedido, no se auto-acepta y va a revision (server.py excedente_bloqueado)",
+    "cita_tati": "si el producto es de un kilo y el proveedor ya no vende de un kilo y ahora vende de 3 kilos, compramos ese. Ya si vende mas grande, no. Hay que ver.",
+    "varia_por_producto": null
+  },
+
+  "packs_vs_suelto": {
+    "pregunta": "C-002",
+    "respondido": false,
+    "descripcion": "Cuando conviene el pack de varias unidades en vez del suelto",
+    "valor": null,
+    "default_provisorio": "preferir suelto si existe; si solo hay pack, usar pack y avisar"
+  },
+
+  "producto_no_encontrado": {
+    "pregunta": "C-003",
+    "respondido": false,
+    "descripcion": "Que hacer si el producto no esta en ese proveedor",
+    "valor": null,
+    "default_provisorio": "no cargar, anotar en PREGUNTAS PARA TATI"
+  },
+
+  "redondeo": {
+    "pregunta": "C-004",
+    "respondido": false,
+    "descripcion": "Redondear para arriba siempre, o quedarse corto en algunos casos",
+    "valor": null,
+    "default_provisorio": "siempre para arriba (ceil)",
+    "efecto_hoy": "purchase_plan_for_candidate usa math.ceil"
+  },
+
+  "sufijo_R": {
+    "pregunta": "C-005",
+    "respondido": false,
+    "descripcion": "Que significa la R al final de algunos nombres del pedido",
+    "valor": null,
+    "default_provisorio": "ignorarla al buscar en el proveedor"
+  },
+
+  "cantidad_sin_unidad": {
+    "pregunta": "C-006",
+    "respondido": false,
+    "descripcion": "Un numero pelado en la columna cantidad, son unidades del envase que dice el nombre?",
+    "valor": null,
+    "default_provisorio": "unidades del envase"
+  },
+
+  "sin_stock": {
+    "pregunta": "C-007",
+    "respondido": false,
+    "descripcion": "Que hacer con productos marcados sin stock en la web",
+    "valor": null,
+    "default_provisorio": "no cargar, avisar"
+  },
+
+  "precios_dispares": {
+    "pregunta": "C-008",
+    "respondido": false,
+    "descripcion": "Mismo producto listado dos veces con precios muy distintos",
+    "valor": null,
+    "default_provisorio": "no elegir solo, preguntar",
+    "umbral_sospecha": 1.3
+  },
+
+  "buscar_mas_barato": {
+    "pregunta": "C-009",
+    "respondido": false,
+    "descripcion": "Proponer alternativas mas baratas de otra marca",
+    "valor": null,
+    "default_provisorio": "no, cargar lo que se pidio"
+  },
+
+  "diferencias_entre_sucursales": {
+    "pregunta": "C-010",
+    "respondido": false,
+    "descripcion": "El criterio cambia entre El Trebol y San Jorge",
+    "valor": null,
+    "default_provisorio": "mismo criterio para las dos; las equivalencias se comparten"
+  },
+
+  "tope_de_gasto": {
+    "pregunta": "C-011",
+    "respondido": false,
+    "descripcion": "Monto maximo por pedido, o aviso si sale mucho mas caro que lo normal",
+    "valor": null,
+    "default_provisorio": "sin tope; no avisar"
+  },
+
+  "productos_discontinuados": {
+    "pregunta": "C-012",
+    "respondido": false,
+    "descripcion": "Armar lista de productos que no aparecen hace varios pedidos",
+    "valor": null,
+    "default_provisorio": "anotarlos en PREGUNTAS PARA TATI cada vez"
+  },
+
+  "caja_cerrada_pedido_chico": {
+    "pregunta": "C-013",
+    "respondido": false,
+    "descripcion": "Pedis menos unidades de las que trae la caja cerrada",
+    "valor": null,
+    "default_provisorio": "cargar la caja y avisar en el informe"
+  },
+
+  "marcas_que_no_estan_en": {
+    "_que_es": "Marcas confirmadas como no disponibles en un proveedor. Evita re-buscarlas todas las semanas. Solo se agrega una marca aca cuando Tati lo confirma, nunca por no haberla encontrado una vez.",
+    "conscienciav": [],
+    "pepino": []
+  }
+}
