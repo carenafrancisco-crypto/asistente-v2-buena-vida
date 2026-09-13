@@ -603,12 +603,158 @@ Documento se actualiza cada sesion. Cada fase completada marcar `[X DONE YYYY-MM
 
 ---
 
+## 19. SESION 2026-09-13 (cont. 3) - El piloto carga carritos: 3 motores, 4 carritos reales
+
+Tercera parte de la sesion. El piloto paso de "te digo que cargar" a **cargar de verdad**.
+Sigue sin comprar: eso lo confirma Tati siempre.
+
+### 19.1. Los tres motores de carga
+
+Ninguno clickea. Los tres le hablan a la API HTTP del proveedor, desde el Chrome logueado
+(via CDP). Descubrir cada uno fue el trabajo del dia.
+
+| Proveedor | Motor | Agregar | Leer carrito |
+|---|---|---|---|
+| Almacen del Celiaco | PHP custom | `POST /add_carrito.php` (action=ajax, cod, cant, header X-Requested-With) | `GET /carritoJson.php?action=show` (JSON) |
+| Pepino, Consciencia V | Odoo | `POST /shop/cart/update_json` `{product_id, add_qty}` | parsear `/shop/cart` |
+| Zucchi, Bensor | WooCommerce | `POST /wp-json/wc/store/v1/cart/add-item` `{id, quantity}` + header `Nonce` | ver 19.5 |
+
+Scripts: `carrito-almacen.js`, `carrito-odoo.js`, `carrito-woo.js`.
+Todos con modo espejo por defecto: sin `--confirmar` muestran que harian y no escriben.
+
+**Por que es seguro**: los tres tocan solo endpoints de carrito. La palabra `checkout`,
+`confirm_order` y `place-order` no aparecen en ninguno de los tres archivos. No es que esten
+prohibidas: no estan escritas.
+
+### 19.2. EL ID DE ODOO - el error mas caro del dia
+
+Odoo tiene **dos identificadores** para un producto:
+
+```
+product.template    el que aparece en la URL: /shop/producto-1544
+product.product     la variante concreta, que es la que quiere el carrito
+```
+
+Se mando el de la URL. Odoo lo resolvio a **otros productos**: el carrito de Pepino quedo con
+castañas de caju de 22,68kg ($627.918), arroz yamani de 25kg, azucar negra de 5kg. Total
+**$3.992.561 de mercaderia que nadie pidio**. Se vacio.
+
+**Lo grave no fue el ID. Fue que la verificacion no lo detecto**, porque era:
+
+```js
+if (quantity > 0) -> OK
+```
+
+El carrito sumaba algo, asi que reportaba OK 28 veces. Nunca comparaba QUE producto entro.
+Se descubrio mirando el carrito en la web, no por los logs.
+
+**Trampa que casi hace descartar la teoria correcta**: se probo con el producto 1544 y
+funciono, porque en ESE los dos numeros coinciden por casualidad. Un caso que anda no prueba
+nada cuando la falla es intermitente.
+
+Medido despues de construir `resolver-id-odoo.js`:
+
+```
+Pepino            : 28 de 45 productos tenian el ID distinto  (62%)
+Consciencia Vegana: 52 de 52                                  (100%)
+```
+
+Sin el resolvedor, en Consciencia Vegana se cargaba mal absolutamente todo.
+
+`resolver-id-odoo.js` abre la ficha de cada producto y lee `input[name="product_id"]`, que es
+lo que manda el formulario de agregar al carrito. De paso compara el nombre de la ficha con el
+guardado en la equivalencia, asi detecta equivalencias podridas.
+
+### 19.3. La verificacion correcta
+
+La leccion L-008 en `piloto-pedido/memoria/lecciones.md` y aplicada en los tres cargadores:
+
+> Despues de cargar, comparar el carrito **item por item** contra lo pedido: mismo producto y
+> misma cantidad. Que el total suba no prueba nada.
+
+- `carrito-almacen.js` compara por codigo (siempre lo hizo bien, por eso ahi no hubo problema).
+- `carrito-odoo.js` compara el nombre de la linea que Odoo devuelve en `notification_info.lines`.
+  Si no coincide, reporta `MAL: entro OTRO producto` con los dos nombres.
+- `carrito-woo.js` compara el nombre que devuelve `add-item`.
+
+### 19.4. Resultado real sobre los 4 carritos
+
+```
+ALMACEN SAN JORGE        60 productos    fallaron 7   (5 discontinuados, 2 dato corrupto)
+PEPINO SAN JORGE         38 productos    fallaron 7   (los 7 sin stock)
+BENSOR (cuenta unica)    36 productos    fallaron 1   (sin stock)
+CONSCIENCIA V SAN JORGE  40 productos    fallaron 12  (el proveedor los marca no disponibles)
+```
+
+**Ninguno comprado.** Los fallos son casi todos informacion util del proveedor, no errores.
+
+Dos avisos de stock que Odoo aplico solo, reduciendo la cantidad:
+```
+pedidas 24 cajas de barras DATILES y CHOCOLATE -> entraron 15
+pedidas 12 cajas de FRUTILLA, NARANJA          -> entraron 10
+```
+
+### 19.5. Lo que quedo roto o sin terminar
+
+- **P-006**: el lector de carrito de WooCommerce reporta 0 aunque la carga funcione. La Store
+  API devuelve una sesion de carrito distinta a la del usuario, y leer `/carrito/` con `fetch`
+  tampoco sirve. Hay que **navegar** a la pagina. Afecta al resumen final y al aviso de
+  "el carrito ya tiene cosas", que importa porque Zucchi y Bensor comparten cuenta.
+- **Consciencia Vegana**: de 104 items a resolver, solo 52 tuvieron ID. Los otros 52 dan error
+  al abrir la ficha. Falta entender si ya no existen o si es la forma de buscarlos.
+- **Zucchi**: el motor WooCommerce esta listo y probado con Bensor, pero Zucchi no se cargo.
+- **El Trebol**: los 4 carritos son de San Jorge (salvo Bensor, que tiene cuenta unica).
+
+### 19.6. Deteccion de cajas - lo que frena sobre-compras
+
+Antes de cargar se aparta cualquier item donde el producto del proveedor sea una caja de 2+
+unidades **y** la cantidad pedida sea un numero sin unidad. Casos reales frenados:
+
+```
+pedis 12 de QUE LO PALEO CASTAÑAS   -> hubiera cargado 12 cajas de 12 = 144 barritas
+pedis 12 de QUE LO PALEO AVELLANAS  -> idem
+pedis  6 de CERRO AZUL MOUSSE FRESA -> 6 cajas de 12 = 72 alfajores
+pedis  3 de PRANAMAR AGUA DE MAR    -> 3 cajas de 6 = 18 litros
+```
+
+Ojo con el falso positivo: Pepino escribe `x 1u` para decir "una unidad suelta". Solo se
+aparta cuando el multiplicador es 2 o mas.
+
+Cuando la cantidad SI viene en kg, el calculo de `purchase_plan_for_candidate` ya contempla el
+peso de la caja y no hay que apartar nada.
+
+### 19.7. Decision pendiente: extension vs piloto (P-005)
+
+Tati: *"la extension es lenta y hace renegar y termina corrigiendo todo a mano y no aprende"*.
+Decision del usuario: **API para todo, y mirar con los ojos solo cuando hay duda.**
+
+Pero la extension y el piloto hacen lo mismo por caminos distintos, y la logica de DECIDIR
+(que producto, cuanta cantidad, que se bloquea) se esta empezando a duplicar: el calculo de
+unidades y el filtro de cajas viven hoy en los scripts del piloto, no en `server.py`.
+
+Eso hay que unificar antes de que crezca. La extension queda para cuando Tati carga a mano.
+
+### 19.8. Advertencia honesta
+
+El piloto **todavia no esta para andar solo**. En una sola sesion cargo $3.992.561 de
+mercaderia equivocada y piso una equivalencia confirmada por Tati. Las dos se detectaron
+mirando con los ojos, no por los logs.
+
+Ahora tiene la verificacion que faltaba, pero eso necesita varias corridas limpias encima
+antes de confiarle un pedido sin mirar.
+
+---
+
 ## 18. SESION 2026-09-13 (cont. 2) - Piloto operativo: 5 proveedores, 72 equivalencias
 
 Segunda mitad de la sesion. El piloto paso de no existir a resolver pedidos reales de 5
 proveedores. **Todavia NO carga el carrito**: decide y reporta, el click de agregar lo da Tati.
 
 ### 18.1. COMO SEGUIR EN LA PROXIMA SESION
+
+> NOTA: esta seccion quedo parcialmente vieja. El estado al cierre real del dia esta en la
+> seccion 19 (el piloto ya carga carritos). Lo de abajo sobre como abrir la sesion sigue
+> valiendo.
 
 ```
 Carpeta:   ...\asistente para carga de productos en paginas de proveedores\piloto-pedido\
