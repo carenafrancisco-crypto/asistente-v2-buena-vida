@@ -9,6 +9,32 @@ Formato por entrada: que paso, que intente, que hace falta.
 
 ## Abierto
 
+### P-004 - Resolver el product.product de Odoo para poder cargar el carrito
+
+**Que pasa:** `carrito-odoo.js` carga productos equivocados porque manda el ID de la URL
+(product.template) y `/shop/cart/update_json` espera el de la variante (product.product).
+Verificado el 2026-09-13: 56 items enviados, el carrito quedo con productos que no estaban en
+la lista, por $3.992.561. Se vacio.
+
+**Que hace falta:** una forma de obtener el `product.product` de cada producto. Opciones a
+probar:
+1. Entrar a la ficha del producto y leer el `data-product-id` del boton de agregar, o el
+   `input[name=product_id]` del form de `/shop/cart/update`. Es lo que hace la extension
+   cuando clickea. Cuesta una carga de pagina por producto.
+2. Buscar si Odoo expone el mapeo template -> product en algun JSON del sitio.
+3. Guardar el `product.product` en la equivalencia la primera vez que se resuelve, para no
+   volver a buscarlo.
+
+**Ademas, arreglar la verificacion de `carrito-odoo.js`** (ver leccion L-008): hoy da OK si la
+cantidad sube, sin comparar que producto entro. Tiene que comparar item por item contra la
+lista pedida, como hace `carrito-almacen.js` con el codigo.
+
+**Bloquea:** cargar el carrito en Pepino y Consciencia Vegana (los dos Odoo).
+Almacen del Celiaco NO esta afectado: su codigo es unico y su verificacion compara por codigo.
+
+---
+
+
 ### P-003 - [RESUELTO 2026-09-13] Equivalencias confirmadas que apuntaban a "sin_match"
 
 **Era:** 10 registros con `estado: "confirmado"` y `sku_proveedor: "sin_match"`. Decian estar

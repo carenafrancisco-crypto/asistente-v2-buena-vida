@@ -125,3 +125,43 @@ Se recupero del backup `_backup_2026-09-13/`, que existia justamente por esto.
    `manual_tati`, **no se toca**: eso lo decidio Tati.
 4. Backup de `datos/` antes de cualquier sesion de escritura. Hoy salvo el dia.
 
+
+---
+
+## L-008 - En Odoo, el ID de la URL NO es el ID del carrito
+
+**Origen:** 2026-09-13. Al cargar el carrito de Pepino se mandaron 56 productos usando el
+numero que aparece en la URL (`/shop/producto-1544`). Odoo tiene DOS identificadores:
+
+```
+product.template   el de la URL y del catalogo
+product.product    la variante concreta, que es la que quiere /shop/cart/update_json
+```
+
+Al mandar el de template, Odoo cargo **productos distintos**: aparecieron castañas de caju de
+22,68 kg ($627.918), arroz yamani de 25 kg, azucar negra de 5 kg y otros que nunca se pidieron.
+El carrito quedo con $3.992.561 de mercaderia equivocada.
+
+**Y la verificacion no lo detecto**, que es lo mas grave. El chequeo era:
+
+```
+if (quantity > 0) -> OK
+```
+
+El carrito efectivamente sumaba algo, asi que decia OK. Nunca comparaba **que producto** habia
+quedado adentro.
+
+Se detecto mirando el carrito en la web con los ojos, no por los logs.
+
+**Reglas:**
+1. Despues de cargar, comparar el carrito final **item por item** contra la lista pedida:
+   mismo identificador y misma cantidad. Que el total suba no prueba nada.
+2. Antes de usar un identificador para cargar, confirmar que sea el que espera ESE endpoint.
+   En Odoo hay que resolver el `product.product` (por ejemplo leyendo el `data-product-id`
+   del boton de agregar en la ficha del producto, no el numero de la URL).
+3. El carrito de Almacen no tuvo este problema porque su codigo es unico y la verificacion
+   compara por codigo. Esa es la forma correcta.
+
+**Como se arregla un carrito mal cargado:** `/shop/cart/update_json` con `set_qty: 0` por cada
+`data-product-id` de la pagina del carrito. Probado, deja el carrito en 0.
+
