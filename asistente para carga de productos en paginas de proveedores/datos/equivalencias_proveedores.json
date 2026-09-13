@@ -7923,6 +7923,38 @@
       "actualizado_en": "2026-06-19T16:32:01+00:00"
     },
     {
+      "proveedor": "ALMACEN DEL CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "CRISPPINO GALLETAS DE ARROZ CLASICAS",
+      "proveedor_operativo": "ALMACEN DEL CELIACO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "GALLETA ARROZ CLÁSICA X 100 GR CRISPPINO",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.1,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "GALLETA ARROZ CLÁSICA X 100 GR CRISPPINO"
+      },
+      "busqueda_usable": "GALLETA ARROZ CLÁSICA X 100 GR CRISPPINO",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T20:33:20+00:00",
+      "criterio_decision": {
+        "motivo": "galleta de arroz clasica suelta; el otro candidato era la caja de 9 unidades",
+        "fuente": "catalogo aprendido (junio, el mas fresco); NO verificado en la web",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
       "proveedor": "ALMACEN_DEL_CELIACO",
       "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "169",
@@ -15793,6 +15825,38 @@
       "origen": "batch_ia_revisado",
       "ia_motivo": "Sugerencia local (origen=catalogo_almacendelceliaco_aprendido, estado=sugerido_alto). NO aprobada por Tati.",
       "actualizado_en": "2026-06-22T12:46:06+00:00"
+    },
+    {
+      "proveedor": "ALMACEN DEL CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "JULICROC MIXCROC 45G",
+      "proveedor_operativo": "ALMACEN DEL CELIACO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "MIXCROC X 45 G JULICROC",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.045,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "MIXCROC X 45 G JULICROC"
+      },
+      "busqueda_usable": "MIXCROC X 45 G JULICROC",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T20:33:19+00:00",
+      "criterio_decision": {
+        "motivo": "45g exacto; el otro candidato con el mismo puntaje era el de 180g",
+        "fuente": "catalogo aprendido (junio, el mas fresco); NO verificado en la web",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -26608,6 +26672,38 @@
       "origen": "batch_ia_revisado",
       "ia_motivo": "Coincidencia exacta en producto (polvorón vegano limón), marca (SMAMS) y peso (120g).",
       "actualizado_en": "2026-06-19T21:19:27+00:00"
+    },
+    {
+      "proveedor": "ALMACEN DEL CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "SMAMS ROSQUITAS X150G",
+      "proveedor_operativo": "ALMACEN DEL CELIACO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "GALLETITAS ROSQUITAS DE VAINILLA X 150g SMAMS",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.15,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "GALLETITAS ROSQUITAS DE VAINILLA X 150g SMAMS"
+      },
+      "busqueda_usable": "GALLETITAS ROSQUITAS DE VAINILLA X 150g SMAMS",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T20:33:20+00:00",
+      "criterio_decision": {
+        "motivo": "rosquitas, 150g exacto. El otro candidato era una caja de crackers",
+        "fuente": "catalogo aprendido (junio, el mas fresco); NO verificado en la web",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -138433,5 +138529,5 @@
       "actualizado_en": "2026-06-19T16:31:19+00:00"
     }
   ],
-  "actualizado_en": "2026-09-13T19:31:18+00:00"
+  "actualizado_en": "2026-09-13T20:33:20+00:00"
 }
