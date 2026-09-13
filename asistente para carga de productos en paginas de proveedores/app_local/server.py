@@ -44,6 +44,7 @@ from provider_registry import (
     provider_slug,
 )
 from matcher_store import (
+    package_size_from_title,
     append_equivalence_journal as append_equivalence_journal_from_store,
     build_catalog_status_index as build_catalog_status_index_from_store,
     build_matcher_state as build_matcher_state_from_store,
@@ -883,62 +884,6 @@ def requested_quantity(raw: str) -> dict | None:
         "value": float(match.group(1).replace(",", ".")),
         "unit": normalize_unit(match.group(2) or ""),
         "text": str(raw or "").strip(),
-    }
-
-
-def package_size_from_title(title: str) -> dict | None:
-    # normalize_text borra el separador decimal ("x 0.5 kg" -> "x 0 5 kg"), y el patron
-    # de abajo terminaba leyendo "5 kg" donde dice medio kilo. Se protege el decimal con
-    # un marcador alfanumerico, que sobrevive el normalizado, y se restaura despues.
-    text = normalize_text(re.sub(r"(?<=\d)[.,](?=\d)", "QDECQ", title)).replace("qdecq", ".")
-    amount_pattern = re.compile(
-        r"(?:^|\s|x)([0-9]+(?:[,.][0-9]+)?)\s*"
-        r"(kg|kgs|kilo|kilos|g|gr|grs|l|lt|lts|litro|litros|ml|cc)\b"
-    )
-    amounts = []
-    for match in amount_pattern.finditer(text):
-        value = float(match.group(1).replace(",", "."))
-        unit = normalize_unit(match.group(2))
-        base = to_base_amount(value, unit)
-        if base:
-            amounts.append(base)
-
-    units_match = re.search(
-        r"x\s*([0-9]+)\s*(u|un|uni|unidad|unidades|caps|capsulas|saches|saquitos|sobres|bolsitas|barras|barritas|tabletas|comprimidos)\b",
-        text,
-    )
-    pack_match = re.search(
-        r"\b(?:pack|caja|estuche|blister|display|pote|frasco)\s*(?:de|x)?\s*([0-9]+)\b",
-        text,
-    )
-
-    if not amounts:
-        units_value = None
-        if units_match:
-            units_value = int(units_match.group(1))
-        elif pack_match:
-            units_value = int(pack_match.group(1))
-        if not units_value:
-            return None
-        return {
-            "value": float(units_value),
-            "family": "unidad",
-            "multiplier": units_value,
-            "title": title,
-            "kind": "units_only",
-        }
-
-    multiplier = 1
-    if units_match:
-        multiplier = int(units_match.group(1))
-    elif pack_match:
-        multiplier = int(pack_match.group(1))
-    selected = amounts[0]
-    return {
-        "value": selected["value"] * multiplier,
-        "family": selected["family"],
-        "multiplier": multiplier,
-        "title": title,
     }
 
 

@@ -278,8 +278,15 @@ def to_base_amount(value: float, unit: str) -> dict | None:
     return None
 
 
+# UNICA version de esta funcion. server.py la importa de aca.
+# Antes habia una copia en cada modulo y se arreglaba solo una: el 2026-09-13 la de
+# matcher_store leia "x 0.5 kg" como 5 kg mientras la de server ya estaba corregida,
+# y 70 registros quedaron con el tamano mal guardado.
 def package_size_from_title(title: str) -> dict | None:
-    text = normalize_text(title)
+    # normalize_text borra el separador decimal ("x 0.5 kg" -> "x 0 5 kg"), y el patron
+    # de abajo terminaba leyendo "5 kg" donde dice medio kilo. Se protege el decimal con
+    # un marcador alfanumerico, que sobrevive el normalizado, y se restaura despues.
+    text = normalize_text(re.sub(r"(?<=\d)[.,](?=\d)", "QDECQ", title)).replace("qdecq", ".")
     amount_pattern = re.compile(
         r"(?:^|\s|x)([0-9]+(?:[,.][0-9]+)?)\s*"
         r"(kg|kgs|kilo|kilos|g|gr|grs|l|lt|lts|litro|litros|ml|cc)\b"
@@ -291,11 +298,41 @@ def package_size_from_title(title: str) -> dict | None:
         base = to_base_amount(value, unit)
         if base:
             amounts.append(base)
-    if not amounts:
-        return None
 
-    units_match = re.search(r"x\s*([0-9]+)\s*(u|un|unidad|unidades)\b", text)
-    multiplier = int(units_match.group(1)) if units_match else 1
+    units_match = re.search(
+        r"x\s*([0-9]+)\s*(u|un|uni|unidad|unidades|caps|capsulas|saches|saquitos|sobres|bolsitas|barras|barritas|tabletas|comprimidos)\b",
+        text,
+    )
+    # "CAJA X 200 G" es una caja de 200 GRAMOS, no de 200 unidades. Sin el lookahead el
+    # multiplicador quedaba en 200 y un pote de 230g se leia como 52,9 kg. Medido:
+    # 154 productos de catalogo y 50 equivalencias con el tamano inflado asi.
+    pack_match = re.search(
+        r"\b(?:pack|caja|estuche|blister|display|pote|frasco)\s*(?:de|x)?\s*([0-9]+)\b"
+        r"(?!\s*(?:kg|kgs|kilo|kilos|g|gr|grs|l|lt|lts|litro|litros|ml|cc)\b)",
+        text,
+    )
+
+    if not amounts:
+        units_value = None
+        if units_match:
+            units_value = int(units_match.group(1))
+        elif pack_match:
+            units_value = int(pack_match.group(1))
+        if not units_value:
+            return None
+        return {
+            "value": float(units_value),
+            "family": "unidad",
+            "multiplier": units_value,
+            "title": title,
+            "kind": "units_only",
+        }
+
+    multiplier = 1
+    if units_match:
+        multiplier = int(units_match.group(1))
+    elif pack_match:
+        multiplier = int(pack_match.group(1))
     selected = amounts[0]
     return {
         "value": selected["value"] * multiplier,
@@ -303,8 +340,6 @@ def package_size_from_title(title: str) -> dict | None:
         "multiplier": multiplier,
         "title": title,
     }
-
-
 def parse_price(value) -> float | None:
     if isinstance(value, int | float):
         return float(value)
