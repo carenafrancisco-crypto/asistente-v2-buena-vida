@@ -855,6 +855,8 @@ def upsert_equivalence_record(root: Path, payload: dict) -> dict:
         "origen": str(payload.get("origen") or ("confirmado_por_usuario" if estado == "confirmado" else "calibrado_desde_dashboard")).strip(),
         "actualizado_en": iso_now(),
     }
+    if isinstance(payload.get("criterio_decision"), dict):
+        record["criterio_decision"] = payload["criterio_decision"]
 
     db = load_equivalences_db(root)
     records_by_key = {

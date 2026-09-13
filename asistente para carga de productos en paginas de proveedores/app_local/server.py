@@ -887,7 +887,10 @@ def requested_quantity(raw: str) -> dict | None:
 
 
 def package_size_from_title(title: str) -> dict | None:
-    text = normalize_text(title)
+    # normalize_text borra el separador decimal ("x 0.5 kg" -> "x 0 5 kg"), y el patron
+    # de abajo terminaba leyendo "5 kg" donde dice medio kilo. Se protege el decimal con
+    # un marcador alfanumerico, que sobrevive el normalizado, y se restaura despues.
+    text = normalize_text(re.sub(r"(?<=\d)[.,](?=\d)", "QDECQ", title)).replace("qdecq", ".")
     amount_pattern = re.compile(
         r"(?:^|\s|x)([0-9]+(?:[,.][0-9]+)?)\s*"
         r"(kg|kgs|kilo|kilos|g|gr|grs|l|lt|lts|litro|litros|ml|cc)\b"
@@ -1111,7 +1114,7 @@ def call_chat_completion(messages: list[dict]) -> dict:
     }
 
 
-def suggest_with_ai(item: dict, candidates: list[dict]) -> dict:
+def suggest_with_ai(item: dict, candidates: list[dict], examples: list[dict] | None = None) -> dict:
     compact_candidates = candidates[:18]
     messages = [
         {
@@ -1120,6 +1123,9 @@ def suggest_with_ai(item: dict, candidates: list[dict]) -> dict:
                 "Sos un asistente para matchear productos de una dietetica con catalogos de proveedores. "
                 "No confirmes compras. Elegi el mejor candidato o marca sin_match. "
                 "Respeta que packs grandes pueden ser equivalentes si el pedido pide varias unidades o varios kilos. "
+                "Si hay precedentes_de_decision, son decisiones reales de la dueña del negocio para productos "
+                "parecidos: 'aceptado' marca un cambio de presentacion que ella confirmo, 'rechazado' uno que "
+                "rechazo. Usalos de guia sobre que tan grande un cambio de presentacion tolera, no los copies ciegamente. "
                 "Responde solo JSON con: sku, product_id, nombre, confianza 0..1, motivo, cantidad_revision."
             ),
         },
@@ -1131,6 +1137,7 @@ def suggest_with_ai(item: dict, candidates: list[dict]) -> dict:
                     "codigo_buena_vida": item.get("codigo", ""),
                     "cantidad_pedida": item.get("cantidad", ""),
                     "candidatos_proveedor": compact_candidates,
+                    **({"precedentes_de_decision": examples} if examples else {}),
                 },
                 ensure_ascii=False,
             ),
@@ -1558,6 +1565,259 @@ def buena_vida_products_for_provider(provider_id: str) -> list[dict]:
     return out
 
 
+def _candidate_identity_keys(data: dict) -> set[str]:
+    """Claves de identidad de un candidato (sku, product_id, nombre normalizados).
+
+    Sirve para comparar candidatos entre fuentes distintas (rechazos, propuestas,
+    catalogo) sin depender de que un campo puntual este siempre presente: los
+    rechazos reales tienen casos con sku vacio y solo product_id (ver
+    datos/rechazos_matcheo_conscienciav.jsonl).
+    """
+    keys = set()
+    sku = normalize_text(str(data.get("sku") or ""))
+    if sku:
+        keys.add(f"sku:{sku}")
+    pid = normalize_text(str(data.get("product_id") or ""))
+    if pid:
+        keys.add(f"pid:{pid}")
+    nombre = normalize_text(str(data.get("nombre") or ""))
+    if nombre:
+        keys.add(f"nombre:{nombre}")
+    return keys
+
+
+def load_rejection_records(provider_id: str, rejected_dir: Path) -> list[dict]:
+    """Lee rechazos_matcheo_<provider>.jsonl entero. Se llama una vez por corrida
+    de batch_suggest_matches, no por item (son cientos de lineas)."""
+    path = rejected_dir / f"rechazos_matcheo_{provider_key(provider_id) or 'unknown'}.jsonl"
+    if not path.exists():
+        return []
+    records: list[dict] = []
+    try:
+        with path.open("r", encoding="utf-8") as fp:
+            for line in fp:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    records.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+    except OSError:
+        pass
+    return records
+
+
+def rejected_keys_by_product(records: list[dict]) -> dict[str, set[str]]:
+    """Agrupa las claves de identidad rechazadas por producto_buena_vida normalizado."""
+    out: dict[str, set[str]] = {}
+    for rec in records:
+        if not isinstance(rec, dict):
+            continue
+        producto_bv = normalize_product_key(str(rec.get("producto_buena_vida") or ""))
+        candidato = rec.get("candidato_rechazado")
+        if not producto_bv or not isinstance(candidato, dict):
+            continue
+        keys = _candidate_identity_keys(candidato)
+        if keys:
+            out.setdefault(producto_bv, set()).update(keys)
+    return out
+
+
+def deprioritize_rejected_candidates(candidates: list[dict], rejected_keys: set[str]) -> list[dict]:
+    """Manda al fondo los candidatos que Tati ya rechazo para este producto.
+
+    No los elimina: si son los unicos candidatos, mejor mostrarlos (rechazados)
+    que dejar el item sin ningun candidato (server.py:1494 documenta ese riesgo).
+    Orden estable: entre los no rechazados y entre los rechazados se respeta el
+    orden de score que ya traian.
+    """
+    if not rejected_keys or not candidates:
+        return candidates
+    return sorted(candidates, key=lambda c: bool(_candidate_identity_keys(c) & rejected_keys))
+
+
+def resolved_requested_amount(item_producto: str, item_cantidad: str) -> dict | None:
+    """Cuanto se pide en total, en unidad fisica (kg/l), para el chequeo de excedente.
+
+    El campo 'cantidad' del pedido casi siempre es un numero pelado: cuantos
+    paquetes de ESTE producto interno hacen falta, no una cantidad fisica
+    (verificado contra datos/pedido_actual_asistente.json: 'cantidad': {'texto':
+    '4', 'unidad': ''}). El tamano fisico esta en el nombre del producto BV
+    ("... 500G", "... 1KG"). Si 'cantidad' ya trae una unidad fisica (ej '5kg'),
+    se usa directo.
+    """
+    requested = requested_quantity(item_cantidad)
+    if requested and requested.get("unit") and requested["unit"] != "u":
+        return requested
+    bv_size = package_size_from_title(str(item_producto or ""))
+    if not bv_size or not bv_size.get("value") or bv_size.get("family") == "unidad":
+        return requested
+    count = float(requested["value"]) if requested and requested.get("value") else 1.0
+    unit_by_family = {"peso": "kg", "volumen": "l"}
+    return {
+        "value": count * float(bv_size["value"]),
+        "unit": unit_by_family.get(bv_size["family"], ""),
+        "text": f"{count:g} x {str(item_producto).strip()}",
+    }
+
+
+def excedente_bloqueado(requested: dict | None, candidate: dict) -> dict | None:
+    """Si el pack elegido trae mas de lo pedido, esto NO puede salir como
+    resuelto automatico (ROADMAP 17.7 punto 2). No depende del precio: almacen-
+    del-celiaco (0/2067) y zucchi (0/921) no tienen precio en el catalogo
+    aprendido, pero igual hay que frenar el excedente de cantidad.
+    """
+    package = candidate.get("package_size") if isinstance(candidate.get("package_size"), dict) else None
+    if not package:
+        package = package_size_from_title(str(candidate.get("nombre") or ""))
+    if not package:
+        return None
+    computed = _compute_units_from_pack(requested, package, None)
+    if not computed:
+        return None
+    pedido = computed["requested_base"]["value"]
+    excedente = computed["excedente"]
+    if pedido <= 0 or excedente <= pedido:
+        return None
+    info = {
+        "family": computed["requested_base"]["family"],
+        "pedido": pedido,
+        "pack": float(package["value"]),
+        "excedente": excedente,
+        "costo_total": None,
+    }
+    price = parse_price(candidate.get("precio"))
+    if price is not None:
+        info["costo_total"] = round(computed["units"] * price, 2)
+    return info
+
+
+def _motivo_excedente(info: dict) -> str:
+    unidad = {"peso": "kg", "volumen": "l"}.get(info["family"], "u")
+    texto = (
+        f"OJO: pedis {info['pedido']:g}{unidad} y el paquete del proveedor trae "
+        f"{info['pack']:g}{unidad}. Sobran {info['excedente']:g}{unidad}"
+    )
+    if info.get("costo_total") is not None:
+        texto += f" y sale ${info['costo_total']:.0f}"
+    texto += ". Revisalo antes de aprobar."
+    return texto
+
+
+def _match_candidate_detail(propuesta: dict, candidates: list[dict]) -> dict:
+    """Busca en 'candidates' el dict completo (con package_size/precio) de la
+    propuesta elegida (IA o heuristica), para poder calcular el plan de compra.
+    Si no lo encuentra (la IA a veces devuelve el nombre con formato levemente
+    distinto), devuelve la propuesta misma: alcanza para derivar el pack del
+    nombre via package_size_from_title.
+    """
+    keys = _candidate_identity_keys(propuesta)
+    for cand in candidates:
+        if keys & _candidate_identity_keys(cand):
+            return cand
+    return propuesta
+
+
+def compute_size_factor(producto_buena_vida: str, package_elegido: dict | None) -> float | None:
+    """Factor tamano-elegido / tamano-nominal-BV. Resume el criterio de Tati
+    ("si vende de a 3kg, compramos ese"): cuanto mas grande es lo que el
+    proveedor vende hoy respecto de lo que el nombre BV promete.
+    """
+    bv_size = package_size_from_title(str(producto_buena_vida or ""))
+    if not bv_size or not bv_size.get("value") or not package_elegido or not package_elegido.get("value"):
+        return None
+    if bv_size.get("family") != package_elegido.get("family"):
+        return None
+    if bv_size["value"] <= 0:
+        return None
+    return round(float(package_elegido["value"]) / float(bv_size["value"]), 2)
+
+
+def build_criterio_decision(producto_buena_vida: str, candidate: dict) -> dict | None:
+    """El POR QUE, no solo el QUE (ROADMAP 17.5). Se guarda junto a la
+    equivalencia confirmada para servir de precedente few-shot la proxima vez
+    que el proveedor cambie de presentacion en un producto parecido
+    (find_reasoning_examples).
+    """
+    package = candidate.get("package_size") if isinstance(candidate.get("package_size"), dict) else None
+    if not package:
+        package = package_size_from_title(str(candidate.get("nombre") or ""))
+    factor = compute_size_factor(producto_buena_vida, package)
+    if factor is None:
+        return None
+    return {
+        "factor_vs_nombre_bv": factor,
+        "presentacion_elegida": package,
+        "aceptado": True,
+    }
+
+
+def find_reasoning_examples(
+    item_producto: str,
+    provider_id: str,
+    equivalencias: list[dict],
+    rejection_records: list[dict],
+    limit: int = 3,
+) -> list[dict]:
+    """Precedentes para few-shot en suggest_with_ai. Funciona desde el primer
+    dia aunque ningun record de datos/ tenga 'criterio_decision' guardado
+    todavia: el factor se calcula al vuelo con compute_size_factor. Mezcla
+    aceptados y al menos un rechazado (si hay) para no ensenar que "mas grande
+    esta bien" (eso es justo lo que bloquea excedente_bloqueado).
+    """
+    provider_norm = provider_key(provider_id)
+    wanted_tokens = token_set(item_producto)
+    if not wanted_tokens:
+        return []
+
+    aceptados = []
+    for record in equivalencias:
+        if not isinstance(record, dict) or record.get("estado") != "confirmado":
+            continue
+        if provider_key(record.get("proveedor", "")) != provider_norm:
+            continue
+        producto_bv = str(record.get("producto_buena_vida", ""))
+        overlap = len(wanted_tokens & token_set(producto_bv))
+        if overlap == 0:
+            continue
+        criterio = record.get("criterio_decision")
+        factor = criterio.get("factor_vs_nombre_bv") if isinstance(criterio, dict) else None
+        if factor is None:
+            package = record.get("package_size") if isinstance(record.get("package_size"), dict) else None
+            factor = compute_size_factor(producto_bv, package)
+        if factor is None:
+            continue
+        aceptados.append((overlap, {
+            "producto_buena_vida": producto_bv,
+            "producto_proveedor_elegido": str(record.get("producto_proveedor", ""))[:80],
+            "factor_vs_nombre_bv": factor,
+            "decision": "aceptado",
+        }))
+    aceptados.sort(key=lambda x: x[0], reverse=True)
+
+    rechazados = []
+    for rec in rejection_records:
+        if not isinstance(rec, dict):
+            continue
+        producto_bv = str(rec.get("producto_buena_vida", ""))
+        overlap = len(wanted_tokens & token_set(producto_bv))
+        if overlap == 0:
+            continue
+        candidato = rec.get("candidato_rechazado") or {}
+        rechazados.append((overlap, {
+            "producto_buena_vida": producto_bv,
+            "producto_proveedor_rechazado": str(candidato.get("nombre", ""))[:80],
+            "decision": "rechazado",
+        }))
+    rechazados.sort(key=lambda x: x[0], reverse=True)
+
+    examples = [ex for _, ex in aceptados[: max(limit - 1, 1)]]
+    if rechazados:
+        examples.append(rechazados[0][1])
+    return examples[:limit]
+
+
 def batch_suggest_matches(
     provider_id: str,
     items: list[dict],
@@ -1589,6 +1849,8 @@ def batch_suggest_matches(
         "conf_media_80_95": 0,
         "conf_baja_menos_80": 0,
         "sin_match_ia": 0,
+        "excedente_bloqueado": 0,
+        "rechazo_evitado": 0,
         "errores": [],
     }
 
@@ -1606,14 +1868,26 @@ def batch_suggest_matches(
         except OSError:
             pass
 
+    # Se cargan una sola vez por corrida, no por item (escalon 0 leia rechazos
+    # nunca; ROADMAP 17.3).
+    rejection_records = load_rejection_records(provider_id, REJECTED_MATCHES_DIR)
+    rejected_by_product = rejected_keys_by_product(rejection_records)
+    equivalencias_cache = load_equivalences_db().get("equivalencias", []) or []
+
     with BATCH_MATCH_LOCK:
         for idx_offset, item in enumerate(pendientes):
             idx = max_existing_idx + 1 + idx_offset
             try:
-                candidates = catalog_candidates(item["producto"], limit=5, provider_id=provider_id)
+                raw_candidates = catalog_candidates(item["producto"], limit=8, provider_id=provider_id)
+                rejected_keys = rejected_by_product.get(normalize_product_key(item["producto"]), set())
+                if rejected_keys and raw_candidates and (_candidate_identity_keys(raw_candidates[0]) & rejected_keys):
+                    stats["rechazo_evitado"] += 1
+                candidates = deprioritize_rejected_candidates(raw_candidates, rejected_keys)[:5]
                 top_score = float(candidates[0].get("score_local", 0) or 0) if candidates else 0.0
                 requested = requested_quantity(item["cantidad"])
+                excedente_requested = resolved_requested_amount(item["producto"], item["cantidad"])
                 propuesta: dict | None = None
+                candidate_for_gate: dict | None = None
                 fuente = "skip"
 
                 if not candidates:
@@ -1632,13 +1906,17 @@ def batch_suggest_matches(
                     }
                     fuente = "local_bajo_skip_ia"
                     stats["conf_baja_menos_80"] += 1
+                    candidate_for_gate = top
                 elif use_ia:
                     ia_input_item = {
                         "producto": item["producto"],
                         "codigo": item["codigo"],
                         "cantidad": item["cantidad"],
                     }
-                    ia_result = suggest_with_ai(ia_input_item, candidates)
+                    examples = find_reasoning_examples(
+                        item["producto"], provider_id, equivalencias_cache, rejection_records
+                    )
+                    ia_result = suggest_with_ai(ia_input_item, candidates, examples)
                     suggestion = ia_result.get("suggestion") if isinstance(ia_result, dict) else None
                     if ia_result and ia_result.get("ok") and isinstance(suggestion, dict):
                         stats["ia_ok"] += 1
@@ -1652,6 +1930,7 @@ def batch_suggest_matches(
                             "ia_model": ia_result.get("model"),
                         }
                         fuente = "ia"
+                        candidate_for_gate = _match_candidate_detail(propuesta, candidates)
                         c = propuesta["confianza"]
                         if c >= 0.95:
                             stats["conf_alta_95"] += 1
@@ -1675,8 +1954,17 @@ def batch_suggest_matches(
                         }
                         fuente = "local_ia_fallo"
                         stats["conf_baja_menos_80"] += 1
+                        candidate_for_gate = top
                 else:
                     fuente = "skip_no_ia"
+
+                excedente_info = None
+                if propuesta and candidate_for_gate:
+                    excedente_info = excedente_bloqueado(excedente_requested, candidate_for_gate)
+                    if excedente_info:
+                        propuesta["confianza"] = min(float(propuesta.get("confianza") or 0), 0.5)
+                        propuesta["motivo"] = f"{_motivo_excedente(excedente_info)} {propuesta.get('motivo') or ''}".strip()
+                        stats["excedente_bloqueado"] += 1
 
                 record = {
                     "idx": idx,
@@ -1698,6 +1986,7 @@ def batch_suggest_matches(
                     ],
                     "requested_parsed": requested,
                     "propuesta": propuesta,
+                    "alerta_excedente": excedente_info,
                     "fuente": fuente,
                     "estado_sombra": "pendiente_revision",
                 }
@@ -1942,6 +2231,9 @@ def assign_manual_equivalence(
     }
     if package:
         payload["package_size"] = package
+    criterio = build_criterio_decision(producto_norm, {"nombre": nombre, "package_size": package})
+    if criterio:
+        payload["criterio_decision"] = criterio
     try:
         record = upsert_equivalence_record_from_store(ROOT, payload)
         return {"ok": True, "equivalencia": record}
@@ -2064,6 +2356,9 @@ def confirm_batch_decisions(provider_id: str, decisiones: list[dict]) -> dict:
                     "ia_motivo": propuesta.get("motivo"),
                     "actualizado_en": now,
                 }
+                criterio = build_criterio_decision(producto_bv, full_candidate)
+                if criterio:
+                    record["criterio_decision"] = criterio
                 key = equivalence_record_key(provider, codigo_bv, producto_bv)
                 records_by_key[key] = record
                 # Journal append (mismo formato que confirmacion individual)
