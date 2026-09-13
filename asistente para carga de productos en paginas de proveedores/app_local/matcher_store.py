@@ -824,6 +824,21 @@ def upsert_equivalence_record(root: Path, payload: dict) -> dict:
     if estado == "confirmado" and not provider_product and not provider_url:
         raise ValueError("Para confirmar hace falta el producto o la URL del proveedor.")
 
+    # Cuando la IA contesta "sin_match" quiere decir que NO encontro nada. Ese valor se
+    # estaba guardando como si fuera un producto: quedaban equivalencias confirmadas que
+    # apuntaban a la nada y fallaban recien al intentar cargar el carrito.
+    if estado == "confirmado":
+        vacios = {"sin_match", "sin match", "ninguno", "none", "null", "-", ""}
+        for campo, valor in (
+            ("producto_proveedor", provider_product),
+            ("sku_proveedor", payload.get("sku_proveedor")),
+            ("product_id_proveedor", payload.get("product_id_proveedor")),
+        ):
+            if str(valor or "").strip().lower() in vacios and campo == "producto_proveedor":
+                raise ValueError(f"No se puede confirmar una equivalencia sin producto: {campo}={valor!r}")
+            if str(valor or "").strip().lower() in vacios - {""}:
+                raise ValueError(f"No se puede confirmar una equivalencia con {campo}={valor!r}")
+
     if estado == "confirmado":
         confianza = 1
         requiere_revision = False

@@ -9,39 +9,29 @@ Formato por entrada: que paso, que intente, que hace falta.
 
 ## Abierto
 
-### P-003 - 10 equivalencias confirmadas apuntan a "sin_match"
+### P-003 - [RESUELTO 2026-09-13] Equivalencias confirmadas que apuntaban a "sin_match"
 
-**Que pasa:** hay 10 registros en `datos/equivalencias_proveedores.json` con
-`estado: "confirmado"` y `sku_proveedor: "sin_match"`. Son equivalencias que dicen estar
-confirmadas y no apuntan a ningun producto.
+**Era:** 10 registros con `estado: "confirmado"` y `sku_proveedor: "sin_match"`. Decian estar
+resueltos y no apuntaban a ningun producto. Se detecto al cargar el carrito de Almacen: el
+POST salia con `cod=sin_match`.
 
-Ejemplos (todos de almacendelceliaco):
-```
-DIMAX GALLETITAS QUESITAS
-KAPAC KIDS GALLETAS FRUTILLAS SIN TACC 150G
-KETSAL NACHOS SABOR CHILE Y LIMON PICANTE X70G
-NATURALRROZ MEDALLONES DE LENTEJAS
-NATUZEN ALMIDON DE MAIZ 1KG
-NATUZEN HARINA DE ARROZ 1KG
-SANA MUNDI REBOZADOR DE GARBANZO Y SEMILLAS   (duplicado)
-```
+**Causa:** cuando la IA contesta `nombre: "sin_match"` quiere decir que no encontro nada.
+Ese valor se guardaba como si fuera un producto.
 
-**Como se detecto:** al cargar el carrito, el POST salia con `cod=sin_match`.
+**Arreglado en dos partes:**
+1. `matcher_store.upsert_equivalence_record` ahora **rechaza** confirmar una equivalencia
+   cuyo `producto_proveedor`, `sku_proveedor` o `product_id_proveedor` sea "sin_match",
+   "sin match", "ninguno", "none", "null" o "-". Un sku vacio sigue siendo valido: los
+   proveedores Odoo no tienen SKU y eso es legitimo.
+2. Los 10 existentes pasaron a `pendiente` con `motivo_revision`, para que vuelvan a la cola
+   de revision de Tati. **No se borraron.** Registrado en el journal.
 
-**Causa probable:** cuando la IA responde `nombre: "sin_match"` (o sea "no encontre nada"),
-ese valor se guardo como si fuera un producto real en vez de dejarlo como no resuelto.
-
-**Que hace falta:**
-1. Que `confirm_batch_decisions` y `upsert_equivalence_record` **rechacen** guardar un
-   record confirmado cuyo sku/product_id/nombre sea "sin_match", "ninguno", "none" o vacio.
-   Ya existe esa lista de valores en `server.py` (se usa para contar `sin_match_ia`), solo
-   hay que usarla tambien como validacion al escribir.
-2. Limpiar los 10 que ya estan: pasarlos a `pendiente` para que vuelvan a la cola de
-   revision, sin borrarlos.
-
-**Bloquea:** que esos 10 productos se puedan cargar nunca. Hoy fallan en silencio.
+**Tests:** `tests/test_sin_match.py`, 6 casos (rechaza producto, rechaza sku, rechaza las 6
+variantes de texto, acepta una equivalencia normal, acepta sku vacio si hay producto, y no
+valida nada cuando el estado es pendiente). 64 tests pasan en total.
 
 ---
+
 
 
 

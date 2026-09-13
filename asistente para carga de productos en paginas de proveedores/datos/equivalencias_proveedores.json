@@ -10329,13 +10329,14 @@
       "precio_referencia": "",
       "package_size": null,
       "busqueda_usable": "sin_match",
-      "estado": "confirmado",
-      "confianza": 0.0,
-      "requiere_revision": false,
-      "usable_directo": true,
+      "estado": "pendiente",
+      "confianza": 0,
+      "requiere_revision": true,
+      "usable_directo": false,
       "origen": "batch_ia_revisado",
       "ia_motivo": "Ningún candidato corresponde a galletitas de queso; todos son productos DIMAX de otras categorías (almidón, fécula, harina, pan, pionono).",
-      "actualizado_en": "2026-06-19T22:23:54+00:00"
+      "actualizado_en": "2026-06-19T22:23:54+00:00",
+      "motivo_revision": "se habia confirmado con sin_match: no apunta a ningun producto real"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -16513,13 +16514,14 @@
       "precio_referencia": "",
       "package_size": null,
       "busqueda_usable": "sin_match",
-      "estado": "confirmado",
-      "confianza": 0.0,
-      "requiere_revision": false,
-      "usable_directo": true,
+      "estado": "pendiente",
+      "confianza": 0,
+      "requiere_revision": true,
+      "usable_directo": false,
       "origen": "batch_ia_revisado",
       "ia_motivo": "Ningún candidato coincide con galletas de frutilla de 150g. Los candidatos son premezcla, rebozador, vainillas, almidón de maíz y budín de vainilla.",
-      "actualizado_en": "2026-06-22T13:09:51+00:00"
+      "actualizado_en": "2026-06-22T13:09:51+00:00",
+      "motivo_revision": "se habia confirmado con sin_match: no apunta a ningun producto real"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -17049,13 +17051,14 @@
       "precio_referencia": "",
       "package_size": null,
       "busqueda_usable": "sin_match",
-      "estado": "confirmado",
-      "confianza": 0.0,
-      "requiere_revision": false,
-      "usable_directo": true,
+      "estado": "pendiente",
+      "confianza": 0,
+      "requiere_revision": true,
+      "usable_directo": false,
       "origen": "batch_ia_revisado",
       "ia_motivo": "Ningún candidato coincide en sabor (chile y limón picante) ni en tamaño exacto (70g). Los candidatos son original o queso, y en pesos diferentes.",
-      "actualizado_en": "2026-06-22T13:09:51+00:00"
+      "actualizado_en": "2026-06-22T13:09:51+00:00",
+      "motivo_revision": "se habia confirmado con sin_match: no apunta a ningun producto real"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -20860,13 +20863,14 @@
       "precio_referencia": "",
       "package_size": null,
       "busqueda_usable": "sin_match",
-      "estado": "confirmado",
-      "confianza": 0.0,
-      "requiere_revision": false,
-      "usable_directo": true,
+      "estado": "pendiente",
+      "confianza": 0,
+      "requiere_revision": true,
+      "usable_directo": false,
       "origen": "batch_ia_revisado",
       "ia_motivo": "Ningún candidato coincide con el producto solicitado (medallones de lentejas). Los candidatos son bastoncitos de mozzarella, nuggets veganos y pizzas veganas, todos de la misma marca pero de categorías diferentes.",
-      "actualizado_en": "2026-06-20T19:36:01+00:00"
+      "actualizado_en": "2026-06-20T19:36:01+00:00",
+      "motivo_revision": "se habia confirmado con sin_match: no apunta a ningun producto real"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -21287,13 +21291,14 @@
       "precio_referencia": "",
       "package_size": null,
       "busqueda_usable": "sin_match",
-      "estado": "confirmado",
-      "confianza": 0.0,
-      "requiere_revision": false,
-      "usable_directo": true,
+      "estado": "pendiente",
+      "confianza": 0,
+      "requiere_revision": true,
+      "usable_directo": false,
       "origen": "batch_ia_revisado",
       "ia_motivo": "Ningun candidato corresponde a almidon de maiz; el mejor (PREMEZCLA P/PAND Y REP X 1KG NATUZEN) es una premezcla, no almidon puro.",
-      "actualizado_en": "2026-06-19T21:19:27+00:00"
+      "actualizado_en": "2026-06-19T21:19:27+00:00",
+      "motivo_revision": "se habia confirmado con sin_match: no apunta a ningun producto real"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -21308,13 +21313,14 @@
       "precio_referencia": "",
       "package_size": null,
       "busqueda_usable": "sin_match",
-      "estado": "confirmado",
-      "confianza": 0.0,
-      "requiere_revision": false,
-      "usable_directo": true,
+      "estado": "pendiente",
+      "confianza": 0,
+      "requiere_revision": true,
+      "usable_directo": false,
       "origen": "batch_ia_revisado",
       "ia_motivo": "Ningún candidato coincide con el producto solicitado: harina de arroz de 1 kg. El mejor candidato (score 0.432) es una premezcla para panificación y repostería, no harina de arroz pura. Los demás son productos de confitería o snacks.",
-      "actualizado_en": "2026-06-19T21:19:27+00:00"
+      "actualizado_en": "2026-06-19T21:19:27+00:00",
+      "motivo_revision": "se habia confirmado con sin_match: no apunta a ningun producto real"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -25352,13 +25358,14 @@
       "precio_referencia": "",
       "package_size": null,
       "busqueda_usable": "sin_match",
-      "estado": "confirmado",
-      "confianza": 0.0,
-      "requiere_revision": false,
-      "usable_directo": true,
+      "estado": "pendiente",
+      "confianza": 0,
+      "requiere_revision": true,
+      "usable_directo": false,
       "origen": "batch_ia_revisado",
       "ia_motivo": "Ningún candidato coincide con el producto solicitado: 'REBOZADOR DE GARBANZO Y SEMILLAS'. Los candidatos son hummus, premezcla para pan/pizza, polvo para muzzarella vegetal y premezcla para medallón vegetal, todos de Sana Mundi pero de categorías distintas.",
-      "actualizado_en": "2026-06-19T21:19:27+00:00"
+      "actualizado_en": "2026-06-19T21:19:27+00:00",
+      "motivo_revision": "se habia confirmado con sin_match: no apunta a ningun producto real"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -25373,13 +25380,14 @@
       "precio_referencia": "",
       "package_size": null,
       "busqueda_usable": "sin_match",
-      "estado": "confirmado",
-      "confianza": 0.0,
-      "requiere_revision": false,
-      "usable_directo": true,
+      "estado": "pendiente",
+      "confianza": 0,
+      "requiere_revision": true,
+      "usable_directo": false,
       "origen": "batch_ia_revisado",
       "ia_motivo": "Ningún candidato coincide con el producto solicitado: 'REBOZADOR DE GARBANZO Y SEMILLAS'. Los candidatos son hummus, premezcla para pan/pizza, polvo para muzzarella vegetal y premezcla para medallón vegetal, todos de Sana Mundi pero de categorías distintas.",
-      "actualizado_en": "2026-06-22T13:09:51+00:00"
+      "actualizado_en": "2026-06-22T13:09:51+00:00",
+      "motivo_revision": "se habia confirmado con sin_match: no apunta a ningun producto real"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -26354,13 +26362,14 @@
       "precio_referencia": "",
       "package_size": null,
       "busqueda_usable": "sin_match",
-      "estado": "confirmado",
-      "confianza": 0.0,
-      "requiere_revision": false,
-      "usable_directo": true,
+      "estado": "pendiente",
+      "confianza": 0,
+      "requiere_revision": true,
+      "usable_directo": false,
       "origen": "batch_ia_revisado",
       "ia_motivo": "Ningún candidato coincide con galletas de chocolate rellenas tipo Oreo; los productos ofrecidos son bolitas de cereal, biscuit y budines.",
-      "actualizado_en": "2026-06-22T13:09:51+00:00"
+      "actualizado_en": "2026-06-22T13:09:51+00:00",
+      "motivo_revision": "se habia confirmado con sin_match: no apunta a ningun producto real"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -27957,13 +27966,14 @@
       "precio_referencia": "",
       "package_size": null,
       "busqueda_usable": "sin_match",
-      "estado": "confirmado",
-      "confianza": 0.0,
-      "requiere_revision": false,
-      "usable_directo": true,
+      "estado": "pendiente",
+      "confianza": 0,
+      "requiere_revision": true,
+      "usable_directo": false,
       "origen": "batch_ia_revisado",
       "ia_motivo": "Ningún candidato coincide con el producto solicitado: cappuccino instantáneo sin azúcar. Los candidatos son cacao, caramelos, bocadito de DDL, dulce de leche repostero y stevia líquida, todos de la marca Trini pero de categorías distintas.",
-      "actualizado_en": "2026-06-19T21:19:27+00:00"
+      "actualizado_en": "2026-06-19T21:19:27+00:00",
+      "motivo_revision": "se habia confirmado con sin_match: no apunta a ningun producto real"
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
