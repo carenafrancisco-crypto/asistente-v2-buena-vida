@@ -603,6 +603,142 @@ Documento se actualiza cada sesion. Cada fase completada marcar `[X DONE YYYY-MM
 
 ---
 
+## 18. SESION 2026-09-13 (cont. 2) - Piloto operativo: 5 proveedores, 72 equivalencias
+
+Segunda mitad de la sesion. El piloto paso de no existir a resolver pedidos reales de 5
+proveedores. **Todavia NO carga el carrito**: decide y reporta, el click de agregar lo da Tati.
+
+### 18.1. COMO SEGUIR EN LA PROXIMA SESION
+
+```
+Carpeta:   ...\asistente para carga de productos en paginas de proveedores\piloto-pedido\
+Terminal:  cmd ahi adentro, escribir  claude
+```
+
+Al abrir en esa carpeta se carga solo `piloto-pedido/CLAUDE.md`, que manda a leer en orden:
+`CONSTITUCION.md` -> `memoria/lecciones.md` -> `PREGUNTAS PARA TATI.txt` ->
+`pendientes-para-terminal.md` -> `memoria/proveedores/<proveedor>.md`.
+
+Para que Tati haga un pedido ella sola: doble click en **HACER PEDIDO** en el escritorio.
+Elige sucursal con un numero, se prende el backend, se abre el Chrome de esa sucursal y se
+abre Claude Code ya ubicado. Ella escribe en castellano.
+
+Accesos directos en el escritorio: **HACER PEDIDO** y **PREGUNTAS**.
+
+### 18.2. Estado por proveedor
+
+| proveedor | pedidos reales | sesion | trabajado | pendientes del pedido |
+|---|---|---|---|---|
+| PEPINO | 15 (ult 13-sep) | OK x2 | si | 11 y 11 |
+| BENSOR | 11 (09-sep) | OK (compartida) | si | **0** |
+| ZUCCHI | 10 (08-sep) | OK (compartida) | si | 16 |
+| CONSCIENCIA VEGANA | 9 (13-sep) | OK x2 | si | 49 y 50 |
+| ALMACEN DEL CELIACO | 6 (08-sep) | OK x2 | si | 8 |
+| CV NATURAL | 5 (08-sep) | sin credencial | no | - |
+| BABKA | **0** | OK (compartida) | no, y no conviene | - |
+| QTV | **0** | credencial mal | no, y no conviene | - |
+| NUTRER | **0** | sin credencial | no, y no conviene | - |
+
+**Babka, QTV y Nutrer tienen 1362 pendientes combinados y CERO pedidos reales.** Ese backlog
+salio de una corrida masiva vieja, no de lo que se pide. No trabajarlos.
+
+Hay ademas ~20 proveedores mas a los que si se les pide (Daridiet 13 pedidos, Real 8, Raiz 8,
+Doble Zeta 7, Camar, Cresfood, Tahona, FL...) que **no tienen web**: van por Excel o WhatsApp.
+Decision de Tati: eso queda para despues de que el flujo web funcione.
+
+### 18.3. Resultado sobre los 7 pedidos reales analizados
+
+```
+pedido        items   gratis   auto   quedan
+bensor           54      47      7        0
+alm_pedido       87      76      3        8
+sj_pepino        95      68     16       11
+et_pepino       106      75     20       11
+zucchi           81      53     12       16
+sj_cv           240     168     23       49
+et_cv           230     164     16       50
+              -----    ----    ---     ----
+                893     651     97      145
+```
+
+145 lineas pendientes, pero son ~41 productos distintos: los mismos se repiten entre
+sucursales. Todos documentados en `PREGUNTAS PARA TATI.txt`.
+
+72 equivalencias nuevas con `origen: "ia_navegacion"` (34 ConscienciaV, 20 Zucchi, 11 Pepino,
+4 Bensor, 3 Almacen), todas con `criterio_decision` explicando el por que y de donde salio el
+dato. Revertibles en un comando si alguna esta mal.
+
+### 18.4. Como entra y busca cada proveedor (lo que costo descubrir)
+
+| proveedor | login | buscador |
+|---|---|---|
+| Pepino, ConscienciaV | Odoo, `/web/login`, campos `login`+`password` | `/shop?search=` , productos en enlaces |
+| Zucchi, Bensor | WooCommerce, `username`+`password` (ojo: la pagina de cuenta trae tambien el form de REGISTRO con email+password) | `/?s=&post_type=product`, parsear TEXTO |
+| Almacen del Celiaco | **solo CUIT**, ventana `#usuarioMayorista`, campo `cuit` | `/index.php?bus=`, parsear TEXTO |
+
+Herramientas: `login-proveedor.js` (los 3 tipos), `buscar-odoo.js`, `buscar-woo.js`,
+`buscar-almacen.js`.
+
+Verificaciones que NO se pueden saltear:
+- Almacen sin loguear muestra precios **MINORISTA**. Hay que confirmar que diga MAYORISTA.
+- WooCommerce no cambia la URL al loguearse: se verifica por el texto "Cerrar sesion".
+- Odoo redirige a `/web/login` si no hay sesion: ahi si sirve la URL.
+- Bensor y Zucchi devuelven ademas el **stock** ("223 disponibles"), dato que ninguna otra
+  fuente da.
+
+### 18.5. Cuentas compartidas - riesgo de mezclar pedidos
+
+**Babka, QTV, Zucchi y Bensor usan UNA cuenta para las dos sucursales.** Como la cuenta es
+una, el carrito es uno: cargar San Jorge y despues El Trebol sin que Tati compre el primero
+deja los dos pedidos mezclados sin forma de separarlos.
+
+Reglas en `piloto-pedido/CLAUDE.md`: una sucursal por vez; mirar el carrito ANTES de cargar
+y parar si tiene algo; escribir la sucursal en observaciones; avisarle que compre antes de
+empezar la otra.
+
+Pepino, ConscienciaV y Almacen tienen cuenta propia por sucursal (verificado leyendo el mail
+de cada una en `/my/account`).
+
+### 18.6. Errores propios cometidos hoy (los tres de la misma familia)
+
+Todos: **grabar con una identidad que el lookup no usa**. Los tres detectados y reparados.
+
+1. **Clave de proveedor mal.** Se grabo con `proveedor: "CONSCIENCIA VEGANA"`, que resuelve a
+   la clave `conscienciavegana`; el sistema usa `conscienciav` (el nombre en config es
+   "CONSCIENCIA V"). 25 equivalencias quedaban invisibles para el escalon 0.
+2. **Nombre truncado.** Se tomaron nombres Buena Vida de una salida de pantalla cortada a 44
+   caracteres. `...MERMELADA CON STEVIA MARACUYA` vs el real que termina en `250G`.
+3. **El peor: busqueda por prefijo.** Para recuperar el nombre exacto se uso `frag[:34]`. Los
+   tres aceites Ebenezer (2LT, 1LT, 500ML) comparten esos 34 caracteres, asi que se grabo el
+   de 1 litro y el de 500cc **encima del de 2 litros**, que era `confirmado_por_usuario`.
+   Se destruyo una equivalencia de Tati. Recuperada de `_backup_2026-09-13/`.
+
+Lecciones L-005, L-006 y L-007 en `piloto-pedido/memoria/lecciones.md`. La mas importante:
+**nunca pisar un record con origen `confirmado_por_usuario` o `manual_tati`**.
+
+### 18.7. Lo que falta, en orden de valor
+
+1. **Cargar el carrito.** Es lo unico que separa "te digo que cargar" de "esta cargado".
+   Diseño ya acordado: la extension como manos, con una lista cerrada de verbos
+   (`buscar`, `agregar_carrito`, `leer_resultado`). La palabra "comprar" no existe en ese
+   vocabulario, asi que no hay que confiar en que no la use.
+2. **Que Tati conteste `PREGUNTAS PARA TATI.txt`** (41 preguntas). Las 13 de criterio valen
+   mas que las 28 de producto: una respuesta evita decenas de preguntas futuras. La C-001
+   (hasta cuantas veces mas grande sirve un envase) es la que mas frena hoy.
+3. **CV Natural**: falta que Tati cargue la credencial en `.env`. 5 pedidos recientes.
+4. **Consciencia Vegana**: 99 pendientes entre las dos sucursales, el mas grande que queda.
+5. **La sucursal en el contrato**: `server.py:235` sigue escribiendo `"sucursal": ""` fijo.
+   El dato esta en la primera fila del Excel (`ORDEN DE COMPRA - BUENA VIDA SAN JORGE`).
+
+### 18.8. Bugs de datos detectados (del generador, no del asistente)
+
+- El pedido de Zucchi trae `ZANNAS BARRA ARANDANOS X UN` y `ZANNAS BARRA ARANDANOS X1` como
+  dos items distintos; parecen el mismo producto.
+- Nombres con tipeos que igual se resolvieron buscando por significado:
+  `SRI PSRIASTA DENTAL EXTRA FRESH` (por "SRI SRI PASTA DENTAL").
+
+---
+
 ## 17. SESION 2026-09-13 (cont.) - Corrida real sobre pedido Pepino + diseño del aprendizaje
 
 Se corrio el diagnostico contra un pedido REAL: `PEDIDOS GENERADOS SAN JORGE/Pedido semanal -
