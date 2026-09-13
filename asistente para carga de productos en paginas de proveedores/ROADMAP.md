@@ -1644,3 +1644,26 @@ Orden de implementacion:
 2. Leer este ROADMAP entero, especialmente seccion 11 (esta).
 3. `git log --oneline -10` para ver ultimos commits.
 4. Si Tati saluda con "seguimos" / "hola" / "donde quedamos" -> aplicar ritual de seccion 1 del CLAUDE.md del asistente.
+
+---
+
+## 20. Auditoria de Fable y arreglos [X DONE 2026-09-13]
+
+Fable reviso todo lo hecho en el dia. Los 5 hallazgos, cerrados:
+
+| # | Hallazgo | Que se hizo |
+|---|---|---|
+| 1 | `package_size_from_title` duplicada en `server.py` y `matcher_store.py`; se arreglo una sola | Vive solo en `matcher_store.py`, `server.py` la importa. Ademas se encontro un segundo bug: "CAJA X 200 G" se leia como 200 unidades (40 kg). Lookahead negativo. 154 productos de catalogo y 69 equivalencias recalculadas |
+| 2 | Comparacion de nombres por los primeros 22/28 caracteres | `mismoNombre()` compara el nombre entero. Acepta prefijo solo si lo que sobra no tiene numeros |
+| 3 | "el carrito ya tiene N productos" era un `console.log` y cargaba igual | Sale con codigo 2. Sigue solo con `--igual-cargar`, a mano |
+| 4 | 71 equivalencias confirmadas sin sku, sin product_id y sin url | 34 rellenadas desde el catalogo. Las otras 37 en `piloto-pedido/sin-identificador.json`, P-008 |
+| 5 | El adaptador de CV Natural clickeaba salteandose `isPurchaseControl` | Todo click pasa por `clickSeguro()`. Revisados los 10 `.click()` del archivo |
+
+Extra: el default de C-013 decia "cargar la caja" y el codigo hace lo contrario. Alineado.
+
+Tests: 70 python + 4 js. Nuevos: `test_tamano_pack.py` (falla si vuelve la copia duplicada),
+`test_carrito_guardas.js` (falla si vuelve la comparacion por prefijo o el freno vuelve a
+ser un aviso).
+
+**Siguiente**: vaciar los 4 carritos cargados, cerrar Chrome, y correr el pedido de prueba
+completo entrando por el `.bat` como lo haria Tati (P-007).
