@@ -58,3 +58,70 @@ Mandalo a revision de Tati.
 
 Un "no se" que Tati mira cuesta 30 segundos. Un match confiado y equivocado se graba como
 verdad y se repite en todos los pedidos siguientes por el escalon 0, sin que nadie lo mire.
+
+---
+
+## L-005 - Nunca copiar el nombre del producto de una salida de pantalla
+
+**Origen:** 2026-09-13. Al grabar equivalencias de Zucchi tome los nombres Buena Vida de una
+tabla que los cortaba a 44 caracteres. Quedaron grabados asi:
+
+```
+grabado : LA TRANQUILINA MERMELADA CON STEVIA MARACUYA
+real    : LA TRANQUILINA MERMELADA CON STEVIA MARACUYA 250G
+```
+
+El lookup del escalon 0 compara el nombre normalizado completo. Con el nombre cortado **la
+equivalencia no matchea nunca**: el trabajo queda grabado y es como si no existiera.
+
+**Regla:** el `producto_buena_vida` se toma SIEMPRE del Excel del pedido o del registro de
+la base, nunca de algo que se imprimio en pantalla con `[:40]` o similar. Antes de grabar en
+lote, verificar que el nombre exista tal cual en el pedido.
+
+**Como se detecta:** despues de grabar, volver a correr el conteo de pendientes. Si un item
+que acabas de resolver sigue apareciendo como pendiente, el nombre no coincide.
+
+Relacionado: el mismo dia paso algo parecido con la clave de proveedor (se grabo
+'CONSCIENCIA VEGANA' -> clave `conscienciavegana` cuando el sistema usa `conscienciav`).
+Los dos errores tienen la misma forma: **grabar con una identidad que el lookup no usa**.
+
+---
+
+## L-006 - Probar el buscador con algo que se sepa que existe
+
+**Origen:** 2026-09-13. Di por roto el buscador de Almacen del Celiaco despues de que
+"mandioca", "carilo tostadas" y "chacabuco pastas" devolvieran cero. Eran productos que
+justamente no estaban. Al buscar "delicel" aparecieron todos.
+
+**Regla:** antes de declarar roto un buscador, probar con un termino que exista con certeza
+(una marca que este en el catalogo aprendido del proveedor). Cero resultados no es lo mismo
+que buscador roto.
+
+---
+
+## L-007 - NUNCA buscar el nombre del producto por prefijo o parecido
+
+**Origen:** 2026-09-13. Peor version de L-005. Para recuperar el nombre exacto del pedido
+use una busqueda por prefijo (`frag[:34]`). Con estos tres items del pedido de Zucchi:
+
+```
+EBENEZER ACEITE DE OLIVA AGROECOLOGICO 2LT     <- ya estaba resuelto por Tati
+EBENEZER ACEITE DE OLIVA AGROECOLOGICO 1LT
+EBENEZER ACEITE DE OLIVA AGROECOLOGICO 500ML
+```
+
+los 34 primeros caracteres son iguales en los tres. El prefijo matcheo siempre el primero,
+asi que grabe el aceite de 1 litro Y el de 500cc encima del de **2 litros**, que era una
+equivalencia `confirmado_por_usuario`. Destrui trabajo de Tati con dos escrituras seguidas.
+
+Se recupero del backup `_backup_2026-09-13/`, que existia justamente por esto.
+
+**Reglas:**
+1. El `producto_buena_vida` se escribe **literal**, copiado del Excel o de la base. Nunca
+   reconstruido por prefijo, `startswith`, `in`, ni similitud.
+2. Antes de grabar en lote, imprimir la lista de pares (bv -> proveedor) y verificar que no
+   haya un `bv` repetido. Si un nombre aparece dos veces, hay un bug.
+3. Antes de pisar un record existente, mirar su `origen`. Si es `confirmado_por_usuario` o
+   `manual_tati`, **no se toca**: eso lo decidio Tati.
+4. Backup de `datos/` antes de cualquier sesion de escritura. Hoy salvo el dia.
+

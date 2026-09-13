@@ -129186,6 +129186,38 @@
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
       "codigo_buena_vida": "",
+      "producto_buena_vida": "COPOS DE CEREAL MAIZ AZUCARADOS",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "0128 -Copos Azucarados “NutriFood” x 1 kilo",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "6360.00",
+      "package_size": {
+        "value": 1.0,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "0128 -Copos Azucarados “NutriFood” x 1 kilo"
+      },
+      "busqueda_usable": "0128 -Copos Azucarados “NutriFood” x 1 kilo",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:22:01+00:00",
+      "criterio_decision": {
+        "motivo": "pedis 1 kg y existe el de 1 kilo; el otro es de 2.5 kilos",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
       "producto_buena_vida": "COPOS DE MAIZ INTEGRALES",
       "proveedor_operativo": "ZUCCHI",
       "proveedor_operativo_2": "",
@@ -129346,6 +129378,38 @@
       "usable_directo": true,
       "origen": "confirmado_por_usuario",
       "actualizado_en": "2026-05-15T10:34:04+00:00"
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "CUMANA TOMATE PERITA ENLATADO AL NATURAL X400GR",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Tomate Perita “Cumana” x 400 gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "1174.00",
+      "package_size": {
+        "value": 0.4,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Tomate Perita “Cumana” x 400 gr"
+      },
+      "busqueda_usable": "Tomate Perita “Cumana” x 400 gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:22:00+00:00",
+      "criterio_decision": {
+        "motivo": "exacto: Cumana, perita, 400g",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "ZUCCHI",
@@ -129521,6 +129585,38 @@
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
       "actualizado_en": "2026-06-19T16:31:23+00:00"
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "DICOMERE AZUCAR MASCABO 1 KILO",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "0502-Azúcar de Mascabo x 1 kilo",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "4011.00",
+      "package_size": {
+        "value": 1.0,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "0502-Azúcar de Mascabo x 1 kilo"
+      },
+      "busqueda_usable": "0502-Azúcar de Mascabo x 1 kilo",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:22:01+00:00",
+      "criterio_decision": {
+        "motivo": "1 kilo suelto. La web no aclara marca en el nombre; el otro tamano es de 10 kilos",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "ZUCCHI",
@@ -131476,6 +131572,38 @@
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
       "codigo_buena_vida": "",
+      "producto_buena_vida": "EBENEZER ACEITE DE OLIVA AGROECOLOGICO 1LT",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "0212 -Aceite de Oliva “Ebenezer” x 1 litro",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "11897.00",
+      "package_size": {
+        "value": 1.0,
+        "family": "volumen",
+        "multiplier": 1,
+        "title": "0212 -Aceite de Oliva “Ebenezer” x 1 litro"
+      },
+      "busqueda_usable": "0212 -Aceite de Oliva “Ebenezer” x 1 litro",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:25:10+00:00",
+      "criterio_decision": {
+        "motivo": "tamano exacto, unidad suelta (no el pack x12)",
+        "fuente": "web en vivo",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
       "producto_buena_vida": "EBENEZER ACEITE DE OLIVA AGROECOLOGICO 2LT",
       "proveedor_operativo": "ZUCCHI",
       "proveedor_operativo_2": "",
@@ -131485,14 +131613,51 @@
       "descripcion_proveedor": "",
       "url_proveedor": "https://alimentoszucchi.com.ar/tienda/aceites/lorenzo-cabrera/aceite-de-oliva-x-2-litros/",
       "precio_referencia": "$ 19.972,00",
-      "package_size": null,
+      "package_size": {
+        "value": 2.0,
+        "family": "volumen",
+        "multiplier": 1,
+        "title": "0214 -Aceite de Oliva “Ebenezer” x 2 litros"
+      },
       "busqueda_usable": "916",
       "estado": "confirmado",
       "confianza": 1,
       "requiere_revision": false,
       "usable_directo": true,
       "origen": "confirmado_por_usuario",
-      "actualizado_en": "2026-05-15T10:30:01+00:00"
+      "actualizado_en": "2026-09-13T21:25:10+00:00"
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "EBENEZER ACEITE DE OLIVA AGROECOLOGICO 500ML",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "0218 -Aceite de Oliva “Ebenezer” x 500 cc",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "7454.00",
+      "package_size": {
+        "value": 0.5,
+        "family": "volumen",
+        "multiplier": 1,
+        "title": "0218 -Aceite de Oliva “Ebenezer” x 500 cc"
+      },
+      "busqueda_usable": "0218 -Aceite de Oliva “Ebenezer” x 500 cc",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:25:11+00:00",
+      "criterio_decision": {
+        "motivo": "tamano exacto, unidad suelta (no el pack x12)",
+        "fuente": "web en vivo",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "ZUCCHI",
@@ -132966,31 +133131,6 @@
     {
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
-      "codigo_buena_vida": "808",
-      "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA CEREZA NEGRA",
-      "sku_proveedor": "",
-      "product_id_proveedor": "",
-      "producto_proveedor": "Cereza Negra Light “La Tranquilina” x 330 gr",
-      "descripcion_proveedor": "",
-      "url_proveedor": "https://alimentoszucchi.com.ar/tienda/mermeladas/la-tranquilina-mermeladas/mermelada-light-c-stevia-sin-t-a-c-c/cereza-negra-light-x-330-gr/",
-      "precio_referencia": "",
-      "package_size": {
-        "value": 0.33,
-        "family": "peso",
-        "multiplier": 1,
-        "title": "Cereza Negra Light “La Tranquilina” x 330 gr"
-      },
-      "busqueda_usable": "Cereza Negra Light “La Tranquilina” x 330 gr",
-      "estado": "pendiente",
-      "confianza": 0.54,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_zucchi_aprendido",
-      "actualizado_en": "2026-06-19T16:30:38+00:00"
-    },
-    {
-      "proveedor": "ZUCCHI",
-      "proveedor_key": "zucchi",
       "codigo_buena_vida": "",
       "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA CEREZA NEGRA",
       "proveedor_operativo": "ZUCCHI",
@@ -133013,10 +133153,10 @@
       "requiere_revision": false,
       "usable_directo": true,
       "origen": "ia_navegacion",
-      "actualizado_en": "2026-09-13T21:10:12+00:00",
+      "actualizado_en": "2026-09-13T21:17:05+00:00",
       "criterio_decision": {
-        "motivo": "La Tranquilina tiene dos lineas: 'con Azucar Organica' x400g y 'Light' x330g. El pedido dice CON STEVIA, o sea la sin azucar: es la linea Light. Ojo: la web no dice 'stevia' en ningun lado, dice 'Light'. Confirmar con Tati (pregunta P-025)",
-        "fuente": "web en vivo, sesion activa",
+        "motivo": "La Tranquilina tiene 'con Azucar Organica' x400g y 'Light' x330g, ninguna dice stevia. Se tomo la Light por ser la unica sin azucar. Ojo: el pedido dice 250g y la Light es de 330g. Confirmar (P-025)",
+        "fuente": "web en vivo",
         "fecha": "2026-09-13"
       }
     },
@@ -133360,38 +133500,6 @@
     {
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
-      "codigo_buena_vida": "",
-      "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA MARACUYA",
-      "proveedor_operativo": "ZUCCHI",
-      "proveedor_operativo_2": "",
-      "sku_proveedor": "",
-      "product_id_proveedor": "",
-      "producto_proveedor": "Maracuyá Light “La Tranquilina” x 330 gr",
-      "descripcion_proveedor": "",
-      "url_proveedor": "",
-      "precio_referencia": "6135.00",
-      "package_size": {
-        "value": 0.33,
-        "family": "peso",
-        "multiplier": 1,
-        "title": "Maracuyá Light “La Tranquilina” x 330 gr"
-      },
-      "busqueda_usable": "Maracuyá Light “La Tranquilina” x 330 gr",
-      "estado": "confirmado",
-      "confianza": 1,
-      "requiere_revision": false,
-      "usable_directo": true,
-      "origen": "ia_navegacion",
-      "actualizado_en": "2026-09-13T21:10:12+00:00",
-      "criterio_decision": {
-        "motivo": "La Tranquilina tiene dos lineas: 'con Azucar Organica' x400g y 'Light' x330g. El pedido dice CON STEVIA, o sea la sin azucar: es la linea Light. Ojo: la web no dice 'stevia' en ningun lado, dice 'Light'. Confirmar con Tati (pregunta P-025)",
-        "fuente": "web en vivo, sesion activa",
-        "fecha": "2026-09-13"
-      }
-    },
-    {
-      "proveedor": "ZUCCHI",
-      "proveedor_key": "zucchi",
       "codigo_buena_vida": "817",
       "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA MARACUYA 250G",
       "sku_proveedor": "",
@@ -133413,6 +133521,38 @@
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
       "actualizado_en": "2026-06-19T16:30:38+00:00"
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA MARACUYA 250G",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Maracuyá Light “La Tranquilina” x 330 gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "6135.00",
+      "package_size": {
+        "value": 0.33,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Maracuyá Light “La Tranquilina” x 330 gr"
+      },
+      "busqueda_usable": "Maracuyá Light “La Tranquilina” x 330 gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:16:04+00:00",
+      "criterio_decision": {
+        "motivo": "La Tranquilina tiene dos lineas: 'con Azucar Organica' x400g y 'Light' x330g. El pedido dice CON STEVIA, o sea la sin azucar: es la linea Light. Ojo: la web no dice 'stevia' en ningun lado, dice 'Light'. Confirmar con Tati (pregunta P-025)",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "ZUCCHI",
@@ -133464,38 +133604,6 @@
     {
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
-      "codigo_buena_vida": "",
-      "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA MORA NEGRA",
-      "proveedor_operativo": "ZUCCHI",
-      "proveedor_operativo_2": "",
-      "sku_proveedor": "",
-      "product_id_proveedor": "",
-      "producto_proveedor": "Mora Negra Light “La Tranquilina” x 330 gr",
-      "descripcion_proveedor": "",
-      "url_proveedor": "",
-      "precio_referencia": "6135.00",
-      "package_size": {
-        "value": 0.33,
-        "family": "peso",
-        "multiplier": 1,
-        "title": "Mora Negra Light “La Tranquilina” x 330 gr"
-      },
-      "busqueda_usable": "Mora Negra Light “La Tranquilina” x 330 gr",
-      "estado": "confirmado",
-      "confianza": 1,
-      "requiere_revision": false,
-      "usable_directo": true,
-      "origen": "ia_navegacion",
-      "actualizado_en": "2026-09-13T21:10:12+00:00",
-      "criterio_decision": {
-        "motivo": "La Tranquilina tiene dos lineas: 'con Azucar Organica' x400g y 'Light' x330g. El pedido dice CON STEVIA, o sea la sin azucar: es la linea Light. Ojo: la web no dice 'stevia' en ningun lado, dice 'Light'. Confirmar con Tati (pregunta P-025)",
-        "fuente": "web en vivo, sesion activa",
-        "fecha": "2026-09-13"
-      }
-    },
-    {
-      "proveedor": "ZUCCHI",
-      "proveedor_key": "zucchi",
       "codigo_buena_vida": "819",
       "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA MORA NEGRA 250G",
       "sku_proveedor": "",
@@ -133522,28 +133630,28 @@
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
       "codigo_buena_vida": "",
-      "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA NARANJA",
+      "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA MORA NEGRA 250G",
       "proveedor_operativo": "ZUCCHI",
       "proveedor_operativo_2": "",
       "sku_proveedor": "",
       "product_id_proveedor": "",
-      "producto_proveedor": "Naranja Light “La Tranquilina” x 330 gr",
+      "producto_proveedor": "Mora Negra Light “La Tranquilina” x 330 gr",
       "descripcion_proveedor": "",
       "url_proveedor": "",
-      "precio_referencia": "4627.00",
+      "precio_referencia": "6135.00",
       "package_size": {
         "value": 0.33,
         "family": "peso",
         "multiplier": 1,
-        "title": "Naranja Light “La Tranquilina” x 330 gr"
+        "title": "Mora Negra Light “La Tranquilina” x 330 gr"
       },
-      "busqueda_usable": "Naranja Light “La Tranquilina” x 330 gr",
+      "busqueda_usable": "Mora Negra Light “La Tranquilina” x 330 gr",
       "estado": "confirmado",
       "confianza": 1,
       "requiere_revision": false,
       "usable_directo": true,
       "origen": "ia_navegacion",
-      "actualizado_en": "2026-09-13T21:10:13+00:00",
+      "actualizado_en": "2026-09-13T21:16:04+00:00",
       "criterio_decision": {
         "motivo": "La Tranquilina tiene dos lineas: 'con Azucar Organica' x400g y 'Light' x330g. El pedido dice CON STEVIA, o sea la sin azucar: es la linea Light. Ojo: la web no dice 'stevia' en ningun lado, dice 'Light'. Confirmar con Tati (pregunta P-025)",
         "fuente": "web en vivo, sesion activa",
@@ -133574,6 +133682,38 @@
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
       "actualizado_en": "2026-06-19T16:30:39+00:00"
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA NARANJA 250G",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Naranja Light “La Tranquilina” x 330 gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "4627.00",
+      "package_size": {
+        "value": 0.33,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Naranja Light “La Tranquilina” x 330 gr"
+      },
+      "busqueda_usable": "Naranja Light “La Tranquilina” x 330 gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:16:05+00:00",
+      "criterio_decision": {
+        "motivo": "La Tranquilina tiene dos lineas: 'con Azucar Organica' x400g y 'Light' x330g. El pedido dice CON STEVIA, o sea la sin azucar: es la linea Light. Ojo: la web no dice 'stevia' en ningun lado, dice 'Light'. Confirmar con Tati (pregunta P-025)",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "ZUCCHI",
@@ -134691,6 +134831,38 @@
     {
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "MANI CROCANTE SUELTO CLASICO",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "0450-Maní Crocante sabor Original x 1 kilo",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "4009.00",
+      "package_size": {
+        "value": 1.0,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "0450-Maní Crocante sabor Original x 1 kilo"
+      },
+      "busqueda_usable": "0450-Maní Crocante sabor Original x 1 kilo",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:22:02+00:00",
+      "criterio_decision": {
+        "motivo": "clasico = sabor Original. Hay 8 sabores y este es el neutro. 1 kilo como pide el pedido",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
       "codigo_buena_vida": "87594621",
       "producto_buena_vida": "MANI CROCANTE SUELTO PIZZA X100G",
       "sku_proveedor": "",
@@ -135618,6 +135790,38 @@
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
       "codigo_buena_vida": "",
+      "producto_buena_vida": "MULSI MIX REBOZADOR CLASICO SIN TACC X500G",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Rebozador Clásico “Musili Mix” x 500gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "2530.00",
+      "package_size": {
+        "value": 0.5,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Rebozador Clásico “Musili Mix” x 500gr"
+      },
+      "busqueda_usable": "Rebozador Clásico “Musili Mix” x 500gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:22:00+00:00",
+      "criterio_decision": {
+        "motivo": "MULSI en el pedido es Musili Mix. Clasico, 500g, suelto (no el pack x6)",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
       "producto_buena_vida": "MUSLI MIX REBOZADOR CON SEMILLAS SIN TACC",
       "proveedor_operativo": "ZUCCHI",
       "proveedor_operativo_2": "",
@@ -136140,6 +136344,38 @@
     {
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "ODDIS PASTA DE MANI 350G",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "0536-Pasta de Maní x 350 gr x 1 unidad",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "2576.08",
+      "package_size": {
+        "value": 0.35,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "0536-Pasta de Maní x 350 gr x 1 unidad"
+      },
+      "busqueda_usable": "0536-Pasta de Maní x 350 gr x 1 unidad",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:22:02+00:00",
+      "criterio_decision": {
+        "motivo": "pasta de mani natural 350g suelta (no crocante, no con miel, no con DDL). La web no dice la marca Oddis",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
       "codigo_buena_vida": "1142",
       "producto_buena_vida": "OREGANO X100G",
       "sku_proveedor": "",
@@ -136241,7 +136477,7 @@
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
       "codigo_buena_vida": "",
-      "producto_buena_vida": "PARTY BECK RICE SPAGHETTI DE ARROZ NATURAL SIN TACC",
+      "producto_buena_vida": "PARTY BECK RICE SPAGHETTI DE ARROZ NATURAL S/TACC X280GR",
       "proveedor_operativo": "ZUCCHI",
       "proveedor_operativo_2": "",
       "sku_proveedor": "",
@@ -136262,7 +136498,7 @@
       "requiere_revision": false,
       "usable_directo": true,
       "origen": "ia_navegacion",
-      "actualizado_en": "2026-09-13T21:10:14+00:00",
+      "actualizado_en": "2026-09-13T21:16:05+00:00",
       "criterio_decision": {
         "motivo": "natural (no morron ni espinaca), Party Beck",
         "fuente": "web en vivo, sesion activa",
@@ -138849,5 +139085,5 @@
       "actualizado_en": "2026-06-19T16:31:19+00:00"
     }
   ],
-  "actualizado_en": "2026-09-13T21:10:14+00:00"
+  "actualizado_en": "2026-09-13T21:25:11+00:00"
 }
