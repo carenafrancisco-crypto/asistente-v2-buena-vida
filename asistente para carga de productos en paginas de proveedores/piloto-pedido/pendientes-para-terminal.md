@@ -9,6 +9,36 @@ Formato por entrada: que paso, que intente, que hace falta.
 
 ## Abierto
 
+### P-007 - El acceso directo del escritorio es una maqueta, no probarlo con Tati todavia
+
+**Estado real de `HACER PEDIDO.bat` / acceso directo "REVISAR PEDIDO":**
+
+Las tres partes andan por separado (prende el backend, abre el Chrome de la sucursal, abre
+claude en la carpeta), pero **nunca se ejecuto de punta a punta**. La carpeta `bitacora/`
+esta vacia: cero corridas reales.
+
+**Lo que le falta:**
+1. **No verifica que las sesiones de proveedor esten vivas.** Abre Chrome y listo. Si la
+   sesion vencio, Tati se entera cuando algo falla. Deberia correr `login-proveedor.js
+   --verificar` y avisar en pantalla antes de entregar el control.
+2. **El texto en pantalla quedo viejo**: dice "todavia NO carga el carrito", y ya carga en
+   Almacen, Pepino, Consciencia Vegana y Bensor.
+3. No se verifico que `claude` arranque bien desde ahi, ni que lleguen las variables
+   BV_SUCURSAL / BV_PUERTO_CHROME, ni que al abrir se lea la constitucion.
+4. No escribe bitacora, aunque el ciclo de la CONSTITUCION dice que cada corrida deja registro.
+
+**Por que importa:** es la puerta de entrada de alguien que no es programadora. Si falla,
+Tati no tiene como diagnosticarlo.
+
+**Como se prueba bien:** la proxima corrida completa de los 4 pedidos hay que hacerla
+**entrando por el .bat**, como lo haria ella, en vez de correr los scripts a mano. Ahi se ve
+si sirve, y queda la primera bitacora.
+
+**Hasta entonces: no dárselo a Tati.**
+
+---
+
+
 ### P-006 - El lector de carrito de WooCommerce no ve el contenido
 
 **Que pasa:** `carrito-woo.js` carga bien (36 productos en Bensor, verificado abriendo
