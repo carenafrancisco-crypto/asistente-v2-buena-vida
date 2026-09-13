@@ -2,7 +2,6 @@
   "_que_es": "Como se entra a cada proveedor y si la cuenta es propia por sucursal o compartida. Lo lee login-proveedor.js y lo tiene que leer el piloto antes de cargar un carrito.",
   "_cuenta_compartida": "true = Tati usa UNA sola cuenta para las dos sucursales. Ahi el carrito es uno solo: NO se pueden armar los dos pedidos a la vez, se mezclan. Hay que hacer uno, que Tati lo compre, y recien despues el otro. Y hay que aclarar la sucursal en el campo de observaciones del carrito.",
   "actualizado_en": "2026-09-13",
-
   "proveedores": {
     "pepino": {
       "nombre": "PEPINO",
@@ -56,23 +55,25 @@
     },
     "zucchi": {
       "nombre": "ZUCCHI",
-      "tipo_login": "desconocido",
+      "tipo_login": "woocommerce",
       "url_login": "https://alimentoszucchi.com.ar/mi-cuenta/",
       "url_verificar": "https://alimentoszucchi.com.ar/mi-cuenta/",
       "url_tienda": "https://alimentoszucchi.com.ar/tienda/",
       "cuenta_compartida": true,
       "env_prefijo": "ZUCCHI",
-      "nota": "WooCommerce. Falta verificar los nombres de los campos del formulario."
+      "nota": "WooCommerce: campos username/password. La pagina de cuenta tiene tambien el form de registro (email+password): hay que tomar el que tiene username.",
+      "señal_logueado": "Cerrar sesi"
     },
     "bensor_distribuidora": {
       "nombre": "BENSOR DISTRIBUIDORA",
-      "tipo_login": "desconocido",
+      "tipo_login": "woocommerce",
       "url_login": "https://bensordistribuidora.com.ar/mi-cuenta/",
       "url_verificar": "https://bensordistribuidora.com.ar/mi-cuenta/",
       "url_tienda": "https://bensordistribuidora.com.ar/",
       "cuenta_compartida": true,
       "env_prefijo": "BENSOR",
-      "nota": "WooCommerce. Falta verificar los nombres de los campos del formulario."
+      "nota": "WooCommerce: campos username/password. La pagina de cuenta tiene tambien el form de registro (email+password): hay que tomar el que tiene username.",
+      "señal_logueado": "Cerrar sesi"
     },
     "cv_natural": {
       "nombre": "CV NATURAL",

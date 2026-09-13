@@ -46463,6 +46463,38 @@
       "actualizado_en": "2026-06-19T16:35:01+00:00"
     },
     {
+      "proveedor": "BENSOR DISTRIBUIDORA",
+      "proveedor_key": "bensordistribuidora",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "COCOON LECHE DE ALMENDRAS SIN AZUCAR X1LT",
+      "proveedor_operativo": "BENSOR DISTRIBUIDORA",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Leche Cocoon de Almendra sin Azucar x 1 lt.",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "3630.00",
+      "package_size": {
+        "value": 1.0,
+        "family": "volumen",
+        "multiplier": 1,
+        "title": "Leche Cocoon de Almendra sin Azucar x 1 lt."
+      },
+      "busqueda_usable": "Leche Cocoon de Almendra sin Azucar x 1 lt.",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:08:20+00:00",
+      "criterio_decision": {
+        "motivo": "existe la version SIN AZUCAR, que es la que pide el pedido. La heuristica proponia la Original",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
       "proveedor": "BENSOR",
       "proveedor_key": "bensordistribuidora",
       "codigo_buena_vida": "",
@@ -46687,6 +46719,38 @@
       "actualizado_en": "2026-06-19T16:35:02+00:00"
     },
     {
+      "proveedor": "BENSOR DISTRIBUIDORA",
+      "proveedor_key": "bensordistribuidora",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "DONINAS GALLETAS CHIPS DE CHOCO 200G",
+      "proveedor_operativo": "BENSOR DISTRIBUIDORA",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Galletitas Doninas Chips de Chocolate x 200 grs.",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "1890.00",
+      "package_size": {
+        "value": 0.2,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Galletitas Doninas Chips de Chocolate x 200 grs."
+      },
+      "busqueda_usable": "Galletitas Doninas Chips de Chocolate x 200 grs.",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:08:21+00:00",
+      "criterio_decision": {
+        "motivo": "exacto: chips de chocolate, 200g. La heuristica proponia las de 5 semillas",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
       "proveedor": "BENSOR",
       "proveedor_key": "bensordistribuidora",
       "codigo_buena_vida": "",
@@ -46757,6 +46821,38 @@
       "usable_directo": false,
       "origen": "catalogo_bensordistribuidora_aprendido",
       "actualizado_en": "2026-06-19T16:35:02+00:00"
+    },
+    {
+      "proveedor": "BENSOR DISTRIBUIDORA",
+      "proveedor_key": "bensordistribuidora",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "DONINAS GALLETAS DE CHOCO Y MANI 200G SIN TACC",
+      "proveedor_operativo": "BENSOR DISTRIBUIDORA",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Galletitas Doninas Chocolate y Mani x 200 grs.",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "1890.00",
+      "package_size": {
+        "value": 0.2,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Galletitas Doninas Chocolate y Mani x 200 grs."
+      },
+      "busqueda_usable": "Galletitas Doninas Chocolate y Mani x 200 grs.",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:08:21+00:00",
+      "criterio_decision": {
+        "motivo": "exacto: chocolate y mani, 200g",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "BENSOR",
@@ -46924,6 +47020,38 @@
       "usable_directo": false,
       "origen": "catalogo_bensordistribuidora_aprendido",
       "actualizado_en": "2026-06-19T16:35:02+00:00"
+    },
+    {
+      "proveedor": "BENSOR DISTRIBUIDORA",
+      "proveedor_key": "bensordistribuidora",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "DONINAS GALLETAS NARANJA SIN AZUCAR 150G",
+      "proveedor_operativo": "BENSOR DISTRIBUIDORA",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Galletitas Doninas Sin Azucar Naranja x 150 grs.",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "1952.00",
+      "package_size": {
+        "value": 0.15,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Galletitas Doninas Sin Azucar Naranja x 150 grs."
+      },
+      "busqueda_usable": "Galletitas Doninas Sin Azucar Naranja x 150 grs.",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:08:22+00:00",
+      "criterio_decision": {
+        "motivo": "exacto: sin azucar, naranja, 150g. Stock 223 al momento de mirar",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "BENSOR",
@@ -129397,6 +129525,38 @@
     {
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "DICOMERE AZUCAR ORGANICO 1KG",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "0666 Azúcar Orgánica (sin tacc) “Dicomere” x 1 kg",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "4740.00",
+      "package_size": {
+        "value": 1.0,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "0666 Azúcar Orgánica (sin tacc) “Dicomere” x 1 kg"
+      },
+      "busqueda_usable": "0666 Azúcar Orgánica (sin tacc) “Dicomere” x 1 kg",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:10:13+00:00",
+      "criterio_decision": {
+        "motivo": "exacto: azucar organica Dicomere 1kg. El otro candidato era el pack x6",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
       "codigo_buena_vida": "5120",
       "producto_buena_vida": "DICOMERE FECULA DE MANDIOCA SIN TACC X450GR",
       "sku_proveedor": "",
@@ -132831,6 +132991,38 @@
     {
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA CEREZA NEGRA",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Cereza Negra Light “La Tranquilina” x 330 gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "5345.00",
+      "package_size": {
+        "value": 0.33,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Cereza Negra Light “La Tranquilina” x 330 gr"
+      },
+      "busqueda_usable": "Cereza Negra Light “La Tranquilina” x 330 gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:10:12+00:00",
+      "criterio_decision": {
+        "motivo": "La Tranquilina tiene dos lineas: 'con Azucar Organica' x400g y 'Light' x330g. El pedido dice CON STEVIA, o sea la sin azucar: es la linea Light. Ojo: la web no dice 'stevia' en ningun lado, dice 'Light'. Confirmar con Tati (pregunta P-025)",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
       "codigo_buena_vida": "809",
       "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA CIRUELA 250G",
       "sku_proveedor": "",
@@ -133168,6 +133360,38 @@
     {
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA MARACUYA",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Maracuyá Light “La Tranquilina” x 330 gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "6135.00",
+      "package_size": {
+        "value": 0.33,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Maracuyá Light “La Tranquilina” x 330 gr"
+      },
+      "busqueda_usable": "Maracuyá Light “La Tranquilina” x 330 gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:10:12+00:00",
+      "criterio_decision": {
+        "motivo": "La Tranquilina tiene dos lineas: 'con Azucar Organica' x400g y 'Light' x330g. El pedido dice CON STEVIA, o sea la sin azucar: es la linea Light. Ojo: la web no dice 'stevia' en ningun lado, dice 'Light'. Confirmar con Tati (pregunta P-025)",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
       "codigo_buena_vida": "817",
       "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA MARACUYA 250G",
       "sku_proveedor": "",
@@ -133240,6 +133464,38 @@
     {
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA MORA NEGRA",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Mora Negra Light “La Tranquilina” x 330 gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "6135.00",
+      "package_size": {
+        "value": 0.33,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Mora Negra Light “La Tranquilina” x 330 gr"
+      },
+      "busqueda_usable": "Mora Negra Light “La Tranquilina” x 330 gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:10:12+00:00",
+      "criterio_decision": {
+        "motivo": "La Tranquilina tiene dos lineas: 'con Azucar Organica' x400g y 'Light' x330g. El pedido dice CON STEVIA, o sea la sin azucar: es la linea Light. Ojo: la web no dice 'stevia' en ningun lado, dice 'Light'. Confirmar con Tati (pregunta P-025)",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
       "codigo_buena_vida": "819",
       "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA MORA NEGRA 250G",
       "sku_proveedor": "",
@@ -133261,6 +133517,38 @@
       "usable_directo": false,
       "origen": "catalogo_zucchi_aprendido",
       "actualizado_en": "2026-06-19T16:30:39+00:00"
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "LA TRANQUILINA MERMELADA CON STEVIA NARANJA",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "Naranja Light “La Tranquilina” x 330 gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "4627.00",
+      "package_size": {
+        "value": 0.33,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Naranja Light “La Tranquilina” x 330 gr"
+      },
+      "busqueda_usable": "Naranja Light “La Tranquilina” x 330 gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:10:13+00:00",
+      "criterio_decision": {
+        "motivo": "La Tranquilina tiene dos lineas: 'con Azucar Organica' x400g y 'Light' x330g. El pedido dice CON STEVIA, o sea la sin azucar: es la linea Light. Ojo: la web no dice 'stevia' en ningun lado, dice 'Light'. Confirmar con Tati (pregunta P-025)",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
     },
     {
       "proveedor": "ZUCCHI",
@@ -135952,6 +136240,38 @@
     {
       "proveedor": "ZUCCHI",
       "proveedor_key": "zucchi",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "PARTY BECK RICE SPAGHETTI DE ARROZ NATURAL SIN TACC",
+      "proveedor_operativo": "ZUCCHI",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "",
+      "producto_proveedor": "0656 Spaguetti de Arroz Fino “PArty Beck” NATURAL X 280 gr",
+      "descripcion_proveedor": "",
+      "url_proveedor": "",
+      "precio_referencia": "3091.00",
+      "package_size": {
+        "value": 0.28,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "0656 Spaguetti de Arroz Fino “PArty Beck” NATURAL X 280 gr"
+      },
+      "busqueda_usable": "0656 Spaguetti de Arroz Fino “PArty Beck” NATURAL X 280 gr",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "ia_navegacion",
+      "actualizado_en": "2026-09-13T21:10:14+00:00",
+      "criterio_decision": {
+        "motivo": "natural (no morron ni espinaca), Party Beck",
+        "fuente": "web en vivo, sesion activa",
+        "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "ZUCCHI",
+      "proveedor_key": "zucchi",
       "codigo_buena_vida": "1184",
       "producto_buena_vida": "PASAS DE UVA GRANDES JUMBO X100G",
       "sku_proveedor": "",
@@ -138529,5 +138849,5 @@
       "actualizado_en": "2026-06-19T16:31:19+00:00"
     }
   ],
-  "actualizado_en": "2026-09-13T20:50:11+00:00"
+  "actualizado_en": "2026-09-13T21:10:14+00:00"
 }

@@ -701,4 +701,64 @@ RESPUESTA:
 
 ---
 
+## ZUCCHI
+
+### [ ] PENDIENTE - P-025 - LA TRANQUILINA: "con stevia" es la linea "Light"?
+
+Vos pedis 6 mermeladas "LA TRANQUILINA MERMELADA CON STEVIA <sabor>".
+
+En la web de Zucchi, La Tranquilina tiene **dos lineas** y ninguna dice "stevia":
+
+```
+Mermelada con Azucar Organica <sabor> x 400 gr     $5.097   <- con azucar
+<sabor> Light x 330 gr                             $4.627 a $6.135   <- sin azucar
+```
+
+Asumi que "con stevia" = la linea **Light** (es la unica sin azucar) y cargue asi:
+```
+CEREZA NEGRA -> Cereza Negra Light x 330 gr   $5.345
+MARACUYA     -> Maracuya Light x 330 gr       $6.135
+MORA NEGRA   -> Mora Negra Light x 330 gr     $6.135
+NARANJA      -> Naranja Light x 330 gr        $4.627
+```
+
+Pregunta: esta bien? Si la Light no es la de stevia, decime y lo corrijo (quedaron marcadas
+como `ia_navegacion`, se revierten en un comando).
+
+**Y dos que no pude:**
+```
+ARANDANO   -> no hay Arandano Light, solo "con Azucar Organica"
+FRUTILLA   -> no hay Frutilla Light, solo "con Azucar Organica"
+```
+Esas dos las llevas con azucar? O no las llevas de Zucchi?
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-026 - ZUCCHI: marcas y productos que no encontre
+
+Busque por marca en la web de Zucchi y no aparece nada:
+```
+ANDEAN VALLEY  (3 productos: pasta 95% quinoa fussili, y 2 mas)
+ZANNAS         (3 productos: barra coco y cacao, y 2 mas)
+ODDIS          (1: pasta de mani 350g, pedis 11 unidades)
+```
+
+Y estos existen en la marca pero no ese producto:
+```
+DICOMERE HARINA GARBANZO 450G   -> Dicomere tiene harina de arroz, de almendra, de trigo
+                                    integral y fecula de maiz. Garbanzo no.
+DICOMERE FECULA DE PAPA X500G   -> solo hay Fecula de MAIZ x 450gr
+```
+
+Pregunta: esas marcas las comprás en otro proveedor? Y la harina de garbanzo y la fecula de
+papa, quien te las vende?
+
+RESPUESTA:
+
+
+---
+
 _Ultima actualizacion: 2026-09-13_

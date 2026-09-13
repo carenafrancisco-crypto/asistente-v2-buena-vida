@@ -59,6 +59,21 @@ function exprOdoo(user, pass) {
     return JSON.stringify({ok:true});})()`;
 }
 
+// WooCommerce: campos username/password. Ojo, la pagina de cuenta puede tener tambien el
+// formulario de REGISTRO (email+password): hay que agarrar el que tiene username.
+function exprWoo(user, pass) {
+  return `(function(){var set=${SETTER};
+    var u=document.querySelector("form input[name=username]");
+    if(!u) return JSON.stringify({ok:false,motivo:"no encontre el formulario de acceso"});
+    var f=u.form||u.closest("form");
+    var p=f&&f.querySelector("input[name=password]");
+    if(!p) return JSON.stringify({ok:false,motivo:"no encontre el campo de contrasena"});
+    set(u,${esc(user)}); set(p,${esc(pass)});
+    var b=f.querySelector("button[name=login], button[type=submit], input[type=submit]");
+    if(b) b.click(); else f.submit();
+    return JSON.stringify({ok:true});})()`;
+}
+
 function exprModalCuit(cuit, modal, campo, botonTexto) {
   return `(function(){var set=${SETTER};
     var m=document.querySelector(${esc(modal)});
@@ -123,6 +138,7 @@ async function loguear(pid, suc, env, soloVerificar) {
 
     let expr;
     if (cfg.tipo_login === "odoo") expr = exprOdoo(u, p);
+    else if (cfg.tipo_login === "woocommerce") expr = exprWoo(u, p);
     else if (cfg.tipo_login === "modal_cuit") expr = exprModalCuit(u, cfg.modal, cfg.campo, cfg.boton_texto);
     else { console.log(`  ${et}tipo de login todavia sin mapear (${cfg.tipo_login})`); return; }
 
