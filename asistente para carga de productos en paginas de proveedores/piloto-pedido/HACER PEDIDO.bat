@@ -76,13 +76,15 @@ echo   ===============================================
 echo      BUENA VIDA - PEDIDO PARA %NOMBRE%
 echo   ===============================================
 echo.
-echo   Ya esta todo listo. Escribile al asistente lo que
-echo   necesitas, como si le hablaras a una persona.
+echo   OJO: todavia NO carga el carrito solo. Eso falta.
+echo   Hoy lee el pedido, busca los productos en la web del
+echo   proveedor, decide cual es cada uno y te dice que cargar.
+echo   El click de agregar al carrito lo tenes que dar vos.
 echo.
-echo   Por ejemplo:
+echo   Escribile como si le hablaras a una persona. Por ejemplo:
 echo.
-echo      quiero hacer el pedido de pepino
-echo      carga el pedido de consciencia vegana
+echo      revisa el pedido de pepino
+echo      que productos no encontraste
 echo      mostrame que quedo pendiente
 echo.
 echo   Cuando termines, cerra esta ventana.
