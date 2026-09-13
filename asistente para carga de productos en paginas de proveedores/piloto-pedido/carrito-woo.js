@@ -1,0 +1,178 @@
+// Lee y carga el carrito de una tienda WooCommerce (Zucchi, Bensor) por la Store API.
+//
+//   node carrito-woo.js <puerto> <urlBase> ver
+//   node carrito-woo.js <puerto> <urlBase> buscar <terminos.json>
+//   node carrito-woo.js <puerto> <urlBase> cargar <items.json> [--confirmar]
+//
+// items.json: [{ "id": 11982, "cant": 2, "nombre": "Alfajor Doninas ..." }, ...]
+//
+// SEGURIDAD
+// - Usa solo /wp-json/wc/store/v1/cart (leer), /cart/add-item (agregar) y /products (buscar).
+//   La Store API tiene endpoints de checkout, pero aca NO se nombran en ningun lado.
+// - Sin --confirmar no escribe: muestra que haria y sale.
+// - Avisa si el carrito ya tiene productos (Zucchi y Bensor comparten cuenta entre sucursales).
+// - Verifica comparando EL PRODUCTO que quedo, no solo que suba el total. El 2026-09-13 se
+//   cargaron 28 productos equivocados en Odoo por chequear solo la cantidad (leccion L-008).
+
+const http = require("http");
+const fs = require("fs");
+
+const PORT = Number(process.argv[2]);
+const BASE = process.argv[3];
+const ACCION = process.argv[4] || "ver";
+const ARCHIVO = process.argv[5];
+const CONFIRMAR = process.argv.includes("--confirmar");
+
+const get = (p) => new Promise((res, rej) => {
+  http.get(`http://127.0.0.1:${PORT}${p}`, (r) => {
+    let d = ""; r.on("data", (c) => (d += c));
+    r.on("end", () => { try { res(JSON.parse(d)); } catch (e) { res(d); } });
+  }).on("error", rej);
+});
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function cmd(ws, id, method, params) {
+  return new Promise((res) => {
+    const h = (m) => { const r = JSON.parse(m.data); if (r.id === id) { ws.removeEventListener("message", h); res(r); } };
+    ws.addEventListener("message", h);
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+}
+
+// La Store API devuelve SU propia sesion de carrito, que no siempre es la misma que ve el
+// usuario en /carrito/. El 2026-09-13 reporto 0 productos mientras la pagina mostraba 36.
+// Por eso el nonce se saca de la API (que es donde hace falta) pero el CONTENIDO se lee de
+// la pagina del carrito, que es lo que realmente va a comprar Tati.
+const VER = `(async function(){
+  try {
+    var nonce = '';
+    try {
+      var ra = await fetch('/wp-json/wc/store/v1/cart', { credentials:'include', cache:'no-store' });
+      nonce = ra.headers.get('Nonce') || ra.headers.get('X-WC-Store-API-Nonce') || '';
+    } catch(e){}
+    var r = await fetch('/carrito/', { credentials:'include', cache:'no-store' });
+    var t = await r.text();
+    var doc = new DOMParser().parseFromString(t, 'text/html');
+    var items = [];
+    // Cada tema de WooCommerce arma la tabla distinto. Lo estable es el input de cantidad:
+    // se busca cada uno y se toma el nombre de la fila que lo contiene.
+    doc.querySelectorAll('input.qty, input[name^="cart["]').forEach(function(qi){
+      var row = qi.closest('tr') || qi.closest('li') || qi.parentElement;
+      if (!row) return;
+      var a = row.querySelector('a[href*="/producto/"], a[href*="/product/"], .product-name a, td a');
+      var nombre = String((a && a.textContent) || '').split(/\s+/).join(' ').trim();
+      if (!nombre) {
+        var celdas = row.querySelectorAll('td');
+        for (var k = 0; k < celdas.length && !nombre; k++) {
+          var txt = String(celdas[k].textContent || '').split(/\s+/).join(' ').trim();
+          if (txt.length > 6 && txt.indexOf('$') < 0) nombre = txt;
+        }
+      }
+      if (!nombre) return;
+      items.push({ id:'', nombre: nombre.slice(0,60), cant: Number(qi.value) || null });
+    });
+    return JSON.stringify({ ok:true, nonce: nonce, items: items, total: null });
+  } catch(e){ return JSON.stringify({ ok:false, motivo:String(e) }); }
+})()`;
+
+function buscar(term) {
+  return `(async function(){
+    try {
+      var r = await fetch('/wp-json/wc/store/v1/products?per_page=20&search=' + encodeURIComponent(${JSON.stringify(term)}), { credentials:'include' });
+      var j = await r.json();
+      return JSON.stringify({ ok:true, productos: (j||[]).map(function(p){
+        return { id:p.id, nombre:String(p.name).slice(0,66),
+                 precio:(p.prices && p.prices.price) || '', stock:p.stock_quantity,
+                 comprable:p.is_purchasable && p.is_in_stock }; }) });
+    } catch(e){ return JSON.stringify({ ok:false, motivo:String(e) }); }
+  })()`;
+}
+
+function agregar(pid, cant, nonce) {
+  return `(async function(){
+    try {
+      var r = await fetch('/wp-json/wc/store/v1/cart/add-item', {
+        method:'POST', credentials:'include',
+        headers:{ 'Content-Type':'application/json', 'Nonce': ${JSON.stringify(nonce)} },
+        body: JSON.stringify({ id: ${Number(pid)}, quantity: ${Number(cant)} })
+      });
+      var j = await r.json();
+      if (!r.ok) return JSON.stringify({ ok:false, motivo: String(j.message || r.status).slice(0,130) });
+      var mio = (j.items||[]).filter(function(i){ return i.id === ${Number(pid)}; })[0];
+      return JSON.stringify({ ok:true, nombre_linea: mio ? String(mio.name) : '', cant: mio ? mio.quantity : 0 });
+    } catch(e){ return JSON.stringify({ ok:false, motivo:String(e) }); }
+  })()`;
+}
+
+async function ev(pws, id, expr) {
+  const r = await cmd(pws, id, "Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true });
+  const v = r.result && r.result.result && r.result.result.value;
+  return v ? JSON.parse(v) : { ok: false, motivo: "sin respuesta" };
+}
+const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+(async () => {
+  const v = await get("/json/version");
+  const bws = new WebSocket(v.webSocketDebuggerUrl);
+  await new Promise((r) => (bws.onopen = r));
+  const t = await cmd(bws, 1, "Target.createTarget", { url: BASE });
+  const tid = t.result.targetId;
+  await sleep(10000);
+  const tabs = await get("/json");
+  const pws = new WebSocket(tabs.find((x) => x.id === tid).webSocketDebuggerUrl);
+  await new Promise((r) => (pws.onopen = r));
+  let id = 10;
+
+  const antes = await ev(pws, id++, VER);
+  if (!antes.ok) { console.log(`\n  No pude leer el carrito: ${antes.motivo}`); process.exit(1); }
+  console.log(`\n=== CARRITO ACTUAL (${antes.items.length} productos) ===`);
+  antes.items.forEach((i) => console.log(`   ${String(i.id).padEnd(7)} x${String(i.cant).padEnd(4)} ${i.nombre}`));
+  if (!antes.items.length) console.log("   (vacio)");
+
+  if (ACCION === "ver") process.exit(0);
+
+  if (ACCION === "buscar") {
+    const terms = JSON.parse(fs.readFileSync(ARCHIVO, "utf8"));
+    const salida = {};
+    for (const term of terms) {
+      const r = await ev(pws, id++, buscar(term));
+      salida[term] = r.productos || [];
+      console.log(`\n=== ${term}  (${salida[term].length})`);
+      salida[term].slice(0, 10).forEach((p) =>
+        console.log(`   ${String(p.id).padEnd(7)} ${p.nombre.slice(0, 52).padEnd(54)} ${p.comprable ? "" : "NO DISPONIBLE"}`));
+      await sleep(500);
+    }
+    fs.writeFileSync("woo_api_busq.json", JSON.stringify(salida, null, 1), "utf8");
+    process.exit(0);
+  }
+
+  const items = JSON.parse(fs.readFileSync(ARCHIVO, "utf8"));
+  console.log(`\n=== A CARGAR (${items.length}) ===`);
+  items.forEach((i) => console.log(`   ${String(i.id).padEnd(7)} x${String(i.cant).padEnd(4)} ${String(i.nombre || "").slice(0, 54)}`));
+  if (antes.items.length) console.log(`\n  ATENCION: el carrito ya tiene ${antes.items.length} productos. Zucchi y Bensor comparten cuenta entre sucursales.`);
+  if (!CONFIRMAR) { console.log("\n  MODO ESPEJO: no se cargo nada. Para cargar de verdad, --confirmar\n"); process.exit(0); }
+
+  console.log("\n=== CARGANDO ===");
+  let ok = 0, fallo = 0;
+  for (const it of items) {
+    const est = await ev(pws, id++, VER);
+    const r = await ev(pws, id++, agregar(it.id, it.cant, est.nonce || ""));
+    await sleep(700);
+    if (!r.ok) { fallo++; console.log(`   FALLO  ${String(it.id).padEnd(7)} ${r.motivo}  ${String(it.nombre||"").slice(0,32)}`); continue; }
+    const mismo = norm(r.nombre_linea).slice(0, 22) === norm(it.nombre).slice(0, 22);
+    if (mismo) { ok++; console.log(`   OK     ${String(it.id).padEnd(7)} quedo x${r.cant}  ${String(it.nombre||"").slice(0,46)}`); }
+    else {
+      fallo++;
+      console.log(`   MAL    ${String(it.id).padEnd(7)} entro OTRO producto!`);
+      console.log(`                  esperaba: ${String(it.nombre||"").slice(0,50)}`);
+      console.log(`                  entro   : ${String(r.nombre_linea||"?").slice(0,50)}`);
+    }
+  }
+  const fin = await ev(pws, id++, VER);
+  console.log(`\n  cargados ${ok} | fallaron ${fallo} | el carrito quedo con ${fin.items.length} productos`);
+  console.log("  La compra la confirma Tati.\n");
+
+  pws.close();
+  await cmd(bws, 999, "Target.closeTarget", { targetId: tid });
+  bws.close();
+  process.exit(0);
+})();

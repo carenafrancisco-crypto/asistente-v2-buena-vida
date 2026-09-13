@@ -9,6 +9,66 @@ Formato por entrada: que paso, que intente, que hace falta.
 
 ## Abierto
 
+### P-006 - El lector de carrito de WooCommerce no ve el contenido
+
+**Que pasa:** `carrito-woo.js` carga bien (36 productos en Bensor, verificado abriendo
+`/carrito/` en el navegador) pero al releer reporta 0.
+
+- La Store API (`/wp-json/wc/store/v1/cart`) devuelve SU propia sesion de carrito, distinta de
+  la que ve el usuario: reporto 0 items mientras la pagina mostraba 36. Igual sirve para el
+  Nonce, que es lo unico que se le pide ahora.
+- Leer `/carrito/` con `fetch` tampoco funciona: devuelve algo distinto de lo que se ve al
+  NAVEGAR a esa pagina. Se probaron dos lectores (por clase de fila y por input de cantidad)
+  y los dos dan 0.
+
+**Que hace falta:** leer el carrito **navegando** a `/carrito/` con `Page.navigate` en vez de
+`fetch`, como hace `vercart.js` en Temp, que si lo ve.
+
+**Impacto:** la CARGA funciona y se verifica item por item con la respuesta de `add-item`
+(que si devuelve el nombre del producto que entro). Lo que falta es el resumen final y el
+aviso de "el carrito ya tiene cosas", que es importante para Zucchi y Bensor porque comparten
+cuenta entre sucursales.
+
+---
+
+
+### P-005 - DECISION PENDIENTE: la extension y los scripts del piloto hacen lo mismo
+
+**Lo pregunto Tati el 2026-09-13:** "mientras vas haciendo esto, estas solucionando los
+errores que tenia la extension con cada proveedor?"
+
+**Respuesta honesta: no.** El piloto es un camino paralelo, no un arreglo de la extension.
+
+```
+la extension      clickea botones en la pagina
+el piloto         le habla a la API HTTP de cada proveedor
+```
+
+Lo unico que se toco DENTRO de la extension hoy fue el guard anti-compra (isPurchaseControl).
+Todos sus otros problemas siguen igual.
+
+Detalle que juega a favor de la extension: al clickear el boton real usa el product_id que le
+da el propio formulario, asi que **no tiene el bug del ID de Odoo** que si sufrio el piloto.
+
+**El riesgo:** terminar con dos sistemas que hacen lo mismo, que es el "choclo" contra el que
+advierte el ROADMAP en la seccion 1.4.
+
+**Opciones:**
+a) Los scripts reemplazan a la extension para cargar; ella queda para lo visual.
+b) Lo aprendido se lleva a la extension y los scripts se tiran.
+c) Conviven: la extension cuando carga Tati a mano, los scripts cuando carga el asistente.
+
+**Recomendacion: (c), con una condicion.** Que la logica de DECIDIR (que producto, cuanta
+cantidad, que se bloquea por sobre-compra) viva en un solo lado, el backend, y que tanto la
+extension como los scripts sean solo brazos que ejecutan lo que el backend decidio. Hoy esa
+logica se esta empezando a duplicar: el calculo de unidades y el filtro de cajas viven en los
+scripts del piloto, no en `server.py`.
+
+**Bloquea:** nada hoy, pero cuanto mas crezca el piloto mas caro es corregirlo.
+
+---
+
+
 ### P-004 - Resolver el product.product de Odoo para poder cargar el carrito
 
 **Que pasa:** `carrito-odoo.js` carga productos equivocados porque manda el ID de la URL
