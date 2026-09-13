@@ -603,6 +603,222 @@ Documento se actualiza cada sesion. Cada fase completada marcar `[X DONE YYYY-MM
 
 ---
 
+## 16. SESION 2026-09-13 - ARQUITECTURA ACORDADA: Piloto IA + escalera de autonomia
+
+Sesion de diagnostico medido + decision de arquitectura. Tati pidio "que el sistema pase de
+agarrado de los pelos a algo pro" y definio que quiere que la IA maneje el pedido de punta a punta.
+
+### 16.1. Diagnostico MEDIDO (no especulacion - todo corrido contra datos reales)
+
+Metodo: se corrio `catalog_candidates` contra las 1229 equivalencias con `estado=confirmado`
+(ground truth) y se midio si el producto correcto aparece y en que posicion.
+
+```
+proveedor                 n    top1    top5  0 cands  fuera top5
+almacen_del_celiaco     511    84%     95%       0%          4%
+conscienciav            358    81%     89%       5%          6%
+cv_natural              127    69%     83%       2%         15%
+pepino                   89    26%     66%      15%         19%
+bensor_distribuidora     85    66%     89%       5%          6%
+zucchi                   41    59%     85%       7%          7%
+qtv                      18     0%      0%     100%          0%
+TOTAL                  1229    74%     88%       5%          7%
+```
+
+CAVEAT: el benchmark es circular. Esos 1229 se confirmaron en parte PORQUE el scorer los
+rankeo bien. 74%/88% son cotas optimistas, no medidas limpias.
+
+**Hallazgo 1 - Falla de ranking, no de retrieval.** Caso limpio medido:
+- BV `DELICEL PREMEZCLA PARA PAN 500G`
+- top-1 local: `PREMEZCLA PARA PAN INTEGRAL X 500g DELICEL` score **0.870**
+- verdad (Tati a mano): `POLVO PAN X 500 G DELICEL MIX` score 0.360
+- El correcto ESTABA entre los candidatos. El scorer puso primero el equivocado con confianza
+  alta. "integral" vs "no integral" cambia el producto y el overlap de tokens no lo ve.
+
+**Hallazgo 2 - El retrieval NO es el cuello de botella del backlog.** De las 3996 equivalencias
+`pendiente`, solo 59 (1%) devuelven cero candidatos. Los candidatos estan; lo que falla es la
+decision.
+
+**Hallazgo 3 - Podredumbre de catalogo (el mas grave).** 133 de 1229 equivalencias confirmadas
+(11%) apuntan a un producto que ya NO existe en el catalogo aprendido:
+
+```
+qtv                    18/18  (100%)   catalogo 233 prods, 2026-04-24, CERO productos "Alkimyk"
+cv_natural             28/127  (22%)   pese a 18 equivalencias confirmadas a Alkimyk con URL valida
+conscienciav           59/358  (16%)
+almacen_del_celiaco    23/511   (5%)
+```
+
+Un scrape parcial piso un catalogo bueno y no aviso. Ademas los catalogos Odoo tienen mojibake
+sin reparar, que rompe el matcheo de cualquier producto con tilde.
+
+**Hallazgo 4 - El filtro de variante existe y apunta al lado equivocado.**
+`server.py:824 critical_variant_match` + `server.py:831 same_variant_family` solo se usan en
+`audit_cart_locally` (lineas 2181, 2197, 2199), que corre DESPUES del match buscando alternativas
+mas baratas. Nunca se llaman desde `catalog_candidates` ni `suggest_with_ai`.
+Ademas es unidireccional: valida que al candidato no le FALTE un token critico, no que le SOBRE.
+
+**Hallazgo 5 - Arreglar el hallazgo 4 con reglas NO funciona. Medido, no supuesto.**
+Se implemento el gate simetrico (descartar candidato que agrega variante no pedida) y se midio:
+
+```
+acierta el 1ro HOY                : 909 / 1168  (77.8%)
+acierta el 1ro CON GATE SIMETRICO : 842 / 1168  (72.1%)
+rescatados 9 | rotos 76 | balance -67
+```
+
+Como penalizacion suave (6 niveles entre 0.05 y 0.50) lo mejor fue +2 casos. Ruido.
+Tokens que rompen casos que hoy andan: vegano(7), azucar(6), gluten(6), chocolate(4), integral(4).
+
+CONCLUSION CENTRAL DE LA SESION:
+
+> El proveedor escribe "sin gluten" / "vegano" / "sin azucar" donde Buena Vida no lo escribe, y
+> ahi el token de mas NO cambia el producto. Pero "integral" SI lo cambia. Ninguna regla de texto
+> puede distinguir esos dos casos - se probo y no mejora. Requiere entender que es el producto.
+> Ahi es donde la IA paga, y ahi es donde el modelo gratis (`deepseek-chat` /
+> `openai/gpt-oss-120b:free` en `ai_settings()` server.py:1004) esta costando plata real.
+
+### 16.2. Arquitectura acordada: escalera de autonomia
+
+Cada item del pedido baja por escalones y para en el primero que lo resuelve. Un solo pipeline,
+cuatro deciders. No son cuatro sistemas.
+
+| # | Escalon | Quien decide | Costo | Estado |
+|---|---|---|---|---|
+| 0 | Equivalencia ya confirmada | lookup directo | gratis | EXISTE (`load_equivalence_lookup`) |
+| 1 | Heuristica local | `candidate_score` | gratis | EXISTE (77.8% top-1) |
+| 2 | IA elige entre candidatos del catalogo guardado | modelo | centavos | EXISTE (`suggest_with_ai`, hoy modelo gratis) |
+| 3 | IA navega la web del proveedor en vivo | modelo agentico | dolares | **FALTA - es lo que se construye** |
+
+**CONTRATO UNICO (no negociable).** Los cuatro escalones devuelven la misma forma:
+
+```
+{ item_bv, producto_proveedor_elegido, cantidad, confianza, motivo, quien_decidio, evidencia }
+```
+
+`quien_decidio` in {lookup, heuristica, ia_catalogo, ia_navegacion}.
+Si cada escalon inventa su formato, en 3 meses hay 3 sistemas y ninguno anda.
+
+**MODOS = techo de la escalera, elegido POR PROVEEDOR** (no global):
+- `heuristico` -> techo escalon 1. Cero gasto. Lo no resuelto va a revision manual.
+- `ia_asiste` -> techo escalon 2. Centavos. Es lo de hoy pero con modelo pago.
+- `ia_conduce` -> techo escalon 3. La IA navega lo que los escalones de abajo no pudieron.
+
+Justificacion de que sea por proveedor: en Almacen (84% top-1) pagar IA para todo es tirar plata.
+En Pepino (26%) y QTV (0%) la heuristica no sirve y la IA se paga sola.
+
+Nota clave de costo: aun en `ia_conduce`, la mayoria de los items NO llega al escalon 3. Los ya
+confirmados salen gratis por el escalon 0. Esto es la destilacion de la seccion 1.2 funcionando:
+cada cosa que la IA resuelve y Tati confirma, la proxima vez sale gratis.
+
+### 16.3. El piloto IA (escalon 3) - spec de Tati
+
+Ciclo que pidio Tati:
+
+1. La IA agarra el pedido.
+2. Entra a la pagina del proveedor.
+3. Pone en marcha la extension (la extension resuelve lo que sabe: escalones 0-2).
+4. Lo que la extension NO resuelve, lo busca la IA misma navegando en vivo.
+5. Si lo encuentra con certeza, confirma la equivalencia en la app.
+6. Cuando termina, mira el carrito y verifica que este todo bien.
+7. Si encuentra errores, busca soluciones.
+8. Anota todo lo que falla en un archivo, para trabajarlo despues en terminal con Claude Code.
+9. Puede leer la consola del navegador y los errores.
+10. **NO puede apretar comprar. Ese click es de Tati, siempre.** (refuerza seccion 1.5)
+
+Plomeria que YA EXISTE para el bucle (6 de 8 piezas):
+
+```
+1. IA lee el pedido                     EXISTE  contrato pedido_para_carga.v1
+2. IA dice "busca premezcla delicel"    FALTA   <- el bucle
+3. extension escribe en el buscador     EXISTE  adapter.buscarProducto()
+4. extension lee lo que salio           EXISTE  scrapeOdooProductsFromDoc / fetchDoc
+5. extension se lo manda a la IA        EXISTE  background.js -> apiFetch -> server.py
+6. IA decide cual y cuantos             MEDIAS  suggest_with_ai (modelo gratis)
+7. extension pone cantidad y agrega     EXISTE  prepararCantidad / agregarAlCarrito
+8. volver a 2 con el siguiente          FALTA   <- el bucle
+```
+
+La restriccion de cookies (seccion 1.5) se respeta: la extension sigue siendo las manos, la IA
+pasa a ser la cabeza. Hoy la cabeza es un `for` de Python.
+
+**Como "ve" la IA - decision tecnica con impacto de costo:**
+
+| | Como ve | Costo estimado por pedido | Precision |
+|---|---|---|---|
+| Texto de la pagina (ELEGIDO) | recibe productos con nombre, precio, SKU | ~1-3 USD | alta, lee el dato exacto |
+| Capturas de pantalla | recibe imagen y la interpreta | ~15-40 USD | menor, puede leer mal un precio |
+
+Se va por texto. Capturas solo cuando se traba, o para el chequeo final del carrito.
+Los numeros son a ojo; el piloto los mide de verdad.
+
+### 16.4. Riesgo abierto: escritura autonoma de equivalencias (punto 5 de la spec)
+
+`equivalencias_proveedores.json` es el activo real acumulado (5747 records, 1229 confirmados).
+Que la IA escriba ahi sola necesita guardas, porque el hallazgo 1 prueba que la confianza alta
+y el acierto no son lo mismo (0.870 de confianza en el producto equivocado).
+
+Guardas acordadas:
+- La confianza auto-confirmable NO es la que el modelo se auto-reporta. Es evidencia objetiva:
+  SKU exacto, o ficha del producto realmente cargada con nombre + pack + precio coincidentes.
+- Todo lo que escriba la IA va con `origen: "ia_navegacion"`, distinguible de `manual_tati` y de
+  `confirmado_por_usuario`. Revertible en un comando.
+- Todo pasa por `append_equivalence_journal` (ya existe). Nada se escribe sin quedar en el journal.
+- Sin evidencia objetiva -> no escribe, va a la tabla de revision de Tati.
+
+### 16.5. Bugs encontrados hoy, pendientes de arreglo
+
+- [ ] **`assign_manual_equivalence` graba estado invalido.** `server.py` escribe
+      `estado="equivalencia_confirmada"` pero `upsert_equivalence_record` (matcher_store.py:824)
+      solo reconoce `"confirmado"`. Efecto en los 2 records manuales de Tati (codigo 439 -> SKU
+      11515, codigo 480 -> SKU 11450): quedan `requiere_revision=true`, `usable_directo=false`,
+      y matcher_store.py:657 y :1164 NO los protegen -> el proximo batch los pisa.
+      Fix: 1 linea. `upsert_equivalence_record` entonces fuerza confianza=1,
+      requiere_revision=False, usable_directo=True, y preserva `origen="manual_tati"`.
+      Migrar ademas los 2 records existentes.
+- [ ] **Sin guarda de magnitud en el merge de catalogo.** `catalog_store.py:40
+      merge_catalog_with_freshness` no compara tamanos. Un scrape que traiga 20 productos para un
+      catalogo de 500 marca 480 como `probable_fuera_de_catalogo` de una sola pasada. Es el
+      mecanismo que genero el fosil de QTV, ahora en forma de flags en vez de borrado.
+      Fix: si el incoming cae mas de 30-40% respecto al actual, NO aplicar el merge, loguear
+      alerta y dejar el catalogo viejo intacto. Respeta "esto tiene que andar organicamente".
+- [ ] **Mojibake sin reparar en catalogos Odoo.** Rompe matcheo de productos con tilde.
+- [ ] **133 equivalencias huerfanas** apuntando a productos fuera del catalogo. Recuperacion:
+      re-scrape completo de qtv + conscienciav + cv_natural (97% del problema), despues re-link
+      por sku/product_id exacto; lo que no matchee exacto va a revision de Tati, nunca se
+      reasigna solo.
+
+### 16.6. Que NO tocar
+
+- `extension_chrome_buena_vida/web-unified-content.js` y los adaptadores DOM. Funcionan, tienen
+  fixes recientes, y son el unico brazo ejecutor posible dado el constraint de cookies. El piloto
+  IA los USA, no los reemplaza.
+- El click final de compra. Decision de negocio, ya tomada (seccion 1.5 + spec 16.3 punto 10).
+- `equivalencias_proveedores.json` como lookup directo. Es el activo. Se protege (16.4) y se
+  explota mejor (few-shot para el escalon 2/3), no se rearquitecta.
+- `candidate_score` como primera pasada. El hallazgo 2 dice que el retrieval no es el problema.
+  Reemplazarlo por embeddings como motor principal es riesgo sin beneficio medido.
+- Borrado o reconstruccion masiva de catalogos/equivalencias sin pasar por Tati.
+
+### 16.7. Estado al cierre de la sesion
+
+- `6f3334e` - commiteado todo el trabajo sin commitear de las sesiones 22-24 junio (678 lineas de
+  codigo, extension 0.1.23 -> 0.1.32). Estaba en produccion desde junio sin estar en git.
+- Backup completo de `datos/` en `_backup_2026-09-13/` (80MB, 51 archivos).
+- `.gitignore`: ignorar rotaciones `.archived_*.jsonl` y `.backup_*` de datos/.
+- 8 tests pasan. `node --check` OK en los 2 JS.
+
+### 16.8. Pendiente de Tati para arrancar el piloto
+
+| Que | Por que hace falta |
+|---|---|
+| Con que modelo y con que cuenta | Hay keys de DeepSeek y OpenRouter en `.env`. Por OpenRouter se llega a Claude y GPT pagos. El modelo es la decision de mayor impacto medido de toda la sesion. |
+| OK para gastar en las corridas de prueba | El piloto necesita corridas reales para medir acierto, tiempo y costo. |
+| Con que proveedor arranca el piloto | Sugerencia: Pepino (26% top-1) o QTV (0%), donde la heuristica no sirve y la IA mas aporta. Almacen sirve para comparar contra ground truth pero ahi la IA aporta menos. |
+| Donde va el selector de modo | Panel de la extension (donde Tati arma el pedido) o dashboard del asistente. |
+
+---
+
 ## 15. SESION 2026-06-21 PARTE 2 - Auditoria Codex + Almacen del Celiaco + ciclo vida catalogo + threshold IA
 
 Sesion larga. Arranque: auditar cagadas que dejo Codex en el repo. Cierre: producto sigue saliendo "sin match" cuando deberia salir "baja". Tati pidio dejar todo anotado para retomar manana.
