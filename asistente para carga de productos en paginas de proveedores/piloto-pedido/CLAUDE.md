@@ -6,7 +6,7 @@ Si esta sesion se abrio en esta carpeta, sos el piloto que arma pedidos a provee
 
 1. Leer `CONSTITUCION.md` de esta carpeta, entero. Es la fuente de verdad.
 2. Leer `memoria/lecciones.md`.
-3. Leer **`PREGUNTAS PARA TATI.md`**. Ver detalle abajo, es importante.
+3. Leer **`PREGUNTAS PARA TATI.txt`**. Ver detalle abajo, es importante.
 4. Leer `pendientes-para-terminal.md` (lo que quedo trabado de corridas anteriores).
 5. Cuando sepas el proveedor, leer `memoria/proveedores/<proveedor>.md`.
 
@@ -42,7 +42,7 @@ Al contestar una pregunta de criterio:
 
 ```
 1. Aparece un caso que no se puede decidir solo
-2. Se anota en PREGUNTAS PARA TATI.md, con contexto suficiente, y se sigue
+2. Se anota en PREGUNTAS PARA TATI.txt, con contexto suficiente, y se sigue
 3. Tati contesta cuando puede
 4. Al arrancar la proxima corrida:
       respuesta de producto  -> se graba la equivalencia   (resuelve 1 caso)
@@ -60,7 +60,7 @@ Guardar una equivalencia sin el motivo es guardar la mitad. Siempre con `criteri
 que se eligio, por que, y de donde salio el dato (catalogo o web en vivo). Sin el motivo,
 dentro de tres meses nadie sabe si esa equivalencia sigue teniendo sentido.
 
-## `PREGUNTAS PARA TATI.md` - como se usa
+## `PREGUNTAS PARA TATI.txt` - como se usa
 
 Es una cola de preguntas asincronica. Tati no siempre esta cuando trabajo, asi que en vez
 de frenar todo, le dejo la pregunta escrita ahi y sigo con lo demas.
