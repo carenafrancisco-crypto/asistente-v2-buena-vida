@@ -586,4 +586,119 @@ RESPUESTA:
 
 ---
 
+## ALMACEN DEL CELIACO
+
+### [ ] PENDIENTE - P-020 - CARILO: cual de las tostadas de arroz
+
+Pedis: **CARILO TOSTADAS DE ARROZ MOLINOS DEL BOSQUE DULCES**
+
+El nombre tiene dos marcas mezcladas (Carilo y Molinos del Bosque) y eso me confunde.
+
+Carilo en Almacen tiene 5 variedades, todas de 150g:
+```
+04001  Galleta Balance De Arroz Verde x 150g     $1.776
+04007  Galletas Arroz Integral x 150g            $1.776
+04116  Galletas Arroz Dulce Roja x 150g          $1.776   <- la unica "dulce"
+04203  Galletas De Arroz Clasica x 150g          $1.776
+04309  Galletas Arroz Sin Sal x 150g             $1.776
+```
+Y aparte hay: `04006 Tostadas De Arroz Integral x 150 Gr Molinos Ala` ($1.859) - marca
+Molinos **Ala**, no del Bosque.
+
+Pregunta: es la **Carilo Dulce Roja** (04116)? O es otra cosa?
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-021 - CHACABUCO: blend o premezcla para pastas
+
+Pedis: **CHACABUCO BLEND PARA PASTAS CON H DE LEGUMBRES 400G**
+
+Hay dos candidatos y cada uno acierta la mitad:
+```
+11430  Blend Harinas Legumbres-Semillas x400g     $2.561   <- es BLEND y es 400g, pero no dice "para pastas"
+11554  Premez.P/Pastas C/Har Legumb x350g         $2.190   <- es PARA PASTAS con harina de legumbres, pero es 350g y dice "premezcla"
+```
+
+Pregunta: cual llevas?
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-022 - Premezclas de bizcochuelo: no hay ni Delicel ni Kapac
+
+Pedis tres y ninguna existe con esa marca en Almacen:
+```
+DELICEL PREMEZCLA BIZCOCHUELO CHOCOLATE
+DELICEL PREMEZCLA BIZCOCHUELO VAINILLA 500G
+KAPAC POLVO BIZCOCHUELO VAINILLA X 500G
+```
+
+Bizcochuelo en Almacen hay solo de estas marcas:
+```
+11514  Premezcla P/Bizcochuelo Chocolate x450g Natuzen      $2.768
+11587  Premezcla P/Bizcochuelo Vainilla x450g Natuzen       $2.768
+11758  Pre.P/Bizcochuelo-Muffins Vainilla x500g Nutrizio    $2.644
+```
+
+Kapac si tiene "Premezcla x 500g" (11420, $2.438) pero es premezcla comun, no de bizcochuelo.
+Delicel no tiene bizcochuelo de ningun tipo.
+
+Pregunta: te sirven las de Natuzen o Nutrizio? O el bizcochuelo Delicel y Kapac los traes
+de otro proveedor?
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-023 - MATARAZZO penne: el de legumbres no existe
+
+Pedis: **MATARAZZO SIN TACC PENNE RIGATE MIX DE LEGUMBRES 500G** (3 unidades)
+
+Busque "matarazzo legumbres" y no hay nada. Lo que si hay:
+```
+20191  Matarazzo Penne Rigate x 500 Gr        $2.892   <- marca, forma y tamano coinciden, pero no dice legumbres
+20198  Fideos De Arveja Penne Rigate x250g Sam Mills   $6.487   <- es de legumbres pero otra marca y 250g
+```
+
+En el catalogo viejo figuraba "TIRABUZON MIX DE LEGUMBRES X 500G MATARAZZO", o sea que
+Matarazzo tuvo linea de legumbres pero en tirabuzon, no en penne.
+
+Pregunta: te sirve el Matarazzo penne rigate comun (20191)?
+
+RESPUESTA:
+
+
+---
+
+### [ ] PENDIENTE - P-024 - JULICROC: mandioca y batatitas son de otra marca
+
+Pedis:
+```
+JULICROC SNACK DE MANDIOCA FRITA 90G
+JULICROC BATATITAS FRITAS X80GR
+```
+
+Julicroc en Almacen vende **solo galletitas Doninas** (mix semillas, frutos secos, frutos del
+bosque, chips choco, coco y DDL, choco y mani) y el Mixcroc.
+
+Los snacks que pedis existen pero con marca **"Nuestros Sabores"**:
+```
+05602  Chips De Mandioca x 85 Gr Nuestros Sabores    $1.239   (pedis 90g)
+05005  Batatitas x 80 Gr "1" Nuestros Sabores        $1.239   (pedis 80g, coincide)
+```
+
+Pregunta: son los mismos productos y vos les decis Julicroc por costumbre? O el de Julicroc
+es otro y lo comprás en otro lado?
+
+RESPUESTA:
+
+
+---
+
 _Ultima actualizacion: 2026-09-13_

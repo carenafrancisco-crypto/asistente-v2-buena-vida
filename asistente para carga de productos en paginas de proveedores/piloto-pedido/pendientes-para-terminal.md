@@ -10,35 +10,36 @@ Formato por entrada: que paso, que intente, que hace falta.
 ## Abierto
 
 
-### P-002 - El buscador de Almacen del Celiaco no se puede usar como en los otros
+### P-002 - [RESUELTO 2026-09-13] El buscador de Almacen del Celiaco
 
-**Que pasa:** en Pepino y Consciencia Vegana (ambos Odoo) se busca con una URL
-(`/shop?search=termino`) y los productos son enlaces normales que se leen del HTML.
-Almacen del Celiaco no: el buscador es un formulario POST con campo `textBuscador` y accion
-vacia, y la grilla de productos no tiene enlaces con `cod=` en el HTML. Los enlaces son
-`javascript:void(0)` y los productos se arman por JavaScript.
+**Era:** las busquedas en Almacen devolvian cero productos.
 
-**Que intente:**
-- `/index.php?bus=<termino>` y `/index.php?buscar=<termino>`: la pagina carga bien y con la
-  sesion mayorista activa, pero no aparece ningun producto ni ningun enlace con `cod=`.
-- Llenar el input `textBuscador` y hacer `form.submit()`: la pagina no navega.
+**Causa real:** no era el sitio, era mi extractor. La URL `/index.php?bus=<termino>` funciona
+perfecto (es la misma que usa el adaptador de la extension, `createAlmacenDelCeliacoAdapter`).
+Lo que pasa es que **los productos de Almacen no tienen enlaces**: los 557 `<a>` de la grilla
+tienen href vacio y el codigo del producto viene en el TEXTO de la pagina, no en el HTML:
 
-**Lo que SI funciona:** el login por CUIT (`#usuarioMayorista`, campo `cuit`). Verificado:
-la pagina dice "MAYORISTA: CARENA FRANCISCO" y muestra el saldo de la cuenta.
+```
+AGREGAR
+COD: 02078
+Cookies Sabor Naranja X 200g Delicel
+$2,450
+Sin Impuestos Nacionales:
+$2,024.79
+```
 
-**Que hace falta:** entender como Almacen lista y busca productos. Dos caminos:
-1. Mirar el HAR que ya existe en la raiz del modulo (`tienda.almacendelceliaco.com.ar.har`,
-   13MB, de mayo) para ver que request hace el buscador de verdad.
-2. Mirar como lo resuelve la extension, que SI carga productos de Almacen hoy
-   (`web-unified-content.js`, adaptador `php_custom_almacen_del_celiaco`).
+Buscar `a[href*="cod="]` daba cero siempre. Hay que parsear el bloque de texto.
 
-La extension ya sabe hacerlo. Lo mas rapido es leer como lo hace ella en vez de reinventarlo.
+**Resuelto en** `piloto-pedido/buscar-almacen.js`. Verificado con busquedas reales
+(mandioca, julicroc, carilo, chacabuco, kapac): devuelve codigo, nombre, precio y precio sin
+impuestos nacionales, que es el que paga Buena Vida.
 
-**Bloquea:** trabajar los 627 pendientes de Almacen contra la web. Mientras tanto solo se
-puede usar el catalogo aprendido de junio, que es el mas fresco que hay pero igual tiene
-3 meses.
+**Leccion:** antes de dar por roto un sitio, probar con un termino que se SEPA que existe.
+Yo probe con productos que justamente no estaban y confundi "no hay resultados" con
+"el buscador no anda".
 
 ---
+
 
 
 ### P-001 - El endpoint de equivalencias no verifica la evidencia, confia en quien llama

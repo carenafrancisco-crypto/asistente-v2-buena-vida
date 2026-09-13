@@ -7947,11 +7947,11 @@
       "requiere_revision": false,
       "usable_directo": true,
       "origen": "ia_navegacion",
-      "actualizado_en": "2026-09-13T20:33:20+00:00",
+      "actualizado_en": "2026-09-13T20:50:11+00:00",
       "criterio_decision": {
-        "motivo": "galleta de arroz clasica suelta; el otro candidato era la caja de 9 unidades",
-        "fuente": "catalogo aprendido (junio, el mas fresco); NO verificado en la web",
-        "fecha": "2026-09-13"
+        "motivo": "suelta, no la caja de 9; del catalogo de junio",
+        "fecha": "2026-09-13",
+        "fuente": "catalogo aprendido de junio"
       }
     },
     {
@@ -15833,29 +15833,29 @@
       "producto_buena_vida": "JULICROC MIXCROC 45G",
       "proveedor_operativo": "ALMACEN DEL CELIACO",
       "proveedor_operativo_2": "",
-      "sku_proveedor": "",
-      "product_id_proveedor": "",
-      "producto_proveedor": "MIXCROC X 45 G JULICROC",
+      "sku_proveedor": "05000",
+      "product_id_proveedor": "05000",
+      "producto_proveedor": "Mixcroc X 45 G Julicroc",
       "descripcion_proveedor": "",
-      "url_proveedor": "",
-      "precio_referencia": "",
+      "url_proveedor": "/index.php?cod=05000",
+      "precio_referencia": "619.83",
       "package_size": {
         "value": 0.045,
         "family": "peso",
         "multiplier": 1,
-        "title": "MIXCROC X 45 G JULICROC"
+        "title": "Mixcroc X 45 G Julicroc"
       },
-      "busqueda_usable": "MIXCROC X 45 G JULICROC",
+      "busqueda_usable": "05000",
       "estado": "confirmado",
       "confianza": 1,
       "requiere_revision": false,
       "usable_directo": true,
       "origen": "ia_navegacion",
-      "actualizado_en": "2026-09-13T20:33:19+00:00",
+      "actualizado_en": "2026-09-13T20:50:10+00:00",
       "criterio_decision": {
-        "motivo": "45g exacto; el otro candidato con el mismo puntaje era el de 180g",
-        "fuente": "catalogo aprendido (junio, el mas fresco); NO verificado en la web",
-        "fecha": "2026-09-13"
+        "motivo": "45g exacto, marca Julicroc. Verificado en la web con codigo y precio mayorista",
+        "fecha": "2026-09-13",
+        "fuente": "web en vivo, sesion mayorista"
       }
     },
     {
@@ -26698,11 +26698,11 @@
       "requiere_revision": false,
       "usable_directo": true,
       "origen": "ia_navegacion",
-      "actualizado_en": "2026-09-13T20:33:20+00:00",
+      "actualizado_en": "2026-09-13T20:50:11+00:00",
       "criterio_decision": {
-        "motivo": "rosquitas, 150g exacto. El otro candidato era una caja de crackers",
-        "fuente": "catalogo aprendido (junio, el mas fresco); NO verificado en la web",
-        "fecha": "2026-09-13"
+        "motivo": "rosquitas 150g; del catalogo de junio, no verificado en la web",
+        "fecha": "2026-09-13",
+        "fuente": "catalogo aprendido de junio"
       }
     },
     {
@@ -138529,5 +138529,5 @@
       "actualizado_en": "2026-06-19T16:31:19+00:00"
     }
   ],
-  "actualizado_en": "2026-09-13T20:33:20+00:00"
+  "actualizado_en": "2026-09-13T20:50:11+00:00"
 }
