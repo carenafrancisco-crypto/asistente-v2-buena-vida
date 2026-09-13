@@ -1,0 +1,113 @@
+// Resuelve el ID que necesita el carrito de Odoo (product.product) a partir del ID que
+// aparece en la URL del producto (product.template). NO son el mismo numero: a veces
+// coinciden por casualidad y a veces no, y mandar el de la URL carga OTRO producto.
+//
+//   node resolver-id-odoo.js <puerto> <urlBase> <items.json> <salida.json>
+//
+// Abre la ficha de cada producto y lee input[name="product_id"], que es lo que manda el
+// formulario de agregar al carrito. Ademas devuelve el nombre real de la ficha, para poder
+// comparar contra el nombre guardado en la equivalencia y detectar equivalencias podridas.
+//
+// NO toca el carrito. Solo lee fichas.
+
+const http = require("http");
+const fs = require("fs");
+
+const PORT = Number(process.argv[2]);
+const BASE = process.argv[3];
+const ENTRADA = process.argv[4];
+const SALIDA = process.argv[5] || "resueltos.json";
+
+const get = (p) => new Promise((res, rej) => {
+  http.get(`http://127.0.0.1:${PORT}${p}`, (r) => {
+    let d = ""; r.on("data", (c) => (d += c));
+    r.on("end", () => { try { res(JSON.parse(d)); } catch (e) { res(d); } });
+  }).on("error", rej);
+});
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function cmd(ws, id, method, params) {
+  return new Promise((res) => {
+    const h = (m) => { const r = JSON.parse(m.data); if (r.id === id) { ws.removeEventListener("message", h); res(r); } };
+    ws.addEventListener("message", h);
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+}
+
+function ficha(tid) {
+  return `(async function(){
+    try {
+      var r = await fetch('/shop/' + ${Number(tid)}, { credentials:'include', redirect:'follow' });
+      var t = await r.text();
+      if (t.indexOf('403') >= 0 && t.length < 4000) return JSON.stringify({ prohibido: true });
+      var doc = new DOMParser().parseFromString(t, 'text/html');
+      var pid = doc.querySelector('input[name="product_id"]');
+      var tpl = doc.querySelector('input[name="product_template_id"]');
+      var h1 = doc.querySelector('h1');
+      var variantes = doc.querySelectorAll('input[name^="ptal-"], select[name^="ptal-"]').length;
+      return JSON.stringify({
+        product_id: pid ? pid.value : null,
+        template_id: tpl ? tpl.value : null,
+        nombre: h1 ? h1.textContent.replace(/[\\r\\n\\t]+/g,' ').trim().slice(0,70) : null,
+        tiene_variantes: variantes > 0,
+        url: r.url
+      });
+    } catch(e){ return JSON.stringify({ error: String(e) }); }
+  })()`;
+}
+
+const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+(async () => {
+  const items = JSON.parse(fs.readFileSync(ENTRADA, "utf8"));
+  const v = await get("/json/version");
+  const bws = new WebSocket(v.webSocketDebuggerUrl);
+  await new Promise((r) => (bws.onopen = r));
+  const t = await cmd(bws, 1, "Target.createTarget", { url: `${BASE}/shop` });
+  const tid = t.result.targetId;
+  await sleep(9000);
+  const tabs = await get("/json");
+  const pws = new WebSocket(tabs.find((x) => x.id === tid).webSocketDebuggerUrl);
+  await new Promise((r) => (pws.onopen = r));
+
+  const listos = [], problemas = [];
+  let id = 10, distintos = 0;
+  for (const it of items) {
+    const r = await cmd(pws, id++, "Runtime.evaluate", { expression: ficha(it.product_id), returnByValue: true, awaitPromise: true });
+    const val = r.result && r.result.result && r.result.result.value;
+    const o = val ? JSON.parse(val) : { error: "sin respuesta" };
+    await sleep(350);
+
+    if (o.prohibido) { problemas.push({ ...it, motivo: "la ficha da 403: el producto no esta disponible para esta cuenta" }); continue; }
+    if (!o.product_id) { problemas.push({ ...it, motivo: "no encontre el product_id en la ficha: " + (o.error || o.nombre || "?") }); continue; }
+
+    const cambio = String(o.product_id) !== String(it.product_id);
+    if (cambio) distintos++;
+    const mismoNombre = norm(o.nombre).slice(0, 22) === norm(it.nombre).slice(0, 22);
+    if (!mismoNombre) {
+      problemas.push({ ...it, product_id_real: o.product_id, nombre_real: o.nombre,
+        motivo: "el nombre de la ficha no coincide con el guardado en la equivalencia" });
+      continue;
+    }
+    listos.push({ product_id: o.product_id, cant: it.cant, nombre: o.nombre,
+      template_id: it.product_id, cambio_id: cambio, tiene_variantes: o.tiene_variantes });
+  }
+
+  fs.writeFileSync(SALIDA, JSON.stringify(listos, null, 1), "utf8");
+  fs.writeFileSync(SALIDA.replace(/\.json$/, "_problemas.json"), JSON.stringify(problemas, null, 1), "utf8");
+  console.log(`\n  resueltos      : ${listos.length}`);
+  console.log(`  el ID cambiaba : ${distintos}   <- estos se hubieran cargado mal`);
+  console.log(`  con problemas  : ${problemas.length}`);
+  if (distintos) {
+    console.log("\n  ejemplos donde el ID de la URL NO servia:");
+    listos.filter((x) => x.cambio_id).slice(0, 8).forEach((x) =>
+      console.log(`     url dice ${String(x.template_id).padEnd(6)} -> carrito quiere ${String(x.product_id).padEnd(6)}  ${x.nombre.slice(0, 44)}`));
+  }
+  if (problemas.length) {
+    console.log("\n  problemas:");
+    problemas.slice(0, 10).forEach((x) => console.log(`     ${String(x.product_id).padEnd(6)} ${String(x.nombre).slice(0, 38).padEnd(40)} ${x.motivo.slice(0, 46)}`));
+  }
+  pws.close();
+  await cmd(bws, 999, "Target.closeTarget", { targetId: tid });
+  bws.close();
+  process.exit(0);
+})();

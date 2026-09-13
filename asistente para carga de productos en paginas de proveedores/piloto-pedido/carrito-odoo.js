@@ -70,7 +70,13 @@ function agregar(pid, cant) {
       });
       var j = await r.json();
       var res = (j && j.result) || {};
+      // Odoo devuelve en notification_info.lines el detalle de lo que quedo en el carrito.
+      var linea = '';
+      var ls = (res.notification_info && res.notification_info.lines) || [];
+      for (var k = 0; k < ls.length; k++) { if (ls[k] && ls[k].id === res.line_id) { linea = String(ls[k].name || ''); break; } }
+      if (!linea && ls.length) linea = String(ls[0].name || '');
       return JSON.stringify({ ok: r.ok, quantity: res.quantity, line_id: res.line_id,
+        nombre_linea: linea,
         aviso: (res.notification_info && res.notification_info.warning) || '' });
     } catch(e){ return JSON.stringify({ ok:false, motivo:String(e) }); }
   })()`;
@@ -117,9 +123,25 @@ async function evaluar(pws, id, expr) {
   for (const it of items) {
     const r = await evaluar(pws, id++, agregar(it.product_id, it.cant));
     await sleep(700);
+    // No alcanza con que la cantidad suba: hay que confirmar que entro ESTE producto.
+    // El 2026-09-13 se cargaron 28 productos equivocados porque el chequeo era quantity>0.
+    const nombreCargado = String(r.nombre_linea || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const nombreEsperado = String(it.nombre || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const mismoProducto = nombreCargado && nombreEsperado
+      && nombreCargado.slice(0, 22) === nombreEsperado.slice(0, 22);
     const subio = r.ok && Number(r.quantity) > 0;
-    if (subio) { ok++; console.log(`   OK     ${String(it.product_id).padEnd(8)} quedo x${r.quantity}  ${String(it.nombre||"").slice(0,42)}${r.aviso ? "  aviso: " + r.aviso.slice(0,40) : ""}`); }
-    else { fallo++; console.log(`   FALLO  ${String(it.product_id).padEnd(8)} ${r.aviso || r.motivo || "quantity=" + r.quantity}  ${String(it.nombre||"").slice(0,36)}`); }
+    if (subio && mismoProducto) {
+      ok++;
+      console.log(`   OK     ${String(it.product_id).padEnd(8)} quedo x${r.quantity}  ${String(it.nombre||"").slice(0,42)}${r.aviso ? "  aviso: " + r.aviso.slice(0,38) : ""}`);
+    } else if (subio && !mismoProducto) {
+      fallo++;
+      console.log(`   MAL    ${String(it.product_id).padEnd(8)} entro OTRO producto!`);
+      console.log(`                   esperaba: ${String(it.nombre||"").slice(0,50)}`);
+      console.log(`                   entro   : ${String(r.nombre_linea||"?").slice(0,50)}`);
+    } else {
+      fallo++;
+      console.log(`   FALLO  ${String(it.product_id).padEnd(8)} ${r.aviso || r.motivo || "sin cantidad"}  ${String(it.nombre||"").slice(0,34)}`);
+    }
   }
   const despues = await evaluar(pws, id++, LEER);
   console.log(`\n  cargados ${ok} | fallaron ${fallo} | el carrito quedo con ${despues.total} unidades`);

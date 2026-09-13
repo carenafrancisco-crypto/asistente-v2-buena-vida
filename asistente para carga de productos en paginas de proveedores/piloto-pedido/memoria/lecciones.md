@@ -165,3 +165,21 @@ Se detecto mirando el carrito en la web con los ojos, no por los logs.
 **Como se arregla un carrito mal cargado:** `/shop/cart/update_json` con `set_qty: 0` por cada
 `data-product-id` de la pagina del carrito. Probado, deja el carrito en 0.
 
+**RESUELTO el mismo dia.** El ID bueno esta en la ficha del producto, en
+`input[name="product_id"]`, que es lo que manda el formulario de agregar al carrito. El de la
+URL es `product_template_id`. Medido sobre 45 productos de Pepino: **en 28 los dos numeros son
+distintos**, o sea que mas de la mitad se cargaba mal. Ejemplos:
+
+```
+la url dice 2513  ->  el carrito quiere 2502   Arandanos Ocean Spray
+la url dice 3657  ->  el carrito quiere 3603   Avena instantanea 30kg
+la url dice 3245  ->  el carrito quiere 3216   Pelon x 1kg
+```
+
+Cuidado con la trampa que casi me hace descartar la teoria: probe con el producto 1544 y
+funciono, porque en ESE los dos numeros coinciden por casualidad. Un solo caso que anda no
+prueba nada cuando la falla es intermitente.
+
+Herramienta: `resolver-id-odoo.js`. Ademas compara el nombre de la ficha con el guardado en la
+equivalencia, asi que de paso detecta equivalencias podridas.
+
