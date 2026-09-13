@@ -1039,12 +1039,23 @@
   }
 
   function genericFindQuantityInput() {
-    return document.querySelector("input.js_quantity")
-      || document.querySelector("input.quantity")
-      || document.querySelector("input.qty")
-      || document.querySelector("input[name='add_qty']")
-      || document.querySelector("input[name='quantity']")
-      || document.querySelector("input[type='number']");
+    const candidates = [
+      "input.js_quantity",
+      "input.quantity",
+      "input.qty",
+      "input[name='add_qty']",
+      "input[name='quantity']",
+      "form[action*='/shop/cart/update'] input[type='number']",
+      "form[action*='/shop/cart/update'] input[type='text']",
+      "input[type='number']",
+    ];
+    for (const selector of candidates) {
+      const node = document.querySelector(selector);
+      if (node && !node.closest(`#${PANEL_ID}`)) {
+        return node;
+      }
+    }
+    return null;
   }
 
   function genericPrepareQuantity(raw) {
@@ -1058,22 +1069,49 @@
   }
 
   function genericFindAddButton() {
+    const specific = [
+      "#add_to_cart",
+      "a#add_to_cart",
+      ".js_add_cart_json",
+      ".json-add2cart",
+      ".add_to_cart_products_item",
+      "a.a-submit.add_to_cart_products_item",
+      "form[action*='/shop/cart/update'] .a-submit",
+      "form[action*='/shop/cart/update'] button[type='submit']",
+      "form[action*='/shop/cart/update'] a.btn",
+      ".single_add_to_cart_button",
+      ".add_to_cart_button",
+      "button[name='add-to-cart']",
+      "a.ajax_add_to_cart",
+      "button.o_wsale_add_to_cart",
+      "[data-add-to-cart]",
+      "[aria-label*='Carrito' i]",
+      "[aria-label*='cart' i]",
+      "[title*='Carrito' i]",
+    ];
+    for (const selector of specific) {
+      const nodes = Array.from(document.querySelectorAll(selector));
+      const node = nodes.find((el) => {
+        if (el.closest(`#${PANEL_ID}`)) return false;
+        if (el.tagName === "A") {
+          const href = (el.getAttribute("href") || "").trim();
+          if (/^(tel:|whatsapp:|mailto:|javascript:)/i.test(href)) return false;
+        }
+        return true;
+      });
+      if (node) {
+        return node;
+      }
+    }
     return findButtonByText(
       [
-        "#add_to_cart",
         ".a-submit",
-        ".js_add_cart_json",
-        ".json-add2cart",
-        ".single_add_to_cart_button",
-        ".add_to_cart_button",
-        "button[name='add-to-cart']",
-        "a.ajax_add_to_cart",
         "button[type='submit']",
         "button",
         "a.btn",
         "button.btn",
       ],
-      ["agregar", "anadir", "comprar", "sumar"]
+      ["agregar", "anadir", "añadir", "comprar", "sumar"]
     );
   }
 
@@ -1384,6 +1422,122 @@
         }
       } catch {
         // keep trying other entrypoints
+      }
+      await sleep(120);
+    }
+    return uniqueProducts(merged);
+  }
+
+  function scrapeOdooProductsFromDoc(doc, pageUrl = location.href) {
+    const allShopLinks = Array.from(doc.querySelectorAll("a[href*='/shop/']"));
+    const productLinks = allShopLinks.filter((link) => {
+      const href = link.getAttribute("href") || "";
+      if (/^\/shop\/?(\?|$|#)/.test(href)) return false;
+      return /\/shop\/product\/\d+/.test(href)
+        || /\/shop\/[^?#]*-\d+(?:[?#/]|$)/.test(href);
+    });
+    const seenContainers = new Set();
+    const products = [];
+    productLinks.forEach((link, index) => {
+      const card = link.closest(".oe_product, [itemtype*='schema.org/Product'], [itemtype*='Product'], form[action*='/shop/cart/update'], .o_wsale_product_grid_wrapper > div, tr.o_wsale_product_grid_wrapper td, .card, li, article") || link.parentElement;
+      if (!card || seenContainers.has(card)) {
+        return;
+      }
+      seenContainers.add(card);
+      const href = link.getAttribute("href") || "";
+      const legacyMatch = href.match(/\/shop\/product\/(\d+)/);
+      const modernMatch = href.match(/\/shop\/[^?#]*-(\d+)(?:[?#/]|$)/);
+      const productId = (legacyMatch?.[1])
+        || (modernMatch?.[1])
+        || card.getAttribute("data-product-id")
+        || card.getAttribute("data-product_id")
+        || link.getAttribute("data-product-id")
+        || "";
+      const title = card.querySelector(".o_wsale_product_information h6 a, .o_wsale_product_information a, h5 a, h6 a, .product_summary a, .oe_product_name, .product-title, h3 a, h4 a, h2 a, a strong")
+        || link.querySelector("h5, h6, h3, h4, h2, strong, span")
+        || link;
+      const priceEl = card.querySelector(".product_price .oe_currency_value, .product_price, .oe_price .oe_currency_value, .oe_price, .price, .oe_currency_value");
+      const image = card.querySelector("img");
+      const rawName = String(title?.textContent || image?.getAttribute("alt") || "").replace(/\s+/g, " ").trim();
+      const name = rawName.replace(/^Carrito de compras$/i, "").trim();
+      if (!name || name.length < 3) {
+        return;
+      }
+      products.push({
+        product_id: String(productId || `${provider.id}-odoo-${index}`),
+        sku: "",
+        nombre: name,
+        precio: String(priceEl?.textContent || "").replace(/\s+/g, " ").trim(),
+        moneda: "ARS",
+        url: href ? new URL(href, pageUrl).toString() : "",
+        imagen: image?.src || "",
+        pagina_origen: pageUrl,
+      });
+    });
+    if (products.length) {
+      return uniqueProducts(products);
+    }
+    return scrapeProductsFromDoc(doc, pageUrl);
+  }
+
+  async function crawlOdooCatalog(startUrl, onProgress = null) {
+    const startAbs = new URL(startUrl, location.origin).toString();
+    const queue = [startAbs];
+    const seen = new Set();
+    const products = [];
+    while (queue.length && seen.size < 200) {
+      const url = queue.shift();
+      if (!url || seen.has(url)) {
+        continue;
+      }
+      seen.add(url);
+      try {
+        const doc = await fetchDoc(url);
+        const found = scrapeOdooProductsFromDoc(doc, url);
+        products.push(...found);
+        if (typeof onProgress === "function") {
+          onProgress({ pagesSeen: seen.size, queueRemaining: queue.length, productsSoFar: uniqueProducts(products).length, lastUrl: url });
+        }
+        doc.querySelectorAll(".pagination a[href], .o_wsale_pagination a[href], .page-item a[href], a[href*='/shop/page/'], a[href*='?page='], a[href*='&page=']").forEach((node) => {
+          const href = node.getAttribute("href") || "";
+          if (!href) {
+            return;
+          }
+          try {
+            const nextUrl = new URL(href, url).toString();
+            if (!seen.has(nextUrl) && (nextUrl.includes("/shop") || nextUrl.includes("page="))) {
+              queue.push(nextUrl);
+            }
+          } catch {
+            // ignore
+          }
+        });
+      } catch {
+        // continue with next page
+      }
+      await sleep(120);
+    }
+    return uniqueProducts(products);
+  }
+
+  async function crawlOdooEntrypoints(startUrls, onProgress = null) {
+    const merged = [];
+    for (let i = 0; i < startUrls.length; i += 1) {
+      const startUrl = startUrls[i];
+      try {
+        const batch = await crawlOdooCatalog(startUrl, (info) => {
+          if (typeof onProgress === "function") {
+            onProgress({ ...info, entrypoint: startUrl, entrypointIndex: i + 1, entrypointTotal: startUrls.length });
+          }
+        });
+        if (batch.length) {
+          merged.push(...batch);
+          if (batch.length > 5) {
+            break;
+          }
+        }
+      } catch {
+        // try next entrypoint
       }
       await sleep(120);
     }
@@ -1847,8 +2001,27 @@
 
   function createOdooAdapter() {
     return {
-      buscarProducto(term) {
-        return genericSearch(term);
+      async buscarProducto(term) {
+        const searchUrl = `/shop?search=${encodeURIComponent(term)}`;
+        try {
+          const doc = await fetchDoc(searchUrl);
+          const products = scrapeOdooProductsFromDoc(doc, new URL(searchUrl, location.origin).toString());
+          state.ultimoResultadoBusqueda = products;
+          saveState();
+          if (products.length === 1 && products[0].url) {
+            location.href = products[0].url;
+            return true;
+          }
+          if (products.length > 1) {
+            notify(`Encontre ${products.length} productos. Abrir sugerido para revisar.`);
+            location.href = searchUrl;
+            return true;
+          }
+          notify(`No encontre productos para: ${term}`);
+          return false;
+        } catch {
+          return genericSearch(term);
+        }
       },
       prepararCantidad(raw) {
         return genericPrepareQuantity(raw);
@@ -1862,12 +2035,18 @@
         button.click();
         return await waitForCartIncrement(baseline, 6000);
       },
-      extraerCatalogo() {
-        const visibleNow = scrapeProductsFromDoc(document, location.href);
-        if (visibleNow.length) {
-          return visibleNow;
+      async extraerCatalogo(onProgress = null) {
+        const visibleNow = scrapeOdooProductsFromDoc(document, location.href);
+        if (typeof onProgress === "function") {
+          onProgress({ pagesSeen: 0, productsSoFar: visibleNow.length, lastUrl: location.href, entrypoint: location.href, entrypointIndex: 0, entrypointTotal: 1 });
         }
-        return crawlManyCatalogEntrypoints(["/?post_type=product", "/shop/", "/tienda/", "/productos/"]);
+        const crawled = await crawlOdooEntrypoints([
+          "/shop",
+          "/shop?ppg=80",
+          "/shop?page=1",
+          "/shop/category",
+        ], onProgress);
+        return uniqueProducts([...visibleNow, ...crawled]);
       },
       abrirProducto(producto) {
         if (producto?.url) {
@@ -1877,8 +2056,10 @@
         return false;
       },
       isOnActionablePage() {
-        const text = normalizeText(document.body?.innerText || "");
-        if (["403", "prohibido", "forbidden", "no esta autorizado", "access denied", "registros restringidos"].some((term) => text.includes(term))) {
+        const titleText = normalizeText(
+          (document.querySelector("h1, .page-title, .o_error_title")?.textContent || document.title || "")
+        );
+        if (["403 forbidden", "404 not found", "acceso denegado", "no esta autorizado", "registros restringidos"].some((term) => titleText.includes(term))) {
           return false;
         }
         return Boolean(genericFindQuantityInput() && genericFindAddButton());
@@ -2818,10 +2999,18 @@
       ? match?.metodo_busqueda !== "nombre"
       : (canOpenConfirmedUrlDirectly() || isConfirmedMatch);
     if (targetUrl && canNavigateToMatch && !sameCleanUrl(location.href, targetUrl)) {
-      notify(`Abriendo ficha: ${item.producto}`);
-      sessionStorage.setItem(navKey, "1");
-      location.href = sameOriginUrl(targetUrl);
-      return;
+      auto.navRetries = (auto.lastNavPosition === auto.position) ? (auto.navRetries || 0) + 1 : 0;
+      auto.lastNavPosition = auto.position;
+      if (auto.navRetries >= 2) {
+        console.warn(`[BV autoload] nav loop detected pos=${auto.position} target=${targetUrl} current=${location.href}. Skipping nav, attempting add on current page.`);
+        saveState();
+      } else {
+        notify(`Abriendo ficha: ${item.producto}`);
+        sessionStorage.setItem(navKey, "1");
+        saveState();
+        location.href = sameOriginUrl(targetUrl);
+        return;
+      }
     }
 
     if (!canOpenConfirmedUrlDirectly() && !(isConfirmedMatch && targetUrl)) {
@@ -3045,6 +3234,15 @@
     );
     if (!goAhead) return;
     notify(`Procesando ${items.length} items con IA... puede tardar.`);
+    const estimatedSeconds = Math.max(8, Math.ceil(items.length / 4));
+    const startMs = Date.now();
+    setActivity("IA matcheo", 0, estimatedSeconds, `Esperando IA... 0/${estimatedSeconds}s estimados`);
+    const heartbeat = window.setInterval(() => {
+      const elapsedSec = Math.floor((Date.now() - startMs) / 1000);
+      const pct = Math.min(elapsedSec, estimatedSeconds);
+      const tail = elapsedSec > estimatedSeconds ? " (tardando mas de lo estimado, segui esperando)" : "";
+      setActivity("IA matcheo", pct, estimatedSeconds, `IA procesando ${items.length} items - ${elapsedSec}s transcurridos${tail}`);
+    }, 1000);
     try {
       const result = await chrome.runtime.sendMessage({
         type: "BV_BATCH_SUGGEST",
@@ -3052,6 +3250,8 @@
         items,
         use_ia: true,
       });
+      window.clearInterval(heartbeat);
+      clearActivity();
       if (!result?.ok) {
         notify(`Error batch-suggest: ${result?.error || result?.payload?.error || "sin respuesta"}`);
         return;
@@ -3059,6 +3259,8 @@
       const s = result.payload?.stats || {};
       notify(`Lote listo. Procesados: ${s.total_a_procesar||0}. IA OK: ${s.ia_ok||0}. Conf alta: ${s.conf_alta_95||0} | media: ${s.conf_media_80_95||0} | baja: ${s.conf_baja_menos_80||0}. Ya confirmados (skip): ${s.total_ya_confirmados||0}. Apreta "Revisar lote IA pendiente".`);
     } catch (err) {
+      window.clearInterval(heartbeat);
+      clearActivity();
       notify(`Error: ${err.message}`);
     }
   }
@@ -3097,6 +3299,155 @@
     document.querySelector(`#${PREFIX}-batch-overlay`).dataset.open = "false";
   }
 
+  function resetBatchStateLocal() {
+    batchState.propuestas = [];
+    batchState.decisiones = new Map();
+    batchState.filter = "alta";
+    batchState.activeIdx = 0;
+    batchState.counters = { alta: 0, media: 0, baja: 0, sin_match: 0, todas: 0 };
+    const overlay = document.querySelector(`#${PREFIX}-batch-overlay`);
+    if (overlay) overlay.dataset.open = "false";
+    const tableEl = document.querySelector(`#${PREFIX}-batch-table`);
+    if (tableEl) tableEl.innerHTML = "";
+    document.querySelectorAll(`#${PREFIX}-batch-overlay [data-counter]`).forEach((el) => {
+      el.textContent = "0";
+    });
+  }
+
+  async function manualAssignFlow({ productoBV, codigoBV, onSuccess }) {
+    if (!provider?.id) {
+      notify("Falta proveedor activo.");
+      return false;
+    }
+    const productoSafe = String(productoBV || "").trim();
+    if (!productoSafe) {
+      notify("Falta el producto Buena Vida a vincular.");
+      return false;
+    }
+    const sku = window.prompt(
+      `Asignar equivalencia manual\n\nProducto Buena Vida: ${productoSafe}\n\nIngresa SKU o codigo del proveedor (${provider.name || provider.id}):`,
+      ""
+    );
+    if (!sku || !String(sku).trim()) return false;
+    const skuClean = String(sku).trim();
+    let nombreOverride = "";
+    let urlOverride = "";
+    try {
+      const result = await chrome.runtime.sendMessage({
+        type: "BV_LOOKUP_SKU",
+        proveedor_id: provider.id,
+        sku: skuClean,
+      });
+      if (!result?.ok) {
+        notify(`Error lookup: ${result?.error || result?.payload?.error || "sin respuesta"}`);
+        return false;
+      }
+      if (result.payload?.found) {
+        const prod = result.payload.producto || {};
+        const ok = await confirmPanel(
+          "Confirmar equivalencia manual",
+          `Vincular:\n\nBuena Vida: ${productoSafe}\n\ncon\n\nProveedor (${provider.name || provider.id}):\nSKU: ${skuClean}\nNombre: ${prod.nombre || "(sin nombre)"}\nURL: ${prod.url || "(sin url)"}\n\nConfirmar?`,
+          "Si, vincular",
+          "Cancelar"
+        );
+        if (!ok) return false;
+      } else {
+        const nombreManual = window.prompt(
+          `SKU ${skuClean} NO esta en el catalogo aprendido de ${provider.name || provider.id}.\n\nTipea el NOMBRE del producto en el proveedor (o Cancelar):`,
+          ""
+        );
+        if (!nombreManual || !String(nombreManual).trim()) return false;
+        nombreOverride = String(nombreManual).trim();
+        const urlManual = window.prompt(
+          `URL del producto (opcional, podes dejar vacio):`,
+          ""
+        );
+        urlOverride = String(urlManual || "").trim();
+      }
+    } catch (err) {
+      notify(`Error lookup: ${err.message}`);
+      return false;
+    }
+    try {
+      const result = await chrome.runtime.sendMessage({
+        type: "BV_ASSIGN_MANUAL",
+        proveedor_id: provider.id,
+        producto_buena_vida: productoSafe,
+        codigo_buena_vida: String(codigoBV || "").trim(),
+        sku_proveedor: skuClean,
+        nombre_proveedor_override: nombreOverride,
+        url_proveedor_override: urlOverride,
+      });
+      if (!result?.ok) {
+        notify(`Error asignar: ${result?.error || result?.payload?.error || "sin respuesta"}`);
+        return false;
+      }
+      notify(`Equivalencia confirmada: ${productoSafe} -> SKU ${skuClean}.`);
+      if (typeof onSuccess === "function") onSuccess(result.payload);
+      return true;
+    } catch (err) {
+      notify(`Error asignar: ${err.message}`);
+      return false;
+    }
+  }
+
+  async function manualAssignFromBatchRow(propIdx) {
+    const entry = batchState.propuestas.find((p) => p.idx === propIdx);
+    if (!entry) return;
+    const ok = await manualAssignFlow({
+      productoBV: entry.item?.producto || "",
+      codigoBV: entry.item?.codigo || "",
+      onSuccess: () => {
+        batchState.decisiones.set(propIdx, "ok");
+        batchState.propuestas = batchState.propuestas.filter((p) => p.idx !== propIdx);
+        batchUpdateCounters();
+        batchRender();
+      },
+    });
+    if (!ok) return;
+  }
+
+  async function manualAssignFromPanel() {
+    const item = currentItem();
+    if (!item) {
+      notify("Cargar un pedido primero (o seleccionar item activo).");
+      return;
+    }
+    await manualAssignFlow({
+      productoBV: item.producto || item.nombre || "",
+      codigoBV: item.codigo_buena_vida || item.codigo || "",
+    });
+  }
+
+  async function clearBatchReview() {
+    if (!provider?.id) {
+      notify("Falta proveedor activo.");
+      return;
+    }
+    const ok = await confirmPanel(
+      "Limpiar tabla de revision",
+      `Voy a archivar la tabla de revision actual del proveedor ${provider.name || provider.id}.\n\nLos archivos se renombran a .archived_<fecha>.jsonl (no se borran, son recuperables).\n\nDespues, podes correr "Pedir sugerencias IA" de nuevo con tabla virgen.\n\nContinuar?`,
+      "Si, limpiar",
+      "Cancelar"
+    );
+    if (!ok) return;
+    try {
+      const result = await chrome.runtime.sendMessage({
+        type: "BV_CLEAR_SOMBRA",
+        proveedor_id: provider.id,
+      });
+      if (!result?.ok) {
+        notify(`Error limpiar tabla: ${result?.error || result?.payload?.error || "sin respuesta"}`);
+        return;
+      }
+      const moved = result.payload?.archived || [];
+      resetBatchStateLocal();
+      notify(`Tabla de revision limpia. Archivos archivados: ${moved.length}.`);
+    } catch (err) {
+      notify(`Error: ${err.message}`);
+    }
+  }
+
   function batchUpdateCounters() {
     const c = { alta: 0, media: 0, baja: 0, sin_match: 0, todas: batchState.propuestas.length };
     for (const p of batchState.propuestas) {
@@ -3131,6 +3482,7 @@
               <button class="btn-no" data-action="no" data-on="${decision==='no'?'true':'false'}" title="Flecha izquierda">NO</button>
               <button class="btn-skip" data-action="skip" data-on="${decision==='skip'?'true':'false'}" title="Espacio">Saltar</button>
               <button class="btn-ok" data-action="ok" data-on="${decision==='ok'?'true':'false'}" title="Flecha derecha" ${noMatch ? "disabled" : ""}>OK</button>
+              <button class="btn-manual" data-action="manual" title="Asignar equivalencia manual ingresando SKU">Manual</button>
             </div>
           </div>`;
       }).join("");
@@ -3140,6 +3492,11 @@
           const btn = event.target.closest("button[data-action]");
           if (btn) {
             const propIdx = Number(row.dataset.propIdx);
+            if (btn.dataset.action === "manual") {
+              manualAssignFromBatchRow(propIdx);
+              event.stopPropagation();
+              return;
+            }
             batchSetDecision(propIdx, btn.dataset.action);
             event.stopPropagation();
             return;
@@ -3646,6 +4003,11 @@
 
   function updateRiskyActionButtons() {
     const actionable = isOnActionablePage();
+    if (!actionable) {
+      const qty = !!genericFindQuantityInput();
+      const add = !!genericFindAddButton();
+      console.log(`[BV ${provider.id}] addToCart disabled: qty_input=${qty} add_button=${add} url=${location.href}`);
+    }
     for (const selector of [`#${PREFIX}-prepare`, `#${PREFIX}-add`]) {
       const button = document.querySelector(selector);
       if (button) {
@@ -3689,6 +4051,18 @@
     const productTools = document.querySelector(`#${PREFIX}-product-tools`);
     if (productTools) {
       productTools.dataset.ready = actionable ? "true" : "false";
+    }
+    const autoBtn = document.querySelector(`#${PREFIX}-auto`);
+    if (autoBtn) {
+      if (state.auto?.active) {
+        autoBtn.textContent = "PARAR pedido automatico";
+        autoBtn.style.background = "#cf1322";
+        autoBtn.style.color = "#fff";
+      } else {
+        autoBtn.textContent = "Pedido automatico";
+        autoBtn.style.background = "";
+        autoBtn.style.color = "";
+      }
     }
   }
 
@@ -3749,7 +4123,7 @@
     await copyJsonToClipboard(payload, "Resultado copiado.");
   }
 
-  function clearAssistant() {
+  async function clearAssistant() {
     state.pedido = [];
     state.indice = 0;
     state.log = [];
@@ -3761,7 +4135,21 @@
     if (input) {
       input.value = "";
     }
-    notify("Asistente limpiado.");
+    resetBatchStateLocal();
+    if (provider?.id) {
+      try {
+        const result = await chrome.runtime.sendMessage({
+          type: "BV_CLEAR_SOMBRA",
+          proveedor_id: provider.id,
+        });
+        const moved = result?.payload?.archived?.length || 0;
+        notify(`Asistente limpiado. Tabla revision tambien limpia (${moved} archivos archivados).`);
+      } catch (err) {
+        notify(`Asistente limpiado local. Backend tabla revision fallo: ${err.message}`);
+      }
+    } else {
+      notify("Asistente limpiado.");
+    }
   }
 
   function setPanelVisible(visible) {
@@ -3794,7 +4182,14 @@
     try {
       setActivity("Catalogo", 1, 3, "Buscando productos del catalogo...");
       notify("Buscando productos del catalogo...");
-      const products = uniqueProducts(await adapter.extraerCatalogo());
+      const products = uniqueProducts(await adapter.extraerCatalogo((info) => {
+        const pages = Number(info?.pagesSeen || 0);
+        const found = Number(info?.productsSoFar || 0);
+        const ep = info?.entrypointIndex && info?.entrypointTotal
+          ? `entrada ${info.entrypointIndex}/${info.entrypointTotal}`
+          : "buscando";
+        setActivity("Catalogo", 1, 3, `${ep} - ${pages} pag, ${found} productos hasta ahora`);
+      }));
       if (!products.length) {
         clearActivity();
         notify("No encontre productos para guardar en catalogo.");
@@ -4096,7 +4491,7 @@
         #${PREFIX}-batch-overlay .batch-toolbar button[data-active='true']{background:#1f2933!important;color:#fff!important;border-color:#1f2933!important}
         #${PREFIX}-batch-overlay .batch-shortcuts-help{padding:5px 14px!important;background:#f0f5ec!important;border-bottom:1px solid #e3e8de!important;font-size:11px!important;color:#555!important;text-align:center!important}
         #${PREFIX}-batch-table{flex:1!important;overflow:auto!important;padding:0!important}
-        #${PREFIX}-batch-table .batch-row{display:grid!important;grid-template-columns:1fr 1fr 60px 110px!important;gap:10px!important;padding:9px 14px!important;border-bottom:1px solid #f0f0f0!important;align-items:center!important;cursor:pointer!important}
+        #${PREFIX}-batch-table .batch-row{display:grid!important;grid-template-columns:1fr 1fr 60px 165px!important;gap:10px!important;padding:9px 14px!important;border-bottom:1px solid #f0f0f0!important;align-items:center!important;cursor:pointer!important}
         #${PREFIX}-batch-table .batch-row[data-active='true']{background:#fffbe6!important;border-left:4px solid #faad14!important;padding-left:10px!important}
         #${PREFIX}-batch-table .batch-row[data-decision='ok']{background:#f6ffed!important}
         #${PREFIX}-batch-table .batch-row[data-decision='no']{background:#fff1f0!important;text-decoration:line-through!important;opacity:.65!important}
@@ -4108,12 +4503,13 @@
         #${PREFIX}-batch-table .col-conf[data-tier='media']{background:#fff7e6!important;color:#ad6800!important}
         #${PREFIX}-batch-table .col-conf[data-tier='baja']{background:#fff1f0!important;color:#a8071a!important}
         #${PREFIX}-batch-table .col-conf[data-tier='sin_match']{background:#f5f5f5!important;color:#595959!important}
-        #${PREFIX}-batch-table .col-acciones{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4px!important}
+        #${PREFIX}-batch-table .col-acciones{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:4px!important}
         #${PREFIX}-batch-table .col-acciones button{font-size:11px!important;padding:4px 0!important;border-radius:4px!important;cursor:pointer!important;border:1px solid #d9d9d9!important;background:#fff!important}
         #${PREFIX}-batch-table .col-acciones button:disabled,#${PREFIX}-batch-overlay .batch-toolbar button:disabled{opacity:.4!important;cursor:not-allowed!important}
         #${PREFIX}-batch-table .col-acciones .btn-ok[data-on='true']{background:#52c41a!important;color:#fff!important;border-color:#52c41a!important}
         #${PREFIX}-batch-table .col-acciones .btn-no[data-on='true']{background:#f5222d!important;color:#fff!important;border-color:#f5222d!important}
         #${PREFIX}-batch-table .col-acciones .btn-skip[data-on='true']{background:#bfbfbf!important;color:#fff!important;border-color:#bfbfbf!important}
+        #${PREFIX}-batch-table .col-acciones .btn-manual{background:#fff7e6!important;border-color:#fa8c16!important;color:#874d00!important;font-weight:600!important}
         #${PREFIX}-batch-table .row-meta{grid-column:1/-1!important;font-size:11px!important;color:#666!important;padding-top:4px!important}
         #${PREFIX}-batch-overlay footer{display:flex!important;gap:10px!important;align-items:center!important;padding:10px 14px!important;border-top:1px solid #e3e8de!important;background:#fafafa!important}
         #${PREFIX}-batch-overlay footer #${PREFIX}-batch-progress{flex:1!important}
@@ -4186,6 +4582,8 @@
               <button id="${PREFIX}-ai-audit-cart" class="secondary" style="grid-column:1/-1">IA auditar carrito</button>
               <button id="${PREFIX}-batch-generate" class="secondary" style="grid-column:1/-1;background:#fff7e6;border-color:#d48806">Pedir sugerencias IA</button>
               <button id="${PREFIX}-batch-review" class="secondary" style="grid-column:1/-1;background:#e6f7ff;border-color:#1890ff">Tabla de revision y confirmacion</button>
+              <button id="${PREFIX}-manual-assign" class="secondary" style="grid-column:1/-1;background:#fff7e6;border-color:#fa8c16">Asignar equivalencia manual al item activo</button>
+              <button id="${PREFIX}-batch-clear" class="secondary" style="grid-column:1/-1;background:#fff1f0;border-color:#cf1322">Limpiar tabla de revision</button>
             </div>
           </details>
         </section>
@@ -4264,7 +4662,13 @@
     document.querySelector(`#${PREFIX}-choose-excel`).addEventListener("click", chooseOrderExcel);
     document.querySelector(`#${PREFIX}-file`).addEventListener("change", handleOrderExcelSelected);
     document.querySelector(`#${PREFIX}-load-dux-provider`).addEventListener("click", loadDuxCatalogForProvider);
-    document.querySelector(`#${PREFIX}-auto`).addEventListener("click", startAutoLoad);
+    document.querySelector(`#${PREFIX}-auto`).addEventListener("click", () => {
+      if (state.auto?.active) {
+        stopAutoLoad();
+      } else {
+        startAutoLoad();
+      }
+    });
     document.querySelector(`#${PREFIX}-stop-auto`).addEventListener("click", stopAutoLoad);
     document.querySelector(`#${PREFIX}-search`).addEventListener("click", searchCurrentItem);
     document.querySelector(`#${PREFIX}-search-name`).addEventListener("click", (event) => {
@@ -4297,6 +4701,8 @@
     document.querySelector(`#${PREFIX}-ai-audit-cart`).addEventListener("click", auditCartWithAi);
     document.querySelector(`#${PREFIX}-batch-generate`).addEventListener("click", batchGenerateMatches);
     document.querySelector(`#${PREFIX}-batch-review`).addEventListener("click", batchOpenReview);
+    document.querySelector(`#${PREFIX}-batch-clear`).addEventListener("click", clearBatchReview);
+    document.querySelector(`#${PREFIX}-manual-assign`).addEventListener("click", manualAssignFromPanel);
     document.querySelector(`#${PREFIX}-batch-close`).addEventListener("click", batchCloseOverlay);
     document.querySelector(`#${PREFIX}-batch-cancel`).addEventListener("click", batchCloseOverlay);
     document.querySelector(`#${PREFIX}-batch-confirm-all`).addEventListener("click", batchConfirmAll);

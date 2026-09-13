@@ -1,0 +1,33 @@
+# PLAN 2026-09-13 - Prolijar trabajo sin commitear de junio + fix equivalencia manual
+
+## Contexto
+678 lineas de codigo sin commitear (sesiones 22-24 junio). 8 tests pasan, JS syntax OK.
+Codigo esta en produccion (logs de arranque hasta 2026-09-09). Riesgo real = perderlo.
+
+## Bug encontrado (verificado con datos reales)
+`server.py assign_manual_equivalence` graba `estado="equivalencia_confirmada"`.
+`matcher_store.upsert_equivalence_record` solo reconoce `"confirmado"`.
+Efecto en los 2 records reales de Tati (codigo 439->SKU 11515, codigo 480->SKU 11450):
+- `requiere_revision=true`, `usable_directo=false`
+- matcher_store.py:657 y :1164 NO los protegen -> el proximo batch los pisa
+- `record_is_comparable` los excluye de comparacion de precios
+- contador "equivalencias_confirmadas" (matcher_store.py:1316) no los cuenta
+- JS hydrate (web-unified-content.js:484) cae a `rows[0]` en vez del record manual
+
+## Pasos
+- [ ] 1. Backup `datos/` -> `_backup_2026-09-13/`
+- [ ] 2. Commit A: trabajo de junio tal cual (codigo + datos). Nada modificado.
+- [ ] 3. Fix: `assign_manual_equivalence` estado -> "confirmado" (1 linea).
+      upsert_equivalence_record entonces fuerza confianza=1, requiere_revision=False,
+      usable_directo=True, y preserva origen="manual_tati".
+- [ ] 4. Test nuevo en tests/ usando tmp_path (NO datos reales).
+- [ ] 5. Migrar los 2 records existentes al formato correcto.
+- [ ] 6. Commit B: fix + test + migracion (separado, revertible solo).
+- [ ] 7. Actualizar ROADMAP.md seccion 16 con junio + auditoria de hoy.
+
+## Verificado, NO se toca
+- dedup sombra por item_key: correcto, resuelve el bug critico del 21/6
+- clear_sombra_matcheo: no borra, renombra a .archived_. Seguro
+- _normalize_for_matching: solo tokenizado, NO keys persistentes. No invalida equivalencias viejas
+- nav-loop guard: `auto` es referencia a state.auto persistido + saveState(). Funciona
+- adaptador Odoo (buscar/crawl/carrito): cambio grande pero aislado a createOdooAdapter

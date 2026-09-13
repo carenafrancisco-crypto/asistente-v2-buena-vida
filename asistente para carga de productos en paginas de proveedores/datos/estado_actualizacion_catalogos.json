@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2026-06-21T11:28:24+00:00",
+  "updated_at": "2026-09-09T19:49:04+00:00",
   "summary": "Todos los proveedores activos quedaron listos para avanzar.",
   "all_ready": true,
   "providers": [
@@ -89,7 +89,7 @@
       "login_hint": false,
       "method": "automatico_asistido",
       "catalog_count": 2067,
-      "updated_at": "2026-06-19T17:32:44+00:00",
+      "updated_at": "2026-06-21T20:42:32+00:00",
       "status": "catalogo_disponible",
       "message": "Ya hay catálogo guardado. Se puede refrescar cuando quieras.",
       "requires_human_action": false

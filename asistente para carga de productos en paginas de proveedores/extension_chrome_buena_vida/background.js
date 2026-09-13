@@ -250,6 +250,44 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message.type === "BV_LOOKUP_SKU") {
+    const provQ = encodeURIComponent(message.proveedor_id || "");
+    const skuQ = encodeURIComponent(message.sku || "");
+    apiFetch(`/api/catalog/lookup-sku?proveedor=${provQ}&sku=${skuQ}`, { cache: "no-store" })
+      .then(({ response, payload }) => sendResponse({ ok: response.ok && payload?.ok !== false, payload }))
+      .catch((error) => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+
+  if (message.type === "BV_ASSIGN_MANUAL") {
+    apiFetch("/api/equivalences/assign-manual", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        proveedor_id: message.proveedor_id || "",
+        producto_buena_vida: message.producto_buena_vida || "",
+        codigo_buena_vida: message.codigo_buena_vida || "",
+        sku_proveedor: message.sku_proveedor || "",
+        nombre_proveedor_override: message.nombre_proveedor_override || "",
+        url_proveedor_override: message.url_proveedor_override || "",
+      }),
+    })
+      .then(({ response, payload }) => sendResponse({ ok: response.ok && payload?.ok !== false, payload }))
+      .catch((error) => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+
+  if (message.type === "BV_CLEAR_SOMBRA") {
+    apiFetch("/api/match/clear-sombra", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ proveedor_id: message.proveedor_id || "" }),
+    })
+      .then(({ response, payload }) => sendResponse({ ok: response.ok && payload?.ok !== false, payload }))
+      .catch((error) => sendResponse({ ok: false, error: error.message }));
+    return true;
+  }
+
   if (message.type === "BV_CONFIRM_BATCH") {
     apiFetch("/api/equivalences/confirm-batch", {
       method: "POST",

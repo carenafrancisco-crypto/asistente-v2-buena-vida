@@ -573,6 +573,28 @@ def normalize_text(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
 
 
+# Prefijos cortos que aparecen pegados a la siguiente palabra con espacio o guion.
+# Se usa SOLO para tokenizado de matcheo (token_set / ordered_tokens), NO para keys
+# persistentes (normalize_product_key / equivalence_record_key) para no invalidar
+# equivalencias confirmadas viejas.
+_MATCHING_HYPHEN_PREFIX_RE = re.compile(
+    r"\b(pre|semi|anti|post|super|ultra|mini|multi|micro|sub|extra|inter|mono|poli)[\s\-]+([a-z]{3,})"
+)
+
+
+def _normalize_for_matching(value: str) -> str:
+    """Como normalize_text, pero antes de remover simbolos colapsa prefijos cortos.
+    Asi 'PRE-MEZCLA' -> 'premezcla' (1 token) en vez de 'pre mezcla' (2 tokens).
+    USAR SOLO para tokenizado de matcheo, no para keys persistentes.
+    """
+    value = repair_mojibake_text(value)
+    value = unicodedata.normalize("NFD", str(value or ""))
+    value = "".join(char for char in value if unicodedata.category(char) != "Mn").lower()
+    value = _MATCHING_HYPHEN_PREFIX_RE.sub(lambda m: m.group(1) + m.group(2), value)
+    value = re.sub(r"[^a-z0-9\s]", " ", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
 def repair_mojibake_text(value: str) -> str:
     text = str(value or "")
     if "Ã" not in text and "Â" not in text:
@@ -687,7 +709,7 @@ def token_set(value: str) -> set[str]:
         "unidades",
         "unidad",
     }
-    return {token for token in normalize_text(value).split() if len(token) > 1 and token not in stop_words}
+    return {token for token in _normalize_for_matching(value).split() if len(token) > 1 and token not in stop_words}
 
 
 def ordered_tokens(value: str) -> list[str]:
@@ -728,7 +750,7 @@ def ordered_tokens(value: str) -> list[str]:
     }
     return [
         token
-        for token in normalize_text(value).split()
+        for token in _normalize_for_matching(value).split()
         if len(token) > 1 and token not in stop_words and not token.isdigit()
     ]
 
@@ -1719,23 +1741,32 @@ def load_sombra_matcheo(provider_id: str) -> list[dict]:
         except OSError:
             pass
 
-    # Dedup por idx: si hubo dos runs con idx solapados, quedarse con la entrada de mayor confianza
+    # Dedup por item_key (codigo|producto normalizado): gana el record con mayor idx (mas reciente).
+    # Necesario porque cada run del batch asigna idx incrementales sin pisar los viejos,
+    # entonces sin este dedup la tabla de revision muestra records pre-fix con propuesta=null
+    # mezclados con los nuevos del mismo item.
     if rows:
-        best_by_idx: dict[int, dict] = {}
+        best_by_item: dict[str, dict] = {}
         for r in rows:
+            item = r.get("item") or {}
+            codigo = str(item.get("codigo") or "").strip().lower()
+            producto = normalize_product_key(str(item.get("producto") or ""))
+            item_key = f"{codigo}|{producto}" if (codigo or producto) else f"__noid__{r.get('idx')}"
             try:
-                idx_key = int(r.get("idx", -999999))
+                idx_val = int(r.get("idx", -999999))
             except (TypeError, ValueError):
-                idx_key = -999999
-            existing = best_by_idx.get(idx_key)
+                idx_val = -999999
+            existing = best_by_item.get(item_key)
             if existing is None:
-                best_by_idx[idx_key] = r
-            else:
-                existing_conf = float((existing.get("propuesta") or {}).get("confianza", 0) or 0)
-                new_conf = float((r.get("propuesta") or {}).get("confianza", 0) or 0)
-                if new_conf > existing_conf:
-                    best_by_idx[idx_key] = r
-        rows = list(best_by_idx.values())
+                best_by_item[item_key] = r
+                continue
+            try:
+                existing_idx = int(existing.get("idx", -999999))
+            except (TypeError, ValueError):
+                existing_idx = -999999
+            if idx_val > existing_idx:
+                best_by_item[item_key] = r
+        rows = list(best_by_item.values())
 
     resolved = _load_resolved_idx(provider_id)
     pendientes = [
@@ -1820,6 +1851,120 @@ def load_sombra_matcheo(provider_id: str) -> list[dict]:
         print(f"[load_sombra_matcheo] no pude leer equivalencias sugeridas: {exc}")
 
     return pendientes
+
+
+def lookup_catalog_by_sku(provider_id: str, sku_or_code: str) -> dict:
+    """Busca un producto en el catalogo aprendido del proveedor por SKU, codigo o product_id.
+    Devuelve {ok, found, producto} con info para preview antes de grabar equivalencia manual.
+    """
+    sku_norm = str(sku_or_code or "").strip()
+    if not sku_norm:
+        return {"ok": False, "error": "Falta SKU o codigo."}
+    path = catalog_path_for_provider(provider_id)
+    if not path.exists():
+        return {"ok": False, "error": f"No hay catalogo aprendido para {provider_id}."}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return {"ok": False, "error": f"No pude leer catalogo: {exc}"}
+    prods = data.get("productos") if isinstance(data, dict) else []
+    if not isinstance(prods, list):
+        return {"ok": False, "error": "Catalogo malformado."}
+    sku_lower = sku_norm.lower()
+    for p in prods:
+        if not isinstance(p, dict):
+            continue
+        for key in ("sku", "codigo", "product_id"):
+            if str(p.get(key) or "").strip().lower() == sku_lower:
+                return {"ok": True, "found": True, "producto": p}
+    return {"ok": True, "found": False, "producto": None}
+
+
+def assign_manual_equivalence(
+    provider_id: str,
+    producto_buena_vida: str,
+    codigo_buena_vida: str,
+    sku_proveedor: str,
+    nombre_proveedor_override: str = "",
+    url_override: str = "",
+) -> dict:
+    """Graba equivalencia manual: enriquece desde catalogo aprendido si SKU existe,
+    o usa override si Tati ingreso nombre/URL manual (cuando SKU no esta en catalogo).
+    """
+    sku_norm = str(sku_proveedor or "").strip()
+    producto_norm = str(producto_buena_vida or "").strip()
+    if not sku_norm:
+        return {"ok": False, "error": "Falta SKU o codigo del proveedor."}
+    if not producto_norm:
+        return {"ok": False, "error": "Falta producto Buena Vida."}
+    lookup = lookup_catalog_by_sku(provider_id, sku_norm)
+    nombre = ""
+    url = ""
+    package = None
+    precio = ""
+    if lookup.get("ok") and lookup.get("found"):
+        prod = lookup.get("producto") or {}
+        nombre = str(prod.get("nombre") or "")
+        url = str(prod.get("url") or "")
+        precio = prod.get("precio") or ""
+        package = prod.get("package_size") if isinstance(prod.get("package_size"), dict) else None
+    if nombre_proveedor_override.strip():
+        nombre = nombre_proveedor_override.strip()
+    if url_override.strip():
+        url = url_override.strip()
+    if not nombre:
+        return {"ok": False, "error": "SKU no esta en catalogo aprendido y no diste nombre manual."}
+    proveedor_label = provider_id
+    try:
+        config = load_providers_config()
+        for prov in config.get("proveedores", []) or []:
+            if provider_key(str(prov.get("id", ""))) == provider_key(provider_id):
+                proveedor_label = str(prov.get("nombre") or prov.get("id") or provider_id)
+                break
+    except Exception:
+        pass
+    payload = {
+        "proveedor": proveedor_label,
+        "producto_buena_vida": producto_norm,
+        "codigo_buena_vida": str(codigo_buena_vida or "").strip(),
+        "producto_proveedor": nombre,
+        "sku_proveedor": sku_norm,
+        "product_id_proveedor": sku_norm,
+        "url_proveedor": url,
+        "precio_referencia": precio,
+        "estado": "equivalencia_confirmada",
+        "confianza": 1.0,
+        "origen": "manual_tati",
+        "busqueda_usable": sku_norm,
+    }
+    if package:
+        payload["package_size"] = package
+    try:
+        record = upsert_equivalence_record_from_store(ROOT, payload)
+        return {"ok": True, "equivalencia": record}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+
+
+def clear_sombra_matcheo(provider_id: str) -> dict:
+    """Rota sombra_matcheo_<provider>.jsonl a archive con timestamp y deja .jsonl vacio.
+    Tambien rota sombra_resueltos_<provider>.jsonl con el mismo criterio para que el
+    proximo batch empiece con tabla de revision virgen.
+    No borra archivos: mueve a .archived_<ts>.jsonl. Recuperable.
+    """
+    moved: list[str] = []
+    ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    with BATCH_MATCH_LOCK:
+        for path in [_sombra_matcheo_path(provider_id), _resolved_matches_path(provider_id)]:
+            if not path.exists():
+                continue
+            archived = path.with_name(f"{path.stem}.archived_{ts}{path.suffix}")
+            try:
+                path.rename(archived)
+                moved.append(str(archived.relative_to(ROOT)))
+            except OSError as exc:
+                return {"ok": False, "error": f"No pude rotar {path.name}: {exc}"}
+    return {"ok": True, "proveedor_id": provider_id, "archived": moved}
 
 
 def confirm_batch_decisions(provider_id: str, decisiones: list[dict]) -> dict:
@@ -2595,6 +2740,12 @@ class AssistantHandler(BaseHTTPRequestHandler):
                 return self.send_json({"ok": False, "error": "Falta proveedor."}, status=400)
             rows = load_sombra_matcheo(provider_q)
             return self.send_json({"ok": True, "proveedor_id": provider_q, "total": len(rows), "propuestas": rows})
+        if parsed.path == "/api/catalog/lookup-sku":
+            provider_q = (query.get("proveedor", [""])[0] or query.get("provider", [""])[0] or "").strip()
+            sku_q = (query.get("sku", [""])[0] or query.get("codigo", [""])[0] or "").strip()
+            if not provider_q or not sku_q:
+                return self.send_json({"ok": False, "error": "Falta proveedor o sku."}, status=400)
+            return self.send_json(lookup_catalog_by_sku(provider_q, sku_q))
         if parsed.path == "/api/dux/products-by-provider":
             provider_q = (query.get("proveedor", [""])[0] or query.get("provider", [""])[0] or "").strip()
             if not provider_q:
@@ -2685,6 +2836,10 @@ class AssistantHandler(BaseHTTPRequestHandler):
             return self.batch_suggest()
         if parsed.path == "/api/equivalences/confirm-batch":
             return self.confirm_batch()
+        if parsed.path == "/api/match/clear-sombra":
+            return self.clear_sombra()
+        if parsed.path == "/api/equivalences/assign-manual":
+            return self.assign_manual()
         if parsed.path == "/api/session/reset":
             return self.reset_dashboard_session()
         if parsed.path == "/api/session/activate":
@@ -3112,6 +3267,37 @@ class AssistantHandler(BaseHTTPRequestHandler):
         try:
             result = confirm_batch_decisions(provider_id, decisiones)
             self.send_json(result)
+        except Exception as exc:
+            self.send_json({"ok": False, "error": str(exc)}, status=500)
+
+    def clear_sombra(self) -> None:
+        payload = self.read_json_body()
+        provider_id = str(payload.get("proveedor_id") or payload.get("provider") or "").strip()
+        if not provider_id:
+            self.send_json({"ok": False, "error": "Falta proveedor_id."}, status=400)
+            return
+        try:
+            result = clear_sombra_matcheo(provider_id)
+            self.send_json(result)
+        except Exception as exc:
+            self.send_json({"ok": False, "error": str(exc)}, status=500)
+
+    def assign_manual(self) -> None:
+        payload = self.read_json_body()
+        provider_id = str(payload.get("proveedor_id") or payload.get("provider") or "").strip()
+        producto_bv = str(payload.get("producto_buena_vida") or "").strip()
+        codigo_bv = str(payload.get("codigo_buena_vida") or "").strip()
+        sku = str(payload.get("sku_proveedor") or payload.get("codigo_proveedor") or "").strip()
+        nombre_override = str(payload.get("nombre_proveedor_override") or "").strip()
+        url_override = str(payload.get("url_proveedor_override") or "").strip()
+        if not provider_id:
+            self.send_json({"ok": False, "error": "Falta proveedor_id."}, status=400)
+            return
+        try:
+            result = assign_manual_equivalence(
+                provider_id, producto_bv, codigo_bv, sku, nombre_override, url_override
+            )
+            self.send_json(result, status=200 if result.get("ok") else 400)
         except Exception as exc:
             self.send_json({"ok": False, "error": str(exc)}, status=500)
 
