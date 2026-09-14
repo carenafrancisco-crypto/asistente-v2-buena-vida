@@ -1,103 +1,118 @@
 {
  "_que_es": "Los criterios de Tati, en forma que el codigo y el piloto pueden leer. Cada campo sale de una respuesta suya en PREGUNTAS PARA TATI.md. Mientras 'respondido' sea false, se usa 'default_provisorio' y el caso va a revision en vez de resolverse solo.",
  "_como_se_llena": "Cuando Tati contesta una pregunta C-xxx, se carga aca el valor, se pone respondido=true, se anota la fecha y la cita textual de lo que dijo. La cita importa: si manana el valor no cierra, se vuelve a leer que dijo en vez de re-preguntar.",
- "actualizado_en": "2026-09-13",
+ "actualizado_en": "2026-09-14",
  "tamano_maximo_aceptable": {
   "pregunta": "C-001",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "Cuantas veces mas grande que lo pedido puede ser el envase antes de que deje de servir",
-  "valor": null,
-  "default_provisorio": 1.0,
-  "efecto_hoy": "si sobra mas de lo pedido, no se auto-acepta y va a revision (server.py excedente_bloqueado)",
-  "cita_tati": "si el producto es de un kilo y el proveedor ya no vende de un kilo y ahora vende de 3 kilos, compramos ese. Ya si vende mas grande, no. Hay que ver.",
-  "varia_por_producto": null
+  "valor": "No hay un tamaño maximo fijo: depende de la rotacion del producto, de la temporada y del precio. La mayoria se compra de a 1, 2 o 3 kg. Solo un grupo chico se compra en bolsa grande: avena instantanea, harina integral, mani, lentejas, garbanzos, harina de almendras con piel economica, almendras guara (10kg), nueces (10kg). En verano NO comprar grande de lentejas, harina integral, mani ni garbanzos: se apolillan y ocupan heladera. Cerca de las fiestas sube mucho la almendra con chocolate, y en verano los helados, yogures, jugos y granolas.",
+  "efecto_hoy": "No se puede aplicar como umbral fijo. Va como contexto para decidir y, sobre todo, obliga a preguntar en vez de elegir bolsa grande sola. Tati pide analizar ventas de Dux por sucursal: eso todavia no existe.",
+  "cita_tati": "claro, por ejemplo: harina de avena, pepino la vende x 1 kilo pero zucchi el minimo es 2 kilos, en caso de estar pidiendo en zucchi, tenes que pedir 1 de 2 kilos. todo depende de cuánto se venda un producto, de la salida que tenga, y de la temporada. ejemplo, comprar 25kg de avena instantanea o harina integral en verano es riesgoso por las polillas y gorgojos. pero en invierno no pasa nada porque se conserva mejor. o, por ejemplo, hace falta chips de banana, y necesito 1.5kg pero en la pagina figura 1 kilo o 5 kilos, pedi 1 kilo, no más porque no es un producto de alta rotacion. la mayoría de los prodcutos se compran de a kilo, dos kilos o 3 como mucho, EXCEPTO muy pocos, avena instantanea, harina integral, mani, lentejas, garbanzos, harina de almendras con piel economica, almendras guara (10kg), nueces (10kg), etc. sin embargo, en verano, lentejas, harina integral, mani y garbanzos voy a pedir de a poco porque seguramente se va a vender menos cantidad y para evitar que se ponga feo o tener que ponerlo adentro de la heladera ocupando espacio y gastando energia. otro ejemplo en donde varia la cantidad, almendras con chocolate, en verano, especificamente mas cerca de las fiestas (navidad y año nuevo) la cantidad a comprar aumenta significativamente porque la gente lo consume mucho más. lo mismo sucede con los helados, yogures, jugos, granolas. Todo depende de la temporada, el clima, la cantidad de ventas por sucursal (que seria ideal que lo saques de los informes de dux) y del precio (habria que ver si conviene MUCHO mas comprar en bolsa de 25 kilos o 10 kilos y despues dividirlo para abastecer ambas sucursales antes que comprar por kilo, porque me bajaria significativamente el costo del producto).",
+  "varia_por_producto": null,
+  "respondido_en": "2026-09-14"
  },
  "packs_vs_suelto": {
   "pregunta": "C-002",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "Cuando conviene el pack de varias unidades en vez del suelto",
-  "valor": null,
-  "default_provisorio": "preferir suelto si existe; si solo hay pack, usar pack y avisar"
+  "valor": "Si el proveedor solo lo vende por pack, se pide el pack. Si lo vende suelto Y por pack, se pide el pack solo cuando baja el costo por unidad y el precio total no es una locura. Las BARRITAS se compran por pack (caja de 10 o 12) porque tienen mucha salida, salvo las barras TRINI que se compran por unidad en FL o Almacen del Celiaco. Un pack de algo de baja rotacion no vale la pena.",
+  "cita_tati": "Depende a qué pack te refieras. ejemplo, si es una caja de barritas y esa distribuidora no vende la barrita por unidad tenes que pedir una caja de doce, osea 1 pack. pero si la misma distribuidora sí lo vende por unidad y por pack de 12, y conviene economicamente el pack porque baja el costo de la unidad y el precio no es una locura, pedi el pack. todo lo que es BARRITAS suelo comprar por pack, por cajita de 10 o 12 unidades, porque se venden mucho, solo las barras TRINI compro en FL o almacen del celiaco por unidad. pero si es 1 pack de 10 unidades de bolsas de avena instantanea cumaná sin tacc 400g, no me conviene comprarlo por pack pero si no hay otra opcion no queda otra. dependiendo el precio, un producto que no tiene mucha rotacion no vale gastar plata en eso, o, si ambas sucursales justo necesitan ese producto, que se pida en una sola distribuidora para luego dividir, eso sería algo que tendrias que informarlo para tenerlo en cuenta. todo se resume a: tendrias que ingresar a los informes de ventas de dux por sucursal, seria un golazo que puedas analizar ventas del mes anterior para saber qué comprar por sucursal, pero eso mas adelante.",
+  "respondido_en": "2026-09-14"
  },
  "producto_no_encontrado": {
   "pregunta": "C-003",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "Que hacer si el producto no esta en ese proveedor",
-  "valor": null,
-  "default_provisorio": "no cargar, anotar en PREGUNTAS PARA TATI"
+  "valor": "Avisarle que no se encontro, y ademas: proponer otra marca o el mismo producto en otro formato, dejarle lugar para pasar el link si ella sabe que existe, y ofrecer buscarlo en otra distribuidora. Todo lo faltante va en un listado al final, diciendo en que distribuidora falto, para que pueda pedirlo en otra y no quedarse sin stock esa semana.",
+  "cita_tati": "necesitaria que: me informes que no encontraste tal producto, proponerme una sugerencia de otra marca o si esta esa marca pero en otro formato o cantidad. permitir que si yo se que sí existe dejar el link en donde lo podes encontrar. o bien permitir la busqueda de ese producto en otra distribuidora. Los mismo con los productos en los que no hay stock, tenes que dejarlos pendientes a todos en un listado en donde me informes todo, los faltantes y en qué distribuidora, para poder pedirlos en otra distribuidora y no quedarme sin esa semana, a excepcion que varie mucho el precio o no sean productos de urgencia o muy importantes, porque no es lo mismo que esten faltando nueces a que este faltando un dulce de leche de la marca Kony.",
+  "respondido_en": "2026-09-14"
  },
  "redondeo": {
   "pregunta": "C-004",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "Redondear para arriba siempre, o quedarse corto en algunos casos",
-  "valor": null,
-  "default_provisorio": "siempre para arriba (ceil)",
-  "efecto_hoy": "purchase_plan_for_candidate usa math.ceil"
+  "valor": "Redondear al peso MAS CERCANO, no siempre hacia arriba.",
+  "efecto_hoy": "Cambia el calculo: hoy resolved_requested_amount() usa ceil() (siempre arriba). Segun Tati va round() al mas cercano. PENDIENTE de cambiar en app_local/server.py.",
+  "cita_tati": "redondea siempre hacia el peso que este mas cercano.",
+  "respondido_en": "2026-09-14"
  },
  "sufijo_R": {
   "pregunta": "C-005",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "Que significa la R al final de algunos nombres del pedido",
-  "valor": null,
-  "default_provisorio": "ignorarla al buscar en el proveedor"
+  "valor": "La R suelta al final del nombre es basura: queda cuando el sistema borra el 'X100G' de 'CACAO AMARGO ALCALINO X100GR' y le deja la R. Ignorarla.",
+  "cita_tati": "en el sistema fugura: CACAO AMARGO ALCALINO X100GR debe ser porque el asistente borra X100G pero la R no y queda en la descripcion del producto. ignorala",
+  "respondido_en": "2026-09-14",
+  "efecto_hoy": "Ignorar la R final al normalizar nombres Buena Vida, en normalize_product_key()."
  },
  "cantidad_sin_unidad": {
   "pregunta": "C-006",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "Un numero pelado en la columna cantidad, son unidades del envase que dice el nombre?",
-  "valor": null,
-  "default_provisorio": "unidades del envase"
+  "valor": "Correcto como se toma hoy: sin unidad, el numero son paquetes.",
+  "cita_tati": "sí esta bien como lo tomas. puede que haya algun error en alguna descripcion del producto en el sistema pero en este momento no se me ocurre cual podria ser",
+  "respondido_en": "2026-09-14"
  },
  "sin_stock": {
   "pregunta": "C-007",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "Que hacer con productos marcados sin stock en la web",
-  "valor": null,
-  "default_provisorio": "no cargar, avisar"
+  "valor": "Al terminar la carga, informe con TODOS los que no entraron por falta de stock, con un reemplazo sugerido o en que otra distribuidora pedirlo, y el nivel de urgencia (no necesario / urgente). Si no se entera a tiempo, se da cuenta cuando llega la mercaderia y ya no llega a rehacer el pedido.",
+  "cita_tati": "cuando la web no te permite cargarlos (creo que en la mayoria de las tiendas online cuando no tienen stock no te permiten cargar el producto al carrito) deberías darme, al finalizar la carga del carrito, un informe en donde me indiques todos los productos que no pudiste cargar al carrito por falta de stock, sugerir un reemplazo, o indicar otra distribuidora a la cual pedirselo e indicar el nivel de urgencia (no necesario/urgente). porque hay productos que son muy importantes tenerlos esa semana porque son de alta rotacion, entonces si no lo cargas y yo no me entero, me voy a dar cuenta recien cuando me llegue la mercaderia al negocio y no voy a tener tiempo de volver a hacer un pedido teniendo en cuenta los tiempos de entrega de las distribuidoras y los viajes qe realizan los comisionistas.",
+  "respondido_en": "2026-09-14"
  },
  "precios_dispares": {
   "pregunta": "C-008",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "Mismo producto listado dos veces con precios muy distintos",
-  "valor": null,
-  "default_provisorio": "no elegir solo, preguntar",
-  "umbral_sospecha": 1.3
+  "valor": "Siempre el mas barato. Si la diferencia es enorme, preguntarle.",
+  "umbral_sospecha": 1.3,
+  "cita_tati": "siempre el mas barato, a menos que la diferencia sea enorme pahi si preguntame.",
+  "respondido_en": "2026-09-14",
+  "efecto_hoy": "excedente_bloqueado() ya frena el excedente. Falta la regla de precio: elegir el mas barato salvo diferencia enorme."
  },
  "buscar_mas_barato": {
   "pregunta": "C-009",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "Proponer alternativas mas baratas de otra marca",
-  "valor": null,
-  "default_provisorio": "no, cargar lo que se pidio"
+  "valor": "Si se encuentra mas barato en otro lado, proponerselo.",
+  "cita_tati": "proponelo",
+  "respondido_en": "2026-09-14"
  },
  "diferencias_entre_sucursales": {
   "pregunta": "C-010",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "El criterio cambia entre El Trebol y San Jorge",
-  "valor": null,
-  "default_provisorio": "mismo criterio para las dos; las equivalencias se comparten"
+  "valor": "NO es el mismo criterio para las dos sucursales: hay productos que se venden mas en El Trebol y otros en San Jorge.",
+  "cita_tati": "no es el mismo criterio, porque hay productos que se venden mas en el trebol que en san jorge y viceversa.",
+  "respondido_en": "2026-09-14"
  },
  "tope_de_gasto": {
   "pregunta": "C-011",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "Monto maximo por pedido, o aviso si sale mucho mas caro que lo normal",
-  "valor": null,
-  "default_provisorio": "sin tope; no avisar"
+  "valor": "Arriba de $1.000.000 un pedido es un exceso y hay que revisar si no hay algo mal cargado (caso real: faltaban 7 cubanitos y se cargaron 7 cajas de 10). El unico proveedor que puede llegar legitimamente a ese monto es Pepino; Almacen del Celiaco para El Trebol tal vez. Si se pasa, revisar el carrito y dejar de lado lo de baja rotacion para priorizar lo importante.",
+  "cita_tati": "generalmente si un pedido sale arriba de 1 millon es un exceso, hay que ver si no esta mal cargado algo (por ejemplo, faltaban 7 unidades de cubanitos arbanit en el stock y el asistente en lugar de cargar 1 caja de 10 cubanitos arbanit cargó 7 cajas, porque puede pasar que en la descripcion del producto en la web del proveedor no este bien detallado que es por caja). el unico proveedor que puede llegar a esos importes es Pepino, el resto son todos menos. Almacen del celiaco para el trebol puede ser, pero habria que revisar el carrito para ver si podemos dejar de lado algunos productos de baja rotacion para priorizar los importantes y no generar un gasto excesivo.",
+  "respondido_en": "2026-09-14",
+  "efecto_hoy": "Falta: sumar el total del carrito al terminar y avisar si pasa de $1.000.000."
  },
  "productos_discontinuados": {
   "pregunta": "C-012",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "Armar lista de productos que no aparecen hace varios pedidos",
-  "valor": null,
-  "default_provisorio": "anotarlos en PREGUNTAS PARA TATI cada vez"
+  "valor": "Correcto: si un producto deja de aparecer en la lista de Dux, NO pedirlo.",
+  "cita_tati": "si perfecto",
+  "respondido_en": "2026-09-14"
  },
  "caja_cerrada_pedido_chico": {
   "pregunta": "C-013",
-  "respondido": false,
+  "respondido": true,
   "descripcion": "Pedis menos unidades de las que trae la caja cerrada",
-  "valor": null,
-  "default_provisorio": "no cargar solo: va a la revision de Tati",
-  "nota": "El default decia \"cargar la caja\", pero el codigo hace lo contrario: excedente_bloqueado() en app_local/server.py frena el excedente para que no salga como resuelto automatico. Se alineo el criterio con el codigo, que es la opcion conservadora. Cuando Tati conteste C-013 manda su respuesta, no esto."
+  "valor": "Pedir la caja cerrada cuando falta el 60-70% o mas de la caja. Si faltan 7 u 8 de una caja de 12, SI. Si faltan 5 o 6, NO, porque queda media caja en stock. Excepcion: marcas de altisima rotacion como QUE LO PALEO, donde conviene tener una caja en deposito y una exhibida.",
+  "cita_tati": "cuando falte el 60 o 70% de la caja pedí la caja completa. es decir, si faltan 7 u 8 barritas en una caja de doce, si pedila. si faltan 5 o 6, NO, porque todavia me queda la mitad de la caja en stock. A EXCEPCION si lo que se pide es, por ejemplo, barritas de la marca QUE LO PALEO que estan teniendo muchisima rotacion, entonces hay que considerar tener una caja de stock en deposito y una exhibida.",
+  "respondido_en": "2026-09-14",
+  "efecto_hoy": "Reemplaza el default que decia 'no cargar solo'. Ahora hay un umbral usable: faltante >= 60% de la caja -> pedir la caja."
  },
  "marcas_que_no_estan_en": {
   "_que_es": "Marcas confirmadas como no disponibles en un proveedor. Evita re-buscarlas todas las semanas. Solo se agrega una marca aca cuando Tati lo confirma, nunca por no haberla encontrado una vez.",

@@ -213,3 +213,23 @@ La lista completa quedo en `piloto-pedido/sin-identificador.json`.
 `resolver-id-odoo.js` / `resolver-id-woo.js` sobre esa lista y grabar el id que devuelve.
 Se puede hacer durante la proxima corrida de pedido, no hace falta una tarea aparte.
 Hasta entonces siguen `confirmado`: son matcheos correctos, lo que falta es el identificador.
+
+## P-009 - Tres criterios de Tati que piden cambiar codigo (2026-09-14)
+
+Tati contesto los 13 criterios. Tres no se pueden dejar solo escritos, hay que tocar codigo:
+
+**C-004 - Redondeo.** Dijo: *"redondea siempre hacia el peso que este mas cercano"*.
+Hoy `resolved_requested_amount()` en `app_local/server.py` y los scripts de carga usan
+`ceil` (siempre para arriba). Medido: cambia 2 lineas de los 4 pedidos del 14/09, las dos
+comprando de mas (35 kg de avena -> 2 bolsas de 30 = 60 kg, cuando va 1). Ya se corrigio a
+mano en los carritos, falta cambiarlo en el codigo. Minimo 1, nunca 0.
+
+**C-011 - Tope de gasto.** Dijo que arriba de $1.000.000 un pedido es un exceso y hay que
+revisar si algo esta mal cargado. Falta: sumar el total del carrito al terminar y avisar.
+Su ejemplo es exactamente el bug de L-009: *"faltaban 7 unidades de cubanitos y el asistente
+cargo 7 cajas de 10"*.
+
+**C-005 - El sufijo R.** `CACAO AMARGO ALCALINO R` tiene una R suelta que queda cuando el
+sistema le borra el `X100G` al nombre. Falta ignorarla en `normalize_product_key()`.
+
+Los 13 criterios con la cita textual estan en `memoria/criterios.json`.

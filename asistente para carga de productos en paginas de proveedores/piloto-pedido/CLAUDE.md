@@ -89,7 +89,11 @@ Antes de cargar cualquier cosa, mira `cantidad.unidad` de cada linea:
 | Lo que dice el pedido | Que significa | Que cargas |
 |---|---|---|
 | `{"valor": 10, "unidad": ""}` | 10 paquetes | 10 |
-| `{"valor": 150, "unidad": "kg"}` | 150 KILOS | `ceil(150 / tamaño del pack)` |
+| `{"valor": 150, "unidad": "kg"}` | 150 KILOS | `redondear(150 / tamaño del pack)` |
+
+**Se redondea al mas cercano, NO siempre para arriba** (criterio C-004 de Tati:
+*"redondea siempre hacia el peso que este mas cercano"*). Con `ceil`, 35 kg de avena en
+bolsas de 30 daban 2 bolsas = 60 kg. Al mas cercano da 1 bolsa = 30 kg. El minimo es 1.
 
 El 2026-09-14 se cargaron **150 bolsas de 25 kg** (3.750 kg) porque se leyo el 150 como si
 fueran bolsas. Eran 6. Pasaba en 17 lineas de 4 pedidos.
