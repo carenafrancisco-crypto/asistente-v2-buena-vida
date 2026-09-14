@@ -1,0 +1,38 @@
+[
+ {
+  "product_id": "1574",
+  "nombre": "Mani Repelado Tostado Sin Sal S1 A x 1kg - Cundis",
+  "cargado": 14,
+  "correcto": 25
+ },
+ {
+  "product_id": "2369",
+  "nombre": "Pasta de Mani x 360grs x 1u - Nutz",
+  "cargado": 3,
+  "correcto": 2
+ },
+ {
+  "product_id": "1647",
+  "nombre": "Pasas de Uva sin Semillas Sultaninas x 1kg - Cundis",
+  "cargado": 4,
+  "correcto": 5
+ },
+ {
+  "product_id": "4286",
+  "nombre": "Mermelada de Arandanos x 450grs x 1u - Beepure",
+  "cargado": 3,
+  "correcto": 1
+ },
+ {
+  "product_id": "4283",
+  "nombre": "Mermelada de Frutilla x 450grs x 1u - Beepure",
+  "cargado": 3,
+  "correcto": 1
+ },
+ {
+  "product_id": "4275",
+  "nombre": "Mermelada de Frutos del bosque x 450grs x 1u - Beepure",
+  "cargado": 3,
+  "correcto": 1
+ }
+]

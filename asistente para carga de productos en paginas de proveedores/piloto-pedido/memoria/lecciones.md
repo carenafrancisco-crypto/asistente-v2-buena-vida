@@ -417,3 +417,25 @@ arreglo el carrito y se le avisa a Tati.
 **Regla:** es un chequeo de un segundo y hay que hacerlo siempre. Si dos productos
 distintos del pedido resuelven al MISMO producto del proveedor, una de las dos
 equivalencias esta mal. Salvo que sean el mismo producto escrito de dos formas, que pasa.
+
+---
+
+## L-020 - Cargar dos veces el mismo producto lo DUPLICA
+
+**Origen:** 2026-09-14. Todo el carrito habia quedado al doble.
+
+`/shop/cart/update_json` con `add_qty` **suma** a lo que ya hay. Durante la corrida se
+cargo en varias pasadas (la tanda inicial, el rescate de los que fallaron, los que contesto
+Tati) y varios productos entraron en mas de una. Pidio 8, quedaron 16. Pidio 1, quedaron 2.
+
+**Regla:** despues de todas las pasadas, NO confiar en la suma. Recalcular desde el pedido
+cuanto tiene que haber de cada producto del proveedor, **sumando todas las lineas del
+pedido que apuntan a ese mismo producto**, y fijar la cantidad con `set_qty`.
+
+La cuenta se hace por producto del PROVEEDOR, no por linea del pedido: dos productos
+distintos de Buena Vida pueden ir al mismo producto del proveedor (a veces bien, porque
+Dux lo tiene cargado dos veces; a veces mal, ver L-019). En los dos casos lo que va al
+carrito es la suma.
+
+**Y la unica forma de estar seguro es mirar.** Este error sobrevivio a todas las
+verificaciones automaticas porque cada pasada, por separado, cargaba bien.

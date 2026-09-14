@@ -1,0 +1,58 @@
+[
+ {
+  "nombre": "Pelon x 1kg",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "DURAZNO MEDALLON",
+  "pidio": "1 kg"
+ },
+ {
+  "nombre": "Mani Repelado Tostado Sin Sal S1 A x 1kg - Cundis",
+  "cargado": 14,
+  "correcto": 25,
+  "bv": "MANI SIN SAL",
+  "pidio": "25 kg"
+ },
+ {
+  "nombre": "Pasta de Mani x 360grs x 1u - Nutz",
+  "cargado": 3,
+  "correcto": 2,
+  "bv": "NUTZ PASTA DE MANI 380G",
+  "pidio": "2"
+ },
+ {
+  "nombre": "Pasas de Uva sin Semillas Sultaninas x 1kg - Cundis",
+  "cargado": 4,
+  "correcto": 5,
+  "bv": "PASAS DE UVA SULTANINAS",
+  "pidio": "4.5 kg"
+ },
+ {
+  "nombre": "Mermelada de Arandanos x 450grs x 1u - Beepure",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "BEEPURE MERMELADA ARANDANOS",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Mermelada de Frutilla x 450grs x 1u - Beepure",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "BEEPURE MERMELADA FRUTILLA",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Mermelada de Frutos del bosque x 450grs x 1u - Beepure",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "BEEPURE MERMELADA FRUTOS DEL BOSQUE",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Pelon x 1kg",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "DURAZNO PELON",
+  "pidio": "1 kg"
+ }
+]

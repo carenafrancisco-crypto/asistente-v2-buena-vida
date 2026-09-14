@@ -1,0 +1,136 @@
+
+=== CARRITO ACTUAL: 292 unidades ===
+   x1    Caja x12 alfajores - CHOCOLATE - Felices
+   x3    Queso cremoso de almendras x250g - Felices
+   x1    Dulce de leche REPOSTERO x350g - Felices
+   x4    Hummus PALTA y OLIVA x220g - Felices
+   x1    Hamburguesas KARNEVIL x2u - Felices
+   x1    Milanesas sabor CARNE x2u - Felices
+   x6    Queso untable de almendras x200g - Felices
+   x6    Hummus CLASICO - Kyros
+   x1    Caja x12 barritas RAW - ARANDANOS - LadduBar
+   x1    Caja x12 barritas RAW - BROWNIE - LadduBar
+   x1    Caja x12 barritas RAW - FRUTOS ROJOS - LadduBar
+   x1    Caja x12 barritas RAW - NARANJA y CACAO - LadduBar
+   x3    NotChicken CRISPY 2x100g - NotCo
+   x2    NotMilaMeat 2x110g - Nueva receta - NotCo
+   x1    NotProteinBar BERRY PIE x12u - NotCo
+   x1    NotProteinBar CHOCOLATE BROWNIE x12u - NotCo
+   x1    Medallones de QUINOA y ESPINACA x4u - Nutree
+   x1    Medallones de QUINOA ROJA y MIX de HONGOS x4u - Nutree
+   x1    Medallones de QUINOA y LENTEJAS x4u - Nutree
+   x1    Pack x8 alfajores SIN AZUCAR (mani y pasas de uva) - Nutrira
+   x2    Tofu clasico FIRME - Soyland
+   x1    Pasta dental x100g - Sri Sri
+   x1    Pasta dental x50g - Sri Sri
+   x1    Ultra blanqueadora x100g - Sri Sri
+   x2    Caja x6u - Alfajor KETO PASTA de MANI - Vento
+   x1    Ñoquis KETO de ESPINACA - Vento
+   x1    Caja x12 alfajores PROTEICOS - LIMON y MARROC- Meltaim
+   x1    NotChori x4u - NotCo
+   x1    Hummus de AJO AHUMADO - Kyros
+   x1    NotProteinBar crunchy POPCORN x12u - NotCo
+   x1    Caja x12 - Bits de MANI y DATILES - Felices
+   x1    Yog COLCHON - PITAYA y GUAYABA s/AZUCARc - Quimya
+   x1    Yog COLCHON - PIÑA s/AZUCAR - Quimya
+   x3    Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO 
+   x3    Medallones de QUINOA y AZDUKI x4u - Nutree
+   x1    Waffles congelados BANANA y COCO x6u - Belgica
+   x1    Tarta KETO CAPRESSE - Vento
+   x1    Pancakes de BANANA x4u - Bygiro
+   x1    Pancakes de MANZANA y CANELA x4u - Bygiro
+   x1    Yog POWER PRO - VAINILLA CARAMEL - Quimya
+   x1    Caja x12 barritas proteicas - MANTECA de MANI - Holsom
+   x3    Pancakes de CHOCOLATE x4u - Bygiro
+   x3    Pancakes KETO x4u - Bygiro
+   x1    Caja x6u - Alfajor KETO AVELLANAS - Vento
+   x1    Caja x12 barras proteicas - DATILES y CHOCOLATE - Brava
+   x1    Pancakes KETO de CHOCOLATE x4u - Bygiro
+   x1    Babaganush - Kyros
+   x1    BEBIDA de CASTAÑAS s/AZUCAR x1l - Vivet
+   x1    Pancakes de FRUTOS ROJOS x4u - Bygiro
+   x1    Caja x12 barras - FRUTILLA, NARANJA y FRUTOS SECOS - Brava
+   x2    Salmas Galletitas Horneadas - Zenissimo
+   x1    Tarta KETO de VERDURA y QUESO - Vento
+   x1    Medallones de QUINOA, espinaca y zucchini x4u - Mundo Vegeta
+   x10   Caja x16u - Boost - Barrita ENERGÉTICA de MANI, MEMBRILLO y 
+   x1    Waffles congelados CACAO AMARGO x6u - Belgica
+   x1    ÑOQUIS de papa SIN TACC x500g - Orali
+   x2    Yerba organica - Porongo
+   x1    Bastoncitos de mung, cebolla y BROCOLI x400g - Mundo Vegetal
+   x1    NotMilaMeat c/SEMILLAS 2x110g - NotCo
+   x3    Postre OREO KETO x200g - Vento
+   x1    Relleno de ZUCCHINI CONGELADO x1kg - Conosud
+   x1    Acelga CONGELADA x1kg - Conosud
+   x1    NUTRISOUP - SOPA de VEGETALES deshidratados x260g - Nutriraw
+   x1    Caja x12 alfajores - MANI - Felices
+   x1    Hamburguesas BIG CLASSIC x2 unid. - Felices
+   x24   Hummus de GARBANZOS x220g - Felices
+   x2    Milanesas sabor POLLO x2u - Felices
+   x2    Veganesa doypack x200g - Felices
+   x8    Yogur c/colchon de frutos del bosque x125g - Felices
+   x4    Yogur firme DURAZNO x170g - Felices
+   x4    Yogur firme FRUTILLA x170g - Felices
+   x8    Pan de HAMBURGUESA x60g - Frank's
+   x1    Caja x12 barritas RAW - CHOCO COCO - LadduBar
+   x1    Caja x12 barritas RAW - COCO - LadduBar
+   x1    Caja x12 barritas RAW - MENTA GRANIZADA - LadduBar
+   x6    Cepillo de dientes (cerdas suave) - Sri Sri
+   x6    Cepillo de dientes NIÑOS (cerdas suave) - Sri Sri
+   x4    NotHotDog x250g - NotCo
+   x1    Pack x8 alfajores MARRAWCO (mani, chocolate y coco) - Nutrir
+   x1    Pack x8 alfajores MOUSSE DE CAFE - Nutriraw
+   x4    Tostis SARRACENO activado - Shiva
+   x4    Galletitas Baby de PERA x150g - Smookies
+   x2    Tofu AHUMADO - Soyland
+   x2    Tofu PESTO - Soyland
+   x2    Caja x2u - Dona KETO c/FRUTOS ROJOS - Vento
+   x4    Fideos KETO CINTAS - Vento
+   x2    Fideos KETO MOSTACHOLES x500g - Vento
+   x1    NotProteinBar crunchy CHOCOMANI x12u - NotCo
+   x1    Caja x12 barritas RAW - AVELLANAS - LadduBar
+   x1    Caja x12 barritas RAW - ALMENDRAS - LadduBar
+   x2    Filete rebozado x6u - Etosha
+   x4    Yog - ARANDANOS s/AZUCAR (de coco) - Quimya
+   x2    Repelente natural - Sri Sri
+   x1    Caja x12 barritas proteicas - CHOCOLATE AMARGO c/NARANJA - H
+   x1    Caja x12 barras - CHOCO y COCO - Brava
+   x20   Galletitas de CACAO y CHOCOLATE x72g - Integra
+   x2    Pizza CAPRESSE x300g - Naturalrroz
+   x2    Pizza c/QUESO VEGAN x300g - Naturalrroz
+   x2    Yogur natural x200g - Diletto
+   x1    Medallones de ZANAHORIA, cebolla, quinoa x4u - Mundo Vegetal
+   x1    Milanesas de ESPINACA x4u - Mundo Vegetal
+   x1    Falafel x300g - Mundo Vegetal
+   x2    ÑOQUIS de ESPINACA SIN TACC x500g - Orali
+   x1    Cafe BRASIL MOLIDO x100g - Ruffo
+   x1    Crema de CAJU sabor ACEITUNAS - Vivet
+   x1    Caja x12 barritas - Protein Bar - Pont
+   x1    Caja x12 barritas proteicas - CHOCOLATE - Holsom
+   x10   Galletitas de MANI y ALMENDRAS x72g - Integra
+   x2    Tapa de empanadas SIN TACC - Orali
+   x1    Dulce de leche de almendras x250g - Felices
+   x1    Caja x12 barritas PROTEICAS - PISTACHO y DATILES - Felices
+   x1    PROVOLETA de almendras x250g - Felices
+   x1    Caja x12 alfajores - proteicos PISTACHO - LadduBar
+   x1    Caja x12 alfajores - proteicos de MANI - LadduBar
+   x2    Granola c/FRUTOS SECOS s/AZUCAR x230g - San Lucas
+   x2    Fideos PROTEICOS de ARVEJA y GARBANZOS x250g - Ceral
+   x2    Yogur batido PROTEICO FRUTOS ROJOS - Dahi
+   x2    Yogur batido PROTEICO s/AZUCAR - Dahi
+   x1    Yogur batido PROTEICO de VAINILLA - Dahi
+   x3    Granola PROTEICA PASTA DE MANI x700g - Integra
+   x1    Caja x12 barritas - CHOCOLATE, COCO y DDL - Integra
+   x1    Caja x12 barritas - CHOCOLATE y AVELLANAS - Integra
+   x1    Pizza c/QUESO x300g - Naturalrroz
+   x1    Caja x12 alfajores - CHOCOLATE - LadduBar
+   x1    Yogur s/azucar sabor FRUTILLA - Coco Iogo
+   x1    Yogur s/azucar sabor FRUTOS DEL BOSQUE - Coco Iogo
+   x2    Yogur de coco NEUTRO x320g - Coco Iogo
+   x2    Caja x8u - Alfajor BLACK- CACAO y DATILES s/AZUCAR - Nutrira
+   x1    Caja x2u - Dona KETO de PISTACHO y CHOCOLATE BLANCO - Vento
+   x1    Postre KETO de LIMON x200g - Vento
+   x1    Pancakes CLASICOS x4u - Bygiro
+   x1    Caja x12 barritas - CHOCOLATE, BANANA y DDL - Integra
+   x1    Caja x12 barritas - CHOCOLATE y PASTA de MANI - Integra
+   x1    Caja x10 barritas PROTEICAS - Banana - Integra

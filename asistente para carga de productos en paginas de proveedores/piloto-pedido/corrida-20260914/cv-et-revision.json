@@ -1,0 +1,261 @@
+[
+ {
+  "nombre": "Hummus de GARBANZOS x220g - Felices",
+  "cargado": 24,
+  "correcto": 12,
+  "bv": "FELICES LAS VACAS HUMMUS DE GARBANZO CLASICO",
+  "pidio": "12"
+ },
+ {
+  "nombre": "Milanesas sabor POLLO x2u - Felices",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "FELICES LAS VACAS MILA SABOR POLLO 2U",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Veganesa doypack x200g - Felices",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "FELICES LAS VACAS VEGANESA",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Yogur c/colchon de frutos del bosque x125g - Felices",
+  "cargado": 8,
+  "correcto": 4,
+  "bv": "FELICES LAS VACAS YOGURT CON COLCHON DE FRUTAS FRUTOS ROJOS",
+  "pidio": "4"
+ },
+ {
+  "nombre": "Yogur firme DURAZNO x170g - Felices",
+  "cargado": 4,
+  "correcto": 2,
+  "bv": "FELICES LAS VACAS YOGURT FIRME DURAZNO",
+  "pidio": "2"
+ },
+ {
+  "nombre": "Yogur firme FRUTILLA x170g - Felices",
+  "cargado": 4,
+  "correcto": 2,
+  "bv": "FELICES LAS VACAS YOGURT FIRME FRUTILLA",
+  "pidio": "2"
+ },
+ {
+  "nombre": "Pan de HAMBURGUESA x60g - Frank's",
+  "cargado": 8,
+  "correcto": 4,
+  "bv": "FRANKS PAN DE HAMBURGUESA UNIDAD",
+  "pidio": "4"
+ },
+ {
+  "nombre": "Cepillo de dientes (cerdas suave) - Sri Sri",
+  "cargado": 6,
+  "correcto": 3,
+  "bv": "MERAKI SUDANTA SRI SRI CEPILLO DE DIENTES DE BAMBU",
+  "pidio": "3"
+ },
+ {
+  "nombre": "Cepillo de dientes NIÑOS (cerdas suave) - Sri Sri",
+  "cargado": 6,
+  "correcto": 3,
+  "bv": "MERAKI SUDANTA SRI SRI CEPILLO DE DIENTES DE BAMBU KIDS",
+  "pidio": "3"
+ },
+ {
+  "nombre": "NotChicken CRISPY 2x100g - NotCo",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "NOTCO NOT CHICKEN CRISPY X2U",
+  "pidio": "1"
+ },
+ {
+  "nombre": "NotHotDog x250g - NotCo",
+  "cargado": 4,
+  "correcto": 2,
+  "bv": "NOTCO NOT HOT DOG 250GR",
+  "pidio": "2"
+ },
+ {
+  "nombre": "NotMilaMeat 2x110g - Nueva receta - NotCo",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "NOTCO NOT MILA CARNE X2U",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Medallones de QUINOA y AZDUKI x4u - Nutree",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "NUTREE MEDALLONES CRIOLLA X4 SIN TACC",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Tostis SARRACENO activado - Shiva",
+  "cargado": 4,
+  "correcto": 2,
+  "bv": "SHIVA TOSTADITAS SARRACENO GERMINADO",
+  "pidio": "2"
+ },
+ {
+  "nombre": "Galletitas Baby de PERA x150g - Smookies",
+  "cargado": 4,
+  "correcto": 2,
+  "bv": "SMOOKIES GALLETITAS BABY PERA 150G",
+  "pidio": "2"
+ },
+ {
+  "nombre": "Tofu AHUMADO - Soyland",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "SOYLAND TOFU AHUMADO",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Tofu PESTO - Soyland",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "SOYLAND TOFU PESTO",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Pasta dental x100g - Sri Sri",
+  "cargado": 1,
+  "correcto": 3,
+  "bv": "SRI SRI PASTA DENTAL AYURVEDICA 100G",
+  "pidio": "3"
+ },
+ {
+  "nombre": "Ultra blanqueadora x100g - Sri Sri",
+  "cargado": 1,
+  "correcto": 3,
+  "bv": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA 100G",
+  "pidio": "3"
+ },
+ {
+  "nombre": "Caja x2u - Dona KETO c/FRUTOS ROJOS - Vento",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "VENTO DONAS DE ALMENDRAS RELLENAS CON FRUTOS ROJOS 2U",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Fideos KETO CINTAS - Vento",
+  "cargado": 4,
+  "correcto": 2,
+  "bv": "VENTO FIDEOS CINTAS CON H ALMENDRA",
+  "pidio": "2"
+ },
+ {
+  "nombre": "Fideos KETO MOSTACHOLES x500g - Vento",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "VENTO FIDEOS MOSTACHOLES H. ALMENDRA",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Medallones de QUINOA y AZDUKI x4u - Nutree",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "NUTREE MEDALLONES DE QUINOA Y AZDUKI X4U",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Filete rebozado x6u - Etosha",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "ETOSHA FILETE VEGETAL REBOZADO X4U",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Pancakes de CHOCOLATE x4u - Bygiro",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "BYGIRO PANCAKES CHOCOLATE",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Yog - ARANDANOS s/AZUCAR (de coco) - Quimya",
+  "cargado": 4,
+  "correcto": 2,
+  "bv": "QUIMYA S/AZUCAR FRUTOS DEL BOSQUE",
+  "pidio": "2"
+ },
+ {
+  "nombre": "Pancakes de CHOCOLATE x4u - Bygiro",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "BY GIRO PANCAKES CHOCOLATE 4U",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Pancakes KETO x4u - Bygiro",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "BY GIRO PANCAKES KETO 4U",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Repelente natural - Sri Sri",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "SRISRI REPELENTE NATURAL",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Postre OREO KETO x200g - Vento",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "VENTO OREO",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Pancakes KETO x4u - Bygiro",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "BYGIRO PANCAKES KETO",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Postre OREO KETO x200g - Vento",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "VENTO POSTRE OREO KETO X200GR",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Galletitas de CACAO y CHOCOLATE x72g - Integra",
+  "cargado": 20,
+  "correcto": 10,
+  "bv": "INTEGRA GALLETITA DE CACAO Y CHOCOLATE X72G",
+  "pidio": "10"
+ },
+ {
+  "nombre": "NotChicken CRISPY 2x100g - NotCo",
+  "cargado": 3,
+  "correcto": 1,
+  "bv": "NOTCO NOT CHICKEN CRISPY X 2UN",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Pizza CAPRESSE x300g - Naturalrroz",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "NATURALRROZ PIZZA DE ARROZ SABOR CAPRESSE",
+  "pidio": "1"
+ },
+ {
+  "nombre": "Pizza c/QUESO VEGAN x300g - Naturalrroz",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "NATURALRROZ PIZZA VEGAN MOZZARELLA VEGETAL",
+  "pidio": "1"
+ },
+ {
+  "nombre": "NotMilaMeat 2x110g - Nueva receta - NotCo",
+  "cargado": 2,
+  "correcto": 1,
+  "bv": "NOTCO NOT MILA MEAT X2",
+  "pidio": "1"
+ }
+]
