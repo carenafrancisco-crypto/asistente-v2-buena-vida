@@ -1,0 +1,62 @@
+[
+ {
+  "product_id": "9252",
+  "cant": 1,
+  "nombre": "Cafe BRASIL MOLIDO x100g - Ruffo",
+  "bv": "RUFFO CAFE BRASIL MOLIDO 100G",
+  "url": "https://conscienciav.adhoc.ar/shop/2800-cafe-brasil-molido-x100g-ruffo-10462?search=BRASIL",
+  "template_id": "10462",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9422",
+  "cant": 1,
+  "nombre": "Rebozador PROTEICO x500g - Vento",
+  "bv": "VENTO REBOZADOR PROTEICO 500G",
+  "url": "https://conscienciav.adhoc.ar/shop/1690-rebozador-proteico-x500g-vento-10632?search=REBOZADOR",
+  "template_id": "10632",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3582",
+  "cant": 2,
+  "nombre": "NUGGETS de TOFU x300g - Soyana",
+  "bv": "SOYANA NUGGETS DE TOFU X300GR S/TACC",
+  "url": "https://conscienciav.adhoc.ar/shop/292-nuggets-de-tofu-x300g-soyana-4792?search=NUGGETS",
+  "template_id": "4792",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7752",
+  "cant": 1,
+  "nombre": "Relleno de ESPINACA CONGELADO x1kg - Conosud",
+  "bv": "CONOSUD RELLENO DE ESPINACA 1KG",
+  "url": "https://conscienciav.adhoc.ar/shop/4014-relleno-de-espinaca-congelado-x1kg-conosud-8962?search=ESPINACA",
+  "template_id": "8962",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9608",
+  "cant": 1,
+  "nombre": "Crema de CAJU sabor NATURAL - Vivet",
+  "bv": "VIVET CREMA DE CAJU SABOR NATURAL",
+  "url": "https://conscienciav.adhoc.ar/shop/3806-crema-de-caju-sabor-natural-vivet-10818?search=NATURAL",
+  "template_id": "10818",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9609",
+  "cant": 1,
+  "nombre": "Crema de CAJU sabor ACEITUNAS - Vivet",
+  "bv": "VIVET CREMA DE CAJU SABOR ACEITUNAS",
+  "url": "https://conscienciav.adhoc.ar/shop/3805-crema-de-caju-sabor-aceitunas-vivet-10819?search=ACEITUNAS",
+  "template_id": "10819",
+  "cambio_id": true,
+  "tiene_variantes": true
+ }
+]

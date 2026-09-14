@@ -1,0 +1,65 @@
+[
+ {
+  "bv": "CEBOLLA EN ESCAMAS",
+  "cant": 1,
+  "product_id": "2415",
+  "nombre": "Cebolla en escamas x 1kg",
+  "url": "https://distribuidorapepino.com.ar/shop/esceebs001-cebolla-en-escamas-x-1kg-2415?search=CEBOLLA+ESCAMAS",
+  "precio": "12.081,56",
+  "motivo": "unico resultado, nombre igual"
+ },
+ {
+  "bv": "GARBANZOS",
+  "cant": 10,
+  "product_id": "2295",
+  "nombre": "Garbanzos 8/9mm x 1kg - Cundis",
+  "url": "https://distribuidorapepino.com.ar/shop/clgarbs001-garbanzos-8-9mm-x-1kg-cundis-2295?search=GARBANZOS",
+  "precio": "1.784,77",
+  "motivo": "el otro es harina de garbanzos, distinto producto. 1kg es el pack chico"
+ },
+ {
+  "bv": "PETALOS DE ROSA R",
+  "cant": 1,
+  "product_id": "4447",
+  "nombre": "Petalos de Rosas x 500grs",
+  "url": "https://distribuidorapepino.com.ar/shop/yhprbs50001-petalos-de-rosas-x-500grs-4447?search=PETALOS+ROSA",
+  "precio": "16.659,81",
+  "motivo": "solo hay 10kg o 500grs; para 1 unidad va el de 500grs"
+ },
+ {
+  "bv": "CACAO AMARGO ALCALINO R",
+  "cant": 3,
+  "product_id": "4288",
+  "nombre": "Cacao amargo en polvo alcalino x 1kg",
+  "url": "https://distribuidorapepino.com.ar/shop/hacacapq001-cacao-amargo-en-polvo-alcalino-x-1kg-4288?search=CACAO+AMARGO+ALCALINO",
+  "precio": "9.227,94",
+  "motivo": "mismo producto en 1kg y 25kg; va el de 1kg"
+ },
+ {
+  "bv": "BEEPURE MERMELADA ARANDANOS",
+  "cant": 1,
+  "product_id": "4348",
+  "nombre": "Mermelada de Arandanos x 450grs x 1u - Beepure",
+  "url": "https://distribuidorapepino.com.ar/shop/dpbpmafr45001-mermelada-de-arandanos-x-450grs-x-1u-beepure-4348?search=BEEPURE+MERMELADA+ARANDANOS",
+  "precio": "5.683,52",
+  "motivo": "el pedido no dice light, asi que va la comun, x1u"
+ },
+ {
+  "bv": "BEEPURE MERMELADA FRUTILLA",
+  "cant": 1,
+  "product_id": "4345",
+  "nombre": "Mermelada de Frutilla x 450grs x 1u - Beepure",
+  "url": "https://distribuidorapepino.com.ar/shop/dpbpmffr45001-mermelada-de-frutilla-x-450grs-x-1u-beepure-4345?search=BEEPURE+MERMELADA+FRUTILLA",
+  "precio": "5.071,29",
+  "motivo": "el pedido no dice light, asi que va la comun, x1u"
+ },
+ {
+  "bv": "BEEPURE MERMELADA FRUTOS DEL BOSQUE",
+  "cant": 1,
+  "product_id": "4337",
+  "nombre": "Mermelada de Frutos del bosque x 450grs x 1u - Beepure",
+  "url": "https://distribuidorapepino.com.ar/shop/dpbpmfbfr45001-mermelada-de-frutos-del-bosque-x-450grs-x-1u-beepure-4337?search=BEEPURE+MERMELADA+FRUTOS",
+  "precio": "5.679,07",
+  "motivo": "el pedido no dice light, asi que va la comun, x1u"
+ }
+]

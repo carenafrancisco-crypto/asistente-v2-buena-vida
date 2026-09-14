@@ -1,0 +1,737 @@
+LO QUE QUEDA - pedidos del 14/09  (segunda vuelta)
+
+Este archivo REEMPLAZA la lista anterior de lo que faltaba.
+Ya busque todo en la web del proveedor. Lo que esta aca es lo que no pude resolver yo.
+Los carritos NO estan comprados.
+
+============================================================
+PEPINO - SAN JORGE  -  21 para vos
+============================================================
+
+  PEDISTE x1  CEBOLLA EN ESCAMAS
+     quedan 2 productos distintos, no elijo yo
+
+  PEDISTE x4  CIRUELAS SIN CAROZO
+     quedan 2 productos distintos, no elijo yo
+
+  PEDISTE x2  COLINAS DEL REY ACEITE OLIVA 2L
+     no hay nada parecido en el catalogo
+
+  PEDISTE x10  GARBANZOS
+     quedan 2 productos distintos, no elijo yo
+
+  PEDISTE x12  DOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x1  MIX FRUTOS ROJOS CUBITOS
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x3  CASTAÑAS DE CAJU PARTIDAS
+     quedan 3 productos distintos, no elijo yo
+
+  PEDISTE x2  SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x2  SRI SRI PASTA DENTAL EN GEL SABOR MENTA NEGRO 100G
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x1  SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x1  MAIZ FRITO SABOR QUESO R
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x10  ENTRE NUTS BARRA PROTEICA CHOCO MANI
+     no hay nada parecido en el catalogo
+
+  PEDISTE x10  ENTRE NUTS BARRA PROTEICA FRUTILLA DELI
+     no hay nada parecido en el catalogo
+
+  PEDISTE x10  ENTRE NUTS BARRA PROTEICA LEMON PIE
+     no hay nada parecido en el catalogo
+
+  PEDISTE x10  ENTRE NUTS BARRA PROTEICA NARANJA CHOCO
+     no hay nada parecido en el catalogo
+
+  PEDISTE x1  BEEPURE MERMELADA ARANDANOS
+     quedan 2 productos distintos, no elijo yo
+
+  PEDISTE x1  BEEPURE MERMELADA FRUTILLA
+     quedan 2 productos distintos, no elijo yo
+
+  PEDISTE x1  BEEPURE MERMELADA FRUTOS DEL BOSQUE
+     quedan 2 productos distintos, no elijo yo
+
+  PEDISTE x1  PETALOS DE ROSA R
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x2  SERVIO GHEE X300GR
+     no hay nada parecido en el catalogo
+
+  PEDISTE x3  CACAO AMARGO ALCALINO R
+     quedan 2 productos distintos, no elijo yo
+
+============================================================
+PEPINO - EL TREBOL  -  23 para vos
+============================================================
+
+  PEDISTE x1  CEBOLLA EN ESCAMAS
+     quedan 2 productos distintos, no elijo yo
+
+  PEDISTE x2  CIRUELAS SIN CAROZO
+     quedan 2 productos distintos, no elijo yo
+
+  PEDISTE x3  COLINAS DEL REY ACEITE OLIVA 2L
+     no hay nada parecido en el catalogo
+
+  PEDISTE x5  GARBANZOS
+     quedan 2 productos distintos, no elijo yo
+
+  PEDISTE x10  QUE LO PALEO MANI Y CHOCO BLANCO
+     no hay nada parecido en el catalogo
+
+  PEDISTE x10  QUE LO PALEO MANI Y CHOCO NEGRO
+     no hay nada parecido en el catalogo
+
+  PEDISTE x12  DOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x1  MIX FRUTOS ROJOS CUBITOS
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x2  SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x2  SRI SRI PASTA DENTAL EN GEL SABOR MENTA NEGRO 100G
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x1  SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x1  MAIZ FRITO SABOR QUESO R
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x10  ENTRE NUTS BARRA PROTEICA CHOCO MANI
+     no hay nada parecido en el catalogo
+
+  PEDISTE x10  ENTRE NUTS BARRA PROTEICA FRUTILLA DELI
+     no hay nada parecido en el catalogo
+
+  PEDISTE x10  ENTRE NUTS BARRA PROTEICA LEMON PIE
+     no hay nada parecido en el catalogo
+
+  PEDISTE x10  ENTRE NUTS BARRA PROTEICA NARANJA CHOCO
+     no hay nada parecido en el catalogo
+
+  PEDISTE x1  BEEPURE MERMELADA ARANDANOS
+     quedan 2 productos distintos, no elijo yo
+
+  PEDISTE x1  BEEPURE MERMELADA FRUTILLA
+     quedan 2 productos distintos, no elijo yo
+
+  PEDISTE x1  BEEPURE MERMELADA FRUTOS DEL BOSQUE
+     quedan 2 productos distintos, no elijo yo
+
+  PEDISTE x1  SRI PSRIASTA DENTAL EXTRA FRESH PIMIENTA ROJO 50G
+     no hay nada parecido en el catalogo
+
+  PEDISTE x1  PETALOS DE ROSA R
+     ningun candidato tiene todas las palabras del pedido
+
+  PEDISTE x2  SERVIO GHEE X300GR
+     no hay nada parecido en el catalogo
+
+  PEDISTE x3  CACAO AMARGO ALCALINO R
+     quedan 2 productos distintos, no elijo yo
+
+============================================================
+CONSCIENCIA VEGANA - SAN JORGE  -  72 para vos
+============================================================
+
+  PEDISTE x1  CRUDDA COCO IOGO YOGUR DE LECHE DE COCO ARANDANOS CON AZUCAR
+     no aparece en la web
+       podria ser: Caja x16 mini barritas - PASAS y ARANDANOS - Muecas
+       podria ser: Caja x12 barritas PROTEICAS - ARANDANOS - Prota
+       podria ser: Caja x12 barritas PROTEICAS - ARANDANOS y pasta de MANI - Grano Max
+
+  PEDISTE x1  CRUDDA COCO IOGO YOGUR DE LECHE DE COCO DURAZNO SIN AZUCAR
+     no aparece en la web
+       podria ser: Gelatina sabor DURAZNO x150g - Granger
+       podria ser: Smoothie MANGO y DURAZNO x1kg - Alif
+       podria ser: Jugo de chia, DURAZNO y NARANJA x250ml - Chia graal
+
+  PEDISTE x1  FITCREAM HELADO DE CHOCOLATE AMARGO Y MASCARPONE
+     no aparece en la web
+
+  PEDISTE x1  FITCREAM HELADO DE DULCE DE LECHE Y BANANA SPLIT
+     no aparece en la web
+
+  PEDISTE x1  FITCREAM HELADO DE VOLCAN DE CHOCOLATE Y FRUTILLA
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x3  JULICROC PALITOS SALADOS 150G
+     no aparece en la web
+
+  PEDISTE x1  NOTCO NOT DULCE DE LECHE 250G
+     no aparece en la web
+       podria ser: NotProteinBar crunchy CHOCOLEMON x12u - NotCo
+       podria ser: NotProteinBar crunchy CHOCOMANI x12u - NotCo
+       podria ser: NotBurger QUICK 2x65g - NotCo
+
+  PEDISTE x1  NOTCO NOT ICE CREAM SABORES SURTIDOS GRANDE 330G
+     no aparece en la web
+
+  PEDISTE x1  VENTO BUDIN CACAO NUEZ X500GR CON HARINA ALMENDRA
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x12 barritas - ALMENDRA - Good Grab
+       podria ser: Caja x8u - Barra chocolate c/ALMENDRA y SAL - Muecas
+
+  PEDISTE x1  VENTO BUDIN LIMON Y GLASE X 500 CON HARINA DE ALMENDRAS
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x12 barras - DATILES, ARANDANOS y ALMENDRAS - Brava
+       podria ser: Caja x12 barritas RAW - ALMENDRAS - LadduBar
+
+  PEDISTE x1  VENTO COOKIES CHIP DE CHOCOLATE CON HARINA ALMENDRA X150
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x1  VENTO PEPAS CON MEMBRILLO KETO
+     no aparece en la web
+       podria ser: Pepas INTEGRALES de MEMBRILLO con CHIA x1kg - Regional
+       podria ser: Pepas de ALGARROBA de MEMBRILLO con CHIA y LINO x1kg - Regional
+       podria ser: Caja x12 alfajores - MEMBRILLO - Felices
+
+  PEDISTE x1  VENTO TIRAMISU KETO
+     no aparece en la web
+       podria ser: Tentaciones TIRAMISU - Dahi
+       podria ser: Postre TIRAMISU x250g - Vento
+       podria ser: Tiramisu - Pura
+
+  PEDISTE x12  PONT BARRA PROTEICA VEGANA 17G DE PROTE
+     no aparece en la web
+       podria ser: Puffs PROTEICOS sabor BARBACOA x50g - Entrenuts
+       podria ser: Puffs PROTEICOS sabor MOSTAZA y MIEL x50g- Entrenuts
+       podria ser: Puffs PROTEICOS sabor QUESO x50g - Entrenuts
+
+  PEDISTE x2  GRANGER PREMEZCLA KETO PANCAKES X200G
+     no aparece en la web
+       podria ser: Premezcla CUPCAKE PROTEICO sabor VAINILLA LEMON con CHIPS x360g - Granger
+       podria ser: Premezcla CUPCAKE PROTEICO sabor CHOCOLATE x360g - Granger
+       podria ser: Premezcla CUPCAKE KETO sabor CHOCOLATE x210g - Granger
+
+  PEDISTE x2  SRI SRI PASTA DENTAL EN GEL SABOR MENTA 50G
+     no aparece en la web
+       podria ser: Pasta dental EXTRA FRESH x100g - Sri Sri
+       podria ser: Pasta dental x100g - Sri Sri
+       podria ser: Pasta dental x200g - Sri Sri
+
+  PEDISTE x2  SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 50G
+     no aparece en la web
+       podria ser: Ultra blanqueadora x100g - Sri Sri
+
+  PEDISTE x1  ETOSHA MILANESA VEGANA SABOR POLLO X2U
+     no aparece en la web
+       podria ser: Milanesas de RUCULA y ciboulette x2u - Naturalrroz
+       podria ser: Milanesas de RUCULA y ciboulette x4u - Naturalrroz
+       podria ser: Milanesas sabor POLLO x2u - Naturalrroz
+
+  PEDISTE x2  SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G
+     no aparece en la web
+       podria ser: Ultra blanqueadora x100g - Sri Sri
+
+  PEDISTE x4  LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS
+     no aparece en la web
+       podria ser: Puffs PROTEICOS sabor BARBACOA x50g - Entrenuts
+       podria ser: Puffs PROTEICOS sabor MOSTAZA y MIEL x50g- Entrenuts
+       podria ser: Puffs PROTEICOS sabor QUESO x50g - Entrenuts
+
+  PEDISTE x1  FELICES LAS VACAS YOGUR WHOLE LIFE COCURT -300G-
+     no aparece en la web
+       podria ser: Tarta de CABUTIA y CREMOSO x250g - Felices
+       podria ser: Wrap de CREMOSO y VEGETALES x310g - Felices
+       podria ser: Wrap de CREMOSO y CHICKENVIL - Felices
+
+  PEDISTE x2  SRI SRI PASTA DENTAL EN GEL SABOR MENTA NEGRO 100G
+     no aparece en la web
+       podria ser: Pasta dental EXTRA FRESH x100g - Sri Sri
+       podria ser: Pasta dental x100g - Sri Sri
+       podria ser: Pasta dental x200g - Sri Sri
+
+  PEDISTE x2  GRANGER PREMEZCLA KETO PANCAKES CHOCOLATE X200G
+     no aparece en la web
+       podria ser: Premezcla CUPCAKE PROTEICO sabor VAINILLA LEMON con CHIPS x360g - Granger
+       podria ser: Premezcla CUPCAKE PROTEICO sabor CHOCOLATE x360g - Granger
+       podria ser: Premezcla CUPCAKE KETO sabor CHOCOLATE x210g - Granger
+
+  PEDISTE x4  LADDUBAR BARRITA PROTEICA PROBIOTICO COCO
+     no aparece en la web
+       podria ser: Puffs PROTEICOS sabor BARBACOA x50g - Entrenuts
+       podria ser: Puffs PROTEICOS sabor MOSTAZA y MIEL x50g- Entrenuts
+       podria ser: Puffs PROTEICOS sabor QUESO x50g - Entrenuts
+
+  PEDISTE x3  SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 50G
+     no aparece en la web
+       podria ser: Pasta dental EXTRA FRESH x100g - Sri Sri
+       podria ser: Pasta dental x100g - Sri Sri
+       podria ser: Pasta dental x200g - Sri Sri
+
+  PEDISTE x1  SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G
+     no aparece en la web
+       podria ser: Pasta dental EXTRA FRESH x100g - Sri Sri
+       podria ser: Pasta dental x100g - Sri Sri
+       podria ser: Pasta dental x200g - Sri Sri
+
+  PEDISTE x12  INTEGRA BARRA CHOCOLATE COCO Y DDL
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x12  INTEGRA BARRA CHOCOLATE CON AVELLANAS
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x12  INTEGRA BARRA DOBLE CHOCOLATE
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x1  SNACK CROWIE GREEN CROP PAPINES
+     no aparece en la web
+       podria ser: Snack GREENCROPS sabor PAPINES c/NUEZ MOSCADA x95g - Crowie
+       podria ser: Snack GREENCROPS sabor PAPINES c/NUEZ MOSCADA x45g - Crowie
+
+  PEDISTE x1  VENTO PEPAS DE CACAO CON FRUTOS ROJOS
+     no aparece en la web
+       podria ser: Caja x12 alfajores - FRUTOS ROJOS - Meltaim
+       podria ser: Caja x12 alfajores - MOUSSE de FRUTOS ROJOS - Angiola
+       podria ser: Caja x12 alfajores - MOUSSE de FRUTOS ROJOS bañado - Angiola
+
+  PEDISTE x10  HOLSOM BARRA PROTEICA DE CHOCOLATE
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x3  GRANGER PREMEZCLA PANCAKES PROTEICOS CHOCOLATE X400G
+     no aparece en la web
+       podria ser: Premezcla CUPCAKE PROTEICO sabor VAINILLA LEMON con CHIPS x360g - Granger
+       podria ser: Premezcla CUPCAKE PROTEICO sabor CHOCOLATE x360g - Granger
+       podria ser: Premezcla CUPCAKE KETO sabor CHOCOLATE x210g - Granger
+
+  PEDISTE x3  GRANGER PREMEZCLA PANCAKES PROTEICOS VAINILLA X400G
+     no aparece en la web
+       podria ser: Premezcla CUPCAKE PROTEICO sabor VAINILLA LEMON con CHIPS x360g - Granger
+       podria ser: Premezcla CUPCAKE PROTEICO sabor CHOCOLATE x360g - Granger
+       podria ser: Premezcla CUPCAKE KETO sabor CHOCOLATE x210g - Granger
+
+  PEDISTE x10  INTEGRA GALLETITAS MANI Y ALMENDRA 72G
+     no aparece en la web
+       podria ser: Galletitas de NARANJA bañadas x130g - Angiola
+       podria ser: Galletitas de LIMON bañadas x130g - Angiola
+       podria ser: Galletitas de CHOCOLATE x180g - Angiola
+
+  PEDISTE x1  CONOSUD WOK DE VEGETALES 1KG
+     2 productos distintos encajan
+       podria ser: Mix WOK de ARROZ c/VEGETALES (arvejas, brocoli, choclo y zanahoria) CONGELADO x1kg - Conosud
+       podria ser: Mix WOK de VEGETALES CONGELADO x1kg - Conosud
+
+  PEDISTE x1  ALUNEXA RESVERATROL 50CAP
+     no aparece en la web
+       podria ser: Resveratrol x 50 capsulas- ALUNEXA
+
+  PEDISTE x6  NUTRIRAW ALFAJOR BLACK CACA Y DATILES SIN AZUCAR
+     no aparece en la web
+       podria ser: Caja x8u - Alfajor BLACK- CACAO y DATILES s/AZUCAR - Nutriraw
+       podria ser: Pack x8 alfajores SIN AZUCAR (mani y pasas de uva) - Nutriraw
+       podria ser: Pack x8 alfajores MOUSSE DE CAFE - Nutriraw
+
+  PEDISTE x1  ORALI TAPAS DE EMPANADAS SIN TACC
+     no aparece en la web
+       podria ser: Tapa de empanadas LINEA VERDE - Orali
+       podria ser: Tapas EMPANADAS keto x12u- Vento
+       podria ser: Tapa de empanadas SIN TACC - Orali
+
+  PEDISTE x1  ORALI PASCUALINA SIN TACC
+     2 productos distintos encajan
+       podria ser: Pascualina LINEA VERDE - Orali
+       podria ser: Pascualina SIN TACC - Orali
+
+  PEDISTE x10  FELICES LAS VACAS BARRAS PROTEICAS CAJU Y DATILES
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x1  FELICES LAS VACAS DULCE DE LECHE DE ALMENDRA X250G
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x12 barritas - ALMENDRA - Good Grab
+       podria ser: Caja x8u - Barra chocolate c/ALMENDRA y SAL - Muecas
+
+  PEDISTE x12  FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x1  FELICES LAS VACAS PROVOLETA PROVOLONE DE ALMENDRAS X250G
+     no aparece en la web
+       podria ser: GASTRONOMICO - PROVOLETA de almendras x3kg - Felices
+       podria ser: PROVOLETA de almendras x250g - Felices
+
+  PEDISTE x2  FOLIVORA MILANESA DE QUINOA,LENTEJA Y VEGETALES ASADOS X2U
+     no aparece en la web
+       podria ser: Wrap de CREMOSO y VEGETALES x310g - Felices
+       podria ser: NUTRISOUP - SOPA de VEGETALES deshidratados x260g - Nutriraw
+       podria ser: Mix SOPA de VEGETALES CONGELADO x1kg - Conosud
+
+  PEDISTE x2  FOLIVORA MILANESA ESPINACA Y QUESO X2U
+     no aparece en la web
+
+  PEDISTE x2  FOLIVORA MILANESA DE KALE,YAMANI,HONGOS X2U
+     no aparece en la web
+
+  PEDISTE x2  FOLIVORA MILANESA DE CALABAZA,TOFU,FRUTOS SECOS X2U
+     no aparece en la web
+
+  PEDISTE x2  FOLIVORA NUGGETS DE BROCOLI Y VERDEO X300GR
+     no aparece en la web
+
+  PEDISTE x2  FOLIVORA NUGGETS DE GARBANZO Y SEMILLAS X300GR
+     no aparece en la web
+
+  PEDISTE x1  NOTCO NOT MILA MEAT X2
+     no aparece en la web
+       podria ser: NotProteinBar crunchy CHOCOLEMON x12u - NotCo
+       podria ser: NotProteinBar crunchy CHOCOMANI x12u - NotCo
+       podria ser: NotBurger QUICK 2x65g - NotCo
+
+  PEDISTE x1  MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO
+     no aparece en la web
+       podria ser: Puffs PROTEICOS sabor BARBACOA x50g - Entrenuts
+       podria ser: Puffs PROTEICOS sabor MOSTAZA y MIEL x50g- Entrenuts
+       podria ser: Puffs PROTEICOS sabor QUESO x50g - Entrenuts
+
+  PEDISTE x12  LADDU ALFAJOR PROTEICO RELLENO PISTACHO
+     no aparece en la web
+       podria ser: Caja x12 alfajores - PISTACHO - Felices
+       podria ser: Caja x6u - Alfajor KETO PISTACHO y CHOCOLATE BLANCO - Vento
+       podria ser: Caja x12 barritas PROTEICAS - PISTACHO y DATILES - Felices
+
+  PEDISTE x12  LADDU ALFAJOR PROTEICO RELLENO MANI
+     no aparece en la web
+       podria ser: Caja x12 alfajores PROTEICOS - MARROC- Meltaim
+       podria ser: Caja x12 alfajores - NARANJA y CHOCO - Meltaim
+       podria ser: Caja x12 alfajores - LIMON - Meltaim
+
+  PEDISTE x12  LADDU ALFAJOR PROTEICO RELLENO CHOCOLATE
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x2  SAN LUCAS GRANOLA FRUTOS SECOS S/AZUCAR X250GR
+     no aparece en la web
+       podria ser: Granola TROPICAL x1kg - Kos
+       podria ser: Granola ENERGETICA x1kg - Kos
+       podria ser: Granola CRUNCHY x35g - Kos
+
+  PEDISTE x12  2GOOD BARRA PROTEICA COCO Y D.DE LECHE
+     no aparece en la web
+       podria ser: Caja x10u barritas PROTEICAS - COCO y DDL - 2Good
+       podria ser: Caja x10u barritas PROTEICAS - YOGUR de FRUTILLA - 2Good
+       podria ser: Caja x10u barritas PROTEICAS - SALTED CARAMEL - 2Good
+
+  PEDISTE x12  2GOOD BARRA PROTEICA YOGUR DE FRUTILLA
+     no aparece en la web
+       podria ser: Caja x12 barritas - FRUTILLA - Good Grab
+       podria ser: Caja x10u barritas PROTEICAS - YOGUR de FRUTILLA - 2Good
+       podria ser: Caja x12 alfajores - COCO y FRUTILLA - Meltaim
+
+  PEDISTE x12  2GOOD BARRA PROTEICA SALTED CARAMEL
+     no aparece en la web
+       podria ser: Caja x10u barritas PROTEICAS - SALTED CARAMEL - 2Good
+       podria ser: Caja x10 barritas - PEANUT CARAMEL - Crudda
+       podria ser: NotProteinBar CARAMEL x12u - NotCo
+
+  PEDISTE x12  2GOOD BARRA PROTEICA CHOCOLATE
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x2  CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC
+     no aparece en la web
+
+  PEDISTE x2  DAHI YOGUR PROTEICO FRUTOS ROJOS
+     2 productos distintos encajan
+       podria ser: Yogur batido PROTEICO FRUTOS ROJOS - Dahi
+       podria ser: Yogur bebible PROTEICO FRUTOS ROJOS - Dahi
+
+  PEDISTE x2  DAHI YOGUR PROTEICO NEUTRO
+     no aparece en la web
+       podria ser: Aceite de coco NEUTRO en AEROSOL x190ml - Chia graal
+       podria ser: Aceite de coco NEUTRO x90ml - Chia graal
+       podria ser: Aceite de coco NEUTRO x180ml - Chia graal
+
+  PEDISTE x1  DAHI YOGUR PROTEICO VAINILLA
+     2 productos distintos encajan
+       podria ser: Yogur batido PROTEICO de VAINILLA - Dahi
+       podria ser: Yogur bebible PROTEICO de VAINILLA - Dahi
+
+  PEDISTE x1  CERAL TOSTADAS DE SALVADO 200G
+     2 productos distintos encajan
+       podria ser: TOSTADAS de SALVADO S/SAL x200g - Ceral
+       podria ser: TOSTADAS de SALVADO x200g - Ceral
+
+  PEDISTE x2  INTEGRA GRANOLA PROTEICA PASTA DE MANI 700G
+     no aparece en la web
+       podria ser: Pepas INTEGRALES de BATATA con CHIA x1kg - Regional
+       podria ser: Pepas INTEGRALES de MEMBRILLO con CHIA x1kg - Regional
+       podria ser: Cookies INTEGRALES con CHIA y LINO x1kg - Regional
+
+  PEDISTE x10  VANCOUVER BARRA PROTEICA CHOCOLATE Y ALMENDRAS
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x10  VANCOUVER BARRA PROTEICA CHOCOLATE Y AVELLANAS
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x10  VANCOUVER BARRA PROTEICA CHOCO BLANCO Y NUECES
+     no aparece en la web
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver
+       podria ser: Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver
+
+  PEDISTE x1  RUFFO CAFE BRASIL MOLIDO 250G
+     el pedido dice 0.25 y el proveedor vende de 0.1
+       podria ser: Cafe BRASIL MOLIDO x100g - Ruffo
+
+  PEDISTE x1  RUFFO CAFE COLOMBIA MOLIDO 250G
+     el pedido dice 0.25 y el proveedor vende de 0.1
+       podria ser: Cafe COLOMBIA MOLIDO x100g - Ruffo
+
+  PEDISTE x1  RUFFO CAFE MOLIDO ETIOPIA 250G
+     el pedido dice 0.25 y el proveedor vende de 0.1
+       podria ser: Cafe ETIOPIA MOLIDO x100g - Ruffo
+
+============================================================
+CONSCIENCIA VEGANA - EL TREBOL  -  67 para vos
+============================================================
+
+  PEDISTE x1  CRUDDA COCO IOGO YOGUR DE LECHE DE COCO ARANDANOS CON AZUCAR
+     no aparece en la web
+
+  PEDISTE x1  CRUDDA COCO IOGO YOGUR DE LECHE DE COCO DURAZNO SIN AZUCAR
+     no aparece en la web
+
+  PEDISTE x1  FITCREAM HELADO DE CHOCOLATE AMARGO Y MASCARPONE
+     no aparece en la web
+
+  PEDISTE x1  FITCREAM HELADO DE DULCE DE LECHE Y BANANA SPLIT
+     no aparece en la web
+
+  PEDISTE x1  FITCREAM HELADO DE VOLCAN DE CHOCOLATE Y FRUTILLA
+     no aparece en la web
+
+  PEDISTE x3  JULICROC PALITOS SALADOS 150G
+     no aparece en la web
+
+  PEDISTE x1  NOTCO NOT DULCE DE LECHE 250G
+     no aparece en la web
+
+  PEDISTE x1  NOTCO NOT ICE CREAM SABORES SURTIDOS GRANDE 330G
+     no aparece en la web
+
+  PEDISTE x1  VENTO BUDIN CACAO NUEZ X500GR CON HARINA ALMENDRA
+     no aparece en la web
+
+  PEDISTE x1  VENTO BUDIN LIMON Y GLASE X 500 CON HARINA DE ALMENDRAS
+     no aparece en la web
+
+  PEDISTE x1  VENTO COOKIES CHIP DE CHOCOLATE CON HARINA ALMENDRA X150
+     no aparece en la web
+
+  PEDISTE x10  VENTO MUFFINS KETO FRUTOS ROJOS Y NUECES X1
+     no aparece en la web
+
+  PEDISTE x1  VENTO PEPA CON DULCE DE LECHE
+     no aparece en la web
+
+  PEDISTE x1  VENTO PEPAS CON MEMBRILLO KETO
+     no aparece en la web
+
+  PEDISTE x12  PONT BARRA PROTEICA VEGANA 17G DE PROTE
+     no aparece en la web
+
+  PEDISTE x2  SRI SRI PASTA DENTAL EN GEL ENCIAS SANAS CON HINOJO Y MENTA 100G
+     no aparece en la web
+
+  PEDISTE x2  SRI SRI PASTA DENTAL EN GEL SABOR MENTA 50G
+     no aparece en la web
+
+  PEDISTE x3  SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 50G
+     no aparece en la web
+
+  PEDISTE x1  ETOSHA MILANESA VEGANA SABOR POLLO X2U
+     no aparece en la web
+
+  PEDISTE x2  SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G
+     no aparece en la web
+
+  PEDISTE x4  LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS
+     no aparece en la web
+
+  PEDISTE x1  FELICES LAS VACAS YOGUR WHOLE LIFE COCURT -300G-
+     no aparece en la web
+
+  PEDISTE x2  SRI SRI PASTA DENTAL EN GEL SABOR MENTA NEGRO 100G
+     no aparece en la web
+
+  PEDISTE x2  GRANGER PREMEZCLA KETO PANCAKES CHOCOLATE X200G
+     no aparece en la web
+
+  PEDISTE x4  LADDUBAR BARRITA PROTEICA PROBIOTICO COCO
+     no aparece en la web
+
+  PEDISTE x3  SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 50G
+     no aparece en la web
+
+  PEDISTE x1  SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G
+     no aparece en la web
+
+  PEDISTE x12  INTEGRA BARRA CHOCOLATE COCO Y DDL
+     no aparece en la web
+
+  PEDISTE x12  INTEGRA BARRA CHOCOLATE CON AVELLANAS
+     no aparece en la web
+
+  PEDISTE x12  INTEGRA BARRA DOBLE CHOCOLATE
+     no aparece en la web
+
+  PEDISTE x1  VENTO PEPAS DE CACAO CON FRUTOS ROJOS
+     no aparece en la web
+
+  PEDISTE x1  FELICES LAS VACAS YOGURT COCO 300GR
+     no aparece en la web
+
+  PEDISTE x10  HOLSOM BARRA PROTEICA DE CHOCOLATE
+     no aparece en la web
+
+  PEDISTE x3  GRANGER PREMEZCLA PANCAKES PROTEICOS CHOCOLATE X400G
+     no aparece en la web
+
+  PEDISTE x3  GRANGER PREMEZCLA PANCAKES PROTEICOS VAINILLA X400G
+     no aparece en la web
+
+  PEDISTE x10  INTEGRA GALLETITAS MANI Y ALMENDRA 72G
+     no aparece en la web
+
+  PEDISTE x2  ORALI TAPAS DE EMPANADAS SIN TACC
+     no aparece en la web
+
+  PEDISTE x1  SRI PSRIASTA DENTAL EXTRA FRESH PIMIENTA ROJO 50G
+     no aparece en la web
+
+  PEDISTE x1  FELICES LAS VACAS DULCE DE LECHE DE ALMENDRA X250G
+     no aparece en la web
+
+  PEDISTE x12  FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES
+     no aparece en la web
+
+  PEDISTE x1  FELICES LAS VACAS PROVOLETA PROVOLONE DE ALMENDRAS X250G
+     no aparece en la web
+
+  PEDISTE x1  NATURALRROZ PIZZA DE ARROZ SABOR MUZZARELLA
+     no aparece en la web
+
+  PEDISTE x1  FOLIVORA MILANESA DE QUINOA,LENTEJA Y VEGETALES ASADOS X2U
+     no aparece en la web
+
+  PEDISTE x1  FOLIVORA MILANESA ESPINACA Y QUESO X2U
+     no aparece en la web
+
+  PEDISTE x1  FOLIVORA MILANESA DE KALE,YAMANI,HONGOS X2U
+     no aparece en la web
+
+  PEDISTE x1  FOLIVORA MILANESA DE CALABAZA,TOFU,FRUTOS SECOS X2U
+     no aparece en la web
+
+  PEDISTE x1  FOLIVORA NUGGETS DE BROCOLI Y VERDEO X300GR
+     no aparece en la web
+
+  PEDISTE x1  FOLIVORA NUGGETS DE GARBANZO Y SEMILLAS X300GR
+     no aparece en la web
+
+  PEDISTE x1  RUFFO CAFE COLOMBIA MOLIDO 250G
+     el pedido dice 0.25 y el proveedor vende de 0.1
+
+  PEDISTE x1  NOTCO NOT MILA MEAT X2
+     no aparece en la web
+
+  PEDISTE x1  MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO
+     no aparece en la web
+
+  PEDISTE x12  LADDU ALFAJOR PROTEICO RELLENO PISTACHO
+     no aparece en la web
+
+  PEDISTE x12  LADDU ALFAJOR PROTEICO RELLENO MANI
+     no aparece en la web
+
+  PEDISTE x12  LADDU ALFAJOR PROTEICO RELLENO CHOCOLATE
+     no aparece en la web
+
+  PEDISTE x2  SAN LUCAS GRANOLA FRUTOS SECOS S/AZUCAR X250GR
+     no aparece en la web
+
+  PEDISTE x12  2GOOD BARRA PROTEICA COCO Y D.DE LECHE
+     no aparece en la web
+
+  PEDISTE x12  2GOOD BARRA PROTEICA YOGUR DE FRUTILLA
+     no aparece en la web
+
+  PEDISTE x12  2GOOD BARRA PROTEICA SALTED CARAMEL
+     no aparece en la web
+
+  PEDISTE x12  2GOOD BARRA PROTEICA CHOCOLATE
+     no aparece en la web
+
+  PEDISTE x2  CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC
+     no aparece en la web
+
+  PEDISTE x2  DAHI YOGUR PROTEICO FRUTOS ROJOS
+     2 productos distintos encajan
+
+  PEDISTE x2  DAHI YOGUR PROTEICO NEUTRO
+     no aparece en la web
+
+  PEDISTE x1  DAHI YOGUR PROTEICO VAINILLA
+     2 productos distintos encajan
+
+  PEDISTE x2  INTEGRA GRANOLA PROTEICA PASTA DE MANI 700G
+     no aparece en la web
+
+  PEDISTE x10  VANCOUVER BARRA PROTEICA CHOCOLATE Y ALMENDRAS
+     no aparece en la web
+
+  PEDISTE x10  VANCOUVER BARRA PROTEICA CHOCOLATE Y AVELLANAS
+     no aparece en la web
+
+  PEDISTE x10  VANCOUVER BARRA PROTEICA CHOCO BLANCO Y NUECES
+     no aparece en la web

@@ -1,0 +1,65 @@
+[
+ {
+  "bv": "MUNDO VEGETAL PREMEZCLA PARA PIZZA PROTEICA X450G",
+  "cant": 1,
+  "product_id": "10621",
+  "nombre": "Premezcla para PIZZA PROTEICA de QUINOA, ALMENDRA y SEMILLAS de ZAPALLO x450g - Mundo Vegetal",
+  "url": "https://conscienciav.adhoc.ar/shop/460-premezcla-para-pizza-proteica-de-quinoa-almendra-y-semillas-de-zapallo-x450g-mundo-vegetal-10621?search=PREMEZCLA",
+  "precio": "4.535,38",
+  "motivo": "unico candidato exacto"
+ },
+ {
+  "bv": "RUFFO CAFE BRASIL MOLIDO 100G",
+  "cant": 1,
+  "product_id": "10462",
+  "nombre": "Cafe BRASIL MOLIDO x100g - Ruffo",
+  "url": "https://conscienciav.adhoc.ar/shop/2800-cafe-brasil-molido-x100g-ruffo-10462?search=BRASIL",
+  "precio": "7.142,99",
+  "motivo": "mismo producto en 2 tamaños, va el mas chico"
+ },
+ {
+  "bv": "VENTO REBOZADOR PROTEICO 500G",
+  "cant": 1,
+  "product_id": "10632",
+  "nombre": "Rebozador PROTEICO x500g - Vento",
+  "url": "https://conscienciav.adhoc.ar/shop/1690-rebozador-proteico-x500g-vento-10632?search=REBOZADOR",
+  "precio": "7.930,00",
+  "motivo": "unico candidato exacto"
+ },
+ {
+  "bv": "SOYANA NUGGETS DE TOFU X300GR S/TACC",
+  "cant": 2,
+  "product_id": "4792",
+  "nombre": "NUGGETS de TOFU x300g - Soyana",
+  "url": "https://conscienciav.adhoc.ar/shop/292-nuggets-de-tofu-x300g-soyana-4792?search=NUGGETS",
+  "precio": "7.952,10",
+  "motivo": "unico candidato exacto"
+ },
+ {
+  "bv": "CONOSUD RELLENO DE ESPINACA 1KG",
+  "cant": 1,
+  "product_id": "8962",
+  "nombre": "Relleno de ESPINACA CONGELADO x1kg - Conosud",
+  "url": "https://conscienciav.adhoc.ar/shop/4014-relleno-de-espinaca-congelado-x1kg-conosud-8962?search=ESPINACA",
+  "precio": "6.356,00",
+  "motivo": "unico candidato exacto"
+ },
+ {
+  "bv": "VIVET CREMA DE CAJU SABOR NATURAL",
+  "cant": 1,
+  "product_id": "10818",
+  "nombre": "Crema de CAJU sabor NATURAL - Vivet",
+  "url": "https://conscienciav.adhoc.ar/shop/3806-crema-de-caju-sabor-natural-vivet-10818?search=NATURAL",
+  "precio": "2.169,57",
+  "motivo": "unico candidato exacto"
+ },
+ {
+  "bv": "VIVET CREMA DE CAJU SABOR ACEITUNAS",
+  "cant": 1,
+  "product_id": "10819",
+  "nombre": "Crema de CAJU sabor ACEITUNAS - Vivet",
+  "url": "https://conscienciav.adhoc.ar/shop/3805-crema-de-caju-sabor-aceitunas-vivet-10819?search=ACEITUNAS",
+  "precio": "2.169,57",
+  "motivo": "unico candidato exacto"
+ }
+]

@@ -1,0 +1,337 @@
+[
+ {
+  "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO ARANDANOS CON AZUCAR",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO DURAZNO SIN AZUCAR",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FITCREAM HELADO DE CHOCOLATE AMARGO Y MASCARPONE",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FITCREAM HELADO DE DULCE DE LECHE Y BANANA SPLIT",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FITCREAM HELADO DE VOLCAN DE CHOCOLATE Y FRUTILLA",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "JULICROC PALITOS SALADOS 150G",
+  "cant": 3,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "NOTCO NOT DULCE DE LECHE 250G",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "NOTCO NOT ICE CREAM SABORES SURTIDOS GRANDE 330G",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "VENTO BUDIN CACAO NUEZ X500GR CON HARINA ALMENDRA",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "VENTO BUDIN LIMON Y GLASE X 500 CON HARINA DE ALMENDRAS",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "VENTO COOKIES CHIP DE CHOCOLATE CON HARINA ALMENDRA X150",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "VENTO MUFFINS KETO FRUTOS ROJOS Y NUECES X1",
+  "cant": 10,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "VENTO PEPA CON DULCE DE LECHE",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "VENTO PEPAS CON MEMBRILLO KETO",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "PONT BARRA PROTEICA VEGANA 17G DE PROTE",
+  "cant": 12,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL EN GEL ENCIAS SANAS CON HINOJO Y MENTA 100G",
+  "cant": 2,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA 50G",
+  "cant": 2,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 50G",
+  "cant": 3,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "ETOSHA MILANESA VEGANA SABOR POLLO X2U",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G",
+  "cant": 2,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS",
+  "cant": 4,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FELICES LAS VACAS YOGUR WHOLE LIFE COCURT -300G-",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA NEGRO 100G",
+  "cant": 2,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "GRANGER PREMEZCLA KETO PANCAKES CHOCOLATE X200G",
+  "cant": 2,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICO COCO",
+  "cant": 4,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 50G",
+  "cant": 3,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "INTEGRA BARRA CHOCOLATE COCO Y DDL",
+  "cant": 12,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "INTEGRA BARRA CHOCOLATE CON AVELLANAS",
+  "cant": 12,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "INTEGRA BARRA DOBLE CHOCOLATE",
+  "cant": 12,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "VENTO PEPAS DE CACAO CON FRUTOS ROJOS",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FELICES LAS VACAS YOGURT COCO 300GR",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "HOLSOM BARRA PROTEICA DE CHOCOLATE",
+  "cant": 10,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "GRANGER PREMEZCLA PANCAKES PROTEICOS CHOCOLATE X400G",
+  "cant": 3,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "GRANGER PREMEZCLA PANCAKES PROTEICOS VAINILLA X400G",
+  "cant": 3,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "INTEGRA GALLETITAS MANI Y ALMENDRA 72G",
+  "cant": 10,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "ORALI TAPAS DE EMPANADAS SIN TACC",
+  "cant": 2,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "SRI PSRIASTA DENTAL EXTRA FRESH PIMIENTA ROJO 50G",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FELICES LAS VACAS DULCE DE LECHE DE ALMENDRA X250G",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES",
+  "cant": 12,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FELICES LAS VACAS PROVOLETA PROVOLONE DE ALMENDRAS X250G",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "NATURALRROZ PIZZA DE ARROZ SABOR MUZZARELLA",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FOLIVORA MILANESA DE QUINOA,LENTEJA Y VEGETALES ASADOS X2U",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FOLIVORA MILANESA ESPINACA Y QUESO X2U",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FOLIVORA MILANESA DE KALE,YAMANI,HONGOS X2U",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FOLIVORA MILANESA DE CALABAZA,TOFU,FRUTOS SECOS X2U",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FOLIVORA NUGGETS DE BROCOLI Y VERDEO X300GR",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "FOLIVORA NUGGETS DE GARBANZO Y SEMILLAS X300GR",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "RUFFO CAFE COLOMBIA MOLIDO 250G",
+  "cant": 1,
+  "motivo": "el pedido dice 0.25 y el proveedor vende de 0.1"
+ },
+ {
+  "bv": "NOTCO NOT MILA MEAT X2",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO",
+  "cant": 1,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO PISTACHO",
+  "cant": 12,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO MANI",
+  "cant": 12,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO CHOCOLATE",
+  "cant": 12,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "SAN LUCAS GRANOLA FRUTOS SECOS S/AZUCAR X250GR",
+  "cant": 2,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "2GOOD BARRA PROTEICA COCO Y D.DE LECHE",
+  "cant": 12,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "2GOOD BARRA PROTEICA YOGUR DE FRUTILLA",
+  "cant": 12,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "2GOOD BARRA PROTEICA SALTED CARAMEL",
+  "cant": 12,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "2GOOD BARRA PROTEICA CHOCOLATE",
+  "cant": 12,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC",
+  "cant": 2,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "DAHI YOGUR PROTEICO FRUTOS ROJOS",
+  "cant": 2,
+  "motivo": "2 productos distintos encajan"
+ },
+ {
+  "bv": "DAHI YOGUR PROTEICO NEUTRO",
+  "cant": 2,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "DAHI YOGUR PROTEICO VAINILLA",
+  "cant": 1,
+  "motivo": "2 productos distintos encajan"
+ },
+ {
+  "bv": "INTEGRA GRANOLA PROTEICA PASTA DE MANI 700G",
+  "cant": 2,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "VANCOUVER BARRA PROTEICA CHOCOLATE Y ALMENDRAS",
+  "cant": 10,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "VANCOUVER BARRA PROTEICA CHOCOLATE Y AVELLANAS",
+  "cant": 10,
+  "motivo": "no aparece en la web"
+ },
+ {
+  "bv": "VANCOUVER BARRA PROTEICA CHOCO BLANCO Y NUECES",
+  "cant": 10,
+  "motivo": "no aparece en la web"
+ }
+]

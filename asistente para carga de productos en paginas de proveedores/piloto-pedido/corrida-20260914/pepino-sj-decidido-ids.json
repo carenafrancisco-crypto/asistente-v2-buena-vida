@@ -1,0 +1,72 @@
+[
+ {
+  "product_id": "2404",
+  "cant": 1,
+  "nombre": "Cebolla en escamas x 1kg",
+  "bv": "CEBOLLA EN ESCAMAS",
+  "url": "https://distribuidorapepino.com.ar/shop/esceebs001-cebolla-en-escamas-x-1kg-2415?search=CEBOLLA+ESCAMAS",
+  "template_id": "2415",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "2284",
+  "cant": 10,
+  "nombre": "Garbanzos 8/9mm x 1kg - Cundis",
+  "bv": "GARBANZOS",
+  "url": "https://distribuidorapepino.com.ar/shop/clgarbs001-garbanzos-8-9mm-x-1kg-cundis-2295?search=GARBANZOS",
+  "template_id": "2295",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4385",
+  "cant": 2,
+  "nombre": "Petalos de Rosas x 500grs",
+  "bv": "PETALOS DE ROSA R",
+  "url": "https://distribuidorapepino.com.ar/shop/yhprbs50001-petalos-de-rosas-x-500grs-4447?search=PETALOS+ROSA",
+  "template_id": "4447",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4226",
+  "cant": 3,
+  "nombre": "Cacao amargo en polvo alcalino x 1kg",
+  "bv": "CACAO AMARGO ALCALINO R",
+  "url": "https://distribuidorapepino.com.ar/shop/hacacapq001-cacao-amargo-en-polvo-alcalino-x-1kg-4288?search=CACAO+AMARGO+ALCALINO",
+  "template_id": "4288",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4286",
+  "cant": 1,
+  "nombre": "Mermelada de Arandanos x 450grs x 1u - Beepure",
+  "bv": "BEEPURE MERMELADA ARANDANOS",
+  "url": "https://distribuidorapepino.com.ar/shop/dpbpmafr45001-mermelada-de-arandanos-x-450grs-x-1u-beepure-4348?search=BEEPURE+MERMELADA+ARANDANOS",
+  "template_id": "4348",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4283",
+  "cant": 1,
+  "nombre": "Mermelada de Frutilla x 450grs x 1u - Beepure",
+  "bv": "BEEPURE MERMELADA FRUTILLA",
+  "url": "https://distribuidorapepino.com.ar/shop/dpbpmffr45001-mermelada-de-frutilla-x-450grs-x-1u-beepure-4345?search=BEEPURE+MERMELADA+FRUTILLA",
+  "template_id": "4345",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4275",
+  "cant": 1,
+  "nombre": "Mermelada de Frutos del bosque x 450grs x 1u - Beepure",
+  "bv": "BEEPURE MERMELADA FRUTOS DEL BOSQUE",
+  "url": "https://distribuidorapepino.com.ar/shop/dpbpmfbfr45001-mermelada-de-frutos-del-bosque-x-450grs-x-1u-beepure-4337?search=BEEPURE+MERMELADA+FRUTOS",
+  "template_id": "4337",
+  "cambio_id": true,
+  "tiene_variantes": false
+ }
+]
