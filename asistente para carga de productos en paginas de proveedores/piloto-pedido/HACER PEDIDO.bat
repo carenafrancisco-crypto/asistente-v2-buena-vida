@@ -5,6 +5,7 @@ setlocal enabledelayedexpansion
 
 set "AQUI=%~dp0"
 set "MODULO=%AQUI%.."
+set "PY=C:\Users\Usuario\AppData\Local\Programs\Python\Python313\python.exe"
 
 cls
 echo.
@@ -41,16 +42,26 @@ echo   Preparando todo para %NOMBRE%. Esperame un momento...
 echo.
 
 REM ---------- 1. backend ----------
+REM Sin --open a proposito: ese parametro abre el dashboard viejo en el navegador y
+REM Tati no lo necesita para hacer un pedido. El backend si hace falta (ahi vive el
+REM pedido, el catalogo y las equivalencias), pero puede trabajar sin pantalla.
 echo   [1/3] Prendiendo el asistente...
 curl -s -m 3 http://127.0.0.1:8765/api/health >nul 2>&1
 if errorlevel 1 (
-  if exist "%MODULO%\abrir_asistente.bat" (
-    start "" /min cmd /c ""%MODULO%\abrir_asistente.bat""
-    timeout /t 8 /nobreak >nul
+  if exist "%PY%" (
+    start "Asistente Buena Vida" /min "%PY%" "%MODULO%\app_local\server.py"
+  ) else (
+    REM /d fija la carpeta de trabajo. Antes esto abria comillas adentro de comillas y no corria.
+    start "Asistente Buena Vida" /min /d "%MODULO%" python app_local\server.py
   )
+  timeout /t 9 /nobreak >nul
 )
 curl -s -m 3 http://127.0.0.1:8765/api/health >nul 2>&1
-if errorlevel 1 (echo         no arranco solo, lo vemos juntos adentro) else (echo         listo)
+if errorlevel 1 (
+  echo         no arranco solo. Avisale a Claude cuando entres.
+) else (
+  echo         listo
+)
 
 REM ---------- 2. chrome ----------
 echo   [2/3] Abriendo el navegador de %NOMBRE%...
@@ -60,32 +71,31 @@ if errorlevel 1 (
   if not exist "!CHROME!" set "CHROME=%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"
   if not exist "!CHROME!" set "CHROME=%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe"
   start "" "!CHROME!" --remote-debugging-port=%PUERTO% --user-data-dir="%LOCALAPPDATA%\BuenaVidaChromePedidos\%SUC%" --no-first-run --no-default-browser-check "about:blank"
-  timeout /t 6 /nobreak >nul
+  timeout /t 7 /nobreak >nul
 )
 curl -s -m 3 http://127.0.0.1:%PUERTO%/json/version >nul 2>&1
-if errorlevel 1 (echo         no abrio, lo vemos juntos adentro) else (echo         listo)
+if errorlevel 1 (
+  echo         no abrio. Avisale a Claude cuando entres.
+) else (
+  echo         listo
+)
 
 REM ---------- 3. claude ----------
 echo   [3/3] Llamando al asistente...
-echo.
 timeout /t 1 /nobreak >nul
 
 cls
 echo.
 echo   ===============================================
-echo      BUENA VIDA - PEDIDO PARA %NOMBRE%
+echo      PEDIDO PARA %NOMBRE%
 echo   ===============================================
 echo.
-echo   OJO: todavia NO carga el carrito solo. Eso falta.
-echo   Hoy lee el pedido, busca los productos en la web del
-echo   proveedor, decide cual es cada uno y te dice que cargar.
-echo   El click de agregar al carrito lo tenes que dar vos.
+echo   Ahora te atiende el asistente. Escribile como a una persona.
 echo.
-echo   Escribile como si le hablaras a una persona. Por ejemplo:
+echo   El te va a mostrar que pedidos hay y te va a ir guiando.
+echo   Si algo no entiende, preguntale nomas.
 echo.
-echo      revisa el pedido de pepino
-echo      que productos no encontraste
-echo      mostrame que quedo pendiente
+echo   El NUNCA aprieta comprar. Arma el carrito y vos lo revisas.
 echo.
 echo   Cuando termines, cerra esta ventana.
 echo.
@@ -97,7 +107,10 @@ set "BV_SUCURSAL_NOMBRE=%NOMBRE%"
 set "BV_PUERTO_CHROME=%PUERTO%"
 
 cd /d "%AQUI%"
-claude
+
+REM Se le pasa el primer mensaje ya escrito para que Claude salude y arranque solo.
+REM Si entra sin nada, le queda a Tati la pantalla en blanco sin saber que escribir.
+claude "Hola. Soy Tati y quiero hacer un pedido para %NOMBRE%. Saludame corto, fijate que pedidos hay para esta sucursal en el escritorio, mostramelos con un numero cada uno y preguntame cual hago. No me pidas comandos ni rutas."
 
 echo.
 echo   Listo. Podes cerrar esta ventana.

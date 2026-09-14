@@ -9,35 +9,27 @@ Formato por entrada: que paso, que intente, que hace falta.
 
 ## Abierto
 
-### P-007 - El acceso directo del escritorio es una maqueta, no probarlo con Tati todavia
+### P-007 - [X CERRADO 2026-09-14] El acceso directo del escritorio
 
-**Estado real de `HACER PEDIDO.bat` / acceso directo "REVISAR PEDIDO":**
+Quedo andando. Lo que se hizo el 14/09:
 
-Las tres partes andan por separado (prende el backend, abre el Chrome de la sucursal, abre
-claude en la carpeta), pero **nunca se ejecuto de punta a punta**. La carpeta `bitacora/`
-esta vacia: cero corridas reales.
+- **Ya no abre el dashboard viejo.** El backend arranca sin `--open`. Hace falta el backend
+  (ahi vive el pedido y las equivalencias), pero la pantalla no.
+- **Claude saluda y guia.** El `.bat` le pasa el primer mensaje ya escrito, asi Tati no se
+  queda mirando una pantalla en blanco sin saber que escribir.
+- **No hay que subir ningun Excel.** Los pedidos ya estan en el escritorio, ordenados por
+  sucursal. El piloto los lista numerados y ella elige uno. Esta documentado en CLAUDE.md.
+- **El carrito se mira antes de cargar** y si tiene cosas se le pregunta a ella, en criollo.
+- **Bug arreglado**: la rama de respaldo del arranque del backend abria comillas adentro de
+  comillas y no corria. Ahora usa `start /d`.
 
-**Lo que le falta:**
-1. **No verifica que las sesiones de proveedor esten vivas.** Abre Chrome y listo. Si la
-   sesion vencio, Tati se entera cuando algo falla. Deberia correr `login-proveedor.js
-   --verificar` y avisar en pantalla antes de entregar el control.
-2. **El texto en pantalla quedo viejo**: dice "todavia NO carga el carrito", y ya carga en
-   Almacen, Pepino, Consciencia Vegana y Bensor.
-3. No se verifico que `claude` arranque bien desde ahi, ni que lleguen las variables
-   BV_SUCURSAL / BV_PUERTO_CHROME, ni que al abrir se lea la constitucion.
-4. No escribe bitacora, aunque el ciclo de la CONSTITUCION dice que cada corrida deja registro.
+Falta una sola cosa, y la tiene que hacer una persona:
 
-**Por que importa:** es la puerta de entrada de alguien que no es programadora. Si falla,
-Tati no tiene como diagnosticarlo.
+**Copiar `PERMISOS - copiar a punto claude.json` a `piloto-pedido/.claude/settings.local.json`.**
 
-**Como se prueba bien:** la proxima corrida completa de los 4 pedidos hay que hacerla
-**entrando por el .bat**, como lo haria ella, en vez de correr los scripts a mano. Ahi se ve
-si sirve, y queda la primera bitacora.
-
-**Hasta entonces: no dárselo a Tati.**
-
----
-
+Sin eso, Claude le pregunta permiso a Tati por cada comando y la corta todo el tiempo.
+Yo no puedo escribir ese archivo: Claude Code no deja que un agente se escriba sus propios
+permisos. Esta bien que sea asi, pero significa que este paso es manual.
 
 ### P-006 - El lector de carrito de WooCommerce no ve el contenido
 

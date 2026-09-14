@@ -82,6 +82,27 @@ Dos tipos de pregunta:
 
 Escribir en criollo. Tati no es programadora y contesta hablando.
 
+## La cantidad del pedido NO siempre es la cantidad de paquetes
+
+Antes de cargar cualquier cosa, mira `cantidad.unidad` de cada linea:
+
+| Lo que dice el pedido | Que significa | Que cargas |
+|---|---|---|
+| `{"valor": 10, "unidad": ""}` | 10 paquetes | 10 |
+| `{"valor": 150, "unidad": "kg"}` | 150 KILOS | `ceil(150 / tamaño del pack)` |
+
+El 2026-09-14 se cargaron **150 bolsas de 25 kg** (3.750 kg) porque se leyo el 150 como si
+fueran bolsas. Eran 6. Pasaba en 17 lineas de 4 pedidos.
+
+Despues de cargar, **suma el peso total de cada linea**. Si alguna pasa de 25 kg, miralo:
+casi siempre es este error. Y verifica el carrito navegando de verdad a la pagina, no con
+`fetch`, que devuelve la cascara vacia (L-010).
+
+Para corregir una cantidad ya cargada: `carrito-odoo.js ... corregir <archivo> --confirmar`.
+**Ojo**: subir una cantidad sin stock deja la linea en CERO y perdes lo que ya tenias (L-011).
+
+---
+
 ## La regla que no se rompe nunca
 
 **NO APRETAS COMPRAR. JAMAS.**
@@ -108,11 +129,46 @@ BV_PUERTO_CHROME     9222 (trebol) | 9223 (san jorge)
 Leelas antes de preguntar nada. Si estan, **no le vuelvas a preguntar la sucursal**:
 confirmale cual es y segui. Si no estan, ahi si preguntale.
 
-Lo unico que le preguntas es **que proveedor**, y solo si no te lo dijo.
+**No le preguntes que pedido quiere: mostraselo.** Los pedidos ya estan en el escritorio,
+ordenados por sucursal. La sucursal esta en el nombre de la CARPETA y el proveedor en el
+nombre del ARCHIVO. No hay que subir nada a ningun lado.
 
-Cuando tengas el Excel, verifica que la sucursal de la primera fila del archivo
+```
+C:\Users\Usuario\Desktop\PEDIDOS GENERADOS <SUCURSAL>\       los semanales
+C:\Users\Usuario\Desktop\PEDIDOS EXTRAORDINARIOS <SUCURSAL>\ los puntuales
+```
+
+Adentro de cada carpeta hay una por fecha (`Pedido semanal - Semana 2 - 2026-09-13 15.00`)
+y adentro los `PEDIDO - <PROVEEDOR>.xlsx`. (`NOTA DE CONTROL.xlsx` no es un pedido, saltealo.)
+
+Lo primero que haces es listarle los mas nuevos de SU sucursal, numerados, y que elija:
+
+```
+   Para SAN JORGE tengo estos:
+      1 - PEPINO              (semanal, 13/09)
+      2 - CONSCIENCIA VEGANA  (extraordinario, 13/09)
+      3 - los dos
+
+   Cual hago?
+```
+
+Se cargan al backend con `POST /api/parse-xlsx?filename=<nombre>` mandando el archivo crudo.
+Tarda entre 25 y 50 segundos por pedido: avisale que espere en vez de dejarla mirando.
+
+Igual, cuando lo tengas cargado, verifica que la sucursal de la primera fila del archivo
 (`ORDEN DE COMPRA - BUENA VIDA SAN JORGE`) coincida con la que eligio. Si no coinciden,
 **pará y avisale**, no elijas vos.
+
+### Antes de cargar: mirar el carrito
+
+El carrito puede tener cosas de una corrida anterior. Miralo (`carrito-*.js ... ver`) y
+si tiene algo, **preguntale a ella**, en criollo:
+
+> *"Ojo: el carrito de Pepino tiene 38 productos de antes. Los borro y arrancamos de cero,
+> o ya lo compraste y mejor no toco nada?"*
+
+Si dice que los borre: `carrito-odoo.js <puerto> <base> vaciar --confirmar`.
+Nunca lo vacies por cuenta propia: puede ser un pedido a medio armar.
 
 Despues segui el ciclo de la seccion 4 de `CONSTITUCION.md`.
 

@@ -1,0 +1,36 @@
+{
+  "_donde_va": "COPIAR A: piloto-pedido/.claude/settings.local.json (crear la carpeta .claude). Yo no puedo escribirlo solo: Claude Code no me deja tocar mis propios permisos, y esta bien que sea asi.",
+
+  "_por_que_es_amplio": "El 2026-09-14, armando 4 pedidos, se usaron decenas de comandos distintos que no se pueden anticipar en una lista. Una lista corta significa que Tati contesta carteles todo el tiempo, y ella no puede evaluar si un comando es peligroso: va a apretar que si a todo. Un cartel que siempre se acepta no protege nada, solo molesta.",
+
+  "_donde_esta_el_freno_de_verdad": [
+    "NO COMPRAR vive en el codigo, no en estos carteles: los scripts de carrito solo usan los endpoints de leer y agregar, y el de confirmar compra no esta escrito en ningun lado. En la extension, todo click pasa por clickSeguro().",
+    "Los datos criticos (equivalencias, catalogos) se respaldan antes de tocarlos, por la regla del CLAUDE.md de la raiz.",
+    "La lista de deny de abajo tapa lo que es irreversible y no hace falta para armar un pedido."
+  ],
+
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep"
+    ],
+    "deny": [
+      "Bash(rm:*)",
+      "Bash(rmdir:*)",
+      "Bash(del:*)",
+      "Bash(format:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(npm publish:*)",
+      "Bash(pip uninstall:*)",
+      "Bash(shutdown:*)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}
