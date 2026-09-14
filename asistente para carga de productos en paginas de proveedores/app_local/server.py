@@ -1185,6 +1185,50 @@ def _clamp_units(units: int, stock_max: int | None) -> int:
     return units_int
 
 
+TOPE_DE_GASTO = 1_000_000
+
+
+def gasto_excesivo(total: float | None) -> dict | None:
+    """Criterio C-004... no, C-011 de Tati: "generalmente si un pedido sale arriba de 1
+    millon es un exceso, hay que ver si no esta mal cargado algo". Su ejemplo: faltaban 7
+    cubanitos y se cargaron 7 CAJAS de 10, porque la web no aclaraba que el precio era por
+    caja. No frena nada: avisa para que ella mire antes de comprar.
+    """
+    if total is None:
+        return None
+    try:
+        total = float(total)
+    except (TypeError, ValueError):
+        return None
+    if total <= TOPE_DE_GASTO:
+        return None
+    return {
+        "total": total,
+        "tope": TOPE_DE_GASTO,
+        "motivo": (
+            f"El carrito da ${total:,.0f} y arriba de ${TOPE_DE_GASTO:,.0f} suele haber algo "
+            "mal cargado: casi siempre una cantidad que se leyo como cajas en vez de unidades. "
+            "Reviselo antes de comprar."
+        ).replace(",", "."),
+    }
+
+
+def unidades_a_comprar(cantidad_pedida: float, tamano_pack: float) -> int:
+    """Cuantos packs hay que poner en el carrito.
+
+    Criterio C-004 de Tati: "redondea siempre hacia el peso que este mas cercano".
+    Antes esto era ceil() y compraba de mas: 35 kg de avena en bolsas de 30 daban 2 bolsas
+    (60 kg) cuando va 1. Medido el 2026-09-14 sobre 4 pedidos reales: cambiaba 2 lineas,
+    las dos comprando de mas.
+
+    En el empate (2,5 bolsas) se redondea para arriba: quedarse corto deja a Tati sin
+    mercaderia esa semana, pasarse un poco solo ocupa deposito.
+    """
+    if tamano_pack <= 0:
+        return 1
+    return max(1, math.floor((cantidad_pedida / float(tamano_pack)) + 0.5))
+
+
 def _compute_units_from_pack(requested: dict, package: dict, stock_max: int | None) -> dict | None:
     if not requested or not package or not package.get("value"):
         return None
@@ -1197,7 +1241,7 @@ def _compute_units_from_pack(requested: dict, package: dict, stock_max: int | No
         return None
     if not requested_base or requested_base["family"] != package.get("family"):
         return None
-    units = max(1, math.ceil((requested_base["value"] / float(package["value"])) - 1e-9))
+    units = unidades_a_comprar(requested_base["value"], float(package["value"]))
     units = _clamp_units(units, stock_max)
     covered = units * float(package["value"])
     excedente = covered - requested_base["value"]
@@ -1301,10 +1345,12 @@ def decide_purchase_units(
             "definiciones": {
                 "cantidad_pedida": "Lo que necesita el cliente. Puede ser en unidades sueltas, kg, g, l o ml.",
                 "pack_size": "Cuantas unidades del cliente trae UN pack del proveedor. Si el nombre dice '10U' o 'pack 6' o 'caja 12', pack_size es ese numero. Si NO lo dice explicito, pack_size=1.",
-                "packs_a_comprar": "ESTO ES LO QUE TENES QUE DEVOLVER. Es cuantos packs hay que CLICKEAR en el carrito. = ceil(cantidad_pedida / pack_size). Cargar un poco de mas (redondear arriba) esta OK. Cargar menos NO.",
+                "packs_a_comprar": "ESTO ES LO QUE TENES QUE DEVOLVER. Es cuantos packs hay que CLICKEAR en el carrito. = redondear(cantidad_pedida / pack_size) AL MAS CERCANO, no siempre arriba. En el empate (2.5) redondea arriba. Minimo 1.",
             },
             "ejemplos": [
-                {"pedido": "14 unidades", "candidato": "BARRAS - 10U", "razonamiento": "pack_size=10, 14/10=1.4, ceil=2", "packs_a_comprar": 2},
+                {"pedido": "14 unidades", "candidato": "BARRAS - 10U", "razonamiento": "pack_size=10, 14/10=1.4, lo mas cercano es 1", "packs_a_comprar": 1},
+                {"pedido": "35 kg", "candidato": "AVENA x 30KG", "razonamiento": "pack_size=30, 35/30=1.17, lo mas cercano es 1. Dos bolsas serian 60kg, el doble de lo pedido", "packs_a_comprar": 1},
+                {"pedido": "2.5 kg", "candidato": "ARROZ x 1KG", "razonamiento": "2.5/1=2.5, empate: se redondea arriba para no quedarse corto", "packs_a_comprar": 3},
                 {"pedido": "5 kg", "candidato": "ARROZ x 1KG", "razonamiento": "pack_size=1 (no dice multi-pack), 5kg/1kg=5", "packs_a_comprar": 5},
                 {"pedido": "3 unidades", "candidato": "GALLETITAS 200G", "razonamiento": "pack_size=1 (200g es peso unitario, NO multi-pack), 3/1=3", "packs_a_comprar": 3},
                 {"pedido": "5 kg", "candidato": "CHIA 1KG X 5U", "razonamiento": "pack_size=5 (5 unidades de 1kg = 5kg), 5kg/5kg=1", "packs_a_comprar": 1},
@@ -1312,7 +1358,7 @@ def decide_purchase_units(
             "reglas": [
                 "REGLA 1: SOLO extraes pack_size del nombre real del candidato. NUNCA inventes.",
                 "REGLA 2: Si el nombre NO dice multi-pack (ej '10U', 'pack 6', 'caja 12', 'x N U'), pack_size=1.",
-                "REGLA 3: packs_a_comprar = ceil(cantidad_pedida / pack_size). SIEMPRE redondea arriba.",
+                "REGLA 3: packs_a_comprar = cantidad_pedida / pack_size redondeado AL MAS CERCANO (criterio de Tati: 'redondea siempre hacia el peso que este mas cercano'). Solo en el empate exacto redondea arriba. Minimo 1, nunca 0.",
                 "REGLA 4: Si stock_max>0, packs_a_comprar no lo supera.",
                 "REGLA 5: Devolver packs_a_comprar (numero de clicks en carrito), NO devolver unidades totales.",
             ],
@@ -2377,7 +2423,7 @@ def purchase_plan_for_candidate(requested: dict, candidate: dict) -> dict | None
         return None
     if price is None:
         return None
-    units = max(1, math.ceil((requested_base["value"] / float(package["value"])) - 1e-9))
+    units = unidades_a_comprar(requested_base["value"], float(package["value"]))
     covered = units * float(package["value"])
     return {
         "sku": candidate.get("sku", ""),

@@ -51,6 +51,11 @@ def normalize_product_key(value: str) -> str:
     text = re.sub(r"\bx\s*100\s*g\b", " ", text)
     text = re.sub(r"\b100\s*g\b", " ", text)
     text = re.sub(r"\b1\s*k\b", "1kg", text)
+    # La R suelta al final es basura del sistema, no parte del nombre: queda cuando se le
+    # borra el "X100G" a "CACAO AMARGO ALCALINO X100GR" y sobra la R. Criterio C-005 de
+    # Tati: "debe ser porque el asistente borra X100G pero la R no. ignorala".
+    # Solo la ULTIMA, y solo si esta sola: en el medio puede ser parte del nombre.
+    text = re.sub(r"\sr$", "", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
