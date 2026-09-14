@@ -1,0 +1,809 @@
+[
+ {
+  "n": 1,
+  "cant": 4,
+  "bv": "CIRUELAS SIN CAROZO",
+  "opciones": {
+   "1": "Ciruelas D`gen sin Carozo 110-132 x 1kg",
+   "2": "Ciruelas D`gen sin Carozo 110-132 x 5kg",
+   "3": "Ciruelas D`gen sin Carozo 88-110 x 1kg - Cundis",
+   "4": "Ciruelas D`gen sin Carozo 88-110 x 5kg - Cundis"
+  },
+  "respuesta": "2"
+ },
+ {
+  "n": 2,
+  "cant": 3,
+  "bv": "CASTAÑAS DE CAJU PARTIDAS",
+  "opciones": {},
+  "respuesta": "no va mas POR AHORA ( DEPENDE EPOCA DEL AÑO, YA QUE HAY EPOCAS DEL AÑO EN QUE LAS CASTAÑAS AUMENTAN EL PRECIO Y CONVIENE COMPRARLAS PARTIDAS. HOY ESTAN PAREJOS PARTIDAS VS ENTERAS, POR ESO MEJOR COMPRAMOS ENTERAS"
+ },
+ {
+  "n": 3,
+  "cant": 10,
+  "bv": "ENTRE NUTS BARRA PROTEICA CHOCO MANI",
+  "opciones": {
+   "1": "Barritas de Mani y Chocolate blanco x 50grs x 12u x 1 caja - Que lo paleo",
+   "2": "Barritas de Mani y Chocolate semiamargo x 50grs x 12u x 1 caja - Que lo paleo"
+  },
+  "respuesta": "NO ES NINGUNA DE LAS DOS. ES ESTA Y ESTOY VIENDO QUE FIGURA: Barritas Proteicas Choco-Mani x 46grs x 10u x 1 caja - Entrenuts"
+ },
+ {
+  "n": 4,
+  "cant": 10,
+  "bv": "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI",
+  "opciones": {},
+  "respuesta": "Barritas Proteicas Frutilla x 46grs x 10u x 1 caja - Entrenuts"
+ },
+ {
+  "n": 5,
+  "cant": 10,
+  "bv": "ENTRE NUTS BARRA PROTEICA LEMON PIE",
+  "opciones": {},
+  "respuesta": "Barritas Proteicas Lemon Pie x 46grs x 10u x 1 caja - Entrenuts   (NOTAR QUE LOS DE PEPINOS A LA MARCA ENTRE NUTS LA ESCRIBE TODO JUNTO: ENTRENUTS)"
+ },
+ {
+  "n": 6,
+  "cant": 10,
+  "bv": "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO",
+  "opciones": {
+   "1": "Barritas de Mani y Chocolate blanco x 50grs x 12u x 1 caja - Que lo paleo",
+   "2": "Barritas de Mani y Chocolate semiamargo x 50grs x 12u x 1 caja - Que lo paleo"
+  },
+  "respuesta": "NINGUNO.  Barritas Proteicas Naranja - Chocolate x 46grs x 10u x 1 caja - Entrenuts"
+ },
+ {
+  "n": 7,
+  "cant": 2,
+  "bv": "CIRUELAS SIN CAROZO",
+  "opciones": {
+   "1": "Ciruelas D`gen sin Carozo 110-132 x 1kg",
+   "2": "Ciruelas D`gen sin Carozo 110-132 x 5kg",
+   "3": "Ciruelas D`gen sin Carozo 88-110 x 1kg - Cundis",
+   "4": "Ciruelas D`gen sin Carozo 88-110 x 5kg - Cundis"
+  },
+  "respuesta": "2 (CONVIENE COMPRAR LA DE 5 KILOS Y NO LA DE 1 KILO, PORQUE ES MAS BARATO, Y ADEMAS ES UN PRODUCTO QUE ROTA BIEN, NO ES UN CLAVO)"
+ },
+ {
+  "n": 8,
+  "cant": 10,
+  "bv": "ENTRE NUTS BARRA PROTEICA CHOCO MANI",
+  "opciones": {
+   "1": "Barritas de Mani y Chocolate blanco x 50grs x 12u x 1 caja - Que lo paleo",
+   "2": "Barritas de Mani y Chocolate semiamargo x 50grs x 12u x 1 caja - Que lo paleo"
+  },
+  "respuesta": "IDEM SAN JORGE (VOS PEDISTE:  10 de \"ENTRE NUTS BARRA PROTEICA CHOCO MANI\""
+ },
+ {
+  "n": 9,
+  "cant": 10,
+  "bv": "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI",
+  "opciones": {},
+  "respuesta": "IDEM"
+ },
+ {
+  "n": 10,
+  "cant": 10,
+  "bv": "ENTRE NUTS BARRA PROTEICA LEMON PIE",
+  "opciones": {},
+  "respuesta": "IDEM"
+ },
+ {
+  "n": 11,
+  "cant": 10,
+  "bv": "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO",
+  "opciones": {
+   "1": "Barritas de Mani y Chocolate blanco x 50grs x 12u x 1 caja - Que lo paleo",
+   "2": "Barritas de Mani y Chocolate semiamargo x 50grs x 12u x 1 caja - Que lo paleo"
+  },
+  "respuesta": "IDEM SAN JORGE"
+ },
+ {
+  "n": 12,
+  "cant": 1,
+  "bv": "ETOSHA MILANESA VEGANA SABOR POLLO X2U",
+  "opciones": {
+   "1": "Milanesas sabor POLLO x2u - Naturalrroz",
+   "2": "Milanesas sabor POLLO x2u - Felices",
+   "3": "Premezcla PANCAKE PROTEICO VEGAN sabor CHOCOLATE x400g - Granger",
+   "4": "Milanesas sabor CARNE x2u - Naturalrroz"
+  },
+  "respuesta": "NINGUNA, QUIZAS NO HAY. IMPORTANTE: CUANDO EN UN PEDIDO BUSCAS UN PRODUCTO Y NO HAY, ESO NO LO MEMORICES PARA SIEMPRE, PORQUE QUIZAS EL PROVEEDOR RENUEVA SU STOCK EL PROXIMO MES Y VUELVE A TENER, ASI QUE  APRENDE ESO, SI NO HAY UNA VEZ, NO QUIERE DECIR QUE NO SE PIDA NUNCA MAS ESE PRODUCTO A ESE PROVEEDOR."
+ },
+ {
+  "n": 13,
+  "cant": 4,
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS",
+  "opciones": {
+   "1": "Caja x12 barritas RAW - FRUTOS ROJOS - LadduBar",
+   "2": "Caja x10 barritas - proteicas COCO - LadduBar",
+   "3": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar",
+   "4": "Caja x12 barritas PROTEICAS - ARANDANOS - Prota"
+  },
+  "respuesta": "1 ( ERROR MIO AL PONER FRUTOS SECOS CUANDO ES FRUTOS ROJOS) AHORA LO CORRIJO EN DUX."
+ },
+ {
+  "n": 14,
+  "cant": 4,
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICO COCO",
+  "opciones": {
+   "1": "Caja x10 barritas - proteicas COCO - LadduBar",
+   "2": "Caja x12 barritas PROTEICAS - COCO - Prota",
+   "3": "Caja x10u barritas PROTEICAS - COCO y DDL - 2Good",
+   "4": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 15,
+  "cant": 12,
+  "bv": "INTEGRA BARRA CHOCOLATE COCO Y DDL",
+  "opciones": {
+   "1": "Caja x10 barritas - MANI y ARANDANOS c/BASE de CHOCOLATE - Integra",
+   "2": "Caja x10 barritas - COCO y CHOCOLATE - Crudda",
+   "3": "Caja x10 barritas PROTEICAS - MANI con CHOCOLATE - Integra",
+   "4": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra"
+  },
+  "respuesta": "NINGUNO. Caja x12 barritas - CHOCOLATE, COCO y DDL - Integra"
+ },
+ {
+  "n": 16,
+  "cant": 12,
+  "bv": "INTEGRA BARRA CHOCOLATE CON AVELLANAS",
+  "opciones": {
+   "1": "Caja x10 barritas - MANI y ARANDANOS c/BASE de CHOCOLATE - Integra",
+   "2": "Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver",
+   "3": "Caja x10 barritas - AVELLANAS y CHOCOLATE - Crudda",
+   "4": "Caja x10 barritas PROTEICAS - MANI con CHOCOLATE - Integra"
+  },
+  "respuesta": "NINGUNO. Caja x12 barritas - CHOCOLATE y AVELLANAS - Integra"
+ },
+ {
+  "n": 17,
+  "cant": 12,
+  "bv": "INTEGRA BARRA DOBLE CHOCOLATE",
+  "opciones": {
+   "1": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
+   "2": "Caja x10 barritas - MANI y ARANDANOS c/BASE de CHOCOLATE - Integra",
+   "3": "Caja x10 barritas PROTEICAS - MANI con CHOCOLATE - Integra",
+   "4": "Caja x10 barritas SIN TACC - SEMILLAS y CHOCOLATE - Integra"
+  },
+  "respuesta": "NINGUNO. Caja x12 barritas - DOBLE CHOCOLATE - Integra"
+ },
+ {
+  "n": 18,
+  "cant": 10,
+  "bv": "INTEGRA GALLETITAS MANI Y ALMENDRA 72G",
+  "opciones": {
+   "1": "Galletitas de MANI y ALMENDRAS x200g - Integra",
+   "2": "Galletitas de MANI y ALMENDRAS x72g - Integra",
+   "3": "Galletitas integrales de AVENA, PASAS de UVA y MANI - Limbus",
+   "4": "Caja x10 barritas PROTEICAS - ARANDANOS y pasta de MANI - AFA - Integra"
+  },
+  "respuesta": "2"
+ },
+ {
+  "n": 19,
+  "cant": 1,
+  "bv": "CONOSUD WOK DE VEGETALES 1KG",
+  "opciones": {
+   "1": "Mix SOPA de VEGETALES CONGELADO x1kg - Conosud",
+   "2": "Mix WOK de ARROZ c/VEGETALES (arvejas, brocoli, choclo y zanahoria) CONGELADO x1kg - Conosud",
+   "3": "Mix WOK de VEGETALES CONGELADO x1kg - Conosud",
+   "4": "Wrap de CREMOSO y VEGETALES x310g - Felices"
+  },
+  "respuesta": "3"
+ },
+ {
+  "n": 20,
+  "cant": 1,
+  "bv": "ORALI TAPAS DE EMPANADAS SIN TACC",
+  "opciones": {
+   "1": "Tapa de empanadas SIN TACC - Orali",
+   "2": "Tapa de empanadas LINEA VERDE - Orali",
+   "3": "Tapas EMPANADAS keto x12u- Vento",
+   "4": "Pascualina SIN TACC - Orali"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 21,
+  "cant": 1,
+  "bv": "ORALI PASCUALINA SIN TACC",
+  "opciones": {
+   "1": "Pascualina SIN TACC - Orali",
+   "2": "Tapa de empanadas SIN TACC - Orali",
+   "3": "Pascualina LINEA VERDE - Orali",
+   "4": "ÑOQUIS de ESPINACA SIN TACC x500g - Orali"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 22,
+  "cant": 10,
+  "bv": "FELICES LAS VACAS BARRAS PROTEICAS CAJU Y DATILES",
+  "opciones": {
+   "1": "Caja x12 barritas PROTEICAS - CAJU y DATILES - Felices",
+   "2": "Caja x12 barras proteicas - DATILES y CHOCOLATE - Brava",
+   "3": "Caja x12 barritas PROTEICAS - PISTACHO y DATILES - Felices",
+   "4": "Caja x12 barras proteicas - ARANDANOS y CHOCOLATE - Brava"
+  },
+  "respuesta": "1. TENDRIAS QUE PEDIR 1 UNIDAD, YA QUE LA UNIDAD TRAE 12 BARRITAS."
+ },
+ {
+  "n": 23,
+  "cant": 1,
+  "bv": "FELICES LAS VACAS DULCE DE LECHE DE ALMENDRA X250G",
+  "opciones": {
+   "1": "Dulce de leche de almendras x250g - Felices",
+   "2": "Mozzarella de almendras x250g - Felices",
+   "3": "Queso cremoso de almendras x250g - Felices",
+   "4": "PROVOLETA de almendras x250g - Felices"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 24,
+  "cant": 12,
+  "bv": "FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES",
+  "opciones": {
+   "1": "Caja x12 barritas PROTEICAS - PISTACHO y DATILES - Felices",
+   "2": "Caja x12 barras proteicas - DATILES y CHOCOLATE - Brava",
+   "3": "Caja x12 barritas PROTEICAS - CAJU y DATILES - Felices",
+   "4": "Caja x12u - Barra PROTEICA c/PISTACHO - Vento"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 25,
+  "cant": 1,
+  "bv": "FELICES LAS VACAS PROVOLETA PROVOLONE DE ALMENDRAS X250G",
+  "opciones": {
+   "1": "PROVOLETA de almendras x250g - Felices",
+   "2": "GASTRONOMICO - PROVOLETA de almendras x3kg - Felices",
+   "3": "Dulce de leche de almendras x250g - Felices",
+   "4": "Mozzarella de almendras x250g - Felices"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 26,
+  "cant": 2,
+  "bv": "FOLIVORA MILANESA DE QUINOA,LENTEJA Y VEGETALES ASADOS X2U",
+  "opciones": {},
+  "respuesta": "NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA."
+ },
+ {
+  "n": 27,
+  "cant": 2,
+  "bv": "FOLIVORA MILANESA ESPINACA Y QUESO X2U",
+  "opciones": {
+   "1": "Milanesas de ESPINACA x4u - Mundo Vegetal",
+   "2": "Milanesas veggies ESPINACA x2u - Nutree"
+  },
+  "respuesta": "NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA."
+ },
+ {
+  "n": 28,
+  "cant": 2,
+  "bv": "FOLIVORA MILANESA DE KALE,YAMANI,HONGOS X2U",
+  "opciones": {},
+  "respuesta": "NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA."
+ },
+ {
+  "n": 29,
+  "cant": 2,
+  "bv": "FOLIVORA MILANESA DE CALABAZA,TOFU,FRUTOS SECOS X2U",
+  "opciones": {
+   "1": "Milanesas de CALABAZA, zanahoria y choclo x4u - Naturalrroz",
+   "2": "Milanesas de CALABAZA x4u - Mundo Vegetal",
+   "3": "Granola c/FRUTOS SECOS x300g - Felices",
+   "4": "Galletitas integrales de AVENA y FRUTOS SECOS - Limbus"
+  },
+  "respuesta": "NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA."
+ },
+ {
+  "n": 30,
+  "cant": 2,
+  "bv": "FOLIVORA NUGGETS DE BROCOLI Y VERDEO X300GR",
+  "opciones": {
+   "1": "NotChicken NUGGETS x300g - NotCo",
+   "2": "Nuggets de BROCOLI x325g - Naturalrroz",
+   "3": "NUGGETS de TOFU x300g - Soyana",
+   "4": "Nuggets sabor POLLO x300g - Felices"
+  },
+  "respuesta": "NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA."
+ },
+ {
+  "n": 31,
+  "cant": 2,
+  "bv": "FOLIVORA NUGGETS DE GARBANZO Y SEMILLAS X300GR",
+  "opciones": {
+   "1": "NotChicken NUGGETS x300g - NotCo",
+   "2": "Granola de FRUTOS SECOS, SEMILLAS y CANELA x300g - Nuts",
+   "3": "Pasta proteica fusilli GARBANZOS y ALUBIA x300g - Wakas",
+   "4": "NUGGETS de TOFU x300g - Soyana"
+  },
+  "respuesta": "NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA."
+ },
+ {
+  "n": 32,
+  "cant": 1,
+  "bv": "NOTCO NOT MILA MEAT X2",
+  "opciones": {
+   "1": "NotMilaMeat 2x110g - Nueva receta - NotCo",
+   "2": "NotMilaMeat c/SEMILLAS 2x110g - NotCo",
+   "3": "NotMila Chicken 2x110g - Nueva receta (suprema) - NotCo",
+   "4": "NotMila Chicken c/SEMILLAS 2x110g - NotCo"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 33,
+  "cant": 1,
+  "bv": "MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO",
+  "opciones": {
+   "1": "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mundo Vegetal",
+   "2": "Premezcla para PIZZA PROTEICA de QUINOA, ALMENDRA y SEMILLAS de ZAPALLO x450g - Mundo Vegetal",
+   "3": "Rebozador PROTEICO x350g - Mundo Vegetal",
+   "4": "Granola SIN TACC (almendras, semillas y arandanos) - Integra"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 34,
+  "cant": 12,
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO PISTACHO",
+  "opciones": {
+   "1": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+   "2": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+   "3": "Caja x6u - Alfajor KETO PISTACHO y CHOCOLATE BLANCO - Vento",
+   "4": "Caja x12 alfajores PROTEICOS - MARROC- Meltaim"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 35,
+  "cant": 12,
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO MANI",
+  "opciones": {
+   "1": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+   "2": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+   "3": "Caja x12 barritas PROTEICAS - ARANDANOS y pasta de MANI - Grano Max",
+   "4": "Caja x10 barritas PROTEICAS - ARANDANOS y pasta de MANI - AFA - Integra"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 36,
+  "cant": 12,
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO CHOCOLATE",
+  "opciones": {
+   "1": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+   "2": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+   "3": "Caja x12 barras proteicas - ARANDANOS y CHOCOLATE - Brava",
+   "4": "Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver"
+  },
+  "respuesta": "NINGUNO. Caja x12 alfajores - CHOCOLATE - LadduBar"
+ },
+ {
+  "n": 37,
+  "cant": 2,
+  "bv": "SAN LUCAS GRANOLA FRUTOS SECOS S/AZUCAR X250GR",
+  "opciones": {
+   "1": "Granola c/FRUTOS SECOS s/AZUCAR x230g - San Lucas",
+   "2": "Granola c/FRUTOS SECOS x230g - San Lucas",
+   "3": "Granola c/FRUTOS SECOS x300g - Felices",
+   "4": "Granola de FRUTOS SECOS, SEMILLAS y CANELA x300g - Nuts"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 38,
+  "cant": 2,
+  "bv": "CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC",
+  "opciones": {
+   "1": "Fideos PROTEICOS de ARVEJA y GARBANZOS x250g - Ceral",
+   "2": "Fideos PROTEICOS de ARVEJA y GARBANZOS con CURCUMA x250g - Ceral",
+   "3": "Fideos PROTEICOS de ARVEJA x250g - Ceral",
+   "4": "Helado proteico x250g - CHOCOLATE - Holsom"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 39,
+  "cant": 2,
+  "bv": "DAHI YOGUR PROTEICO FRUTOS ROJOS",
+  "opciones": {
+   "1": "Yogur batido PROTEICO FRUTOS ROJOS - Dahi",
+   "2": "Yogur bebible PROTEICO FRUTOS ROJOS - Dahi",
+   "3": "Yogur batido PROTEICO s/AZUCAR - Dahi",
+   "4": "Yogur batido PROTEICO de VAINILLA - Dahi"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 40,
+  "cant": 2,
+  "bv": "DAHI YOGUR PROTEICO NEUTRO",
+  "opciones": {
+   "1": "Yogur batido PROTEICO s/AZUCAR - Dahi",
+   "2": "Yogur batido PROTEICO de VAINILLA - Dahi",
+   "3": "Yogur batido PROTEICO FRUTOS ROJOS - Dahi",
+   "4": "Yogur bebible PROTEICO FRUTOS ROJOS - Dahi"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 41,
+  "cant": 1,
+  "bv": "DAHI YOGUR PROTEICO VAINILLA",
+  "opciones": {
+   "1": "Yogur batido PROTEICO de VAINILLA - Dahi",
+   "2": "Yogur bebible PROTEICO de VAINILLA - Dahi",
+   "3": "Yogur batido PROTEICO s/AZUCAR - Dahi",
+   "4": "Yogur batido PROTEICO FRUTOS ROJOS - Dahi"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 42,
+  "cant": 1,
+  "bv": "CERAL TOSTADAS DE SALVADO 200G",
+  "opciones": {
+   "1": "TOSTADAS de SALVADO S/SAL x200g - Ceral",
+   "2": "TOSTADAS de SALVADO x200g - Ceral",
+   "3": "TOSTADAS DULCES x200g - Ceral",
+   "4": "TOSTADAS con CHIA x200g - Ceral"
+  },
+  "respuesta": "2"
+ },
+ {
+  "n": 43,
+  "cant": 2,
+  "bv": "INTEGRA GRANOLA PROTEICA PASTA DE MANI 700G",
+  "opciones": {
+   "1": "Granola PROTEICA PASTA DE MANI x700g - Integra",
+   "2": "Granola PROTEICA PASTA DE MANI x250g - Integra",
+   "3": "Caja x10 barritas PROTEICAS - ARANDANOS y pasta de MANI - AFA - Integra",
+   "4": "Caja x10 barritas PROTEICAS - ARANDANOS y pasta de MANI - Integra"
+  },
+  "respuesta": "1"
+ },
+ {
+  "n": 44,
+  "cant": 1,
+  "bv": "ETOSHA MILANESA VEGANA SABOR POLLO X2U",
+  "opciones": {
+   "1": "Milanesas sabor POLLO x2u - Naturalrroz",
+   "2": "Milanesas sabor POLLO x2u - Felices",
+   "3": "Premezcla PANCAKE PROTEICO VEGAN sabor CHOCOLATE x400g - Granger",
+   "4": "Milanesas sabor CARNE x2u - Naturalrroz"
+  },
+  "respuesta": "IDEM SAN JORGE"
+ },
+ {
+  "n": 45,
+  "cant": 4,
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS",
+  "opciones": {
+   "1": "Caja x12 barritas RAW - FRUTOS ROJOS - LadduBar",
+   "2": "Caja x10 barritas - proteicas COCO - LadduBar",
+   "3": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar",
+   "4": "Caja x12 barritas PROTEICAS - ARANDANOS - Prota"
+  },
+  "respuesta": "3. IDEM SAN JORGE"
+ },
+ {
+  "n": 46,
+  "cant": 4,
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICO COCO",
+  "opciones": {
+   "1": "Caja x10 barritas - proteicas COCO - LadduBar",
+   "2": "Caja x12 barritas PROTEICAS - COCO - Prota",
+   "3": "Caja x10u barritas PROTEICAS - COCO y DDL - 2Good",
+   "4": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 47,
+  "cant": 12,
+  "bv": "INTEGRA BARRA CHOCOLATE COCO Y DDL",
+  "opciones": {
+   "1": "Caja x10 barritas - MANI y ARANDANOS c/BASE de CHOCOLATE - Integra",
+   "2": "Caja x10 barritas - COCO y CHOCOLATE - Crudda",
+   "3": "Caja x10 barritas PROTEICAS - MANI con CHOCOLATE - Integra",
+   "4": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra"
+  },
+  "respuesta": "IDEM SAN JORGE"
+ },
+ {
+  "n": 48,
+  "cant": 12,
+  "bv": "INTEGRA BARRA CHOCOLATE CON AVELLANAS",
+  "opciones": {
+   "1": "Caja x10 barritas - MANI y ARANDANOS c/BASE de CHOCOLATE - Integra",
+   "2": "Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver",
+   "3": "Caja x10 barritas - AVELLANAS y CHOCOLATE - Crudda",
+   "4": "Caja x10 barritas PROTEICAS - MANI con CHOCOLATE - Integra"
+  },
+  "respuesta": "IDEM SAN JORGE"
+ },
+ {
+  "n": 49,
+  "cant": 12,
+  "bv": "INTEGRA BARRA DOBLE CHOCOLATE",
+  "opciones": {
+   "1": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
+   "2": "Caja x10 barritas - MANI y ARANDANOS c/BASE de CHOCOLATE - Integra",
+   "3": "Caja x10 barritas PROTEICAS - MANI con CHOCOLATE - Integra",
+   "4": "Caja x10 barritas SIN TACC - SEMILLAS y CHOCOLATE - Integra"
+  },
+  "respuesta": "IDEM SAN JORGE"
+ },
+ {
+  "n": 50,
+  "cant": 10,
+  "bv": "INTEGRA GALLETITAS MANI Y ALMENDRA 72G",
+  "opciones": {
+   "1": "Galletitas de MANI y ALMENDRAS x200g - Integra",
+   "2": "Galletitas de MANI y ALMENDRAS x72g - Integra",
+   "3": "Galletitas integrales de AVENA, PASAS de UVA y MANI - Limbus",
+   "4": "Caja x10 barritas PROTEICAS - ARANDANOS y pasta de MANI - AFA - Integra"
+  },
+  "respuesta": "2. IDEM SAN JORGE"
+ },
+ {
+  "n": 51,
+  "cant": 2,
+  "bv": "ORALI TAPAS DE EMPANADAS SIN TACC",
+  "opciones": {
+   "1": "Tapa de empanadas SIN TACC - Orali",
+   "2": "Tapa de empanadas LINEA VERDE - Orali",
+   "3": "Tapas EMPANADAS keto x12u- Vento",
+   "4": "Pascualina SIN TACC - Orali"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 52,
+  "cant": 1,
+  "bv": "FELICES LAS VACAS DULCE DE LECHE DE ALMENDRA X250G",
+  "opciones": {
+   "1": "Dulce de leche de almendras x250g - Felices",
+   "2": "Mozzarella de almendras x250g - Felices",
+   "3": "Queso cremoso de almendras x250g - Felices",
+   "4": "PROVOLETA de almendras x250g - Felices"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 53,
+  "cant": 12,
+  "bv": "FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES",
+  "opciones": {
+   "1": "Caja x12 barritas PROTEICAS - PISTACHO y DATILES - Felices",
+   "2": "Caja x12 barras proteicas - DATILES y CHOCOLATE - Brava",
+   "3": "Caja x12 barritas PROTEICAS - CAJU y DATILES - Felices",
+   "4": "Caja x12u - Barra PROTEICA c/PISTACHO - Vento"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 54,
+  "cant": 1,
+  "bv": "FELICES LAS VACAS PROVOLETA PROVOLONE DE ALMENDRAS X250G",
+  "opciones": {
+   "1": "PROVOLETA de almendras x250g - Felices",
+   "2": "GASTRONOMICO - PROVOLETA de almendras x3kg - Felices",
+   "3": "Dulce de leche de almendras x250g - Felices",
+   "4": "Mozzarella de almendras x250g - Felices"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 55,
+  "cant": 1,
+  "bv": "NATURALRROZ PIZZA DE ARROZ SABOR MUZZARELLA",
+  "opciones": {
+   "1": "Snack de ARROZ sabor PIZZA x50g - Crowie",
+   "2": "Premezcla ARROZ sabor CHOCOLATE - Vento",
+   "3": "Premezcla ARROZ sabor VAINILLA - Vento",
+   "4": "Milanesas sabor POLLO x2u - Naturalrroz"
+  },
+  "respuesta": "NINGUNO. Pizza c/QUESO x300g - Naturalrroz"
+ },
+ {
+  "n": 56,
+  "cant": 1,
+  "bv": "FOLIVORA MILANESA DE QUINOA,LENTEJA Y VEGETALES ASADOS X2U",
+  "opciones": {},
+  "respuesta": "IDEM SAN JORGE"
+ },
+ {
+  "n": 57,
+  "cant": 1,
+  "bv": "FOLIVORA MILANESA ESPINACA Y QUESO X2U",
+  "opciones": {
+   "1": "Milanesas de ESPINACA x4u - Mundo Vegetal",
+   "2": "Milanesas veggies ESPINACA x2u - Nutree"
+  },
+  "respuesta": "IDEM SAN JORGE"
+ },
+ {
+  "n": 58,
+  "cant": 1,
+  "bv": "FOLIVORA MILANESA DE KALE,YAMANI,HONGOS X2U",
+  "opciones": {},
+  "respuesta": "IDEM SAN JORGE"
+ },
+ {
+  "n": 59,
+  "cant": 1,
+  "bv": "FOLIVORA MILANESA DE CALABAZA,TOFU,FRUTOS SECOS X2U",
+  "opciones": {
+   "1": "Milanesas de CALABAZA, zanahoria y choclo x4u - Naturalrroz",
+   "2": "Milanesas de CALABAZA x4u - Mundo Vegetal",
+   "3": "Granola c/FRUTOS SECOS x300g - Felices",
+   "4": "Galletitas integrales de AVENA y FRUTOS SECOS - Limbus"
+  },
+  "respuesta": "IDEM SAN JORGE"
+ },
+ {
+  "n": 60,
+  "cant": 1,
+  "bv": "FOLIVORA NUGGETS DE BROCOLI Y VERDEO X300GR",
+  "opciones": {
+   "1": "NotChicken NUGGETS x300g - NotCo",
+   "2": "Nuggets de BROCOLI x325g - Naturalrroz",
+   "3": "NUGGETS de TOFU x300g - Soyana",
+   "4": "Nuggets sabor POLLO x300g - Felices"
+  },
+  "respuesta": "IDEM SAN JORGE"
+ },
+ {
+  "n": 61,
+  "cant": 1,
+  "bv": "FOLIVORA NUGGETS DE GARBANZO Y SEMILLAS X300GR",
+  "opciones": {
+   "1": "NotChicken NUGGETS x300g - NotCo",
+   "2": "Granola de FRUTOS SECOS, SEMILLAS y CANELA x300g - Nuts",
+   "3": "Pasta proteica fusilli GARBANZOS y ALUBIA x300g - Wakas",
+   "4": "NUGGETS de TOFU x300g - Soyana"
+  },
+  "respuesta": "IDEM SAN JORGE"
+ },
+ {
+  "n": 62,
+  "cant": 1,
+  "bv": "NOTCO NOT MILA MEAT X2",
+  "opciones": {
+   "1": "NotMilaMeat 2x110g - Nueva receta - NotCo",
+   "2": "NotMilaMeat c/SEMILLAS 2x110g - NotCo",
+   "3": "NotMila Chicken 2x110g - Nueva receta (suprema) - NotCo",
+   "4": "NotMila Chicken c/SEMILLAS 2x110g - NotCo"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 63,
+  "cant": 1,
+  "bv": "MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO",
+  "opciones": {
+   "1": "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mundo Vegetal",
+   "2": "Premezcla para PIZZA PROTEICA de QUINOA, ALMENDRA y SEMILLAS de ZAPALLO x450g - Mundo Vegetal",
+   "3": "Rebozador PROTEICO x350g - Mundo Vegetal",
+   "4": "Granola SIN TACC (almendras, semillas y arandanos) - Integra"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 64,
+  "cant": 12,
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO PISTACHO",
+  "opciones": {
+   "1": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+   "2": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+   "3": "Caja x6u - Alfajor KETO PISTACHO y CHOCOLATE BLANCO - Vento",
+   "4": "Caja x12 alfajores PROTEICOS - MARROC- Meltaim"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 65,
+  "cant": 12,
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO MANI",
+  "opciones": {
+   "1": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+   "2": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+   "3": "Caja x12 barritas PROTEICAS - ARANDANOS y pasta de MANI - Grano Max",
+   "4": "Caja x10 barritas PROTEICAS - ARANDANOS y pasta de MANI - AFA - Integra"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 66,
+  "cant": 12,
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO CHOCOLATE",
+  "opciones": {
+   "1": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+   "2": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+   "3": "Caja x12 barras proteicas - ARANDANOS y CHOCOLATE - Brava",
+   "4": "Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver"
+  },
+  "respuesta": "IDEM SAN JORGE. Caja x12 alfajores - CHOCOLATE - LadduBar"
+ },
+ {
+  "n": 67,
+  "cant": 2,
+  "bv": "SAN LUCAS GRANOLA FRUTOS SECOS S/AZUCAR X250GR",
+  "opciones": {
+   "1": "Granola c/FRUTOS SECOS s/AZUCAR x230g - San Lucas",
+   "2": "Granola c/FRUTOS SECOS x230g - San Lucas",
+   "3": "Granola c/FRUTOS SECOS x300g - Felices",
+   "4": "Granola de FRUTOS SECOS, SEMILLAS y CANELA x300g - Nuts"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 68,
+  "cant": 2,
+  "bv": "CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC",
+  "opciones": {
+   "1": "Fideos PROTEICOS de ARVEJA y GARBANZOS x250g - Ceral",
+   "2": "Fideos PROTEICOS de ARVEJA y GARBANZOS con CURCUMA x250g - Ceral",
+   "3": "Fideos PROTEICOS de ARVEJA x250g - Ceral",
+   "4": "Helado proteico x250g - CHOCOLATE - Holsom"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 69,
+  "cant": 2,
+  "bv": "DAHI YOGUR PROTEICO FRUTOS ROJOS",
+  "opciones": {
+   "1": "Yogur batido PROTEICO FRUTOS ROJOS - Dahi",
+   "2": "Yogur bebible PROTEICO FRUTOS ROJOS - Dahi",
+   "3": "Yogur batido PROTEICO s/AZUCAR - Dahi",
+   "4": "Yogur batido PROTEICO de VAINILLA - Dahi"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 70,
+  "cant": 2,
+  "bv": "DAHI YOGUR PROTEICO NEUTRO",
+  "opciones": {
+   "1": "Yogur batido PROTEICO s/AZUCAR - Dahi",
+   "2": "Yogur batido PROTEICO de VAINILLA - Dahi",
+   "3": "Yogur batido PROTEICO FRUTOS ROJOS - Dahi",
+   "4": "Yogur bebible PROTEICO FRUTOS ROJOS - Dahi"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 71,
+  "cant": 1,
+  "bv": "DAHI YOGUR PROTEICO VAINILLA",
+  "opciones": {
+   "1": "Yogur batido PROTEICO de VAINILLA - Dahi",
+   "2": "Yogur bebible PROTEICO de VAINILLA - Dahi",
+   "3": "Yogur batido PROTEICO s/AZUCAR - Dahi",
+   "4": "Yogur batido PROTEICO FRUTOS ROJOS - Dahi"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ },
+ {
+  "n": 72,
+  "cant": 2,
+  "bv": "INTEGRA GRANOLA PROTEICA PASTA DE MANI 700G",
+  "opciones": {
+   "1": "Granola PROTEICA PASTA DE MANI x700g - Integra",
+   "2": "Granola PROTEICA PASTA DE MANI x250g - Integra",
+   "3": "Caja x10 barritas PROTEICAS - ARANDANOS y pasta de MANI - AFA - Integra",
+   "4": "Caja x10 barritas PROTEICAS - ARANDANOS y pasta de MANI - Integra"
+  },
+  "respuesta": "1. IDEM SAN JORGE"
+ }
+]

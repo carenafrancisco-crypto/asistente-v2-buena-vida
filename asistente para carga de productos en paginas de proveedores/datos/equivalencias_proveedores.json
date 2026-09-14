@@ -55252,6 +55252,38 @@
       "actualizado_en": "2026-06-23T11:39:38+00:00"
     },
     {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "10710",
+      "producto_proveedor": "Fideos PROTEICOS de ARVEJA y GARBANZOS x250g - Ceral",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/2244-fideos-proteicos-de-arveja-y-garbanzos-x250g-ceral-10710?search=PROTEICOS",
+      "precio_referencia": "4.160,59",
+      "package_size": {
+        "value": 0.25,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Fideos PROTEICOS de ARVEJA y GARBANZOS x250g - Ceral"
+      },
+      "busqueda_usable": "Fideos PROTEICOS de ARVEJA y GARBANZOS x250g - Ceral",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:01+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
       "proveedor": "CONSCIENCIAV",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "324",
@@ -55423,16 +55455,18 @@
       "actualizado_en": "2026-06-23T11:39:38+00:00"
     },
     {
-      "proveedor": "CONSCIENCIAV",
+      "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
       "producto_buena_vida": "CERAL TOSTADAS DE SALVADO 200G",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "",
-      "product_id_proveedor": "4315",
+      "product_id_proveedor": "5525",
       "producto_proveedor": "TOSTADAS de SALVADO x200g - Ceral",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/2226-tostadas-de-salvado-x200g-ceral-5525?page=24",
-      "precio_referencia": "1692.26",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/2226-tostadas-de-salvado-x200g-ceral-5525?search=CERAL+TOSTADAS+SALVADO",
+      "precio_referencia": "1.810,72",
       "package_size": {
         "value": 0.2,
         "family": "peso",
@@ -55440,12 +55474,17 @@
         "title": "TOSTADAS de SALVADO x200g - Ceral"
       },
       "busqueda_usable": "TOSTADAS de SALVADO x200g - Ceral",
-      "estado": "sugerido_medio",
-      "confianza": 0.675,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_conscienciav_aprendido",
-      "actualizado_en": "2026-09-14T10:48:52+00:00"
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:49+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIA V",
@@ -56392,29 +56431,36 @@
       "actualizado_en": "2026-06-23T17:11:36+00:00"
     },
     {
-      "proveedor": "CONSCIENCIAV",
+      "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
       "producto_buena_vida": "CONOSUD WOK DE VEGETALES 1KG",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "",
-      "product_id_proveedor": "7778",
-      "producto_proveedor": "Wok de VEGETALES CONGELADOS x1kg - Conosud",
+      "product_id_proveedor": "8988",
+      "producto_proveedor": "Mix WOK de VEGETALES CONGELADO x1kg - Conosud",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/4180-wok-de-vegetales-congelados-x1kg-conosud-8988?page=29",
-      "precio_referencia": "6862.05",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/4016-mix-wok-de-vegetales-congelado-x1kg-conosud-8988?search=VEGETALES",
+      "precio_referencia": "6.182,74",
       "package_size": {
         "value": 1.0,
         "family": "peso",
         "multiplier": 1,
-        "title": "Wok de VEGETALES CONGELADOS x1kg - Conosud"
+        "title": "Mix WOK de VEGETALES CONGELADO x1kg - Conosud"
       },
-      "busqueda_usable": "Wok de VEGETALES CONGELADOS x1kg - Conosud",
-      "estado": "sugerido_medio",
-      "confianza": 0.648,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_conscienciav_aprendido",
-      "actualizado_en": "2026-09-14T10:48:27+00:00"
+      "busqueda_usable": "Mix WOK de VEGETALES CONGELADO x1kg - Conosud",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:34+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIAV",
@@ -57018,24 +57064,85 @@
       "actualizado_en": "2026-06-23T11:39:38+00:00"
     },
     {
-      "proveedor": "CONSCIENCIAV",
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "DAHI YOGUR PROTEICO FRUTOS ROJOS",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "10703",
+      "producto_proveedor": "Yogur batido PROTEICO FRUTOS ROJOS - Dahi",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/966-yogur-batido-proteico-frutos-rojos-dahi-10703?search=FRUTOS",
+      "precio_referencia": "2.850,55",
+      "package_size": null,
+      "busqueda_usable": "Yogur batido PROTEICO FRUTOS ROJOS - Dahi",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:02+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "DAHI YOGUR PROTEICO NEUTRO",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "10701",
+      "producto_proveedor": "Yogur batido PROTEICO s/AZUCAR - Dahi",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/967-yogur-batido-proteico-s-azucar-dahi-10701?search=PROBIOTICO",
+      "precio_referencia": "2.850,55",
+      "package_size": null,
+      "busqueda_usable": "Yogur batido PROTEICO s/AZUCAR - Dahi",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:03+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
       "producto_buena_vida": "DAHI YOGUR PROTEICO VAINILLA",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "",
-      "product_id_proveedor": "4346",
-      "producto_proveedor": "Yogur firme descremado VAINILLA - Dahi",
+      "product_id_proveedor": "10702",
+      "producto_proveedor": "Yogur batido PROTEICO de VAINILLA - Dahi",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/972-yogur-firme-descremado-vainilla-dahi-5556?page=24",
-      "precio_referencia": "1691.24",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/968-yogur-batido-proteico-de-vainilla-dahi-10702?search=VAINILLA",
+      "precio_referencia": "2.850,55",
       "package_size": null,
-      "busqueda_usable": "Yogur firme descremado VAINILLA - Dahi",
-      "estado": "sugerido_medio",
-      "confianza": 0.648,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_conscienciav_aprendido",
-      "actualizado_en": "2026-09-14T10:50:50+00:00"
+      "busqueda_usable": "Yogur batido PROTEICO de VAINILLA - Dahi",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:04+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIAV",
@@ -59545,6 +59652,72 @@
     {
       "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "FELICES LAS VACAS BARRAS PROTEICAS CAJU Y DATILES",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "10530",
+      "producto_proveedor": "Caja x12 barritas PROTEICAS - CAJU y DATILES - Felices",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/258-caja-x12-barritas-proteicas-caju-y-datiles-felices-10530?search=PROTEICAS",
+      "precio_referencia": "20.158,24",
+      "package_size": {
+        "value": 12.0,
+        "family": "unidad",
+        "multiplier": 12,
+        "title": "Caja x12 barritas PROTEICAS - CAJU y DATILES - Felices",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "Caja x12 barritas PROTEICAS - CAJU y DATILES - Felices",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:37+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "10529",
+      "producto_proveedor": "Caja x12 barritas PROTEICAS - PISTACHO y DATILES - Felices",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/259-caja-x12-barritas-proteicas-pistacho-y-datiles-felices-10529?search=PISTACHO",
+      "precio_referencia": "29.134,53",
+      "package_size": {
+        "value": 12.0,
+        "family": "unidad",
+        "multiplier": 12,
+        "title": "Caja x12 barritas PROTEICAS - PISTACHO y DATILES - Felices",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "Caja x12 barritas PROTEICAS - PISTACHO y DATILES - Felices",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:55+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
       "codigo_buena_vida": "3524101",
       "producto_buena_vida": "FELICES LAS VACAS BITS DE MANI Y DATILES",
       "proveedor_operativo": "CONSCIENCIA V",
@@ -59700,16 +59873,18 @@
       "actualizado_en": "2026-06-23T17:43:52+00:00"
     },
     {
-      "proveedor": "CONSCIENCIAV",
+      "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
       "producto_buena_vida": "FELICES LAS VACAS DULCE DE LECHE DE ALMENDRA X250G",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "",
-      "product_id_proveedor": "3922",
+      "product_id_proveedor": "5132",
       "producto_proveedor": "Dulce de leche de almendras x250g - Felices",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/195-dulce-de-leche-de-almendras-x250g-felices-5132?page=16",
-      "precio_referencia": "2694.02",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/107-dulce-de-leche-de-almendras-x250g-felices-5132?search=FELICES",
+      "precio_referencia": "2.930,45",
       "package_size": {
         "value": 0.25,
         "family": "peso",
@@ -59717,12 +59892,17 @@
         "title": "Dulce de leche de almendras x250g - Felices"
       },
       "busqueda_usable": "Dulce de leche de almendras x250g - Felices",
-      "estado": "sugerido_medio",
-      "confianza": 0.624,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_conscienciav_aprendido",
-      "actualizado_en": "2026-09-14T10:50:40+00:00"
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:54+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIA V",
@@ -60340,16 +60520,18 @@
       "actualizado_en": "2026-05-12T11:57:36+00:00"
     },
     {
-      "proveedor": "CONSCIENCIAV",
+      "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
       "producto_buena_vida": "FELICES LAS VACAS PROVOLETA PROVOLONE DE ALMENDRAS X250G",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "",
-      "product_id_proveedor": "4232",
+      "product_id_proveedor": "5442",
       "producto_proveedor": "PROVOLETA de almendras x250g - Felices",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/225-provoleta-de-almendras-x250g-felices-5442?page=21",
-      "precio_referencia": "4995.33",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/225-provoleta-de-almendras-x250g-felices-5442?search=PROVOLETA",
+      "precio_referencia": "5.432,90",
       "package_size": {
         "value": 0.25,
         "family": "peso",
@@ -60357,12 +60539,17 @@
         "title": "PROVOLETA de almendras x250g - Felices"
       },
       "busqueda_usable": "PROVOLETA de almendras x250g - Felices",
-      "estado": "sugerido_medio",
-      "confianza": 0.66,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_conscienciav_aprendido",
-      "actualizado_en": "2026-09-14T10:53:14+00:00"
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:56+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIA V",
@@ -61425,16 +61612,18 @@
       "actualizado_en": "2026-07-08T00:05:59+00:00"
     },
     {
-      "proveedor": "CONSCIENCIAV",
+      "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
       "producto_buena_vida": "INTEGRA BARRA CHOCOLATE COCO Y DDL",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "",
-      "product_id_proveedor": "7634",
+      "product_id_proveedor": "8844",
       "producto_proveedor": "Caja x12 barritas - CHOCOLATE, COCO y DDL - Integra",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/4034-caja-x12-barritas-chocolate-coco-y-ddl-integra-8844?page=25",
-      "precio_referencia": "19199.77",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/829-caja-x12-barritas-chocolate-coco-y-ddl-integra-8844?search=COCO+y+DDL",
+      "precio_referencia": "20.869,27",
       "package_size": {
         "value": 12.0,
         "family": "unidad",
@@ -61443,24 +61632,31 @@
         "kind": "units_only"
       },
       "busqueda_usable": "Caja x12 barritas - CHOCOLATE, COCO y DDL - Integra",
-      "estado": "sugerido_medio",
-      "confianza": 0.6789,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_conscienciav_aprendido",
-      "actualizado_en": "2026-09-14T10:50:27+00:00"
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:17+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
-      "proveedor": "CONSCIENCIAV",
+      "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
       "producto_buena_vida": "INTEGRA BARRA CHOCOLATE CON AVELLANAS",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "",
-      "product_id_proveedor": "7635",
+      "product_id_proveedor": "8845",
       "producto_proveedor": "Caja x12 barritas - CHOCOLATE y AVELLANAS - Integra",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/4035-caja-x12-barritas-chocolate-y-avellanas-integra-8845?page=25",
-      "precio_referencia": "19199.77",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/832-caja-x12-barritas-chocolate-y-avellanas-integra-8845?search=CHOCOLATE+y+AVELLANAS",
+      "precio_referencia": "20.869,27",
       "package_size": {
         "value": 12.0,
         "family": "unidad",
@@ -61469,12 +61665,17 @@
         "kind": "units_only"
       },
       "busqueda_usable": "Caja x12 barritas - CHOCOLATE y AVELLANAS - Integra",
-      "estado": "sugerido_medio",
-      "confianza": 0.63,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_conscienciav_aprendido",
-      "actualizado_en": "2026-09-14T10:50:28+00:00"
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:18+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIA V",
@@ -61540,30 +61741,37 @@
       "actualizado_en": "2026-06-19T16:28:56+00:00"
     },
     {
-      "proveedor": "CONSCIENCIAV",
+      "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
       "producto_buena_vida": "INTEGRA BARRA DOBLE CHOCOLATE",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "",
-      "product_id_proveedor": "7639",
-      "producto_proveedor": "Caja x12 barritas - DOBLE CHOCOLATE - Integra",
+      "product_id_proveedor": "8848",
+      "producto_proveedor": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/4039-caja-x12-barritas-doble-chocolate-integra-8849?page=26",
-      "precio_referencia": "19199.77",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/830-caja-x12-barritas-doble-chocolate-afa-integra-8848?search=Integra",
+      "precio_referencia": "20.869,27",
       "package_size": {
         "value": 12.0,
         "family": "unidad",
         "multiplier": 12,
-        "title": "Caja x12 barritas - DOBLE CHOCOLATE - Integra",
+        "title": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
         "kind": "units_only"
       },
-      "busqueda_usable": "Caja x12 barritas - DOBLE CHOCOLATE - Integra",
-      "estado": "sugerido_medio",
-      "confianza": 0.63,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_conscienciav_aprendido",
-      "actualizado_en": "2026-09-14T10:50:29+00:00"
+      "busqueda_usable": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:19+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIA V",
@@ -61981,6 +62189,38 @@
       "actualizado_en": "2026-06-19T16:29:53+00:00"
     },
     {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "INTEGRA GALLETITAS MANI Y ALMENDRA 72G",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "5173",
+      "producto_proveedor": "Galletitas de MANI y ALMENDRAS x72g - Integra",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/826-galletitas-de-mani-y-almendras-x72g-integra-5173?search=ALMENDRAS",
+      "precio_referencia": "1.252,16",
+      "package_size": {
+        "value": 0.072,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Galletitas de MANI y ALMENDRAS x72g - Integra"
+      },
+      "busqueda_usable": "Galletitas de MANI y ALMENDRAS x72g - Integra",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:52+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
       "proveedor": "CONSCIENCIAV",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "84521",
@@ -62127,29 +62367,36 @@
       "actualizado_en": "2026-09-14T10:50:51+00:00"
     },
     {
-      "proveedor": "CONSCIENCIAV",
+      "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
       "producto_buena_vida": "INTEGRA GRANOLA PROTEICA PASTA DE MANI 700G",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "",
-      "product_id_proveedor": "4011",
-      "producto_proveedor": "Granola PROTEICA PASTA DE MANI x250g - Integra",
+      "product_id_proveedor": "10754",
+      "producto_proveedor": "Granola PROTEICA PASTA DE MANI x700g - Integra",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/828-granola-proteica-pasta-de-mani-x250g-integra-5221?page=17",
-      "precio_referencia": "5912.99",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/837-granola-proteica-pasta-de-mani-x700g-integra-10754?search=INTEGRA+GRANOLA+PROTEICA",
+      "precio_referencia": "15.999,84",
       "package_size": {
-        "value": 0.25,
+        "value": 0.7,
         "family": "peso",
         "multiplier": 1,
-        "title": "Granola PROTEICA PASTA DE MANI x250g - Integra"
+        "title": "Granola PROTEICA PASTA DE MANI x700g - Integra"
       },
-      "busqueda_usable": "Granola PROTEICA PASTA DE MANI x250g - Integra",
-      "estado": "sugerido_medio",
-      "confianza": 0.75,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_conscienciav_aprendido",
-      "actualizado_en": "2026-09-14T10:50:53+00:00"
+      "busqueda_usable": "Granola PROTEICA PASTA DE MANI x700g - Integra",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:05+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIAV",
@@ -63300,6 +63547,105 @@
     {
       "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "LADDU ALFAJOR PROTEICO RELLENO CHOCOLATE",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "10732",
+      "producto_proveedor": "Caja x12 alfajores - CHOCOLATE - LadduBar",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/511-caja-x12-alfajores-chocolate-laddubar-10732?search=LadduBar",
+      "precio_referencia": "23.868,29",
+      "package_size": {
+        "value": 12.0,
+        "family": "unidad",
+        "multiplier": 12,
+        "title": "Caja x12 alfajores - CHOCOLATE - LadduBar",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "Caja x12 alfajores - CHOCOLATE - LadduBar",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:21+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "LADDU ALFAJOR PROTEICO RELLENO MANI",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "10733",
+      "producto_proveedor": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/513-caja-x12-alfajores-proteicos-de-mani-laddubar-10733?search=PROTEICOS",
+      "precio_referencia": "25.055,11",
+      "package_size": {
+        "value": 12.0,
+        "family": "unidad",
+        "multiplier": 12,
+        "title": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:00+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "LADDU ALFAJOR PROTEICO RELLENO PISTACHO",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "10730",
+      "producto_proveedor": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/512-caja-x12-alfajores-proteicos-pistacho-laddubar-10730?search=PISTACHO",
+      "precio_referencia": "42.738,99",
+      "package_size": {
+        "value": 12.0,
+        "family": "unidad",
+        "multiplier": 12,
+        "title": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:59+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
       "codigo_buena_vida": "823",
       "producto_buena_vida": "LADDUBAR BARRA ARANDANOS",
       "proveedor_operativo": "CONSCIENCIA V",
@@ -63542,6 +63888,72 @@
       "usable_directo": true,
       "origen": "confirmado_por_usuario",
       "actualizado_en": "2026-06-23T17:41:47+00:00"
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "LADDUBAR BARRITA PROTEICA PROBIOTICO COCO",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "4534",
+      "producto_proveedor": "Caja x10 barritas - proteicas COCO - LadduBar",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/509-caja-x10-barritas-proteicas-coco-laddubar-4534?search=PROTEICAS",
+      "precio_referencia": "24.318,42",
+      "package_size": {
+        "value": 10.0,
+        "family": "unidad",
+        "multiplier": 10,
+        "title": "Caja x10 barritas - proteicas COCO - LadduBar",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "Caja x10 barritas - proteicas COCO - LadduBar",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:51+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "4535",
+      "producto_proveedor": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/510-caja-x10-barritas-proteicas-cranberries-laddubar-4535?search=PROTEICAS",
+      "precio_referencia": "24.318,42",
+      "package_size": {
+        "value": 10.0,
+        "family": "unidad",
+        "multiplier": 10,
+        "title": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:50+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIA V",
@@ -65050,6 +65462,39 @@
       "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
+      "producto_buena_vida": "MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "10618",
+      "producto_proveedor": "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mundo Vegetal",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/459-pancakes-proteicos-de-avena-almendras-y-semillas-de-zapallo-x4u-mundo-vegetal-10618?search=Mundo+Vegetal",
+      "precio_referencia": "3.875,69",
+      "package_size": {
+        "value": 4.0,
+        "family": "unidad",
+        "multiplier": 4,
+        "title": "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mundo Vegetal",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mundo Vegetal",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:58+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
       "producto_buena_vida": "MUNDO VEGETAL PANCAKES PROTEICOS AVENA Y ALMENDRAS",
       "proveedor_operativo": "CONSCIENCIA V",
       "proveedor_operativo_2": "",
@@ -65797,6 +66242,38 @@
       "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
+      "producto_buena_vida": "NATURALRROZ PIZZA DE ARROZ SABOR MUZZARELLA",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "4841",
+      "producto_proveedor": "Pizza c/QUESO x300g - Naturalrroz",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/1469-pizza-c-queso-x300g-naturalrroz-4841?search=Naturalrroz",
+      "precio_referencia": "4.593,60",
+      "package_size": {
+        "value": 0.3,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Pizza c/QUESO x300g - Naturalrroz"
+      },
+      "busqueda_usable": "Pizza c/QUESO x300g - Naturalrroz",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:20+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
       "producto_buena_vida": "NATURALRROZ PIZZA MUZZARELLA",
       "proveedor_operativo": "CONSCIENCIA V",
       "proveedor_operativo_2": "",
@@ -66409,6 +66886,38 @@
       "actualizado_en": "2026-09-14T16:02:30+00:00",
       "criterio_decision": {
         "motivo": "Tati dio el nombre exacto del proveedor en PREGUNTAS PARA TATI.txt (P-016/P-018/P-019)",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "NOTCO NOT MILA MEAT X2",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "4781",
+      "producto_proveedor": "NotMilaMeat 2x110g - Nueva receta - NotCo",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/1228-notmilameat-2x110g-nueva-receta-notco-4781?search=NotMilaMeat",
+      "precio_referencia": "4.368,35",
+      "package_size": {
+        "value": 0.11,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "NotMilaMeat 2x110g - Nueva receta - NotCo"
+      },
+      "busqueda_usable": "NotMilaMeat 2x110g - Nueva receta - NotCo",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:57+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
         "fuente": "respuesta de Tati",
         "fecha": "2026-09-14"
       }
@@ -67591,24 +68100,31 @@
       "actualizado_en": "2026-06-23T17:15:39+00:00"
     },
     {
-      "proveedor": "CONSCIENCIAV",
+      "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
       "producto_buena_vida": "ORALI PASCUALINA SIN TACC",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "",
-      "product_id_proveedor": "3604",
+      "product_id_proveedor": "4814",
       "producto_proveedor": "Pascualina SIN TACC - Orali",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/772-pascualina-sin-tacc-orali-4814?page=23",
-      "precio_referencia": "3439.63",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/772-pascualina-sin-tacc-orali-4814?search=ORALI+PASCUALINA+TACC",
+      "precio_referencia": "3.828,08",
       "package_size": null,
       "busqueda_usable": "Pascualina SIN TACC - Orali",
-      "estado": "sugerido_alto",
-      "confianza": 0.9,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_conscienciav_aprendido",
-      "actualizado_en": "2026-09-14T10:53:12+00:00"
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:36+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIA V",
@@ -67681,24 +68197,31 @@
       "actualizado_en": "2026-05-12T12:15:41+00:00"
     },
     {
-      "proveedor": "CONSCIENCIAV",
+      "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
       "producto_buena_vida": "ORALI TAPAS DE EMPANADAS SIN TACC",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "",
-      "product_id_proveedor": "3711",
+      "product_id_proveedor": "4921",
       "producto_proveedor": "Tapa de empanadas SIN TACC - Orali",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/773-tapa-de-empanadas-sin-tacc-orali-4921?page=25",
-      "precio_referencia": "2866.57",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/773-tapa-de-empanadas-sin-tacc-orali-4921?search=EMPANADAS",
+      "precio_referencia": "3.191,68",
       "package_size": null,
       "busqueda_usable": "Tapa de empanadas SIN TACC - Orali",
-      "estado": "sugerido_medio",
-      "confianza": 0.675,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_conscienciav_aprendido",
-      "actualizado_en": "2026-09-14T10:53:09+00:00"
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:53+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIAV",
@@ -69729,6 +70252,38 @@
         "motivo": "el proveedor cambio la presentacion: toda la granola San Lucas es de 230g ahora. El de 250g no existe mas",
         "fuente": "busqueda en vivo en la web",
         "fecha": "2026-09-13"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "SAN LUCAS GRANOLA FRUTOS SECOS S/AZUCAR X250GR",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "10697",
+      "producto_proveedor": "Granola c/FRUTOS SECOS s/AZUCAR x230g - San Lucas",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/4077-granola-c-frutos-secos-s-azucar-x230g-san-lucas-10697?search=FRUTOS",
+      "precio_referencia": "6.072,00",
+      "package_size": {
+        "value": 0.23,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Granola c/FRUTOS SECOS s/AZUCAR x230g - San Lucas"
+      },
+      "busqueda_usable": "Granola c/FRUTOS SECOS s/AZUCAR x230g - San Lucas",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:01+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
       }
     },
     {
@@ -106780,25 +107335,32 @@
       "proveedor_key": "pepino",
       "codigo_buena_vida": "",
       "producto_buena_vida": "CIRUELAS SIN CAROZO",
-      "sku_proveedor": "FDCDSC110BS01",
-      "product_id_proveedor": "2651",
-      "producto_proveedor": "Ciruelas D`gen sin Carozo 110-132 x 1kg",
+      "proveedor_operativo": "PEPINO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "2652",
+      "producto_proveedor": "Ciruelas D`gen sin Carozo 110-132 x 5kg",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://distribuidorapepino.com.ar/shop/fdcdsc110bs01-ciruelas-d-gen-sin-carozo-110-132-x-1kg-2651?page=21",
-      "precio_referencia": 7863.2300000000005,
+      "url_proveedor": "https://distribuidorapepino.com.ar/shop/fdcdsc110cj05-ciruelas-d-gen-sin-carozo-110-132-x-5kg-2652?search=CIRUELAS+CAROZO",
+      "precio_referencia": "44.254,19",
       "package_size": {
-        "value": 1.0,
+        "value": 5.0,
         "family": "peso",
         "multiplier": 1,
-        "title": "Ciruelas D`gen sin Carozo 110-132 x 1kg"
+        "title": "Ciruelas D`gen sin Carozo 110-132 x 5kg"
       },
-      "busqueda_usable": "FDCDSC110BS01",
-      "estado": "sugerido_medio",
-      "confianza": 0.78,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "catalogo_pepino_aprendido",
-      "actualizado_en": "2026-09-14T10:53:18+00:00"
+      "busqueda_usable": "Ciruelas D`gen sin Carozo 110-132 x 5kg",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:19:30+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "PEPINO",
@@ -109849,6 +110411,134 @@
       "usable_directo": true,
       "origen": "confirmado_por_usuario",
       "actualizado_en": "2026-05-04T20:21:23+00:00"
+    },
+    {
+      "proveedor": "PEPINO",
+      "proveedor_key": "pepino",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "ENTRE NUTS BARRA PROTEICA CHOCO MANI",
+      "proveedor_operativo": "PEPINO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "4354",
+      "producto_proveedor": "Barritas Proteicas Choco-Mani x 46grs x 10u x 1 caja - Entrenuts",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://distribuidorapepino.com.ar/shop/bsbenpchmcj001-barritas-proteicas-choco-mani-x-46grs-x-10u-x-1-caja-entrenuts-4354?search=Entrenuts",
+      "precio_referencia": "12.649,17",
+      "package_size": {
+        "value": 0.45999999999999996,
+        "family": "peso",
+        "multiplier": 10,
+        "title": "Barritas Proteicas Choco-Mani x 46grs x 10u x 1 caja - Entrenuts"
+      },
+      "busqueda_usable": "Barritas Proteicas Choco-Mani x 46grs x 10u x 1 caja - Entrenuts",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:10+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "PEPINO",
+      "proveedor_key": "pepino",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI",
+      "proveedor_operativo": "PEPINO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "4360",
+      "producto_proveedor": "Barritas Proteicas Frutilla x 46grs x 10u x 1 caja - Entrenuts",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://distribuidorapepino.com.ar/shop/bsbenpfrcj001-barritas-proteicas-frutilla-x-46grs-x-10u-x-1-caja-entrenuts-4360?search=Entrenuts",
+      "precio_referencia": "12.649,17",
+      "package_size": {
+        "value": 0.45999999999999996,
+        "family": "peso",
+        "multiplier": 10,
+        "title": "Barritas Proteicas Frutilla x 46grs x 10u x 1 caja - Entrenuts"
+      },
+      "busqueda_usable": "Barritas Proteicas Frutilla x 46grs x 10u x 1 caja - Entrenuts",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:11+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "PEPINO",
+      "proveedor_key": "pepino",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "ENTRE NUTS BARRA PROTEICA LEMON PIE",
+      "proveedor_operativo": "PEPINO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "4363",
+      "producto_proveedor": "Barritas Proteicas Lemon Pie x 46grs x 10u x 1 caja - Entrenuts",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://distribuidorapepino.com.ar/shop/bsbenplpcj001-barritas-proteicas-lemon-pie-x-46grs-x-10u-x-1-caja-entrenuts-4363?search=Lemon+Pie",
+      "precio_referencia": "12.649,17",
+      "package_size": {
+        "value": 0.45999999999999996,
+        "family": "peso",
+        "multiplier": 10,
+        "title": "Barritas Proteicas Lemon Pie x 46grs x 10u x 1 caja - Entrenuts"
+      },
+      "busqueda_usable": "Barritas Proteicas Lemon Pie x 46grs x 10u x 1 caja - Entrenuts",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:12+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "PEPINO",
+      "proveedor_key": "pepino",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO",
+      "proveedor_operativo": "PEPINO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "4357",
+      "producto_proveedor": "Barritas Proteicas Naranja - Chocolate x 46grs x 10u x 1 caja - Entrenuts",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://distribuidorapepino.com.ar/shop/bsbenpnchcj001-barritas-proteicas-naranja-chocolate-x-46grs-x-10u-x-1-caja-entrenuts-4357?search=Barritas+Proteicas+Choco",
+      "precio_referencia": "12.649,17",
+      "package_size": {
+        "value": 0.45999999999999996,
+        "family": "peso",
+        "multiplier": 10,
+        "title": "Barritas Proteicas Naranja - Chocolate x 46grs x 10u x 1 caja - Entrenuts"
+      },
+      "busqueda_usable": "Barritas Proteicas Naranja - Chocolate x 46grs x 10u x 1 caja - Entrenuts",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T19:20:13+00:00",
+      "criterio_decision": {
+        "motivo": "lo eligio Tati en PARA TATI - preguntas de productos 14-09.txt",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "PEPINO",
@@ -140113,5 +140803,5 @@
       "actualizado_en": "2026-06-19T16:31:19+00:00"
     }
   ],
-  "actualizado_en": "2026-09-14T16:02:31+00:00"
+  "actualizado_en": "2026-09-14T19:20:21+00:00"
 }

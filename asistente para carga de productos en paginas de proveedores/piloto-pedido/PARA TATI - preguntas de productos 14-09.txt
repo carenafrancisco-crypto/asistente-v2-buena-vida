@@ -29,7 +29,7 @@ Lo mas parecido que hay en PEPINO:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 2
 
 --- 2 ---
 VOS PEDISTE:  3 de "CASTAÑAS DE CAJU PARTIDAS"
@@ -38,7 +38,7 @@ Busque en PEPINO y no lo encontre.
 
    Como figura alla? O no va mas? O lo pedis en otro lado?
 
-TU RESPUESTA: 
+TU RESPUESTA: no va mas POR AHORA ( DEPENDE EPOCA DEL AÑO, YA QUE HAY EPOCAS DEL AÑO EN QUE LAS CASTAÑAS AUMENTAN EL PRECIO Y CONVIENE COMPRARLAS PARTIDAS. HOY ESTAN PAREJOS PARTIDAS VS ENTERAS, POR ESO MEJOR COMPRAMOS ENTERAS
 
 --- 3 ---
 VOS PEDISTE:  10 de "ENTRE NUTS BARRA PROTEICA CHOCO MANI"
@@ -50,7 +50,7 @@ Lo mas parecido que hay en PEPINO:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: NO ES NINGUNA DE LAS DOS. ES ESTA Y ESTOY VIENDO QUE FIGURA: Barritas Proteicas Choco-Mani x 46grs x 10u x 1 caja - Entrenuts
 
 --- 4 ---
 VOS PEDISTE:  10 de "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI"
@@ -59,16 +59,16 @@ Busque en PEPINO y no lo encontre.
 
    Como figura alla? O no va mas? O lo pedis en otro lado?
 
-TU RESPUESTA: 
+TU RESPUESTA:  Barritas Proteicas Frutilla x 46grs x 10u x 1 caja - Entrenuts
 
 --- 5 ---
 VOS PEDISTE:  10 de "ENTRE NUTS BARRA PROTEICA LEMON PIE"
 
 Busque en PEPINO y no lo encontre.
 
-   Como figura alla? O no va mas? O lo pedis en otro lado?
+   Como figura alla? O no va mas? O lo pedis en otro lado? 
 
-TU RESPUESTA: 
+TU RESPUESTA: Barritas Proteicas Lemon Pie x 46grs x 10u x 1 caja - Entrenuts   (NOTAR QUE LOS DE PEPINOS A LA MARCA ENTRE NUTS LA ESCRIBE TODO JUNTO: ENTRENUTS)
 
 --- 6 ---
 VOS PEDISTE:  10 de "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO"
@@ -80,7 +80,7 @@ Lo mas parecido que hay en PEPINO:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: NINGUNO.  Barritas Proteicas Naranja - Chocolate x 46grs x 10u x 1 caja - Entrenuts
 
 ==================================================================
 PEPINO  -  EL TREBOL   (5 preguntas)
@@ -98,7 +98,7 @@ Lo mas parecido que hay en PEPINO:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 2 (CONVIENE COMPRAR LA DE 5 KILOS Y NO LA DE 1 KILO, PORQUE ES MAS BARATO, Y ADEMAS ES UN PRODUCTO QUE ROTA BIEN, NO ES UN CLAVO)
 
 --- 8 ---
 VOS PEDISTE:  10 de "ENTRE NUTS BARRA PROTEICA CHOCO MANI"
@@ -110,7 +110,16 @@ Lo mas parecido que hay en PEPINO:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE (VOS PEDISTE:  10 de "ENTRE NUTS BARRA PROTEICA CHOCO MANI"
+
+Lo mas parecido que hay en PEPINO:
+     1) Barritas de Mani y Chocolate blanco x 50grs x 12u x 1 caja - Que lo paleo     $12.181,79
+     2) Barritas de Mani y Chocolate semiamargo x 50grs x 12u x 1 caja - Que lo paleo     $12.181,79
+
+   Cual es? Poneme el numero.
+   Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
+
+TU RESPUESTA: NO ES NINGUNA DE LAS DOS. ES ESTA Y ESTOY VIENDO QUE FIGURA: Barritas Proteicas Choco-Mani x 46grs x 10u x 1 caja - Entrenuts)
 
 --- 9 ---
 VOS PEDISTE:  10 de "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI"
@@ -119,7 +128,7 @@ Busque en PEPINO y no lo encontre.
 
    Como figura alla? O no va mas? O lo pedis en otro lado?
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM
 
 --- 10 ---
 VOS PEDISTE:  10 de "ENTRE NUTS BARRA PROTEICA LEMON PIE"
@@ -128,7 +137,7 @@ Busque en PEPINO y no lo encontre.
 
    Como figura alla? O no va mas? O lo pedis en otro lado?
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM
 
 --- 11 ---
 VOS PEDISTE:  10 de "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO"
@@ -140,7 +149,7 @@ Lo mas parecido que hay en PEPINO:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE
 
 ==================================================================
 CONSCIENCIA VEGANA  -  SAN JORGE   (32 preguntas)
@@ -158,7 +167,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: NINGUNA, QUIZAS NO HAY. IMPORTANTE: CUANDO EN UN PEDIDO BUSCAS UN PRODUCTO Y NO HAY, ESO NO LO MEMORICES PARA SIEMPRE, PORQUE QUIZAS EL PROVEEDOR RENUEVA SU STOCK EL PROXIMO MES Y VUELVE A TENER, ASI QUE  APRENDE ESO, SI NO HAY UNA VEZ, NO QUIERE DECIR QUE NO SE PIDA NUNCA MAS ESE PRODUCTO A ESE PROVEEDOR. 
 
 --- 13 ---
 VOS PEDISTE:  4 de "LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS"
@@ -172,7 +181,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1 ( ERROR MIO AL PONER FRUTOS SECOS CUANDO ES FRUTOS ROJOS) AHORA LO CORRIJO EN DUX. 
 
 --- 14 ---
 VOS PEDISTE:  4 de "LADDUBAR BARRITA PROTEICA PROBIOTICO COCO"
@@ -186,7 +195,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 15 ---
 VOS PEDISTE:  12 de "INTEGRA BARRA CHOCOLATE COCO Y DDL"
@@ -200,7 +209,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: NINGUNO. Caja x12 barritas - CHOCOLATE, COCO y DDL - Integra
 
 --- 16 ---
 VOS PEDISTE:  12 de "INTEGRA BARRA CHOCOLATE CON AVELLANAS"
@@ -214,7 +223,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: NINGUNO. Caja x12 barritas - CHOCOLATE y AVELLANAS - Integra
 
 --- 17 ---
 VOS PEDISTE:  12 de "INTEGRA BARRA DOBLE CHOCOLATE"
@@ -228,7 +237,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: NINGUNO. Caja x12 barritas - DOBLE CHOCOLATE - Integra
 
 --- 18 ---
 VOS PEDISTE:  10 de "INTEGRA GALLETITAS MANI Y ALMENDRA 72G"
@@ -242,7 +251,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 2
 
 --- 19 ---
 VOS PEDISTE:  1 de "CONOSUD WOK DE VEGETALES 1KG"
@@ -256,7 +265,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 3
 
 --- 20 ---
 VOS PEDISTE:  1 de "ORALI TAPAS DE EMPANADAS SIN TACC"
@@ -270,7 +279,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 21 ---
 VOS PEDISTE:  1 de "ORALI PASCUALINA SIN TACC"
@@ -284,7 +293,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 22 ---
 VOS PEDISTE:  10 de "FELICES LAS VACAS BARRAS PROTEICAS CAJU Y DATILES"
@@ -298,7 +307,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. TENDRIAS QUE PEDIR 1 UNIDAD, YA QUE LA UNIDAD TRAE 12 BARRITAS.
 
 --- 23 ---
 VOS PEDISTE:  1 de "FELICES LAS VACAS DULCE DE LECHE DE ALMENDRA X250G"
@@ -312,7 +321,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 24 ---
 VOS PEDISTE:  12 de "FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES"
@@ -326,7 +335,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 25 ---
 VOS PEDISTE:  1 de "FELICES LAS VACAS PROVOLETA PROVOLONE DE ALMENDRAS X250G"
@@ -340,7 +349,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 26 ---
 VOS PEDISTE:  2 de "FOLIVORA MILANESA DE QUINOA,LENTEJA Y VEGETALES ASADOS X2U"
@@ -349,7 +358,7 @@ Busque en CONSCIENCIA VEGANA y no lo encontre.
 
    Como figura alla? O no va mas? O lo pedis en otro lado?
 
-TU RESPUESTA: 
+TU RESPUESTA: NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA.
 
 --- 27 ---
 VOS PEDISTE:  2 de "FOLIVORA MILANESA ESPINACA Y QUESO X2U"
@@ -361,7 +370,8 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA.
+
 
 --- 28 ---
 VOS PEDISTE:  2 de "FOLIVORA MILANESA DE KALE,YAMANI,HONGOS X2U"
@@ -370,7 +380,7 @@ Busque en CONSCIENCIA VEGANA y no lo encontre.
 
    Como figura alla? O no va mas? O lo pedis en otro lado?
 
-TU RESPUESTA: 
+TU RESPUESTA: NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA.
 
 --- 29 ---
 VOS PEDISTE:  2 de "FOLIVORA MILANESA DE CALABAZA,TOFU,FRUTOS SECOS X2U"
@@ -384,7 +394,8 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA:  NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA.
+
 
 --- 30 ---
 VOS PEDISTE:  2 de "FOLIVORA NUGGETS DE BROCOLI Y VERDEO X300GR"
@@ -398,7 +409,8 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA.
+
 
 --- 31 ---
 VOS PEDISTE:  2 de "FOLIVORA NUGGETS DE GARBANZO Y SEMILLAS X300GR"
@@ -412,7 +424,8 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA.
+
 
 --- 32 ---
 VOS PEDISTE:  1 de "NOTCO NOT MILA MEAT X2"
@@ -426,7 +439,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 33 ---
 VOS PEDISTE:  1 de "MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO"
@@ -440,7 +453,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 34 ---
 VOS PEDISTE:  12 de "LADDU ALFAJOR PROTEICO RELLENO PISTACHO"
@@ -454,7 +467,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 35 ---
 VOS PEDISTE:  12 de "LADDU ALFAJOR PROTEICO RELLENO MANI"
@@ -468,7 +481,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 36 ---
 VOS PEDISTE:  12 de "LADDU ALFAJOR PROTEICO RELLENO CHOCOLATE"
@@ -482,7 +495,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: NINGUNO. Caja x12 alfajores - CHOCOLATE - LadduBar
 
 --- 37 ---
 VOS PEDISTE:  2 de "SAN LUCAS GRANOLA FRUTOS SECOS S/AZUCAR X250GR"
@@ -496,7 +509,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 38 ---
 VOS PEDISTE:  2 de "CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC"
@@ -510,7 +523,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 39 ---
 VOS PEDISTE:  2 de "DAHI YOGUR PROTEICO FRUTOS ROJOS"
@@ -524,7 +537,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 40 ---
 VOS PEDISTE:  2 de "DAHI YOGUR PROTEICO NEUTRO"
@@ -538,7 +551,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 41 ---
 VOS PEDISTE:  1 de "DAHI YOGUR PROTEICO VAINILLA"
@@ -552,7 +565,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 --- 42 ---
 VOS PEDISTE:  1 de "CERAL TOSTADAS DE SALVADO 200G"
@@ -566,7 +579,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 2
 
 --- 43 ---
 VOS PEDISTE:  2 de "INTEGRA GRANOLA PROTEICA PASTA DE MANI 700G"
@@ -580,7 +593,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1
 
 ==================================================================
 CONSCIENCIA VEGANA  -  EL TREBOL   (29 preguntas)
@@ -598,7 +611,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE
 
 --- 45 ---
 VOS PEDISTE:  4 de "LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS"
@@ -612,7 +625,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 3. IDEM SAN JORGE
 
 --- 46 ---
 VOS PEDISTE:  4 de "LADDUBAR BARRITA PROTEICA PROBIOTICO COCO"
@@ -626,7 +639,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 47 ---
 VOS PEDISTE:  12 de "INTEGRA BARRA CHOCOLATE COCO Y DDL"
@@ -640,7 +653,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE
 
 --- 48 ---
 VOS PEDISTE:  12 de "INTEGRA BARRA CHOCOLATE CON AVELLANAS"
@@ -654,7 +667,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE
 
 --- 49 ---
 VOS PEDISTE:  12 de "INTEGRA BARRA DOBLE CHOCOLATE"
@@ -668,7 +681,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE
 
 --- 50 ---
 VOS PEDISTE:  10 de "INTEGRA GALLETITAS MANI Y ALMENDRA 72G"
@@ -682,7 +695,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 2. IDEM SAN JORGE
 
 --- 51 ---
 VOS PEDISTE:  2 de "ORALI TAPAS DE EMPANADAS SIN TACC"
@@ -696,7 +709,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 52 ---
 VOS PEDISTE:  1 de "FELICES LAS VACAS DULCE DE LECHE DE ALMENDRA X250G"
@@ -710,7 +723,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA:  1. IDEM SAN JORGE
 
 --- 53 ---
 VOS PEDISTE:  12 de "FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES"
@@ -724,7 +737,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 54 ---
 VOS PEDISTE:  1 de "FELICES LAS VACAS PROVOLETA PROVOLONE DE ALMENDRAS X250G"
@@ -738,7 +751,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 55 ---
 VOS PEDISTE:  1 de "NATURALRROZ PIZZA DE ARROZ SABOR MUZZARELLA"
@@ -752,7 +765,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: NINGUNO. Pizza c/QUESO x300g - Naturalrroz
 
 --- 56 ---
 VOS PEDISTE:  1 de "FOLIVORA MILANESA DE QUINOA,LENTEJA Y VEGETALES ASADOS X2U"
@@ -761,7 +774,7 @@ Busque en CONSCIENCIA VEGANA y no lo encontre.
 
    Como figura alla? O no va mas? O lo pedis en otro lado?
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE
 
 --- 57 ---
 VOS PEDISTE:  1 de "FOLIVORA MILANESA ESPINACA Y QUESO X2U"
@@ -773,7 +786,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE
 
 --- 58 ---
 VOS PEDISTE:  1 de "FOLIVORA MILANESA DE KALE,YAMANI,HONGOS X2U"
@@ -782,7 +795,7 @@ Busque en CONSCIENCIA VEGANA y no lo encontre.
 
    Como figura alla? O no va mas? O lo pedis en otro lado?
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE
 
 --- 59 ---
 VOS PEDISTE:  1 de "FOLIVORA MILANESA DE CALABAZA,TOFU,FRUTOS SECOS X2U"
@@ -796,7 +809,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE
 
 --- 60 ---
 VOS PEDISTE:  1 de "FOLIVORA NUGGETS DE BROCOLI Y VERDEO X300GR"
@@ -810,7 +823,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE
 
 --- 61 ---
 VOS PEDISTE:  1 de "FOLIVORA NUGGETS DE GARBANZO Y SEMILLAS X300GR"
@@ -824,7 +837,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE
 
 --- 62 ---
 VOS PEDISTE:  1 de "NOTCO NOT MILA MEAT X2"
@@ -838,7 +851,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 63 ---
 VOS PEDISTE:  1 de "MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO"
@@ -852,7 +865,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 64 ---
 VOS PEDISTE:  12 de "LADDU ALFAJOR PROTEICO RELLENO PISTACHO"
@@ -866,7 +879,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 65 ---
 VOS PEDISTE:  12 de "LADDU ALFAJOR PROTEICO RELLENO MANI"
@@ -880,7 +893,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 66 ---
 VOS PEDISTE:  12 de "LADDU ALFAJOR PROTEICO RELLENO CHOCOLATE"
@@ -894,7 +907,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: IDEM SAN JORGE. Caja x12 alfajores - CHOCOLATE - LadduBar
 
 --- 67 ---
 VOS PEDISTE:  2 de "SAN LUCAS GRANOLA FRUTOS SECOS S/AZUCAR X250GR"
@@ -908,7 +921,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 68 ---
 VOS PEDISTE:  2 de "CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC"
@@ -922,7 +935,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 69 ---
 VOS PEDISTE:  2 de "DAHI YOGUR PROTEICO FRUTOS ROJOS"
@@ -936,7 +949,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 70 ---
 VOS PEDISTE:  2 de "DAHI YOGUR PROTEICO NEUTRO"
@@ -950,7 +963,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 71 ---
 VOS PEDISTE:  1 de "DAHI YOGUR PROTEICO VAINILLA"
@@ -964,7 +977,7 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE
 
 --- 72 ---
 VOS PEDISTE:  2 de "INTEGRA GRANOLA PROTEICA PASTA DE MANI 700G"
@@ -978,4 +991,4 @@ Lo mas parecido que hay en CONSCIENCIA VEGANA:
    Cual es? Poneme el numero.
    Si no es ninguno, deci 'ninguno' y como figura en la web si sabes.
 
-TU RESPUESTA: 
+TU RESPUESTA: 1. IDEM SAN JORGE

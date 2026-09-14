@@ -302,3 +302,38 @@ eleccion de tamaño se puede verificar en vez de adivinar.
 
 **Cruce con las ventas:** por nombre normalizado cruzan 1257 productos, por `cod_item`
 1058. Conviene probar los dos: primero el codigo, y el nombre como respaldo.
+
+---
+
+## L-014 - Si una marca entera no aparece, el problema es la marca, no el producto
+
+**Origen:** 2026-09-14. Se le hicieron a Tati 11 preguntas que eran una sola.
+
+Se preguntaron uno por uno 11 productos Folivora que no aparecian en Consciencia Vegana.
+La respuesta fue la misma 11 veces: *"la marca FOLIVORA la trabaja QTV, no Consciencia
+Vegana, fue un error mio al designar proveedor de esa marca"*.
+
+**Regla:** antes de armar la lista de preguntas, agrupar por marca (la primera palabra del
+nombre Buena Vida). Si NINGUN producto de una marca aparece en ese proveedor, preguntar
+una sola vez por la marca: *"no encontre nada de FOLIVORA en Consciencia Vegana, la
+trabajan ellos?"*. Once preguntas cansan y es la misma pregunta.
+
+Ver C-016.
+
+---
+
+## L-015 - "No hay" es de hoy, no para siempre
+
+**Origen:** 2026-09-14, Tati, sin que nadie se lo preguntara.
+
+> *"CUANDO EN UN PEDIDO BUSCAS UN PRODUCTO Y NO HAY, ESO NO LO MEMORICES PARA SIEMPRE,
+> PORQUE QUIZAS EL PROVEEDOR RENUEVA SU STOCK EL PROXIMO MES Y VUELVE A TENER"*
+
+Que el proveedor no lo tenga hoy no dice nada del mes que viene. Un "no hay" va al informe
+de la corrida y nada mas: **nunca** a equivalencias como estado permanente, ni a la lista
+de rechazos, ni a un "no pedir mas".
+
+Es lo contrario de un producto discontinuado (C-012), donde Tati lo deshabilita en Dux y
+ahi si se deja de pedir. La diferencia la marca ella, no el proveedor.
+
+Ver C-015.

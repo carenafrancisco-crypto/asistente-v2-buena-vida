@@ -1,0 +1,530 @@
+{
+ "Integra": [
+  {
+   "id": "10761",
+   "nombre": "Pepas INTEGRALES de BATATA con CHIA x1kg - Regional",
+   "precio": "7.920,01",
+   "url": "https://conscienciav.adhoc.ar/shop/4556-pepas-integrales-de-batata-con-chia-x1kg-regional-10761?search=Integra"
+  },
+  {
+   "id": "10760",
+   "nombre": "Pepas INTEGRALES de MEMBRILLO con CHIA x1kg - Regional",
+   "precio": "7.920,01",
+   "url": "https://conscienciav.adhoc.ar/shop/4553-pepas-integrales-de-membrillo-con-chia-x1kg-regional-10760?search=Integra"
+  },
+  {
+   "id": "10756",
+   "nombre": "Cookies INTEGRALES con CHIA y LINO x1kg - Regional",
+   "precio": "7.524,00",
+   "url": "https://conscienciav.adhoc.ar/shop/4550-cookies-integrales-con-chia-y-lino-x1kg-regional-10756?search=Integra"
+  },
+  {
+   "id": "10688",
+   "nombre": "Tostadas de arroz INTEGRALES x150g - Carilo",
+   "precio": "1.915,39",
+   "url": "https://conscienciav.adhoc.ar/shop/4063-tostadas-de-arroz-integrales-x150g-carilo-10688?search=Integra"
+  },
+  {
+   "id": "8841",
+   "nombre": "Caja x12 barritas - BANANA y DDL - AFA - Integra",
+   "precio": "20.869,27",
+   "url": "https://conscienciav.adhoc.ar/shop/831-caja-x12-barritas-banana-y-ddl-afa-integra-8841?search=Integra"
+  },
+  {
+   "id": "8886",
+   "nombre": "Galletitas integrales PROTEICAS - Limbus",
+   "precio": "1.822,50",
+   "url": "https://conscienciav.adhoc.ar/shop/2650-galletitas-integrales-proteicas-limbus-8886?search=Integra"
+  },
+  {
+   "id": "8885",
+   "nombre": "Galletitas integrales de AVENA y FRUTOS SECOS - Limbus",
+   "precio": "1.525,50",
+   "url": "https://conscienciav.adhoc.ar/shop/2654-galletitas-integrales-de-avena-y-frutos-secos-limbus-8885?search=Integra"
+  },
+  {
+   "id": "8884",
+   "nombre": "Galletitas integrales de AVENA y CHIPS - Limbus",
+   "precio": "1.525,50",
+   "url": "https://conscienciav.adhoc.ar/shop/2653-galletitas-integrales-de-avena-y-chips-limbus-8884?search=Integra"
+  },
+  {
+   "id": "8880",
+   "nombre": "Galletitas integrales de ALGARROBA, CACAO y COCO - Limbus",
+   "precio": "1.525,50",
+   "url": "https://conscienciav.adhoc.ar/shop/2651-galletitas-integrales-de-algarroba-cacao-y-coco-limbus-8880?search=Integra"
+  },
+  {
+   "id": "4933",
+   "nombre": "Tostadas de CHIA y arroz integral - Yin Yang",
+   "precio": "1.365,04",
+   "url": "https://conscienciav.adhoc.ar/shop/1006-tostadas-de-chia-y-arroz-integral-yin-yang-4933?search=Integra"
+  },
+  {
+   "id": "4932",
+   "nombre": "TORTILLAS INTEGRALES - Orali",
+   "precio": "2.023,56",
+   "url": "https://conscienciav.adhoc.ar/shop/768-tortillas-integrales-orali-4932?search=Integra"
+  },
+  {
+   "id": "4934",
+   "nombre": "Tostadas de QUINOA y arroz integral - Yin Yang",
+   "precio": "1.365,04",
+   "url": "https://conscienciav.adhoc.ar/shop/1007-tostadas-de-quinoa-y-arroz-integral-yin-yang-4934?search=Integra"
+  },
+  {
+   "id": "5176",
+   "nombre": "GALLETITAS integrales con SEMILLAS y AVENA s/AZUCAR x180g - Ceral",
+   "precio": "2.192,16",
+   "url": "https://conscienciav.adhoc.ar/shop/2208-galletitas-integrales-con-semillas-y-avena-s-azucar-x180g-ceral-5176?search=Integra"
+  },
+  {
+   "id": "5177",
+   "nombre": "GALLETITAS integrales de AVENA y PASAS x180g - Ceral",
+   "precio": "2.192,16",
+   "url": "https://conscienciav.adhoc.ar/shop/2209-galletitas-integrales-de-avena-y-pasas-x180g-ceral-5177?search=Integra"
+  },
+  {
+   "id": "5178",
+   "nombre": "GALLETITAS integrales de COCO x180g - Ceral",
+   "precio": "1.992,87",
+   "url": "https://conscienciav.adhoc.ar/shop/2210-galletitas-integrales-de-coco-x180g-ceral-5178?search=Integra"
+  },
+  {
+   "id": "5179",
+   "nombre": "GALLETITAS integrales de LIMON x180g - Ceral",
+   "precio": "1.992,87",
+   "url": "https://conscienciav.adhoc.ar/shop/2211-galletitas-integrales-de-limon-x180g-ceral-5179?search=Integra"
+  },
+  {
+   "id": "5180",
+   "nombre": "GALLETITAS integrales de NARANJA x180g - Ceral",
+   "precio": "1.992,87",
+   "url": "https://conscienciav.adhoc.ar/shop/2212-galletitas-integrales-de-naranja-x180g-ceral-5180?search=Integra"
+  },
+  {
+   "id": "5181",
+   "nombre": "GALLETITAS integrales de VAINILLA x180g - Ceral",
+   "precio": "1.992,87",
+   "url": "https://conscienciav.adhoc.ar/shop/2239-galletitas-integrales-de-vainilla-x180g-ceral-5181?search=Integra"
+  },
+  {
+   "id": "5143",
+   "nombre": "FIDEOS INTEGRALES x300g - Ceral",
+   "precio": "2.801,37",
+   "url": "https://conscienciav.adhoc.ar/shop/2205-fideos-integrales-x300g-ceral-5143?search=Integra"
+  },
+  {
+   "id": "5142",
+   "nombre": "FIDEOS integrales de MORRON x300g - Ceral",
+   "precio": "2.801,37",
+   "url": "https://conscienciav.adhoc.ar/shop/2207-fideos-integrales-de-morron-x300g-ceral-5142?search=Integra"
+  },
+  {
+   "id": "5141",
+   "nombre": "FIDEOS integrales de ESPINACA x300g - Ceral",
+   "precio": "2.801,37",
+   "url": "https://conscienciav.adhoc.ar/shop/2206-fideos-integrales-de-espinaca-x300g-ceral-5141?search=Integra"
+  },
+  {
+   "id": "8848",
+   "nombre": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
+   "precio": "20.869,27",
+   "url": "https://conscienciav.adhoc.ar/shop/830-caja-x12-barritas-doble-chocolate-afa-integra-8848?search=Integra"
+  },
+  {
+   "id": "8840",
+   "nombre": "Caja x10 barritas - PROTEICA BANANA - AFA - Integra",
+   "precio": "13.912,85",
+   "url": "https://conscienciav.adhoc.ar/shop/834-caja-x10-barritas-proteica-banana-afa-integra-8840?search=Integra"
+  },
+  {
+   "id": "10620",
+   "nombre": "Caja x10 barritas PROTEICAS - ARANDANOS y pasta de MANI - AFA - Integra",
+   "precio": "13.912,85",
+   "url": "https://conscienciav.adhoc.ar/shop/835-caja-x10-barritas-proteicas-arandanos-y-pasta-de-mani-afa-integra-10620?search=Integra"
+  },
+  {
+   "id": "5034",
+   "nombre": "Caja x10 barritas SIN TACC - SEMILLAS y ARANDANOS - Integra",
+   "precio": "13.217,30",
+   "url": "https://conscienciav.adhoc.ar/shop/808-caja-x10-barritas-sin-tacc-semillas-y-arandanos-integra-5034?search=Integra"
+  },
+  {
+   "id": "5035",
+   "nombre": "Caja x10 barritas SIN TACC - SEMILLAS y CHOCOLATE - Integra",
+   "precio": "13.217,30",
+   "url": "https://conscienciav.adhoc.ar/shop/809-caja-x10-barritas-sin-tacc-semillas-y-chocolate-integra-5035?search=Integra"
+  },
+  {
+   "id": "5029",
+   "nombre": "Caja x10 barritas - AVENA y BANANA - Integra",
+   "precio": "11.826,06",
+   "url": "https://conscienciav.adhoc.ar/shop/801-caja-x10-barritas-avena-y-banana-integra-5029?search=Integra"
+  },
+  {
+   "id": "5025",
+   "nombre": "Caja x10 barritas - AVENA, ALMENDRAS y NUEZ - Integra",
+   "precio": "11.826,06",
+   "url": "https://conscienciav.adhoc.ar/shop/802-caja-x10-barritas-avena-almendras-y-nuez-integra-5025?search=Integra"
+  },
+  {
+   "id": "5026",
+   "nombre": "Caja x10 barritas - AVENA, CACAO y CHOCOLATE - Integra",
+   "precio": "11.826,06",
+   "url": "https://conscienciav.adhoc.ar/shop/803-caja-x10-barritas-avena-cacao-y-chocolate-integra-5026?search=Integra"
+  },
+  {
+   "id": "5027",
+   "nombre": "Caja x10 barritas - AVENA, CAJU y ARANDANOS - Integra",
+   "precio": "11.826,06",
+   "url": "https://conscienciav.adhoc.ar/shop/804-caja-x10-barritas-avena-caju-y-arandanos-integra-5027?search=Integra"
+  },
+  {
+   "id": "5028",
+   "nombre": "Caja x10 barritas - AVENA, GIRASOL y ARANDANOS - Integra",
+   "precio": "11.826,06",
+   "url": "https://conscienciav.adhoc.ar/shop/805-caja-x10-barritas-avena-girasol-y-arandanos-integra-5028?search=Integra"
+  },
+  {
+   "id": "5030",
+   "nombre": "Caja x10 barritas - MANI c/BASE de CHOCOLATE - Integra",
+   "precio": "13.217,30",
+   "url": "https://conscienciav.adhoc.ar/shop/806-caja-x10-barritas-mani-c-base-de-chocolate-integra-5030?search=Integra"
+  },
+  {
+   "id": "5031",
+   "nombre": "Caja x10 barritas - MANI y ARANDANOS c/BASE de CHOCOLATE - Integra",
+   "precio": "13.217,30",
+   "url": "https://conscienciav.adhoc.ar/shop/807-caja-x10-barritas-mani-y-arandanos-c-base-de-chocolate-integra-5031?search=Integra"
+  },
+  {
+   "id": "5203",
+   "nombre": "Granola CLASICA x350g - Integra",
+   "precio": "6.608,63",
+   "url": "https://conscienciav.adhoc.ar/shop/813-granola-clasica-x350g-integra-5203?search=Integra"
+  },
+  {
+   "id": "5202",
+   "nombre": "Granola CLASICA x1kg - Integra",
+   "precio": "15.999,84",
+   "url": "https://conscienciav.adhoc.ar/shop/819-granola-clasica-x1kg-integra-5202?search=Integra"
+  },
+  {
+   "id": "5211",
+   "nombre": "Granola de CHOCOLATE x350g - Integra",
+   "precio": "6.608,63",
+   "url": "https://conscienciav.adhoc.ar/shop/815-granola-de-chocolate-x350g-integra-5211?search=Integra"
+  },
+  {
+   "id": "5210",
+   "nombre": "Granola de CHOCOLATE x1kg - Integra",
+   "precio": "15.999,84",
+   "url": "https://conscienciav.adhoc.ar/shop/820-granola-de-chocolate-x1kg-integra-5210?search=Integra"
+  },
+  {
+   "id": "5222",
+   "nombre": "Granola SIN TACC (almendras, semillas y arandanos) - Integra",
+   "precio": "6.608,63",
+   "url": "https://conscienciav.adhoc.ar/shop/814-granola-sin-tacc-almendras-semillas-y-arandanos-integra-5222?search=Integra"
+  },
+  {
+   "id": "5165",
+   "nombre": "Galletitas de CACAO y CHOCOLATE x200g - Integra",
+   "precio": "2.504,32",
+   "url": "https://conscienciav.adhoc.ar/shop/821-galletitas-de-cacao-y-chocolate-x200g-integra-5165?search=Integra"
+  },
+  {
+   "id": "5166",
+   "nombre": "Galletitas de CACAO y CHOCOLATE x72g - Integra",
+   "precio": "1.252,16",
+   "url": "https://conscienciav.adhoc.ar/shop/824-galletitas-de-cacao-y-chocolate-x72g-integra-5166?search=Integra"
+  }
+ ],
+ "LadduBar": [
+  {
+   "id": "4534",
+   "nombre": "Caja x10 barritas - proteicas COCO - LadduBar",
+   "precio": "24.318,42",
+   "url": "https://conscienciav.adhoc.ar/shop/509-caja-x10-barritas-proteicas-coco-laddubar-4534?search=LadduBar"
+  },
+  {
+   "id": "4552",
+   "nombre": "Caja x12 barritas RAW - ALMENDRAS - LadduBar",
+   "precio": "20.317,11",
+   "url": "https://conscienciav.adhoc.ar/shop/507-caja-x12-barritas-raw-almendras-laddubar-4552?search=LadduBar"
+  },
+  {
+   "id": "4553",
+   "nombre": "Caja x12 barritas RAW - ARANDANOS - LadduBar",
+   "precio": "17.250,17",
+   "url": "https://conscienciav.adhoc.ar/shop/500-caja-x12-barritas-raw-arandanos-laddubar-4553?search=LadduBar"
+  },
+  {
+   "id": "4554",
+   "nombre": "Caja x12 barritas RAW - AVELLANAS - LadduBar",
+   "precio": "20.317,11",
+   "url": "https://conscienciav.adhoc.ar/shop/508-caja-x12-barritas-raw-avellanas-laddubar-4554?search=LadduBar"
+  },
+  {
+   "id": "4555",
+   "nombre": "Caja x12 barritas RAW - BROWNIE - LadduBar",
+   "precio": "17.250,17",
+   "url": "https://conscienciav.adhoc.ar/shop/501-caja-x12-barritas-raw-brownie-laddubar-4555?search=LadduBar"
+  },
+  {
+   "id": "4556",
+   "nombre": "Caja x12 barritas RAW - CHOCO COCO - LadduBar",
+   "precio": "17.250,17",
+   "url": "https://conscienciav.adhoc.ar/shop/502-caja-x12-barritas-raw-choco-coco-laddubar-4556?search=LadduBar"
+  },
+  {
+   "id": "4557",
+   "nombre": "Caja x12 barritas RAW - COCO - LadduBar",
+   "precio": "17.250,17",
+   "url": "https://conscienciav.adhoc.ar/shop/503-caja-x12-barritas-raw-coco-laddubar-4557?search=LadduBar"
+  },
+  {
+   "id": "4558",
+   "nombre": "Caja x12 barritas RAW - FRUTOS ROJOS - LadduBar",
+   "precio": "17.250,17",
+   "url": "https://conscienciav.adhoc.ar/shop/504-caja-x12-barritas-raw-frutos-rojos-laddubar-4558?search=LadduBar"
+  },
+  {
+   "id": "4559",
+   "nombre": "Caja x12 barritas RAW - MENTA GRANIZADA - LadduBar",
+   "precio": "17.250,17",
+   "url": "https://conscienciav.adhoc.ar/shop/506-caja-x12-barritas-raw-menta-granizada-laddubar-4559?search=LadduBar"
+  },
+  {
+   "id": "4560",
+   "nombre": "Caja x12 barritas RAW - NARANJA y CACAO - LadduBar",
+   "precio": "17.250,17",
+   "url": "https://conscienciav.adhoc.ar/shop/505-caja-x12-barritas-raw-naranja-y-cacao-laddubar-4560?search=LadduBar"
+  },
+  {
+   "id": "4535",
+   "nombre": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar",
+   "precio": "24.318,42",
+   "url": "https://conscienciav.adhoc.ar/shop/510-caja-x10-barritas-proteicas-cranberries-laddubar-4535?search=LadduBar"
+  },
+  {
+   "id": "10730",
+   "nombre": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+   "precio": "42.738,99",
+   "url": "https://conscienciav.adhoc.ar/shop/512-caja-x12-alfajores-proteicos-pistacho-laddubar-10730?search=LadduBar"
+  },
+  {
+   "id": "10732",
+   "nombre": "Caja x12 alfajores - CHOCOLATE - LadduBar",
+   "precio": "23.868,29",
+   "url": "https://conscienciav.adhoc.ar/shop/511-caja-x12-alfajores-chocolate-laddubar-10732?search=LadduBar"
+  },
+  {
+   "id": "10733",
+   "nombre": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+   "precio": "25.055,11",
+   "url": "https://conscienciav.adhoc.ar/shop/513-caja-x12-alfajores-proteicos-de-mani-laddubar-10733?search=LadduBar"
+  },
+  {
+   "id": "10827",
+   "nombre": "Caja x12 bocaditos- AVELLANAS - LadduBar",
+   "precio": "14.276,29",
+   "url": "https://conscienciav.adhoc.ar/shop/514-caja-x12-bocaditos-avellanas-laddubar-10827?search=LadduBar"
+  },
+  {
+   "id": "10828",
+   "nombre": "Caja x12 bocaditos- MANI - LadduBar",
+   "precio": "12.491,76",
+   "url": "https://conscienciav.adhoc.ar/shop/516-caja-x12-bocaditos-mani-laddubar-10828?search=LadduBar"
+  },
+  {
+   "id": "10829",
+   "nombre": "Caja x12 bocaditos- ALMENDRA - LadduBar",
+   "precio": "14.276,29",
+   "url": "https://conscienciav.adhoc.ar/shop/515-caja-x12-bocaditos-almendra-laddubar-10829?search=LadduBar"
+  }
+ ],
+ "Naturalrroz": [
+  {
+   "id": "4840",
+   "nombre": "Pizza c/QUESO VEGAN x300g - Naturalrroz",
+   "precio": "5.074,99",
+   "url": "https://conscienciav.adhoc.ar/shop/1468-pizza-c-queso-vegan-x300g-naturalrroz-4840?search=Naturalrroz"
+  },
+  {
+   "id": "4838",
+   "nombre": "Pizza CAPRESSE VEGAN x300g - Naturalrroz",
+   "precio": "5.162,01",
+   "url": "https://conscienciav.adhoc.ar/shop/1466-pizza-capresse-vegan-x300g-naturalrroz-4838?search=Naturalrroz"
+  },
+  {
+   "id": "4842",
+   "nombre": "Pizza de RUCULA VEGAN x300g - Naturalrroz",
+   "precio": "5.204,05",
+   "url": "https://conscienciav.adhoc.ar/shop/1470-pizza-de-rucula-vegan-x300g-naturalrroz-4842?search=Naturalrroz"
+  },
+  {
+   "id": "4841",
+   "nombre": "Pizza c/QUESO x300g - Naturalrroz",
+   "precio": "4.593,60",
+   "url": "https://conscienciav.adhoc.ar/shop/1469-pizza-c-queso-x300g-naturalrroz-4841?search=Naturalrroz"
+  },
+  {
+   "id": "4839",
+   "nombre": "Pizza CAPRESSE x300g - Naturalrroz",
+   "precio": "5.162,01",
+   "url": "https://conscienciav.adhoc.ar/shop/1467-pizza-capresse-x300g-naturalrroz-4839?search=Naturalrroz"
+  },
+  {
+   "id": "4843",
+   "nombre": "Pizza de RUCULA x300g - Naturalrroz",
+   "precio": "4.717,06",
+   "url": "https://conscienciav.adhoc.ar/shop/1471-pizza-de-rucula-x300g-naturalrroz-4843?search=Naturalrroz"
+  },
+  {
+   "id": "10519",
+   "nombre": "Medallones de CALABAZA, zanahoria y choclo x4u - Naturalrroz",
+   "precio": "2.302,61",
+   "url": "https://conscienciav.adhoc.ar/shop/1459-medallones-de-calabaza-zanahoria-y-choclo-x4u-naturalrroz-10519?search=Naturalrroz"
+  },
+  {
+   "id": "10520",
+   "nombre": "Medallones de LENTEJAS, zanahoria y pimiento x4u - Naturalrroz",
+   "precio": "2.264,90",
+   "url": "https://conscienciav.adhoc.ar/shop/1457-medallones-de-lentejas-zanahoria-y-pimiento-x4u-naturalrroz-10520?search=Naturalrroz"
+  },
+  {
+   "id": "4719",
+   "nombre": "Medallones de ACELGA, cebolla y arroz x4u - Naturalrroz",
+   "precio": "1.885,00",
+   "url": "https://conscienciav.adhoc.ar/shop/1454-medallones-de-acelga-cebolla-y-arroz-x4u-naturalrroz-4719?search=Naturalrroz"
+  },
+  {
+   "id": "4659",
+   "nombre": "Hamburguesas sabor CARNE x2u - Naturalrroz",
+   "precio": "1.937,20",
+   "url": "https://conscienciav.adhoc.ar/shop/1452-hamburguesas-sabor-carne-x2u-naturalrroz-4659?search=Naturalrroz"
+  },
+  {
+   "id": "10524",
+   "nombre": "Hamburguesas sabor CARNE x4u - Naturalrroz",
+   "precio": "3.249,46",
+   "url": "https://conscienciav.adhoc.ar/shop/1474-hamburguesas-sabor-carne-x4u-naturalrroz-10524?search=Naturalrroz"
+  },
+  {
+   "id": "10526",
+   "nombre": "Hamburguesas sabor ESPINACA x4u - Naturalrroz",
+   "precio": "2.031,44",
+   "url": "https://conscienciav.adhoc.ar/shop/1464-hamburguesas-sabor-espinaca-x4u-naturalrroz-10526?search=Naturalrroz"
+  },
+  {
+   "id": "4660",
+   "nombre": "Hamburguesas sabor POLLO x2u - Naturalrroz",
+   "precio": "2.295,35",
+   "url": "https://conscienciav.adhoc.ar/shop/1453-hamburguesas-sabor-pollo-x2u-naturalrroz-4660?search=Naturalrroz"
+  },
+  {
+   "id": "8937",
+   "nombre": "Milanesas de RUCULA y ciboulette x2u - Naturalrroz",
+   "precio": "2.536,04",
+   "url": "https://conscienciav.adhoc.ar/shop/1476-milanesas-de-rucula-y-ciboulette-x2u-naturalrroz-8937?search=Naturalrroz"
+  },
+  {
+   "id": "10525",
+   "nombre": "Milanesas de RUCULA y ciboulette x4u - Naturalrroz",
+   "precio": "2.536,04",
+   "url": "https://conscienciav.adhoc.ar/shop/1458-milanesas-de-rucula-y-ciboulette-x4u-naturalrroz-10525?search=Naturalrroz"
+  },
+  {
+   "id": "4757",
+   "nombre": "Milanesas sabor POLLO x2u - Naturalrroz",
+   "precio": "2.420,05",
+   "url": "https://conscienciav.adhoc.ar/shop/1461-milanesas-sabor-pollo-x2u-naturalrroz-4757?search=Naturalrroz"
+  },
+  {
+   "id": "8991",
+   "nombre": "Milanesas de CALABAZA, zanahoria y choclo x4u - Naturalrroz",
+   "precio": "2.476,60",
+   "url": "https://conscienciav.adhoc.ar/shop/1477-milanesas-de-calabaza-zanahoria-y-choclo-x4u-naturalrroz-8991?search=Naturalrroz"
+  },
+  {
+   "id": "8936",
+   "nombre": "Milanesas de CAPRESSE x4u - Naturalrroz",
+   "precio": "2.238,79",
+   "url": "https://conscienciav.adhoc.ar/shop/1475-milanesas-de-capresse-x4u-naturalrroz-8936?search=Naturalrroz"
+  },
+  {
+   "id": "4756",
+   "nombre": "Milanesas sabor CARNE x2u - Naturalrroz",
+   "precio": "1.999,55",
+   "url": "https://conscienciav.adhoc.ar/shop/1460-milanesas-sabor-carne-x2u-naturalrroz-4756?search=Naturalrroz"
+  },
+  {
+   "id": "4586",
+   "nombre": "Chipa x275g - Naturalrroz",
+   "precio": "3.907,74",
+   "url": "https://conscienciav.adhoc.ar/shop/1451-chipa-x275g-naturalrroz-4586?search=Naturalrroz"
+  },
+  {
+   "id": "4941",
+   "nombre": "Vegan sticks x6u - Naturalrroz",
+   "precio": "3.172,60",
+   "url": "https://conscienciav.adhoc.ar/shop/1472-vegan-sticks-x6u-naturalrroz-4941?search=Naturalrroz"
+  },
+  {
+   "id": "4795",
+   "nombre": "Nuggets sabor POLLO x325g - Naturalrroz",
+   "precio": "5.196,79",
+   "url": "https://conscienciav.adhoc.ar/shop/1465-nuggets-sabor-pollo-x325g-naturalrroz-4795?search=Naturalrroz"
+  },
+  {
+   "id": "4793",
+   "nombre": "Nuggets sabor CARNE x325g - Naturalrroz",
+   "precio": "4.312,29",
+   "url": "https://conscienciav.adhoc.ar/shop/1473-nuggets-sabor-carne-x325g-naturalrroz-4793?search=Naturalrroz"
+  },
+  {
+   "id": "4516",
+   "nombre": "Bastoncitos de MUZZARELLA x3u - Naturalrroz",
+   "precio": "3.158,10",
+   "url": "https://conscienciav.adhoc.ar/shop/1450-bastoncitos-de-muzzarella-x3u-naturalrroz-4516?search=Naturalrroz"
+  },
+  {
+   "id": "4790",
+   "nombre": "Nuggets de BROCOLI x325g - Naturalrroz",
+   "precio": "4.141,20",
+   "url": "https://conscienciav.adhoc.ar/shop/1462-nuggets-de-brocoli-x325g-naturalrroz-4790?search=Naturalrroz"
+  },
+  {
+   "id": "4791",
+   "nombre": "Nuggets de ESPINACA x325g - Naturalrroz",
+   "precio": "3.420,56",
+   "url": "https://conscienciav.adhoc.ar/shop/1463-nuggets-de-espinaca-x325g-naturalrroz-4791?search=Naturalrroz"
+  },
+  {
+   "id": "10642",
+   "nombre": "Prepizza x2u - Naturalrroz",
+   "precio": "3.770,00",
+   "url": "https://conscienciav.adhoc.ar/shop/1478-prepizza-x2u-naturalrroz-10642?search=Naturalrroz"
+  },
+  {
+   "id": "10643",
+   "nombre": "Prepizza base ESPINACA x2u - Naturalrroz",
+   "precio": "3.770,00",
+   "url": "https://conscienciav.adhoc.ar/shop/1479-prepizza-base-espinaca-x2u-naturalrroz-10643?search=Naturalrroz"
+  },
+  {
+   "id": "10644",
+   "nombre": "Prepizza base REMOLACHA x2u - Naturalrroz",
+   "precio": "3.770,00",
+   "url": "https://conscienciav.adhoc.ar/shop/1480-prepizza-base-remolacha-x2u-naturalrroz-10644?search=Naturalrroz"
+  },
+  {
+   "id": "10645",
+   "nombre": "Prepizza base ZANAHORIA x2u - Naturalrroz",
+   "precio": "3.770,00",
+   "url": "https://conscienciav.adhoc.ar/shop/1481-prepizza-base-zanahoria-x2u-naturalrroz-10645?search=Naturalrroz"
+  }
+ ]
+}

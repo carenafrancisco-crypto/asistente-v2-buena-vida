@@ -1,0 +1,68 @@
+{
+ "COCO y DDL": [
+  {
+   "id": "10729",
+   "nombre": "Caja x10u barritas PROTEICAS - COCO y DDL - 2Good",
+   "precio": "28.110,72",
+   "url": "https://conscienciav.adhoc.ar/shop/4503-caja-x10u-barritas-proteicas-coco-y-ddl-2good-10729?search=COCO+y+DDL"
+  },
+  {
+   "id": "8844",
+   "nombre": "Caja x12 barritas - CHOCOLATE, COCO y DDL - Integra",
+   "precio": "20.869,27",
+   "url": "https://conscienciav.adhoc.ar/shop/829-caja-x12-barritas-chocolate-coco-y-ddl-integra-8844?search=COCO+y+DDL"
+  }
+ ],
+ "CHOCOLATE y AVELLANAS": [
+  {
+   "id": "10822",
+   "nombre": "Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver",
+   "precio": "16.615,39",
+   "url": "https://conscienciav.adhoc.ar/shop/2631-caja-x10-barritas-proteicas-chocolate-y-avellanas-vancouver-10822?search=CHOCOLATE+y+AVELLANAS"
+  },
+  {
+   "id": "10721",
+   "nombre": "Caja x10 barritas - AVELLANAS y CHOCOLATE - Crudda",
+   "precio": "16.126,09",
+   "url": "https://conscienciav.adhoc.ar/shop/4451-caja-x10-barritas-avellanas-y-chocolate-crudda-10721?search=CHOCOLATE+y+AVELLANAS"
+  },
+  {
+   "id": "5232",
+   "nombre": "Helado funcional x150g - CHOCOLATE c/AVELLANAS y MELENA - Holsom",
+   "precio": "10.965,69",
+   "url": "https://conscienciav.adhoc.ar/shop/3604-helado-funcional-x150g-chocolate-c-avellanas-y-melena-holsom-5232?search=CHOCOLATE+y+AVELLANAS"
+  },
+  {
+   "id": "10633",
+   "nombre": "Premezcla PANCAKE PROTEICO sabor CHOCOLATE y AVELLANAS x400g - Granger",
+   "precio": "12.100,39",
+   "url": "https://conscienciav.adhoc.ar/shop/2772-premezcla-pancake-proteico-sabor-chocolate-y-avellanas-x400g-granger-10633?search=CHOCOLATE+y+AVELLANAS"
+  },
+  {
+   "id": "4906",
+   "nombre": "Salsa de CHOCOLATE y AVELLANAS - Mrs Taste",
+   "precio": "10.636,01",
+   "url": "https://conscienciav.adhoc.ar/shop/3713-salsa-de-chocolate-y-avellanas-mrs-taste-4906?search=CHOCOLATE+y+AVELLANAS"
+  },
+  {
+   "id": "8845",
+   "nombre": "Caja x12 barritas - CHOCOLATE y AVELLANAS - Integra",
+   "precio": "20.869,27",
+   "url": "https://conscienciav.adhoc.ar/shop/832-caja-x12-barritas-chocolate-y-avellanas-integra-8845?search=CHOCOLATE+y+AVELLANAS"
+  }
+ ],
+ "DOBLE CHOCOLATE": [
+  {
+   "id": "8848",
+   "nombre": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
+   "precio": "20.869,27",
+   "url": "https://conscienciav.adhoc.ar/shop/830-caja-x12-barritas-doble-chocolate-afa-integra-8848?search=DOBLE+CHOCOLATE"
+  },
+  {
+   "id": "8849",
+   "nombre": "Caja x12 barritas - DOBLE CHOCOLATE - Integra",
+   "precio": "20.869,27",
+   "url": "https://conscienciav.adhoc.ar/shop/810-caja-x12-barritas-doble-chocolate-integra-8849?search=DOBLE+CHOCOLATE"
+  }
+ ]
+}

@@ -148,5 +148,24 @@
   "matiz_de_temporada": "En verano se achica todo lo que se puede poner feo: lentejas, harina integral, mani, garbanzos, avena (polillas y gorgojos). Ver C-001. Cerca de las fiestas sube la almendra con chocolate; en verano suben helados, yogures, jugos y granolas.",
   "efecto_hoy": "NO SE PUEDE APLICAR TODAVIA: falta el dato de venta mensual por producto y por sucursal. Mientras no exista, cuando haya que elegir entre dos tamaños del mismo producto va a revision de Tati en vez de resolverse solo. Ver P-010 en pendientes-para-terminal.md.",
   "dato_que_falta": "ventas por producto y por sucursal, de los ultimos meses, desde Dux"
+ },
+ "sin_stock_no_es_para_siempre": {
+  "pregunta": "C-015",
+  "respondido": true,
+  "respondido_en": "2026-09-14",
+  "descripcion": "Que hacer con un producto que el proveedor no tenia esta vez",
+  "valor": "Que no este HOY no significa que no este el mes que viene. No se graba como 'no existe' ni se deja de pedir: se anota que esta vez no habia y se vuelve a buscar en la proxima corrida.",
+  "cita_tati": "CUANDO EN UN PEDIDO BUSCAS UN PRODUCTO Y NO HAY, ESO NO LO MEMORICES PARA SIEMPRE, PORQUE QUIZAS EL PROVEEDOR RENUEVA SU STOCK EL PROXIMO MES Y VUELVE A TENER, ASI QUE APRENDE ESO, SI NO HAY UNA VEZ, NO QUIERE DECIR QUE NO SE PIDA NUNCA MAS ESE PRODUCTO A ESE PROVEEDOR.",
+  "efecto_hoy": "Un 'no hay' va al informe de la corrida, NUNCA a equivalencias como estado permanente ni a la lista de rechazos."
+ },
+ "proveedor_designado_puede_estar_mal": {
+  "pregunta": "C-016",
+  "respondido": true,
+  "respondido_en": "2026-09-14",
+  "descripcion": "Cuando ningun producto de una marca aparece en el proveedor",
+  "valor": "Si NINGUN producto de una marca aparece en la web del proveedor, lo mas probable es que el proveedor designado de esa marca este mal cargado en Dux, no que el proveedor haya discontinuado toda la linea. Avisarle a Tati nombrando la marca.",
+  "cita_tati": "NO APARECE PORQUE LA MARCA FOLIVORA LA TRABAJA LA DISTRIBUIDORA QTV, NO CONSCIENCIA VEGANA, FUE UN ERROR MIO AL DESIGNAR PROVEEDOR DE ESA MARCA.",
+  "caso": "El 2026-09-14, 11 productos Folivora se pidieron a Consciencia Vegana. Ninguno existia ahi: la marca la trabaja QTV. Once preguntas que eran una sola.",
+  "efecto_hoy": "Antes de preguntar producto por producto, agrupar por marca: si la marca entera da cero resultados, preguntar UNA vez por la marca."
  }
 }

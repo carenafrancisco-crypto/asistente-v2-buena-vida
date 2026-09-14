@@ -1,0 +1,252 @@
+[
+ {
+  "product_id": "3348",
+  "cant": 4,
+  "nombre": "Caja x12 barritas RAW - FRUTOS ROJOS - LadduBar",
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS",
+  "url": "https://conscienciav.adhoc.ar/shop/504-caja-x12-barritas-raw-frutos-rojos-laddubar-4558?search=FRUTOS",
+  "template_id": "4558",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3324",
+  "cant": 4,
+  "nombre": "Caja x10 barritas - proteicas COCO - LadduBar",
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICO COCO",
+  "url": "https://conscienciav.adhoc.ar/shop/509-caja-x10-barritas-proteicas-coco-laddubar-4534?search=PROTEICAS",
+  "template_id": "4534",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3963",
+  "cant": 10,
+  "nombre": "Galletitas de MANI y ALMENDRAS x72g - Integra",
+  "bv": "INTEGRA GALLETITAS MANI Y ALMENDRA 72G",
+  "url": "https://conscienciav.adhoc.ar/shop/826-galletitas-de-mani-y-almendras-x72g-integra-5173?search=ALMENDRAS",
+  "template_id": "5173",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7778",
+  "cant": 1,
+  "nombre": "Mix WOK de VEGETALES CONGELADO x1kg - Conosud",
+  "bv": "CONOSUD WOK DE VEGETALES 1KG",
+  "url": "https://conscienciav.adhoc.ar/shop/4016-mix-wok-de-vegetales-congelado-x1kg-conosud-8988?search=VEGETALES",
+  "template_id": "8988",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3711",
+  "cant": 1,
+  "nombre": "Tapa de empanadas SIN TACC - Orali",
+  "bv": "ORALI TAPAS DE EMPANADAS SIN TACC",
+  "url": "https://conscienciav.adhoc.ar/shop/773-tapa-de-empanadas-sin-tacc-orali-4921?search=EMPANADAS",
+  "template_id": "4921",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3604",
+  "cant": 1,
+  "nombre": "Pascualina SIN TACC - Orali",
+  "bv": "ORALI PASCUALINA SIN TACC",
+  "url": "https://conscienciav.adhoc.ar/shop/772-pascualina-sin-tacc-orali-4814?search=ORALI+PASCUALINA+TACC",
+  "template_id": "4814",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9320",
+  "cant": 10,
+  "nombre": "Caja x12 barritas PROTEICAS - CAJU y DATILES - Felices",
+  "bv": "FELICES LAS VACAS BARRAS PROTEICAS CAJU Y DATILES",
+  "url": "https://conscienciav.adhoc.ar/shop/258-caja-x12-barritas-proteicas-caju-y-datiles-felices-10530?search=PROTEICAS",
+  "template_id": "10530",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3922",
+  "cant": 1,
+  "nombre": "Dulce de leche de almendras x250g - Felices",
+  "bv": "FELICES LAS VACAS DULCE DE LECHE DE ALMENDRA X250G",
+  "url": "https://conscienciav.adhoc.ar/shop/107-dulce-de-leche-de-almendras-x250g-felices-5132?search=FELICES",
+  "template_id": "5132",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9319",
+  "cant": 12,
+  "nombre": "Caja x12 barritas PROTEICAS - PISTACHO y DATILES - Felices",
+  "bv": "FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES",
+  "url": "https://conscienciav.adhoc.ar/shop/259-caja-x12-barritas-proteicas-pistacho-y-datiles-felices-10529?search=PISTACHO",
+  "template_id": "10529",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4232",
+  "cant": 1,
+  "nombre": "PROVOLETA de almendras x250g - Felices",
+  "bv": "FELICES LAS VACAS PROVOLETA PROVOLONE DE ALMENDRAS X250G",
+  "url": "https://conscienciav.adhoc.ar/shop/225-provoleta-de-almendras-x250g-felices-5442?search=PROVOLETA",
+  "template_id": "5442",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3571",
+  "cant": 1,
+  "nombre": "NotMilaMeat 2x110g - Nueva receta - NotCo",
+  "bv": "NOTCO NOT MILA MEAT X2",
+  "url": "https://conscienciav.adhoc.ar/shop/1228-notmilameat-2x110g-nueva-receta-notco-4781?search=NotMilaMeat",
+  "template_id": "4781",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9408",
+  "cant": 1,
+  "nombre": "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mund",
+  "bv": "MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO",
+  "url": "https://conscienciav.adhoc.ar/shop/459-pancakes-proteicos-de-avena-almendras-y-semillas-de-zapallo-x4u-mundo-vegetal-10618?search=Mundo+Vegetal",
+  "template_id": "10618",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9520",
+  "cant": 12,
+  "nombre": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO PISTACHO",
+  "url": "https://conscienciav.adhoc.ar/shop/512-caja-x12-alfajores-proteicos-pistacho-laddubar-10730?search=PISTACHO",
+  "template_id": "10730",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9523",
+  "cant": 12,
+  "nombre": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO MANI",
+  "url": "https://conscienciav.adhoc.ar/shop/513-caja-x12-alfajores-proteicos-de-mani-laddubar-10733?search=PROTEICOS",
+  "template_id": "10733",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9487",
+  "cant": 2,
+  "nombre": "Granola c/FRUTOS SECOS s/AZUCAR x230g - San Lucas",
+  "bv": "SAN LUCAS GRANOLA FRUTOS SECOS S/AZUCAR X250GR",
+  "url": "https://conscienciav.adhoc.ar/shop/4077-granola-c-frutos-secos-s-azucar-x230g-san-lucas-10697?search=FRUTOS",
+  "template_id": "10697",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9500",
+  "cant": 2,
+  "nombre": "Fideos PROTEICOS de ARVEJA y GARBANZOS x250g - Ceral",
+  "bv": "CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC",
+  "url": "https://conscienciav.adhoc.ar/shop/2244-fideos-proteicos-de-arveja-y-garbanzos-x250g-ceral-10710?search=PROTEICOS",
+  "template_id": "10710",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9493",
+  "cant": 2,
+  "nombre": "Yogur batido PROTEICO FRUTOS ROJOS - Dahi",
+  "bv": "DAHI YOGUR PROTEICO FRUTOS ROJOS",
+  "url": "https://conscienciav.adhoc.ar/shop/966-yogur-batido-proteico-frutos-rojos-dahi-10703?search=FRUTOS",
+  "template_id": "10703",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9491",
+  "cant": 2,
+  "nombre": "Yogur batido PROTEICO s/AZUCAR - Dahi",
+  "bv": "DAHI YOGUR PROTEICO NEUTRO",
+  "url": "https://conscienciav.adhoc.ar/shop/967-yogur-batido-proteico-s-azucar-dahi-10701?search=PROBIOTICO",
+  "template_id": "10701",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9492",
+  "cant": 1,
+  "nombre": "Yogur batido PROTEICO de VAINILLA - Dahi",
+  "bv": "DAHI YOGUR PROTEICO VAINILLA",
+  "url": "https://conscienciav.adhoc.ar/shop/968-yogur-batido-proteico-de-vainilla-dahi-10702?search=VAINILLA",
+  "template_id": "10702",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4315",
+  "cant": 1,
+  "nombre": "TOSTADAS de SALVADO x200g - Ceral",
+  "bv": "CERAL TOSTADAS DE SALVADO 200G",
+  "url": "https://conscienciav.adhoc.ar/shop/2226-tostadas-de-salvado-x200g-ceral-5525?search=CERAL+TOSTADAS+SALVADO",
+  "template_id": "5525",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9544",
+  "cant": 3,
+  "nombre": "Granola PROTEICA PASTA DE MANI x700g - Integra",
+  "bv": "INTEGRA GRANOLA PROTEICA PASTA DE MANI 700G",
+  "url": "https://conscienciav.adhoc.ar/shop/837-granola-proteica-pasta-de-mani-x700g-integra-10754?search=INTEGRA+GRANOLA+PROTEICA",
+  "template_id": "10754",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7634",
+  "cant": 12,
+  "nombre": "Caja x12 barritas - CHOCOLATE, COCO y DDL - Integra",
+  "bv": "INTEGRA BARRA CHOCOLATE COCO Y DDL",
+  "url": "https://conscienciav.adhoc.ar/shop/829-caja-x12-barritas-chocolate-coco-y-ddl-integra-8844?search=COCO+y+DDL",
+  "template_id": "8844",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7635",
+  "cant": 12,
+  "nombre": "Caja x12 barritas - CHOCOLATE y AVELLANAS - Integra",
+  "bv": "INTEGRA BARRA CHOCOLATE CON AVELLANAS",
+  "url": "https://conscienciav.adhoc.ar/shop/832-caja-x12-barritas-chocolate-y-avellanas-integra-8845?search=CHOCOLATE+y+AVELLANAS",
+  "template_id": "8845",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7638",
+  "cant": 12,
+  "nombre": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
+  "bv": "INTEGRA BARRA DOBLE CHOCOLATE",
+  "url": "https://conscienciav.adhoc.ar/shop/830-caja-x12-barritas-doble-chocolate-afa-integra-8848?search=Integra",
+  "template_id": "8848",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9522",
+  "cant": 12,
+  "nombre": "Caja x12 alfajores - CHOCOLATE - LadduBar",
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO CHOCOLATE",
+  "url": "https://conscienciav.adhoc.ar/shop/511-caja-x12-alfajores-chocolate-laddubar-10732?search=LadduBar",
+  "template_id": "10732",
+  "cambio_id": true,
+  "tiene_variantes": true
+ }
+]
