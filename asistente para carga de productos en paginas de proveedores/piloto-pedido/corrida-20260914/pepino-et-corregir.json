@@ -1,0 +1,74 @@
+[
+ {
+  "product_id": "2502",
+  "nombre": "Arandanos Ocean Spray USA x 1kg",
+  "bv": "ARANDANOS ROJOS",
+  "pedido": "4.5 kg",
+  "pack": 1.0,
+  "cargado": 4,
+  "correcto": 5
+ },
+ {
+  "product_id": "2517",
+  "nombre": "Arroz Yamani Integral x 1kg - Cundis",
+  "bv": "ARROZ YAMANI",
+  "pedido": "12.5 kg",
+  "pack": 1.0,
+  "cargado": 12,
+  "correcto": 13
+ },
+ {
+  "product_id": "3603",
+  "nombre": "Avena instantanea x 30kg - Cundis",
+  "bv": "AVENA INSTANTANEA ECONOMICA",
+  "pedido": "35 kg",
+  "pack": 30.0,
+  "cargado": 35,
+  "correcto": 2
+ },
+ {
+  "product_id": "1544",
+  "nombre": "Castañas de Caju enteras Vietnam x 1kg - Cundis",
+  "bv": "CASTAÑAS DE CAJU ENTERAS",
+  "pedido": "7.5 kg",
+  "pack": 1.0,
+  "cargado": 7,
+  "correcto": 8
+ },
+ {
+  "product_id": "2418",
+  "nombre": "Curcuma polvo x 1kg",
+  "bv": "CURCUMA EN POLVO",
+  "pedido": "1.5 kg",
+  "pack": 1.0,
+  "cargado": 1,
+  "correcto": 2
+ },
+ {
+  "product_id": "3733",
+  "nombre": "Harina de Almendras con piel Nacional x 25kg",
+  "bv": "HARINA DE ALMENDRAS CON PIEL",
+  "pedido": "25 kg",
+  "pack": 25.0,
+  "cargado": 25,
+  "correcto": 1
+ },
+ {
+  "product_id": "2248",
+  "nombre": "Quinoa Pop x 3 kg x 1u - Yin Yang",
+  "bv": "YIN YANG QUINOA POP SUELTA",
+  "pedido": "9 kg",
+  "pack": 3.0,
+  "cargado": 9,
+  "correcto": 3
+ },
+ {
+  "product_id": "1806",
+  "nombre": "Quinoa Blanca Peru 1ra x 1kg",
+  "bv": "QUINOA BLANCA",
+  "pedido": "5.5 kg",
+  "pack": 1.0,
+  "cargado": 5,
+  "correcto": 6
+ }
+]

@@ -62,6 +62,27 @@ function cmd(ws, id, method, params) {
 
 // Odoo no expone el carrito como JSON, asi que se lee la pagina /shop/cart y se parsea el
 // bloque de texto de cada linea. El total de items si viene en .my_cart_quantity.
+// El carrito de Odoo se dibuja con JavaScript en el navegador. Pedir /shop/cart con fetch
+// devuelve la cascara sin las filas: el 2026-09-14 leia 15 productos de 47 y el contador
+// decia 291 unidades. Por eso LEER_RENDER navega de verdad y mira el DOM ya dibujado.
+// LEER (por fetch) queda solo para el contador, que si viene en el HTML del servidor.
+const LEER_RENDER = `(function(){
+  try {
+    var items = [];
+    document.querySelectorAll('input[name^="quantity"], .js_quantity, input.js_quantity').forEach(function(qi){
+      var row = qi.closest('tr, .o_cart_product, li');
+      if (!row) return;
+      var nm = row.querySelector('.td-product_name, h6, a[href*="/shop/"]');
+      var nombre = String((nm && nm.textContent) || '').replace(/[\\r\\n\\t]+/g,' ').trim();
+      var pid = row.getAttribute('data-product-id') || '';
+      if (!nombre) return;
+      items.push({ product_id: String(pid), cant: Number(qi.value) || null, nombre: nombre.slice(0,60) });
+    });
+    var q = document.querySelector('.my_cart_quantity, .o_wsale_my_cart_quantity');
+    return JSON.stringify({ ok:true, total: q ? Number(q.textContent.trim())||0 : null, items: items });
+  } catch(e){ return JSON.stringify({ ok:false, motivo:String(e) }); }
+})()`;
+
 const LEER = `(async function(){
   try {
     var r = await fetch('/shop/cart', { credentials:'include', cache:'no-store' });
@@ -105,6 +126,43 @@ function agregar(pid, cant) {
   })()`;
 }
 
+// Fija la cantidad exacta de una linea (no suma). Se usa para corregir una cantidad mal
+// cargada sin tener que vaciar el carrito entero.
+function fijar_cantidad(pid, cant) {
+  return `(async function(){
+    try {
+      var r = await fetch('/shop/cart/update_json', {
+        method:'POST', credentials:'include',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ jsonrpc:'2.0', method:'call', params:{ product_id: ${Number(pid)}, set_qty: ${Number(cant)} } })
+      });
+      var j = await r.json();
+      var res = (j && j.result) || {};
+      var linea = '';
+      var ls = (res.notification_info && res.notification_info.lines) || [];
+      for (var k = 0; k < ls.length; k++) { if (ls[k] && ls[k].id === res.line_id) { linea = String(ls[k].name || ''); break; } }
+      return JSON.stringify({ ok: r.ok, quantity: res.quantity, nombre_linea: linea,
+        aviso: (res.notification_info && res.notification_info.warning) || '' });
+    } catch(e){ return JSON.stringify({ ok:false, motivo:String(e) }); }
+  })()`;
+}
+
+// Poner una linea en cero es como Odoo borra del carrito: no hay endpoint de "quitar".
+function poner_en_cero(pid) {
+  return `(async function(){
+    try {
+      var r = await fetch('/shop/cart/update_json', {
+        method:'POST', credentials:'include',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ jsonrpc:'2.0', method:'call', params:{ product_id: ${Number(pid)}, set_qty: 0 } })
+      });
+      var j = await r.json();
+      var res = (j && j.result) || {};
+      return JSON.stringify({ ok: r.ok, quantity: res.quantity, cart_quantity: res.cart_quantity });
+    } catch(e){ return JSON.stringify({ ok:false, motivo:String(e) }); }
+  })()`;
+}
+
 async function evaluar(pws, id, expr) {
   const r = await cmd(pws, id, "Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true });
   const v = r.result && r.result.result && r.result.result.value;
@@ -131,13 +189,68 @@ async function evaluar(pws, id, expr) {
   }
   let id = 10;
 
-  const antes = await evaluar(pws, id++, LEER);
+  // Leer el carrito de verdad: navegar a /shop/cart y mirar el DOM ya dibujado.
+  // Con fetch se leia la cascara vacia y la verificacion no verificaba nada.
+  async function leerCarrito() {
+    await cmd(pws, id++, "Page.enable", {});
+    await cmd(pws, id++, "Page.navigate", { url: `${BASE}/shop/cart` });
+    await sleep(6000);
+    const r = await evaluar(pws, id++, LEER_RENDER);
+    return r.ok && (r.items || []).length ? r : await evaluar(pws, id++, LEER);
+  }
+
+  const antes = await leerCarrito();
   if (!antes.ok) { console.log(`\n  No pude leer el carrito: ${antes.motivo}`); await salir(1); }
   console.log(`\n=== CARRITO ACTUAL: ${antes.total} unidades ===`);
-  (antes.items || []).slice(0, 30).forEach((i) => console.log(`   x${String(i.cant).padEnd(4)} ${i.nombre}`));
+  (antes.items || []).forEach((i) => console.log(`   x${String(i.cant).padEnd(4)} ${i.nombre}`));
   if (!antes.total) console.log("   (vacio)");
 
   if (ACCION === "ver") await salir(0);
+
+  if (ACCION === "corregir") {
+    const items = JSON.parse(fs.readFileSync(ARCHIVO, "utf8"));
+    console.log(`\n=== A CORREGIR (${items.length}) ===`);
+    items.forEach((i) => console.log(`   ${String(i.product_id).padEnd(8)} ${String(i.cargado).padStart(4)} -> ${String(i.correcto).padEnd(4)} ${String(i.nombre || "").slice(0, 44)}`));
+    if (!CONFIRMAR) { console.log("\n  MODO ESPEJO: no se toco nada. Para corregir de verdad, --confirmar\n"); await salir(0); }
+    let ok = 0, fallo = 0;
+    for (const it of items) {
+      const r = await evaluar(pws, id++, fijar_cantidad(it.product_id, it.correcto));
+      await sleep(500);
+      if (r.ok && Number(r.quantity) === Number(it.correcto)) {
+        ok++;
+        console.log(`   OK     ${String(it.product_id).padEnd(8)} quedo x${r.quantity}  ${String(it.nombre || "").slice(0, 42)}`);
+      } else {
+        fallo++;
+        console.log(`   FALLO  ${String(it.product_id).padEnd(8)} quedo x${r.quantity} (queria ${it.correcto})  ${r.aviso || r.motivo || ""}`);
+      }
+    }
+    console.log(`\n  corregidas ${ok} | fallaron ${fallo}\n`);
+    await salir(0);
+  }
+
+  if (ACCION === "vaciar") {
+    const conId = (antes.items || []).filter((i) => String(i.product_id || "").trim());
+    console.log(`\n=== A VACIAR: ${conId.length} lineas ===`);
+    conId.forEach((i) => console.log(`   ${String(i.product_id).padEnd(8)} x${String(i.cant).padEnd(4)} ${String(i.nombre || "").slice(0, 50)}`));
+    if (!CONFIRMAR) {
+      console.log("\n  MODO ESPEJO: no se borro nada. Para vaciar de verdad, --confirmar\n");
+      await salir(0);
+    }
+    let borradas = 0;
+    for (const it of conId) {
+      const r = await evaluar(pws, id++, poner_en_cero(it.product_id));
+      await sleep(500);
+      if (r.ok) {
+        borradas++;
+        console.log(`   OK     ${String(it.product_id).padEnd(8)} ${String(it.nombre || "").slice(0, 46)}`);
+      } else {
+        console.log(`   FALLO  ${String(it.product_id).padEnd(8)} ${r.motivo || ""}`);
+      }
+    }
+    const fin = await evaluar(pws, id++, LEER);
+    console.log(`\n  borradas ${borradas} | el carrito quedo con ${fin.total} unidades\n`);
+    await salir(fin.total ? 3 : 0);
+  }
 
   const items = JSON.parse(fs.readFileSync(ARCHIVO, "utf8"));
   console.log(`\n=== A CARGAR (${items.length}) ===`);

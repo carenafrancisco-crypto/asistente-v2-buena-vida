@@ -1,0 +1,50 @@
+[
+ {
+  "product_id": "4357",
+  "cant": 2,
+  "nombre": "Yogur natural x200g - Diletto",
+  "template_id": "4357",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3533",
+  "cant": 1,
+  "nombre": "Medallones de ZANAHORIA, cebolla, quinoa x4u - Mundo Vegetal",
+  "template_id": "3533",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3543",
+  "cant": 1,
+  "nombre": "Milanesas de ESPINACA x4u - Mundo Vegetal",
+  "template_id": "3543",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3663",
+  "cant": 1,
+  "nombre": "Rebozador PROTEICO x350g - Mundo Vegetal",
+  "template_id": "3663",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3551",
+  "cant": 2,
+  "nombre": "ÑOQUIS de ESPINACA SIN TACC x500g - Orali",
+  "template_id": "3551",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4011",
+  "cant": 2,
+  "nombre": "Granola PROTEICA PASTA DE MANI x250g - Integra",
+  "template_id": "4011",
+  "cambio_id": false,
+  "tiene_variantes": true
+ }
+]

@@ -1,0 +1,885 @@
+[
+ {
+  "bv": "CEBOLLA EN ESCAMAS",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Cebolla en escamas x 1kg",
+    "product_id": "2415",
+    "sku": "ESCEEBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/esceebs001-cebolla-en-escamas-x-1kg-2415?page=20",
+    "score": 0
+   },
+   {
+    "nombre": "Cebolla en escamas x 1kg x 3un",
+    "product_id": "2416",
+    "sku": "ESCEEBS003",
+    "url": "https://distribuidorapepino.com.ar/shop/esceebs003-cebolla-en-escamas-x-1kg-x-3un-2416?page=20",
+    "score": 0
+   },
+   {
+    "nombre": "Cebolla en Polvo Deshidratada x 1kg x 10u - Cumaná ",
+    "product_id": "3497",
+    "sku": "ESCEPCUPQ010",
+    "url": "https://distribuidorapepino.com.ar/shop/escepcupq010-cebolla-en-polvo-deshidratada-x-1kg-x-10u-cumana-3497?page=20",
+    "score": 0
+   },
+   {
+    "nombre": "Cebolla en Polvo Deshidratada x 1kg x 1u - Cumaná",
+    "product_id": "3495",
+    "sku": "ESCEPCUPQ001",
+    "url": "https://distribuidorapepino.com.ar/shop/escepcupq001-cebolla-en-polvo-deshidratada-x-1kg-x-1u-cumana-3495?page=20",
+    "score": 0
+   },
+   {
+    "nombre": "Cebolla en Polvo Deshidratada x 1kg x 3u - Cumaná",
+    "product_id": "3496",
+    "sku": "ESCEPCUPQ003",
+    "url": "https://distribuidorapepino.com.ar/shop/escepcupq003-cebolla-en-polvo-deshidratada-x-1kg-x-3u-cumana-3496?page=20",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "CIRUELAS SIN CAROZO",
+  "cant": 4,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Ciruelas D`gen sin Carozo 110-132 x 1kg",
+    "product_id": "2651",
+    "sku": "FDCDSC110BS01",
+    "url": "https://distribuidorapepino.com.ar/shop/fdcdsc110bs01-ciruelas-d-gen-sin-carozo-110-132-x-1kg-2651?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Ciruelas D`gen sin Carozo 110-132 x 5kg ",
+    "product_id": "2652",
+    "sku": "FDCDSC110CJ05",
+    "url": "https://distribuidorapepino.com.ar/shop/fdcdsc110cj05-ciruelas-d-gen-sin-carozo-110-132-x-5kg-2652?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Ciruelas D`gen sin Carozo 88-110 x 1kg",
+    "product_id": "2484",
+    "sku": "FDCDSCBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/fdcdscbs001-ciruelas-d-gen-sin-carozo-88-110-x-1kg-2484?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Ciruelas D`gen sin carozo 88-110 x 3kg",
+    "product_id": "2485",
+    "sku": "FDCDSCBS003",
+    "url": "https://distribuidorapepino.com.ar/shop/fdcdscbs003-ciruelas-d-gen-sin-carozo-88-110-x-3kg-2485?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Ciruelas D`gen sin Carozo 88-110 x 5kg",
+    "product_id": "2486",
+    "sku": "FDCDSCCJ005",
+    "url": "https://distribuidorapepino.com.ar/shop/fdcdsccj005-ciruelas-d-gen-sin-carozo-88-110-x-5kg-2486?page=21",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "COLINAS DEL REY ACEITE OLIVA 2L",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": []
+ },
+ {
+  "bv": "GARBANZOS",
+  "cant": 10,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Garbanzos 8/9mm x 1kg",
+    "product_id": "2295",
+    "sku": "CLGARBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/clgarbs001-garbanzos-8-9mm-x-1kg-2295?page=31",
+    "score": 0
+   },
+   {
+    "nombre": "Garbanzos 8/9mm x 25kg ",
+    "product_id": "3862",
+    "sku": "CLGARBS025",
+    "url": "https://distribuidorapepino.com.ar/shop/clgarbs025-garbanzos-8-9mm-x-25kg-3862?page=31",
+    "score": 0
+   },
+   {
+    "nombre": "Garbanzos 8/9mm x 3kg",
+    "product_id": "2296",
+    "sku": "CLGARBS003",
+    "url": "https://distribuidorapepino.com.ar/shop/clgarbs003-garbanzos-8-9mm-x-3kg-2296?page=31",
+    "score": 0
+   },
+   {
+    "nombre": "Harina de garbanzos x 1kg",
+    "product_id": "1699",
+    "sku": "HAHRGCPBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/hahrgcpbs001-harina-de-garbanzos-x-1kg-1699?page=36",
+    "score": 0
+   },
+   {
+    "nombre": "Harina de garbanzos x 20kg",
+    "product_id": "3274",
+    "sku": "HAHRGCPBS025",
+    "url": "https://distribuidorapepino.com.ar/shop/hahrgcpbs025-harina-de-garbanzos-x-20kg-3274?page=37",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "MAIZ FRITO MOSTAZA Y MIEL",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Maiz frito mostaza y miel x 1kg",
+    "product_id": "2243",
+    "sku": "BSMFMMTBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfmmtbs001-maiz-frito-mostaza-y-miel-x-1kg-2243?page=42",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz frito mostaza y miel x 20kg",
+    "product_id": "2765",
+    "sku": "BSMFMMTBS020",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfmmtbs020-maiz-frito-mostaza-y-miel-x-20kg-2765?page=42",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz frito mostaza y miel x 3kg",
+    "product_id": "2244",
+    "sku": "BSMFMMTBS003",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfmmtbs003-maiz-frito-mostaza-y-miel-x-3kg-2244?page=42",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz frito barbacoa x 1kg",
+    "product_id": "3335",
+    "sku": "BSMFBARBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfbarbs001-maiz-frito-barbacoa-x-1kg-3335?page=42",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz frito barbacoa x 20kg ",
+    "product_id": "4232",
+    "sku": "BSMFBARBS020",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfbarbs020-maiz-frito-barbacoa-x-20kg-4232?page=42",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "MAIZ PISINGALLO",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Maiz pisingallo x 1kg",
+    "product_id": "2315",
+    "sku": "CLMAPBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/clmapbs001-maiz-pisingallo-x-1kg-2315?page=43",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz pisingallo x 25kg",
+    "product_id": "2317",
+    "sku": "CLMAPBS025",
+    "url": "https://distribuidorapepino.com.ar/shop/clmapbs025-maiz-pisingallo-x-25kg-2317?page=43",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz pisingallo x 3kg",
+    "product_id": "2316",
+    "sku": "CLMAPBS003",
+    "url": "https://distribuidorapepino.com.ar/shop/clmapbs003-maiz-pisingallo-x-3kg-2316?page=43",
+    "score": 0
+   },
+   {
+    "nombre": "Fecula de Maiz x 1kg - Femag",
+    "product_id": "2033",
+    "sku": "HAFEMAIZ001",
+    "url": "https://distribuidorapepino.com.ar/shop/hafemaiz001-fecula-de-maiz-x-1kg-femag-2033?page=29",
+    "score": 0
+   },
+   {
+    "nombre": "Fecula de Maiz x 25kg - Femag",
+    "product_id": "3837",
+    "sku": "HAFEMAIZ025",
+    "url": "https://distribuidorapepino.com.ar/shop/hafemaiz025-fecula-de-maiz-x-25kg-femag-3837?page=29",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "PAPAYA MULTICOLOR",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Cubos de Papaya Multicolor (ideal para mixs) x 1kg",
+    "product_id": "1469",
+    "sku": "FDPAPBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/fdpapbs001-cubos-de-papaya-multicolor-ideal-para-mixs-x-1kg-1469?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "Cubos de Papaya Multicolor (ideal para mixs) x 7kg",
+    "product_id": "3365",
+    "sku": "FDPAPCJ007",
+    "url": "https://distribuidorapepino.com.ar/shop/fdpapcj007-cubos-de-papaya-multicolor-ideal-para-mixs-x-7kg-3365?page=25",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "QUINOA BLANCA",
+  "cant": 5,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Quinoa Blanca Peru 1ra x 1kg",
+    "product_id": "1806",
+    "sku": "SEQUIBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/sequibs001-quinoa-blanca-peru-1ra-x-1kg-1806?page=64",
+    "score": 0
+   },
+   {
+    "nombre": "Quinoa Blanca Peru 1ra x 25kg",
+    "product_id": "1808",
+    "sku": "SEQUIBS025",
+    "url": "https://distribuidorapepino.com.ar/shop/sequibs025-quinoa-blanca-peru-1ra-x-25kg-1808?page=64",
+    "score": 0
+   },
+   {
+    "nombre": "Quinoa Blanca Peru 1ra x 3kg",
+    "product_id": "1807",
+    "sku": "SEQUIBS003",
+    "url": "https://distribuidorapepino.com.ar/shop/sequibs003-quinoa-blanca-peru-1ra-x-3kg-1807?page=64",
+    "score": 0
+   },
+   {
+    "nombre": "Quinoa Pop x 3 kg x 12u",
+    "product_id": "2261",
+    "sku": "BSQP3KG012",
+    "url": "https://distribuidorapepino.com.ar/shop/bsqp3kg012-quinoa-pop-x-3-kg-x-12u-2261?page=64",
+    "score": 0
+   },
+   {
+    "nombre": "Quinoa Pop x 3 kg x 1u",
+    "product_id": "2259",
+    "sku": "BSQP3KG001",
+    "url": "https://distribuidorapepino.com.ar/shop/bsqp3kg001-quinoa-pop-x-3-kg-x-1u-2259?page=65",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "DOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO",
+  "cant": 12,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Dulce de Coco Vegano con azucar x 360grs x 12u - Doña Magdalena",
+    "product_id": "1311",
+    "sku": "DPDDLCV40012",
+    "url": "https://distribuidorapepino.com.ar/shop/dpddlcv40012-dulce-de-coco-vegano-con-azucar-x-360grs-x-12u-dona-magdalena-1311?page=26",
+    "score": 0
+   },
+   {
+    "nombre": "Dulce de Coco Vegano con azucar x 360grs x 1u - Doña Magdalena",
+    "product_id": "1309",
+    "sku": "DPDDLCV40001",
+    "url": "https://distribuidorapepino.com.ar/shop/dpddlcv40001-dulce-de-coco-vegano-con-azucar-x-360grs-x-1u-dona-magdalena-1309?page=26",
+    "score": 0
+   },
+   {
+    "nombre": "Dulce de Coco Vegano con azucar x 360grs x 3u - Doña Magdalena",
+    "product_id": "1310",
+    "sku": "DPDDLCV40003",
+    "url": "https://distribuidorapepino.com.ar/shop/dpddlcv40003-dulce-de-coco-vegano-con-azucar-x-360grs-x-3u-dona-magdalena-1310?page=26",
+    "score": 0
+   },
+   {
+    "nombre": "Dulce de leche sin azucar con Splenda 400gr x 12u - Doña Magdalena",
+    "product_id": "2360",
+    "sku": "DPDDLSP40012",
+    "url": "https://distribuidorapepino.com.ar/shop/dpddlsp40012-dulce-de-leche-sin-azucar-con-splenda-400gr-x-12u-dona-magdalena-2360?page=27",
+    "score": 0
+   },
+   {
+    "nombre": "Dulce de leche sin azucar con Splenda 400gr x 3u - Doña Magdalena",
+    "product_id": "2361",
+    "sku": "DPDDLSP40003",
+    "url": "https://distribuidorapepino.com.ar/shop/dpddlsp40003-dulce-de-leche-sin-azucar-con-splenda-400gr-x-3u-dona-magdalena-2361?page=27",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "MIX FRUTOS ROJOS CUBITOS",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Mix de Frutos Secos x 250grs x 10u - Cumaná",
+    "product_id": "3397",
+    "sku": "FSMXFSCUPQ25010",
+    "url": "https://distribuidorapepino.com.ar/shop/fsmxfscupq25010-mix-de-frutos-secos-x-250grs-x-10u-cumana-3397?page=50",
+    "score": 0
+   },
+   {
+    "nombre": "Mix de Frutos Secos x 250grs x 1u - Cumaná",
+    "product_id": "3395",
+    "sku": "FSMXFSCUPQ25001",
+    "url": "https://distribuidorapepino.com.ar/shop/fsmxfscupq25001-mix-de-frutos-secos-x-250grs-x-1u-cumana-3395?page=50",
+    "score": 0
+   },
+   {
+    "nombre": "Mix de Frutos Secos x 250grs x 3u - Cumaná",
+    "product_id": "3396",
+    "sku": "FSMXFSCUPQ25003",
+    "url": "https://distribuidorapepino.com.ar/shop/fsmxfscupq25003-mix-de-frutos-secos-x-250grs-x-3u-cumana-3396?page=50",
+    "score": 0
+   },
+   {
+    "nombre": "Mix de Frutos Secos con Pasas x 250grs x 10u - Cumaná",
+    "product_id": "3403",
+    "sku": "FSMXCPCUPQ25010",
+    "url": "https://distribuidorapepino.com.ar/shop/fsmxcpcupq25010-mix-de-frutos-secos-con-pasas-x-250grs-x-10u-cumana-3403?page=50",
+    "score": 0
+   },
+   {
+    "nombre": "Mix de Frutos Secos con Pasas x 250grs x 1u - Cumaná",
+    "product_id": "3401",
+    "sku": "FSMXCPCUPQ25001",
+    "url": "https://distribuidorapepino.com.ar/shop/fsmxcpcupq25001-mix-de-frutos-secos-con-pasas-x-250grs-x-1u-cumana-3401?page=50",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "CASTAÑAS DE CAJU PARTIDAS",
+  "cant": 3,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Castañas de Caju partidas SP3 x 1kg",
+    "product_id": "4198",
+    "sku": "FSCJSP3BS001",
+    "url": "https://distribuidorapepino.com.ar/shop/fscjsp3bs001-castanas-de-caju-partidas-sp3-x-1kg-4198?page=19",
+    "score": 0
+   },
+   {
+    "nombre": "Castañas de Caju partidas SP3 x 22,68kg",
+    "product_id": "4200",
+    "sku": "FSCJSP3CJ2268",
+    "url": "https://distribuidorapepino.com.ar/shop/fscjsp3cj2268-castanas-de-caju-partidas-sp3-x-22-68kg-4200?page=19",
+    "score": 0
+   },
+   {
+    "nombre": "Castañas de Caju partidas SP3 x 3kg",
+    "product_id": "4199",
+    "sku": "FSCJSP3BS003",
+    "url": "https://distribuidorapepino.com.ar/shop/fscjsp3bs003-castanas-de-caju-partidas-sp3-x-3kg-4199?page=19",
+    "score": 0
+   },
+   {
+    "nombre": "Castañas de Caju P3 partidas Dunorte Brasil x 1kg",
+    "product_id": "2865",
+    "sku": "FSCASP3BS001",
+    "url": "https://distribuidorapepino.com.ar/shop/fscasp3bs001-castanas-de-caju-p3-partidas-dunorte-brasil-x-1kg-2865?page=18",
+    "score": 0
+   },
+   {
+    "nombre": "Castañas de Caju P3 partidas Dunorte Brasil x 3kg",
+    "product_id": "2866",
+    "sku": "FSCASP3BS003",
+    "url": "https://distribuidorapepino.com.ar/shop/fscasp3bs003-castanas-de-caju-p3-partidas-dunorte-brasil-x-3kg-2866?page=18",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pasta dental Sri sri ayurvedica Sudanta sabor canela y clavo de olor x 100grs x 1u",
+    "product_id": "2356",
+    "sku": "CSPDACJ10001",
+    "url": "https://distribuidorapepino.com.ar/shop/cspdacj10001-pasta-dental-sri-sri-ayurvedica-sudanta-sabor-canela-y-clavo-de-olor-x-100grs-x-1u-2356?page=57",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA NEGRO 100G",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pasta dental Sri sri ayurvedica Sudanta sabor canela y clavo de olor x 100grs x 1u",
+    "product_id": "2356",
+    "sku": "CSPDACJ10001",
+    "url": "https://distribuidorapepino.com.ar/shop/cspdacj10001-pasta-dental-sri-sri-ayurvedica-sudanta-sabor-canela-y-clavo-de-olor-x-100grs-x-1u-2356?page=57",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pasta dental Sri sri ayurvedica Sudanta sabor canela y clavo de olor x 100grs x 1u",
+    "product_id": "2356",
+    "sku": "CSPDACJ10001",
+    "url": "https://distribuidorapepino.com.ar/shop/cspdacj10001-pasta-dental-sri-sri-ayurvedica-sudanta-sabor-canela-y-clavo-de-olor-x-100grs-x-1u-2356?page=57",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "MAIZ FRITO BARBACOA",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Maiz frito barbacoa x 1kg",
+    "product_id": "3335",
+    "sku": "BSMFBARBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfbarbs001-maiz-frito-barbacoa-x-1kg-3335?page=42",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz frito barbacoa x 20kg ",
+    "product_id": "4232",
+    "sku": "BSMFBARBS020",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfbarbs020-maiz-frito-barbacoa-x-20kg-4232?page=42",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz frito barbacoa x 3kg",
+    "product_id": "3336",
+    "sku": "BSMFBARBS003",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfbarbs003-maiz-frito-barbacoa-x-3kg-3336?page=42",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz frito mostaza y miel x 1kg",
+    "product_id": "2243",
+    "sku": "BSMFMMTBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfmmtbs001-maiz-frito-mostaza-y-miel-x-1kg-2243?page=42",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz frito mostaza y miel x 20kg",
+    "product_id": "2765",
+    "sku": "BSMFMMTBS020",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfmmtbs020-maiz-frito-mostaza-y-miel-x-20kg-2765?page=42",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "MAIZ FRITO SABOR QUESO R",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Maiz frito barbacoa x 1kg",
+    "product_id": "3335",
+    "sku": "BSMFBARBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfbarbs001-maiz-frito-barbacoa-x-1kg-3335?page=42",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz frito barbacoa x 20kg ",
+    "product_id": "4232",
+    "sku": "BSMFBARBS020",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfbarbs020-maiz-frito-barbacoa-x-20kg-4232?page=42",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz frito barbacoa x 3kg",
+    "product_id": "3336",
+    "sku": "BSMFBARBS003",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfbarbs003-maiz-frito-barbacoa-x-3kg-3336?page=42",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz frito mostaza y miel x 1kg",
+    "product_id": "2243",
+    "sku": "BSMFMMTBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfmmtbs001-maiz-frito-mostaza-y-miel-x-1kg-2243?page=42",
+    "score": 0
+   },
+   {
+    "nombre": "Maiz frito mostaza y miel x 20kg",
+    "product_id": "2765",
+    "sku": "BSMFMMTBS020",
+    "url": "https://distribuidorapepino.com.ar/shop/bsmfmmtbs020-maiz-frito-mostaza-y-miel-x-20kg-2765?page=42",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "ENTRE NUTS BARRA PROTEICA CHOCO MANI",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": []
+ },
+ {
+  "bv": "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": []
+ },
+ {
+  "bv": "ENTRE NUTS BARRA PROTEICA LEMON PIE",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": []
+ },
+ {
+  "bv": "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": []
+ },
+ {
+  "bv": "BEEPURE ACEITE DE COCO NEUTRO 350ML",
+  "cant": 3,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Aceite de Coco Neutro x 350ml x 18u - Beepure",
+    "product_id": "4324",
+    "sku": "AYBPACNBT35018",
+    "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35018-aceite-de-coco-neutro-x-350ml-x-18u-beepure-4324?page=2&category=10&order=name+asc",
+    "score": 0
+   },
+   {
+    "nombre": "Aceite de Coco Neutro x 350ml x 1u - Beepure",
+    "product_id": "4322",
+    "sku": "AYBPACNBT35001",
+    "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35001-aceite-de-coco-neutro-x-350ml-x-1u-beepure-4322?page=2&category=10&order=name+asc",
+    "score": 0
+   },
+   {
+    "nombre": "Aceite de Coco Neutro x 350ml x 3u - Beepure",
+    "product_id": "4323",
+    "sku": "AYBPACNBT35003",
+    "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35003-aceite-de-coco-neutro-x-350ml-x-3u-beepure-4323?page=2&category=10&order=name+asc",
+    "score": 0
+   },
+   {
+    "nombre": "Mantequilla de mani x 400grs x 18u - Beepure",
+    "product_id": "4353",
+    "sku": "DPBPMQFR40018",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmqfr40018-mantequilla-de-mani-x-400grs-x-18u-beepure-4353?page=44",
+    "score": 0
+   },
+   {
+    "nombre": "Mantequilla de mani x 400grs x 1u - Beepure",
+    "product_id": "4351",
+    "sku": "DPBPMQFR40001",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmqfr40001-mantequilla-de-mani-x-400grs-x-1u-beepure-4351?page=44",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "BEEPURE MERMELADA ARANDANOS",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Mermelada de Arandanos x 450grs x 18u - Beepure",
+    "product_id": "4350",
+    "sku": "DPBPMAFR45018",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmafr45018-mermelada-de-arandanos-x-450grs-x-18u-beepure-4350?page=45",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Arandanos x 450grs x 1u - Beepure",
+    "product_id": "4348",
+    "sku": "DPBPMAFR45001",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmafr45001-mermelada-de-arandanos-x-450grs-x-1u-beepure-4348?page=45",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Arandanos x 450grs x 3u - Beepure",
+    "product_id": "4349",
+    "sku": "DPBPMAFR45003",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmafr45003-mermelada-de-arandanos-x-450grs-x-3u-beepure-4349?page=45",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Arandanos light x 240grs x 12u - Beepure",
+    "product_id": "4336",
+    "sku": "DPBPMALFR24012",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmalfr24012-mermelada-de-arandanos-light-x-240grs-x-12u-beepure-4336?page=45",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Arandanos light x 240grs x 1u - Beepure",
+    "product_id": "4334",
+    "sku": "DPBPMALFR24001",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmalfr24001-mermelada-de-arandanos-light-x-240grs-x-1u-beepure-4334?page=45",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "BEEPURE MERMELADA FRUTILLA",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Mermelada de Frutilla x 450grs x 18u - Beepure",
+    "product_id": "4347",
+    "sku": "DPBPMFFR45018",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmffr45018-mermelada-de-frutilla-x-450grs-x-18u-beepure-4347?page=45",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Frutilla x 450grs x 1u - Beepure",
+    "product_id": "4345",
+    "sku": "DPBPMFFR45001",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmffr45001-mermelada-de-frutilla-x-450grs-x-1u-beepure-4345?page=45",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Frutilla x 450grs x 3u - Beepure",
+    "product_id": "4346",
+    "sku": "DPBPMFFR45003",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmffr45003-mermelada-de-frutilla-x-450grs-x-3u-beepure-4346?page=45",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Frutilla light x 240grs x 12u - Beepure",
+    "product_id": "4333",
+    "sku": "DPBPMFLFR24012",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmflfr24012-mermelada-de-frutilla-light-x-240grs-x-12u-beepure-4333?page=45",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Frutilla light x 240grs x 1u - Beepure",
+    "product_id": "4331",
+    "sku": "DPBPMFLFR24001",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmflfr24001-mermelada-de-frutilla-light-x-240grs-x-1u-beepure-4331?page=45",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "BEEPURE MERMELADA FRUTOS DEL BOSQUE",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Mermelada de Frutos del bosque x 450grs x 18u - Beepure",
+    "product_id": "4339",
+    "sku": "DPBPMFBFR45018",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmfbfr45018-mermelada-de-frutos-del-bosque-x-450grs-x-18u-beepure-4339?page=46",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Frutos del bosque x 450grs x 1u - Beepure",
+    "product_id": "4337",
+    "sku": "DPBPMFBFR45001",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmfbfr45001-mermelada-de-frutos-del-bosque-x-450grs-x-1u-beepure-4337?page=46",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Frutos del bosque x 450grs x 3u - Beepure",
+    "product_id": "4338",
+    "sku": "DPBPMFBFR45003",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmfbfr45003-mermelada-de-frutos-del-bosque-x-450grs-x-3u-beepure-4338?page=46",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Frutos del Bosque light x 240grs x 12u - Beepure",
+    "product_id": "4330",
+    "sku": "DPBPMFBLFR24012",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmfblfr24012-mermelada-de-frutos-del-bosque-light-x-240grs-x-12u-beepure-4330?page=46",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Frutos del bosque light x 240grs x 1u - Beepure",
+    "product_id": "4328",
+    "sku": "DPBPMFBLFR24001",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmfblfr24001-mermelada-de-frutos-del-bosque-light-x-240grs-x-1u-beepure-4328?page=46",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "BEEPURE MANTEQUILLA DE MANI",
+  "cant": 3,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Mantequilla de mani x 400grs x 18u - Beepure",
+    "product_id": "4353",
+    "sku": "DPBPMQFR40018",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmqfr40018-mantequilla-de-mani-x-400grs-x-18u-beepure-4353?page=44",
+    "score": 0
+   },
+   {
+    "nombre": "Mantequilla de mani x 400grs x 1u - Beepure",
+    "product_id": "4351",
+    "sku": "DPBPMQFR40001",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmqfr40001-mantequilla-de-mani-x-400grs-x-1u-beepure-4351?page=44",
+    "score": 0
+   },
+   {
+    "nombre": "Mantequilla de mani x 400grs x 3u - Beepure",
+    "product_id": "4352",
+    "sku": "DPBPMQFR40003",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmqfr40003-mantequilla-de-mani-x-400grs-x-3u-beepure-4352?page=44",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Arandanos x 450grs x 18u - Beepure",
+    "product_id": "4350",
+    "sku": "DPBPMAFR45018",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmafr45018-mermelada-de-arandanos-x-450grs-x-18u-beepure-4350?page=45",
+    "score": 0
+   },
+   {
+    "nombre": "Mermelada de Arandanos x 450grs x 1u - Beepure",
+    "product_id": "4348",
+    "sku": "DPBPMAFR45001",
+    "url": "https://distribuidorapepino.com.ar/shop/dpbpmafr45001-mermelada-de-arandanos-x-450grs-x-1u-beepure-4348?page=45",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "PETALOS DE ROSA R",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Petalos de Rosas x 10kg ",
+    "product_id": "4262",
+    "sku": "YHPRBS0010",
+    "url": "https://distribuidorapepino.com.ar/shop/yhprbs0010-petalos-de-rosas-x-10kg-4262?page=59",
+    "score": 0
+   },
+   {
+    "nombre": "Petalos de Rosas x 1kg",
+    "product_id": "4260",
+    "sku": "YHPRBS0001",
+    "url": "https://distribuidorapepino.com.ar/shop/yhprbs0001-petalos-de-rosas-x-1kg-4260?page=59",
+    "score": 0
+   },
+   {
+    "nombre": "Petalos de Rosas x 3kg ",
+    "product_id": "4261",
+    "sku": "YHPRBS0003",
+    "url": "https://distribuidorapepino.com.ar/shop/yhprbs0003-petalos-de-rosas-x-3kg-4261?page=59",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "CASTAÑAS DE PARA PARTIDAS R",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Castañas de Pará partidas Bolivia x 1kg",
+    "product_id": "2882",
+    "sku": "FSCASPABS001",
+    "url": "https://distribuidorapepino.com.ar/shop/fscaspabs001-castanas-de-para-partidas-bolivia-x-1kg-2882?page=19",
+    "score": 0
+   },
+   {
+    "nombre": "Castañas de Pará partidas Bolivia x 20kg",
+    "product_id": "3162",
+    "sku": "FSCASPACJ0201",
+    "url": "https://distribuidorapepino.com.ar/shop/fscaspacj0201-castanas-de-para-partidas-bolivia-x-20kg-3162?page=20",
+    "score": 0
+   },
+   {
+    "nombre": "Castañas de Pará partidas Bolivia x 3kg ",
+    "product_id": "3161",
+    "sku": "FSCASPABS003",
+    "url": "https://distribuidorapepino.com.ar/shop/fscaspabs003-castanas-de-para-partidas-bolivia-x-3kg-3161?page=20",
+    "score": 0
+   },
+   {
+    "nombre": "Castañas de Caju partidas SP3 x 1kg",
+    "product_id": "4198",
+    "sku": "FSCJSP3BS001",
+    "url": "https://distribuidorapepino.com.ar/shop/fscjsp3bs001-castanas-de-caju-partidas-sp3-x-1kg-4198?page=19",
+    "score": 0
+   },
+   {
+    "nombre": "Castañas de Caju partidas SP3 x 3kg",
+    "product_id": "4199",
+    "sku": "FSCJSP3BS003",
+    "url": "https://distribuidorapepino.com.ar/shop/fscjsp3bs003-castanas-de-caju-partidas-sp3-x-3kg-4199?page=19",
+    "score": 0
+   }
+  ]
+ },
+ {
+  "bv": "SERVIO GHEE X300GR",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": []
+ },
+ {
+  "bv": "CACAO AMARGO ALCALINO R",
+  "cant": 3,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Cacao amargo en polvo alcalino x 25kg",
+    "product_id": "1662",
+    "sku": "HACACABS025",
+    "url": "https://distribuidorapepino.com.ar/shop/hacacabs025-cacao-amargo-en-polvo-alcalino-x-25kg-1662?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Cacao amargo en polvo alcalino x 3kg",
+    "product_id": "1661",
+    "sku": "HACACABS003",
+    "url": "https://distribuidorapepino.com.ar/shop/hacacabs003-cacao-amargo-en-polvo-alcalino-x-3kg-1661?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Cacao amargo en polvo alcalino x 1kg x 1u",
+    "product_id": "4288",
+    "sku": "HACACAPQ001",
+    "url": "https://distribuidorapepino.com.ar/shop/hacacapq001-cacao-amargo-en-polvo-alcalino-x-1kg-x-1u-4288?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Cacao amargo en polvo x 200grs x 12u - Dicomere",
+    "product_id": "3249",
+    "sku": "HACACADPQ20012",
+    "url": "https://distribuidorapepino.com.ar/shop/hacacadpq20012-cacao-amargo-en-polvo-x-200grs-x-12u-dicomere-3249?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Cacao amargo en polvo x 200grs x 1u - Dicomere",
+    "product_id": "3704",
+    "sku": "HACACADPQ20001",
+    "url": "https://distribuidorapepino.com.ar/shop/hacacadpq20001-cacao-amargo-en-polvo-x-200grs-x-1u-dicomere-3704?page=17",
+    "score": 0
+   }
+  ]
+ }
+]

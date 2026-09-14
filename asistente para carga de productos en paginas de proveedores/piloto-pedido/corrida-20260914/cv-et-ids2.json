@@ -1,0 +1,418 @@
+[
+ {
+  "product_id": "3800",
+  "cant": 2,
+  "nombre": "BEBIDA de COCO x1l - Cocoon",
+  "template_id": "3800",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3836",
+  "cant": 12,
+  "nombre": "Caja x12 alfajores - MANI - Felices",
+  "template_id": "3836",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4017",
+  "cant": 3,
+  "nombre": "Hamburguesas BIG CLASSIC x2 unid. - Felices",
+  "template_id": "4017",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4042",
+  "cant": 12,
+  "nombre": "Hummus de GARBANZOS x220g - Felices",
+  "template_id": "4042",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4132",
+  "cant": 1,
+  "nombre": "Milanesas sabor POLLO x2u - Felices",
+  "template_id": "4132",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4321",
+  "cant": 1,
+  "nombre": "Veganesa doypack x200g - Felices",
+  "template_id": "4321",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4344",
+  "cant": 4,
+  "nombre": "Yogur c/colchon de frutos del bosque x125g - Felices",
+  "template_id": "4344",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4347",
+  "cant": 2,
+  "nombre": "Yogur firme DURAZNO x170g - Felices",
+  "template_id": "4347",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4348",
+  "cant": 2,
+  "nombre": "Yogur firme FRUTILLA x170g - Felices",
+  "template_id": "4348",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4173",
+  "cant": 4,
+  "nombre": "Pan de HAMBURGUESA x60g - Frank's",
+  "template_id": "4173",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4170",
+  "cant": 2,
+  "nombre": "Pan con SARRACENO y LINO x300g - Frank's",
+  "template_id": "4170",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3346",
+  "cant": 12,
+  "nombre": "Caja x12 barritas RAW - CHOCO COCO - LadduBar",
+  "template_id": "3346",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3347",
+  "cant": 12,
+  "nombre": "Caja x12 barritas RAW - COCO - LadduBar",
+  "template_id": "3347",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3349",
+  "cant": 12,
+  "nombre": "Caja x12 barritas RAW - MENTA GRANIZADA - LadduBar",
+  "template_id": "3349",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3373",
+  "cant": 3,
+  "nombre": "Cepillo de dientes (cerdas suave) - Sri Sri",
+  "template_id": "3373",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3374",
+  "cant": 3,
+  "nombre": "Cepillo de dientes NIÑOS (cerdas suave) - Sri Sri",
+  "template_id": "3374",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3567",
+  "cant": 2,
+  "nombre": "NotHotDog x250g - NotCo",
+  "template_id": "3567",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3525",
+  "cant": 1,
+  "nombre": "Medallones de QUINOA y AZDUKI x4u - Nutree",
+  "template_id": "3525",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3596",
+  "cant": 2,
+  "nombre": "Pack x8 alfajores MARRAWCO (mani, chocolate y coco) - Nutriraw",
+  "template_id": "3596",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3597",
+  "cant": 2,
+  "nombre": "Pack x8 alfajores MOUSSE DE CAFE - Nutriraw",
+  "template_id": "3597",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3727",
+  "cant": 2,
+  "nombre": "Tostis SARRACENO activado - Shiva",
+  "template_id": "3727",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3423",
+  "cant": 2,
+  "nombre": "Galletitas Baby de PERA x150g - Smookies",
+  "template_id": "3423",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3714",
+  "cant": 1,
+  "nombre": "Tofu AHUMADO - Soyland",
+  "template_id": "3714",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3719",
+  "cant": 1,
+  "nombre": "Tofu PESTO - Soyland",
+  "template_id": "3719",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3875",
+  "cant": 1,
+  "nombre": "Caja x2u - Dona KETO c/DDL s/azucar - Vento",
+  "template_id": "3875",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3876",
+  "cant": 1,
+  "nombre": "Caja x2u - Dona KETO c/FRUTOS ROJOS - Vento",
+  "template_id": "3876",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3877",
+  "cant": 1,
+  "nombre": "Caja x2u - Dona KETO de PISTACHO y CHOCOLATE BLANCO - Vento",
+  "template_id": "3877",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3934",
+  "cant": 2,
+  "nombre": "Fideos KETO CINTAS - Vento",
+  "template_id": "3934",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3935",
+  "cant": 1,
+  "nombre": "Fideos KETO MOSTACHOLES x500g - Vento",
+  "template_id": "3935",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3879",
+  "cant": 10,
+  "nombre": "Caja x3u - Muffin KETO MARMOLADO y DDL - Vento",
+  "template_id": "3879",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3724",
+  "cant": 2,
+  "nombre": "Tostadas de QUINOA y arroz integral - Yin Yang",
+  "template_id": "3724",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4210",
+  "cant": 2,
+  "nombre": "POR ENCARGUE - Yogur griego x170g - Kay",
+  "template_id": "4210",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3578",
+  "cant": 12,
+  "nombre": "NotProteinBar crunchy CHOCOMANI x12u - NotCo",
+  "template_id": "3578",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3344",
+  "cant": 12,
+  "nombre": "Caja x12 barritas RAW - AVELLANAS - LadduBar",
+  "template_id": "3344",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3342",
+  "cant": 11,
+  "nombre": "Caja x12 barritas RAW - ALMENDRAS - LadduBar",
+  "template_id": "3342",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7667",
+  "cant": 1,
+  "nombre": "Filete rebozado x6u - Etosha",
+  "template_id": "7667",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4164",
+  "cant": 1,
+  "nombre": "Pancakes de CHOCOLATE x4u - Bygiro",
+  "template_id": "4164",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4162",
+  "cant": 1,
+  "nombre": "Pancakes CLASICOS x4u - Bygiro",
+  "template_id": "4162",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3733",
+  "cant": 2,
+  "nombre": "Yog - ARANDANOS s/AZUCAR (de coco) - Quimya",
+  "template_id": "3733",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3665",
+  "cant": 1,
+  "nombre": "Repelente natural - Sri Sri",
+  "template_id": "3665",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3742",
+  "cant": 1,
+  "nombre": "Yog POWER PRO - CHOCOLATE - Quimya",
+  "template_id": "3742",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3858",
+  "cant": 12,
+  "nombre": "Caja x12 barritas proteicas - CHOCOLATE AMARGO c/NARANJA - Holsom",
+  "template_id": "3858",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7748",
+  "cant": 1,
+  "nombre": "Postre OREO KETO x200g - Vento",
+  "template_id": "7748",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3847",
+  "cant": 12,
+  "nombre": "Caja x12 barras - CHOCO y COCO - Brava",
+  "template_id": "3847",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4168",
+  "cant": 1,
+  "nombre": "Pancakes KETO x4u - Bygiro",
+  "template_id": "4168",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3988",
+  "cant": 3,
+  "nombre": "Granola c/CACAO x300g - Felices",
+  "template_id": "3988",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7630",
+  "cant": 10,
+  "nombre": "Caja x10 barritas - PROTEICA BANANA - AFA - Integra",
+  "template_id": "7630",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7631",
+  "cant": 10,
+  "nombre": "Caja x12 barritas - BANANA y DDL - AFA - Integra",
+  "template_id": "7631",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3956",
+  "cant": 10,
+  "nombre": "Galletitas de CACAO y CHOCOLATE x72g - Integra",
+  "template_id": "3956",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3559",
+  "cant": 1,
+  "nombre": "NotChicken CRISPY 2x100g - NotCo",
+  "template_id": "3559",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3629",
+  "cant": 1,
+  "nombre": "Pizza CAPRESSE x300g - Naturalrroz",
+  "template_id": "3629",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3630",
+  "cant": 1,
+  "nombre": "Pizza c/QUESO VEGAN x300g - Naturalrroz",
+  "template_id": "3630",
+  "cambio_id": false,
+  "tiene_variantes": true
+ }
+]

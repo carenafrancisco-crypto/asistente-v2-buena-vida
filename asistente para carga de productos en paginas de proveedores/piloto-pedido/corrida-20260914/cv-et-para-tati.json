@@ -1,0 +1,2105 @@
+[
+ {
+  "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO ARANDANOS CON AZUCAR",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO DURAZNO SIN AZUCAR",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "FITCREAM HELADO DE CHOCOLATE AMARGO Y MASCARPONE",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "FITCREAM HELADO DE DULCE DE LECHE Y BANANA SPLIT",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "FITCREAM HELADO DE VOLCAN DE CHOCOLATE Y FRUTILLA",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "JULICROC PALITOS SALADOS 150G",
+  "cant": 3,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "NOTCO NOT DULCE DE LECHE 250G",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "NotChori x4u - NotCo",
+    "product_id": "3566",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1245-notchori-x4u-notco-4776?page=8",
+    "score": 0
+   },
+   {
+    "nombre": "NotHotDog x250g - NotCo",
+    "product_id": "3567",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1225-nothotdog-x250g-notco-4777?page=30",
+    "score": 0
+   },
+   {
+    "nombre": "NotBurger CLASICA 4x80g - NotCo",
+    "product_id": "3553",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1207-notburger-clasica-4x80g-notco-4763?page=30",
+    "score": 0
+   },
+   {
+    "nombre": "NotBurger PARRILLERA 2x110g - NotCo",
+    "product_id": "3555",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1204-notburger-parrillera-2x110g-notco-4765?page=30",
+    "score": 0
+   },
+   {
+    "nombre": "NotBurger QUICK 2x65g - NotCo",
+    "product_id": "3556",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1208-notburger-quick-2x65g-notco-4766?category=53",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "NOTCO NOT ICE CREAM SABORES SURTIDOS GRANDE 330G",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "NotChori x4u - NotCo",
+    "product_id": "3566",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1245-notchori-x4u-notco-4776?page=8",
+    "score": 0
+   },
+   {
+    "nombre": "NotHotDog x250g - NotCo",
+    "product_id": "3567",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1225-nothotdog-x250g-notco-4777?page=30",
+    "score": 0
+   },
+   {
+    "nombre": "NotBurger CLASICA 4x80g - NotCo",
+    "product_id": "3553",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1207-notburger-clasica-4x80g-notco-4763?page=30",
+    "score": 0
+   },
+   {
+    "nombre": "NotBurger PARRILLERA 2x110g - NotCo",
+    "product_id": "3555",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1204-notburger-parrillera-2x110g-notco-4765?page=30",
+    "score": 0
+   },
+   {
+    "nombre": "NotBurger QUICK 2x65g - NotCo",
+    "product_id": "3556",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1208-notburger-quick-2x65g-notco-4766?category=53",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "VENTO BUDIN CACAO NUEZ X500GR CON HARINA ALMENDRA",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Tarta KETO de QUESO AZUL, CEBOLLA y NUEZ - Vento",
+    "product_id": "4292",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1702-tarta-keto-de-queso-azul-cebolla-y-nuez-vento-5502?page=24",
+    "score": 0
+   },
+   {
+    "nombre": "Granola CROCANTE - Vento",
+    "product_id": "3999",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1689-granola-crocante-vento-5209?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Pascualina KETO - Vento",
+    "product_id": "4183",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1668-pascualina-keto-vento-5393?page=13",
+    "score": 0
+   },
+   {
+    "nombre": "Pizza KETO - Vento",
+    "product_id": "4205",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1672-pizza-keto-vento-5415?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "TIRAMISU x200g - Vento",
+    "product_id": "7776",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4178-tiramisu-x200g-vento-8986?page=29",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "VENTO BUDIN LIMON Y GLASE X 500 CON HARINA DE ALMENDRAS",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pan de ALMENDRAS x600g - Vento",
+    "product_id": "4172",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1667-pan-de-almendras-x600g-vento-5382?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Postre KETO de LIMON - Vento",
+    "product_id": "4220",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1715-postre-keto-de-limon-vento-5430?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Granola CROCANTE - Vento",
+    "product_id": "3999",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1689-granola-crocante-vento-5209?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Pascualina KETO - Vento",
+    "product_id": "4183",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1668-pascualina-keto-vento-5393?page=13",
+    "score": 0
+   },
+   {
+    "nombre": "Pizza KETO - Vento",
+    "product_id": "4205",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1672-pizza-keto-vento-5415?page=21",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "VENTO COOKIES CHIP DE CHOCOLATE CON HARINA ALMENDRA X150",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Premezcla ARROZ sabor CHOCOLATE - Vento",
+    "product_id": "4223",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1693-premezcla-arroz-sabor-chocolate-vento-5433?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Premezcla AVENA sabor CHOCOLATE - Vento",
+    "product_id": "4226",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1696-premezcla-avena-sabor-chocolate-vento-5436?page=14",
+    "score": 0
+   },
+   {
+    "nombre": "Premezcla KETO sabor CHOCOLATE - Vento",
+    "product_id": "4229",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1674-premezcla-keto-sabor-chocolate-vento-5439?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Torta KETO sabor CHOCOLATE - Vento",
+    "product_id": "4306",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1681-torta-keto-sabor-chocolate-vento-5516?page=23",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12u - Barra PROTEICA c/CHOCOLATE - Vento",
+    "product_id": "7644",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4044-caja-x12u-barra-proteica-c-chocolate-vento-8854?page=26",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "VENTO MUFFINS KETO FRUTOS ROJOS Y NUECES X1",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Torta KETO c/FRUTOS ROJOS - Vento",
+    "product_id": "4304",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1678-torta-keto-c-frutos-rojos-vento-5514?page=23",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x2u - Dona KETO c/FRUTOS ROJOS - Vento",
+    "product_id": "3876",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1704-caja-x2u-dona-keto-c-frutos-rojos-vento-5086?page=15",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x3u - Muffin KETO CHOCOLATE y FRUTOS ROJOS - Vento",
+    "product_id": "3878",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1655-caja-x3u-muffin-keto-chocolate-y-frutos-rojos-vento-5088?page=15",
+    "score": 0
+   },
+   {
+    "nombre": "Pascualina KETO - Vento",
+    "product_id": "4183",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1668-pascualina-keto-vento-5393?page=13",
+    "score": 0
+   },
+   {
+    "nombre": "Pizza KETO - Vento",
+    "product_id": "4205",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1672-pizza-keto-vento-5415?page=21",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "VENTO PEPA CON DULCE DE LECHE",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Granola CROCANTE - Vento",
+    "product_id": "3999",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1689-granola-crocante-vento-5209?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Pascualina KETO - Vento",
+    "product_id": "4183",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1668-pascualina-keto-vento-5393?page=13",
+    "score": 0
+   },
+   {
+    "nombre": "Pizza KETO - Vento",
+    "product_id": "4205",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1672-pizza-keto-vento-5415?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "TIRAMISU x200g - Vento",
+    "product_id": "7776",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4178-tiramisu-x200g-vento-8986?page=29",
+    "score": 0
+   },
+   {
+    "nombre": "Ñoquis KETO - Vento",
+    "product_id": "4155",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1683-noquis-keto-vento-5365?page=2",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "VENTO PEPAS CON MEMBRILLO KETO",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pascualina KETO - Vento",
+    "product_id": "4183",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1668-pascualina-keto-vento-5393?page=13",
+    "score": 0
+   },
+   {
+    "nombre": "Pizza KETO - Vento",
+    "product_id": "4205",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1672-pizza-keto-vento-5415?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Ñoquis KETO - Vento",
+    "product_id": "4155",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1683-noquis-keto-vento-5365?page=2",
+    "score": 0
+   },
+   {
+    "nombre": "CHEESECAKE KETO x200g - Vento",
+    "product_id": "7654",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4054-cheesecake-keto-x200g-vento-8864?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "Chipa KETO x200g - Vento",
+    "product_id": "3909",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1687-chipa-keto-x200g-vento-5119?page=15",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "PONT BARRA PROTEICA VEGANA 17G DE PROTE",
+  "cant": 12,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Caja x12 barritas - Energy Bar - Pont",
+    "product_id": "7640",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4040-caja-x12-barritas-energy-bar-pont-8850?page=26",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 barritas - Protein Bar - Pont",
+    "product_id": "7641",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4041-caja-x12-barritas-protein-bar-pont-8851?page=26",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL EN GEL ENCIAS SANAS CON HINOJO Y MENTA 100G",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pasta dental x100g - Sri Sri",
+    "product_id": "3610",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1610-pasta-dental-x100g-sri-sri-4820?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x200g - Sri Sri",
+    "product_id": "3611",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1611-pasta-dental-x200g-sri-sri-4821?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x50g - Sri Sri",
+    "product_id": "3612",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1612-pasta-dental-x50g-sri-sri-4822?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental EXTRA FRESH x100g - Sri Sri",
+    "product_id": "3609",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1636-pasta-dental-extra-fresh-x100g-sri-sri-4819?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Conitos 7 Poderes - Sri Sri",
+    "product_id": "3389",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1604-conitos-7-poderes-sri-sri-4599?page=5",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA 50G",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pasta dental x100g - Sri Sri",
+    "product_id": "3610",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1610-pasta-dental-x100g-sri-sri-4820?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x200g - Sri Sri",
+    "product_id": "3611",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1611-pasta-dental-x200g-sri-sri-4821?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x50g - Sri Sri",
+    "product_id": "3612",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1612-pasta-dental-x50g-sri-sri-4822?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental EXTRA FRESH x100g - Sri Sri",
+    "product_id": "3609",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1636-pasta-dental-extra-fresh-x100g-sri-sri-4819?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Conitos 7 Poderes - Sri Sri",
+    "product_id": "3389",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1604-conitos-7-poderes-sri-sri-4599?page=5",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 50G",
+  "cant": 3,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pasta dental x100g - Sri Sri",
+    "product_id": "3610",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1610-pasta-dental-x100g-sri-sri-4820?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x200g - Sri Sri",
+    "product_id": "3611",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1611-pasta-dental-x200g-sri-sri-4821?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x50g - Sri Sri",
+    "product_id": "3612",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1612-pasta-dental-x50g-sri-sri-4822?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental EXTRA FRESH x100g - Sri Sri",
+    "product_id": "3609",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1636-pasta-dental-extra-fresh-x100g-sri-sri-4819?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Ultra blanqueadora x100g - Sri Sri",
+    "product_id": "3729",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1638-ultra-blanqueadora-x100g-sri-sri-4939?page=10",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "ETOSHA MILANESA VEGANA SABOR POLLO X2U",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Mila sabor pollo x2u - Etosha",
+    "product_id": "7728",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4128-mila-sabor-pollo-x2u-etosha-8938?page=28",
+    "score": 0
+   },
+   {
+    "nombre": "Medallon Next Too x2u - Etosha",
+    "product_id": "7721",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4121-medallon-next-too-x2u-etosha-8931?page=27",
+    "score": 0
+   },
+   {
+    "nombre": "Filete rebozado x6u - Etosha",
+    "product_id": "7667",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4067-filete-rebozado-x6u-etosha-8877?page=26",
+    "score": 0
+   },
+   {
+    "nombre": "Filete saborizado x6u - Etosha",
+    "product_id": "7668",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4068-filete-saborizado-x6u-etosha-8878?page=26",
+    "score": 0
+   },
+   {
+    "nombre": "Chori Next Too x3u - Etosha",
+    "product_id": "7658",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4058-chori-next-too-x3u-etosha-8868?page=26",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pasta dental x100g - Sri Sri",
+    "product_id": "3610",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1610-pasta-dental-x100g-sri-sri-4820?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x200g - Sri Sri",
+    "product_id": "3611",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1611-pasta-dental-x200g-sri-sri-4821?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x50g - Sri Sri",
+    "product_id": "3612",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1612-pasta-dental-x50g-sri-sri-4822?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental EXTRA FRESH x100g - Sri Sri",
+    "product_id": "3609",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1636-pasta-dental-extra-fresh-x100g-sri-sri-4819?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Ultra blanqueadora x100g - Sri Sri",
+    "product_id": "3729",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1638-ultra-blanqueadora-x100g-sri-sri-4939?page=10",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS",
+  "cant": 4,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Caja x12 barritas RAW - FRUTOS ROJOS - LadduBar",
+    "product_id": "3348",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/504-caja-x12-barritas-raw-frutos-rojos-laddubar-4558?page=2&category=11",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x10 barritas - proteicas COCO - LadduBar",
+    "product_id": "3324",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/509-caja-x10-barritas-proteicas-coco-laddubar-4534?category=62",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar",
+    "product_id": "3325",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/510-caja-x10-barritas-proteicas-cranberries-laddubar-4535?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 barritas RAW - ALMENDRAS - LadduBar",
+    "product_id": "3342",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/507-caja-x12-barritas-raw-almendras-laddubar-4552?page=2",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 barritas RAW - ARANDANOS - LadduBar",
+    "product_id": "3343",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/500-caja-x12-barritas-raw-arandanos-laddubar-4553?page=2&category=11",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "FELICES LAS VACAS YOGUR WHOLE LIFE COCURT -300G-",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Yogur firme DURAZNO x170g - Felices",
+    "product_id": "4347",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/244-yogur-firme-durazno-x170g-felices-5557?page=23",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur firme FRUTILLA x170g - Felices",
+    "product_id": "4348",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/245-yogur-firme-frutilla-x170g-felices-5558?page=23",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur firme NATURAL x170g - Felices",
+    "product_id": "4351",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/243-yogur-firme-natural-x170g-felices-5561?page=24",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur firme VAINILLA x170g - Felices",
+    "product_id": "4352",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/246-yogur-firme-vainilla-x170g-felices-5562?page=24",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur c/colchon de frutos del bosque x125g - Felices",
+    "product_id": "4344",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/241-yogur-c-colchon-de-frutos-del-bosque-x125g-felices-5554?page=24",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA NEGRO 100G",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pasta dental x100g - Sri Sri",
+    "product_id": "3610",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1610-pasta-dental-x100g-sri-sri-4820?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x200g - Sri Sri",
+    "product_id": "3611",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1611-pasta-dental-x200g-sri-sri-4821?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x50g - Sri Sri",
+    "product_id": "3612",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1612-pasta-dental-x50g-sri-sri-4822?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental EXTRA FRESH x100g - Sri Sri",
+    "product_id": "3609",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1636-pasta-dental-extra-fresh-x100g-sri-sri-4819?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Conitos 7 Poderes - Sri Sri",
+    "product_id": "3389",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1604-conitos-7-poderes-sri-sri-4599?page=5",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "GRANGER PREMEZCLA KETO PANCAKES CHOCOLATE X200G",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICO COCO",
+  "cant": 4,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Caja x10 barritas - proteicas COCO - LadduBar",
+    "product_id": "3324",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/509-caja-x10-barritas-proteicas-coco-laddubar-4534?category=62",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 barritas RAW - COCO - LadduBar",
+    "product_id": "3347",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/503-caja-x12-barritas-raw-coco-laddubar-4557?page=2&category=11",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 barritas RAW - CHOCO COCO - LadduBar",
+    "product_id": "3346",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/502-caja-x12-barritas-raw-choco-coco-laddubar-4556?page=2&category=11",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar",
+    "product_id": "3325",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/510-caja-x10-barritas-proteicas-cranberries-laddubar-4535?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 barritas RAW - ALMENDRAS - LadduBar",
+    "product_id": "3342",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/507-caja-x12-barritas-raw-almendras-laddubar-4552?page=2",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 50G",
+  "cant": 3,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pasta dental x100g - Sri Sri",
+    "product_id": "3610",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1610-pasta-dental-x100g-sri-sri-4820?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x200g - Sri Sri",
+    "product_id": "3611",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1611-pasta-dental-x200g-sri-sri-4821?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x50g - Sri Sri",
+    "product_id": "3612",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1612-pasta-dental-x50g-sri-sri-4822?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental EXTRA FRESH x100g - Sri Sri",
+    "product_id": "3609",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1636-pasta-dental-extra-fresh-x100g-sri-sri-4819?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Conitos 7 Poderes - Sri Sri",
+    "product_id": "3389",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1604-conitos-7-poderes-sri-sri-4599?page=5",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pasta dental x100g - Sri Sri",
+    "product_id": "3610",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1610-pasta-dental-x100g-sri-sri-4820?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x200g - Sri Sri",
+    "product_id": "3611",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1611-pasta-dental-x200g-sri-sri-4821?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental x50g - Sri Sri",
+    "product_id": "3612",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1612-pasta-dental-x50g-sri-sri-4822?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta dental EXTRA FRESH x100g - Sri Sri",
+    "product_id": "3609",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1636-pasta-dental-extra-fresh-x100g-sri-sri-4819?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Conitos 7 Poderes - Sri Sri",
+    "product_id": "3389",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1604-conitos-7-poderes-sri-sri-4599?page=5",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "INTEGRA BARRA CHOCOLATE COCO Y DDL",
+  "cant": 12,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Caja x12 barritas - CHOCOLATE, COCO y DDL - Integra",
+    "product_id": "7634",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4034-caja-x12-barritas-chocolate-coco-y-ddl-integra-8844?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 barritas - CHOCOLATE, BANANA y DDL - Integra",
+    "product_id": "7633",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4033-caja-x12-barritas-chocolate-banana-y-ddl-integra-8843?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "Granola de CHOCOLATE x1kg - Integra",
+    "product_id": "4000",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/820-granola-de-chocolate-x1kg-integra-5210?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Granola de CHOCOLATE x350g - Integra",
+    "product_id": "4001",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/815-granola-de-chocolate-x350g-integra-5211?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Galletitas de CACAO y CHOCOLATE x200g - Integra",
+    "product_id": "3955",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/821-galletitas-de-cacao-y-chocolate-x200g-integra-5165?page=16",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "INTEGRA BARRA CHOCOLATE CON AVELLANAS",
+  "cant": 12,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Caja x12 barritas - CHOCOLATE y AVELLANAS - Integra",
+    "product_id": "7635",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4035-caja-x12-barritas-chocolate-y-avellanas-integra-8845?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "Granola de CHOCOLATE x1kg - Integra",
+    "product_id": "4000",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/820-granola-de-chocolate-x1kg-integra-5210?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Granola de CHOCOLATE x350g - Integra",
+    "product_id": "4001",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/815-granola-de-chocolate-x350g-integra-5211?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Galletitas de CACAO y CHOCOLATE x200g - Integra",
+    "product_id": "3955",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/821-galletitas-de-cacao-y-chocolate-x200g-integra-5165?page=16",
+    "score": 0
+   },
+   {
+    "nombre": "Galletitas de CACAO y CHOCOLATE x72g - Integra",
+    "product_id": "3956",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/824-galletitas-de-cacao-y-chocolate-x72g-integra-5166?page=17",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "INTEGRA BARRA DOBLE CHOCOLATE",
+  "cant": 12,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Caja x12 barritas - DOBLE CHOCOLATE - Integra",
+    "product_id": "7639",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4039-caja-x12-barritas-doble-chocolate-integra-8849?page=26",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
+    "product_id": "7638",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4038-caja-x12-barritas-doble-chocolate-afa-integra-8848?page=26",
+    "score": 0
+   },
+   {
+    "nombre": "Granola de CHOCOLATE x1kg - Integra",
+    "product_id": "4000",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/820-granola-de-chocolate-x1kg-integra-5210?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Granola de CHOCOLATE x350g - Integra",
+    "product_id": "4001",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/815-granola-de-chocolate-x350g-integra-5211?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Galletitas de CACAO y CHOCOLATE x200g - Integra",
+    "product_id": "3955",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/821-galletitas-de-cacao-y-chocolate-x200g-integra-5165?page=16",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "VENTO PEPAS DE CACAO CON FRUTOS ROJOS",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Torta KETO c/FRUTOS ROJOS - Vento",
+    "product_id": "4304",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1678-torta-keto-c-frutos-rojos-vento-5514?page=23",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x2u - Dona KETO c/FRUTOS ROJOS - Vento",
+    "product_id": "3876",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1704-caja-x2u-dona-keto-c-frutos-rojos-vento-5086?page=15",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x3u - Muffin KETO CHOCOLATE y FRUTOS ROJOS - Vento",
+    "product_id": "3878",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1655-caja-x3u-muffin-keto-chocolate-y-frutos-rojos-vento-5088?page=15",
+    "score": 0
+   },
+   {
+    "nombre": "Granola CROCANTE - Vento",
+    "product_id": "3999",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1689-granola-crocante-vento-5209?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Pascualina KETO - Vento",
+    "product_id": "4183",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1668-pascualina-keto-vento-5393?page=13",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "FELICES LAS VACAS YOGURT COCO 300GR",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Caja x12 - Bits de COCO y DATILES - Felices",
+    "product_id": "3861",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/257-caja-x12-bits-de-coco-y-datiles-felices-5071?page=12",
+    "score": 0
+   },
+   {
+    "nombre": "Chickenvil x2u - Felices",
+    "product_id": "3903",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/191-chickenvil-x2u-felices-5113?page=15",
+    "score": 0
+   },
+   {
+    "nombre": "Cookies de CHOCOLATE - Felices",
+    "product_id": "9249",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/cookies-de-chocolate-felices-10459?page=30",
+    "score": 0
+   },
+   {
+    "nombre": "Muzzoliva x500g - Felices",
+    "product_id": "4153",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/255-muzzoliva-x500g-felices-5363?page=20",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta de PISTACHO - Felices",
+    "product_id": "4196",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/262-pasta-de-pistacho-felices-5406?page=21",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "HOLSOM BARRA PROTEICA DE CHOCOLATE",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Paleta de CHOCOLATE - Holsom",
+    "product_id": "4158",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/3621-paleta-de-chocolate-holsom-5368?page=13",
+    "score": 0
+   },
+   {
+    "nombre": "Helado proteico x250g - CHOCOLATE - Holsom",
+    "product_id": "4027",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/3609-helado-proteico-x250g-chocolate-holsom-5237?page=18",
+    "score": 0
+   },
+   {
+    "nombre": "Helado s/azucar x150g - CHOCOLATE - Holsom",
+    "product_id": "4035",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/3617-helado-s-azucar-x150g-chocolate-holsom-5245?page=18",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 barritas proteicas - CHOCOLATE - Holsom",
+    "product_id": "3859",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/3601-caja-x12-barritas-proteicas-chocolate-holsom-5069?page=14",
+    "score": 0
+   },
+   {
+    "nombre": "Helado proteico x250g - CHOCOLATE AMARGO - Holsom",
+    "product_id": "4025",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/3607-helado-proteico-x250g-chocolate-amargo-holsom-5235?page=18",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "GRANGER PREMEZCLA PANCAKES PROTEICOS CHOCOLATE X400G",
+  "cant": 3,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "GRANGER PREMEZCLA PANCAKES PROTEICOS VAINILLA X400G",
+  "cant": 3,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "INTEGRA GALLETITAS MANI Y ALMENDRA 72G",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Galletitas de MANI y ALMENDRAS x200g - Integra",
+    "product_id": "3962",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/823-galletitas-de-mani-y-almendras-x200g-integra-5172?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Galletitas de MANI y ALMENDRAS x72g - Integra",
+    "product_id": "3963",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/826-galletitas-de-mani-y-almendras-x72g-integra-5173?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Galletitas de CACAO y CHOCOLATE x200g - Integra",
+    "product_id": "3955",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/821-galletitas-de-cacao-y-chocolate-x200g-integra-5165?page=16",
+    "score": 0
+   },
+   {
+    "nombre": "Galletitas de CACAO y CHOCOLATE x72g - Integra",
+    "product_id": "3956",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/824-galletitas-de-cacao-y-chocolate-x72g-integra-5166?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Galletitas de CHIA y ARANDANOS x200g - Integra",
+    "product_id": "3957",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/822-galletitas-de-chia-y-arandanos-x200g-integra-5167?page=17",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "ORALI TAPAS DE EMPANADAS SIN TACC",
+  "cant": 2,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Tapa de empanadas SIN TACC - Orali",
+    "product_id": "3711",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/773-tapa-de-empanadas-sin-tacc-orali-4921?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "Pascualina SIN TACC - Orali",
+    "product_id": "3604",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/772-pascualina-sin-tacc-orali-4814?page=23",
+    "score": 0
+   },
+   {
+    "nombre": "Tapa de empanadas LINEA VERDE - Orali",
+    "product_id": "3710",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/769-tapa-de-empanadas-linea-verde-orali-4920?page=3",
+    "score": 0
+   },
+   {
+    "nombre": "ÑOQUIS de ESPINACA SIN TACC x500g - Orali",
+    "product_id": "3551",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/776-noquis-de-espinaca-sin-tacc-x500g-orali-4761?page=11",
+    "score": 0
+   },
+   {
+    "nombre": "ÑOQUIS de papa SIN TACC x500g - Orali",
+    "product_id": "3552",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/777-noquis-de-papa-sin-tacc-x500g-orali-4762?page=11",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "MUNDO VEGETAL PREMEZCLA PARA PIZZA PROTEICA X450G",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Premezcla para PIZZA de QUINOA x450g - Mundo Vegetal",
+    "product_id": "3651",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/457-premezcla-para-pizza-de-quinoa-x450g-mundo-vegetal-4861?page=2&category=11",
+    "score": 0
+   },
+   {
+    "nombre": "Falafel x300g - Mundo Vegetal",
+    "product_id": "3418",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/442-falafel-x300g-mundo-vegetal-4628?page=6",
+    "score": 0
+   },
+   {
+    "nombre": "Milanesas de CALABAZA x4u - Mundo Vegetal",
+    "product_id": "3540",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/447-milanesas-de-calabaza-x4u-mundo-vegetal-4750?page=7",
+    "score": 0
+   },
+   {
+    "nombre": "Milanesas de ESPINACA x4u - Mundo Vegetal",
+    "product_id": "3543",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/448-milanesas-de-espinaca-x4u-mundo-vegetal-4753?page=7",
+    "score": 0
+   },
+   {
+    "nombre": "PREPIZZA de zanahoria x2u - Mundo Vegetal",
+    "product_id": "3657",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/452-prepizza-de-zanahoria-x2u-mundo-vegetal-4867?page=9",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "SRI PSRIASTA DENTAL EXTRA FRESH PIMIENTA ROJO 50G",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "FELICES LAS VACAS DULCE DE LECHE DE ALMENDRA X250G",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Dulce de leche de almendras x250g - Felices",
+    "product_id": "3922",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/195-dulce-de-leche-de-almendras-x250g-felices-5132?page=16",
+    "score": 0
+   },
+   {
+    "nombre": "Dulce de leche REPOSTERO x350g - Felices",
+    "product_id": "3923",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/194-dulce-de-leche-repostero-x350g-felices-5133?page=12",
+    "score": 0
+   },
+   {
+    "nombre": "Postre DULCE de LECHE x125g - Felices",
+    "product_id": "4219",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/224-postre-dulce-de-leche-x125g-felices-5429?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Mozzarella de almendras x250g - Felices",
+    "product_id": "4151",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/219-mozzarella-de-almendras-x250g-felices-5361?page=20",
+    "score": 0
+   },
+   {
+    "nombre": "PROVOLETA de almendras x250g - Felices",
+    "product_id": "4232",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/225-provoleta-de-almendras-x250g-felices-5442?page=21",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES",
+  "cant": 12,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Pasta de PISTACHO - Felices",
+    "product_id": "4196",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/262-pasta-de-pistacho-felices-5406?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Pasta de PISTACHO ENDULZADA - Felices",
+    "product_id": "4195",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/264-pasta-de-pistacho-endulzada-felices-5405?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 - Bits de PISTACHO - Felices",
+    "product_id": "3863",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/265-caja-x12-bits-de-pistacho-felices-5073?page=12",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 alfajores - PISTACHO - Felices",
+    "product_id": "3838",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/261-caja-x12-alfajores-pistacho-felices-5048?page=13",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 - Bits de COCO y DATILES - Felices",
+    "product_id": "3861",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/257-caja-x12-bits-de-coco-y-datiles-felices-5071?page=12",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "FELICES LAS VACAS PROVOLETA PROVOLONE DE ALMENDRAS X250G",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "PROVOLETA de almendras x250g - Felices",
+    "product_id": "4232",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/225-provoleta-de-almendras-x250g-felices-5442?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Mozzarella de almendras x250g - Felices",
+    "product_id": "4151",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/219-mozzarella-de-almendras-x250g-felices-5361?page=20",
+    "score": 0
+   },
+   {
+    "nombre": "Dulce de leche de almendras x250g - Felices",
+    "product_id": "3922",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/195-dulce-de-leche-de-almendras-x250g-felices-5132?page=16",
+    "score": 0
+   },
+   {
+    "nombre": "GASTRONOMICO - PROVOLETA de almendras x3kg - Felices",
+    "product_id": "3977",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/201-gastronomico-provoleta-de-almendras-x3kg-felices-5187?page=16",
+    "score": 0
+   },
+   {
+    "nombre": "Queso cremoso de almendras x250g - Felices",
+    "product_id": "4238",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/229-queso-cremoso-de-almendras-x250g-felices-5448?page=14",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "NATURALRROZ PIZZA DE ARROZ SABOR MUZZARELLA",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Bastoncitos de MUZZARELLA x3u - Naturalrroz",
+    "product_id": "3306",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1450-bastoncitos-de-muzzarella-x3u-naturalrroz-4516?page=11",
+    "score": 0
+   },
+   {
+    "nombre": "Pizza c/QUESO x300g - Naturalrroz",
+    "product_id": "3631",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1469-pizza-c-queso-x300g-naturalrroz-4841?page=2",
+    "score": 0
+   },
+   {
+    "nombre": "Pizza CAPRESSE x300g - Naturalrroz",
+    "product_id": "3629",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1467-pizza-capresse-x300g-naturalrroz-4839?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Pizza de RUCULA x300g - Naturalrroz",
+    "product_id": "3633",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1471-pizza-de-rucula-x300g-naturalrroz-4843?page=2",
+    "score": 0
+   },
+   {
+    "nombre": "Pizza c/QUESO VEGAN x300g - Naturalrroz",
+    "product_id": "3630",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1468-pizza-c-queso-vegan-x300g-naturalrroz-4840?page=2",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "FOLIVORA MILANESA DE QUINOA,LENTEJA Y VEGETALES ASADOS X2U",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "FOLIVORA MILANESA ESPINACA Y QUESO X2U",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "FOLIVORA MILANESA DE KALE,YAMANI,HONGOS X2U",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "FOLIVORA MILANESA DE CALABAZA,TOFU,FRUTOS SECOS X2U",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "FOLIVORA NUGGETS DE BROCOLI Y VERDEO X300GR",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "FOLIVORA NUGGETS DE GARBANZO Y SEMILLAS X300GR",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "RUFFO CAFE COLOMBIA MOLIDO 250G",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "NOTCO NOT MILA MEAT X2",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "GASTRONOMICO - NotChicken NUGGETS x2,5kg - NotCo",
+    "product_id": "3447",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1202-gastronomico-notchicken-nuggets-x2-5kg-notco-4657?page=13",
+    "score": 0
+   },
+   {
+    "nombre": "NotChori x4u - NotCo",
+    "product_id": "3566",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1245-notchori-x4u-notco-4776?page=8",
+    "score": 0
+   },
+   {
+    "nombre": "NotHotDog x250g - NotCo",
+    "product_id": "3567",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1225-nothotdog-x250g-notco-4777?page=30",
+    "score": 0
+   },
+   {
+    "nombre": "NotBurger CLASICA 4x80g - NotCo",
+    "product_id": "3553",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1207-notburger-clasica-4x80g-notco-4763?page=30",
+    "score": 0
+   },
+   {
+    "nombre": "NotBurger PARRILLERA 2x110g - NotCo",
+    "product_id": "3555",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1204-notburger-parrillera-2x110g-notco-4765?page=30",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Falafel x300g - Mundo Vegetal",
+    "product_id": "3418",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/442-falafel-x300g-mundo-vegetal-4628?page=6",
+    "score": 0
+   },
+   {
+    "nombre": "Milanesas de CALABAZA x4u - Mundo Vegetal",
+    "product_id": "3540",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/447-milanesas-de-calabaza-x4u-mundo-vegetal-4750?page=7",
+    "score": 0
+   },
+   {
+    "nombre": "Milanesas de ESPINACA x4u - Mundo Vegetal",
+    "product_id": "3543",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/448-milanesas-de-espinaca-x4u-mundo-vegetal-4753?page=7",
+    "score": 0
+   },
+   {
+    "nombre": "PREPIZZA de zanahoria x2u - Mundo Vegetal",
+    "product_id": "3657",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/452-prepizza-de-zanahoria-x2u-mundo-vegetal-4867?page=9",
+    "score": 0
+   },
+   {
+    "nombre": "Rebozador PROTEICO x350g - Mundo Vegetal",
+    "product_id": "3663",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/458-rebozador-proteico-x350g-mundo-vegetal-4873?page=2&category=11",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "RUFFO CAFE BRASIL MOLIDO 100G",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "VENTO REBOZADOR PROTEICO 500G",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Granola CROCANTE - Vento",
+    "product_id": "3999",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1689-granola-crocante-vento-5209?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Pascualina KETO - Vento",
+    "product_id": "4183",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1668-pascualina-keto-vento-5393?page=13",
+    "score": 0
+   },
+   {
+    "nombre": "Pizza KETO - Vento",
+    "product_id": "4205",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1672-pizza-keto-vento-5415?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "TIRAMISU x200g - Vento",
+    "product_id": "7776",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4178-tiramisu-x200g-vento-8986?page=29",
+    "score": 0
+   },
+   {
+    "nombre": "Ñoquis KETO - Vento",
+    "product_id": "4155",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/1683-noquis-keto-vento-5365?page=2",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO PISTACHO",
+  "cant": 12,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO MANI",
+  "cant": 12,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO CHOCOLATE",
+  "cant": 12,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "SOYANA NUGGETS DE TOFU X300GR S/TACC",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "NUGGETS de TOFU x300g - Soyana",
+    "product_id": "3582",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/133-nuggets-de-tofu-x300g-soyana-4792?page=8",
+    "score": 0
+   },
+   {
+    "nombre": "Tofu organico x350g - Soyana",
+    "product_id": "3718",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/134-tofu-organico-x350g-soyana-4928?page=10",
+    "score": 0
+   },
+   {
+    "nombre": "Tofu sazonado x150g - Soyana",
+    "product_id": "3720",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/135-tofu-sazonado-x150g-soyana-4930?page=10",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "SAN LUCAS GRANOLA FRUTOS SECOS S/AZUCAR X250GR",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "2GOOD BARRA PROTEICA COCO Y D.DE LECHE",
+  "cant": 12,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "2GOOD BARRA PROTEICA YOGUR DE FRUTILLA",
+  "cant": 12,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "2GOOD BARRA PROTEICA SALTED CARAMEL",
+  "cant": 12,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "2GOOD BARRA PROTEICA CHOCOLATE",
+  "cant": 12,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "FIDEOS x300g - Ceral",
+    "product_id": "3936",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/2230-fideos-x300g-ceral-5146?page=16",
+    "score": 0
+   },
+   {
+    "nombre": "FIDEOS de ESPINACA x300g - Ceral",
+    "product_id": "3929",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/2228-fideos-de-espinaca-x300g-ceral-5139?page=16",
+    "score": 0
+   },
+   {
+    "nombre": "FIDEOS de MORRON x300g - Ceral",
+    "product_id": "3930",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/2229-fideos-de-morron-x300g-ceral-5140?page=16",
+    "score": 0
+   },
+   {
+    "nombre": "FIDEOS INTEGRALES x300g - Ceral",
+    "product_id": "3933",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/2205-fideos-integrales-x300g-ceral-5143?page=16",
+    "score": 0
+   },
+   {
+    "nombre": "FIDEOS integrales de ESPINACA x300g - Ceral",
+    "product_id": "3931",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/2206-fideos-integrales-de-espinaca-x300g-ceral-5141?page=16",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "CONOSUD RELLENO DE ESPINACA 1KG",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Relleno de ESPINACA CONGELADO x1kg - Conosud",
+    "product_id": "7752",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4153-relleno-de-espinaca-congelado-x1kg-conosud-8962?page=28",
+    "score": 0
+   },
+   {
+    "nombre": "Espinaca CONGELADA x1kg - Conosud",
+    "product_id": "7666",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4066-espinaca-congelada-x1kg-conosud-8876?page=26",
+    "score": 0
+   },
+   {
+    "nombre": "Relleno de ZUCCHINI CONGELADO x1kg - Conosud",
+    "product_id": "7753",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4154-relleno-de-zucchini-congelado-x1kg-conosud-8963?page=28",
+    "score": 0
+   },
+   {
+    "nombre": "Acelga CONGELADA x1kg - Conosud",
+    "product_id": "7610",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4010-acelga-congelada-x1kg-conosud-8820?page=29",
+    "score": 0
+   },
+   {
+    "nombre": "Arandanos CONGELADOS x1kg - Conosud",
+    "product_id": "7614",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4014-arandanos-congelados-x1kg-conosud-8824?page=25",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "DAHI YOGUR PROTEICO FRUTOS ROJOS",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Yogur batido descremado c/pulpa FRUTOS del BOSQUE- Dahi",
+    "product_id": "4342",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/960-yogur-batido-descremado-c-pulpa-frutos-del-bosque-dahi-5552?page=24",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur GRIEGO - Dahi",
+    "product_id": "4353",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/973-yogur-griego-dahi-5563?page=24",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur PROBIO - Dahi",
+    "product_id": "4359",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/956-yogur-probio-dahi-5569?page=23",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur firme descremado VAINILLA - Dahi",
+    "product_id": "4346",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/972-yogur-firme-descremado-vainilla-dahi-5556?page=24",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur firme NATURAL descremado - Dahi",
+    "product_id": "4349",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/968-yogur-firme-natural-descremado-dahi-5559?page=23",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "DAHI YOGUR PROTEICO NEUTRO",
+  "cant": 2,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "Yogur GRIEGO - Dahi",
+    "product_id": "4353",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/973-yogur-griego-dahi-5563?page=24",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur PROBIO - Dahi",
+    "product_id": "4359",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/956-yogur-probio-dahi-5569?page=23",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur firme descremado VAINILLA - Dahi",
+    "product_id": "4346",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/972-yogur-firme-descremado-vainilla-dahi-5556?page=24",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur firme NATURAL descremado - Dahi",
+    "product_id": "4349",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/968-yogur-firme-natural-descremado-dahi-5559?page=23",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur firme NATURAL s/azucar - Dahi",
+    "product_id": "4350",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/969-yogur-firme-natural-s-azucar-dahi-5560?page=23",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "DAHI YOGUR PROTEICO VAINILLA",
+  "cant": 1,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Yogur firme descremado VAINILLA - Dahi",
+    "product_id": "4346",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/972-yogur-firme-descremado-vainilla-dahi-5556?page=24",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur GRIEGO - Dahi",
+    "product_id": "4353",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/973-yogur-griego-dahi-5563?page=24",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur PROBIO - Dahi",
+    "product_id": "4359",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/956-yogur-probio-dahi-5569?page=23",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur firme NATURAL descremado - Dahi",
+    "product_id": "4349",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/968-yogur-firme-natural-descremado-dahi-5559?page=23",
+    "score": 0
+   },
+   {
+    "nombre": "Yogur firme NATURAL s/azucar - Dahi",
+    "product_id": "4350",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/969-yogur-firme-natural-s-azucar-dahi-5560?page=23",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "VIVET CREMA DE CAJU SABOR NATURAL",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "BEBIDA de AVENA s/AZUCAR x1l - Vivet",
+    "product_id": "7617",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4017-bebida-de-avena-s-azucar-x1l-vivet-8827?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "BEBIDA de CASTAÑAS s/AZUCAR x1l - Vivet",
+    "product_id": "3312",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/12-bebida-de-castanas-s-azucar-x1l-vivet-4522?page=11",
+    "score": 0
+   },
+   {
+    "nombre": "BEBIDA de MANI s/AZUCAR x1l - Vivet",
+    "product_id": "3313",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/14-bebida-de-mani-s-azucar-x1l-vivet-4523?page=11",
+    "score": 0
+   },
+   {
+    "nombre": "BEBIDA de mani CACAO POWER x1l - Vivet",
+    "product_id": "7780",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4282-bebida-de-mani-cacao-power-x1l-vivet-8990?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "BEBIDA de mani VAINILLA CARAMEL x1l - Vivet",
+    "product_id": "3314",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/13-bebida-de-mani-vainilla-caramel-x1l-vivet-4524?page=4",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "VIVET CREMA DE CAJU SABOR ACEITUNAS",
+  "cant": 1,
+  "estado_previo": "sin_match",
+  "candidatos": [
+   {
+    "nombre": "BEBIDA de AVENA s/AZUCAR x1l - Vivet",
+    "product_id": "7617",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4017-bebida-de-avena-s-azucar-x1l-vivet-8827?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "BEBIDA de CASTAÑAS s/AZUCAR x1l - Vivet",
+    "product_id": "3312",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/12-bebida-de-castanas-s-azucar-x1l-vivet-4522?page=11",
+    "score": 0
+   },
+   {
+    "nombre": "BEBIDA de MANI s/AZUCAR x1l - Vivet",
+    "product_id": "3313",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/14-bebida-de-mani-s-azucar-x1l-vivet-4523?page=11",
+    "score": 0
+   },
+   {
+    "nombre": "BEBIDA de mani CACAO POWER x1l - Vivet",
+    "product_id": "7780",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4282-bebida-de-mani-cacao-power-x1l-vivet-8990?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "BEBIDA de mani VAINILLA CARAMEL x1l - Vivet",
+    "product_id": "3314",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/13-bebida-de-mani-vainilla-caramel-x1l-vivet-4524?page=4",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "INTEGRA GRANOLA PROTEICA PASTA DE MANI 700G",
+  "cant": 2,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Granola PROTEICA PASTA DE MANI x250g - Integra",
+    "product_id": "4011",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/828-granola-proteica-pasta-de-mani-x250g-integra-5221?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Granola PROTEICA de BANANA y CHOCOLATE x250g - Integra",
+    "product_id": "4010",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/827-granola-proteica-de-banana-y-chocolate-x250g-integra-5220?page=17",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x12 barritas - CHOCOLATE y PASTA de MANI - Integra",
+    "product_id": "7636",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/4036-caja-x12-barritas-chocolate-y-pasta-de-mani-integra-8846?page=25",
+    "score": 0
+   },
+   {
+    "nombre": "Caja x10 barritas PROTEICAS - ARANDANOS y pasta de MANI - Integra",
+    "product_id": "9236",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/817-caja-x10-barritas-proteicas-arandanos-y-pasta-de-mani-integra-10446?page=30",
+    "score": 0
+   },
+   {
+    "nombre": "Granola CLASICA x1kg - Integra",
+    "product_id": "3992",
+    "sku": "",
+    "url": "https://conscienciav.adhoc.ar/shop/819-granola-clasica-x1kg-integra-5202?page=17",
+    "score": 0
+   }
+  ],
+  "motivo": "ningun candidato tiene todas las palabras del pedido"
+ },
+ {
+  "bv": "VANCOUVER BARRA PROTEICA CHOCOLATE Y ALMENDRAS",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "VANCOUVER BARRA PROTEICA CHOCOLATE Y AVELLANAS",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "VANCOUVER BARRA PROTEICA CHOCO BLANCO Y NUECES",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ }
+]

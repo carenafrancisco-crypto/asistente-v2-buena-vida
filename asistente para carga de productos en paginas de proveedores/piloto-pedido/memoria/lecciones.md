@@ -183,3 +183,56 @@ prueba nada cuando la falla es intermitente.
 Herramienta: `resolver-id-odoo.js`. Ademas compara el nombre de la ficha con el guardado en la
 equivalencia, asi que de paso detecta equivalencias podridas.
 
+
+---
+
+## L-009 - La cantidad del pedido puede venir en kilos, no en paquetes
+
+**Origen:** 2026-09-14, corrida real. Error de plata, el mas grave hasta ahora.
+
+El Excel pedia `HARINA DE ALMENDRAS CON PIEL` con cantidad `{"valor": 150, "unidad": "kg"}`.
+Se cargaron **150 unidades** de la bolsa de 25 kg: 3.750 kg. Lo correcto eran 6 bolsas.
+Lo mismo con avena (30 kg pedidos, 30 bolsas de 30 kg cargadas = 900 kg).
+
+Cuando `cantidad.unidad` esta vacia, el numero ES la cantidad de paquetes. Cuando trae
+`kg` / `l`, es una cantidad FISICA y hay que dividirla por el tamaño del pack:
+
+```
+paquetes = ceil(cantidad_fisica / package_size_from_title(nombre_proveedor).value)
+```
+
+`resolved_requested_amount()` en `app_local/server.py` ya hace esto. El error fue armar
+el archivo de carga leyendo `cantidad.valor` directo y saltearse esa funcion.
+
+**Regla:** nunca usar `cantidad.valor` como cantidad de paquetes sin mirar `cantidad.unidad`.
+Antes de cargar, revisar el total fisico de cada linea: si da mas de 25 kg, mirarlo.
+
+---
+
+## L-010 - El carrito de Odoo no se puede leer con fetch
+
+**Origen:** 2026-09-14. La verificacion decia que estaba todo bien sin mirar nada.
+
+`fetch('/shop/cart')` devuelve la cascara de la pagina: Odoo dibuja las filas con
+JavaScript despues. El lector encontraba 15 productos de 47 y nadie se dio cuenta, porque
+el contador de unidades (`.my_cart_quantity`) SI viene en el HTML y parecia coherente.
+
+**Regla:** para leer un carrito hay que navegar de verdad (`Page.navigate`) y leer el DOM
+ya dibujado. Si un lector devuelve muchos menos items de los que cargaste, no asumas que
+el carrito perdio cosas: primero desconfia del lector.
+
+Lo mismo pasa en WooCommerce (era el pendiente P-006).
+
+---
+
+## L-011 - Subir una cantidad con set_qty puede dejarte en cero
+
+**Origen:** 2026-09-14, al corregir las cantidades de L-009.
+
+Se uso `set_qty` para subir Quinoa Blanca de 5 a 6. No habia stock para 6, y Odoo no dejo
+la linea en 5: la puso en **0**. Se perdieron 6 lineas que ya estaban bien cargadas, y al
+intentar devolverlas a su valor anterior tampoco entraron, porque ya no habia stock.
+
+**Regla:** `set_qty` sirve para BAJAR una cantidad o para borrar (cero). Para SUBIR, mirar
+primero el stock, o subir con `add_qty` de a poco. Y nunca corregir una cantidad sin
+guardar antes cuanto habia, porque un fallo te deja peor que como estabas.

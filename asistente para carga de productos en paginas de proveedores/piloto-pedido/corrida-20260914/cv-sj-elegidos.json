@@ -1,0 +1,72 @@
+[
+ {
+  "product_id": "4357",
+  "sku": "",
+  "url": "https://conscienciav.adhoc.ar/shop/2352-yogur-natural-x200g-diletto-5567?category=49",
+  "cant": 2,
+  "nombre": "Yogur natural x200g - Diletto",
+  "bv": "DILETTO YOGUR NATURAL X200G",
+  "tamano_elegido": 0.2,
+  "opciones": 1
+ },
+ {
+  "product_id": "7668",
+  "sku": "",
+  "url": "https://conscienciav.adhoc.ar/shop/4068-filete-saborizado-x6u-etosha-8878?page=26",
+  "cant": 1,
+  "nombre": "Filete saborizado x6u - Etosha",
+  "bv": "ETOSHA FILETE SABORIZADO X6U",
+  "tamano_elegido": 6.0,
+  "opciones": 1
+ },
+ {
+  "product_id": "3533",
+  "sku": "",
+  "url": "https://conscienciav.adhoc.ar/shop/446-medallones-de-zanahoria-cebolla-quinoa-x4u-mundo-vegetal-4743?page=8",
+  "cant": 1,
+  "nombre": "Medallones de ZANAHORIA, cebolla, quinoa x4u - Mundo Vegetal",
+  "bv": "MUNDO VEGETAL MEDALLONES ZANAHORIA, CEBOLLA Y QUINOA X4",
+  "tamano_elegido": 4.0,
+  "opciones": 1
+ },
+ {
+  "product_id": "3543",
+  "sku": "",
+  "url": "https://conscienciav.adhoc.ar/shop/448-milanesas-de-espinaca-x4u-mundo-vegetal-4753?page=7",
+  "cant": 1,
+  "nombre": "Milanesas de ESPINACA x4u - Mundo Vegetal",
+  "bv": "MUNDO VEGETAL MILANESAS DE ESPINACA X4",
+  "tamano_elegido": 4.0,
+  "opciones": 1
+ },
+ {
+  "product_id": "3663",
+  "sku": "",
+  "url": "https://conscienciav.adhoc.ar/shop/458-rebozador-proteico-x350g-mundo-vegetal-4873?page=2&category=11",
+  "cant": 1,
+  "nombre": "Rebozador PROTEICO x350g - Mundo Vegetal",
+  "bv": "MUNDO VEGETAL REBOZADOR PROTEICO X350G",
+  "tamano_elegido": 0.35,
+  "opciones": 1
+ },
+ {
+  "product_id": "3551",
+  "sku": "",
+  "url": "https://conscienciav.adhoc.ar/shop/776-noquis-de-espinaca-sin-tacc-x500g-orali-4761?page=11",
+  "cant": 2,
+  "nombre": "ÑOQUIS de ESPINACA SIN TACC x500g - Orali",
+  "bv": "ORALI ÑOQUIS DE ESPINACA SIN TACC X500G",
+  "tamano_elegido": 0.5,
+  "opciones": 1
+ },
+ {
+  "product_id": "4011",
+  "sku": "",
+  "url": "https://conscienciav.adhoc.ar/shop/828-granola-proteica-pasta-de-mani-x250g-integra-5221?page=17",
+  "cant": 2,
+  "nombre": "Granola PROTEICA PASTA DE MANI x250g - Integra",
+  "bv": "INTEGRA GRANOLA PROTEICA PASTA DE MANI",
+  "tamano_elegido": 0.25,
+  "opciones": 1
+ }
+]

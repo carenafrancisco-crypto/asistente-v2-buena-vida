@@ -1,0 +1,82 @@
+[
+ {
+  "product_id": "2243",
+  "sku": "BSMFMMTBS001",
+  "url": "https://distribuidorapepino.com.ar/shop/bsmfmmtbs001-maiz-frito-mostaza-y-miel-x-1kg-2243?page=42",
+  "cant": 1,
+  "nombre": "Maiz frito mostaza y miel x 1kg",
+  "bv": "MAIZ FRITO MOSTAZA Y MIEL",
+  "tamano_elegido": 1.0,
+  "opciones": 3
+ },
+ {
+  "product_id": "2315",
+  "sku": "CLMAPBS001",
+  "url": "https://distribuidorapepino.com.ar/shop/clmapbs001-maiz-pisingallo-x-1kg-2315?page=43",
+  "cant": 1,
+  "nombre": "Maiz pisingallo x 1kg",
+  "bv": "MAIZ PISINGALLO",
+  "tamano_elegido": 1.0,
+  "opciones": 3
+ },
+ {
+  "product_id": "1469",
+  "sku": "FDPAPBS001",
+  "url": "https://distribuidorapepino.com.ar/shop/fdpapbs001-cubos-de-papaya-multicolor-ideal-para-mixs-x-1kg-1469?page=25",
+  "cant": 1,
+  "nombre": "Cubos de Papaya Multicolor (ideal para mixs) x 1kg",
+  "bv": "PAPAYA MULTICOLOR",
+  "tamano_elegido": 1.0,
+  "opciones": 2
+ },
+ {
+  "product_id": "1806",
+  "sku": "SEQUIBS001",
+  "url": "https://distribuidorapepino.com.ar/shop/sequibs001-quinoa-blanca-peru-1ra-x-1kg-1806?page=64",
+  "cant": 5,
+  "nombre": "Quinoa Blanca Peru 1ra x 1kg",
+  "bv": "QUINOA BLANCA",
+  "tamano_elegido": 1.0,
+  "opciones": 3
+ },
+ {
+  "product_id": "3335",
+  "sku": "BSMFBARBS001",
+  "url": "https://distribuidorapepino.com.ar/shop/bsmfbarbs001-maiz-frito-barbacoa-x-1kg-3335?page=42",
+  "cant": 1,
+  "nombre": "Maiz frito barbacoa x 1kg",
+  "bv": "MAIZ FRITO BARBACOA",
+  "tamano_elegido": 1.0,
+  "opciones": 3
+ },
+ {
+  "product_id": "4322",
+  "sku": "AYBPACNBT35001",
+  "url": "https://distribuidorapepino.com.ar/shop/aybpacnbt35001-aceite-de-coco-neutro-x-350ml-x-1u-beepure-4322?page=2&category=10&order=name+asc",
+  "cant": 3,
+  "nombre": "Aceite de Coco Neutro x 350ml x 1u - Beepure",
+  "bv": "BEEPURE ACEITE DE COCO NEUTRO 350ML",
+  "tamano_elegido": 0.35,
+  "opciones": 3
+ },
+ {
+  "product_id": "4351",
+  "sku": "DPBPMQFR40001",
+  "url": "https://distribuidorapepino.com.ar/shop/dpbpmqfr40001-mantequilla-de-mani-x-400grs-x-1u-beepure-4351?page=44",
+  "cant": 3,
+  "nombre": "Mantequilla de mani x 400grs x 1u - Beepure",
+  "bv": "BEEPURE MANTEQUILLA DE MANI",
+  "tamano_elegido": 0.4,
+  "opciones": 3
+ },
+ {
+  "product_id": "2882",
+  "sku": "FSCASPABS001",
+  "url": "https://distribuidorapepino.com.ar/shop/fscaspabs001-castanas-de-para-partidas-bolivia-x-1kg-2882?page=19",
+  "cant": 1,
+  "nombre": "Castañas de Pará partidas Bolivia x 1kg",
+  "bv": "CASTAÑAS DE PARA PARTIDAS R",
+  "tamano_elegido": 1.0,
+  "opciones": 3
+ }
+]

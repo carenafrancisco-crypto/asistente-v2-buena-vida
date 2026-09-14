@@ -1,0 +1,82 @@
+[
+ {
+  "product_id": "2260",
+  "cant": 2,
+  "nombre": "Arvejas enteras x 1kg",
+  "template_id": "2271",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2232",
+  "cant": 1,
+  "nombre": "Maiz frito mostaza y miel x 1kg",
+  "template_id": "2243",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "2304",
+  "cant": 1,
+  "nombre": "Maiz pisingallo x 1kg",
+  "template_id": "2315",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "1469",
+  "cant": 1,
+  "nombre": "Cubos de Papaya Multicolor (ideal para mixs) x 1kg - Cundis",
+  "template_id": "1469",
+  "cambio_id": false,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "1647",
+  "cant": 4,
+  "nombre": "Pasas de Uva sin Semillas Sultaninas x 1kg - Cundis",
+  "template_id": "1647",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1806",
+  "cant": 5,
+  "nombre": "Quinoa Blanca Peru 1ra x 1kg",
+  "template_id": "1806",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2301",
+  "cant": 1,
+  "nombre": "Maiz colorado partido x 1kg",
+  "template_id": "2312",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3306",
+  "cant": 1,
+  "nombre": "Maiz frito barbacoa x 1kg",
+  "template_id": "3335",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4260",
+  "cant": 3,
+  "nombre": "Aceite de Coco Neutro x 350ml x 1u - Beepure",
+  "template_id": "4322",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4289",
+  "cant": 3,
+  "nombre": "Mantequilla de mani x 400grs x 1u - Beepure",
+  "template_id": "4351",
+  "cambio_id": true,
+  "tiene_variantes": true
+ }
+]

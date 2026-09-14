@@ -1,0 +1,402 @@
+[
+ {
+  "product_id": "1749",
+  "cant": 3,
+  "nombre": "Miel Solida x 1kg - Abeja Real",
+  "template_id": "1749",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2502",
+  "cant": 4,
+  "nombre": "Arandanos Ocean Spray USA x 1kg",
+  "template_id": "2513",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "2517",
+  "cant": 12,
+  "nombre": "Arroz Yamani Integral x 1kg - Cundis",
+  "template_id": "2528",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2266",
+  "cant": 2,
+  "nombre": "Avena gruesa x 1kg - Cundis",
+  "template_id": "2277",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3603",
+  "cant": 35,
+  "nombre": "Avena instantanea x 30kg - Cundis",
+  "template_id": "3657",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1544",
+  "cant": 7,
+  "nombre": "Castañas de Caju enteras Vietnam x 1kg - Cundis",
+  "template_id": "1544",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2241",
+  "cant": 2,
+  "nombre": "Pasas con chocolate con leche x 1kg x 1u",
+  "template_id": "2252",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "2418",
+  "cant": 1,
+  "nombre": "Curcuma polvo x 1kg",
+  "template_id": "2429",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2145",
+  "cant": 6,
+  "nombre": "Aceite de Oliva extra virgen primera prension en frio 500ml x 1u - Del",
+  "template_id": "2156",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3216",
+  "cant": 1,
+  "nombre": "Pelon x 1kg",
+  "template_id": "3245",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2033",
+  "cant": 1,
+  "nombre": "Fecula de Maiz x 1kg - Cundis",
+  "template_id": "2033",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2472",
+  "cant": 1,
+  "nombre": "Frutas Glaseadas x 2kg",
+  "template_id": "2483",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2142",
+  "cant": 3,
+  "nombre": "Aceite de oliva extra virgen organico x 500ml x 1u - Frutos del Norte",
+  "template_id": "2153",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1789",
+  "cant": 6,
+  "nombre": "Semillas de Girasol pelado x 1kg - Cundis",
+  "template_id": "1789",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1666",
+  "cant": 1,
+  "nombre": "Harina de algarroba x 1kg",
+  "template_id": "1666",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3733",
+  "cant": 25,
+  "nombre": "Harina de Almendras con piel Nacional x 25kg",
+  "template_id": "3844",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "2575",
+  "cant": 5,
+  "nombre": "Harina de arroz integral x 1kg",
+  "template_id": "2583",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1691",
+  "cant": 10,
+  "nombre": "Harina de avena x 1kg - Cundis",
+  "template_id": "1691",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1699",
+  "cant": 3,
+  "nombre": "Harina de garbanzos x 1kg",
+  "template_id": "1699",
+  "cambio_id": false,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "1460",
+  "cant": 1,
+  "nombre": "Higos Negros Nacionales x 1kg",
+  "template_id": "1460",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2287",
+  "cant": 6,
+  "nombre": "Lentejas turcas x 1kg",
+  "template_id": "2298",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1796",
+  "cant": 3,
+  "nombre": "Semillas de Lino x 1kg - Cundis",
+  "template_id": "1796",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1835",
+  "cant": 3,
+  "nombre": "Maca x 500grs x 1u - Kallpa",
+  "template_id": "1835",
+  "cambio_id": false,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "1839",
+  "cant": 12,
+  "nombre": "Maca Negra x 150grs x 1u",
+  "template_id": "1839",
+  "cambio_id": false,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "2229",
+  "cant": 1,
+  "nombre": "Maiz frito tradicional español x 1kg - Cundis",
+  "template_id": "2240",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "1566",
+  "cant": 3,
+  "nombre": "Mani con Cascara Virginia x 1kg - Cundis",
+  "template_id": "1566",
+  "cambio_id": false,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "1570",
+  "cant": 3,
+  "nombre": "Mani Repelado Tostado Salado S1 x 1kg - Cundis",
+  "template_id": "1570",
+  "cambio_id": false,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "1574",
+  "cant": 25,
+  "nombre": "Mani Repelado Tostado Sin Sal S1 A x 1kg - Cundis",
+  "template_id": "1574",
+  "cambio_id": false,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "1799",
+  "cant": 9,
+  "nombre": "Mix de Semillas x 1kg - Cundis",
+  "template_id": "1799",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2369",
+  "cant": 2,
+  "nombre": "Pasta de Mani x 360grs x 1u - Nutz",
+  "template_id": "2380",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2444",
+  "cant": 1,
+  "nombre": "Pimenton x 1kg",
+  "template_id": "2455",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1774",
+  "cant": 3,
+  "nombre": "Sal Rosada del Himalaya fina x 1kg",
+  "template_id": "1774",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1825",
+  "cant": 3,
+  "nombre": "Zapallo AA x 1kg - Cundis",
+  "template_id": "1825",
+  "cambio_id": false,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "2011",
+  "cant": 1,
+  "nombre": "Levadura Natural en copos x 200grs x 1u - Titan",
+  "template_id": "2011",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2161",
+  "cant": 1,
+  "nombre": "Aceite de lino prensado en frio x 250cc x 1u - Vitalika",
+  "template_id": "2172",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2248",
+  "cant": 9,
+  "nombre": "Quinoa Pop x 3 kg x 1u - Yin Yang",
+  "template_id": "2259",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3061",
+  "cant": 3,
+  "nombre": "Pasta dental ayurvedica ultra blanqueadora Sudanta x 50grs x 1u - Sri ",
+  "template_id": "3090",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "1175",
+  "cant": 1,
+  "nombre": "Garrapiñada de mani x 1kg",
+  "template_id": "1175",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3188",
+  "cant": 1,
+  "nombre": "Gotita de baño de reposteria negro semiamargo x 500grs x 1u - Chocolar",
+  "template_id": "3217",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3380",
+  "cant": 1,
+  "nombre": "Arandanos Rojos Deshidratados x 250grs x 1u - Cumana",
+  "template_id": "3409",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "3391",
+  "cant": 1,
+  "nombre": "Chips de Banana x 150grs x 1u - Cumana",
+  "template_id": "3420",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "3372",
+  "cant": 1,
+  "nombre": "Mix de Frutos Secos con Pasas x 250grs x 1u - Cumana",
+  "template_id": "3401",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3129",
+  "cant": 3,
+  "nombre": "Aceite de oliva extra virgen organico x 250ml x 1u - Frutos del Norte",
+  "template_id": "3158",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4240",
+  "cant": 2,
+  "nombre": "Keto Pancakes sabor Chocolate x 200grs x 1u - Granger",
+  "template_id": "4302",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1733",
+  "cant": 1,
+  "nombre": "Miel Cremosa Premium x 500Gr x 1u - Beepure",
+  "template_id": "1733",
+  "cambio_id": false,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4154",
+  "cant": 3,
+  "nombre": "Agua de Mar x 1Lts x 6u - Pranamar",
+  "template_id": "4216",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4125",
+  "cant": 1,
+  "nombre": "Aceite de Oregano x 30cc x 1u - Bio Nativa",
+  "template_id": "4173",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4243",
+  "cant": 3,
+  "nombre": "Pancakes Proteicos sabor Chocolate x 400grs x 1u - Granger",
+  "template_id": "4305",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1915",
+  "cant": 1,
+  "nombre": "Extracto de Vainilla Natural 250 cm3 x 1u - El Castillo",
+  "template_id": "1915",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3216",
+  "cant": 1,
+  "nombre": "Pelon x 1kg",
+  "template_id": "3245",
+  "cambio_id": true,
+  "tiene_variantes": true
+ }
+]

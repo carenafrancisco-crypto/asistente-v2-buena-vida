@@ -1,0 +1,20 @@
+[
+ {
+  "product_id": "2033",
+  "nombre": "Fecula de Maiz x 1kg - Cundis",
+  "bv": "FECULA DE MAIZ MAICENA",
+  "pedido": "2.5 kg",
+  "pack": 1.0,
+  "cargado": 2,
+  "correcto": 2
+ },
+ {
+  "product_id": "1806",
+  "nombre": "Quinoa Blanca Peru 1ra x 1kg",
+  "bv": "QUINOA BLANCA",
+  "pedido": "5.5 kg",
+  "pack": 1.0,
+  "cargado": 5,
+  "correcto": 5
+ }
+]

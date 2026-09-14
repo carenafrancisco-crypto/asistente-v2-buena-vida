@@ -33,10 +33,20 @@ function cmd(ws, id, method, params) {
   });
 }
 
-function ficha(tid) {
+// La ficha se busca por la URL guardada en la equivalencia, no por el id.
+// En Consciencia Vegana el id guardado NO es el numero que va en la URL: armar
+// '/shop/<id>' daba 404 en 127 de 296 productos. La URL guardada si es real, aunque
+// viene con basura de la navegacion (?page=12, ?search=..., #attribute_values=103).
+function ruta_ficha(tid, url) {
+  const limpia = String(url || "").split("#")[0].split("?")[0].trim();
+  const m = limpia.match(/\/shop\/[^/]+$/);
+  return m ? m[0] : "/shop/" + Number(tid);
+}
+
+function ficha(tid, url) {
   return `(async function(){
     try {
-      var r = await fetch('/shop/' + ${Number(tid)}, { credentials:'include', redirect:'follow' });
+      var r = await fetch(${JSON.stringify(ruta_ficha(tid, url))}, { credentials:'include', redirect:'follow' });
       var t = await r.text();
       if (t.indexOf('403') >= 0 && t.length < 4000) return JSON.stringify({ prohibido: true });
       var doc = new DOMParser().parseFromString(t, 'text/html');
@@ -89,7 +99,7 @@ function mismoNombre(a, b) {
   const listos = [], problemas = [];
   let id = 10, distintos = 0;
   for (const it of items) {
-    const r = await cmd(pws, id++, "Runtime.evaluate", { expression: ficha(it.product_id), returnByValue: true, awaitPromise: true });
+    const r = await cmd(pws, id++, "Runtime.evaluate", { expression: ficha(it.product_id, it.url), returnByValue: true, awaitPromise: true });
     const val = r.result && r.result.result && r.result.result.value;
     const o = val ? JSON.parse(val) : { error: "sin respuesta" };
     await sleep(350);
@@ -104,7 +114,10 @@ function mismoNombre(a, b) {
         motivo: "el nombre de la ficha no coincide con el guardado en la equivalencia" });
       continue;
     }
-    listos.push({ product_id: o.product_id, cant: it.cant, nombre: o.nombre,
+    // bv y url se arrastran: sin el nombre de Buena Vida no se puede cruzar lo cargado
+    // contra el pedido, y el 2026-09-14 el chequeo de cantidades dio 0 errores cuando
+    // en realidad habia 17 (entre ellas 150 bolsas de 25kg de harina de almendras).
+    listos.push({ product_id: o.product_id, cant: it.cant, nombre: o.nombre, bv: it.bv, url: it.url,
       template_id: it.product_id, cambio_id: cambio, tiene_variantes: o.tiene_variantes });
   }
 
