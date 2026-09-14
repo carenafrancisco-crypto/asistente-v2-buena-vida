@@ -14,7 +14,7 @@ Cuando contestes, cambia `[ ] PENDIENTE` por `[x] CONTESTADA`.
 
 ## PEPINO - cambio el tamaño del producto
 
-### [ ] PENDIENTE - P-001 - SRI SRI PASTA DENTAL ULTRA BLANQUEADORA
+### [X] PENDIENTE - P-001 - SRI SRI PASTA DENTAL ULTRA BLANQUEADORA
 
 Vos pedis: **200 g**
 En la web de Pepino hoy solo hay: **50 g** ($4.136 la unidad, o pack de 10 a $38.625)
@@ -23,31 +23,31 @@ El de 200 g no existe mas.
 
 Pregunta: compro 4 unidades de 50 g para llegar a los 200 g? O preferis otra cosa?
 
-RESPUESTA:
+RESPUESTA:no, porque no es el mismo producto. si faltase stock del producto x50g tambien lo estarias cargando al carrito en el mismo pedido y por ende estarias cargando dos veces el mismo producto por distintos motivos. asi que no. en caso que el producto 200g no exista mas, pero el de 50g sea un producto nuevo que no figura en la lista de prodcutos de dux, podes sugerirlo como recomendacion. porque a veces pasa que un producto dejo de tener 300g y paso a tener 350g y en ese caso sí, porque es el mismo producto que cambio de formato por una diferencia minima de peso.
 
 
 ---
 
-### [ ] PENDIENTE - P-002 - SRI SRI PASTA DENTAL EN GEL SABOR MENTA
+### [X] PENDIENTE - P-002 - SRI SRI PASTA DENTAL EN GEL SABOR MENTA
 
 Vos pedis: **100 g**, cantidad 2
 En la web esta el de 100 g, pero lo vi solo en **pack de 10 unidades** ($64.704)
 
 Pregunta: te sirve el pack de 10 aunque pidas 2? O busco si lo venden suelto?
 
-RESPUESTA:
+RESPUESTA:no esta solo en pack de 10 unidades. acabo de chequear y lo ofrecen por unidad tambien, asi que tenes que mejorar la busqueda
 
 
 ---
 
-### [ ] PENDIENTE - P-003 - SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA
+### [X] PENDIENTE - P-003 - SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA
 
 Vos pedis: **200 g**, cantidad 1
 En la web hay dos tamaños distintos, sueltos y en pack de 10.
 
 Pregunta: cual de los dos tamaños llevas normalmente?
 
-RESPUESTA:
+RESPUESTA:en la web no figura el de 200g porque pepino se ve que no lo trabaja mas, solo trabaja los formatos 100g y 50g. si los productos por 50g y 100g estan con bajo o sin stock, seguramente habrá que pedirlos. 
 
 
 ---
@@ -57,62 +57,62 @@ RESPUESTA:
 Busque de varias formas y no aparecen. Puede ser que Pepino los haya dejado de vender,
 o que los tengan con otro nombre que no se me ocurrio.
 
-### [ ] PENDIENTE - P-004 - COLINAS DEL REY ACEITE DE OLIVA 2L
+### [X] PENDIENTE - P-004 - COLINAS DEL REY ACEITE DE OLIVA 2L
 
 No existe la marca Colinas del Rey en Pepino. Si hay:
 - Aceite de Oliva Extra Virgen Organico x 2lts x 1u - **Frutos del Norte** ($37.704)
 
 Pregunta: te sirve el de Frutos del Norte, o Colinas del Rey lo comprás en otro proveedor?
 
-RESPUESTA:
+RESPUESTA:colinas del rey no se comercializa mas, en la lista de productos de dux ya no existe mas, ahora lo deshabilite al producto ese, el asistente deberia dejar de pedirlo, cuando un producto deja de aparecer en la lista de productos de dux debería NO pedirlo. podrias hacer la sugerencia si encontras un producto nuevo, pero frutos del norte ya esta configurado para pedirlo si es que falta stock.
 
 
 ---
 
-### [ ] PENDIENTE - P-005 - DOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO
+### [X] PENDIENTE - P-005 - DOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO
 
 Doña Magdalena en Pepino vende solo dulce de coco y dulce de leche. Alfajores no.
 Los alfajores que hay son marca Laddubar (chocolate, mani, pistacho).
 
 Pregunta: el alfajor de Doña Magdalena lo traes de otro lado?
 
-RESPUESTA:
+RESPUESTA:en un momento sí lo vendía, ahora no lo vende más. sí, ahora lo traigo desde otro proveedor. 
 
 
 ---
 
-### [ ] PENDIENTE - P-006 - MIX FRUTOS ROJOS CUBITOS
+### [X] PENDIENTE - P-006 - MIX FRUTOS ROJOS CUBITOS
 
 No hay mix de frutos rojos en cubitos. Hay barritas y mermelada de frutos rojos, que no
 es lo mismo.
 
 Pregunta: existe con otro nombre? O va a otro proveedor?
 
-RESPUESTA:
+RESPUESTA:ese producto no existe más.
 
 
 ---
 
-### [ ] PENDIENTE - P-007 - MAIZ FRITO SABOR QUESO
+### [X] PENDIENTE - P-007 - MAIZ FRITO SABOR QUESO
 
 En Pepino hay maiz frito **barbacoa**, **mostaza y miel**, y **tradicional español**.
 Sabor queso no.
 
 Pregunta: te sirve alguno de esos, o el de queso es de otro proveedor?
 
-RESPUESTA:
+RESPUESTA:ese producto si no lo tiene pepino lo pido en otro proveedor, zucchi por ejemplo.
 
 
 ---
 
-### [ ] PENDIENTE - P-008 - ENTRE NUTS BARRA PROTEICA (4 sabores)
+### [X] PENDIENTE - P-008 - ENTRE NUTS BARRA PROTEICA (4 sabores)
 
 Pedis 10 de cada uno: choco mani, frutilla deli, lemon pie, naranja choco.
 En Pepino, Entrenuts solo tiene aceites de coco. Barras proteicas de esa marca no hay.
 
 Pregunta: las barras Entre Nuts las comprás en otro proveedor?
 
-RESPUESTA:
+RESPUESTA:chequea que seguro estan, figuran bajo el nombre: "Barritas Proteicas Frutilla x 46grs x 10u x 1 caja - Entrenuts"
 
 
 ---
@@ -122,7 +122,7 @@ RESPUESTA:
 Estas no son de un producto puntual. Son para que yo entienda como pensas, y despues
 pueda decidir solo en casos parecidos.
 
-### [ ] PENDIENTE - C-001 - Cuando cambia el tamaño del envase
+### [X] PENDIENTE - C-001 - Cuando cambia el tamaño del envase
 
 Vos me dijiste: *"si el producto es de un kilo y el proveedor ya no vende de un kilo y
 ahora vende de 3 kilos, compramos ese. Ya si vende mas grande, no. Hay que ver."*
@@ -137,24 +137,24 @@ Pregunta: hasta cuantas veces mas grande te sirve? Por ejemplo, si pedis 1 kg:
 
 Y cambia segun el producto? (algo que dura mucho vs algo que se vence rapido)
 
-RESPUESTA:
+RESPUESTA: claro, por ejemplo: harina de avena, pepino la vende x 1 kilo pero zucchi el minimo es 2 kilos, en caso de estar pidiendo en zucchi, tenes que pedir 1 de 2 kilos. todo depende de cuánto se venda un producto, de la salida que tenga, y de la temporada. ejemplo, comprar 25kg de avena instantanea o harina integral en verano es riesgoso por las polillas y gorgojos. pero en invierno no pasa nada porque se conserva mejor. o, por ejemplo, hace falta chips de banana, y necesito 1.5kg pero en la pagina figura 1 kilo o 5 kilos, pedi 1 kilo, no más porque no es un producto de alta rotacion. la mayoría de los prodcutos se compran de a kilo, dos kilos o 3 como mucho, EXCEPTO muy pocos, avena instantanea, harina integral, mani, lentejas, garbanzos, harina de almendras con piel economica, almendras guara (10kg), nueces (10kg), etc. sin embargo, en verano, lentejas, harina integral, mani y garbanzos voy a pedir de a poco porque seguramente se va a vender menos cantidad y para evitar que se ponga feo o tener que ponerlo adentro de la heladera ocupando espacio y gastando energia. otro ejemplo en donde varia la cantidad, almendras con chocolate, en verano, especificamente mas cerca de las fiestas (navidad y año nuevo) la cantidad a comprar aumenta significativamente porque la gente lo consume mucho más. lo mismo sucede con los helados, yogures, jugos, granolas. Todo depende de la temporada, el clima, la cantidad de ventas por sucursal (que seria ideal que lo saques de los informes de dux) y del precio (habria que ver si conviene MUCHO mas comprar en bolsa de 25 kilos o 10 kilos y despues dividirlo para abastecer ambas sucursales antes que comprar por kilo, porque me bajaria significativamente el costo del producto).
 
 
 ---
 
-### [ ] PENDIENTE - C-002 - Packs de varias unidades
+### [X] PENDIENTE - C-002 - Packs de varias unidades
 
 A veces el mismo producto esta suelto y en pack de 10 o 12.
 
 Pregunta: cuando conviene el pack? Siempre que sea mas barato por unidad, o depende de
 cuanto te entre en el deposito / cuanto rote?
 
-RESPUESTA:
+RESPUESTA:Depende a qué pack te refieras. ejemplo, si es una caja de barritas y esa distribuidora no vende la barrita por unidad tenes que pedir una caja de doce, osea 1 pack. pero si la misma distribuidora sí lo vende por unidad y por pack de 12, y conviene economicamente el pack porque baja el costo de la unidad y el precio no es una locura, pedi el pack. todo lo que es BARRITAS suelo comprar por pack, por cajita de 10 o 12 unidades, porque se venden mucho, solo las barras TRINI compro en FL o almacen del celiaco por unidad. pero si es 1 pack de 10 unidades de bolsas de avena instantanea cumaná sin tacc 400g, no me conviene comprarlo por pack pero si no hay otra opcion no queda otra. dependiendo el precio, un producto que no tiene mucha rotacion no vale gastar plata en eso, o, si ambas sucursales justo necesitan ese producto, que se pida en una sola distribuidora para luego dividir, eso sería algo que tendrias que informarlo para tenerlo en cuenta. todo se resume a: tendrias que ingresar a los informes de ventas de dux por sucursal, seria un golazo que puedas analizar ventas del mes anterior para saber qué comprar por sucursal, pero eso mas adelante.
 
 
 ---
 
-### [ ] PENDIENTE - C-003 - Cuando no esta el producto
+### [X] PENDIENTE - C-003 - Cuando no esta el producto
 
 Si no encuentro el producto que pediste en ese proveedor, que preferis que haga?
 
@@ -162,24 +162,24 @@ Si no encuentro el producto que pediste en ese proveedor, que preferis que haga?
 - b) buscar el mas parecido de otra marca y proponertelo
 - c) otra cosa
 
-RESPUESTA:
+RESPUESTA:necesitaria que: me informes que no encontraste tal producto, proponerme una sugerencia de otra marca o si esta esa marca pero en otro formato o cantidad. permitir que si yo se que sí existe dejar el link en donde lo podes encontrar. o bien permitir la busqueda de ese producto en otra distribuidora. Los mismo con los productos en los que no hay stock, tenes que dejarlos pendientes a todos en un listado en donde me informes todo, los faltantes y en qué distribuidora, para poder pedirlos en otra distribuidora y no quedarme sin esa semana, a excepcion que varie mucho el precio o no sean productos de urgencia o muy importantes, porque no es lo mismo que esten faltando nueces a que este faltando un dulce de leche de la marca Kony.
 
 
 ---
 
-### [ ] PENDIENTE - C-004 - Redondeo hacia arriba
+### [X] PENDIENTE - C-004 - Redondeo hacia arriba
 
 Si pedis 2,5 kg y la bolsa es de 1 kg, cargo 3 (te quedan 500 g de mas).
 Si pedis 0,5 kg y la bolsa es de 1 kg, cargo 1 (te queda medio kilo de mas).
 
 Pregunta: esta bien redondear siempre para arriba, o en algunos casos preferis quedarte corta?
 
-RESPUESTA:
+RESPUESTA: redondea siempre hacia el peso que este mas cercano.
 
 
 ---
 
-### [ ] PENDIENTE - C-005 - Que significa la "R" al final del nombre
+### [X] PENDIENTE - C-005 - Que significa la "R" al final del nombre
 
 En el pedido hay productos que terminan en " R":
 
@@ -194,12 +194,12 @@ Pregunta: que quiere decir esa R? (a granel? repuesto? alguna categoria tuya?)
 Me importa porque si es parte del nombre del producto la busco, y si es una marca tuya
 interna la tengo que ignorar al buscar en el proveedor.
 
-RESPUESTA:
+RESPUESTA: en el sistema fugura: CACAO AMARGO ALCALINO X100GR debe ser porque el asistente borra X100G pero la R no y queda en la descripcion del producto. ignorala
 
 
 ---
 
-### [ ] PENDIENTE - C-006 - Cantidades sin unidad
+### [X] PENDIENTE - C-006 - Cantidades sin unidad
 
 42 de los 95 items del pedido de Pepino vienen con un numero pelado, sin kg ni nada:
 
@@ -213,12 +213,12 @@ Entiendo que ahi el 3 son 3 unidades del envase que dice el nombre (3 potes de 1
 
 Pregunta: esta bien asi? Hay algun caso donde el numero pelado signifique kilos?
 
-RESPUESTA:
+RESPUESTA: sí esta bien como lo tomas. puede que haya algun error en alguna descripcion del producto en el sistema pero en este momento no se me ocurre cual podria ser
 
 
 ---
 
-### [ ] PENDIENTE - C-007 - Productos sin stock
+### [X] PENDIENTE - C-007 - Productos sin stock
 
 En la web de Pepino algunos productos aparecen con el cartel "Sin stock".
 
@@ -227,12 +227,12 @@ Pregunta: que hago con esos?
 - b) los cargo igual (capaz que reponen antes de despachar)
 - c) busco un reemplazo
 
-RESPUESTA:
+RESPUESTA:cuando la web no te permite cargarlos (creo que en la mayoria de las tiendas online cuando no tienen stock no te permiten cargar el producto al carrito) deberías darme, al finalizar la carga del carrito, un informe en donde me indiques todos los productos que no pudiste cargar al carrito por falta de stock, sugerir un reemplazo, o indicar otra distribuidora a la cual pedirselo e indicar el nivel de urgencia (no necesario/urgente). porque hay productos que son muy importantes tenerlos esa semana porque son de alta rotacion, entonces si no lo cargas y yo no me entero, me voy a dar cuenta recien cuando me llegue la mercaderia al negocio y no voy a tener tiempo de volver a hacer un pedido teniendo en cuenta los tiempos de entrega de las distribuidoras y los viajes qe realizan los comisionistas. 
 
 
 ---
 
-### [ ] PENDIENTE - C-008 - El mismo producto a dos precios muy distintos
+### [X] PENDIENTE - C-008 - El mismo producto a dos precios muy distintos
 
 Ya paso antes y quedo anotado en el ROADMAP: Pepino listaba "Arandanos Ocean Spray x1kg"
 dos veces, una a $102.000 y otra a $14.000.
@@ -242,12 +242,11 @@ Pregunta: cuando vea el mismo producto repetido con precios muy distintos, que h
 - b) paro y te pregunto
 - c) el mas barato salvo que la diferencia sea enorme
 
-RESPUESTA:
-
+RESPUESTA:siempre el mas barato, a menos que la diferencia sea enorme pahi si preguntame.
 
 ---
 
-### [ ] PENDIENTE - C-009 - Buscar mas barato
+### [X] PENDIENTE - C-009 - Buscar mas barato
 
 El sistema tiene una funcion que busca alternativas mas baratas del mismo producto
 (otra marca, otro tamano) despues de armar el carrito.
@@ -255,33 +254,33 @@ El sistema tiene una funcion que busca alternativas mas baratas del mismo produc
 Pregunta: queres que la use? Si encuentro lo mismo mas barato de otra marca, te lo propongo
 o lo dejo como pediste?
 
-RESPUESTA:
+RESPUESTA:proponelo
 
 
 ---
 
-### [ ] PENDIENTE - C-010 - Diferencias entre las dos sucursales
+### [X] PENDIENTE - C-010 - Diferencias entre las dos sucursales
 
 Pregunta: el criterio para elegir productos es el mismo para El Trebol y San Jorge, o hay
 diferencias? (por ejemplo, en una vende mas un tamano que en la otra, o una tiene menos
 lugar de deposito)
 
-RESPUESTA:
+RESPUESTA: no es el mismo criterio, porque hay productos que se venden mas en el trebol que en san jorge y viceversa. 
 
 
 ---
 
-### [ ] PENDIENTE - C-011 - Tope de gasto
+### [X] PENDIENTE - C-011 - Tope de gasto
 
 Pregunta: hay un monto maximo por pedido que no conviene pasar? Te aviso si un pedido sale
 mucho mas caro que lo normal?
 
-RESPUESTA:
+RESPUESTA: generalmente si un pedido sale arriba de 1 millon es un exceso, hay que ver si no esta mal cargado algo (por ejemplo, faltaban 7 unidades de cubanitos arbanit en el stock y el asistente en lugar de cargar 1 caja de 10 cubanitos arbanit cargó 7 cajas, porque puede pasar que en la descripcion del producto en la web del proveedor no este bien detallado que es por caja). el unico proveedor que puede llegar a esos importes es Pepino, el resto son todos menos. Almacen del celiaco para el trebol puede ser, pero habria que revisar el carrito para ver si podemos dejar de lado algunos productos de baja rotacion para priorizar los importantes y no generar un gasto excesivo. 
 
 
 ---
 
-### [ ] PENDIENTE - C-012 - Productos que desaparecen
+### [X] PENDIENTE - C-012 - Productos que desaparecen
 
 Si un producto no aparece en la web dos o tres pedidos seguidos, probablemente el proveedor
 lo discontinuo.
@@ -289,12 +288,12 @@ lo discontinuo.
 Pregunta: queres que te arme una lista aparte de "esto parece que ya no lo venden mas",
 para que decidas si lo sacas del pedido o lo buscas en otro proveedor?
 
-RESPUESTA:
+RESPUESTA:si perfecto
 
 
 ---
 
-### [ ] PENDIENTE - P-009 - PIMIENTA NEGRA EN GRANO: dos opciones de 1 kg, 44% de diferencia
+### [X] PENDIENTE - P-009 - PIMIENTA NEGRA EN GRANO: dos opciones de 1 kg, 44% de diferencia
 
 Pedis 0,5 kg. La bolsa mas chica que hay es de 1 kg, asi que va 1 unidad. El tema es cual:
 
@@ -309,14 +308,14 @@ la mas cara sea de mejor calidad, o que la barata sea de otra procedencia.
 Pregunta: cual llevas normalmente? Y si no te acordas: cuando vea dos iguales con esta
 diferencia, agarro la barata o te pregunto?
 
-RESPUESTA:
+RESPUESTA:mostrandome esta diferencia, si hay stock de las dos, eligiria la Cumana, es marca con certificado sin tacc, suele ser mejor que a granel, y es muy raro que este mas barata que a granel, ahi el proveedor debe tener una desactualizacion en el precio o fecha a proximo vencimiento, asi que aprovecharia la opcion mas barata. pero esta bien que preguntes.
 
 
 ---
 
 ## CONSCIENCIA VEGANA
 
-### [ ] PENDIENTE - P-010 - DAHI YOGUR PROTEICO: batido o bebible?
+### [X] PENDIENTE - P-010 - DAHI YOGUR PROTEICO: batido o bebible?
 
 Pedis "DAHI YOGUR PROTEICO FRUTOS ROJOS" y "DAHI YOGUR PROTEICO NEUTRO".
 
@@ -337,12 +336,12 @@ Pregunta: cual de los dos llevas? Es siempre el mismo formato, o depende?
 Y otra: cuando decis "NEUTRO", te referis al "s/AZUCAR"? Porque Dahi no tiene ninguno que
 diga "neutro" pero si tiene "s/AZUCAR" y "NATURAL".
 
-RESPUESTA:
+RESPUESTA: si, con neutro me refiero al sin sabor y sin azucar. y hasta ahora solo trajimos el batido, el que se come con cuchara, el bebible todavia no.
 
 
 ---
 
-### [ ] PENDIENTE - P-011 - VENTO dejo de vender casi todo lo que le pedis
+### [X] PENDIENTE - P-011 - VENTO dejo de vender casi todo lo que le pedis
 
 De los 10 productos Vento del pedido, en la web de Consciencia Vegana **solo queda uno**
 (las donas de frutos rojos, ya resuelto).
@@ -371,12 +370,12 @@ conseguis en otro proveedor?
 Nota: hay "Caja x3u - Muffin KETO CHOCOLATE y FRUTOS ROJOS" que se parece a tus muffins de
 frutos rojos y nueces, pero lleva chocolate en vez de nueces. No lo cargue por las dudas.
 
-RESPUESTA:
+RESPUESTA: posiblemente consciencia vegana no los trajo o los deshabilito temporalmente, porque hasta hace un tiempito si tenia todo eso, de hecho hace pocas semanas compre varios postres. los muffins que decis son el mismo producto, pero no tuvieron salida cuando los traje, asi que tendria que dejar de comprarlos. 
 
 
 ---
 
-### [ ] PENDIENTE - P-012 - SRI SRI: la web no dice el sabor de las pastas dentales
+### [X] PENDIENTE - P-012 - SRI SRI: la web no dice el sabor de las pastas dentales
 
 Pedis 8 pastas dentales Sri Sri distintas, cada una con su sabor y tamaño.
 
@@ -410,12 +409,12 @@ entrar a cada ficha para ver el sabor? Si sabes cual es cual, contame.
 Dato: la "Ultra blanqueadora" solo esta en 100g, y vos pedis de 50g y de 200g. Y la
 "EXTRA FRESH" solo en 100g, y vos pedis de 50g.
 
-RESPUESTA:
+RESPUESTA: momentaneamente la unica que estan ofreciendo es la verde, la mas clasica de toda la variedad de pastas dentales de esa marca, las otras variedades no las esta trabajando a excepcion de la extra fresh x100g que le debe haber quedado de clavo.
 
 
 ---
 
-### [ ] PENDIENTE - P-013 - Marcas que directamente no estan en Consciencia Vegana
+### [X] PENDIENTE - P-013 - Marcas que directamente no estan en Consciencia Vegana
 
 Busque por marca y no aparece ninguna:
 
@@ -428,12 +427,12 @@ JULICROC    1 producto   (palitos salados 150g)
 Pregunta: esas marcas las comprás en otro proveedor? Si es asi, las saco de la lista de
 Consciencia Vegana asi no las busco todas las semanas al pedo.
 
-RESPUESTA:
+RESPUESTA: si, folivora me equivoque yo al colocarle el proveedor designado, a esa marca la trabaja QTV. fitcream si la trabajaba consciencia pero la discontinuo, lo mismo que con los palitos salados.
 
 
 ---
 
-### [ ] PENDIENTE - P-014 - CRUDDA: pedis yogur, la web solo tiene barritas
+### [X] PENDIENTE - P-014 - CRUDDA: pedis yogur, la web solo tiene barritas
 
 Pedis:
 ```
@@ -446,12 +445,12 @@ peanut caramel, avellanas y chocolate, coco y chocolate). Yogur no.
 
 Pregunta: el yogur Coco Iogo lo traes de otro lado?
 
-RESPUESTA:
+RESPUESTA: el yogur de CRUDDA seria el COCO IOGO, en la web figura: "Yogur sabor ARANDANOS - Coco Iogo", sin embargo son productos que no estoy trayendo porque no son tan ricos y porque hace frio, generalmente me los termino comiendo yo porque se vencen. antes crudda fabricaba esos yogures, por eso quedo con esa descripcion.
 
 
 ---
 
-### [ ] PENDIENTE - P-015 - FELICES LAS VACAS: los yogures no estan
+### [X] PENDIENTE - P-015 - FELICES LAS VACAS: los yogures no estan
 
 Pedis:
 ```
@@ -470,12 +469,12 @@ Preguntas:
 1. Las barras te sirven en caja de 12?
 2. Los yogures Whole Life y de coco, siguen existiendo? Los traes de otro lado?
 
-RESPUESTA:
+RESPUESTA: si, pido cantidad suelta porque el stock se mide en unidades de barritas para saber cuantas faltan para ver si compramos 1 caja o no. si faltan 7 unidades de barritas, se compra una caja entera de 12. el yogur de 300g se ve que lo discontinuaron, de todos modos no era un producto de alta rotacion, no vale la pena comprarlo a menos que lo encargue algun cliente. 
 
 
 ---
 
-### [ ] PENDIENTE - P-016 - NOTCO: tres productos que no encontre
+### [X] PENDIENTE - P-016 - NOTCO: tres productos que no encontre
 
 Pedis 4 productos NotCo. Uno lo resolvi (Not Chicken Crispy). Estos tres no aparecen:
 
@@ -491,12 +490,12 @@ burger).
 
 Pregunta: el dulce de leche, el helado y la milanesa de carne los traes de otro proveedor?
 
-RESPUESTA:
+RESPUESTA: la not mila meat figura en la web como: "NotMilaMeat 2x110g - Nueva receta - NotCo", tenes que buscar mejor. el dulce de leche y a los helados probablemente los deshabilitaron por un tiempo, los helados suelen venderlos en verano, porque en invierno no se compran. 
 
 
 ---
 
-### [ ] PENDIENTE - P-017 - LADDU y LADDUBAR: son la misma marca?
+### [X] PENDIENTE - P-017 - LADDU y LADDUBAR: son la misma marca?
 
 Pedis con los dos nombres:
 ```
@@ -514,12 +513,12 @@ Preguntas:
 3. Los alfajores rellenos de pistacho/mani/chocolate, los ves en la web? Yo no los encontre
    con esos nombres.
 
-RESPUESTA:
+RESPUESTA: son la misma marca. la barrita probiotica seria la proteica. los alfajores si estan en la web, por ejemplo el de chocolate figura asi: "Caja x12 alfajores - CHOCOLATE - LadduBar"
 
 
 ---
 
-### [ ] PENDIENTE - P-018 - NATURALRROZ: pizza con muzzarella comun
+### [X] PENDIENTE - P-018 - NATURALRROZ: pizza con muzzarella comun
 
 Pedis dos pizzas:
 ```
@@ -531,12 +530,12 @@ En la web solo hay la vegana. La de muzzarella comun no aparece.
 
 Pregunta: siguen haciendo la de muzzarella comun, o ahora es todo vegano?
 
-RESPUESTA:
+RESPUESTA: la de muzza aparece asi: "Pizza c/QUESO x300g - Naturalrroz". si la de muzza vegetal aparece como QUESO vegan, la de muzza aparece como QUESO. tenes que mejorar la busqueda, sos muy literal. 
 
 
 ---
 
-### [ ] PENDIENTE - P-019 - Sueltos que no encontre
+### [X] PENDIENTE - P-019 - Sueltos que no encontre
 
 Estos quedaron sin resolver, cada uno por su cuenta:
 
@@ -559,12 +558,22 @@ aparece la marca.
 Pregunta: mirá la lista y decime cuales de estos **si** los comprás en Consciencia Vegana.
 Con eso vuelvo a buscar esos, y los demas los saco de la lista de ese proveedor.
 
-RESPUESTA:
-
+RESPUESTA: a todos los compro en consciencia v. ahora te pego la descripcion exacta entre comillas que corresponde a cada producto:
+INTEGRA GALLETITAS MANI Y ALMENDRA 72G = "Galletitas de MANI y ALMENDRAS x72g - Integra" (COMO NO LO VAS A ENCONTRAR?! ESTA CASI IGUAL ESCRITO!)
+ALUNEXA RESVERATROL 50CAP = "Resveratrol x 50 capsulas- ALUNEXA"
+SOYLAND QUESOJA 360G = "Quesoja x360g - Soyland"
+NUTRIRAW BARRA PROTEICA DE MANI S/AZUCAR X1 = "Caja x12u - Barrita PROTEICA de MANI s/AZUCAR - Nutriraw"
+CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC = "Fideos PROTEICOS de ARVEJA y GARBANZOS x250g - Ceral"
+SOYANA NUGGETS DE TOFU X300GR S/TACC = "NUGGETS de TOFU x300g - Soyana"
+PONT BARRA PROTEICA VEGANA 17G DE PROTEINA = "Caja x12 barritas - Protein Bar - Pont"
+HOLSOM BARRA PROTEICA DE CHOCOLATE = "Caja x12 barritas proteicas - CHOCOLATE - Holsom"
+MUNDO VEGETAL PANCAKES PROTEICOS AVENA Y ALMENDRAS = "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mundo Vegetal"
+SNACK CROWIE GREEN CROP PAPINES = "Snack GREENCROPS sabor PAPINES c/NUEZ MOSCADA x45g - Crowie"
+aclaracion para vos: no puedo estar haciendote el trabajo yo a vos, te vas a morir de literalidad, BUSCA MEJOR!!!!!!!!!!!!!!!!!!!!!!!
 
 ---
 
-### [ ] PENDIENTE - C-013 - Cajas cerradas cuando pedis pocas unidades
+### [X] PENDIENTE - C-013 - Cajas cerradas cuando pedis pocas unidades
 
 Me paso muchas veces hoy: pedis 4 barritas y el proveedor solo las vende en caja de 10 o 12.
 
@@ -581,14 +590,14 @@ Pregunta: cuando pedis menos de lo que trae la caja, que hago?
 - b) te aviso y decidis vos
 - c) depende de cuanto sea la diferencia
 
-RESPUESTA:
+RESPUESTA: cuando falte el 60 o 70% de la caja pedí la caja completa. es decir, si faltan 7 u 8 barritas en una caja de doce, si pedila. si faltan 5 o 6, NO, porque todavia me queda la mitad de la caja en stock. A EXCEPCION si lo que se pide es, por ejemplo, barritas de la marca QUE LO PALEO que estan teniendo muchisima rotacion, entonces hay que considerar tener una caja de stock en deposito y una exhibida.
 
 
 ---
 
 ## ALMACEN DEL CELIACO
 
-### [ ] PENDIENTE - P-020 - CARILO: cual de las tostadas de arroz
+### [X] PENDIENTE - P-020 - CARILO: cual de las tostadas de arroz
 
 Pedis: **CARILO TOSTADAS DE ARROZ MOLINOS DEL BOSQUE DULCES**
 
@@ -607,12 +616,12 @@ Molinos **Ala**, no del Bosque.
 
 Pregunta: es la **Carilo Dulce Roja** (04116)? O es otra cosa?
 
-RESPUESTA:
+RESPUESTA: MOLINOS ALA y MOLINOS DEL BOSQUE no es la misma marca, pasa que molinos del bosque se puede encontrar tambien como CARILO. si ves un paquete, vas a ver los dos nombres. las tostadas carilo dulces sin azucar me refiero a la que en la web figura como balance de arroz verde, porque es dulce, tiene edulcorantes, pero es sin azucar. NO es la dulce roja. esta bien que preguntaste.
 
 
 ---
 
-### [ ] PENDIENTE - P-021 - CHACABUCO: blend o premezcla para pastas
+### [X] PENDIENTE - P-021 - CHACABUCO: blend o premezcla para pastas
 
 Pedis: **CHACABUCO BLEND PARA PASTAS CON H DE LEGUMBRES 400G**
 
@@ -624,12 +633,12 @@ Hay dos candidatos y cada uno acierta la mitad:
 
 Pregunta: cual llevas?
 
-RESPUESTA:
+RESPUESTA: la "para pastas" seria para ese producto. 
 
 
 ---
 
-### [ ] PENDIENTE - P-022 - Premezclas de bizcochuelo: no hay ni Delicel ni Kapac
+### [X] PENDIENTE - P-022 - Premezclas de bizcochuelo: no hay ni Delicel ni Kapac
 
 Pedis tres y ninguna existe con esa marca en Almacen:
 ```
@@ -651,12 +660,12 @@ Delicel no tiene bizcochuelo de ningun tipo.
 Pregunta: te sirven las de Natuzen o Nutrizio? O el bizcochuelo Delicel y Kapac los traes
 de otro proveedor?
 
-RESPUESTA:
+RESPUESTA: NOOOO. busca mejor por marca. "polvo bizcoch. vainilla x 500 g delicel mix" asi figura el bizcochuelo de vainilla delicel, asi el de chocolate: "polvo bizcoch. chocolat. x 500 g delicel mix". y kapac no lo estoy viendo asi que posiblemente lo hayan deshabilitado. 
 
 
 ---
 
-### [ ] PENDIENTE - P-023 - MATARAZZO penne: el de legumbres no existe
+### [X] PENDIENTE - P-023 - MATARAZZO penne: el de legumbres no existe
 
 Pedis: **MATARAZZO SIN TACC PENNE RIGATE MIX DE LEGUMBRES 500G** (3 unidades)
 
@@ -671,12 +680,12 @@ Matarazzo tuvo linea de legumbres pero en tirabuzon, no en penne.
 
 Pregunta: te sirve el Matarazzo penne rigate comun (20191)?
 
-RESPUESTA:
+RESPUESTA: el matarazzo penne rigate comun es un producto que ya figura en el sistema del negocio, asi que si falta, habra que pedir, por lo que en este caso no reemplaces el de legumbres por el comun porque sino habrá sobrestock. el fideo mpenne rigate matarazzo mix de legumbres en una epoca SI se comercializaba, ahora se ve que no lo tienen, no se si sera momentaneo o para siempre.
 
 
 ---
 
-### [ ] PENDIENTE - P-024 - JULICROC: mandioca y batatitas son de otra marca
+### [x] PENDIENTE - P-024 - JULICROC: mandioca y batatitas son de otra marca
 
 Pedis:
 ```
@@ -696,14 +705,14 @@ Los snacks que pedis existen pero con marca **"Nuestros Sabores"**:
 Pregunta: son los mismos productos y vos les decis Julicroc por costumbre? O el de Julicroc
 es otro y lo comprás en otro lado?
 
-RESPUESTA:
+RESPUESTA: no figuran, en el pedido que hice la semana pasada ya no encontre esos productos, los deben haber discontinuado, desconozco si temporal o definitivamente. 
 
 
 ---
 
 ## ZUCCHI
 
-### [ ] PENDIENTE - P-025 - LA TRANQUILINA: "con stevia" es la linea "Light"?
+### [X] PENDIENTE - P-025 - LA TRANQUILINA: "con stevia" es la linea "Light"?
 
 Vos pedis 6 mermeladas "LA TRANQUILINA MERMELADA CON STEVIA <sabor>".
 
@@ -732,12 +741,12 @@ FRUTILLA   -> no hay Frutilla Light, solo "con Azucar Organica"
 ```
 Esas dos las llevas con azucar? O no las llevas de Zucchi?
 
-RESPUESTA:
+RESPUESTA: esta perfecto. las sin azucar son las que figuran en la web como LIGHT. arandano y frutilla deberias haberlas encontrado, te pego la descripcion exacta: "Arándano Light “La Tranquilina” x 330 gr" y la otra: "Frutilla Light “La Tranquilina” x 330 gr".
 
 
 ---
 
-### [ ] PENDIENTE - P-026 - ZUCCHI: marcas y productos que no encontre
+### [X] PENDIENTE - P-026 - ZUCCHI: marcas y productos que no encontre
 
 Busque por marca en la web de Zucchi y no aparece nada:
 ```
@@ -756,12 +765,11 @@ DICOMERE FECULA DE PAPA X500G   -> solo hay Fecula de MAIZ x 450gr
 Pregunta: esas marcas las comprás en otro proveedor? Y la harina de garbanzo y la fecula de
 papa, quien te las vende?
 
-RESPUESTA:
-
+RESPUESTA: respondiendo a lo primero, te pongo un ejemplo de como figuran los fideos de quinoa de andean valley: "839 – Pasta 95% Quinoa Real Roja x 227gr", pasa que la web de zucchi no esta poniendo la marca en la descripcion, en la foto SI se ve que dice ANDEAN VALLEY. Las barritas zannas tampoco le pusieron la marca en la descripcion, figura en la foto, por ejemplo la de coco y cacao seria: "Barritas saludables Coco y Cacao DISPLAYS X 12U". lo mismo con la pasta de mani oddis, figura asi: "0537-Pasta de Maní x 350 gr x 12 unidades", solo en la foto se ve la marca ODDIS. la fecula de papa figura "0677 Fécula de Papa x 450gr". harina de garbanzo no la estoy encontrando, la puedo conseguir en babka.
 
 ---
 
-### [ ] PENDIENTE - P-027 - ZUCCHI: tamaños que no coinciden
+### [X] PENDIENTE - P-027 - ZUCCHI: tamaños que no coinciden
 
 Estos existen en Zucchi pero en otro tamaño del que pedis:
 
@@ -788,12 +796,12 @@ Pregunta: en cada uno, te sirve el tamaño grande o eso lo comprás en otro lado
 Nota: la fecula de papa la cargue igual (pedis 500g, hay 450g) porque la diferencia es
 chica y parece que el proveedor cambio la presentacion. Si me equivoque, avisame.
 
-RESPUESTA:
+RESPUESTA: hiciste lo correcto con la fecula de papa. PERO con la harina de garbanzo dicomere no la podes reemplazar por la harina de garbanzo comun que viene a granel porque son productos distintos, dicomere es una marca registrada sin tacc, y lo otro viene a granel, si hiciera falta harina de garbanzos x100g, sí habria que pedir la que figura x 2 kilos. la misma consideracion con el azucar mascabo. la avena instantanea dicomere viene en pack de 10, pedila asi porque tiene buena rotacion, quisiera comprar menos pero no lo permite entonces si pedí el pack de 10. 
 
 
 ---
 
-### [ ] PENDIENTE - P-028 - ZUCCHI: productos que no encontre
+### [X] PENDIENTE - P-028 - ZUCCHI: productos que no encontre
 
 ```
 DICOMERE SAL MARINA CON FINAS HIERBAS AHUMADA 450G
@@ -828,12 +836,17 @@ Un detalle aparte: en el pedido aparece **ZANNAS BARRA ARANDANOS X UN** y **ZANN
 ARANDANOS X1**, que parecen el mismo producto cargado dos veces con distinto nombre. Si es
 asi, conviene unificarlo en el generador.
 
-RESPUESTA:
-
+RESPUESTA: DICOMERE SAL MARINA CON FINAS HIERBAS AHUMADA 450G la compro en el almacen del celiaco o en babka.
+DICOMERE PREMEZCLA UNIVERSAL INTEGRAL PROTEICA X450G no es el mismo producto que con psyllium husk, hiciste bien en no cargarlo.
+no estoy encontrando los rebozadores party beck, probablemente no los trabajen mas.
+la marca ZANNAS no la nombra, la muestra en la foto del producto, por eso no la encontras.
+RECETAS DE ENTONCES ACETO BALSAMICO 250CC esto no, no se pide en zucchi y no es producto con buena rotacion.
+las mermeladas de arandanos y frutillas ya te especifique los nombres correctos mas arriba.
+Ya borre **ZANNAS BARRA ARANDANOS X UN** en el generador.
 
 ---
 
-### [ ] PENDIENTE - P-029 - ALMACEN: 5 productos que el proveedor ya no vende
+### [X] PENDIENTE - P-029 - ALMACEN: 5 productos que el proveedor ya no vende
 
 Al cargar el carrito de Almacen, estos 5 los rechazo la web. Busque cada uno y **ya no
 existen en la tienda**:
@@ -850,12 +863,12 @@ Tenes equivalencia confirmada para los 5, o sea que alguna vez los compraste ahi
 
 Pregunta: los seguis comprando en otro proveedor, o los sacamos del pedido?
 
-RESPUESTA:
+RESPUESTA: los sacamos, porque seguramente ya no los trabajen. pero avisame. 
 
 
 ---
 
-### [ ] PENDIENTE - P-030 - ALMACEN: CERRO AZUL ALFAJOR MOUSSE FRESA, cantidad peligrosa
+### [X] PENDIENTE - P-030 - ALMACEN: CERRO AZUL ALFAJOR MOUSSE FRESA, cantidad peligrosa
 
 **No lo cargue a proposito.** Pedis 6 unidades y la equivalencia apunta a:
 
@@ -868,7 +881,7 @@ Si cargaba 6, te llegaban **6 cajas = 72 alfajores**.
 Pregunta: cuando pedis 6 de eso, queres 6 alfajores (o sea media caja, que capaz no se
 puede) o 6 cajas? Si el proveedor solo lo vende por caja, cuantas cajas va?
 
-RESPUESTA:
+RESPUESTA: quiero 6 unidades, si la caja es de 12, seria 1 caja a pedir. pero como todavia me queda el 50% del stock, no hay que pedirla. 
 
 
 ---

@@ -1,0 +1,302 @@
+[
+ {
+  "pedido": "pepino-sj",
+  "producto": "COLINAS DEL REY ACEITE OLIVA 2L",
+  "respuesta": "P-004: no se comercializa mas, lo deshabilito en Dux. NO PEDIR."
+ },
+ {
+  "pedido": "pepino-sj",
+  "producto": "DOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO",
+  "respuesta": "P-005: Pepino no lo vende mas, lo trae de otro proveedor. NO PEDIR en Pepino."
+ },
+ {
+  "pedido": "pepino-sj",
+  "producto": "MIX FRUTOS ROJOS CUBITOS",
+  "respuesta": "P-006: ese producto no existe mas. NO PEDIR."
+ },
+ {
+  "pedido": "pepino-sj",
+  "producto": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "pepino-sj",
+  "producto": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA NEGRO 100G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "pepino-sj",
+  "producto": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "pepino-sj",
+  "producto": "MAIZ FRITO SABOR QUESO R",
+  "respuesta": "P-007: si Pepino no lo tiene, lo pide en Zucchi. NO PEDIR en Pepino."
+ },
+ {
+  "pedido": "pepino-et",
+  "producto": "COLINAS DEL REY ACEITE OLIVA 2L",
+  "respuesta": "P-004: no se comercializa mas, lo deshabilito en Dux. NO PEDIR."
+ },
+ {
+  "pedido": "pepino-et",
+  "producto": "DOÑA MAGDALENA ALFAJOR SIN AZUCAR NEGRO",
+  "respuesta": "P-005: Pepino no lo vende mas, lo trae de otro proveedor. NO PEDIR en Pepino."
+ },
+ {
+  "pedido": "pepino-et",
+  "producto": "MIX FRUTOS ROJOS CUBITOS",
+  "respuesta": "P-006: ese producto no existe mas. NO PEDIR."
+ },
+ {
+  "pedido": "pepino-et",
+  "producto": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "pepino-et",
+  "producto": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA NEGRO 100G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "pepino-et",
+  "producto": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "pepino-et",
+  "producto": "MAIZ FRITO SABOR QUESO R",
+  "respuesta": "P-007: si Pepino no lo tiene, lo pide en Zucchi. NO PEDIR en Pepino."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO ARANDANOS CON AZUCAR",
+  "respuesta": "P-014: Tati no los esta trayendo (se vencen). NO PEDIR."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO DURAZNO SIN AZUCAR",
+  "respuesta": "P-014: Tati no los esta trayendo (se vencen). NO PEDIR."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "FITCREAM HELADO DE CHOCOLATE AMARGO Y MASCARPONE",
+  "respuesta": "P-013: Consciencia la discontinuo. NO PEDIR ahi."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "FITCREAM HELADO DE DULCE DE LECHE Y BANANA SPLIT",
+  "respuesta": "P-013: Consciencia la discontinuo. NO PEDIR ahi."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "FITCREAM HELADO DE VOLCAN DE CHOCOLATE Y FRUTILLA",
+  "respuesta": "P-013: Consciencia la discontinuo. NO PEDIR ahi."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "JULICROC PALITOS SALADOS 150G",
+  "respuesta": "P-013 y P-024: discontinuados. NO PEDIR."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "NOTCO NOT DULCE DE LECHE 250G",
+  "respuesta": "P-016: deshabilitado por un tiempo. NO PEDIR."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "NOTCO NOT ICE CREAM SABORES SURTIDOS GRANDE 330G",
+  "respuesta": "P-016: los helados los venden en verano. NO PEDIR ahora."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "VENTO BUDIN CACAO NUEZ X500GR CON HARINA ALMENDRA",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "VENTO BUDIN LIMON Y GLASE X 500 CON HARINA DE ALMENDRAS",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "VENTO COOKIES CHIP DE CHOCOLATE CON HARINA ALMENDRA X150",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "VENTO PEPAS CON MEMBRILLO KETO",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "VENTO TIRAMISU KETO",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA 50G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 50G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "FELICES LAS VACAS YOGUR WHOLE LIFE COCURT -300G-",
+  "respuesta": "P-015: discontinuado y de baja rotacion. NO PEDIR."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA NEGRO 100G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 50G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-sj",
+  "producto": "VENTO PEPAS DE CACAO CON FRUTOS ROJOS",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO ARANDANOS CON AZUCAR",
+  "respuesta": "P-014: Tati no los esta trayendo (se vencen). NO PEDIR."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO DURAZNO SIN AZUCAR",
+  "respuesta": "P-014: Tati no los esta trayendo (se vencen). NO PEDIR."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "FITCREAM HELADO DE CHOCOLATE AMARGO Y MASCARPONE",
+  "respuesta": "P-013: Consciencia la discontinuo. NO PEDIR ahi."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "FITCREAM HELADO DE DULCE DE LECHE Y BANANA SPLIT",
+  "respuesta": "P-013: Consciencia la discontinuo. NO PEDIR ahi."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "FITCREAM HELADO DE VOLCAN DE CHOCOLATE Y FRUTILLA",
+  "respuesta": "P-013: Consciencia la discontinuo. NO PEDIR ahi."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "JULICROC PALITOS SALADOS 150G",
+  "respuesta": "P-013 y P-024: discontinuados. NO PEDIR."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "NOTCO NOT DULCE DE LECHE 250G",
+  "respuesta": "P-016: deshabilitado por un tiempo. NO PEDIR."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "NOTCO NOT ICE CREAM SABORES SURTIDOS GRANDE 330G",
+  "respuesta": "P-016: los helados los venden en verano. NO PEDIR ahora."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "VENTO BUDIN CACAO NUEZ X500GR CON HARINA ALMENDRA",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "VENTO BUDIN LIMON Y GLASE X 500 CON HARINA DE ALMENDRAS",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "VENTO COOKIES CHIP DE CHOCOLATE CON HARINA ALMENDRA X150",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "VENTO MUFFINS KETO FRUTOS ROJOS Y NUECES X1",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "VENTO PEPA CON DULCE DE LECHE",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "VENTO PEPAS CON MEMBRILLO KETO",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "SRI SRI PASTA DENTAL EN GEL ENCIAS SANAS CON HINOJO Y MENTA 100G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA 50G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 50G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "FELICES LAS VACAS YOGUR WHOLE LIFE COCURT -300G-",
+  "respuesta": "P-015: discontinuado y de baja rotacion. NO PEDIR."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA NEGRO 100G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 50G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "VENTO PEPAS DE CACAO CON FRUTOS ROJOS",
+  "respuesta": "P-011: Consciencia no los trae o los deshabilito."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "FELICES LAS VACAS YOGURT COCO 300GR",
+  "respuesta": "P-015: discontinuado y de baja rotacion. NO PEDIR."
+ },
+ {
+  "pedido": "cv-et",
+  "producto": "SRI PSRIASTA DENTAL EXTRA FRESH PIMIENTA ROJO 50G",
+  "respuesta": "P-012: Pepino solo trabaja la verde clasica y la extra fresh x100g. El resto no."
+ }
+]

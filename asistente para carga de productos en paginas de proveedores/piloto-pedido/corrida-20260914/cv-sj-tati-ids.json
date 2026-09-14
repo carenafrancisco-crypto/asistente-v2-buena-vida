@@ -1,0 +1,62 @@
+[
+ {
+  "product_id": "9210",
+  "cant": 1,
+  "nombre": "Resveratrol x 50 capsulas- ALUNEXA",
+  "bv": "ALUNEXA RESVERATROL 50CAP",
+  "url": "https://conscienciav.adhoc.ar/shop/4300-resveratrol-x-50-capsulas-alunexa-10420?search=ALUNEXA",
+  "template_id": "10420",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3658",
+  "cant": 1,
+  "nombre": "Quesoja x360g - Soyland",
+  "bv": "SOYLAND QUESOJA 360G",
+  "url": "https://conscienciav.adhoc.ar/shop/143-quesoja-x360g-soyland-4868?search=Soyland",
+  "template_id": "4868",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9270",
+  "cant": 10,
+  "nombre": "Caja x12u - Barrita PROTEICA de MANI s/AZUCAR - Nutriraw",
+  "bv": "NUTRIRAW BARRA PROTEICA DE MANI S/AZUCAR X1",
+  "url": "https://conscienciav.adhoc.ar/shop/4351-caja-x12u-barrita-proteica-de-mani-s-azucar-nutriraw-10480?search=Nutriraw",
+  "template_id": "10480",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7641",
+  "cant": 12,
+  "nombre": "Caja x12 barritas - Protein Bar - Pont",
+  "bv": "PONT BARRA PROTEICA VEGANA 17G DE PROTE",
+  "url": "https://conscienciav.adhoc.ar/shop/2851-caja-x12-barritas-protein-bar-pont-8851?search=Pont",
+  "template_id": "8851",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3859",
+  "cant": 10,
+  "nombre": "Caja x12 barritas proteicas - CHOCOLATE - Holsom",
+  "bv": "HOLSOM BARRA PROTEICA DE CHOCOLATE",
+  "url": "https://conscienciav.adhoc.ar/shop/3601-caja-x12-barritas-proteicas-chocolate-holsom-5069?search=Holsom",
+  "template_id": "5069",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4279",
+  "cant": 1,
+  "nombre": "Snack GREENCROPS sabor PAPINES c/NUEZ MOSCADA x45g - Crowie",
+  "bv": "SNACK CROWIE GREEN CROP PAPINES",
+  "url": "https://conscienciav.adhoc.ar/shop/2628-snack-greencrops-sabor-papines-c-nuez-moscada-x45g-crowie-5489?search=Crowie",
+  "template_id": "5489",
+  "cambio_id": true,
+  "tiene_variantes": true
+ }
+]

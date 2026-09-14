@@ -1,0 +1,116 @@
+[
+ {
+  "bv": "CIRUELAS SIN CAROZO",
+  "cant": 4,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Ciruelas D`gen sin Carozo 110-132 x 1kg",
+    "product_id": "2651",
+    "sku": "FDCDSC110BS01",
+    "url": "https://distribuidorapepino.com.ar/shop/fdcdsc110bs01-ciruelas-d-gen-sin-carozo-110-132-x-1kg-2651?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Ciruelas D`gen sin Carozo 110-132 x 5kg ",
+    "product_id": "2652",
+    "sku": "FDCDSC110CJ05",
+    "url": "https://distribuidorapepino.com.ar/shop/fdcdsc110cj05-ciruelas-d-gen-sin-carozo-110-132-x-5kg-2652?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Ciruelas D`gen sin Carozo 88-110 x 1kg",
+    "product_id": "2484",
+    "sku": "FDCDSCBS001",
+    "url": "https://distribuidorapepino.com.ar/shop/fdcdscbs001-ciruelas-d-gen-sin-carozo-88-110-x-1kg-2484?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Ciruelas D`gen sin carozo 88-110 x 3kg",
+    "product_id": "2485",
+    "sku": "FDCDSCBS003",
+    "url": "https://distribuidorapepino.com.ar/shop/fdcdscbs003-ciruelas-d-gen-sin-carozo-88-110-x-3kg-2485?page=21",
+    "score": 0
+   },
+   {
+    "nombre": "Ciruelas D`gen sin Carozo 88-110 x 5kg",
+    "product_id": "2486",
+    "sku": "FDCDSCCJ005",
+    "url": "https://distribuidorapepino.com.ar/shop/fdcdsccj005-ciruelas-d-gen-sin-carozo-88-110-x-5kg-2486?page=21",
+    "score": 0
+   }
+  ],
+  "motivo": "quedan 2 productos distintos, no elijo yo"
+ },
+ {
+  "bv": "CASTAÑAS DE CAJU PARTIDAS",
+  "cant": 3,
+  "estado_previo": "sugerido_medio",
+  "candidatos": [
+   {
+    "nombre": "Castañas de Caju partidas SP3 x 1kg",
+    "product_id": "4198",
+    "sku": "FSCJSP3BS001",
+    "url": "https://distribuidorapepino.com.ar/shop/fscjsp3bs001-castanas-de-caju-partidas-sp3-x-1kg-4198?page=19",
+    "score": 0
+   },
+   {
+    "nombre": "Castañas de Caju partidas SP3 x 22,68kg",
+    "product_id": "4200",
+    "sku": "FSCJSP3CJ2268",
+    "url": "https://distribuidorapepino.com.ar/shop/fscjsp3cj2268-castanas-de-caju-partidas-sp3-x-22-68kg-4200?page=19",
+    "score": 0
+   },
+   {
+    "nombre": "Castañas de Caju partidas SP3 x 3kg",
+    "product_id": "4199",
+    "sku": "FSCJSP3BS003",
+    "url": "https://distribuidorapepino.com.ar/shop/fscjsp3bs003-castanas-de-caju-partidas-sp3-x-3kg-4199?page=19",
+    "score": 0
+   },
+   {
+    "nombre": "Castañas de Caju P3 partidas Dunorte Brasil x 1kg",
+    "product_id": "2865",
+    "sku": "FSCASP3BS001",
+    "url": "https://distribuidorapepino.com.ar/shop/fscasp3bs001-castanas-de-caju-p3-partidas-dunorte-brasil-x-1kg-2865?page=18",
+    "score": 0
+   },
+   {
+    "nombre": "Castañas de Caju P3 partidas Dunorte Brasil x 3kg",
+    "product_id": "2866",
+    "sku": "FSCASP3BS003",
+    "url": "https://distribuidorapepino.com.ar/shop/fscasp3bs003-castanas-de-caju-p3-partidas-dunorte-brasil-x-3kg-2866?page=18",
+    "score": 0
+   }
+  ],
+  "motivo": "quedan 3 productos distintos, no elijo yo"
+ },
+ {
+  "bv": "ENTRE NUTS BARRA PROTEICA CHOCO MANI",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "ENTRE NUTS BARRA PROTEICA LEMON PIE",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ },
+ {
+  "bv": "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO",
+  "cant": 10,
+  "estado_previo": "sin_match",
+  "candidatos": [],
+  "motivo": "no hay nada parecido en el catalogo"
+ }
+]

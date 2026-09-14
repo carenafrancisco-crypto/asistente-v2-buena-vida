@@ -52861,6 +52861,39 @@
       "actualizado_en": "2026-08-18T16:15:19+00:00"
     },
     {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "ALUNEXA RESVERATROL 50CAP",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "10420",
+      "producto_proveedor": "Resveratrol x 50 capsulas- ALUNEXA",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/4300-resveratrol-x-50-capsulas-alunexa-10420?search=ALUNEXA",
+      "precio_referencia": "11.374,99",
+      "package_size": {
+        "value": 50.0,
+        "family": "unidad",
+        "multiplier": 50,
+        "title": "Resveratrol x 50 capsulas- ALUNEXA",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "Resveratrol x 50 capsulas- ALUNEXA",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T16:02:22+00:00",
+      "criterio_decision": {
+        "motivo": "Tati dio el nombre exacto del proveedor en PREGUNTAS PARA TATI.txt (P-016/P-018/P-019)",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
       "proveedor": "CONSCIENCIAV",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "101",
@@ -61154,6 +61187,39 @@
       "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
+      "producto_buena_vida": "HOLSOM BARRA PROTEICA DE CHOCOLATE",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "5069",
+      "producto_proveedor": "Caja x12 barritas proteicas - CHOCOLATE - Holsom",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/3601-caja-x12-barritas-proteicas-chocolate-holsom-5069?search=Holsom",
+      "precio_referencia": "37.243,80",
+      "package_size": {
+        "value": 12.0,
+        "family": "unidad",
+        "multiplier": 12,
+        "title": "Caja x12 barritas proteicas - CHOCOLATE - Holsom",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "Caja x12 barritas proteicas - CHOCOLATE - Holsom",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T16:02:27+00:00",
+      "criterio_decision": {
+        "motivo": "Tati dio el nombre exacto del proveedor en PREGUNTAS PARA TATI.txt (P-016/P-018/P-019)",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
       "producto_buena_vida": "HOLSOM BARRA PROTEICA MANI PEANUT BUTTER",
       "proveedor_operativo": "CONSCIENCIA V",
       "proveedor_operativo_2": "",
@@ -64984,6 +65050,39 @@
       "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
+      "producto_buena_vida": "MUNDO VEGETAL PANCAKES PROTEICOS AVENA Y ALMENDRAS",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "10618",
+      "producto_proveedor": "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mundo Vegetal",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/459-pancakes-proteicos-de-avena-almendras-y-semillas-de-zapallo-x4u-mundo-vegetal-10618?search=Mundo+Vegetal",
+      "precio_referencia": "3.875,69",
+      "package_size": {
+        "value": 4.0,
+        "family": "unidad",
+        "multiplier": 4,
+        "title": "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mundo Vegetal",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mundo Vegetal",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T16:02:28+00:00",
+      "criterio_decision": {
+        "motivo": "Tati dio el nombre exacto del proveedor en PREGUNTAS PARA TATI.txt (P-016/P-018/P-019)",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
       "producto_buena_vida": "MUNDO VEGETAL PREMEZCLA PARA PIZZA PROTEICA X450G",
       "proveedor_operativo": "CONSCIENCIA V",
       "proveedor_operativo_2": "",
@@ -65695,6 +65794,38 @@
       "actualizado_en": "2026-06-19T16:29:16+00:00"
     },
     {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "NATURALRROZ PIZZA MUZZARELLA",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "4841",
+      "producto_proveedor": "Pizza c/QUESO x300g - Naturalrroz",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/1469-pizza-c-queso-x300g-naturalrroz-4841?search=Naturalrroz",
+      "precio_referencia": "4.593,60",
+      "package_size": {
+        "value": 0.3,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Pizza c/QUESO x300g - Naturalrroz"
+      },
+      "busqueda_usable": "Pizza c/QUESO x300g - Naturalrroz",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T16:02:30+00:00",
+      "criterio_decision": {
+        "motivo": "Tati dio el nombre exacto del proveedor en PREGUNTAS PARA TATI.txt (P-016/P-018/P-019)",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
       "proveedor": "CONSCIENCIAV",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "60002",
@@ -66249,6 +66380,38 @@
       "usable_directo": true,
       "origen": "confirmado_por_usuario",
       "actualizado_en": "2026-07-08T00:00:41+00:00"
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "NOTCO NOT MILA MEAT",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "4781",
+      "producto_proveedor": "NotMilaMeat 2x110g - Nueva receta - NotCo",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/1228-notmilameat-2x110g-nueva-receta-notco-4781?search=NotMilaMeat",
+      "precio_referencia": "4.368,35",
+      "package_size": {
+        "value": 0.11,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "NotMilaMeat 2x110g - Nueva receta - NotCo"
+      },
+      "busqueda_usable": "NotMilaMeat 2x110g - Nueva receta - NotCo",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T16:02:30+00:00",
+      "criterio_decision": {
+        "motivo": "Tati dio el nombre exacto del proveedor en PREGUNTAS PARA TATI.txt (P-016/P-018/P-019)",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIA V",
@@ -67221,7 +67384,7 @@
       "product_id_proveedor": "10480",
       "producto_proveedor": "Caja x12u - Barrita PROTEICA de MANI s/AZUCAR - Nutriraw",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/4351-caja-x12u-barrita-proteica-de-mani-s-azucar-nutriraw-10480?search=NUTRIRAW",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/4351-caja-x12u-barrita-proteica-de-mani-s-azucar-nutriraw-10480?search=Nutriraw",
       "precio_referencia": "19.089,98",
       "package_size": {
         "value": 12.0,
@@ -67235,11 +67398,11 @@
       "confianza": 1,
       "requiere_revision": false,
       "usable_directo": true,
-      "origen": "ia_navegacion",
-      "actualizado_en": "2026-09-14T13:37:30+00:00",
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T16:02:24+00:00",
       "criterio_decision": {
-        "motivo": "unico candidato exacto",
-        "fuente": "busqueda en vivo",
+        "motivo": "Tati dio el nombre exacto del proveedor en PREGUNTAS PARA TATI.txt (P-016/P-018/P-019)",
+        "fuente": "respuesta de Tati",
         "fecha": "2026-09-14"
       }
     },
@@ -68196,6 +68359,39 @@
       "usable_directo": false,
       "origen": "catalogo_conscienciav_aprendido",
       "actualizado_en": "2026-06-19T16:29:52+00:00"
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "PONT BARRA PROTEICA VEGANA 17G DE PROTE",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "8851",
+      "producto_proveedor": "Caja x12 barritas - Protein Bar - Pont",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/2851-caja-x12-barritas-protein-bar-pont-8851?search=Pont",
+      "precio_referencia": "25.721,55",
+      "package_size": {
+        "value": 12.0,
+        "family": "unidad",
+        "multiplier": 12,
+        "title": "Caja x12 barritas - Protein Bar - Pont",
+        "kind": "units_only"
+      },
+      "busqueda_usable": "Caja x12 barritas - Protein Bar - Pont",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T16:02:26+00:00",
+      "criterio_decision": {
+        "motivo": "Tati dio el nombre exacto del proveedor en PREGUNTAS PARA TATI.txt (P-016/P-018/P-019)",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
     },
     {
       "proveedor": "CONSCIENCIA V",
@@ -70562,6 +70758,38 @@
       "proveedor": "CONSCIENCIA V",
       "proveedor_key": "conscienciav",
       "codigo_buena_vida": "",
+      "producto_buena_vida": "SNACK CROWIE GREEN CROP PAPINES",
+      "proveedor_operativo": "CONSCIENCIA V",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "5489",
+      "producto_proveedor": "Snack GREENCROPS sabor PAPINES c/NUEZ MOSCADA x45g - Crowie",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/2628-snack-greencrops-sabor-papines-c-nuez-moscada-x45g-crowie-5489?search=Crowie",
+      "precio_referencia": "1.038,47",
+      "package_size": {
+        "value": 0.045,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Snack GREENCROPS sabor PAPINES c/NUEZ MOSCADA x45g - Crowie"
+      },
+      "busqueda_usable": "Snack GREENCROPS sabor PAPINES c/NUEZ MOSCADA x45g - Crowie",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T16:02:29+00:00",
+      "criterio_decision": {
+        "motivo": "Tati dio el nombre exacto del proveedor en PREGUNTAS PARA TATI.txt (P-016/P-018/P-019)",
+        "fuente": "respuesta de Tati",
+        "fecha": "2026-09-14"
+      }
+    },
+    {
+      "proveedor": "CONSCIENCIA V",
+      "proveedor_key": "conscienciav",
+      "codigo_buena_vida": "",
       "producto_buena_vida": "SNACK CROWIE GREEN CROPS TOMATE",
       "proveedor_operativo": "CONSCIENCIA V",
       "proveedor_operativo_2": "",
@@ -70702,7 +70930,7 @@
       "product_id_proveedor": "4792",
       "producto_proveedor": "NUGGETS de TOFU x300g - Soyana",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/292-nuggets-de-tofu-x300g-soyana-4792?search=NUGGETS",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/292-nuggets-de-tofu-x300g-soyana-4792?search=Soyana",
       "precio_referencia": "7.952,10",
       "package_size": {
         "value": 0.3,
@@ -70715,11 +70943,11 @@
       "confianza": 1,
       "requiere_revision": false,
       "usable_directo": true,
-      "origen": "ia_navegacion",
-      "actualizado_en": "2026-09-14T13:54:10+00:00",
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T16:02:25+00:00",
       "criterio_decision": {
-        "motivo": "unico candidato exacto",
-        "fuente": "busqueda en vivo",
+        "motivo": "Tati dio el nombre exacto del proveedor en PREGUNTAS PARA TATI.txt (P-016/P-018/P-019)",
+        "fuente": "respuesta de Tati",
         "fecha": "2026-09-14"
       }
     },
@@ -70779,7 +71007,7 @@
       "product_id_proveedor": "4868",
       "producto_proveedor": "Quesoja x360g - Soyland",
       "descripcion_proveedor": "",
-      "url_proveedor": "https://conscienciav.adhoc.ar/shop/143-quesoja-x360g-soyland-4868?search=SOYLAND",
+      "url_proveedor": "https://conscienciav.adhoc.ar/shop/143-quesoja-x360g-soyland-4868?search=Soyland",
       "precio_referencia": "4.640,00",
       "package_size": {
         "value": 0.36,
@@ -70792,11 +71020,11 @@
       "confianza": 1,
       "requiere_revision": false,
       "usable_directo": true,
-      "origen": "ia_navegacion",
-      "actualizado_en": "2026-09-14T13:37:26+00:00",
+      "origen": "manual_tati",
+      "actualizado_en": "2026-09-14T16:02:23+00:00",
       "criterio_decision": {
-        "motivo": "unico candidato exacto",
-        "fuente": "busqueda en vivo",
+        "motivo": "Tati dio el nombre exacto del proveedor en PREGUNTAS PARA TATI.txt (P-016/P-018/P-019)",
+        "fuente": "respuesta de Tati",
         "fecha": "2026-09-14"
       }
     },
@@ -139885,5 +140113,5 @@
       "actualizado_en": "2026-06-19T16:31:19+00:00"
     }
   ],
-  "actualizado_en": "2026-09-14T13:54:13+00:00"
+  "actualizado_en": "2026-09-14T16:02:31+00:00"
 }
