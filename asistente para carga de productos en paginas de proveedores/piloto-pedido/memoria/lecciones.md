@@ -236,3 +236,32 @@ intentar devolverlas a su valor anterior tampoco entraron, porque ya no habia st
 **Regla:** `set_qty` sirve para BAJAR una cantidad o para borrar (cero). Para SUBIR, mirar
 primero el stock, o subir con `add_qty` de a poco. Y nunca corregir una cantidad sin
 guardar antes cuanto habia, porque un fallo te deja peor que como estabas.
+
+---
+
+## L-012 - La rotacion decide, no el precio por kilo
+
+**Origen:** Francisco, 2026-09-14, explicando por que tantas decisiones tienen que ir a Tati.
+
+La pregunta no es "cual pack conviene por kilo". Es **"en cuanto tiempo lo vendo"**.
+
+```
+meses_de_stock = tamaño del pack / venta mensual del producto
+```
+
+- Ciruelas pasas, se venden varios kg por mes, el pedido pide 2 kg y hay caja de 5:
+  **se compra la de 5**. El mes que viene se vende el resto y sale mas barato el kilo.
+- Algo que vende 300 g por mes, hay de 500 g y de 5 kg:
+  **va la de 500 g**, aunque el kilo salga la mitad. 5 kg son mas de un año de stock.
+
+Los dos casos tienen la MISMA forma ("el pack grande sale mas barato por kilo") y la
+decision es opuesta. Por eso ninguna regla de precio ni de tamaño lo resuelve solo.
+
+En verano se achica todo lo que se pone feo (polillas, gorgojos, heladera). Ver C-001.
+
+**Regla mientras no haya datos de venta:** cuando haya que elegir entre dos tamaños del
+mismo producto y no se sepa la rotacion, **no elegir**: va a revision de Tati. Medido el
+2026-09-14: de 72 productos pendientes, 63 son exactamente esto.
+
+**Lo que destraba esto de verdad** no es un criterio mejor, es el dato: ventas por producto
+y por sucursal. Ver P-010.

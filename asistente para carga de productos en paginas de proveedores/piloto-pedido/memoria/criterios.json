@@ -118,5 +118,35 @@
   "_que_es": "Marcas confirmadas como no disponibles en un proveedor. Evita re-buscarlas todas las semanas. Solo se agrega una marca aca cuando Tati lo confirma, nunca por no haberla encontrado una vez.",
   "conscienciav": [],
   "pepino": []
+ },
+ "rotacion_manda": {
+  "pregunta": "C-014",
+  "respondido": true,
+  "respondido_en": "2026-09-14",
+  "descripcion": "LA variable que define casi todas las decisiones de cantidad y de tamaño de pack",
+  "valor": "La pregunta no es 'cual pack conviene por kilo', es 'en cuanto tiempo lo vendo'. Si el producto tiene buena salida, comprar el pack grande esta BIEN aunque el pedido pida menos: lo que sobra se vende el mes que viene y sale mas barato el kilo. Si el producto tiene poca salida, el pack grande NO va aunque convenga por kilo: te clavas con la mercaderia. La cuenta es: meses_de_stock = cantidad_del_pack / venta_mensual. Si da mas o menos un mes o dos, comprar el grande. Si da muchos meses, el chico.",
+  "cita_tati": "SI ES UN PRODUCTO QUE EN EL NEGOCIO SE VENDA BIEN, VARIOS KILOS POR MES, Y RESULTA QUE EL GENERADOR DE PEDIDOS PIDE 2 KILOS (EJEMPLO 2 KILOS DE CIRUELA PASAS), SI PEPINO VENDE CAJAS POR 5 KILOS, O POR 1 KILO, SI LA DE 5 CONVIENE MAS, SE COMPRA LA DE 5, TOTAL EL MES QUE VIENE SE VENDE EL RESTO. NO TE CLAVAS CON LA MERCADERIA. DISTINTO ES SEGUIR ESA LOGICA CON PRODUCTOS QUE SE VENDAN POCO, Y A LO MEJOR VENDES 300 GRAMOS POR MES, NO PODES COMPRAR 5 KILOS AUNQUE CONVENGA SOBRE UN PAQUETE DE MEDIO KILO. TAMBIEN DEPENDE LA EPOCA DEL AÑO, COSAS QUE SE PUEDAN PONER FEAS, AHI EN VERANO HAY QUE MATIZAR TODA ESTA LOGICA.",
+  "dicho_por": "Francisco, 2026-09-14",
+  "ejemplos": [
+   {
+    "producto": "ciruelas pasas",
+    "venta": "varios kg por mes",
+    "pedido": "2 kg",
+    "packs": "1 kg o 5 kg",
+    "decision": "la de 5 kg",
+    "por_que": "se vende el resto el mes que viene"
+   },
+   {
+    "producto": "algo de poca salida",
+    "venta": "300 g por mes",
+    "pedido": "poco",
+    "packs": "500 g o 5 kg",
+    "decision": "la de 500 g",
+    "por_que": "5 kg serian mas de un año de stock, aunque el kilo salga mas barato"
+   }
+  ],
+  "matiz_de_temporada": "En verano se achica todo lo que se puede poner feo: lentejas, harina integral, mani, garbanzos, avena (polillas y gorgojos). Ver C-001. Cerca de las fiestas sube la almendra con chocolate; en verano suben helados, yogures, jugos y granolas.",
+  "efecto_hoy": "NO SE PUEDE APLICAR TODAVIA: falta el dato de venta mensual por producto y por sucursal. Mientras no exista, cuando haya que elegir entre dos tamaños del mismo producto va a revision de Tati en vez de resolverse solo. Ver P-010 en pendientes-para-terminal.md.",
+  "dato_que_falta": "ventas por producto y por sucursal, de los ultimos meses, desde Dux"
  }
 }

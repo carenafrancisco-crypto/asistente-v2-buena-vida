@@ -233,3 +233,40 @@ cargo 7 cajas de 10"*.
 sistema le borra el `X100G` al nombre. Falta ignorarla en `normalize_product_key()`.
 
 Los 13 criterios con la cita textual estan en `memoria/criterios.json`.
+
+## P-010 - Traer las ventas de Dux: es lo que mas destraba (2026-09-14)
+
+Francisco: *"seria importante que el sistema pueda leer perfectamente via API de Dux los
+movimientos de mercaderia en el negocio y aprenda"*. Y Tati, en C-001 y C-002, dice lo
+mismo dos veces: *"tendrias que ingresar a los informes de ventas de dux por sucursal,
+seria un golazo que puedas analizar ventas del mes anterior para saber que comprar"*.
+
+**Por que importa mas que cualquier otra mejora:** de los 72 productos que hoy esperan a
+Tati, **63 son elegir entre dos tamaños del mismo producto**. Esa decision es
+`meses_de_stock = pack / venta_mensual` (L-012, C-014). Con el dato de venta se resuelven
+solos. Sin el dato, no hay criterio que los resuelva: la misma situacion se decide al reves
+segun el producto.
+
+**La mitad del camino ya esta hecha.** En `app web/app/services/dux_sync_service.py`:
+
+- `settings.dux_base_url` = `https://erp.duxsoftware.com.ar/WSERP/rest/services`
+- `settings.dux_token` ya configurado
+- `_dux_get(settings, endpoint, params, cancel_flag)` resuelve auth, timeout y el 429
+  (espera 6 segundos y reintenta)
+- `_dux_importar_stock()` ya pagina de a 50 con offset
+
+Hoy se llama a UN solo endpoint: `items` (productos y stock). Falta el de ventas.
+
+**Lo que falta, en orden:**
+
+1. Averiguar el endpoint de comprobantes/facturas de la API de Dux (no esta en el codigo).
+2. Traer las ventas de los ultimos 3 a 6 meses, por producto y **por sucursal** (Tati fue
+   explicita: el criterio NO es el mismo en las dos, C-010).
+3. Guardarlo como `datos/ventas_por_producto.json`: codigo BV, sucursal, unidades y kg por
+   mes.
+4. Usarlo en la eleccion de pack: calcular meses_de_stock y aplicar C-014.
+5. Recien ahi bajar a revision de Tati solo lo que siga siendo dudoso.
+
+**Ojo con el paso 2:** hay que mirar cuanto tarda y cuantas llamadas son antes de meterlo en
+el flujo del pedido. Si tarda, se corre aparte y se deja cacheado, no en vivo mientras Tati
+espera.
