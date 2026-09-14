@@ -270,3 +270,44 @@ Hoy se llama a UN solo endpoint: `items` (productos y stock). Falta el de ventas
 **Ojo con el paso 2:** hay que mirar cuanto tarda y cuantas llamadas son antes de meterlo en
 el flujo del pedido. Si tarda, se corre aparte y se deja cacheado, no en vivo mientras Tati
 espera.
+
+## Estado al cerrar el 2026-09-14
+
+**Los 4 carritos estan armados, verificados mirandolos, y SIN COMPRAR.**
+
+| Carrito | Productos | Total | Cuenta |
+|---|---|---|---|
+| Pepino San Jorge | 59 | $1.599.228 | Tatiana Cañeti |
+| Pepino El Trebol | 63 | $1.358.617 | Melani Huens |
+| Consciencia V San Jorge | 136 | $1.636.342 | Tatiana Cañeti |
+| Consciencia V El Trebol | 134 | $1.777.240 | Melani |
+
+Consciencia Vegana El Trebol venia de $9.079.856 antes de corregir las cantidades.
+
+Lo que falta de cada pedido son productos sin stock, discontinuados, o que Tati dijo que
+no van. Las 72 preguntas de producto las contesto todas y estan aplicadas.
+
+### Lo que hay que arreglar en el codigo (no se toco todavia)
+
+1. **El calculo de packs no esta en el codigo.** Se hizo a mano en esta corrida. Tiene que
+   estar en `_compute_units_from_pack()`: leer las unidades por pack del NOMBRE del
+   proveedor ("Caja x12", "x 10u") y dividir. Hoy solo divide cuando la cantidad viene en
+   kilos. Es el error de los 9 millones (L-016).
+
+2. **`gasto_excesivo()` existe y nadie la llama.** Esta en `app_local/server.py` con tests.
+   Hay que correrla con el total del carrito al terminar de cargar (C-011).
+
+3. **El lector del carrito no lee precios.** `carrito-odoo.js` saca nombre y cantidad. Sin
+   el precio no se puede detectar un carrito inflado (L-017).
+
+4. **13 equivalencias confirmadas cuyo "producto del proveedor" es el nombre de la tienda**
+   ("El Almacen del Celiaco"), sin codigo ni SKU. Son `confirmado_por_usuario`, asi que no
+   se pisan: hay que preguntarle a Tati si las pasa a pendiente.
+
+5. **"DURAZNO MEDALLON" apunta a "Pelon x 1kg"** en Pepino, y son productos distintos
+   (Pepino vende los dos). La equivalencia es `confirmado_por_usuario`. El carrito ya se
+   arreglo a mano; la equivalencia no.
+
+6. **P-010 sigue siendo lo que mas destraba**: las ventas de Dux ya se bajan con
+   `scripts/bajar_ventas_dux.py` (14.286 facturas, 4 minutos). Falta usarlas para decidir
+   tamaño de pack con C-014, en vez de la regla floja "va el mas chico".
