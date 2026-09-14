@@ -51,19 +51,36 @@ def leer_token() -> str:
     return m.group(1)
 
 
-def pedir(cliente: httpx.Client, params: dict) -> dict:
-    """Un GET, respetando el Retry-After si el servidor lo pide."""
+def pedir(cliente: httpx.Client, params: dict) -> dict | None:
+    """Un GET, con reintentos. Devuelve None si una pagina no sale despues de insistir.
+
+    El servidor devuelve 400 de vez en cuando sin motivo: el 2026-09-14 corto una bajada
+    de 6 meses en el offset 550, y la misma llamada repetida un minuto despues dio 200.
+    Por eso se reintenta y, si igual no sale, se saltea esa pagina y se sigue: perder 50
+    facturas es mucho mejor que perder toda la descarga.
+    """
     for intento in range(6):
         time.sleep(ESPERA)
-        r = cliente.get(f"{BASE}/v2/facturas", params=params, timeout=90.0)
+        try:
+            r = cliente.get(f"{BASE}/v2/facturas", params=params, timeout=90.0)
+        except httpx.RequestError as e:
+            print(f"    red: {str(e)[:60]}, reintento {intento + 1}/6")
+            time.sleep(2 * (intento + 1))
+            continue
+        if r.status_code == 200:
+            return r.json()
         if r.status_code == 429:
             espera = float(r.headers.get("Retry-After", 2))
             print(f"    limite alcanzado, espero {espera:g}s")
             time.sleep(espera)
             continue
+        if r.status_code in (400, 500, 502, 503, 504):
+            print(f"    {r.status_code} en offset {params.get('offset')}, reintento {intento + 1}/6")
+            time.sleep(2 * (intento + 1))
+            continue
         r.raise_for_status()
-        return r.json()
-    raise RuntimeError("no pude con el limite de peticiones despues de 6 intentos")
+    print(f"    NO SALIO el offset {params.get('offset')} despues de 6 intentos, lo salteo")
+    return None
 
 
 def bajar(meses: int) -> dict:

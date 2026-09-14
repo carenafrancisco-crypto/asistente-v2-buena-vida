@@ -265,3 +265,40 @@ mismo producto y no se sepa la rotacion, **no elegir**: va a revision de Tati. M
 
 **Lo que destraba esto de verdad** no es un criterio mejor, es el dato: ventas por producto
 y por sucursal. Ver P-010.
+
+---
+
+## L-013 - La rotacion resuelve el TAMAÑO, no la IDENTIDAD
+
+**Origen:** 2026-09-14, despues de bajar 6 meses de ventas de Dux.
+
+Yo dije que con el dato de ventas se resolvian solos 63 de los 72 productos que esperan a
+Tati. **Era falso.** Se resolvian cero.
+
+El dato de rotacion contesta "que tamaño compro":
+
+```
+ENTRE NUTS BARRA PROTEICA CHOCO MANI   (vende 7,5 por mes)
+   Barritas de Mani y Chocolate blanco x 50grs x 12    0,1 meses de stock
+   Barritas de Mani y Chocolate semiamargo x 50grs     0,1 meses de stock
+```
+
+Las dos dan lo mismo, porque la pregunta no era el tamaño: era **cual de los dos sabores**.
+Eso la rotacion no lo sabe y no lo va a saber nunca.
+
+Medido sobre los 72 pendientes: **ninguno es una decision de tamaño**. Son todos de
+identidad (que sabor, que marca, que calibre, light o comun).
+
+**Regla:** antes de prometer que un dato nuevo resuelve un pendiente, mirar de que tipo es
+el pendiente. Dos preguntas distintas:
+
+- *que tamaño compro* -> la resuelve la rotacion (C-014)
+- *cual de estos productos es* -> la resuelve Tati, o una busqueda mejor
+
+**Donde si sirve la rotacion:** en las decisiones de tamaño que hoy toma el piloto solo con
+la regla "va el mas chico". El 2026-09-14 fueron 19; de esas, 4 tenian venta conocida y las
+4 estaban bien. O sea que el dato todavia no corrigio nada, pero de ahora en mas cada
+eleccion de tamaño se puede verificar en vez de adivinar.
+
+**Cruce con las ventas:** por nombre normalizado cruzan 1257 productos, por `cod_item`
+1058. Conviene probar los dos: primero el codigo, y el nombre como respaldo.
