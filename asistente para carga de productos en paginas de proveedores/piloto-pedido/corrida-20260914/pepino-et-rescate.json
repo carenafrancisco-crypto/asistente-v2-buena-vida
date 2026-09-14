@@ -1,0 +1,42 @@
+[
+ {
+  "product_id": "4470",
+  "cant": 8,
+  "nombre": "Semillas de Chia x 1kg - Cundis",
+  "bv": "CHIA SEMILLLA",
+  "url": "https://distribuidorapepino.com.ar/shop/sechiakpq001-semillas-de-chia-x-1kg-x-1u-cundis-4532",
+  "template_id": "4532",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3071",
+  "cant": 3,
+  "nombre": "Pasta dental ayurvedica en gel Sudanta Encias sanas con hinojo y menta",
+  "bv": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 50G",
+  "url": "https://distribuidorapepino.com.ar/shop/cspdashmc5001-pasta-dental-ayurvedica-en-gel-sudanta-encias-sanas-con-hinojo-y-menta-x-50grs-x-1u-sri-sri-3100",
+  "template_id": "3100",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4148",
+  "cant": 12,
+  "nombre": "Barritas de Castañas de Caju y Chocolate semiamargo x 50grs x 12u x 1 ",
+  "bv": "QUE LO PALEO CASTAÑAS DE CAJU Y CHOCO SEMIAMARGO",
+  "url": "https://distribuidorapepino.com.ar/shop/bsbcpchsqlpcj012-barritas-de-castanas-de-caju-y-chocolate-semiamargo-x-50grs-x-12u-que-lo-paleo-4208",
+  "template_id": "4208",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4150",
+  "cant": 9,
+  "nombre": "Barritas de Avellanas y Chocolate Semiamargo x 50grs x 12u x 1 caja - ",
+  "bv": "QUE LO PALEO BARRITAS AVELLANA Y CHOCO SEMIAMARGO",
+  "url": "https://distribuidorapepino.com.ar/shop/bsbpachsqlpcj012-barritas-de-avellanas-y-chocolate-semiamargo-x-50grs-x-12u-que-lo-paleo-4210",
+  "template_id": "4210",
+  "cambio_id": true,
+  "tiene_variantes": false
+ }
+]

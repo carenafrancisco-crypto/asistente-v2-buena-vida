@@ -1,0 +1,142 @@
+[
+ {
+  "slug": "cv-sj",
+  "product_id": "9412",
+  "nombre": "Caja x6 barras - CASTAÑAS, DATILES y CHOCOLATE - Brava",
+  "bv": "BRAVA BARRA CASTAÑAS, DATILES Y CHOCOLATE",
+  "pedidas": 12.0,
+  "pack": 6,
+  "cargado": 12,
+  "correcto": 2
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "9270",
+  "nombre": "Caja x12u - Barrita PROTEICA de MANI s/AZUCAR - Nutriraw",
+  "bv": "NUTRIRAW BARRA PROTEICA DE MANI S/AZUCAR X1",
+  "pedidas": 10.0,
+  "pack": 12,
+  "cargado": 10,
+  "correcto": 1
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "3348",
+  "nombre": "Caja x12 barritas RAW - FRUTOS ROJOS - LadduBar",
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS",
+  "pedidas": 4.0,
+  "pack": 12,
+  "cargado": 4,
+  "correcto": 1
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "3324",
+  "nombre": "Caja x10 barritas - proteicas COCO - LadduBar",
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICO COCO",
+  "pedidas": 4.0,
+  "pack": 10,
+  "cargado": 4,
+  "correcto": 1
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "9320",
+  "nombre": "Caja x12 barritas PROTEICAS - CAJU y DATILES - Felices",
+  "bv": "FELICES LAS VACAS BARRAS PROTEICAS CAJU Y DATILES",
+  "pedidas": 10.0,
+  "pack": 12,
+  "cargado": 10,
+  "correcto": 1
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "9319",
+  "nombre": "Caja x12 barritas PROTEICAS - PISTACHO y DATILES - Felices",
+  "bv": "FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES",
+  "pedidas": 12.0,
+  "pack": 12,
+  "cargado": 12,
+  "correcto": 1
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "9520",
+  "nombre": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO PISTACHO",
+  "pedidas": 12.0,
+  "pack": 12,
+  "cargado": 12,
+  "correcto": 1
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "9523",
+  "nombre": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO MANI",
+  "pedidas": 12.0,
+  "pack": 12,
+  "cargado": 12,
+  "correcto": 1
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "7634",
+  "nombre": "Caja x12 barritas - CHOCOLATE, COCO y DDL - Integra",
+  "bv": "INTEGRA BARRA CHOCOLATE COCO Y DDL",
+  "pedidas": 12.0,
+  "pack": 12,
+  "cargado": 12,
+  "correcto": 1
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "7635",
+  "nombre": "Caja x12 barritas - CHOCOLATE y AVELLANAS - Integra",
+  "bv": "INTEGRA BARRA CHOCOLATE CON AVELLANAS",
+  "pedidas": 12.0,
+  "pack": 12,
+  "cargado": 12,
+  "correcto": 1
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "7638",
+  "nombre": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
+  "bv": "INTEGRA BARRA DOBLE CHOCOLATE",
+  "pedidas": 12.0,
+  "pack": 12,
+  "cargado": 12,
+  "correcto": 1
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "9522",
+  "nombre": "Caja x12 alfajores - CHOCOLATE - LadduBar",
+  "bv": "LADDU ALFAJOR PROTEICO RELLENO CHOCOLATE",
+  "pedidas": 12.0,
+  "pack": 12,
+  "cargado": 12,
+  "correcto": 1
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "7641",
+  "nombre": "Caja x12 barritas - Protein Bar - Pont",
+  "bv": "PONT BARRA PROTEICA VEGANA 17G DE PROTE",
+  "pedidas": 12.0,
+  "pack": 12,
+  "cargado": 12,
+  "correcto": 1
+ },
+ {
+  "slug": "cv-sj",
+  "product_id": "3859",
+  "nombre": "Caja x12 barritas proteicas - CHOCOLATE - Holsom",
+  "bv": "HOLSOM BARRA PROTEICA DE CHOCOLATE",
+  "pedidas": 10.0,
+  "pack": 12,
+  "cargado": 10,
+  "correcto": 1
+ }
+]

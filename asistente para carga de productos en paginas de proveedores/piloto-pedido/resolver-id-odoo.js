@@ -65,12 +65,50 @@ function ficha(tid, url) {
   })()`;
 }
 
-const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+// Los acentos se sacan ANTES de tirar los simbolos: si no, "Pará" queda en "par" y deja
+// de parecerse a "Para". El proveedor escribe el mismo producto con y sin acento.
+const norm = (s) => String(s || "")
+  .normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 // Comparar solo los primeros N caracteres no alcanza. Los tres aceites Ebenezer
 // (2LT / 1LT / 500ML) comparten los primeros 34 caracteres: con una ventana corta
 // se confunden entre si, que es justo donde esta la diferencia de precio.
 // Se exige el nombre completo, o que uno contenga al otro (los nombres guardados
 // vienen truncados a 44 caracteres de pantallas viejas, leccion L-005).
+// El tamaño escrito en el nombre ("x200g", "x 1kg", "x320g"), normalizado para poder
+// compararlo. Devuelve "" si el nombre no dice tamaño.
+function tamanoDe(nombre) {
+  const m = norm(nombre).match(/(\d+(?:[.,]\d+)?)\s*(kg|kgs|g|gr|grs|ml|cc|lt|lts|l)\b/);
+  if (!m) return "";
+  let valor = parseFloat(m[1].replace(",", "."));
+  let u = m[2];
+  if (u === "g" || u === "gr" || u === "grs") { valor /= 1000; u = "kg"; }
+  if (u === "ml" || u === "cc") { valor /= 1000; u = "l"; }
+  if (u === "kgs") u = "kg";
+  if (u === "lt" || u === "lts") u = "l";
+  return `${valor}${u}`;
+}
+
+// LIMITE CONOCIDO: "Harina de arroz" y "Harina de arroz integral" pasan como iguales.
+// No se arregla con una regla de texto (leccion L-002: se probo y rompio 76 casos para
+// arreglar 9). Aca no hace daño porque la ficha se abre por la URL guardada en la
+// equivalencia: el producto es el correcto por construccion, esto solo detecta que la
+// equivalencia apunte a cualquier cosa. Si la equivalencia ya estaba mal, se arregla ahi.
+//
+// Compara identidad ignorando los tamaños y las palabras de relleno que el proveedor
+// agrega o saca ("Postre", "x 1u"). El tamaño se compara aparte, en tamanoDe().
+function parecidoSinTamano(a, b) {
+  const limpiar = (s) => new Set(
+    norm(s).split(" ").filter((w) => w.length > 2 && !/^\d/.test(w) && !/^(x\d|postre|unidad|unidades|caja|pack)$/.test(w))
+  );
+  const A = limpiar(a), B = limpiar(b);
+  if (!A.size || !B.size) return false;
+  let comunes = 0;
+  for (const w of A) if (B.has(w)) comunes++;
+  // alcanza con que compartan la mayoria de las palabras del mas corto
+  return comunes >= Math.ceil(Math.min(A.size, B.size) * 0.6);
+}
+
 function mismoNombre(a, b) {
   const x = norm(a).split(" ").join(""), y = norm(b).split(" ").join("");
   if (!x || !y) return false;
@@ -109,7 +147,25 @@ function mismoNombre(a, b) {
 
     const cambio = String(o.product_id) !== String(it.product_id);
     if (cambio) distintos++;
-    if (!mismoNombre(o.nombre, it.nombre)) {
+    // La ficha se abrio por la URL guardada en la equivalencia, asi que el producto es el
+    // correcto por construccion. El chequeo de nombre es una red de seguridad, no la fuente
+    // de verdad: si es demasiado estricto, rebota productos buenos.
+    //
+    // El 2026-09-14 rebotaron 52 asi, casi todos por un cambio de nombre del proveedor:
+    //   "CHEESECAKE KETO x200g - Vento"  ->  "Postre CHEESECAKE KETO x200g - Vento"
+    //   "Yogur de coco NEUTRO - QU S.A." ->  "Yogur de coco NEUTRO - Coco Iogo"  (cambio de marca)
+    //   "Semillas de Chia x 1kg x 1u"    ->  "Semillas de Chia x 1kg"
+    // Son el mismo producto. Pero uno SI era otro: "Espinaca x1kg" paso a ser "x400g".
+    // Por eso ahora se separan las dos cosas: si cambio el TAMAÑO se avisa y va a revision;
+    // si solo cambio como lo escriben, se acepta y se anota el nombre nuevo.
+    const tamGuardado = tamanoDe(it.nombre);
+    const tamFicha = tamanoDe(o.nombre);
+    if (tamGuardado && tamFicha && tamGuardado !== tamFicha) {
+      problemas.push({ ...it, product_id_real: o.product_id, nombre_real: o.nombre,
+        motivo: `cambio el TAMAÑO: estaba guardado como ${tamGuardado} y la ficha dice ${tamFicha}` });
+      continue;
+    }
+    if (!parecidoSinTamano(o.nombre, it.nombre)) {
       problemas.push({ ...it, product_id_real: o.product_id, nombre_real: o.nombre,
         motivo: "el nombre de la ficha no coincide con el guardado en la equivalencia" });
       continue;

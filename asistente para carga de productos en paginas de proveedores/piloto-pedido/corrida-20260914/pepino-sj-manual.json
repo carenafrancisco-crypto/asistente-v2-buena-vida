@@ -1,0 +1,26 @@
+[
+ {
+  "product_id": "4286",
+  "cargado": 3,
+  "correcto": 1,
+  "nombre": "Mermelada de Arandanos x 450grs x 1u - Beepure"
+ },
+ {
+  "product_id": "4283",
+  "cargado": 3,
+  "correcto": 1,
+  "nombre": "Mermelada de Frutilla x 450grs x 1u - Beepure"
+ },
+ {
+  "product_id": "4275",
+  "cargado": 3,
+  "correcto": 1,
+  "nombre": "Mermelada de Frutos del bosque x 450grs x 1u"
+ },
+ {
+  "product_id": "3372",
+  "cargado": 3,
+  "correcto": 2,
+  "nombre": "Pasta de Mani x 360grs x 1u - Nutz"
+ }
+]

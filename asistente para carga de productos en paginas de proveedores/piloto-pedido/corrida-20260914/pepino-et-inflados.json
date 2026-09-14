@@ -1,0 +1,62 @@
+[
+ {
+  "slug": "pepino-et",
+  "product_id": "4149",
+  "nombre": "Barritas de Mani y Chocolate blanco x 50grs x 12u x 1 caja - Que lo pa",
+  "bv": "QUE LO PALEO MANI Y CHOCO BLANCO",
+  "pedidas": 10.0,
+  "pack": 12,
+  "cargado": 10,
+  "correcto": 1
+ },
+ {
+  "slug": "pepino-et",
+  "product_id": "4151",
+  "nombre": "Barritas de Mani y Chocolate semiamargo x 50grs x 12u x 1 caja - Que l",
+  "bv": "QUE LO PALEO MANI Y CHOCO NEGRO",
+  "pedidas": 10.0,
+  "pack": 12,
+  "cargado": 10,
+  "correcto": 1
+ },
+ {
+  "slug": "pepino-et",
+  "product_id": "4292",
+  "nombre": "Barritas Proteicas Choco-Mani x 46grs x 10u x 1 caja - Entrenuts",
+  "bv": "ENTRE NUTS BARRA PROTEICA CHOCO MANI",
+  "pedidas": 10.0,
+  "pack": 10,
+  "cargado": 10,
+  "correcto": 1
+ },
+ {
+  "slug": "pepino-et",
+  "product_id": "4298",
+  "nombre": "Barritas Proteicas Frutilla x 46grs x 10u x 1 caja - Entrenuts",
+  "bv": "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI",
+  "pedidas": 10.0,
+  "pack": 10,
+  "cargado": 10,
+  "correcto": 1
+ },
+ {
+  "slug": "pepino-et",
+  "product_id": "4301",
+  "nombre": "Barritas Proteicas Lemon Pie x 46grs x 10u x 1 caja - Entrenuts",
+  "bv": "ENTRE NUTS BARRA PROTEICA LEMON PIE",
+  "pedidas": 10.0,
+  "pack": 10,
+  "cargado": 10,
+  "correcto": 1
+ },
+ {
+  "slug": "pepino-et",
+  "product_id": "4295",
+  "nombre": "Barritas Proteicas Naranja - Chocolate x 46grs x 10u x 1 caja - Entren",
+  "bv": "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO",
+  "pedidas": 10.0,
+  "pack": 10,
+  "cargado": 10,
+  "correcto": 1
+ }
+]

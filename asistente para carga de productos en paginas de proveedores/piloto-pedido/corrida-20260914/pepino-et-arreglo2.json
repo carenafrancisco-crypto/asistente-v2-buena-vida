@@ -1,0 +1,34 @@
+[
+ {
+  "product_id": "4292",
+  "nombre": "Barritas Proteicas Choco-Mani x 46grs x 10u x 1 caja - Entrenuts",
+  "cargado": 10,
+  "correcto": 1,
+  "pedidas": 10.0,
+  "pack": 10
+ },
+ {
+  "product_id": "4298",
+  "nombre": "Barritas Proteicas Frutilla x 46grs x 10u x 1 caja - Entrenuts",
+  "cargado": 10,
+  "correcto": 1,
+  "pedidas": 10.0,
+  "pack": 10
+ },
+ {
+  "product_id": "4301",
+  "nombre": "Barritas Proteicas Lemon Pie x 46grs x 10u x 1 caja - Entrenuts",
+  "cargado": 10,
+  "correcto": 1,
+  "pedidas": 10.0,
+  "pack": 10
+ },
+ {
+  "product_id": "4154",
+  "nombre": "Agua de Mar x 1Lts x 6u - Pranamar",
+  "cargado": 3,
+  "correcto": 1,
+  "pedidas": 3.0,
+  "pack": 6
+ }
+]

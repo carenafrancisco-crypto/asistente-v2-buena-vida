@@ -1,0 +1,602 @@
+[
+ {
+  "product_id": "3800",
+  "cant": 2,
+  "nombre": "BEBIDA de COCO x1l - Cocoon",
+  "bv": "COCOON BEBIDA DE COCO LECHE DE COCO",
+  "url": "https://conscienciav.adhoc.ar/shop/2453-bebida-de-coco-x1l-cocoon-5010?page=12",
+  "template_id": "3800",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3751",
+  "cant": 1,
+  "nombre": "Yogur s/azucar sabor FRUTILLA - Coco Iogo",
+  "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO FRUTILLA SIN AZUCAR",
+  "url": "https://conscienciav.adhoc.ar/shop/1751-yogur-s-azucar-sabor-frutilla-qu-s-a-4961?search=Yogur+s%2Fazucar+sabor+FRUTILLA+-+QU+S.A.&order=name+asc#attribute_values=138",
+  "template_id": "4961",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3752",
+  "cant": 1,
+  "nombre": "Yogur s/azucar sabor FRUTOS DEL BOSQUE - Coco Iogo",
+  "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO FRUTOS DEL BOSQUE SIN AZUCAR",
+  "url": "https://conscienciav.adhoc.ar/shop/1752-yogur-s-azucar-sabor-frutos-del-bosque-qu-s-a-4962?search=Yogur+s%2Fazucar+sabor+FRUTOS+DEL+BOSQUE+-+QU+S.A.&order=name+asc#attribute_values=138",
+  "template_id": "4962",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3745",
+  "cant": 2,
+  "nombre": "Yogur de coco NEUTRO x320g - Coco Iogo",
+  "bv": "CRUDDA YOGURT DE COCO NEUTRO GRANDE 320G COCO IOGO",
+  "url": "https://conscienciav.adhoc.ar/shop/1750-yogur-de-coco-neutro-x320g-qu-s-a-4955?search=Yogur+de+coco+NEUTRO+x320g+-+QU+S.A.&order=name+asc#attribute_values=138",
+  "template_id": "4955",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3836",
+  "cant": 12,
+  "nombre": "Caja x12 alfajores - MANI - Felices",
+  "bv": "FELICES LAS VACAS ALFAJOR DE CHOCOLATE RELLENO DE PASTA DE MANI",
+  "url": "https://conscienciav.adhoc.ar/shop/188-caja-x12-alfajores-mani-felices-5046?search=felices+mani&order=name+asc#attribute_values=103",
+  "template_id": "3836",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4017",
+  "cant": 3,
+  "nombre": "Hamburguesas BIG CLASSIC x2 unid. - Felices",
+  "bv": "FELICES LAS VACAS HAMBURGUESAS BIG CLASSIC X2",
+  "url": "https://conscienciav.adhoc.ar/shop/207-hamburguesas-big-classic-x2-unid-felices-5227#attribute_values=103",
+  "template_id": "4017",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4042",
+  "cant": 12,
+  "nombre": "Hummus de GARBANZOS x220g - Felices",
+  "bv": "FELICES LAS VACAS HUMMUS DE GARBANZO CLASICO",
+  "url": "https://conscienciav.adhoc.ar/shop/213-hummus-de-garbanzos-x220g-felices-5252#attribute_values=103",
+  "template_id": "4042",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4132",
+  "cant": 1,
+  "nombre": "Milanesas sabor POLLO x2u - Felices",
+  "bv": "FELICES LAS VACAS MILA SABOR POLLO 2U",
+  "url": "https://conscienciav.adhoc.ar/shop/217-milanesas-sabor-pollo-x2u-felices-5342?search=Milanesas+sabor+POLLO+x2u+-+Felices&order=name+asc#attribute_values=103",
+  "template_id": "4132",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4321",
+  "cant": 1,
+  "nombre": "Veganesa doypack x200g - Felices",
+  "bv": "FELICES LAS VACAS VEGANESA",
+  "url": "https://conscienciav.adhoc.ar/shop/237-veganesa-doypack-x200g-felices-5531?category=50&search=Veganesa+doypack+x200g+-+Felices&order=name+asc#attribute_values=103",
+  "template_id": "4321",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4344",
+  "cant": 4,
+  "nombre": "Yogur c/colchon de frutos del bosque x125g - Felices",
+  "bv": "FELICES LAS VACAS YOGURT CON COLCHON DE FRUTAS FRUTOS ROJOS",
+  "url": "https://conscienciav.adhoc.ar/shop/241-yogur-c-colchon-de-frutos-del-bosque-x125g-felices-5554?search=COLCHON&order=name+asc#attribute_values=103",
+  "template_id": "4344",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4347",
+  "cant": 2,
+  "nombre": "Yogur firme DURAZNO x170g - Felices",
+  "bv": "FELICES LAS VACAS YOGURT FIRME DURAZNO",
+  "url": "https://conscienciav.adhoc.ar/shop/244-yogur-firme-durazno-x170g-felices-5557?search=Yogur+firme+DURAZNO+x170g+-+Felices&order=name+asc",
+  "template_id": "4347",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4348",
+  "cant": 2,
+  "nombre": "Yogur firme FRUTILLA x170g - Felices",
+  "bv": "FELICES LAS VACAS YOGURT FIRME FRUTILLA",
+  "url": "https://conscienciav.adhoc.ar/shop/245-yogur-firme-frutilla-x170g-felices-5558?search=Yogur+firme+FRUTILLA+x170g+-+Felices&order=name+asc#attribute_values=103",
+  "template_id": "4348",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4173",
+  "cant": 4,
+  "nombre": "Pan de HAMBURGUESA x60g - Frank's",
+  "bv": "FRANKS PAN DE HAMBURGUESA UNIDAD",
+  "url": "https://conscienciav.adhoc.ar/shop/2712-pan-de-hamburguesa-x60g-frank-s-5383#attribute_values=104",
+  "template_id": "4173",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4170",
+  "cant": 2,
+  "nombre": "Pan con SARRACENO y LINO x300g - Frank's",
+  "bv": "FRANKS PAN DE TRIGO SARRACENO",
+  "url": "https://conscienciav.adhoc.ar/shop/2710-pan-con-sarraceno-y-lino-x300g-frank-s-5380#attribute_values=104",
+  "template_id": "4170",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3346",
+  "cant": 12,
+  "nombre": "Caja x12 barritas RAW - CHOCO COCO - LadduBar",
+  "bv": "LADDUBAR BARRA CHOCO COCO",
+  "url": "https://conscienciav.adhoc.ar/shop/502-caja-x12-barritas-raw-choco-coco-laddubar-4556?search=Caja+x12+barritas+RAW+-+CHOCO+COCO+-+LadduBar&order=name+asc#attribute_values=117",
+  "template_id": "3346",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3347",
+  "cant": 12,
+  "nombre": "Caja x12 barritas RAW - COCO - LadduBar",
+  "bv": "LADDUBAR BARRA COCO",
+  "url": "https://conscienciav.adhoc.ar/shop/503-caja-x12-barritas-raw-coco-laddubar-4557#attribute_values=117",
+  "template_id": "3347",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3349",
+  "cant": 12,
+  "nombre": "Caja x12 barritas RAW - MENTA GRANIZADA - LadduBar",
+  "bv": "LADDUBAR BARRA MENTA GRANIZADA",
+  "url": "https://conscienciav.adhoc.ar/shop/506-caja-x12-barritas-raw-menta-granizada-laddubar-4559?search=Caja+x12+barritas+RAW+-+MENTA+GRANIZADA+-+LadduBar&order=name+asc#attribute_values=117",
+  "template_id": "3349",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3373",
+  "cant": 3,
+  "nombre": "Cepillo de dientes (cerdas suave) - Sri Sri",
+  "bv": "MERAKI SUDANTA SRI SRI CEPILLO DE DIENTES DE BAMBU",
+  "url": "https://conscienciav.adhoc.ar/shop/1602-cepillo-de-dientes-cerdas-suave-sri-sri-4583#attribute_values=149",
+  "template_id": "3373",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3374",
+  "cant": 3,
+  "nombre": "Cepillo de dientes NIÑOS (cerdas suave) - Sri Sri",
+  "bv": "MERAKI SUDANTA SRI SRI CEPILLO DE DIENTES DE BAMBU KIDS",
+  "url": "https://conscienciav.adhoc.ar/shop/1603-cepillo-de-dientes-ninos-cerdas-suave-sri-sri-4584#attribute_values=149",
+  "template_id": "3374",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3567",
+  "cant": 2,
+  "nombre": "NotHotDog x250g - NotCo",
+  "bv": "NOTCO NOT HOT DOG 250GR",
+  "url": "https://conscienciav.adhoc.ar/shop/1225-nothotdog-x250g-notco-4777#attribute_values=127",
+  "template_id": "3567",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3525",
+  "cant": 1,
+  "nombre": "Medallones de QUINOA y AZDUKI x4u - Nutree",
+  "bv": "NUTREE MEDALLONES CRIOLLA X4 SIN TACC",
+  "url": "https://conscienciav.adhoc.ar/shop/3200-medallones-de-quinoa-y-azduki-x4u-nutree-4735?page=8#attribute_values=129",
+  "template_id": "3525",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "9272",
+  "cant": 2,
+  "nombre": "Caja x8u - Alfajor BLACK- CACAO y DATILES s/AZUCAR - Nutriraw",
+  "bv": "NUTRIRAW ALFAJOR CHOCO CON MANTEQUILLA DE MANI",
+  "url": "https://conscienciav.adhoc.ar/shop/caja-x8u-alfajor-de-cacao-y-datiles-s-azucar-nutriraw-10482?search=nutriraw&order=name+asc#attribute_values=131",
+  "template_id": "9272",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3596",
+  "cant": 2,
+  "nombre": "Pack x8 alfajores MARRAWCO (mani, chocolate y coco) - Nutriraw",
+  "bv": "NUTRIRAW ALFAJOR COCO Y MANI RELLENO DE CHOCO",
+  "url": "https://conscienciav.adhoc.ar/shop/473-pack-x8-alfajores-marrawco-mani-chocolate-y-coco-nutriraw-4806?page=9",
+  "template_id": "3596",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3597",
+  "cant": 2,
+  "nombre": "Pack x8 alfajores MOUSSE DE CAFE - Nutriraw",
+  "bv": "NUTRIRAW ALFAJOR CON MOUSSE DE CAFE",
+  "url": "https://conscienciav.adhoc.ar/shop/474-pack-x8-alfajores-mousse-de-cafe-nutriraw-4807?page=9",
+  "template_id": "3597",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3727",
+  "cant": 2,
+  "nombre": "Tostis SARRACENO activado - Shiva",
+  "bv": "SHIVA TOSTADITAS SARRACENO GERMINADO",
+  "url": "https://conscienciav.adhoc.ar/shop/1106-tostis-sarraceno-activado-shiva-4937?page=10#attribute_values=141",
+  "template_id": "3727",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3423",
+  "cant": 2,
+  "nombre": "Galletitas Baby de PERA x150g - Smookies",
+  "bv": "SMOOKIES GALLETITAS BABY PERA 150G",
+  "url": "https://conscienciav.adhoc.ar/shop/2502-galletitas-baby-de-pera-x150g-smookies-4633?page=6#attribute_values=145",
+  "template_id": "3423",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3714",
+  "cant": 1,
+  "nombre": "Tofu AHUMADO - Soyland",
+  "bv": "SOYLAND TOFU AHUMADO",
+  "url": "https://conscienciav.adhoc.ar/shop/148-tofu-ahumado-soyland-4924?page=8#attribute_values=147",
+  "template_id": "3714",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3719",
+  "cant": 1,
+  "nombre": "Tofu PESTO - Soyland",
+  "bv": "SOYLAND TOFU PESTO",
+  "url": "https://conscienciav.adhoc.ar/shop/149-tofu-pesto-soyland-4929?page=8#attribute_values=147",
+  "template_id": "3719",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4221",
+  "cant": 1,
+  "nombre": "Postre KETO de PISTACHO x200g - Vento",
+  "bv": "VENTO BUDIN KETO PISTACHO",
+  "url": "https://conscienciav.adhoc.ar/shop/1691-postre-keto-de-pistacho-vento-5431?page=14",
+  "template_id": "4221",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7654",
+  "cant": 1,
+  "nombre": "Postre CHEESECAKE KETO x200g - Vento",
+  "bv": "VENTO CHEESCAKE FRUTOS ROJOS X 300 CON ALMENDRAS",
+  "url": "https://conscienciav.adhoc.ar/shop/1658-cheesecake-keto-x200g-vento-8864#attribute_values=154",
+  "template_id": "8864",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7657",
+  "cant": 1,
+  "nombre": "Postre CHOCOTORTA KETO x200g - Vento",
+  "bv": "VENTO CHOCOTORTA KETO",
+  "url": "https://conscienciav.adhoc.ar/shop/4057-chocotorta-keto-x200g-vento-8867?page=25",
+  "template_id": "7657",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3875",
+  "cant": 1,
+  "nombre": "Caja x2u - Dona KETO c/DDL s/azucar - Vento",
+  "bv": "VENTO DONAS DE ALMENDRA CON RELLENO DE DULCE DE LECHE SIN AZUCAR X2",
+  "url": "https://conscienciav.adhoc.ar/shop/1650-caja-x2u-dona-keto-c-ddl-s-azucar-vento-5085?page=15#attribute_values=154",
+  "template_id": "3875",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3876",
+  "cant": 1,
+  "nombre": "Caja x2u - Dona KETO c/FRUTOS ROJOS - Vento",
+  "bv": "VENTO DONAS DE ALMENDRAS RELLENAS CON FRUTOS ROJOS 2U",
+  "url": "https://conscienciav.adhoc.ar/shop/1704-caja-x2u-dona-keto-c-frutos-rojos-vento-5086?page=15",
+  "template_id": "3876",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3877",
+  "cant": 1,
+  "nombre": "Caja x2u - Dona KETO de PISTACHO y CHOCOLATE BLANCO - Vento",
+  "bv": "VENTO DONAS DE ALMENDRAS RELLENAS CON PISTACHO Y BAÑO BLANCO SIN AZUCAR 2U",
+  "url": "https://conscienciav.adhoc.ar/shop/1651-caja-x2u-dona-keto-de-pistacho-y-chocolate-blanco-vento-5087#attribute_values=154",
+  "template_id": "3877",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3934",
+  "cant": 2,
+  "nombre": "Fideos KETO CINTAS - Vento",
+  "bv": "VENTO FIDEOS CINTAS CON H ALMENDRA",
+  "url": "https://conscienciav.adhoc.ar/shop/1665-fideos-keto-cintas-vento-5144?page=16",
+  "template_id": "3934",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3935",
+  "cant": 1,
+  "nombre": "Fideos KETO MOSTACHOLES x500g - Vento",
+  "bv": "VENTO FIDEOS MOSTACHOLES H. ALMENDRA",
+  "url": "https://conscienciav.adhoc.ar/shop/1666-fideos-keto-mostacholes-x500g-vento-5145?page=2",
+  "template_id": "3935",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3879",
+  "cant": 10,
+  "nombre": "Caja x3u - Muffin KETO MARMOLADO y DDL - Vento",
+  "bv": "VENTO MUFFINS KETO MARMOLADO COCO Y DDL X1",
+  "url": "https://conscienciav.adhoc.ar/shop/1656-caja-x3u-muffin-keto-marmolado-y-ddl-vento-5089?page=15#attribute_values=154",
+  "template_id": "3879",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4220",
+  "cant": 1,
+  "nombre": "Postre KETO de LIMON x200g - Vento",
+  "bv": "VENTO POSTRE DE LIMON KETO",
+  "url": "https://conscienciav.adhoc.ar/shop/1706-postre-keto-de-limon-vento-5430?search=Postre+KETO+de+LIMON+-+Vento&order=name+asc#attribute_values=154",
+  "template_id": "5430",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3724",
+  "cant": 2,
+  "nombre": "Tostadas de QUINOA y arroz integral - Yin Yang",
+  "bv": "YIN YANG TOSTADAS DE QUINOA Y ARROZ INTEGRAL",
+  "url": "https://conscienciav.adhoc.ar/shop/1012-tostadas-de-quinoa-y-arroz-integral-yin-yang-4934?page=10#attribute_values=157",
+  "template_id": "3724",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4210",
+  "cant": 2,
+  "nombre": "POR ENCARGUE - Yogur griego x170g - Kay",
+  "bv": "KAY YOGUR GRIEGO",
+  "url": "https://conscienciav.adhoc.ar/shop/730-por-encargue-yogur-griego-x170g-kay-5420?page=21",
+  "template_id": "4210",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3578",
+  "cant": 12,
+  "nombre": "NotProteinBar crunchy CHOCOMANI x12u - NotCo",
+  "bv": "NOTCO NOT PROTEIN BAR CRUNCHY CHOCO-MANI",
+  "url": "https://conscienciav.adhoc.ar/shop/1247-notproteinbar-crunchy-chocomani-x12u-notco-4788#attribute_values=127",
+  "template_id": "3578",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3344",
+  "cant": 12,
+  "nombre": "Caja x12 barritas RAW - AVELLANAS - LadduBar",
+  "bv": "LADDUBAR GOLD AVELLANAS",
+  "url": "https://conscienciav.adhoc.ar/shop/508-caja-x12-barritas-raw-avellanas-laddubar-4554?page=2&category=11#attribute_values=117",
+  "template_id": "3344",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3342",
+  "cant": 11,
+  "nombre": "Caja x12 barritas RAW - ALMENDRAS - LadduBar",
+  "bv": "LADDUBAR GOLD ALMENDRAS",
+  "url": "https://conscienciav.adhoc.ar/shop/507-caja-x12-barritas-raw-almendras-laddubar-4552?page=2#attribute_values=117",
+  "template_id": "3342",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7667",
+  "cant": 1,
+  "nombre": "Filete rebozado x6u - Etosha",
+  "bv": "ETOSHA FILETE VEGETAL REBOZADO X4U",
+  "url": "https://conscienciav.adhoc.ar/shop/4067-filete-rebozado-x6u-etosha-8877?page=26",
+  "template_id": "7667",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4164",
+  "cant": 1,
+  "nombre": "Pancakes de CHOCOLATE x4u - Bygiro",
+  "bv": "BYGIRO PANCAKES CHOCOLATE",
+  "url": "https://conscienciav.adhoc.ar/shop/3453-pancakes-de-chocolate-x4u-bygiro-5374?page=13",
+  "template_id": "4164",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4162",
+  "cant": 1,
+  "nombre": "Pancakes CLASICOS x4u - Bygiro",
+  "bv": "BYGIRO PANCAKES CLASICOS 4UNI",
+  "url": "https://conscienciav.adhoc.ar/shop/3451-pancakes-clasicos-x4u-bygiro-5372?page=21#attribute_values=89",
+  "template_id": "4162",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3733",
+  "cant": 2,
+  "nombre": "Yog - ARANDANOS s/AZUCAR (de coco) - Quimya",
+  "bv": "QUIMYA S/AZUCAR FRUTOS DEL BOSQUE",
+  "url": "https://conscienciav.adhoc.ar/shop/1918-yog-arandanos-s-azucar-de-coco-quimya-4943?search=QUIMYA&order=name+asc#attribute_values=140",
+  "template_id": "3733",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3665",
+  "cant": 1,
+  "nombre": "Repelente natural - Sri Sri",
+  "bv": "SRISRI REPELENTE NATURAL",
+  "url": "https://conscienciav.adhoc.ar/shop/1637-repelente-natural-sri-sri-4875?page=25",
+  "template_id": "3665",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3742",
+  "cant": 1,
+  "nombre": "Yog POWER PRO - CHOCOLATE - Quimya",
+  "bv": "QUIMYA YOGUR POWER PRO CHOCOLATE",
+  "url": "https://conscienciav.adhoc.ar/shop/1921-yog-power-pro-chocolate-quimya-4952?page=9#attribute_values=140",
+  "template_id": "3742",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3858",
+  "cant": 12,
+  "nombre": "Caja x12 barritas proteicas - CHOCOLATE AMARGO c/NARANJA - Holsom",
+  "bv": "HOLSOM BARRA PROTEICA CHOCO NARANJA",
+  "url": "https://conscienciav.adhoc.ar/shop/3600-caja-x12-barritas-proteicas-chocolate-amargo-c-naranja-holsom-5068?search=holsom&order=name+asc#attribute_values=108",
+  "template_id": "3858",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7748",
+  "cant": 1,
+  "nombre": "Postre OREO KETO x200g - Vento",
+  "bv": "VENTO OREO",
+  "url": "https://conscienciav.adhoc.ar/shop/4149-postre-oreo-keto-x200g-vento-8958?page=28#attribute_values=154",
+  "template_id": "7748",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3847",
+  "cant": 12,
+  "nombre": "Caja x12 barras - CHOCO y COCO - Brava",
+  "bv": "BARRA BRAVA CHOCO COCO",
+  "url": "https://conscienciav.adhoc.ar/shop/3401-caja-x12-barras-choco-y-coco-brava-5057?search=brava&order=name+asc#attribute_values=87",
+  "template_id": "3847",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4168",
+  "cant": 1,
+  "nombre": "Pancakes KETO x4u - Bygiro",
+  "bv": "BYGIRO PANCAKES KETO",
+  "url": "https://conscienciav.adhoc.ar/shop/3457-pancakes-keto-x4u-bygiro-5378?page=21#attribute_values=89",
+  "template_id": "4168",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3988",
+  "cant": 3,
+  "nombre": "Granola c/CACAO x300g - Felices",
+  "bv": "FELICES LAS VACAS GRANOLA CON CACAO X300GR",
+  "url": "https://conscienciav.adhoc.ar/shop/266-granola-c-cacao-x300g-felices-5198?page=17",
+  "template_id": "3988",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7630",
+  "cant": 10,
+  "nombre": "Caja x10 barritas - PROTEICA BANANA - AFA - Integra",
+  "bv": "INTEGRA BARRA PROTEICA DE BANANA (AFA SELECCION)",
+  "url": "https://conscienciav.adhoc.ar/shop/4030-caja-x10-barritas-proteica-banana-afa-integra-8840?page=25",
+  "template_id": "7630",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "7631",
+  "cant": 10,
+  "nombre": "Caja x12 barritas - BANANA y DDL - AFA - Integra",
+  "bv": "INTEGRA BARRA CHOCO BANANA Y DDL (AFA SELECCION)",
+  "url": "https://conscienciav.adhoc.ar/shop/4031-caja-x12-barritas-banana-y-ddl-afa-integra-8841?category=62",
+  "template_id": "7631",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3956",
+  "cant": 10,
+  "nombre": "Galletitas de CACAO y CHOCOLATE x72g - Integra",
+  "bv": "INTEGRA GALLETITA DE CACAO Y CHOCOLATE X72G",
+  "url": "https://conscienciav.adhoc.ar/shop/824-galletitas-de-cacao-y-chocolate-x72g-integra-5166?page=17",
+  "template_id": "3956",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3559",
+  "cant": 1,
+  "nombre": "NotChicken CRISPY 2x100g - NotCo",
+  "bv": "NOTCO NOT CHICKEN CRISPY X 2UN",
+  "url": "https://conscienciav.adhoc.ar/shop/1216-notchicken-crispy-2x100g-notco-4769?page=2",
+  "template_id": "3559",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3629",
+  "cant": 1,
+  "nombre": "Pizza CAPRESSE x300g - Naturalrroz",
+  "bv": "NATURALRROZ PIZZA DE ARROZ SABOR CAPRESSE",
+  "url": "https://conscienciav.adhoc.ar/shop/1467-pizza-capresse-x300g-naturalrroz-4839?page=9",
+  "template_id": "3629",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3630",
+  "cant": 1,
+  "nombre": "Pizza c/QUESO VEGAN x300g - Naturalrroz",
+  "bv": "NATURALRROZ PIZZA VEGAN MOZZARELLA VEGETAL",
+  "url": "https://conscienciav.adhoc.ar/shop/1468-pizza-c-queso-vegan-x300g-naturalrroz-4840?page=2",
+  "template_id": "3630",
+  "cambio_id": false,
+  "tiene_variantes": true
+ }
+]

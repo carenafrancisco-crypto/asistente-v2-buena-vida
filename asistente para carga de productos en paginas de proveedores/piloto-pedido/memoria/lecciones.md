@@ -337,3 +337,83 @@ Es lo contrario de un producto discontinuado (C-012), donde Tati lo deshabilita 
 ahi si se deja de pedir. La diferencia la marca ella, no el proveedor.
 
 Ver C-015.
+
+---
+
+## L-016 - "9 alfajores" NO es "9 cajas de 12 alfajores"
+
+**Origen:** 2026-09-14. El error mas caro del dia. Dejo el carrito de Consciencia Vegana
+El Trebol en **9 millones de pesos**.
+
+Cuando `cantidad.unidad` viene vacia, el numero son UNIDADES DEL PRODUCTO, no packs del
+proveedor. Si el producto del proveedor es "Caja x12 alfajores", hay que dividir:
+
+```
+packs = piso(unidades_pedidas / unidades_por_pack)
+        + 1 si lo que sobra es >= 60% del pack   (criterio C-013 de Tati)
+```
+
+Se cargaron 12 cajas de 12 cuando Tati pedia 12 unidades: 144 en vez de 12. **110 lineas
+asi** entre los 4 pedidos.
+
+Lo peor: Tati lo habia escrito dos veces antes de que pasara.
+- En C-011: *"faltaban 7 unidades de cubanitos y el asistente en lugar de cargar 1 caja de
+  10 cubanitos cargo 7 cajas"*.
+- En la pregunta 22: *"tendrias que pedir 1 unidad, ya que la unidad trae 12 barritas"*.
+
+**Regla:** antes de cargar, leer del nombre del proveedor cuantas unidades trae el pack
+(`Caja x12`, `x 10u`, `x12 barritas`, `Display x 12`) y dividir. Si el nombre no lo dice,
+el pack es 1.
+
+---
+
+## L-017 - Mirar el carrito con los ojos, no solo parsearlo
+
+**Origen:** 2026-09-14. Horas de codigo no encontraron lo que una foto mostro en dos minutos.
+
+El lector del carrito sacaba nombre y cantidad. Nunca miro el PRECIO ni el TOTAL. Por eso
+un carrito de 9 millones paso como normal: todas las verificaciones daban bien, porque
+verificaban lo que el codigo sabia mirar.
+
+Al sacar una captura y mirarla, el error salto solo: "Caja x12 alfajores - CHOCOLATE" x9,
+con la foto de la caja al lado.
+
+**Regla:** al terminar de cargar, sacar una foto del carrito (`foto-carrito.js`) y MIRARLA.
+Leer el total y las 10 lineas mas caras. Un numero que no cierra se ve; en una lista de
+nombres y cantidades, no.
+
+Y correr `gasto_excesivo()` con el total. Estaba escrito ese mismo dia y no se llamo ni
+una vez.
+
+---
+
+## L-018 - El proveedor puede tener cantidad minima por producto
+
+**Origen:** 2026-09-14, Pepino San Jorge.
+
+Tati pedia 1 mermelada Beepure y el carrito quedaba en 3. No era un error de cantidad: al
+intentar bajarlo, Pepino contesto *"Mermelada de Arandanos x 450grs tiene una cantidad
+minima de 3. La cantidad fue ajustada de 1 a 3"*.
+
+El dato viene en el aviso de la respuesta y nadie lo leia.
+
+**Regla:** si la respuesta trae un aviso de cantidad minima, NO es un fallo: la cantidad
+quedo ajustada por el proveedor. Va al informe para que Tati lo sepa antes de comprar,
+porque le cambia el costo.
+
+---
+
+## L-019 - Dos productos del pedido apuntando al mismo producto del proveedor
+
+**Origen:** 2026-09-14, Pepino San Jorge.
+
+"DURAZNO MEDALLON" y "DURAZNO PELON" apuntaban los dos a "Pelon x 1kg". Tati pedia 1 kg de
+cada uno y se llevaba 2 kg de pelon y 0 de medallon. Pepino vende los dos productos por
+separado: "Durazno Medallon x 1kg" (1457) y "Pelon x 1kg" (3245).
+
+La equivalencia mala era `confirmado_por_usuario`, asi que NO se pisa (leccion L-007): se
+arreglo el carrito y se le avisa a Tati.
+
+**Regla:** es un chequeo de un segundo y hay que hacerlo siempre. Si dos productos
+distintos del pedido resuelven al MISMO producto del proveedor, una de las dos
+equivalencias esta mal. Salvo que sean el mismo producto escrito de dos formas, que pasa.
