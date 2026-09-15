@@ -119,8 +119,13 @@ function cuantoHay(aviso) {
   return m ? Math.floor(parseFloat(m[1].replace(",", "."))) : null;
 }
 
+// Si la lista todavia no existe, se escribe con lo que hay en el carrito y se sale. Ese es
+// el punto de partida honesto cuando el carrito ya tiene trabajo hecho a mano: se parte de
+// lo que esta, se le agrega lo que falta, y recien ahi se reconcilia.
+const ARRANCAR = !fs.existsSync(ARCHIVO);
+
 (async () => {
-  const deseado = JSON.parse(fs.readFileSync(ARCHIVO, "utf8"));
+  const deseado = ARRANCAR ? [] : JSON.parse(fs.readFileSync(ARCHIVO, "utf8"));
 
   // Validar la lista ANTES de abrir el navegador. Una lista con el mismo id dos veces
   // no converge nunca: cada corrida lo deja como diga la ultima fila y la siguiente
@@ -184,6 +189,15 @@ function cuantoHay(aviso) {
 
   console.log(`\n=== CARRITO: ${(carro.filas || []).length} lineas con id ===`);
   plata(carro);
+
+  if (ARRANCAR) {
+    const lista = (carro.filas || []).map((f) => ({ pid: f.pid, cant: f.cant, nombre: f.nombre, de: "carrito" }));
+    fs.writeFileSync(ARCHIVO, JSON.stringify(lista, null, 1), "utf8");
+    console.log(`\n  Escrita la lista con lo que hay: ${ARCHIVO} (${lista.length} lineas).`);
+    console.log("  Agregarle lo que falta y volver a correr.\n");
+    await salir(0);
+  }
+
   if ((carro.sin_id || []).length) {
     console.log(`  OJO: ${carro.sin_id.length} lineas sin id, no se pueden comparar:`);
     carro.sin_id.forEach((f) => console.log(`     x${String(f.cant).padEnd(4)} ${f.nombre}`));
@@ -235,7 +249,7 @@ function cuantoHay(aviso) {
     if (r.ok && quedo === p.meta) {
       ok++;
       console.log(`   OK      ${p.pid.padEnd(7)} quedo x${quedo}  ${p.nombre.slice(0, 42)}`);
-    } else if (r.ok && r.aviso) {
+    } else if (r.ok && (r.aviso || quedo > 0)) {
       // El proveedor contesto y mando otra cantidad: no le alcanza el stock (puede ser
       // cero), o impone un minimo de compra. En los dos casos la cantidad la decide el,
       // asi que se anota y no se vuelve a pelear: si no, cada corrida lo reintenta y la

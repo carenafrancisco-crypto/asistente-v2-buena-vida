@@ -1,0 +1,47 @@
+[
+ {
+  "pid": "3525",
+  "cant_actual": 2,
+  "correcto": 1,
+  "pide": 1,
+  "pack": 4,
+  "nombre": "Medallones de QUINOA y AZDUKI x4u - Nutree",
+  "bv": "NUTREE MEDALLONES CRIOLLA X4 SIN TACC"
+ },
+ {
+  "pid": "4164",
+  "cant_actual": 2,
+  "correcto": 1,
+  "pide": 1,
+  "pack": 4,
+  "nombre": "Pancakes de CHOCOLATE x4u - Bygiro",
+  "bv": "BY GIRO PANCAKES CHOCOLATE 4U"
+ },
+ {
+  "pid": "4168",
+  "cant_actual": 2,
+  "correcto": 1,
+  "pide": 1,
+  "pack": 4,
+  "nombre": "Pancakes KETO x4u - Bygiro",
+  "bv": "BY GIRO PANCAKES KETO 4U"
+ },
+ {
+  "pid": "7648",
+  "cant_actual": 1,
+  "correcto": 8,
+  "pide": 48,
+  "pack": 6,
+  "nombre": "Caja x6u - Alfajor KETO AVELLANAS - Vento",
+  "bv": "VENTO ALFAJOR DULCE DE LECHE X1"
+ },
+ {
+  "pid": "3851",
+  "cant_actual": 2,
+  "correcto": 1,
+  "pide": 12,
+  "pack": 12,
+  "nombre": "Caja x12 barras proteicas - DATILES y CHOCOLATE - Brava",
+  "bv": "BRAVA PROTEICA DATILES ARANDANOS Y ALM"
+ }
+]

@@ -1,0 +1,1142 @@
+[
+ {
+  "pid": "3834",
+  "cant": 1,
+  "nombre": "Caja x12 alfajores - CHOCOLATE - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4238",
+  "cant": 3,
+  "nombre": "Queso cremoso de almendras x250g - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "3923",
+  "cant": 1,
+  "nombre": "Dulce de leche REPOSTERO x350g - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4045",
+  "cant": 4,
+  "nombre": "Hummus PALTA y OLIVA x220g - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4019",
+  "cant": 1,
+  "nombre": "Hamburguesas KARNEVIL x2u - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4131",
+  "cant": 1,
+  "nombre": "Milanesas sabor CARNE x2u - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4243",
+  "cant": 6,
+  "nombre": "Queso untable de almendras x200g - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4039",
+  "cant": 6,
+  "nombre": "Hummus CLASICO - Kyros",
+  "de": "carrito"
+ },
+ {
+  "pid": "3343",
+  "cant": 1,
+  "nombre": "Caja x12 barritas RAW - ARANDANOS - LadduBar",
+  "de": "carrito"
+ },
+ {
+  "pid": "3345",
+  "cant": 1,
+  "nombre": "Caja x12 barritas RAW - BROWNIE - LadduBar",
+  "de": "carrito"
+ },
+ {
+  "pid": "3348",
+  "cant": 1,
+  "nombre": "Caja x12 barritas RAW - FRUTOS ROJOS - LadduBar",
+  "de": "carrito"
+ },
+ {
+  "pid": "3350",
+  "cant": 1,
+  "nombre": "Caja x12 barritas RAW - NARANJA y CACAO - LadduBar",
+  "de": "carrito"
+ },
+ {
+  "pid": "3559",
+  "cant": 2,
+  "nombre": "NotChicken CRISPY 2x100g - NotCo",
+  "de": "carrito"
+ },
+ {
+  "pid": "3571",
+  "cant": 2,
+  "nombre": "NotMilaMeat 2x110g - Nueva receta - NotCo",
+  "de": "carrito"
+ },
+ {
+  "pid": "3575",
+  "cant": 1,
+  "nombre": "NotProteinBar BERRY PIE x12u - NotCo",
+  "de": "carrito"
+ },
+ {
+  "pid": "3577",
+  "cant": 1,
+  "nombre": "NotProteinBar CHOCOLATE BROWNIE x12u - NotCo",
+  "de": "carrito"
+ },
+ {
+  "pid": "3527",
+  "cant": 1,
+  "nombre": "Medallones de QUINOA y ESPINACA x4u - Nutree",
+  "de": "carrito"
+ },
+ {
+  "pid": "3524",
+  "cant": 1,
+  "nombre": "Medallones de QUINOA ROJA y MIX de HONGOS x4u - Nutree",
+  "de": "carrito"
+ },
+ {
+  "pid": "3528",
+  "cant": 1,
+  "nombre": "Medallones de QUINOA y LENTEJAS x4u - Nutree",
+  "de": "carrito"
+ },
+ {
+  "pid": "3598",
+  "cant": 1,
+  "nombre": "Pack x8 alfajores SIN AZUCAR (mani y pasas de uva) - Nutriraw",
+  "bv": "NUTRIRAW ALFAJOR MANI Y PASAS SIN AZUCAR",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "3715",
+  "cant": 2,
+  "nombre": "Tofu clasico FIRME - Soyland",
+  "de": "carrito"
+ },
+ {
+  "pid": "3610",
+  "cant": 1,
+  "nombre": "Pasta dental x100g - Sri Sri",
+  "de": "carrito"
+ },
+ {
+  "pid": "3612",
+  "cant": 1,
+  "nombre": "Pasta dental x50g - Sri Sri",
+  "de": "carrito"
+ },
+ {
+  "pid": "3729",
+  "cant": 1,
+  "nombre": "Ultra blanqueadora x100g - Sri Sri",
+  "de": "carrito"
+ },
+ {
+  "pid": "3891",
+  "cant": 2,
+  "nombre": "Caja x6u - Alfajor KETO PASTA de MANI - Vento",
+  "de": "carrito"
+ },
+ {
+  "pid": "4154",
+  "cant": 1,
+  "nombre": "oquis KETO de ESPINACA - Vento",
+  "de": "carrito"
+ },
+ {
+  "pid": "3335",
+  "cant": 1,
+  "nombre": "Caja x12 alfajores PROTEICOS - LIMON y MARROC- Meltaim",
+  "de": "carrito"
+ },
+ {
+  "pid": "3566",
+  "cant": 1,
+  "nombre": "NotChori x4u - NotCo",
+  "de": "carrito"
+ },
+ {
+  "pid": "4041",
+  "cant": 1,
+  "nombre": "Hummus de AJO AHUMADO - Kyros",
+  "de": "carrito"
+ },
+ {
+  "pid": "3579",
+  "cant": 1,
+  "nombre": "NotProteinBar crunchy POPCORN x12u - NotCo",
+  "de": "carrito"
+ },
+ {
+  "pid": "3862",
+  "cant": 1,
+  "nombre": "Caja x12 - Bits de MANI y DATILES - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "3736",
+  "cant": 1,
+  "nombre": "Yog COLCHON - PITAYA y GUAYABA s/AZUCARc - Quimya",
+  "de": "carrito"
+ },
+ {
+  "pid": "3735",
+  "cant": 1,
+  "nombre": "Yog COLCHON - PI A s/AZUCAR - Quimya",
+  "de": "carrito"
+ },
+ {
+  "pid": "9408",
+  "cant": 1,
+  "nombre": "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mund",
+  "bv": "MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO",
+  "de": "carrito+pedido",
+  "cant_anterior": 1,
+  "motivo_correccion": "el pedido pide 1 y el carrito tenia 3"
+ },
+ {
+  "pid": "3525",
+  "cant": 1,
+  "nombre": "Medallones de QUINOA y AZDUKI x4u - Nutree",
+  "de": "carrito",
+  "cant_anterior": 2,
+  "motivo_correccion": "el pedido pide 1 unidad y la caja trae 4"
+ },
+ {
+  "pid": "4327",
+  "cant": 1,
+  "nombre": "Waffles congelados BANANA y COCO x6u - Belgica",
+  "de": "carrito"
+ },
+ {
+  "pid": "4291",
+  "cant": 1,
+  "nombre": "Tarta KETO CAPRESSE - Vento",
+  "de": "carrito"
+ },
+ {
+  "pid": "4163",
+  "cant": 1,
+  "nombre": "Pancakes de BANANA x4u - Bygiro",
+  "de": "carrito"
+ },
+ {
+  "pid": "4166",
+  "cant": 1,
+  "nombre": "Pancakes de MANZANA y CANELA x4u - Bygiro",
+  "de": "carrito"
+ },
+ {
+  "pid": "3743",
+  "cant": 1,
+  "nombre": "Yog POWER PRO - VAINILLA CARAMEL - Quimya",
+  "de": "carrito"
+ },
+ {
+  "pid": "3860",
+  "cant": 1,
+  "nombre": "Caja x12 barritas proteicas - MANTECA de MANI - Holsom",
+  "de": "carrito"
+ },
+ {
+  "pid": "4164",
+  "cant": 1,
+  "nombre": "Pancakes de CHOCOLATE x4u - Bygiro",
+  "de": "carrito",
+  "cant_anterior": 2,
+  "motivo_correccion": "el pedido pide 1 unidad y la caja trae 4"
+ },
+ {
+  "pid": "4168",
+  "cant": 1,
+  "nombre": "Pancakes KETO x4u - Bygiro",
+  "de": "carrito",
+  "cant_anterior": 2,
+  "motivo_correccion": "el pedido pide 1 unidad y la caja trae 4"
+ },
+ {
+  "pid": "7648",
+  "cant": 8,
+  "nombre": "Caja x6u - Alfajor KETO AVELLANAS - Vento",
+  "de": "carrito",
+  "cant_anterior": 1,
+  "motivo_correccion": "el pedido pide 48 unidades y la caja trae 6: son 8 cajas, habia 1"
+ },
+ {
+  "pid": "3851",
+  "cant": 1,
+  "nombre": "Caja x12 barras proteicas - DATILES y CHOCOLATE - Brava",
+  "de": "carrito",
+  "cant_anterior": 2,
+  "motivo_correccion": "el pedido pide 12 unidades y la caja trae 12: es 1 caja"
+ },
+ {
+  "pid": "4167",
+  "cant": 1,
+  "nombre": "Pancakes KETO de CHOCOLATE x4u - Bygiro",
+  "de": "carrito"
+ },
+ {
+  "pid": "3790",
+  "cant": 1,
+  "nombre": "Babaganush - Kyros",
+  "de": "carrito"
+ },
+ {
+  "pid": "3312",
+  "cant": 1,
+  "nombre": "BEBIDA de CASTA AS s/AZUCAR x1l - Vivet",
+  "de": "carrito"
+ },
+ {
+  "pid": "4165",
+  "cant": 1,
+  "nombre": "Pancakes de FRUTOS ROJOS x4u - Bygiro",
+  "de": "carrito"
+ },
+ {
+  "pid": "3849",
+  "cant": 1,
+  "nombre": "Caja x12 barras - FRUTILLA, NARANJA y FRUTOS SECOS - Brava",
+  "de": "carrito"
+ },
+ {
+  "pid": "3692",
+  "cant": 2,
+  "nombre": "Salmas Galletitas Horneadas - Zenissimo",
+  "de": "carrito"
+ },
+ {
+  "pid": "4293",
+  "cant": 1,
+  "nombre": "Tarta KETO de VERDURA y QUESO - Vento",
+  "de": "carrito"
+ },
+ {
+  "pid": "3523",
+  "cant": 1,
+  "nombre": "Medallones de QUINOA, espinaca y zucchini x4u - Mundo Vegetal",
+  "bv": "MEDALLONES MUNDO VEGETAL QUINOA ESPINACA Y ZUCHINNI",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "7646",
+  "cant": 1,
+  "nombre": "Caja x16u - Boost - Barrita ENERG TICA de MANI, MEMBRILLO y ",
+  "de": "carrito",
+  "cant_anterior": 10,
+  "motivo_correccion": "el pedido pide 10 unidades y la caja trae 16: es 1 caja, habia 10 (160 unidades)"
+ },
+ {
+  "pid": "4328",
+  "cant": 1,
+  "nombre": "Waffles congelados CACAO AMARGO x6u - Belgica",
+  "de": "carrito"
+ },
+ {
+  "pid": "3552",
+  "cant": 1,
+  "nombre": "OQUIS de papa SIN TACC x500g - Orali",
+  "de": "carrito"
+ },
+ {
+  "pid": "7788",
+  "cant": 2,
+  "nombre": "Yerba organica - Porongo",
+  "de": "carrito"
+ },
+ {
+  "pid": "3304",
+  "cant": 1,
+  "nombre": "Bastoncitos de mung, cebolla y BROCOLI x400g - Mundo Vegetal",
+  "de": "carrito"
+ },
+ {
+  "pid": "3572",
+  "cant": 1,
+  "nombre": "NotMilaMeat c/SEMILLAS 2x110g - NotCo",
+  "de": "carrito"
+ },
+ {
+  "pid": "7748",
+  "cant": 2,
+  "nombre": "Postre OREO KETO x200g - Vento",
+  "de": "carrito"
+ },
+ {
+  "pid": "7753",
+  "cant": 1,
+  "nombre": "Relleno de ZUCCHINI CONGELADO x1kg - Conosud",
+  "de": "carrito"
+ },
+ {
+  "pid": "7610",
+  "cant": 1,
+  "nombre": "Acelga CONGELADA x1kg - Conosud",
+  "de": "carrito"
+ },
+ {
+  "pid": "9311",
+  "cant": 1,
+  "nombre": "NUTRISOUP - SOPA de VEGETALES deshidratados x260g - Nutriraw",
+  "de": "carrito"
+ },
+ {
+  "pid": "3836",
+  "cant": 1,
+  "nombre": "Caja x12 alfajores - MANI - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4017",
+  "cant": 1,
+  "nombre": "Hamburguesas BIG CLASSIC x2 unid. - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4042",
+  "cant": 12,
+  "nombre": "Hummus de GARBANZOS x220g - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4132",
+  "cant": 1,
+  "nombre": "Milanesas sabor POLLO x2u - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4321",
+  "cant": 1,
+  "nombre": "Veganesa doypack x200g - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4344",
+  "cant": 4,
+  "nombre": "Yogur c/colchon de frutos del bosque x125g - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4347",
+  "cant": 2,
+  "nombre": "Yogur firme DURAZNO x170g - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4348",
+  "cant": 2,
+  "nombre": "Yogur firme FRUTILLA x170g - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4173",
+  "cant": 4,
+  "nombre": "Pan de HAMBURGUESA x60g - Frank's",
+  "de": "carrito"
+ },
+ {
+  "pid": "3346",
+  "cant": 1,
+  "nombre": "Caja x12 barritas RAW - CHOCO COCO - LadduBar",
+  "de": "carrito"
+ },
+ {
+  "pid": "3347",
+  "cant": 1,
+  "nombre": "Caja x12 barritas RAW - COCO - LadduBar",
+  "de": "carrito"
+ },
+ {
+  "pid": "3349",
+  "cant": 1,
+  "nombre": "Caja x12 barritas RAW - MENTA GRANIZADA - LadduBar",
+  "de": "carrito"
+ },
+ {
+  "pid": "3373",
+  "cant": 3,
+  "nombre": "Cepillo de dientes (cerdas suave) - Sri Sri",
+  "de": "carrito"
+ },
+ {
+  "pid": "3374",
+  "cant": 3,
+  "nombre": "Cepillo de dientes NI OS (cerdas suave) - Sri Sri",
+  "de": "carrito"
+ },
+ {
+  "pid": "3567",
+  "cant": 2,
+  "nombre": "NotHotDog x250g - NotCo",
+  "de": "carrito"
+ },
+ {
+  "pid": "3596",
+  "cant": 1,
+  "nombre": "Pack x8 alfajores MARRAWCO (mani, chocolate y coco) - Nutriraw",
+  "bv": "NUTRIRAW ALFAJOR COCO Y MANI RELLENO DE CHOCO",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "3597",
+  "cant": 1,
+  "nombre": "Pack x8 alfajores MOUSSE DE CAFE - Nutriraw",
+  "de": "carrito"
+ },
+ {
+  "pid": "3727",
+  "cant": 2,
+  "nombre": "Tostis SARRACENO activado - Shiva",
+  "de": "carrito"
+ },
+ {
+  "pid": "3423",
+  "cant": 2,
+  "nombre": "Galletitas Baby de PERA x150g - Smookies",
+  "de": "carrito"
+ },
+ {
+  "pid": "3714",
+  "cant": 1,
+  "nombre": "Tofu AHUMADO - Soyland",
+  "de": "carrito"
+ },
+ {
+  "pid": "3719",
+  "cant": 1,
+  "nombre": "Tofu PESTO - Soyland",
+  "de": "carrito"
+ },
+ {
+  "pid": "3876",
+  "cant": 1,
+  "nombre": "Caja x2u - Dona KETO c/FRUTOS ROJOS - Vento",
+  "de": "carrito"
+ },
+ {
+  "pid": "3934",
+  "cant": 2,
+  "nombre": "Fideos KETO CINTAS - Vento",
+  "de": "carrito"
+ },
+ {
+  "pid": "3935",
+  "cant": 1,
+  "nombre": "Fideos KETO MOSTACHOLES x500g - Vento",
+  "de": "carrito"
+ },
+ {
+  "pid": "3578",
+  "cant": 1,
+  "nombre": "NotProteinBar crunchy CHOCOMANI x12u - NotCo",
+  "de": "carrito"
+ },
+ {
+  "pid": "3344",
+  "cant": 1,
+  "nombre": "Caja x12 barritas RAW - AVELLANAS - LadduBar",
+  "de": "carrito"
+ },
+ {
+  "pid": "3342",
+  "cant": 1,
+  "nombre": "Caja x12 barritas RAW - ALMENDRAS - LadduBar",
+  "de": "carrito"
+ },
+ {
+  "pid": "7667",
+  "cant": 1,
+  "nombre": "Filete rebozado x6u - Etosha",
+  "de": "carrito"
+ },
+ {
+  "pid": "3733",
+  "cant": 2,
+  "nombre": "Yog - ARANDANOS s/AZUCAR (de coco) - Quimya",
+  "de": "carrito"
+ },
+ {
+  "pid": "3665",
+  "cant": 1,
+  "nombre": "Repelente natural - Sri Sri",
+  "de": "carrito"
+ },
+ {
+  "pid": "3858",
+  "cant": 1,
+  "nombre": "Caja x12 barritas proteicas - CHOCOLATE AMARGO c/NARANJA - Holsom",
+  "bv": "HOLSOM BARRA PROTEICA CHOCO NARANJA",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "3847",
+  "cant": 1,
+  "nombre": "Caja x12 barras - CHOCO y COCO - Brava",
+  "de": "carrito"
+ },
+ {
+  "pid": "3956",
+  "cant": 10,
+  "nombre": "Galletitas de CACAO y CHOCOLATE x72g - Integra",
+  "de": "carrito"
+ },
+ {
+  "pid": "3629",
+  "cant": 1,
+  "nombre": "Pizza CAPRESSE x300g - Naturalrroz",
+  "de": "carrito"
+ },
+ {
+  "pid": "3630",
+  "cant": 1,
+  "nombre": "Pizza c/QUESO VEGAN x300g - Naturalrroz",
+  "de": "carrito"
+ },
+ {
+  "pid": "4357",
+  "cant": 2,
+  "nombre": "Yogur natural x200g - Diletto",
+  "de": "carrito"
+ },
+ {
+  "pid": "3533",
+  "cant": 1,
+  "nombre": "Medallones de ZANAHORIA, cebolla, quinoa x4u - Mundo Vegetal",
+  "de": "carrito"
+ },
+ {
+  "pid": "3543",
+  "cant": 1,
+  "nombre": "Milanesas de ESPINACA x4u - Mundo Vegetal",
+  "de": "carrito"
+ },
+ {
+  "pid": "3418",
+  "cant": 1,
+  "nombre": "Falafel x300g - Mundo Vegetal",
+  "de": "carrito"
+ },
+ {
+  "pid": "3551",
+  "cant": 2,
+  "nombre": "OQUIS de ESPINACA SIN TACC x500g - Orali",
+  "de": "carrito"
+ },
+ {
+  "pid": "9252",
+  "cant": 1,
+  "nombre": "Cafe BRASIL MOLIDO x100g - Ruffo",
+  "de": "carrito"
+ },
+ {
+  "pid": "9609",
+  "cant": 1,
+  "nombre": "Crema de CAJU sabor ACEITUNAS - Vivet",
+  "de": "carrito"
+ },
+ {
+  "pid": "7641",
+  "cant": 1,
+  "nombre": "Caja x12 barritas - Protein Bar - Pont",
+  "de": "carrito"
+ },
+ {
+  "pid": "3859",
+  "cant": 1,
+  "nombre": "Caja x12 barritas proteicas - CHOCOLATE - Holsom",
+  "de": "carrito"
+ },
+ {
+  "pid": "3963",
+  "cant": 10,
+  "nombre": "Galletitas de MANI y ALMENDRAS x72g - Integra",
+  "de": "carrito"
+ },
+ {
+  "pid": "3711",
+  "cant": 2,
+  "nombre": "Tapa de empanadas SIN TACC - Orali",
+  "de": "carrito"
+ },
+ {
+  "pid": "3922",
+  "cant": 1,
+  "nombre": "Dulce de leche de almendras x250g - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "9319",
+  "cant": 1,
+  "nombre": "Caja x12 barritas PROTEICAS - PISTACHO y DATILES - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "4232",
+  "cant": 1,
+  "nombre": "PROVOLETA de almendras x250g - Felices",
+  "de": "carrito"
+ },
+ {
+  "pid": "9520",
+  "cant": 1,
+  "nombre": "Caja x12 alfajores - proteicos PISTACHO - LadduBar",
+  "de": "carrito"
+ },
+ {
+  "pid": "9523",
+  "cant": 1,
+  "nombre": "Caja x12 alfajores - proteicos de MANI - LadduBar",
+  "de": "carrito"
+ },
+ {
+  "pid": "9487",
+  "cant": 2,
+  "nombre": "Granola c/FRUTOS SECOS s/AZUCAR x230g - San Lucas",
+  "de": "carrito"
+ },
+ {
+  "pid": "9500",
+  "cant": 2,
+  "nombre": "Fideos PROTEICOS de ARVEJA y GARBANZOS x250g - Ceral",
+  "de": "carrito"
+ },
+ {
+  "pid": "9493",
+  "cant": 2,
+  "nombre": "Yogur batido PROTEICO FRUTOS ROJOS - Dahi",
+  "de": "carrito"
+ },
+ {
+  "pid": "9491",
+  "cant": 2,
+  "nombre": "Yogur batido PROTEICO s/AZUCAR - Dahi",
+  "de": "carrito"
+ },
+ {
+  "pid": "9492",
+  "cant": 1,
+  "nombre": "Yogur batido PROTEICO de VAINILLA - Dahi",
+  "de": "carrito"
+ },
+ {
+  "pid": "9544",
+  "cant": 3,
+  "nombre": "Granola PROTEICA PASTA DE MANI x700g - Integra",
+  "de": "carrito"
+ },
+ {
+  "pid": "7634",
+  "cant": 1,
+  "nombre": "Caja x12 barritas - CHOCOLATE, COCO y DDL - Integra",
+  "de": "carrito"
+ },
+ {
+  "pid": "7635",
+  "cant": 1,
+  "nombre": "Caja x12 barritas - CHOCOLATE y AVELLANAS - Integra",
+  "de": "carrito"
+ },
+ {
+  "pid": "3631",
+  "cant": 1,
+  "nombre": "Pizza c/QUESO x300g - Naturalrroz",
+  "de": "carrito"
+ },
+ {
+  "pid": "9522",
+  "cant": 1,
+  "nombre": "Caja x12 alfajores - CHOCOLATE - LadduBar",
+  "de": "carrito"
+ },
+ {
+  "pid": "3751",
+  "cant": 1,
+  "nombre": "Yogur s/azucar sabor FRUTILLA - Coco Iogo",
+  "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO FRUTILLA SIN AZUCAR",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "3752",
+  "cant": 1,
+  "nombre": "Yogur s/azucar sabor FRUTOS DEL BOSQUE - Coco Iogo",
+  "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO FRUTOS DEL BOSQUE SIN AZUCAR",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "3745",
+  "cant": 2,
+  "nombre": "Yogur de coco NEUTRO x320g - Coco Iogo",
+  "bv": "CRUDDA YOGURT DE COCO NEUTRO GRANDE 320G COCO IOGO",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "9272",
+  "cant": 1,
+  "nombre": "Caja x8u - Alfajor BLACK- CACAO y DATILES s/AZUCAR - Nutrira",
+  "de": "carrito",
+  "cant_anterior": 2,
+  "motivo_correccion": "el pedido pide 1 unidad y la caja trae 8: es 1 caja, habia 2",
+  "duda_para_tati": "la equivalencia es dudosa: el pedido dice ALFAJOR CHOCO CON MANTEQUILLA DE MANI y esto es Alfajor BLACK de CACAO y DATILES"
+ },
+ {
+  "pid": "3877",
+  "cant": 1,
+  "nombre": "Caja x2u - Dona KETO de PISTACHO y CHOCOLATE BLANCO - Vento",
+  "de": "carrito"
+ },
+ {
+  "pid": "4220",
+  "cant": 1,
+  "nombre": "Postre KETO de LIMON x200g - Vento",
+  "bv": "VENTO POSTRE DE LIMON KETO",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "4162",
+  "cant": 1,
+  "nombre": "Pancakes CLASICOS x4u - Bygiro",
+  "de": "carrito"
+ },
+ {
+  "pid": "7633",
+  "cant": 1,
+  "nombre": "Caja x12 barritas - CHOCOLATE, BANANA y DDL - Integra",
+  "de": "carrito"
+ },
+ {
+  "pid": "7636",
+  "cant": 1,
+  "nombre": "Caja x12 barritas - CHOCOLATE y PASTA de MANI - Integra",
+  "de": "carrito"
+ },
+ {
+  "pid": "3822",
+  "cant": 1,
+  "nombre": "Caja x10 barritas PROTEICAS - Banana - Integra",
+  "de": "carrito"
+ },
+ {
+  "pid": "3800",
+  "cant": 2,
+  "nombre": "BEBIDA de COCO x1l - Cocoon",
+  "bv": "COCOON BEBIDA DE COCO LECHE DE COCO",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "3802",
+  "cant": 3,
+  "nombre": "BEBIDAS de ALMENDRAS s/AZUCAR x1l - Cocoon",
+  "bv": "COCOON LECHE DE ALMENDRAS SIN AZUCAR X1LT",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "4018",
+  "cant": 1,
+  "nombre": "Hamburguesas KARNEVIL PARTY x4u - Felices",
+  "bv": "FELICES LAS VACAS KARNEVIL PARTY X4U",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "4077",
+  "cant": 6,
+  "nombre": "Medallon de ESPINACA x2u - Felices",
+  "bv": "FELICES LAS VACAS MEDALLONES DE ESPINACA X2",
+  "de": "pedido",
+  "aceptado": 1,
+  "forzado_por_proveedor": ""
+ },
+ {
+  "pid": "4170",
+  "cant": 2,
+  "nombre": "Pan con SARRACENO y LINO x300g - Frank's",
+  "bv": "FRANKS PAN DE TRIGO SARRACENO",
+  "de": "pedido"
+ },
+ {
+  "pid": "3587",
+  "cant": 1,
+  "nombre": "NUTRICREM x450g - Nutriraw",
+  "bv": "NUTRIRAW NUTRICREM 450G",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "3718",
+  "cant": 2,
+  "nombre": "Tofu organico x350g - Soyana",
+  "bv": "SOYANA TOFU ORGANICO",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "7649",
+  "cant": 8,
+  "nombre": "Caja x6u - Alfajor KETO DDL s/azucar - Vento",
+  "bv": "VENTO ALFAJOR DULCE DE LECHE X1",
+  "de": "pedido"
+ },
+ {
+  "pid": "4221",
+  "cant": 1,
+  "nombre": "Postre KETO de PISTACHO x200g - Vento",
+  "bv": "VENTO BUDIN KETO PISTACHO",
+  "de": "pedido"
+ },
+ {
+  "pid": "7654",
+  "cant": 1,
+  "nombre": "Postre CHEESECAKE KETO x200g - Vento",
+  "bv": "VENTO CHEESCAKE FRUTOS ROJOS X 300 CON ALMENDRAS",
+  "de": "pedido"
+ },
+ {
+  "pid": "7657",
+  "cant": 1,
+  "nombre": "Postre CHOCOTORTA KETO x200g - Vento",
+  "bv": "VENTO CHOCOTORTA KETO",
+  "de": "pedido"
+ },
+ {
+  "pid": "4183",
+  "cant": 1,
+  "nombre": "Pascualina KETO - Vento",
+  "bv": "VENTO DISCO PARA TARTA",
+  "de": "pedido"
+ },
+ {
+  "pid": "3875",
+  "cant": 1,
+  "nombre": "Caja x2u - Dona KETO c/DDL s/azucar - Vento",
+  "bv": "VENTO DONAS DE ALMENDRA CON RELLENO DE DULCE DE LECHE SIN AZUCAR X2",
+  "de": "pedido"
+ },
+ {
+  "pid": "3879",
+  "cant": 3,
+  "nombre": "Caja x3u - Muffin KETO MARMOLADO y DDL - Vento",
+  "bv": "VENTO MUFFINS KETO MARMOLADO COCO Y DDL X1",
+  "de": "pedido"
+ },
+ {
+  "pid": "4230",
+  "cant": 1,
+  "nombre": "Premezcla KETO sabor VAINILLA - Vento",
+  "bv": "VENTO PREMEZCLA KETO VAINILLA X420",
+  "de": "pedido"
+ },
+ {
+  "pid": "3723",
+  "cant": 2,
+  "nombre": "Tostadas de CHIA y arroz integral - Yin Yang",
+  "bv": "YIN YANG TOSTADAS DE CHIA Y ARROZ INTEGRAL",
+  "de": "pedido"
+ },
+ {
+  "pid": "3724",
+  "cant": 2,
+  "nombre": "Tostadas de QUINOA y arroz integral - Yin Yang",
+  "bv": "YIN YANG TOSTADAS DE QUINOA Y ARROZ INTEGRAL",
+  "de": "pedido"
+ },
+ {
+  "pid": "4210",
+  "cant": 2,
+  "nombre": "POR ENCARGUE - Yogur griego x170g - Kay",
+  "bv": "KAY YOGUR GRIEGO",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "3325",
+  "cant": 1,
+  "nombre": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar",
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "4292",
+  "cant": 1,
+  "nombre": "Tarta KETO de QUESO AZUL, CEBOLLA y NUEZ - Vento",
+  "bv": "VENTO TARTA QUESO AZUL Y NUEZ CON H ALMENDRAS",
+  "de": "pedido"
+ },
+ {
+  "pid": "3324",
+  "cant": 1,
+  "nombre": "Caja x10 barritas - proteicas COCO - LadduBar",
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICO COCO",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "4161",
+  "cant": 1,
+  "nombre": "Pancakes BABY x16u - Bygiro",
+  "bv": "BYGIRO PANCAKE BABY",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "3742",
+  "cant": 1,
+  "nombre": "Yog POWER PRO - CHOCOLATE - Quimya",
+  "bv": "QUIMYA YOGUR POWER PRO CHOCOLATE",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "7638",
+  "cant": 1,
+  "nombre": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
+  "bv": "INTEGRA BARRA DOBLE CHOCOLATE (AFA SELECCION)",
+  "de": "carrito+pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "3890",
+  "cant": 1,
+  "nombre": "Caja x6u - Alfajor KETO DDL y CHOCOLATE BLANCO - Vento",
+  "bv": "VENTO ALFAJOR CHOCOLATE BLANCO CON DULCE DE LECHE X1",
+  "de": "pedido"
+ },
+ {
+  "pid": "3892",
+  "cant": 1,
+  "nombre": "Caja x6u - Alfajor KETO PISTACHO y CHOCOLATE BLANCO - Vento",
+  "bv": "VENTO ALFAJOR PISTACHO Y CHOCOLATE BLANCO X1",
+  "de": "pedido"
+ },
+ {
+  "pid": "3988",
+  "cant": 3,
+  "nombre": "Granola c/CACAO x300g - Felices",
+  "bv": "FELICES LAS VACAS GRANOLA CON CACAO X300GR",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "3516",
+  "cant": 1,
+  "nombre": "Medallones de GARBANZOS, champiñones, calabaza y zanahoria x4u - Mundo",
+  "bv": "MEDALLONES MUNDO VEGETAL GARBANZOS HONGOS CALABAZA",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "7630",
+  "cant": 1,
+  "nombre": "Caja x10 barritas - PROTEICA BANANA - AFA - Integra",
+  "bv": "INTEGRA BARRA PROTEICA DE BANANA (AFA SELECCION)",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "7631",
+  "cant": 1,
+  "nombre": "Caja x12 barritas - BANANA y DDL - AFA - Integra",
+  "bv": "INTEGRA BARRA CHOCO BANANA Y DDL (AFA SELECCION)",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "3488",
+  "cant": 1,
+  "nombre": "Kefir de MANZANA x934ml - Sr Kefir",
+  "bv": "SR. KEFIR MANZANA X1LT",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "3486",
+  "cant": 1,
+  "nombre": "Kefir de ARANDANOS x934ml - Sr Kefir",
+  "bv": "SR. KEFIR ARANDANOS X1LT",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "3502",
+  "cant": 1,
+  "nombre": "Kombucha de HIBISCUS x934ml - Sr Kefir",
+  "bv": "SRA KOMBUCHA DE HIBISCUS",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "9411",
+  "cant": 1,
+  "nombre": "Premezcla para PIZZA PROTEICA de QUINOA, ALMENDRA y SEMILLAS de ZAPALL",
+  "bv": "MUNDO VEGETAL PREMEZCLA PARA PIZZA PROTEICA X450G",
+  "de": "pedido"
+ },
+ {
+  "pid": "9422",
+  "cant": 1,
+  "nombre": "Rebozador PROTEICO x500g - Vento",
+  "bv": "VENTO REBOZADOR PROTEICO 500G",
+  "de": "pedido"
+ },
+ {
+  "pid": "3582",
+  "cant": 2,
+  "nombre": "NUGGETS de TOFU x300g - Soyana",
+  "bv": "SOYANA NUGGETS DE TOFU X300GR S/TACC",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "7752",
+  "cant": 1,
+  "nombre": "Relleno de ESPINACA CONGELADO x1kg - Conosud",
+  "bv": "CONOSUD RELLENO DE ESPINACA 1KG",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ },
+ {
+  "pid": "9608",
+  "cant": 1,
+  "nombre": "Crema de CAJU sabor NATURAL - Vivet",
+  "bv": "VIVET CREMA DE CAJU SABOR NATURAL",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no está disponible y no se agregó a su carrito."
+ }
+]

@@ -1,0 +1,43 @@
+{
+  "_lo_que_faltaba": "El .bat arranca Claude dentro de piloto-pedido, pero datos/, app_local/ y los Excel del escritorio estan mas arriba, y el settings.json global tiene blockReadsOutsideWorkingDirectories en true: cada lectura ahi afuera era un cartel. additionalDirectories lo tapa.",
+  "_donde_esta_el_freno_de_verdad": "NO COMPRAR no vive en estos carteles: los scripts del carrito solo usan /shop/cart (leer) y /shop/cart/update_json (poner cantidades). Las direcciones de confirmar la compra (/shop/checkout, /shop/confirm_order) no estan escritas en ningun archivo del proyecto. No hace falta cartel porque no hay boton.",
+
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "additionalDirectories": [
+      "C:/Users/Usuario/Desktop/sandbox de codex",
+      "C:/Users/Usuario/Desktop/PEDIDOS GENERADOS SAN JORGE",
+      "C:/Users/Usuario/Desktop/PEDIDOS GENERADOS EL TREBOL",
+      "C:/Users/Usuario/Desktop/PEDIDOS EXTRAORDINARIOS SAN JORGE",
+      "C:/Users/Usuario/Desktop/PEDIDOS EXTRAORDINARIOS EL TREBOL",
+      "C:/Users/Usuario/Pictures/Screenshots",
+      "C:/Users/Usuario/AppData/Local/Temp"
+    ],
+    "allow": [
+      "Bash",
+      "PowerShell",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Skill",
+      "TodoWrite"
+    ],
+    "deny": [
+      "Bash(rm:*)",
+      "Bash(rmdir:*)",
+      "Bash(del:*)",
+      "Bash(format:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(shutdown:*)",
+      "PowerShell(Remove-Item:*)",
+      "PowerShell(Stop-Computer:*)",
+      "PowerShell(Clear-Content:*)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}

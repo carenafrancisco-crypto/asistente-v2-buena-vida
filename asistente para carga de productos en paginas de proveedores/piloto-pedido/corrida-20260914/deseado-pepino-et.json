@@ -1,0 +1,510 @@
+[
+ {
+  "pid": "1749",
+  "cant": 3,
+  "nombre": "Miel Solida x 1kg - Abeja Real",
+  "de": "carrito"
+ },
+ {
+  "pid": "2517",
+  "cant": 13,
+  "nombre": "Arroz Yamani Integral x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "2266",
+  "cant": 2,
+  "nombre": "Avena grue a x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "3603",
+  "cant": 1,
+  "nombre": "Avena in tantanea x 30kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "1544",
+  "cant": 8,
+  "nombre": "Ca taña  de Caju entera  Vietnam x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "2241",
+  "cant": 2,
+  "nombre": "Pa a  con chocolate con leche x 1kg x 1u",
+  "de": "carrito"
+ },
+ {
+  "pid": "2418",
+  "cant": 2,
+  "nombre": "Curcuma polvo x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "2145",
+  "cant": 6,
+  "nombre": "Aceite de Oliva extra virgen primera prension en frio 500ml x 1u - Del",
+  "bv": "DEL ARBOL ACEITE DE OLIVA EXTRA VIRGEN X500CC",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "3216",
+  "cant": 2,
+  "nombre": "Pelon x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "2472",
+  "cant": 1,
+  "nombre": "Fruta  Gla eada  x 2kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "2142",
+  "cant": 3,
+  "nombre": "Aceite de oliva extra virgen organico x 500ml x 1u - Frutos del Norte",
+  "bv": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 500CC",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "1789",
+  "cant": 6,
+  "nombre": "Semilla  de Gira ol pelado x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "1666",
+  "cant": 1,
+  "nombre": "Harina de algarroba x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "3733",
+  "cant": 1,
+  "nombre": "Harina de Almendra  con piel Nacional x 25kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "2575",
+  "cant": 5,
+  "nombre": "Harina de arroz integral x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "1699",
+  "cant": 3,
+  "nombre": "Harina de garbanzo  x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "1460",
+  "cant": 1,
+  "nombre": "Higo  Negro  Nacionale  x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "2287",
+  "cant": 6,
+  "nombre": "Lenteja  turca  x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "1796",
+  "cant": 3,
+  "nombre": "Semilla  de Lino x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "1835",
+  "cant": 3,
+  "nombre": "Maca x 500gr  x 1u - Kallpa",
+  "de": "carrito"
+ },
+ {
+  "pid": "1839",
+  "cant": 12,
+  "nombre": "Maca Negra x 150gr  x 1u",
+  "de": "carrito"
+ },
+ {
+  "pid": "2229",
+  "cant": 1,
+  "nombre": "Maiz frito tradicional español x 1kg - Cundis",
+  "bv": "MAIZ FRITO CLASICO",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "1566",
+  "cant": 3,
+  "nombre": "Mani con Ca cara Virginia x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "1570",
+  "cant": 3,
+  "nombre": "Mani Repelado To tado Salado S1 x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "1574",
+  "cant": 25,
+  "nombre": "Mani Repelado To tado Sin Sal S1 A x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "1799",
+  "cant": 9,
+  "nombre": "Mix de Semilla  x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "2369",
+  "cant": 3,
+  "nombre": "Pa ta de Mani x 360gr  x 1u - Nutz",
+  "de": "carrito"
+ },
+ {
+  "pid": "2444",
+  "cant": 1,
+  "nombre": "Pimenton x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "1825",
+  "cant": 3,
+  "nombre": "Zapallo AA x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "2248",
+  "cant": 3,
+  "nombre": "Quinoa Pop x 3 kg x 1u - Yin Yang",
+  "de": "carrito"
+ },
+ {
+  "pid": "3061",
+  "cant": 3,
+  "nombre": "Pasta dental ayurvedica ultra blanqueadora Sudanta x 50grs x 1u - Sri ",
+  "bv": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 50G",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "3188",
+  "cant": 3,
+  "nombre": "Gotita de baño de reposteria negro semiamargo x 500grs x 1u - Chocolar",
+  "bv": "CHOCOLART GOTITAS CHIPS SEMI-AMARGAS R",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "3391",
+  "cant": 1,
+  "nombre": "Chip  de Banana x 150gr  x 1u - Cumana",
+  "de": "carrito"
+ },
+ {
+  "pid": "3372",
+  "cant": 1,
+  "nombre": "Mix de Fruto  Seco  con Pa a  x 250gr  x 1u - Cumana",
+  "de": "carrito"
+ },
+ {
+  "pid": "3129",
+  "cant": 3,
+  "nombre": "Aceite de oliva extra virgen organico x 250ml x 1u - Frutos del Norte",
+  "bv": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 250CC",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "4240",
+  "cant": 2,
+  "nombre": "Keto Pancake   abor Chocolate x 200gr  x 1u - Granger",
+  "de": "carrito"
+ },
+ {
+  "pid": "1733",
+  "cant": 1,
+  "nombre": "Miel Cremo a Premium x 500Gr x 1u - Beepure",
+  "de": "carrito"
+ },
+ {
+  "pid": "4154",
+  "cant": 1,
+  "nombre": "Agua de Mar x 1Lt  x 6u - Pranamar",
+  "de": "carrito"
+ },
+ {
+  "pid": "4125",
+  "cant": 1,
+  "nombre": "Aceite de Oregano x 30cc x 1u - Bio Nativa",
+  "de": "carrito"
+ },
+ {
+  "pid": "4243",
+  "cant": 3,
+  "nombre": "Pancake  Proteico   abor Chocolate x 400gr  x 1u - Granger",
+  "de": "carrito"
+ },
+ {
+  "pid": "1915",
+  "cant": 1,
+  "nombre": "Extracto de Vainilla Natural 250 cm3 x 1u - El Ca tillo",
+  "de": "carrito"
+ },
+ {
+  "pid": "2260",
+  "cant": 2,
+  "nombre": "Arveja  entera  x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "2304",
+  "cant": 1,
+  "nombre": "Maiz pi ingallo x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "1469",
+  "cant": 1,
+  "nombre": "Cubo  de Papaya Multicolor (ideal para mix ) x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "1647",
+  "cant": 5,
+  "nombre": "Pa a  de Uva  in Semilla  Sultanina  x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "2301",
+  "cant": 1,
+  "nombre": "Maiz colorado partido x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "3306",
+  "cant": 1,
+  "nombre": "Maiz frito barbacoa x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "4260",
+  "cant": 3,
+  "nombre": "Aceite de Coco Neutro x 350ml x 1u - Beepure",
+  "de": "carrito"
+ },
+ {
+  "pid": "4289",
+  "cant": 3,
+  "nombre": "Mantequilla de mani x 400gr  x 1u - Beepure",
+  "de": "carrito"
+ },
+ {
+  "pid": "2404",
+  "cant": 1,
+  "nombre": "Cebolla en e cama  x 1kg",
+  "de": "carrito"
+ },
+ {
+  "pid": "2284",
+  "cant": 5,
+  "nombre": "Garbanzo  8/9mm x 1kg - Cundi",
+  "de": "carrito"
+ },
+ {
+  "pid": "4385",
+  "cant": 2,
+  "nombre": "Petalo  de Ro a  x 500gr",
+  "de": "carrito"
+ },
+ {
+  "pid": "4286",
+  "cant": 3,
+  "nombre": "Mermelada de Arandano  x 450gr  x 1u - Beepure",
+  "de": "carrito"
+ },
+ {
+  "pid": "4283",
+  "cant": 3,
+  "nombre": "Mermelada de Frutilla x 450gr  x 1u - Beepure",
+  "de": "carrito"
+ },
+ {
+  "pid": "4275",
+  "cant": 3,
+  "nombre": "Mermelada de Fruto  del bo que x 450gr  x 1u - Beepure",
+  "de": "carrito"
+ },
+ {
+  "pid": "4151",
+  "cant": 1,
+  "nombre": "Barritas de Mani y Chocolate semiamargo x 50grs x 12u x 1 caja - Que l",
+  "bv": "QUE LO PALEO MANI Y CHOCO NEGRO",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "4292",
+  "cant": 1,
+  "nombre": "Barritas Proteicas Choco-Mani x 46grs x 10u x 1 caja - Entrenuts",
+  "bv": "ENTRE NUTS BARRA PROTEICA CHOCO MANI",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "4298",
+  "cant": 1,
+  "nombre": "Barritas Proteicas Frutilla x 46grs x 10u x 1 caja - Entrenuts",
+  "bv": "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "4301",
+  "cant": 1,
+  "nombre": "Barritas Proteicas Lemon Pie x 46grs x 10u x 1 caja - Entrenuts",
+  "bv": "ENTRE NUTS BARRA PROTEICA LEMON PIE",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "4295",
+  "cant": 1,
+  "nombre": "Barritas Proteicas Naranja - Chocolate x 46grs x 10u x 1 caja - Entren",
+  "bv": "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "4470",
+  "cant": 8,
+  "nombre": "Semillas de Chia x 1kg - Cundis",
+  "bv": "CHIA SEMILLLA",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "3071",
+  "cant": 3,
+  "nombre": "Pasta dental ayurvedica en gel Sudanta Encias sanas con hinojo y menta",
+  "bv": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 50G",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "4150",
+  "cant": 1,
+  "nombre": "Barritas de Avellanas y Chocolate Semiamargo x 50grs x 12u x 1 caja - ",
+  "bv": "QUE LO PALEO BARRITAS AVELLANA Y CHOCO SEMIAMARGO",
+  "de": "carrito+pedido"
+ },
+ {
+  "pid": "2502",
+  "cant": 5,
+  "nombre": "Arandanos Ocean Spray USA x 1kg",
+  "bv": "ARANDANOS ROJOS",
+  "de": "pedido"
+ },
+ {
+  "pid": "2644",
+  "cant": 1,
+  "nombre": "Ciruelas D`gen sin Carozo 110-132 x 5kg",
+  "bv": "CIRUELAS SIN CAROZO",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no fue agregado a tu carrito porque hay menos de una unidad disponible."
+ },
+ {
+  "pid": "2033",
+  "cant": 1,
+  "nombre": "Fecula de Maiz x 1kg - Cundis",
+  "bv": "FECULA DE MAIZ MAICENA",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no fue agregado a tu carrito porque hay menos de una unidad disponible."
+ },
+ {
+  "pid": "1691",
+  "cant": 10,
+  "nombre": "Harina de avena x 1kg - Cundis",
+  "bv": "HARINA DE AVENA",
+  "de": "pedido"
+ },
+ {
+  "pid": "4149",
+  "cant": 1,
+  "nombre": "Barritas de Mani y Chocolate blanco x 50grs x 12u x 1 caja - Que lo pa",
+  "bv": "QUE LO PALEO MANI Y CHOCO BLANCO",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no fue agregado a tu carrito porque hay menos de una unidad disponible."
+ },
+ {
+  "pid": "1774",
+  "cant": 3,
+  "nombre": "Sal Rosada del Himalaya fina x 1kg",
+  "bv": "SAL ROSA DEL HIMALAYA",
+  "de": "pedido"
+ },
+ {
+  "pid": "2505",
+  "cant": 1,
+  "nombre": "Semillas de Amapola Turquia x 1kg",
+  "bv": "SEMILLAS DE AMAPOLA",
+  "de": "pedido"
+ },
+ {
+  "pid": "2011",
+  "cant": 1,
+  "nombre": "Levadura Natural en copos x 200grs x 1u - Titan",
+  "bv": "TITAN LEVADURA NUTRICIONAL EN COPOS 200G",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no fue agregado a tu carrito porque hay menos de una unidad disponible."
+ },
+ {
+  "pid": "2161",
+  "cant": 1,
+  "nombre": "Aceite de lino prensado en frio x 250cc x 1u - Vitalika",
+  "bv": "VITALIKA ACEITE DE LINO 250CC",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no fue agregado a tu carrito porque hay menos de una unidad disponible."
+ },
+ {
+  "pid": "1175",
+  "cant": 1,
+  "nombre": "Garrapiñada de mani x 1kg",
+  "bv": "GARRAPIÑADA DE MANI",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no fue agregado a tu carrito porque hay menos de una unidad disponible."
+ },
+ {
+  "pid": "3380",
+  "cant": 1,
+  "nombre": "Arandanos Rojos Deshidratados x 250grs x 1u - Cumana",
+  "bv": "CUMANA ARANDANOS ROJOS 250G",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no fue agregado a tu carrito porque hay menos de una unidad disponible."
+ },
+ {
+  "pid": "2396",
+  "cant": 1,
+  "nombre": "Albahaca x 1kg",
+  "bv": "ALBAHACA  SUELTO",
+  "de": "pedido"
+ },
+ {
+  "pid": "4148",
+  "cant": 1,
+  "nombre": "Barritas de Castañas de Caju y Chocolate semiamargo x 50grs x 12u x 1 ",
+  "bv": "QUE LO PALEO CASTAÑAS DE CAJU Y CHOCO SEMIAMARGO",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no fue agregado a tu carrito porque hay menos de una unidad disponible."
+ },
+ {
+  "pid": "4226",
+  "cant": 3,
+  "nombre": "Cacao amargo en polvo alcalino x 1kg",
+  "bv": "CACAO AMARGO ALCALINO R",
+  "de": "pedido",
+  "aceptado": 0,
+  "forzado_por_proveedor": "El artículo no fue agregado a tu carrito porque hay menos de una unidad disponible."
+ }
+]
