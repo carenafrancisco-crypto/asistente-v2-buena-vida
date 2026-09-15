@@ -439,3 +439,34 @@ carrito es la suma.
 
 **Y la unica forma de estar seguro es mirar.** Este error sobrevivio a todas las
 verificaciones automaticas porque cada pasada, por separado, cargaba bien.
+
+---
+
+## L-021 - Si no hay lo que pediste, llevate lo que hay
+
+**Origen:** 2026-09-14. El error mas caro en confianza de todo el dia.
+
+El pedido pedia 4,5 kg de arandanos Ocean Spray. Pepino tenia 4. Ya estaban cargados, 4 en
+el carrito. El piloto quiso ajustar a 5 con `set_qty`, Pepino no pudo darle 5, y **dejo la
+linea en CERO**. Se perdieron los 4 kg que si estaban.
+
+Francisco: *"un error garrafal pudiendo haber pedido lo que se podia"*.
+
+Un empleado se lleva los 4 y avisa que faltaba medio kilo. Nunca vuelve con las manos vacias
+porque no habia el total.
+
+**Reglas:**
+
+1. **Nunca dejar una linea en cero por no poder tener la cantidad completa.** Cargar lo que
+   haya y anotar la diferencia en el informe.
+2. **Antes de subir una cantidad ya cargada, medir el riesgo contra la ganancia.** Subir de
+   4 a 5 arriesga 4 kg para ganar 1. No se hace. Si la diferencia es chica, se deja.
+3. Si hay que subir igual, primero mirar el stock. Y si falla, reintentar con el valor
+   anterior INMEDIATAMENTE, antes de que otro se lleve las unidades.
+
+**Lo que hace que esta leccion importe mas que las otras:** el error de fondo no fue de
+codigo. `set_qty` hizo lo que se le pidio. Lo que falto fue **pensar que pasaba si salia
+mal**. La misma falta de razonamiento estuvo atras de casi todo lo del 14/09.
+
+Y despues se informo como "se quedaron sin stock", que era falso: los habia cargado y los
+borro el piloto. **Antes de escribir un motivo en un informe, comprobarlo.**
