@@ -45,11 +45,16 @@ function cmd(ws, id, method, params) {
 
   // Ventana alta para que entre todo el carrito en una sola foto.
   await cmd(pws, id++, "Emulation.setDeviceMetricsOverride",
-    { width: 1400, height: ALTO, deviceScaleFactor: 2, mobile: false });
+    { width: 1400, height: ALTO, deviceScaleFactor: 1, mobile: false });
   await sleep(2500);
-  if (DESDE) await cmd(pws, id++, "Runtime.evaluate", { expression: `window.scrollTo(0, ${DESDE})` });
-  await sleep(1200);
-  const r = await cmd(pws, id++, "Page.captureScreenshot", { format: "png" });
+  // Se recorta con clip en vez de scrollear. El 2026-09-15 window.scrollTo no movia nada
+  // y las tres fotos del carrito de Pepino salieron identicas: se miraron 22 lineas de 68
+  // creyendo que se habian mirado todas.
+  const r = await cmd(pws, id++, "Page.captureScreenshot", {
+    format: "png",
+    captureBeyondViewport: true,
+    clip: { x: 0, y: DESDE, width: 1400, height: ALTO, scale: 2 },
+  });
   const datos = r.result && r.result.data;
   if (!datos) { console.log("no pude sacar la foto"); process.exit(1); }
   fs.writeFileSync(SALIDA, Buffer.from(datos, "base64"));

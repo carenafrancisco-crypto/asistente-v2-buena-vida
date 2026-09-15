@@ -470,3 +470,90 @@ mal**. La misma falta de razonamiento estuvo atras de casi todo lo del 14/09.
 
 Y despues se informo como "se quedaron sin stock", que era falso: los habia cargado y los
 borro el piloto. **Antes de escribir un motivo en un informe, comprobarlo.**
+
+---
+
+## L-022 - Lo que "falta" se mide por id, nunca por nombre
+
+**Origen:** 2026-09-15. El mismo error dos veces en la misma manana.
+
+Para saber que faltaba en el carrito se comparaban NOMBRES. El proveedor le habia cambiado
+el nombre a varios productos ya cargados ("Semillas de Chia x 1kg x 1u" paso a "Semillas de
+Chia x 1kg"), asi que figuraban como faltantes y se cargaron de nuevo. Con `add_qty` eso
+suma: **12 productos quedaron al doble** (chia 7 -> 14, tutucas 15 -> 30).
+
+Despues, armando la misma lista para Pepino El Trebol pero comparando por `product_id` del
+carrito: de 28 "faltantes", **14 ya estaban**, con la misma cantidad en 13 de los 14.
+
+El nombre es del proveedor y lo cambia cuando quiere. El id no.
+
+**Regla: la unica clave para decidir si algo esta en el carrito es el `product.product` id.**
+El nombre sirve para mostrar y para chequear que no entro otra cosa, nunca para decidir.
+
+---
+
+## L-023 - El carrito se deja como dice una lista escrita antes, y se corre dos veces
+
+**Origen:** 2026-09-15, despues de L-021 y L-022.
+
+Cargar es peligroso porque no es repetible: `add_qty` suma, y si algo se corta en el medio
+no se sabe donde quedo. La forma de sacarle el filo es no cargar sino **dejar el carrito
+igual a una lista escrita de antemano**: una fila por id, con la cantidad que tiene que
+haber. Se lee el carrito, se compara, y se toca solo lo que difiere.
+
+Asi, correrlo de nuevo no hace dano: si ya esta bien, no hay nada que tocar.
+
+**El chequeo que hace que esto valga: correrlo DOS VECES. La segunda tiene que decir cero
+diferencias.** Si no dice cero, algo no es repetible y aparece en dos minutos, en vez de
+aparecer cuando Tati mira el carrito. Medido en Pepino El Trebol: 15 diferencias la primera
+pasada, 9 la segunda (las sin stock), cero la tercera.
+
+**Lo que rompe la convergencia y hay que tratar aparte:** las cantidades que manda el
+proveedor y no nosotros.
+
+- No hay stock para lo pedido -> entra lo que hay.
+- No hay NADA -> entra cero.
+- El proveedor impone un minimo de compra -> entra el minimo.
+
+En los tres casos se anota como `aceptado` en la lista y no se vuelve a pelear. Si no, cada
+corrida lo reintenta y la lista nunca da igual al carrito, que es justo la senal que avisa
+si algo quedo mal. Esto **no** se guarda como que el producto no existe: el mes que viene
+puede volver a haber (C-015).
+
+---
+
+## L-024 - La foto no alcanza para mirar un carrito largo
+
+**Origen:** 2026-09-15.
+
+`window.scrollTo` no mueve la pagina del carrito de Odoo. Las tres fotos de Pepino El Trebol
+salieron **identicas**: se miraron 22 lineas de 68 creyendo que se habian mirado todas.
+Arreglado sacando la foto con `clip` + `captureBeyondViewport` en vez de scrollear.
+
+Pero aun arreglado, la pagina solo pinta las primeras lineas. **Una foto sirve para el total,
+para la cuenta de arriba a la derecha y para las primeras lineas. No sirve como chequeo
+completo de un carrito de 68 lineas.**
+
+Lo que si alcanza: leer el DOM con los precios. El lector ahora saca de cada fila el
+subtotal (`div[name="website_sale_cart_line_price"]`) y la suma de las 68 lineas dio
+$1.508.473, **el mismo total que muestra la pantalla**. Eso es lo que prueba que se leyo
+todo el carrito y no un pedazo.
+
+Y de yapa: el input de cantidad trae `data-max`, que es el stock que el proveedor dice que
+tiene. Se puede saber que no va a alcanzar ANTES de pedirlo.
+
+---
+
+## L-025 - Un 403 en la ficha se confirma en las dos cuentas
+
+**Origen:** 2026-09-15.
+
+De 42 productos a recuperar en Pepino El Trebol, 14 daban 403 al abrir la ficha. Un 403
+puede ser el producto (no publicado) o la cuenta (no habilitada para esa sucursal), y decir
+"no hay" cuando en realidad es un problema de cuenta es mentirle a Tati.
+
+Se comprobo abriendo los mismos productos con la cuenta de San Jorge: **daban 403 tambien**.
+Entonces es del producto, y "no hay" es verdad.
+
+**Regla: antes de escribir "no hay" por un 403, probarlo con la otra sucursal.** Vale para
+cualquier motivo que vaya a un informe (L-021).
