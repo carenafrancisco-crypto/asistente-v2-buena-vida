@@ -305,7 +305,7 @@ def package_size_from_title(title: str) -> dict | None:
             amounts.append(base)
 
     units_match = re.search(
-        r"x\s*([0-9]+)\s*(u|un|uni|unidad|unidades|caps|capsulas|saches|saquitos|sobres|bolsitas|barras|barritas|tabletas|comprimidos)\b",
+        r"x\s*([0-9]+)\s*(unidades|unidad|unid|uni|un|u|caps|capsulas|saches|saquitos|sobres|bolsitas|barras|barritas|tabletas|comprimidos)\b",
         text,
     )
     # "CAJA X 200 G" es una caja de 200 GRAMOS, no de 200 unidades. Sin el lookahead el

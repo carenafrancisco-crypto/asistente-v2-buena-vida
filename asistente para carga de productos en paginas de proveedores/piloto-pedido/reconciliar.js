@@ -132,7 +132,8 @@ const ARRANCAR = !fs.existsSync(ARCHIVO);
   // vuelve a encontrar diferencia.
   const vistos = new Map(); const malas = [];
   for (const d of deseado) {
-    const pid = String(d.pid || "").trim();
+    // La lista puede venir del resolver (que lo llama product_id) o escrita a mano (pid).
+    const pid = String(d.pid || d.product_id || "").trim();
     if (!pid) { malas.push(`sin pid: ${String(d.nombre || "?").slice(0, 50)}`); continue; }
     if (vistos.has(pid)) { malas.push(`pid ${pid} repetido: ${String(d.nombre || "").slice(0, 44)}`); continue; }
     vistos.set(pid, d);
@@ -207,7 +208,7 @@ const ARRANCAR = !fs.existsSync(ARCHIVO);
   // dejo poner de verdad, y volver a pedir la otra es pelear contra el stock para siempre.
   const plan = [];
   for (const d of deseado) {
-    const pid = String(d.pid);
+    const pid = String(d.pid || d.product_id);
     const meta = d.aceptado != null ? Number(d.aceptado) : Number(d.cant);
     const hay = enCarro.has(pid) ? Number(enCarro.get(pid).cant) : 0;
     if (hay === meta) continue;
@@ -273,7 +274,7 @@ const ARRANCAR = !fs.existsSync(ARCHIVO);
   if (forzados.length) {
     const porPid = new Map(forzados.map((f) => [f.pid, f]));
     const nueva = deseado.map((d) => {
-      const f = porPid.get(String(d.pid));
+      const f = porPid.get(String(d.pid || d.product_id));
       return f ? { ...d, aceptado: f.quedo, forzado_por_proveedor: f.aviso } : d;
     });
     fs.writeFileSync(ARCHIVO, JSON.stringify(nueva, null, 1), "utf8");

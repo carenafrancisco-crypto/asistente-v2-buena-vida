@@ -1,0 +1,38 @@
+{
+  "_que_es": "Los cuatro carritos que se arman todas las semanas. armar.js lee esto. Para agregar una distribuidora nueva, se agrega una entrada aca y nada mas.",
+  "_puertos": "9222 = EL TREBOL, 9223 = SAN JORGE. Los abre abrir-chrome-pedidos.bat.",
+  "carritos": {
+    "pepino-sj": {
+      "nombre": "Pepino - San Jorge",
+      "puerto": 9223,
+      "url": "https://distribuidorapepino.com.ar",
+      "pedido": "PEPINO (SAN JORGE)",
+      "proveedor": "pepino",
+      "cuenta_esperada": "Tatiana"
+    },
+    "pepino-et": {
+      "nombre": "Pepino - El Trebol",
+      "puerto": 9222,
+      "url": "https://distribuidorapepino.com.ar",
+      "pedido": "PEPINO (EL TREBOL)",
+      "proveedor": "pepino",
+      "cuenta_esperada": "Melani"
+    },
+    "cv-sj": {
+      "nombre": "Consciencia Vegana - San Jorge",
+      "puerto": 9223,
+      "url": "https://conscienciav.adhoc.ar",
+      "pedido": "CONSCIENCIA VEGANA (SAN JORGE)",
+      "proveedor": "conscienciav",
+      "cuenta_esperada": "Tatiana"
+    },
+    "cv-et": {
+      "nombre": "Consciencia Vegana - El Trebol",
+      "puerto": 9222,
+      "url": "https://conscienciav.adhoc.ar",
+      "pedido": "CONSCIENCIA VEGANA (EL TREBOL)",
+      "proveedor": "conscienciav",
+      "cuenta_esperada": "Melani"
+    }
+  }
+}

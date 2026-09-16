@@ -17,6 +17,11 @@ const PORT = Number(process.argv[2]);
 const BASE = process.argv[3];
 const ENTRADA = process.argv[4];
 const SALIDA = process.argv[5] || "resueltos.json";
+// Archivo donde se recuerda que product_id le corresponde a cada producto. Resolver uno
+// tarda un segundo y medio: 240 productos por carrito, cuatro carritos, son 24 minutos de
+// espera pura, y la respuesta es la misma todas las semanas. Con la cache la segunda
+// corrida no espera nada.
+const CACHE = process.argv[6] || "";
 
 const get = (p) => new Promise((res, rej) => {
   http.get(`http://127.0.0.1:${PORT}${p}`, (r) => {
@@ -134,9 +139,26 @@ function mismoNombre(a, b) {
   const pws = new WebSocket(tabs.find((x) => x.id === tid).webSocketDebuggerUrl);
   await new Promise((r) => (pws.onopen = r));
 
+  // La cache guarda tambien el nombre que tenia el producto cuando se resolvio. Si el
+  // nombre cambio, el id puede haber dejado de corresponder: se vuelve a resolver ese solo.
+  // Sin ese chequeo una cache vieja carga OTRO producto sin avisar.
+  let cache = {};
+  if (CACHE && fs.existsSync(CACHE)) {
+    try { cache = JSON.parse(fs.readFileSync(CACHE, "utf8")); } catch (e) { cache = {}; }
+  }
+
   const listos = [], problemas = [];
-  let id = 10, distintos = 0;
+  let id = 10, distintos = 0, deCache = 0;
   for (const it of items) {
+    const guardado = cache[String(it.product_id)];
+    if (guardado && guardado.nombre === it.nombre) {
+      deCache++;
+      if (String(guardado.product_id) !== String(it.product_id)) distintos++;
+      listos.push({ product_id: guardado.product_id, cant: it.cant, nombre: it.nombre, bv: it.bv,
+        url: it.url, template_id: it.product_id, cambio_id: String(guardado.product_id) !== String(it.product_id),
+        tiene_variantes: guardado.tiene_variantes, de_cache: true });
+      continue;
+    }
     const r = await cmd(pws, id++, "Runtime.evaluate", { expression: ficha(it.product_id, it.url), returnByValue: true, awaitPromise: true });
     const val = r.result && r.result.result && r.result.result.value;
     const o = val ? JSON.parse(val) : { error: "sin respuesta" };
@@ -175,11 +197,14 @@ function mismoNombre(a, b) {
     // en realidad habia 17 (entre ellas 150 bolsas de 25kg de harina de almendras).
     listos.push({ product_id: o.product_id, cant: it.cant, nombre: o.nombre, bv: it.bv, url: it.url,
       template_id: it.product_id, cambio_id: cambio, tiene_variantes: o.tiene_variantes });
+    cache[String(it.product_id)] = { product_id: o.product_id, nombre: it.nombre,
+      tiene_variantes: o.tiene_variantes, visto: new Date().toISOString().slice(0, 10) };
   }
 
   fs.writeFileSync(SALIDA, JSON.stringify(listos, null, 1), "utf8");
   fs.writeFileSync(SALIDA.replace(/\.json$/, "_problemas.json"), JSON.stringify(problemas, null, 1), "utf8");
-  console.log(`\n  resueltos      : ${listos.length}`);
+  if (CACHE) fs.writeFileSync(CACHE, JSON.stringify(cache, null, 1), "utf8");
+  console.log(`\n  resueltos      : ${listos.length}   (${deCache} ya estaban sabidos, ${listos.length - deCache} preguntados)`);
   console.log(`  el ID cambiaba : ${distintos}   <- estos se hubieran cargado mal`);
   console.log(`  con problemas  : ${problemas.length}`);
   if (distintos) {
