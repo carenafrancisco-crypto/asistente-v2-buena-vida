@@ -1,37 +1,34 @@
-# TODO - Etapa 1 (checklist activo)
+# Sesion 2026-07-22 - Confiabilidad (pendientes ROADMAP seccion 0 + 5)
 
-Fuente de verdad y etapas completas: `../ROADMAP.md`.
-Restriccion dura: la desktop se sigue usando, NO se toca ni se apaga. Web solo LEE la Sheet.
+Objetivo: que la web sea mas confiable que la desktop. Sync web queda como esta
+(boton con confirmacion; uso normal = sync desde la desktop, la web lee la misma Sheet).
 
-## Etapa 1 - Generar el pedido desde la web (solo lectura)
+## Plan (reordenado por Tati: primero gran impacto / minima complejidad)
 
-- [x] 1. Repositorio "desde Sheets" (`app/repositories/sheets_orders.py`): lee
-      `Stock` + `Stock real y codigos de product` + `proveedores datos` via gspread.
-      Resuelve proveedor P1/P2 por semana. Merge ideal vs real -> `Diferencia`.
-      Backend `sheets` se activa solo si hay GOOGLE_CREDENTIALS_PATH; si no, mock.
-- [x] 2. Matematica portada fiel (`app/services/order_math.py`): es_frac, limpiar,
-      redondear_kg, fmt_cant, parse_semanas, normalizar_proveedor. Unit-check OK.
-- [x] 3. Export Excel por proveedor (`app/services/order_export.py`):
-      generar_excel_pedido verbatim -> BytesIO. Multi-proveedor -> zip. Smoke OK.
-- [x] 4. Ruta `/orders/export` + boton en `orders/review`. Registrada, zip valido.
-- [x] 5. HECHO. Diff web vs desktop contra la Sheet REAL, pedido semanal, San Jorge
-      + El Trebol, semanas 1-4 (8 combos). Resultado: IDENTICO por proveedor
-      (mismo set de productos, numeracion, "stock real" y cantidad a pedir).
-      Bug encontrado y corregido: `round(stock_real, 2)` corria el borde del `.1f`
-      en fraccionados; la desktop usa float crudo. Sacado.
+- [x] 1. Cache de lectura de la Sheet (anti-429). TTL 60s + reuso cliente gspread.
+      Verificado: 1ra carga 4.0s, 2da 0.1s, items y totales IDENTICOS. El backup
+      de la sync invalida el cache antes de leer (siempre fresco). La escritura
+      tambien invalida.
+- [x] 2. Recordar ultima seleccion (localidad/semana/umbral) en localStorage por
+      modo. Verificado en navegador: recarga y quedan El Trebol / semana 3.
+- [x] 3. Buscador dentro del pedido cargado. Filtra por nombre sin acentos,
+      muestra "N coinciden", oculta proveedores sin matches, expande los que
+      tienen. Verificado: "almendra" -> 5 en 3 proveedores; "harina" -> 9.
+      Bug encontrado y arreglado: con filtro activo, "Desmarcar todos" y el
+      checkbox del proveedor tocaban tambien las filas OCULTAS (sacaban del
+      pedido productos que no veias). Ahora solo tocan lo visible. Verificado:
+      190 filas, filtro deja 2, desmarcar saca solo esas 2 (190 -> 188); sin
+      filtro sigue tocando las 190.
+- [x] 4. Editar cantidad tipeando (input + los botones +/- de siempre). Acepta
+      coma decimal. Verificado: "12,5" -> 12.5, marcado como cambiado.
+- [x] Export real verificado: POST con 284 items SJ s1 -> zip integro, 17 excel.
 
-## Verificado con datos reales (2026-07-20)
-- App FastAPI carga, ruta /orders/export registrada, zip valido.
-- Matematica identica a la desktop (unit-check + diff en vivo).
-- Pedido semanal: 8/8 combos (2 localidades x 4 semanas) identicos por proveedor.
-- PENDIENTE menor: diff del pedido EXTRAORDINARIO vs _generar_extra (comparte prep,
-  filtro habilitado invertido). No probado en vivo todavia.
+## Proximos candidatos (mismo criterio impacto/esfuerzo)
+- [ ] Limpiar huerfanos rediseño (dashboard_service, dashboard.html,
+      orders/review.html, import sin uso en web.py) + test_smoke del dashboard.
+- [ ] Marcar/desmarcar TODO global + colapsar/expandir todo.
+- [ ] Celular (responsive fino).
+- [ ] Historial de pedidos generados.
 
-## Etapa 1 = COMPLETA para pedido semanal.
-
-## Siguiente (para uso real desde el navegador)
-1. Service account de la web con lectura a la Sheet -> GOOGLE_CREDENTIALS_PATH en .env.
-   (En la prueba se uso el de la local, con permiso, solo lectura.)
-2. `uvicorn app.main:app --reload` -> /orders/review -> Exportar Excel (zip).
-3. Etapa 2: mover la actualizacion Dux->Sheet al server (escribe la Sheet = dato critico).
-   La desktop no se apaga: seguis usandola igual, usar la web es decision tuya.
+## Historial sesiones previas: ver ROADMAP.md (Etapa 1 completa, semanal + extra
+   + control con diff IDENTICO vs desktop; sync Dux portada 2026-07-22).

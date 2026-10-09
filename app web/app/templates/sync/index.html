@@ -7,11 +7,18 @@
       <p class="eyebrow">Integracion</p>
       <h2>Sync con Dux</h2>
     </div>
-    <form method="post" action="/sync/run">
-      <button class="button primary" type="submit" {% if runtime.running %}disabled{% endif %}>
-        {% if runtime.running %}Sync en curso...{% else %}Importar desde Dux{% endif %}
-      </button>
-    </form>
+    <div class="stack-inline">
+      <form method="post" action="/sync/run" id="sync-run-form">
+        <button class="button primary" type="submit" id="sync-run-btn" {% if runtime.running %}disabled{% endif %}>
+          {% if runtime.running %}Sync en curso...{% else %}Importar desde Dux{% endif %}
+        </button>
+      </form>
+      <form method="post" action="/sync/cancel" id="sync-cancel-form">
+        <button class="button" type="submit" id="sync-cancel-btn" {% if not runtime.running %}disabled{% endif %}>
+          Cancelar
+        </button>
+      </form>
+    </div>
   </div>
 
   <div class="callout">
@@ -27,39 +34,62 @@
   {% endif %}
 
   <div class="callout">
-    <p>Estado actual: <strong>{% if runtime.running %}sincronizando{% else %}en espera{% endif %}</strong></p>
-    <p>Ultimo inicio local: {{ runtime.last_started_at or "-" }}</p>
-    <p>Ultimo fin local: {{ runtime.last_finished_at or "-" }}</p>
-    <p>Error local: {{ runtime.last_error or "-" }}</p>
-    {% if runtime.last_summary %}
-    <p>Ultimo resumen local: {{ runtime.last_summary }}</p>
-    {% endif %}
+    <p>Estado: <strong id="sync-estado">{% if runtime.running %}sincronizando{% else %}en espera{% endif %}</strong></p>
+    <p>Ultimo inicio: <span id="sync-inicio">{{ runtime.last_started_at or "-" }}</span></p>
+    <p>Ultimo fin: <span id="sync-fin">{{ runtime.last_finished_at or "-" }}</span></p>
+    <p>Error: <span id="sync-error">{{ runtime.last_error or "-" }}</span></p>
+    <p>Resumen: <span id="sync-resumen">{{ runtime.last_summary or "-" }}</span></p>
   </div>
 
-  <div class="stack-inline">
-    <span class="badge">Corridas reales: {{ last_runs|length }}</span>
-    <span class="badge">Script disponible: scripts/run_dux_sync.py</span>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Inicio</th>
-          <th>Estado</th>
-          <th>Detalle</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for item in last_runs %}
-        <tr>
-          <td>{{ item.started_at }}</td>
-          <td>{{ item.status }}</td>
-          <td>{{ item.detail }}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+  <pre id="sync-log" class="sync-log">{% for linea in runtime.log %}{{ linea }}
+{% endfor %}</pre>
 </section>
+
+<script>
+(function () {
+  var runForm = document.getElementById("sync-run-form");
+  var runBtn = document.getElementById("sync-run-btn");
+  var cancelBtn = document.getElementById("sync-cancel-btn");
+  var logBox = document.getElementById("sync-log");
+
+  runForm.addEventListener("submit", function (ev) {
+    var ok = window.confirm(
+      "Esto ESCRIBE la Google Sheet (la misma que usa la app de escritorio).\n\n" +
+      "- NO lo hagas si la desktop esta sincronizando en este mismo momento.\n" +
+      "- Antes de escribir se guarda un backup fechado de las dos hojas.\n\n" +
+      "Iniciar la sincronizacion?"
+    );
+    if (!ok) ev.preventDefault();
+  });
+
+  function pintar(st) {
+    document.getElementById("sync-estado").textContent = st.running ? "sincronizando" : "en espera";
+    document.getElementById("sync-inicio").textContent = st.last_started_at || "-";
+    document.getElementById("sync-fin").textContent = st.last_finished_at || "-";
+    document.getElementById("sync-error").textContent = st.last_error || "-";
+    document.getElementById("sync-resumen").textContent = st.last_summary || "-";
+    runBtn.disabled = st.running;
+    runBtn.textContent = st.running ? "Sync en curso..." : "Importar desde Dux";
+    cancelBtn.disabled = !st.running;
+    var texto = (st.log || []).join("\n");
+    if (logBox.textContent !== texto) {
+      logBox.textContent = texto;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+  }
+
+  function poll() {
+    fetch("/api/sync/status")
+      .then(function (r) { return r.json(); })
+      .then(function (st) {
+        pintar(st);
+        if (st.running) setTimeout(poll, 2000);
+        else setTimeout(poll, 8000);
+      })
+      .catch(function () { setTimeout(poll, 5000); });
+  }
+
+  poll();
+})();
+</script>
 {% endblock %}

@@ -45,8 +45,36 @@ def _to_num(serie: pd.Series) -> pd.Series:
     )
 
 
+def _alertas_weekly(si: pd.DataFrame, prov: pd.DataFrame, col_ideal: str, col_prov: str) -> dict:
+    """Replica el bloque 'alertas' de cargar_datos (datos incompletos que NO
+    entran al pedido). Se calcula sobre la hoja Stock completa, sin filtrar."""
+    pv_validos = set(prov[col_prov].dropna().astype(str).map(normalizar_proveedor))
+    ideal_raw = si[col_ideal].astype(str).str.strip()
+    ideal_num = pd.to_numeric(ideal_raw.str.replace(",", ".", regex=False), errors="coerce")
+    prov_norm = si["Proveedor"].fillna("").astype(str).map(normalizar_proveedor)
+    sin_prov = si[si["Proveedor"].isna() | (si["Proveedor"].astype(str).str.strip() == "")]["Producto"].dropna().tolist()
+    prov_no_reg = si[
+        si["Proveedor"].notna()
+        & (si["Proveedor"].astype(str).str.strip() != "")
+        & (~prov_norm.isin(pv_validos))
+    ][["Producto", "Proveedor"]].dropna().values.tolist()
+    sin_stock_ideal = si[
+        si[col_ideal].isna()
+        | (ideal_raw == "")
+        | ((ideal_raw != "") & ideal_num.isna())
+    ]["Producto"].dropna().tolist()
+    total = len(set(sin_prov) | {x[0] for x in prov_no_reg} | set(sin_stock_ideal))
+    return {
+        "sin_proveedor": sin_prov,
+        "prov_no_reg": prov_no_reg,
+        "sin_stock_ideal": sin_stock_ideal,
+        "total": total,
+    }
+
+
 def _cargar_df(localidad: str, semana: int, umbral: float):
-    """Replica cargar_datos: devuelve df con Diferencia, Es_Frac, hab_p1/p2."""
+    """Replica cargar_datos: devuelve (df, alertas). df con Diferencia, Es_Frac,
+    hab_p1/p2, met_p1/p2. alertas = datos incompletos que no entran al pedido."""
     sr = asegurar_columna_codigo(_read(SHEET_STOCK_REAL))
     si = asegurar_columna_codigo(_read(SHEET_STOCK))
     prov = _read(SHEET_PROVEEDORES)
@@ -97,15 +125,25 @@ def _cargar_df(localidad: str, semana: int, umbral: float):
 
     col_prov = buscar_columna(prov, ["Proveedor"]) or "Proveedor"
     col_sem = buscar_columna(prov, ["semana"]) or "semana"
+    col_met = buscar_columna(prov, ["metodo de pedido"]) or "metodo de pedido"
     prov_clave = prov[col_prov].fillna("").astype(str).map(normalizar_proveedor)
     mapa_sem = dict(zip(prov_clave, prov[col_sem].apply(parse_semanas)))
+    mapa_met = (
+        dict(zip(prov_clave, prov[col_met].fillna("").astype(str)))
+        if col_met in prov.columns
+        else {}
+    )
+
+    alertas = _alertas_weekly(si, prov, col_ideal=col_ideal, col_prov=col_prov)
 
     df["Proveedor2"] = df["Proveedor 2"].fillna("").astype(str) if "Proveedor 2" in df.columns else ""
     df["sem_p1"] = df["Proveedor"].apply(lambda p: mapa_sem.get(normalizar_proveedor(p), []))
     df["sem_p2"] = df["Proveedor2"].apply(lambda p: mapa_sem.get(normalizar_proveedor(p), []))
     df["hab_p1"] = df["sem_p1"].apply(lambda s: semana in s)
     df["hab_p2"] = df["sem_p2"].apply(lambda s: semana in s)
-    return df
+    df["met_p1"] = df["Proveedor"].apply(lambda p: mapa_met.get(normalizar_proveedor(p), ""))
+    df["met_p2"] = df["Proveedor2"].apply(lambda p: mapa_met.get(normalizar_proveedor(p), "") if p else "")
+    return df, alertas
 
 
 def _cargar_extra_df(localidad: str, semana: int, umbral: float):
@@ -186,6 +224,13 @@ def _cargar_extra_df(localidad: str, semana: int, umbral: float):
     df["hab_p2"] = df["sem_p2"].apply(lambda s: semana in s)
     df = df[~(df["hab_p1"] | df["hab_p2"])].copy()
     df["ProveedorExtra"] = df["Proveedor"]
+    # ProveedorExtra2: proveedor alternativo valido para el toggle de la UI (igual
+    # que la desktop, lineas 856-858). No cambia el export por defecto.
+    pv_validos = set(prov[col_prov].dropna().astype(str).map(normalizar_proveedor))
+    p2_norm = df["Proveedor2"].map(normalizar_proveedor)
+    ambos = (df["Proveedor2"].astype(str).str.strip() != "") & (p2_norm.isin(pv_validos))
+    df["ProveedorExtra2"] = ""
+    df.loc[ambos, "ProveedorExtra2"] = df.loc[ambos, "Proveedor2"]
     return df
 
 
@@ -194,8 +239,9 @@ def build_order_review(mode: str, location: str, week: int, threshold: float) ->
     safe_location = location if location in LOCATIONS else "san-jorge"
     localidad = LOCATIONS[safe_location]
 
+    alertas = {"sin_proveedor": [], "prov_no_reg": [], "sin_stock_ideal": [], "total": 0}
     if safe_mode == "weekly":
-        df = _cargar_df(localidad, week, threshold)
+        df, alertas = _cargar_df(localidad, week, threshold)
         df = df[df["hab_p1"] | df["hab_p2"]].copy()
     else:
         df = _cargar_extra_df(localidad, week, threshold)
@@ -209,9 +255,18 @@ def build_order_review(mode: str, location: str, week: int, threshold: float) ->
             continue  # fraccionado < 0.5 kg: la desktop no lo pide
 
         if safe_mode == "weekly":
-            supplier = str(row["Proveedor"]).strip() if row["hab_p1"] else str(row["Proveedor2"]).strip()
+            hab1 = bool(row["hab_p1"])
+            supplier = str(row["Proveedor"]).strip() if hab1 else str(row["Proveedor2"]).strip()
+            metodo = str(row["met_p1"] if hab1 else row["met_p2"]).strip()
+            p2_str = str(row["Proveedor2"]).strip()
+            both = bool(row["hab_p1"] and row["hab_p2"] and p2_str not in ("", "nan"))
+            alt_supplier = p2_str if both else ""
         else:
             supplier = str(row["ProveedorExtra"]).strip()
+            metodo = ""
+            alt = str(row.get("ProveedorExtra2", "")).strip()
+            both = alt not in ("", "nan")
+            alt_supplier = alt if both else ""
 
         producto = str(row["Producto"])
         # Floats crudos, sin redondear: la desktop no redondea y el string
@@ -219,14 +274,22 @@ def build_order_review(mode: str, location: str, week: int, threshold: float) ->
         stock_real = float(row["Stock Real"])
         stock_ideal = float(row["Stock Ideal"])
         costo = float(row["Costo"])
+        stock_real_str = f"{stock_real:.1f} kg" if es_f else f"{stock_real:.0f}"
         items.append({
             "supplier": supplier,
+            "alt_supplier": alt_supplier,
+            "both_available": both,
+            "metodo": metodo,
             "sku": str(row["CODIGO"]),
             "product": producto,
             "stock_real": stock_real,
+            "stock_real_str": stock_real_str,
             "stock_ideal": stock_ideal,
             "suggested_qty": diferencia,
             "final_qty": qty_val,
+            "original_qty": qty_val,
+            "step": 0.5 if es_f else 1.0,
+            "unit_cost": costo,
             "estimated_cost": int(qty_val * costo),
             "reason": (
                 "Bajo umbral de reposicion"
@@ -248,6 +311,7 @@ def build_order_review(mode: str, location: str, week: int, threshold: float) ->
         "week": week,
         "threshold": threshold,
         "items": items,
+        "alertas": alertas,
         "totals": {
             "product_count": len(items),
             "supplier_count": len({it["supplier"] for it in items}),

@@ -3,66 +3,364 @@
 {% block content %}
 <section class="hero compact">
   <p class="eyebrow">{{ mode_label }}</p>
-  <h2>{{ location_label }} · Semana {{ week }} · Umbral {{ (threshold * 100) | int }}%</h2>
+  <h2>{{ location_label }} &middot; Semana {{ week }} &middot; Umbral {{ (threshold * 100) | int }}%</h2>
   <p class="lead">
-    Esta vista ya esta pensada para compartir estructura entre semanal y extraordinario.
-    Lo que cambia despues es la regla de seleccion.
+    Tilda, ajusta cantidades y elegi proveedor. Cuando este listo, genera el Excel:
+    baja exactamente lo que quedo marcado.
   </p>
 </section>
 
-<section class="stats-row">
-  <article class="mini-stat">
-    <span>Productos</span>
-    <strong>{{ totals.product_count }}</strong>
-  </article>
-  <article class="mini-stat">
-    <span>Proveedores</span>
-    <strong>{{ totals.supplier_count }}</strong>
-  </article>
-  <article class="mini-stat">
-    <span>Total estimado</span>
-    <strong>${{ totals.estimated_amount }}</strong>
-  </article>
+{% if alertas and alertas.total > 0 %}
+<section class="panel alert-panel">
+  <div class="alert-head">
+    <strong>{{ alertas.total }} producto(s) con datos incompletos</strong>
+    <span>no entran a ningun pedido. Completalos en "Productos sin datos".</span>
+    <button type="button" class="link-btn" id="alert-toggle">ver detalle</button>
+  </div>
+  <div class="alert-counts">
+    <span class="tag warn">Sin proveedor: {{ alertas.sin_proveedor | length }}</span>
+    <span class="tag warn">Proveedor no registrado: {{ alertas.prov_no_reg | length }}</span>
+    <span class="tag warn">Sin stock ideal: {{ alertas.sin_stock_ideal | length }}</span>
+  </div>
+  <div class="alert-detail" id="alert-detail" hidden>
+    {% if alertas.sin_proveedor %}
+    <div class="alert-cat"><strong>Sin proveedor</strong>
+      <div class="alert-list">{{ alertas.sin_proveedor | join(", ") }}</div></div>
+    {% endif %}
+    {% if alertas.prov_no_reg %}
+    <div class="alert-cat"><strong>Proveedor no registrado</strong>
+      <div class="alert-list">{{ alertas.prov_no_reg | map('join', ' -> ') | join("; ") }}</div></div>
+    {% endif %}
+    {% if alertas.sin_stock_ideal %}
+    <div class="alert-cat"><strong>Sin stock ideal</strong>
+      <div class="alert-list">{{ alertas.sin_stock_ideal | join(", ") }}</div></div>
+    {% endif %}
+  </div>
 </section>
+{% endif %}
 
-<section class="panel">
-  <div class="panel-header">
-    <h3>Revision antes de exportar</h3>
-    <div class="panel-actions">
-      <a class="button" href="/orders/export?mode={{ mode }}&location={{ location }}&week={{ week }}&threshold={{ threshold }}">Exportar Excel (zip)</a>
-      <a class="button secondary" href="/orders?mode={{ mode }}">Cambiar flujo</a>
+<div class="summary-bar" id="summary-bar">
+  <div class="summary-stats">
+    <div class="summary-stat"><span>Productos</span><strong id="s-products">0</strong></div>
+    <div class="summary-stat"><span>Proveedores</span><strong id="s-suppliers">0</strong></div>
+    <div class="summary-stat"><span>Costo estimado</span><strong id="s-cost">$0</strong></div>
+  </div>
+  <div class="summary-actions">
+    <button type="button" class="button ghost" id="btn-top">Top proveedores</button>
+    <a class="button ghost" href="/orders?mode={{ mode }}">Cambiar flujo</a>
+    <button type="button" class="button" id="btn-generate">Generar pedido (Excel)</button>
+  </div>
+</div>
+
+<div id="cards-root" class="cards-root"></div>
+
+<div id="empty-state" class="panel empty-state" hidden>
+  <p>No hay productos para pedir con estos parametros.</p>
+</div>
+
+<!-- Modal confirm -->
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal">
+    <h3>Confirmar pedido</h3>
+    <div class="modal-summary" id="modal-summary"></div>
+    <div class="modal-actions">
+      <button type="button" class="button ghost" id="modal-cancel">Cancelar</button>
+      <button type="button" class="button" id="modal-confirm">Confirmar y generar</button>
     </div>
   </div>
+</div>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Proveedor</th>
-          <th>Codigo</th>
-          <th>Producto</th>
-          <th>Stock real</th>
-          <th>Stock ideal</th>
-          <th>Sugerido</th>
-          <th>Final</th>
-          <th>Motivo</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for item in items %}
-        <tr>
-          <td>{{ item.supplier }}</td>
-          <td>{{ item.sku }}</td>
-          <td>{{ item.product }}</td>
-          <td>{{ item.stock_real }}</td>
-          <td>{{ item.stock_ideal }}</td>
-          <td>{{ item.suggested_qty }}</td>
-          <td>{{ item.final_qty }}</td>
-          <td>{{ item.reason }}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+<!-- Top proveedores popover -->
+<div class="modal-backdrop" id="top-modal" hidden>
+  <div class="modal">
+    <h3>Top proveedores por costo</h3>
+    <div class="modal-summary" id="top-summary"></div>
+    <div class="modal-actions">
+      <button type="button" class="button" id="top-close">Cerrar</button>
+    </div>
   </div>
-</section>
+</div>
+
+<script id="order-data" type="application/json">{{ items | tojson }}</script>
+<script>
+(function () {
+  const RAW = JSON.parse(document.getElementById("order-data").textContent);
+  const CTX = {
+    mode: {{ mode | tojson }},
+    location: {{ location | tojson }},
+    week: {{ week | tojson }},
+  };
+
+  // Estado por item (indice estable). El grupo/tarjeta queda fijo por el proveedor
+  // original; el toggle cambia 'supplier' solo para export y resumen.
+  const state = RAW.map((it, i) => ({
+    id: i,
+    origSupplier: it.supplier,
+    supplier: it.supplier,
+    altSupplier: it.alt_supplier || "",
+    bothAvailable: !!it.both_available,
+    product: it.product,
+    sku: it.sku,
+    stockReal: it.stock_real,
+    stockRealStr: it.stock_real_str,
+    esFrac: !!it.es_frac,
+    step: it.step || (it.es_frac ? 0.5 : 1.0),
+    qty: it.final_qty,
+    origQty: it.original_qty,
+    unitCost: it.unit_cost || 0,
+    metodo: it.metodo || "",
+    checked: true,
+  }));
+
+  const $ = (id) => document.getElementById(id);
+  const money = (n) => "$" + Math.round(n).toLocaleString("es-AR");
+
+  function fmtQty(v, frac) {
+    if (frac) {
+      let s = (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, "");
+      return s + " kg";
+    }
+    let s = (Math.round(v * 100) / 100).toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+    return s === "" ? "0" : s;
+  }
+
+  // Agrupar por proveedor original, preservando orden de aparicion (orden Sheet).
+  const groups = [];
+  const gIndex = {};
+  for (const s of state) {
+    if (!(s.origSupplier in gIndex)) {
+      gIndex[s.origSupplier] = groups.length;
+      groups.push({ key: s.origSupplier, metodo: s.metodo, items: [] });
+    }
+    groups[gIndex[s.origSupplier]].items.push(s);
+  }
+
+  const root = $("cards-root");
+  if (state.length === 0) {
+    $("empty-state").hidden = false;
+    $("summary-bar").style.display = "none";
+  }
+
+  function rowNode(s) {
+    const row = document.createElement("div");
+    row.className = "prow";
+    row.dataset.id = s.id;
+
+    const chk = document.createElement("input");
+    chk.type = "checkbox";
+    chk.checked = s.checked;
+    chk.className = "p-check";
+    chk.addEventListener("change", () => { s.checked = chk.checked; row.classList.toggle("off", !s.checked); refresh(); });
+
+    const name = document.createElement("div");
+    name.className = "p-name";
+    name.textContent = s.esFrac ? s.product.replace(/x\s*100\s*g/i, "").trim() : s.product;
+
+    const real = document.createElement("div");
+    real.className = "p-real";
+    real.textContent = s.stockRealStr;
+
+    const qtyWrap = document.createElement("div");
+    qtyWrap.className = "p-qty";
+    const minus = document.createElement("button");
+    minus.type = "button"; minus.className = "qbtn minus"; minus.textContent = "-";
+    const qlbl = document.createElement("span");
+    qlbl.className = "qlbl";
+    const plus = document.createElement("button");
+    plus.type = "button"; plus.className = "qbtn plus"; plus.textContent = "+";
+
+    function paintQty() {
+      qlbl.textContent = fmtQty(s.qty, s.esFrac);
+      qlbl.classList.toggle("changed", Math.abs(s.qty - s.origQty) > 0.01);
+    }
+    minus.addEventListener("click", () => { s.qty = Math.max(0, Math.round((s.qty - s.step) * 100) / 100); paintQty(); refresh(); });
+    plus.addEventListener("click", () => { s.qty = Math.round((s.qty + s.step) * 100) / 100; paintQty(); refresh(); });
+    paintQty();
+    qtyWrap.append(minus, qlbl, plus);
+
+    const provWrap = document.createElement("div");
+    provWrap.className = "p-prov";
+    if (s.bothAvailable && s.altSupplier) {
+      const lbl = document.createElement("span");
+      lbl.className = "prov-lbl";
+      lbl.textContent = s.supplier;
+      const tgl = document.createElement("button");
+      tgl.type = "button"; tgl.className = "prov-toggle";
+      tgl.textContent = "> " + s.altSupplier.slice(0, 14);
+      tgl.addEventListener("click", () => {
+        s.supplier = (s.supplier === s.origSupplier) ? s.altSupplier : s.origSupplier;
+        lbl.textContent = s.supplier;
+        lbl.classList.toggle("changed", s.supplier !== s.origSupplier);
+        refresh();
+      });
+      provWrap.append(lbl, tgl);
+    } else {
+      provWrap.textContent = s.supplier;
+      provWrap.classList.add("muted");
+    }
+
+    row.append(labeledCheck(chk), name, real, qtyWrap, provWrap);
+    if (!s.checked) row.classList.add("off");
+    return row;
+  }
+
+  function labeledCheck(chk) {
+    const w = document.createElement("label");
+    w.className = "p-ok";
+    w.appendChild(chk);
+    return w;
+  }
+
+  function cardNode(g) {
+    const card = document.createElement("section");
+    card.className = "ocard";
+
+    const head = document.createElement("div");
+    head.className = "ocard-head";
+
+    const provChk = document.createElement("input");
+    provChk.type = "checkbox"; provChk.checked = true; provChk.className = "prov-check";
+    provChk.addEventListener("change", () => {
+      for (const s of g.items) s.checked = provChk.checked;
+      card.querySelectorAll(".p-check").forEach((c) => { c.checked = provChk.checked; c.closest(".prow").classList.toggle("off", !provChk.checked); });
+      refresh();
+    });
+    const provLbl = document.createElement("label"); provLbl.className = "p-ok"; provLbl.appendChild(provChk);
+
+    const caret = document.createElement("span");
+    caret.className = "caret"; caret.textContent = "-";
+    const title = document.createElement("strong");
+    title.className = "ocard-title"; title.textContent = g.key;
+    const meta = document.createElement("span");
+    meta.className = "ocard-meta";
+    meta.textContent = (g.metodo ? "[" + g.metodo.toUpperCase() + "] " : "") + g.items.length + " productos";
+
+    const body = document.createElement("div");
+    body.className = "ocard-body";
+
+    function toggleBody() {
+      const hidden = body.hasAttribute("hidden");
+      if (hidden) { body.removeAttribute("hidden"); caret.textContent = "-"; }
+      else { body.setAttribute("hidden", ""); caret.textContent = "+"; }
+    }
+    caret.addEventListener("click", toggleBody);
+    title.addEventListener("click", toggleBody);
+    meta.style.cursor = "pointer"; meta.addEventListener("click", toggleBody);
+
+    head.append(provLbl, caret, title, meta);
+
+    // Encabezado de columnas
+    const colhead = document.createElement("div");
+    colhead.className = "prow prow-head";
+    colhead.innerHTML = "<div class='p-ok'>OK</div><div class='p-name'>Producto</div><div class='p-real'>Stock</div><div class='p-qty'>A pedir</div><div class='p-prov'>Proveedor</div>";
+    body.appendChild(colhead);
+
+    for (const s of g.items) body.appendChild(rowNode(s));
+
+    const foot = document.createElement("div");
+    foot.className = "ocard-foot";
+    const bAll = document.createElement("button"); bAll.type = "button"; bAll.className = "link-btn ok"; bAll.textContent = "Marcar todos";
+    const bNone = document.createElement("button"); bNone.type = "button"; bNone.className = "link-btn warn"; bNone.textContent = "Desmarcar todos";
+    bAll.addEventListener("click", () => setAll(g, card, provChk, true));
+    bNone.addEventListener("click", () => setAll(g, card, provChk, false));
+    foot.append(bAll, bNone);
+    body.appendChild(foot);
+
+    // Arranca colapsada, igual que la desktop ([+]).
+    body.setAttribute("hidden", "");
+    caret.textContent = "+";
+
+    card.append(head, body);
+    return card;
+  }
+
+  function setAll(g, card, provChk, val) {
+    for (const s of g.items) s.checked = val;
+    provChk.checked = val;
+    card.querySelectorAll(".p-check").forEach((c) => { c.checked = val; c.closest(".prow").classList.toggle("off", !val); });
+    refresh();
+  }
+
+  for (const g of groups) root.appendChild(cardNode(g));
+
+  function selected() {
+    return state.filter((s) => s.checked && s.qty > 0);
+  }
+
+  function refresh() {
+    const sel = selected();
+    const suppliers = new Set(sel.map((s) => s.supplier));
+    const cost = sel.reduce((a, s) => a + s.qty * s.unitCost, 0);
+    $("s-products").textContent = sel.length;
+    $("s-suppliers").textContent = suppliers.size;
+    $("s-cost").textContent = money(cost);
+  }
+
+  function topSuppliers() {
+    const by = {};
+    for (const s of selected()) by[s.supplier] = (by[s.supplier] || 0) + s.qty * s.unitCost;
+    return Object.entries(by).sort((a, b) => b[1] - a[1]);
+  }
+
+  // Modal confirm
+  function openConfirm() {
+    const sel = selected();
+    if (sel.length === 0) { alert("No hay productos tildados para generar."); return; }
+    const suppliers = new Set(sel.map((s) => s.supplier));
+    const cost = sel.reduce((a, s) => a + s.qty * s.unitCost, 0);
+    const top = topSuppliers().slice(0, 5);
+    let html = "<div class='ms-row'><span>Proveedores</span><strong>" + suppliers.size + "</strong></div>";
+    html += "<div class='ms-row'><span>Productos</span><strong>" + sel.length + "</strong></div>";
+    html += "<div class='ms-row'><span>Costo estimado</span><strong>" + (cost > 0 ? money(cost) : "Sin datos") + "</strong></div>";
+    if (top.length) {
+      html += "<div class='ms-sub'>Top proveedores</div>";
+      for (const [p, c] of top) html += "<div class='ms-row small'><span>" + p + "</span><strong>" + money(c) + "</strong></div>";
+    }
+    $("modal-summary").innerHTML = html;
+    $("modal").hidden = false;
+  }
+
+  async function doGenerate() {
+    const sel = selected();
+    const payload = {
+      mode: CTX.mode, location: CTX.location, week: CTX.week,
+      items: sel.map((s) => ({ supplier: s.supplier, product: s.product, stock_real: s.stockReal, es_frac: s.esFrac, qty: s.qty })),
+    };
+    const btn = $("modal-confirm");
+    btn.disabled = true; btn.textContent = "Generando...";
+    try {
+      const res = await fetch("/orders/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const cd = res.headers.get("Content-Disposition") || "";
+      const m = cd.match(/filename="?([^"]+)"?/);
+      const fname = m ? m[1] : "pedidos.zip";
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      $("modal").hidden = true;
+    } catch (e) {
+      alert("Error al generar: " + e.message);
+    } finally {
+      btn.disabled = false; btn.textContent = "Confirmar y generar";
+    }
+  }
+
+  $("btn-generate").addEventListener("click", openConfirm);
+  $("modal-cancel").addEventListener("click", () => { $("modal").hidden = true; });
+  $("modal-confirm").addEventListener("click", doGenerate);
+  $("btn-top").addEventListener("click", () => {
+    const top = topSuppliers();
+    let html = top.length ? "" : "<div class='ms-row'><span>Nada tildado</span></div>";
+    for (const [p, c] of top) html += "<div class='ms-row'><span>" + p + "</span><strong>" + money(c) + "</strong></div>";
+    $("top-summary").innerHTML = html;
+    $("top-modal").hidden = false;
+  });
+  $("top-close").addEventListener("click", () => { $("top-modal").hidden = true; });
+  const at = $("alert-toggle");
+  if (at) at.addEventListener("click", () => { const d = $("alert-detail"); d.hidden = !d.hidden; });
+
+  refresh();
+})();
+</script>
 {% endblock %}

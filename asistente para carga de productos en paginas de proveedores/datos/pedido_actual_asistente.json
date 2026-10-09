@@ -1,14 +1,14 @@
 {
   "ok": true,
   "order": {
-    "archivo_origen": "C:\\Users\\Usuario\\AppData\\Local\\Temp\\tmpegy3_lp0.xlsx",
-    "proveedor": "BENSOR",
-    "fecha": "09/09/2026",
+    "archivo_origen": "C:\\Users\\Usuario\\AppData\\Local\\Temp\\tmpuybl1mu_.xlsx",
+    "proveedor": "CV NATURAL",
+    "fecha": "08/10/2026",
     "contacto": "Tati: 3406457748",
     "productos": [
       {
-        "producto": "ARBANIT CUBANITO RELLENO CACAO",
-        "stock_real": "1",
+        "producto": "BLUE PATNA FIDEOS DEDALITOS 500G SIN TACC",
+        "stock_real": "0",
         "cantidad_a_pedir": {
           "texto": "1",
           "numero": 1,
@@ -17,47 +17,37 @@
         "observaciones": ""
       },
       {
-        "producto": "BOCCONE GALLETITAS INTEGRALES AVENA CHOCOLATE Y COCO",
-        "stock_real": "1",
-        "cantidad_a_pedir": {
-          "texto": "4",
-          "numero": 4,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "BOCCONE GALLETITAS INTEGRALES AVENA GIRASOL Y NARANJA",
+        "producto": "BLUE PATNA FIDEOS FETTUCCINI 500G SIN TACC",
         "stock_real": "0",
         "cantidad_a_pedir": {
-          "texto": "5",
-          "numero": 5,
+          "texto": "1",
+          "numero": 1,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "BOCCONE GALLETITAS INTEGRALES AVENA LIMON Y CHIA",
+        "producto": "BLUE PATNA FIDEOS SPAGHETTI 500G SIN TACC",
         "stock_real": "0",
         "cantidad_a_pedir": {
-          "texto": "4",
-          "numero": 4,
+          "texto": "1",
+          "numero": 1,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "BOCCONE GALLETITAS INTEGRALES AVENA Y NUEZ",
+        "producto": "BLUE PATNA FIDEOS TIRABUZON 500G SIN TACC",
         "stock_real": "0",
         "cantidad_a_pedir": {
-          "texto": "5",
-          "numero": 5,
+          "texto": "1",
+          "numero": 1,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "BOCCONE GALLETITAS INTEGRALES CACAO MANI Y AVENA",
+        "producto": "COSMICO YERBA MATE 500G",
         "stock_real": "2",
         "cantidad_a_pedir": {
           "texto": "4",
@@ -67,7 +57,17 @@
         "observaciones": ""
       },
       {
-        "producto": "COCOON BEBIDA DE COCO LECHE DE COCO",
+        "producto": "DOÑA MAGDALENA DULCE DE COCO SIN AZUCAR SIN PROTEINA LACTEA",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "DOÑA MAGDALENA DULCE DE LECHE 0% LACTOSAX 450GR",
         "stock_real": "0",
         "cantidad_a_pedir": {
           "texto": "2",
@@ -77,427 +77,167 @@
         "observaciones": ""
       },
       {
-        "producto": "COCOON LECHE DE ALMENDRAS SIN AZUCAR X1LT",
+        "producto": "DOÑA MAGDALENA DULCE DE LECHE REPOSTERO CON STEVIA 400G",
         "stock_real": "0",
         "cantidad_a_pedir": {
-          "texto": "3",
-          "numero": 3,
+          "texto": "1",
+          "numero": 1,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "DONINAS GALLETAS CHIPS DE CHOCO 200G",
+        "producto": "DOÑA MAGDALENA DULCE DE LECHE SIN AZUCAR CON STEVIA ETIQUETA AZUL",
         "stock_real": "1",
         "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
+          "texto": "5",
+          "numero": 5,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "DONINAS GALLETAS DE CHOCO Y MANI 200G SIN TACC",
-        "stock_real": "1",
+        "producto": "DOÑA MAGDALENA DULCE DE LECHE SIN AZUCAR CON STEVIA SIN FRUCTOSA ETIQUETA VERDE",
+        "stock_real": "2",
         "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
+          "texto": "4",
+          "numero": 4,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "DONINAS GALLETAS FRUTOS SECOS 200G",
+        "producto": "DOÑA MAGDALENA FIT DULCE DE LECHE CON PROTEINA Y STEVIA",
         "stock_real": "0",
         "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
+          "texto": "1",
+          "numero": 1,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "DONINAS GALLETAS LIMON SIN AZUCAR 150G",
+        "producto": "HEREDIA TE HARMONY X25 SAQ",
         "stock_real": "0",
         "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
+          "texto": "1",
+          "numero": 1,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "DONINAS GALLETAS NARANJA SIN AZUCAR 150G",
+        "producto": "HEREDIA TE SURTIDO CLASICO X25 SAQ",
         "stock_real": "0",
         "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
+          "texto": "1",
+          "numero": 1,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "ENTRE NUTS PASTA DE MANI CROCANTE",
+        "producto": "HEREDIA TE SURTIDO MAGICO",
         "stock_real": "0",
         "cantidad_a_pedir": {
-          "texto": "3",
-          "numero": 3,
+          "texto": "1",
+          "numero": 1,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "ENTRE NUTS PASTA DE MANI NATURAL 400G",
-        "stock_real": "8",
+        "producto": "HEREDIA TE SURTIDO MONOHIERBAS X25 SAQ",
+        "stock_real": "0",
         "cantidad_a_pedir": {
-          "texto": "12",
-          "numero": 12,
+          "texto": "1",
+          "numero": 1,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "ENTRE NUTS PASTA DE MANI NATURAL A GRANEL",
-        "stock_real": "5.9 kg",
+        "producto": "HEREDIA TE X 20 MEZCLA DE HIERBAS BIENESTAR",
+        "stock_real": "0",
         "cantidad_a_pedir": {
-          "texto": "10 kg",
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "HEREDIA WANG LEE EN SAQUITOS",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA BARRA ALMENDRA Y NUEZ",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "10",
           "numero": 10,
-          "unidad": "kg"
+          "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "LA FRANCIA PAN RUSTICO 3 HARINAS",
+        "producto": "INTEGRA BARRA CACAO",
         "stock_real": "0",
         "cantidad_a_pedir": {
-          "texto": "4",
-          "numero": 4,
+          "texto": "20",
+          "numero": 20,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "LA FRANCIA PAN RUSTICO INTEGRAL CALABAZA",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "LA FRANCIA PAN RUSTICO INTEGRAL DOBLE INTEGRAL",
-        "stock_real": "1",
-        "cantidad_a_pedir": {
-          "texto": "1",
-          "numero": 1,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "LA FRANCIA PAN RUSTICO INTEGRAL MULTICEREAL",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "8",
-          "numero": 8,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "LA FRANCIA PEPAS RUSTICAS ALGARROBA CON MEMBRILLO",
-        "stock_real": "3.8 kg",
-        "cantidad_a_pedir": {
-          "texto": "8 kg",
-          "numero": 8,
-          "unidad": "kg"
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "LA FRANCIA PEPAS RUSTICAS INTEGRALES BATATA",
-        "stock_real": "0.6 kg",
-        "cantidad_a_pedir": {
-          "texto": "4 kg",
-          "numero": 4,
-          "unidad": "kg"
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "LA FRANCIA PEPAS RUSTICAS INTEGRALES MEMBRILLO",
-        "stock_real": "0.6 kg",
-        "cantidad_a_pedir": {
-          "texto": "12 kg",
-          "numero": 12,
-          "unidad": "kg"
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "NAQUET GRISINES CLASICOS 140G",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "NAQUET GRISINES CON QUESO 140G",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "NAQUET GRISINES CON SEMILLA 140G",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "1",
-          "numero": 1,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "NAQUET HOJALDRITAS 140G",
-        "stock_real": "1",
-        "cantidad_a_pedir": {
-          "texto": "1",
-          "numero": 1,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "NAQUET PALMERITAS SIN TACC",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "PAMPA VIDA LECHE DE ALMENDRAS PROTEICA",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "1",
-          "numero": 1,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "PAMPA VIDA LECHE DE ALMENDRAS SIN AZUCAR 1LT",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "3",
-          "numero": 3,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "PAMPA VIDA LECHE DE ALMENDRAS VAINILLA 1 LITRO",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "PAMPA VIDA LECHE DE NUEZ PECAN SIN AZUCAR 1LT",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "1",
-          "numero": 1,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "PAMPA VIDA YOGURCREAM",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "1",
-          "numero": 1,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ALMADRE PITA CHIPS CURCUMA 115G",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "1",
-          "numero": 1,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ALMADRE PITA CHIPS TOMATE Y ROMERO",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ENTRE NUTS ACEITE DE COCO NEUTRO 500CC",
-        "stock_real": "1",
-        "cantidad_a_pedir": {
-          "texto": "6",
-          "numero": 6,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ALMADRE PITA CHIPS ORIGINAL 115G",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "LA FRANCIA PAN RUSTICO DOBLE SALVADO",
-        "stock_real": "1",
-        "cantidad_a_pedir": {
-          "texto": "1",
-          "numero": 1,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ALMADRE SNACK SESAMO Y SAL MARINA 130",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "1",
-          "numero": 1,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ALMADRE PITA CHIPS CEBOLLA 115G",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "1",
-          "numero": 1,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ENTRE NUTS NATURAL PASTA DE MANI 1 KG.",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "4",
-          "numero": 4,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "KYROS HUMMUS CON PIMENTON",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ENTRE NUTS ACEITE DE COCO NEUTRO 1000CC",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "3",
-          "numero": 3,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ALMADRE SNACK RAWMESAN Y REMOLACHA 130G",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "1",
-          "numero": 1,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "DONINAS TAPITA ALFAJOR VAINILLA 200G",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ENTRE NUTS PASTA DE MANI PROTEICA SALTED CARAMEL X370",
-        "stock_real": "1",
-        "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ALMADRE SNACKS TOMATE Y ROMERO 130G",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "2",
-          "numero": 2,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ARBANI ALFAJOR BAÑADO CHOCOLATE DE PISTACHO",
-        "stock_real": "0",
-        "cantidad_a_pedir": {
-          "texto": "6",
-          "numero": 6,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ENTRE NUTS BARRA PROTEICA CHOCO MANI",
+        "producto": "INTEGRA BARRA CHOCOLATE Y ARANDANOS",
         "stock_real": "2",
         "cantidad_a_pedir": {
-          "texto": "8",
-          "numero": 8,
+          "texto": "18",
+          "numero": 18,
           "unidad": ""
         },
         "observaciones": ""
       },
       {
-        "producto": "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI",
+        "producto": "INTEGRA BARRA CHOCOLATE Y MANI",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "20",
+          "numero": 20,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA BARRA PROTEICA ARANDANOS Y PASTA DE MANI",
+        "stock_real": "3",
+        "cantidad_a_pedir": {
+          "texto": "27",
+          "numero": 27,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA BARRA PROTEICA MANI CON CHOCOLATE",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "20",
+          "numero": 20,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA BARRA SIN TACC CHOCOLATE Y SEMILLAS",
         "stock_real": "3",
         "cantidad_a_pedir": {
           "texto": "7",
@@ -507,27 +247,7 @@
         "observaciones": ""
       },
       {
-        "producto": "ENTRE NUTS BARRA PROTEICA LEMON PIE",
-        "stock_real": "2",
-        "cantidad_a_pedir": {
-          "texto": "8",
-          "numero": 8,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO",
-        "stock_real": "1",
-        "cantidad_a_pedir": {
-          "texto": "9",
-          "numero": 9,
-          "unidad": ""
-        },
-        "observaciones": ""
-      },
-      {
-        "producto": "NUESTROS SABORES TOTILLA CHIPS",
+        "producto": "INTEGRA GRANOLA CHOCOLATE 350G",
         "stock_real": "0",
         "cantidad_a_pedir": {
           "texto": "2",
@@ -537,12 +257,592 @@
         "observaciones": ""
       },
       {
-        "producto": "LA FRANCIA RUSTICO SELECCION BONIATO Y BECHAMEL",
+        "producto": "INTEGRA GRANOLA CLASICA CON ARANDANOS 350G",
         "stock_real": "0",
         "cantidad_a_pedir": {
           "texto": "2",
           "numero": 2,
           "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA GRANOLA SIN TACC ALMENDRAS SEMILLAS Y ARANDANOS 250G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "KING PASTA DE MANI 485G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "3",
+          "numero": 3,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "LEFIT MANTEQUILLA DE MANI CON STEVIA 380G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "2",
+          "numero": 2,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "LEFIT MANTEQUILLA DE MANI NATURAL 380G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "3",
+          "numero": 3,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "LEFIT MANTEQUILLA DE MANI TEMPTATION CON DULCE DE LECHE 380G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "LEGUME PASTA LENTEJAS",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "LEGUME PASTA QUINOA Y CHIA",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "2",
+          "numero": 2,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "NATIER ACEITE DE OREGANO 30CC",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "NATIER ADELPLUS 50 CAPS ADELGAZANTE INTENSIVO",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "NATIER CAPSULAS DE K2 + D3",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "NATIER CENTELLA ASIATICA 50 CAPS",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "NATIER COLAGENO BEAUTY PLUS 250G CON LICOPENO BETACAROT Y CALENDULA",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "NATIER CURCUMA + PIMIENTA NEGRA 50CAP",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "NATIER RELAX BLEND CAPSULAS",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "PROPOLEO PREMIUM AL 20% 125CC",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "PROPOLEO PREMIUM AL 30% 30CC",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "SATYA INCIENSO CHAMPA 12U",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "SATYA INCIENSO DRAGONS BLOOD 12U",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "SATYA INCIENSO MIRRA 12U",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "SATYA INCIENSO NAG CHAMPA 12U",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "SATYA INCIENSO SUPER HIT 12U",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "SMOOKIES GALLETITAS BABY DE VAINILLA 150G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "2",
+          "numero": 2,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "TREVER STEVIA PREMIUM X 100 ML",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "WAKAS PASTA DE LEGUMBRES GARBANZO Y CHIA",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "WAKAS PASTA DE LEGUMBRES POROTO Y CHIA X250G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "WAKAS PASTAS FUSILLI CON KALE",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "2",
+          "numero": 2,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "WAKAS PASTAS FUSILLI CON QUINOA",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "6",
+          "numero": 6,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "ZELFA PEPAS CON ARANDANOS",
+        "stock_real": "0.0 kg",
+        "cantidad_a_pedir": {
+          "texto": "1 kg",
+          "numero": 1,
+          "unidad": "kg"
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "ZELFA PEPAS CON FRUTOS DEL BOSQUE",
+        "stock_real": "0.0 kg",
+        "cantidad_a_pedir": {
+          "texto": "1 kg",
+          "numero": 1,
+          "unidad": "kg"
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA GALLETITAS CACAO Y CHOCOLATE 200G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "15",
+          "numero": 15,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA GALLETITAS MANI Y ALMENDRAS 200G",
+        "stock_real": "3",
+        "cantidad_a_pedir": {
+          "texto": "12",
+          "numero": 12,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA GALLETITAS CHIA Y ARANDANOS 200G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "10",
+          "numero": 10,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "PRAAT MARINERITAS CON SAL MARINA SABOR QUESO 125G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "ZELFA BANDEJA PEPAS DE ARANDANOS CON INULINA 180G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "3",
+          "numero": 3,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "LEFIT HARINA DE MANI DESGRASADA PROTEICA 300G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "DOÑA MAGDALENA DULCE DE LECHE SABOR CACAO Y STEVIA X400GR",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "PRAAT GALLETITAS DULCES SABOR NAJANJA Y LIMA",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "PRAAT MARINERITAS CON SAL MARINA BAÑADAS 125G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "PRAAT GALL. AVENTURA CHOCOLATE RELLENA DE FRUTOS ROJOS X85G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "PRAAT GALLETITAS DULCES SABOR LECHE CONDENSADA 125G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "PRAAT GALL. VAINILLA RELLENA SABOR FRUTOS ROJOS",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA BARRA CHOCOLATE COCO Y DDL",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "12",
+          "numero": 12,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA BARRA CHOCOLATE CON AVELLANAS",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "12",
+          "numero": 12,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA BARRA CHOCOLATE CON PASTA DE MANI",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "12",
+          "numero": 12,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA BARRA DOBLE CHOCOLATE",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "12",
+          "numero": 12,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "PRAAT TAPITAS DE VAINILLA PARA ALFAJORES",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "PRAAT MARINERITAS CON SEMILLAS X125G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "PRAAT GALL. VAINILLA RELLENA SABOR FRAMBUESA X85G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "GALL. AVENTURA CHOCO. RELLENA DE CHOCO X85G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "1",
+          "numero": 1,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA GRANOLA PROTEICA DE PASTA DE MANI X250G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "4",
+          "numero": 4,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA GRANOLA PROTEICA DE BANANA Y CHOCOLATE X250G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "4",
+          "numero": 4,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA BARRA PROTEICA DE BANANA (AFA SELECCION)",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "10",
+          "numero": 10,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA BARRA DOBLE CHOCOLATE (AFA SELECCION)",
+        "stock_real": "4",
+        "cantidad_a_pedir": {
+          "texto": "6",
+          "numero": 6,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA BARRA CHOCO BANANA Y DDL (AFA SELECCION)",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "10",
+          "numero": 10,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA GALLETITAS MANI Y ALMENDRA 72G",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "10",
+          "numero": 10,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "WAKAS PASTA MULTICEREAL PENNE RIGATE QUINOA X300GR",
+        "stock_real": "0",
+        "cantidad_a_pedir": {
+          "texto": "2",
+          "numero": 2,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA GALLETITA DE CACAO Y CHOCOLATE X72G",
+        "stock_real": "3",
+        "cantidad_a_pedir": {
+          "texto": "7",
+          "numero": 7,
+          "unidad": ""
+        },
+        "observaciones": ""
+      },
+      {
+        "producto": "INTEGRA GRANOLA PROTEICA PASTA DE MANI",
+        "stock_real": "0.0 kg",
+        "cantidad_a_pedir": {
+          "texto": "2 kg",
+          "numero": 2,
+          "unidad": "kg"
         },
         "observaciones": ""
       }
@@ -552,91 +852,88 @@
     "schema_version": "pedido_para_carga.v1",
     "origen": {
       "sistema": "app_local_excel",
-      "archivo": "PEDIDO - BENSOR.xlsx"
+      "archivo": "PEDIDO - CV NATURAL.xlsx"
     },
     "pedido": {
-      "id": "PEDIDO - BENSOR.xlsx",
+      "id": "PEDIDO - CV NATURAL.xlsx",
       "tipo": "actual",
       "sucursal": "",
-      "fecha_generacion": "09/09/2026"
+      "fecha_generacion": "08/10/2026"
     },
     "proveedor": {
-      "id": "bensor_distribuidora",
-      "nombre": "BENSOR DISTRIBUIDORA",
+      "id": "cv_natural",
+      "nombre": "CV NATURAL",
       "modalidad": "web",
       "channel": "web",
-      "engine": "woocommerce_flatsome",
-      "adaptador": "woocommerce_bensor",
+      "engine": "php_api_custom_angular",
+      "adaptador": "php_api_custom_cv_natural",
       "flow_type": "web_assisted",
       "output_format": "panel_text",
       "accion_principal": "Abrir tienda",
-      "url": "https://bensordistribuidora.com.ar/",
+      "url": "https://www.cvnatural.com/",
       "dominios": [
-        "bensordistribuidora.com.ar",
-        "www.bensordistribuidora.com.ar"
+        "cvnatural.com",
+        "www.cvnatural.com"
       ],
       "estado_config": "activo",
       "chrome_profile_directory": "",
       "chrome_profile_name": "",
-      "nombre_pedido": "BENSOR"
+      "nombre_pedido": "CV NATURAL"
     },
     "items": [
       {
         "linea_id": "1",
         "sku_interno": "",
-        "producto_interno": "ARBANIT CUBANITO RELLENO CACAO",
+        "producto_interno": "BLUE PATNA FIDEOS DEDALITOS 500G SIN TACC",
         "cantidad": {
           "valor": 1,
           "unidad": "",
           "texto": "1"
         },
-        "stock_real": "1",
+        "stock_real": "0",
         "observaciones": "",
         "match_proveedor": {
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "Arbanit Cacao",
-          "product_id": "5028",
-          "sku": "Arbanit Cacao",
-          "nombre": "Cubanito relleno de Pasta de Cacao Arbanit display x 12 unid.",
+          "busqueda_usable": "1837",
+          "product_id": "1837",
+          "sku": "1477",
+          "nombre": "FIDEOS DE ARROZ CON HUEVO DEDALITOS – 500G – BLUE PATNA",
           "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/cub-relleno-de-pasta-de-cacao-arbanit-display-x-12-unid/",
-          "precio": "$ 8.450,00",
+          "url": "https://www.cvnatural.com/product/fideos-de-arroz-con-huevo-dedalitos-500g-blue-patna/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
           "package_size": null,
-          "producto_buena_vida": "ARBANIT CUBANITO RELLENO CACAO",
+          "producto_buena_vida": "BLUE PATNA FIDEOS DEDALITOS 500G SIN TACC",
           "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
+          "origen": "equivalencias_proveedores"
         }
       },
       {
         "linea_id": "2",
         "sku_interno": "",
-        "producto_interno": "BOCCONE GALLETITAS INTEGRALES AVENA CHOCOLATE Y COCO",
+        "producto_interno": "BLUE PATNA FIDEOS FETTUCCINI 500G SIN TACC",
         "cantidad": {
-          "valor": 4,
+          "valor": 1,
           "unidad": "",
-          "texto": "4"
+          "texto": "1"
         },
-        "stock_real": "1",
+        "stock_real": "0",
         "observaciones": "",
         "match_proveedor": {
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "9",
-          "product_id": "6451",
-          "sku": "9",
-          "nombre": "Cookie Avena, Chocolate y Coco Boccone",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/cookie-avena-chocolate-y-coco-boccone/",
-          "precio": "$ 1.540,00",
+          "busqueda_usable": "988",
+          "product_id": "988",
+          "sku": "1478",
+          "nombre": "fettuccini de harina de arroz con huevo x 500 grs sin tac - blue patna",
+          "descripcion": "Descripción",
+          "url": "https://cvnatural.com/producto/988/fettuccini-de-harina-de-arroz-con-huevo-x-500-grs-sin-tac-blue-patna",
+          "precio": "4.537,50",
           "package_size": null,
-          "producto_buena_vida": "BOCCONE GALLETITAS INTEGRALES AVENA CHOCOLATE Y COCO",
-          "codigo_buena_vida": "",
+          "producto_buena_vida": "BLUE PATNA FIDEOS FETTUCCINI 500G SIN TACC",
+          "codigo_buena_vida": "565",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
           "ultima_vez_visto": "",
@@ -646,39 +943,39 @@
       {
         "linea_id": "3",
         "sku_interno": "",
-        "producto_interno": "BOCCONE GALLETITAS INTEGRALES AVENA GIRASOL Y NARANJA",
+        "producto_interno": "BLUE PATNA FIDEOS SPAGHETTI 500G SIN TACC",
         "cantidad": {
-          "valor": 5,
+          "valor": 1,
           "unidad": "",
-          "texto": "5"
+          "texto": "1"
         },
         "stock_real": "0",
         "observaciones": "",
         "match_proveedor": {
-          "estado": "sugerido_medio",
-          "confianza": 0.624,
-          "requiere_revision": true,
-          "busqueda_usable": "12",
-          "product_id": "6454",
-          "sku": "12",
-          "nombre": "Cookie Avena, Girasol y Naranja Boccone",
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1840",
+          "product_id": "1840",
+          "sku": "1480",
+          "nombre": "FIDEOS DE ARROZ CON HUEVO SPAGHETTI – 500G – BLUE PATNA",
           "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/cookie-avena-girasol-y-naranja-boccone/",
-          "precio": "1540",
+          "url": "https://www.cvnatural.com/product/fideos-de-arroz-con-huevo-spaghetti-500g-blue-patna/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
           "package_size": null,
-          "producto_buena_vida": "BOCCONE GALLETITAS INTEGRALES AVENA GIRASOL Y NARANJA",
+          "producto_buena_vida": "BLUE PATNA FIDEOS SPAGHETTI 500G SIN TACC",
           "codigo_buena_vida": "",
-          "origen": "catalogo_bensordistribuidora_aprendido"
+          "origen": "equivalencias_proveedores"
         }
       },
       {
         "linea_id": "4",
         "sku_interno": "",
-        "producto_interno": "BOCCONE GALLETITAS INTEGRALES AVENA LIMON Y CHIA",
+        "producto_interno": "BLUE PATNA FIDEOS TIRABUZON 500G SIN TACC",
         "cantidad": {
-          "valor": 4,
+          "valor": 1,
           "unidad": "",
-          "texto": "4"
+          "texto": "1"
         },
         "stock_real": "0",
         "observaciones": "",
@@ -686,57 +983,23 @@
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "11",
-          "product_id": "6453",
-          "sku": "11",
-          "nombre": "Cookie Avena, Chia Limon Boccone",
+          "busqueda_usable": "1841",
+          "product_id": "1841",
+          "sku": "1481",
+          "nombre": "FIDEOS DE ARROZ CON HUEVO TIRABUZONES – 500G – BLUE PATNA",
           "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/cookie-avena-chia-limon-boccone/",
-          "precio": "$ 1.540,00",
+          "url": "https://www.cvnatural.com/product/fideos-de-arroz-con-huevo-tirabuzones-500g-blue-patna/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
           "package_size": null,
-          "producto_buena_vida": "BOCCONE GALLETITAS INTEGRALES AVENA LIMON Y CHIA",
+          "producto_buena_vida": "BLUE PATNA FIDEOS TIRABUZON 500G SIN TACC",
           "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
+          "origen": "equivalencias_proveedores"
         }
       },
       {
         "linea_id": "5",
         "sku_interno": "",
-        "producto_interno": "BOCCONE GALLETITAS INTEGRALES AVENA Y NUEZ",
-        "cantidad": {
-          "valor": 5,
-          "unidad": "",
-          "texto": "5"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "8",
-          "product_id": "6450",
-          "sku": "8",
-          "nombre": "Cookie Avena y Nuez Boccone",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/cookie-avena-y-nuez-boccone/",
-          "precio": "$ 1.540,00",
-          "package_size": null,
-          "producto_buena_vida": "BOCCONE GALLETITAS INTEGRALES AVENA Y NUEZ",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "6",
-        "sku_interno": "",
-        "producto_interno": "BOCCONE GALLETITAS INTEGRALES CACAO MANI Y AVENA",
+        "producto_interno": "COSMICO YERBA MATE 500G",
         "cantidad": {
           "valor": 4,
           "unidad": "",
@@ -748,16 +1011,44 @@
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "10",
-          "product_id": "6452",
-          "sku": "10",
-          "nombre": "Cookie Avena, Cacao y Mani Boccone",
+          "busqueda_usable": "2573",
+          "product_id": "2573",
+          "sku": "2833",
+          "nombre": "YERBA MATE – 500G – COSMICO",
           "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/cookie-avena-cacao-y-mani-boccone/",
-          "precio": "$ 1.540,00",
+          "url": "https://www.cvnatural.com/product/yerba-mate-500g-cosmico/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
           "package_size": null,
-          "producto_buena_vida": "BOCCONE GALLETITAS INTEGRALES CACAO MANI Y AVENA",
+          "producto_buena_vida": "COSMICO YERBA MATE 500G",
           "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "6",
+        "sku_interno": "",
+        "producto_interno": "DOÑA MAGDALENA DULCE DE COCO SIN AZUCAR SIN PROTEINA LACTEA",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "934",
+          "product_id": "934",
+          "sku": "2172",
+          "nombre": "dulce vegano de coco con stevia x 360 g - doña magdalena",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/934/dulce-vegano-de-coco-con-stevia-x-360-g-dona-magdalena",
+          "precio": "6.407,44",
+          "package_size": null,
+          "producto_buena_vida": "DOÑA MAGDALENA DULCE DE COCO SIN AZUCAR SIN PROTEINA LACTEA",
+          "codigo_buena_vida": "3598899",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
           "ultima_vez_visto": "",
@@ -767,76 +1058,7 @@
       {
         "linea_id": "7",
         "sku_interno": "",
-        "producto_interno": "COCOON BEBIDA DE COCO LECHE DE COCO",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "sugerido_alto",
-          "confianza": 1.0,
-          "requiere_revision": false,
-          "busqueda_usable": "LECHE DE COCO",
-          "product_id": "4731",
-          "sku": "LECHE DE COCO",
-          "nombre": "Leche Cocoon de Coco x 1 lt",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/leche-de-coco-cocoom/",
-          "precio": "3630",
-          "package_size": {
-            "value": 1.0,
-            "family": "volumen",
-            "multiplier": 1,
-            "title": "Leche Cocoon de Coco x 1 lt"
-          },
-          "producto_buena_vida": "COCOON BEBIDA DE COCO LECHE DE COCO",
-          "codigo_buena_vida": "",
-          "origen": "catalogo_bensordistribuidora_aprendido"
-        }
-      },
-      {
-        "linea_id": "8",
-        "sku_interno": "",
-        "producto_interno": "COCOON LECHE DE ALMENDRAS SIN AZUCAR X1LT",
-        "cantidad": {
-          "valor": 3,
-          "unidad": "",
-          "texto": "3"
-        },
-        "stock_real": "0",
-        "observaciones": ""
-      },
-      {
-        "linea_id": "9",
-        "sku_interno": "",
-        "producto_interno": "DONINAS GALLETAS CHIPS DE CHOCO 200G",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "1",
-        "observaciones": ""
-      },
-      {
-        "linea_id": "10",
-        "sku_interno": "",
-        "producto_interno": "DONINAS GALLETAS DE CHOCO Y MANI 200G SIN TACC",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "1",
-        "observaciones": ""
-      },
-      {
-        "linea_id": "11",
-        "sku_interno": "",
-        "producto_interno": "DONINAS GALLETAS FRUTOS SECOS 200G",
+        "producto_interno": "DOÑA MAGDALENA DULCE DE LECHE 0% LACTOSAX 450GR",
         "cantidad": {
           "valor": 2,
           "unidad": "",
@@ -848,16 +1070,137 @@
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "Galletitas Doninas Frutos Secos",
-          "product_id": "5055",
-          "sku": "Galletitas Doninas Frutos Secos",
-          "nombre": "Galletitas Doninas Frutos Secos x 200 grs.",
+          "busqueda_usable": "1810",
+          "product_id": "1810",
+          "sku": "1711",
+          "nombre": "DULCE DE LECHE DESLACTOSADO – 450 G – DONA MAGDALENA",
           "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/galletitas-doninas-frutos-secos-x-200-grs/",
-          "precio": "$ 1.825,00",
+          "url": "https://www.cvnatural.com/product/dulce-de-leche-deslactosado-450-g-dona-magdalena/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
           "package_size": null,
-          "producto_buena_vida": "DONINAS GALLETAS FRUTOS SECOS 200G",
+          "producto_buena_vida": "DOÑA MAGDALENA DULCE DE LECHE 0% LACTOSAX 450GR",
           "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "8",
+        "sku_interno": "",
+        "producto_interno": "DOÑA MAGDALENA DULCE DE LECHE REPOSTERO CON STEVIA 400G",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1193",
+          "product_id": "1193",
+          "sku": "2363",
+          "nombre": "dulce de leche repostero con stevia x 400 g - doña magdalena",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/1193/dulce-de-leche-repostero-con-stevia-x-400-g-dona-magdalena",
+          "precio": "5.671,48",
+          "package_size": null,
+          "producto_buena_vida": "DOÑA MAGDALENA DULCE DE LECHE REPOSTERO CON STEVIA 400G",
+          "codigo_buena_vida": "501",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "9",
+        "sku_interno": "",
+        "producto_interno": "DOÑA MAGDALENA DULCE DE LECHE SIN AZUCAR CON STEVIA ETIQUETA AZUL",
+        "cantidad": {
+          "valor": 5,
+          "unidad": "",
+          "texto": "5"
+        },
+        "stock_real": "1",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "178",
+          "product_id": "178",
+          "sku": "911",
+          "nombre": "dulce de leche con stevia x 400 g - doña magdalena",
+          "descripcion": "Descripción Valor Energético\t44Kcal=188kj\t2Carbohidratos\t10,7\t3Azucares\t3,2gr\t3Polialcoholes\t4,3gr\t3Polidextrosa\t2,2gr\t3Proteínas\t1,2gr\t2Grasas Totales\t1,1gr\t2Grasas Saturadas\t0,6\t3Fibra\t0,3gr\t1Sodio\t45mg\t2Calcio\t100mg\t10Porciones de 20gr (1 cucharada de  sopa)",
+          "url": "https://www.cvnatural.com/producto/178/dulce-de-leche-con-stevia-x-400-g-dona-magdalena",
+          "precio": "5.312,83",
+          "package_size": null,
+          "producto_buena_vida": "DOÑA MAGDALENA DULCE DE LECHE SIN AZUCAR CON STEVIA ETIQUETA AZUL",
+          "codigo_buena_vida": "502",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "10",
+        "sku_interno": "",
+        "producto_interno": "DOÑA MAGDALENA DULCE DE LECHE SIN AZUCAR CON STEVIA SIN FRUCTOSA ETIQUETA VERDE",
+        "cantidad": {
+          "valor": 4,
+          "unidad": "",
+          "texto": "4"
+        },
+        "stock_real": "2",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "189",
+          "product_id": "189",
+          "sku": "1671",
+          "nombre": "dulce de leche sin fructosa con stevia x 400 g - doña magdalena",
+          "descripcion": "Descripción Cant. x porc.\t%vd(*)Calorías\t42Kcal\t2Grasas Saturadas\t1,3gr\t2Sodio\t45 mg\t2Carbohidratos\t6,5gr\t2Fibra\t0,3gr\t1Azucares\t1,2gr\t0Proteínas\t1,2gr\t2Porciones de 20gr (1 cucharada de  sopa)",
+          "url": "https://www.cvnatural.com/producto/189/dulce-de-leche-sin-fructosa-con-stevia-x-400-g-dona-magdalena",
+          "precio": "5.312,52",
+          "package_size": null,
+          "producto_buena_vida": "DOÑA MAGDALENA DULCE DE LECHE SIN AZUCAR CON STEVIA SIN FRUCTOSA ETIQUETA VERDE",
+          "codigo_buena_vida": "503",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "11",
+        "sku_interno": "",
+        "producto_interno": "DOÑA MAGDALENA FIT DULCE DE LECHE CON PROTEINA Y STEVIA",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1192",
+          "product_id": "1192",
+          "sku": "2362",
+          "nombre": "dulce de leche magda fit- stevia y proteina x 400 g - doña magdalena",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/1192/dulce-de-leche-magda-fit-stevia-y-proteina-x-400-g-dona-magdalena",
+          "precio": "6.569,12",
+          "package_size": null,
+          "producto_buena_vida": "DOÑA MAGDALENA FIT DULCE DE LECHE CON PROTEINA Y STEVIA",
+          "codigo_buena_vida": "3672",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
           "ultima_vez_visto": "",
@@ -867,11 +1210,11 @@
       {
         "linea_id": "12",
         "sku_interno": "",
-        "producto_interno": "DONINAS GALLETAS LIMON SIN AZUCAR 150G",
+        "producto_interno": "HEREDIA TE HARMONY X25 SAQ",
         "cantidad": {
-          "valor": 2,
+          "valor": 1,
           "unidad": "",
-          "texto": "2"
+          "texto": "1"
         },
         "stock_real": "0",
         "observaciones": "",
@@ -879,16 +1222,16 @@
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "Galletitas Doninas Sin Azucar Limon x 150 grs.",
-          "product_id": "4773",
-          "sku": "×",
-          "nombre": "Galletitas Doninas Sin Azucar Limon x 150 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/galletitas-doninas-sin-azucar/",
-          "precio": "$ 9.145,00",
+          "busqueda_usable": "318",
+          "product_id": "318",
+          "sku": "772",
+          "nombre": "te harmony- 25 saq. - heredia",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/318/te-harmony-25-saq-heredia",
+          "precio": "4.898,32",
           "package_size": null,
-          "producto_buena_vida": "DONINAS GALLETAS LIMON SIN AZUCAR 150G",
-          "codigo_buena_vida": "",
+          "producto_buena_vida": "HEREDIA TE HARMONY X25 SAQ",
+          "codigo_buena_vida": "3213",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
           "ultima_vez_visto": "",
@@ -898,23 +1241,11 @@
       {
         "linea_id": "13",
         "sku_interno": "",
-        "producto_interno": "DONINAS GALLETAS NARANJA SIN AZUCAR 150G",
+        "producto_interno": "HEREDIA TE SURTIDO CLASICO X25 SAQ",
         "cantidad": {
-          "valor": 2,
+          "valor": 1,
           "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "0",
-        "observaciones": ""
-      },
-      {
-        "linea_id": "14",
-        "sku_interno": "",
-        "producto_interno": "ENTRE NUTS PASTA DE MANI CROCANTE",
-        "cantidad": {
-          "valor": 3,
-          "unidad": "",
-          "texto": "3"
+          "texto": "1"
         },
         "stock_real": "0",
         "observaciones": "",
@@ -922,16 +1253,47 @@
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "PASTA DE MANI CROC",
-          "product_id": "4694",
-          "sku": "PASTA DE MANI CROC",
-          "nombre": "Pasta de Mani Entre Nuts con Crocantes de Mani x 370 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-crocante/",
-          "precio": "$ 2.345,00",
+          "busqueda_usable": "315",
+          "product_id": "315",
+          "sku": "437",
+          "nombre": "te x 20 saq. surtido clasico - heredia",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/315/te-x-20-saq-surtido-clasico-heredia",
+          "precio": "4.846,41",
           "package_size": null,
-          "producto_buena_vida": "ENTRE NUTS PASTA DE MANI CROCANTE",
-          "codigo_buena_vida": "",
+          "producto_buena_vida": "HEREDIA TE SURTIDO CLASICO X25 SAQ",
+          "codigo_buena_vida": "3217",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "14",
+        "sku_interno": "",
+        "producto_interno": "HEREDIA TE SURTIDO MAGICO",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1334",
+          "product_id": "1334",
+          "sku": "2513",
+          "nombre": "te x 20 saq. surtido magico - heredia",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/1334/te-x-20-saq-surtido-magico-heredia",
+          "precio": "5.503,53",
+          "package_size": null,
+          "producto_buena_vida": "HEREDIA TE SURTIDO MAGICO",
+          "codigo_buena_vida": "1899",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
           "ultima_vez_visto": "",
@@ -941,59 +1303,40 @@
       {
         "linea_id": "15",
         "sku_interno": "",
-        "producto_interno": "ENTRE NUTS PASTA DE MANI NATURAL 400G",
+        "producto_interno": "HEREDIA TE SURTIDO MONOHIERBAS X25 SAQ",
         "cantidad": {
-          "valor": 12,
+          "valor": 1,
           "unidad": "",
-          "texto": "12"
+          "texto": "1"
         },
-        "stock_real": "8",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "PASTA DE MANI NAT",
-          "product_id": "4692",
-          "sku": "PASTA DE MANI NAT",
-          "nombre": "Pasta de Mani Entre Nuts Natural x 370 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-natural/",
-          "precio": "$ 2.345,00",
-          "package_size": null,
-          "producto_buena_vida": "ENTRE NUTS PASTA DE MANI NATURAL 400G",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
+        "stock_real": "0",
+        "observaciones": ""
       },
       {
         "linea_id": "16",
         "sku_interno": "",
-        "producto_interno": "ENTRE NUTS PASTA DE MANI NATURAL A GRANEL",
+        "producto_interno": "HEREDIA TE X 20 MEZCLA DE HIERBAS BIENESTAR",
         "cantidad": {
-          "valor": 10,
-          "unidad": "kg",
-          "texto": "10 kg"
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
         },
-        "stock_real": "5.9 kg",
+        "stock_real": "0",
         "observaciones": "",
         "match_proveedor": {
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "PASTA DE MANI X 4 KG",
-          "product_id": "4691",
-          "sku": "PASTA DE MANI X 4 KG",
-          "nombre": "Pasta de Mani Entre Nuts Balde x 4 kg.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-x-4-kg/",
-          "precio": "$ 19.085,00",
+          "busqueda_usable": "314",
+          "product_id": "314",
+          "sku": "435",
+          "nombre": "te x 20 saq. surtido bienestar mezcla de hierbas - heredia",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/314/te-x-20-saq-surtido-bienestar-mezcla-de-hierbas-heredia",
+          "precio": "4.543,22",
           "package_size": null,
-          "producto_buena_vida": "ENTRE NUTS PASTA DE MANI NATURAL A GRANEL X100G",
-          "codigo_buena_vida": "525",
+          "producto_buena_vida": "HEREDIA TE X 20 MEZCLA DE HIERBAS BIENESTAR",
+          "codigo_buena_vida": "54687999",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
           "ultima_vez_visto": "",
@@ -1003,42 +1346,23 @@
       {
         "linea_id": "17",
         "sku_interno": "",
-        "producto_interno": "LA FRANCIA PAN RUSTICO 3 HARINAS",
+        "producto_interno": "HEREDIA WANG LEE EN SAQUITOS",
         "cantidad": {
-          "valor": 4,
+          "valor": 1,
           "unidad": "",
-          "texto": "4"
+          "texto": "1"
         },
         "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Pan Rustico La Francia 3 Harinas",
-          "product_id": "4641",
-          "sku": "×",
-          "nombre": "Pan Rustico La Francia 3 Harinas",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-3-harinas/",
-          "precio": "$ 1.615,00",
-          "package_size": null,
-          "producto_buena_vida": "LA FRANCIA PAN RUSTICO 3 HARINAS",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
+        "observaciones": ""
       },
       {
         "linea_id": "18",
         "sku_interno": "",
-        "producto_interno": "LA FRANCIA PAN RUSTICO INTEGRAL CALABAZA",
+        "producto_interno": "INTEGRA BARRA ALMENDRA Y NUEZ",
         "cantidad": {
-          "valor": 2,
+          "valor": 10,
           "unidad": "",
-          "texto": "2"
+          "texto": "10"
         },
         "stock_real": "0",
         "observaciones": "",
@@ -1046,16 +1370,16 @@
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "Pan Rustico La Francia Calabaza",
-          "product_id": "4719",
-          "sku": "×",
-          "nombre": "Pan Rustico La Francia Calabaza",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-calabaza/",
-          "precio": "$ 1.615,00",
+          "busqueda_usable": "407",
+          "product_id": "407",
+          "sku": "2063",
+          "nombre": "barras de almendra y nuez - 10u - integra",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/407/barras-de-almendra-y-nuez-10u-integra",
+          "precio": "11.388,05",
           "package_size": null,
-          "producto_buena_vida": "LA FRANCIA PAN RUSTICO INTEGRAL CALABAZA",
-          "codigo_buena_vida": "",
+          "producto_buena_vida": "INTEGRA BARRA ALMENDRA Y NUEZ",
+          "codigo_buena_vida": "180",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
           "ultima_vez_visto": "",
@@ -1065,27 +1389,27 @@
       {
         "linea_id": "19",
         "sku_interno": "",
-        "producto_interno": "LA FRANCIA PAN RUSTICO INTEGRAL DOBLE INTEGRAL",
+        "producto_interno": "INTEGRA BARRA CACAO",
         "cantidad": {
-          "valor": 1,
+          "valor": 20,
           "unidad": "",
-          "texto": "1"
+          "texto": "20"
         },
-        "stock_real": "1",
+        "stock_real": "0",
         "observaciones": "",
         "match_proveedor": {
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "Pan Rustico La Francia Doble Integral",
-          "product_id": "4759",
-          "sku": "×",
-          "nombre": "Pan Rustico La Francia Doble Integral",
+          "busqueda_usable": "1638",
+          "product_id": "1638",
+          "sku": "2065",
+          "nombre": "BARRAS DE CACAO Y CHOCOLATE – 10U – INTEGRA",
           "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-doble-integral/",
-          "precio": "$ 1.615,00",
+          "url": "https://www.cvnatural.com/product/barras-de-cacao-y-chocolate-10u-integra/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
           "package_size": null,
-          "producto_buena_vida": "LA FRANCIA PAN RUSTICO INTEGRAL DOBLE INTEGRAL",
+          "producto_buena_vida": "INTEGRA BARRA CACAO",
           "codigo_buena_vida": "",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
@@ -1096,28 +1420,28 @@
       {
         "linea_id": "20",
         "sku_interno": "",
-        "producto_interno": "LA FRANCIA PAN RUSTICO INTEGRAL MULTICEREAL",
+        "producto_interno": "INTEGRA BARRA CHOCOLATE Y ARANDANOS",
         "cantidad": {
-          "valor": 8,
+          "valor": 18,
           "unidad": "",
-          "texto": "8"
+          "texto": "18"
         },
-        "stock_real": "0",
+        "stock_real": "2",
         "observaciones": "",
         "match_proveedor": {
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "Pan Rustico La Francia Multicereal",
-          "product_id": "4669",
-          "sku": "×",
-          "nombre": "Pan Rustico La Francia Multicereal",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-multicereal/",
-          "precio": "$ 1.615,00",
+          "busqueda_usable": "1206",
+          "product_id": "1206",
+          "sku": "2394",
+          "nombre": "barras base chocolate, mani y arandanos - 10u - integra",
+          "descripcion": "Descripción BARRAS DE AVENA, AMANI, ARANDANOS Y CHOCOLATE COBERTURA10U X 41G",
+          "url": "https://www.cvnatural.com/producto/1206/barras-base-chocolate-mani-y-arandanos-10u-integra",
+          "precio": "12.727,77",
           "package_size": null,
-          "producto_buena_vida": "LA FRANCIA PAN RUSTICO INTEGRAL MULTICEREAL",
-          "codigo_buena_vida": "",
+          "producto_buena_vida": "INTEGRA BARRA CHOCOLATE Y ARANDANOS",
+          "codigo_buena_vida": "184",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
           "ultima_vez_visto": "",
@@ -1127,28 +1451,28 @@
       {
         "linea_id": "21",
         "sku_interno": "",
-        "producto_interno": "LA FRANCIA PEPAS RUSTICAS ALGARROBA CON MEMBRILLO",
+        "producto_interno": "INTEGRA BARRA CHOCOLATE Y MANI",
         "cantidad": {
-          "valor": 8,
-          "unidad": "kg",
-          "texto": "8 kg"
+          "valor": 20,
+          "unidad": "",
+          "texto": "20"
         },
-        "stock_real": "3.8 kg",
+        "stock_real": "0",
         "observaciones": "",
         "match_proveedor": {
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "Pepas Rusticas IntegralesLa Francia de Algarroba y Membrillo x kg.",
-          "product_id": "4628",
-          "sku": "×",
-          "nombre": "Pepas Rusticas IntegralesLa Francia de Algarroba y Membrillo x kg.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pepas-algarroba-x-kg/",
-          "precio": "$ 1.615,00",
+          "busqueda_usable": "1207",
+          "product_id": "1207",
+          "sku": "2395",
+          "nombre": "barras base chocolate y mani - 10u - integra",
+          "descripcion": "Descripción BARRA DE AVENA, MANI Y CHOCOLATE COBERTURA10U X 41G",
+          "url": "https://www.cvnatural.com/producto/1207/barras-base-chocolate-y-mani-10u-integra",
+          "precio": "12.727,77",
           "package_size": null,
-          "producto_buena_vida": "LA FRANCIA PEPAS RUSTICAS ALGARROBA CON MEMBRILLO",
-          "codigo_buena_vida": "",
+          "producto_buena_vida": "INTEGRA BARRA CHOCOLATE Y MANI",
+          "codigo_buena_vida": "185",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
           "ultima_vez_visto": "",
@@ -1158,28 +1482,28 @@
       {
         "linea_id": "22",
         "sku_interno": "",
-        "producto_interno": "LA FRANCIA PEPAS RUSTICAS INTEGRALES BATATA",
+        "producto_interno": "INTEGRA BARRA PROTEICA ARANDANOS Y PASTA DE MANI",
         "cantidad": {
-          "valor": 4,
-          "unidad": "kg",
-          "texto": "4 kg"
+          "valor": 27,
+          "unidad": "",
+          "texto": "27"
         },
-        "stock_real": "0.6 kg",
+        "stock_real": "3",
         "observaciones": "",
         "match_proveedor": {
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "Pepas Rusticas Integrales La Francia Batata x Kilo",
-          "product_id": "4757",
-          "sku": "×",
-          "nombre": "Pepas Rusticas Integrales La Francia Batata x Kilo",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pepas-rusticas-batata-x-kilo/",
-          "precio": "$ 1.741,00",
+          "busqueda_usable": "883",
+          "product_id": "883",
+          "sku": "2919",
+          "nombre": "barras proteicas pasta de mani y arandanos  - 10u - integra",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/883/barras-proteicas-pasta-de-mani-y-arandanos-10u-integra",
+          "precio": "15.407,22",
           "package_size": null,
-          "producto_buena_vida": "LA FRANCIA PEPAS RUSTICAS INTEGRALES BATATA",
-          "codigo_buena_vida": "",
+          "producto_buena_vida": "INTEGRA BARRA PROTEICA ARANDANOS Y PASTA DE MANI",
+          "codigo_buena_vida": "40036",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
           "ultima_vez_visto": "",
@@ -1189,27 +1513,27 @@
       {
         "linea_id": "23",
         "sku_interno": "",
-        "producto_interno": "LA FRANCIA PEPAS RUSTICAS INTEGRALES MEMBRILLO",
+        "producto_interno": "INTEGRA BARRA PROTEICA MANI CON CHOCOLATE",
         "cantidad": {
-          "valor": 12,
-          "unidad": "kg",
-          "texto": "12 kg"
+          "valor": 20,
+          "unidad": "",
+          "texto": "20"
         },
-        "stock_real": "0.6 kg",
+        "stock_real": "0",
         "observaciones": "",
         "match_proveedor": {
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "PEPAS",
-          "product_id": "4626",
-          "sku": "PEPAS",
-          "nombre": "Pepas Rusticas IntegralesLa Francia de Membrillo x kg.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pepas-con-chia-y-membrillo-kg/",
-          "precio": "$ 7.415,00",
+          "busqueda_usable": "919",
+          "product_id": "919",
+          "sku": "2918",
+          "nombre": "barras proteicas mani y chocolate - 10u - integra",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/919/barras-proteicas-mani-y-chocolate-10u-integra",
+          "precio": "15.407,22",
           "package_size": null,
-          "producto_buena_vida": "LA FRANCIA PEPAS RUSTICAS INTEGRALES MEMBRILLO",
+          "producto_buena_vida": "INTEGRA BARRA PROTEICA MANI CON CHOCOLATE",
           "codigo_buena_vida": "",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
@@ -1220,821 +1544,7 @@
       {
         "linea_id": "24",
         "sku_interno": "",
-        "producto_interno": "NAQUET GRISINES CLASICOS 140G",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Grisin Naquet de Cebolla x 140 grs.",
-          "product_id": "4758",
-          "sku": "×",
-          "nombre": "Grisin Naquet de Cebolla x 140 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/grisines-naquet-cebolla/",
-          "precio": "$ 9.145,00",
-          "package_size": null,
-          "producto_buena_vida": "NAQUET GRISINES CLASICOS 140G",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "25",
-        "sku_interno": "",
-        "producto_interno": "NAQUET GRISINES CON QUESO 140G",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Grisin Naquet de Queso x 140 grs.",
-          "product_id": "4755",
-          "sku": "×",
-          "nombre": "Grisin Naquet de Queso x 140 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/grisines-naquet-queso/",
-          "precio": "$ 9.145,00",
-          "package_size": null,
-          "producto_buena_vida": "NAQUET GRISINES CON QUESO 140G",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "26",
-        "sku_interno": "",
-        "producto_interno": "NAQUET GRISINES CON SEMILLA 140G",
-        "cantidad": {
-          "valor": 1,
-          "unidad": "",
-          "texto": "1"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Grisin Naquet de Multisemillas x 140 grs.",
-          "product_id": "4756",
-          "sku": "×",
-          "nombre": "Grisin Naquet de Multisemillas x 140 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/grisines-naquet-multisemilla/",
-          "precio": "$ 1.615,00",
-          "package_size": null,
-          "producto_buena_vida": "NAQUET GRISINES CON SEMILLA 140G",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "27",
-        "sku_interno": "",
-        "producto_interno": "NAQUET HOJALDRITAS 140G",
-        "cantidad": {
-          "valor": 1,
-          "unidad": "",
-          "texto": "1"
-        },
-        "stock_real": "1",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Bizcochos de Hojaldre Naquet x 140 grs.",
-          "product_id": "4754",
-          "sku": "×",
-          "nombre": "Bizcochos de Hojaldre Naquet x 140 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/hojaldritas-naquet-sin-tacc/",
-          "precio": "$ 1.615,00",
-          "package_size": null,
-          "producto_buena_vida": "NAQUET HOJALDRITAS 140G",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "28",
-        "sku_interno": "",
-        "producto_interno": "NAQUET PALMERITAS SIN TACC",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Palmeritas Naquet x 160 grs.",
-          "product_id": "4700",
-          "sku": "×",
-          "nombre": "Palmeritas Naquet x 160 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/palmeritas-sin-tacc-naquet/",
-          "precio": "$ 1.615,00",
-          "package_size": null,
-          "producto_buena_vida": "NAQUET PALMERITAS SIN TACC",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "29",
-        "sku_interno": "",
-        "producto_interno": "PAMPA VIDA LECHE DE ALMENDRAS PROTEICA",
-        "cantidad": {
-          "valor": 1,
-          "unidad": "",
-          "texto": "1"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Leche Pampa Vida de Almendra Proteica  x 1 lt.",
-          "product_id": "4736",
-          "sku": "×",
-          "nombre": "Leche Pampa Vida de Almendra Proteica  x 1 lt.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/leche-de-almendra-proteica-pampa-vida/",
-          "precio": "$ 1.615,00",
-          "package_size": null,
-          "producto_buena_vida": "PAMPA VIDA LECHE DE ALMENDRAS PROTEICA",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "30",
-        "sku_interno": "",
-        "producto_interno": "PAMPA VIDA LECHE DE ALMENDRAS SIN AZUCAR 1LT",
-        "cantidad": {
-          "valor": 3,
-          "unidad": "",
-          "texto": "3"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Leche Pampa Vida de Almendra sin Azucar  x 1 lt.",
-          "product_id": "4738",
-          "sku": "×",
-          "nombre": "Leche Pampa Vida de Almendra sin Azucar  x 1 lt.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/leche-de-almendra-pampa-vida/",
-          "precio": "$ 9.145,00",
-          "package_size": null,
-          "producto_buena_vida": "PAMPA VIDA LECHE DE ALMENDRAS SIN AZUCAR 1LT",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "31",
-        "sku_interno": "",
-        "producto_interno": "PAMPA VIDA LECHE DE ALMENDRAS VAINILLA 1 LITRO",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "sugerido_medio",
-          "confianza": 0.818,
-          "requiere_revision": true,
-          "busqueda_usable": "PAMPA VIDA",
-          "product_id": "4738",
-          "sku": "PAMPA VIDA",
-          "nombre": "Leche Pampa Vida de Almendra sin Azucar  x 1 lt.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/leche-de-almendra-pampa-vida/",
-          "precio": "3930",
-          "package_size": {
-            "value": 1.0,
-            "family": "volumen",
-            "multiplier": 1,
-            "title": "Leche Pampa Vida de Almendra sin Azucar  x 1 lt."
-          },
-          "producto_buena_vida": "PAMPA VIDA LECHE DE ALMENDRAS VAINILLA 1 LITRO",
-          "codigo_buena_vida": "",
-          "origen": "catalogo_bensordistribuidora_aprendido"
-        }
-      },
-      {
-        "linea_id": "32",
-        "sku_interno": "",
-        "producto_interno": "PAMPA VIDA LECHE DE NUEZ PECAN SIN AZUCAR 1LT",
-        "cantidad": {
-          "valor": 1,
-          "unidad": "",
-          "texto": "1"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "sugerido_alto",
-          "confianza": 0.9054,
-          "requiere_revision": false,
-          "busqueda_usable": "PAMPA VIDA",
-          "product_id": "4738",
-          "sku": "PAMPA VIDA",
-          "nombre": "Leche Pampa Vida de Almendra sin Azucar  x 1 lt.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/leche-de-almendra-pampa-vida/",
-          "precio": "3930",
-          "package_size": {
-            "value": 1.0,
-            "family": "volumen",
-            "multiplier": 1,
-            "title": "Leche Pampa Vida de Almendra sin Azucar  x 1 lt."
-          },
-          "producto_buena_vida": "PAMPA VIDA LECHE DE NUEZ PECAN SIN AZUCAR 1LT",
-          "codigo_buena_vida": "",
-          "origen": "catalogo_bensordistribuidora_aprendido"
-        }
-      },
-      {
-        "linea_id": "33",
-        "sku_interno": "",
-        "producto_interno": "PAMPA VIDA YOGURCREAM",
-        "cantidad": {
-          "valor": 1,
-          "unidad": "",
-          "texto": "1"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "sugerido_alto",
-          "confianza": 0.902,
-          "requiere_revision": false,
-          "busqueda_usable": "PAMPA VIDA",
-          "product_id": "4738",
-          "sku": "PAMPA VIDA",
-          "nombre": "Leche Pampa Vida de Almendra sin Azucar  x 1 lt.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/leche-de-almendra-pampa-vida/",
-          "precio": "3930",
-          "package_size": {
-            "value": 1.0,
-            "family": "volumen",
-            "multiplier": 1,
-            "title": "Leche Pampa Vida de Almendra sin Azucar  x 1 lt."
-          },
-          "producto_buena_vida": "PAMPA VIDA YOGURCREAM",
-          "codigo_buena_vida": "",
-          "origen": "catalogo_bensordistribuidora_aprendido"
-        }
-      },
-      {
-        "linea_id": "34",
-        "sku_interno": "",
-        "producto_interno": "ALMADRE PITA CHIPS CURCUMA 115G",
-        "cantidad": {
-          "valor": 1,
-          "unidad": "",
-          "texto": "1"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "5",
-          "product_id": "6014",
-          "sku": "5",
-          "nombre": "Pita Chips Almadre de  Curcuma x 115 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pita-chips-almadre-de-curcuma-x-115-grs/",
-          "precio": "$ 1.895,00",
-          "package_size": null,
-          "producto_buena_vida": "ALMADRE PITA CHIPS CURCUMA 115G",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "35",
-        "sku_interno": "",
-        "producto_interno": "ALMADRE PITA CHIPS TOMATE Y ROMERO",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "PITA TOMATE Y ROMERO",
-          "product_id": "4686",
-          "sku": "PITA TOMATE Y ROMERO",
-          "nombre": "Pita Chips Almadre Tomate y Romero x 115 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pita-chips-tomate-y-romero/",
-          "precio": "$ 1.750,00",
-          "package_size": null,
-          "producto_buena_vida": "ALMADRE PITA CHIPS TOMATE Y ROMERO",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "36",
-        "sku_interno": "",
-        "producto_interno": "ENTRE NUTS ACEITE DE COCO NEUTRO 500CC",
-        "cantidad": {
-          "valor": 6,
-          "unidad": "",
-          "texto": "6"
-        },
-        "stock_real": "1",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Aceite de Coco Neutro Entre Nuts x 500cc",
-          "product_id": "5601",
-          "sku": "×",
-          "nombre": "Aceite de Coco Neutro Entre Nuts x 500cc",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/aceite-de-coco-neutro-entre-nuts-x-500cc/",
-          "precio": "$ 1.615,00",
-          "package_size": null,
-          "producto_buena_vida": "ENTRE NUTS ACEITE DE COCO NEUTRO 500CC",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "37",
-        "sku_interno": "",
-        "producto_interno": "ALMADRE PITA CHIPS ORIGINAL 115G",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Pita Chips Almadre Original x 115 grs.",
-          "product_id": "4687",
-          "sku": "×",
-          "nombre": "Pita Chips Almadre Original x 115 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pita-chips-original/",
-          "precio": "$ 1.615,00",
-          "package_size": null,
-          "producto_buena_vida": "ALMADRE PITA CHIPS ORIGINAL 115G",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "38",
-        "sku_interno": "",
-        "producto_interno": "LA FRANCIA PAN RUSTICO DOBLE SALVADO",
-        "cantidad": {
-          "valor": 1,
-          "unidad": "",
-          "texto": "1"
-        },
-        "stock_real": "1",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "SALVADO",
-          "product_id": "4634",
-          "sku": "SALVADO",
-          "nombre": "Pan Rustico La Francia Doble Salvado",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pan-rustico-doble-salvado/",
-          "precio": "$ 3.355,00",
-          "package_size": null,
-          "producto_buena_vida": "LA FRANCIA PAN RUSTICO DOBLE SALVADO",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "39",
-        "sku_interno": "",
-        "producto_interno": "ALMADRE SNACK SESAMO Y SAL MARINA 130",
-        "cantidad": {
-          "valor": 1,
-          "unidad": "",
-          "texto": "1"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "SNACK SAL MARINA",
-          "product_id": "4660",
-          "sku": "SNACK SAL MARINA",
-          "nombre": "Snack Almadre Sesamo y Sal Marina x 130 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/snack-sesamo-y-sal-marina-almadre/",
-          "precio": "$ 1.675,00",
-          "package_size": null,
-          "producto_buena_vida": "ALMADRE SNACK SESAMO Y SAL MARINA 130",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "40",
-        "sku_interno": "",
-        "producto_interno": "ALMADRE PITA CHIPS CEBOLLA 115G",
-        "cantidad": {
-          "valor": 1,
-          "unidad": "",
-          "texto": "1"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "PITA CEBOLLA",
-          "product_id": "4689",
-          "sku": "PITA CEBOLLA",
-          "nombre": "Pita Chips Almadre de  Cebolla x 115 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pita-chips-cebolla/",
-          "precio": "$ 1.750,00",
-          "package_size": null,
-          "producto_buena_vida": "ALMADRE PITA CHIPS CEBOLLA 115G",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "41",
-        "sku_interno": "",
-        "producto_interno": "ENTRE NUTS NATURAL PASTA DE MANI 1 KG.",
-        "cantidad": {
-          "valor": 4,
-          "unidad": "",
-          "texto": "4"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "24",
-          "product_id": "7070",
-          "sku": "24",
-          "nombre": "Pasta de Mani Entre Nuts Natural x Kg.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-natural-x-kg/",
-          "precio": "$ 5.145,00",
-          "package_size": null,
-          "producto_buena_vida": "ENTRE NUTS NATURAL PASTA DE MANI 1 KG.",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "42",
-        "sku_interno": "",
-        "producto_interno": "KYROS HUMMUS CON PIMENTON",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "KYROS P",
-          "product_id": "4746",
-          "sku": "KYROS P",
-          "nombre": "Hummus de Pimenton Kyros pote x 230 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/hummus-pimenton-picante-kyros/",
-          "precio": "$ 2.880,00",
-          "package_size": null,
-          "producto_buena_vida": "KYROS HUMMUS CON PIMENTON",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "43",
-        "sku_interno": "",
-        "producto_interno": "ENTRE NUTS ACEITE DE COCO NEUTRO 1000CC",
-        "cantidad": {
-          "valor": 3,
-          "unidad": "",
-          "texto": "3"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "sugerido_alto",
-          "confianza": 1.0,
-          "requiere_revision": false,
-          "busqueda_usable": "ACEITE DE COCO",
-          "product_id": "4813",
-          "sku": "ACEITE DE COCO",
-          "nombre": "Aceite de Coco Neutro Entre Nuts x 360 cc",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/aceite-de-coco-neutro-x-360-cc-entre-nuts/",
-          "precio": "5350",
-          "package_size": {
-            "value": 0.36,
-            "family": "volumen",
-            "multiplier": 1,
-            "title": "Aceite de Coco Neutro Entre Nuts x 360 cc"
-          },
-          "producto_buena_vida": "ENTRE NUTS ACEITE DE COCO NEUTRO 1000CC",
-          "codigo_buena_vida": "",
-          "origen": "catalogo_bensordistribuidora_aprendido"
-        }
-      },
-      {
-        "linea_id": "44",
-        "sku_interno": "",
-        "producto_interno": "ALMADRE SNACK RAWMESAN Y REMOLACHA 130G",
-        "cantidad": {
-          "valor": 1,
-          "unidad": "",
-          "texto": "1"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "SNACK RAWME Y RAMO",
-          "product_id": "4661",
-          "sku": "SNACK RAWME Y RAMO",
-          "nombre": "Snack Almadre Rawmesan y Remolacha x 130 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/snack-rawmesan-y-remolacha/",
-          "precio": "$ 2.550,00",
-          "package_size": null,
-          "producto_buena_vida": "ALMADRE SNACK RAWMESAN Y REMOLACHA 130G",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "45",
-        "sku_interno": "",
-        "producto_interno": "DONINAS TAPITA ALFAJOR VAINILLA 200G",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Tapita de Alfajor Doninas Vainilla x 200 grs",
-          "product_id": "6956",
-          "sku": "×",
-          "nombre": "Tapita de Alfajor Doninas Vainilla x 200 grs",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/tapita-de-alfajor-doninas-vainilla-x-200-grs/",
-          "precio": "$ 9.145,00",
-          "package_size": null,
-          "producto_buena_vida": "DONINAS TAPITA ALFAJOR VAINILLA 200G",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "46",
-        "sku_interno": "",
-        "producto_interno": "ENTRE NUTS PASTA DE MANI PROTEICA SALTED CARAMEL X370",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "1",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "19",
-          "product_id": "6762",
-          "sku": "19",
-          "nombre": "Pasta de Mani Entre Nuts Salted Caramel x 370 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/pasta-de-mani-entre-nuts-salted-caramel-x-370-grs/",
-          "precio": "$ 3.360,00",
-          "package_size": null,
-          "producto_buena_vida": "ENTRE NUTS PASTA DE MANI PROTEICA SALTED CARAMEL X370",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "47",
-        "sku_interno": "",
-        "producto_interno": "ALMADRE SNACKS TOMATE Y ROMERO 130G",
-        "cantidad": {
-          "valor": 2,
-          "unidad": "",
-          "texto": "2"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Snack Alamdre Tomate y Romero x 130 grs.",
-          "product_id": "4659",
-          "sku": "×",
-          "nombre": "Snack Alamdre Tomate y Romero x 130 grs.",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/snack-tomate-y-romero/",
-          "precio": "$ 1.615,00",
-          "package_size": null,
-          "producto_buena_vida": "ALMADRE SNACKS TOMATE Y ROMERO 130G",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "48",
-        "sku_interno": "",
-        "producto_interno": "ARBANI ALFAJOR BAÑADO CHOCOLATE DE PISTACHO",
-        "cantidad": {
-          "valor": 6,
-          "unidad": "",
-          "texto": "6"
-        },
-        "stock_real": "0",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "4",
-          "product_id": "6365",
-          "sku": "4",
-          "nombre": "Arbajor Alfajor Relleno de Pistacho Arbanit x 6 unidades",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/arbajor-alfajor-relleno-de-pistacho-arbanit-x-6-unidades/",
-          "precio": "$ 8.450,00",
-          "package_size": null,
-          "producto_buena_vida": "ARBANI ALFAJOR BAÑADO CHOCOLATE DE PISTACHO",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "49",
-        "sku_interno": "",
-        "producto_interno": "ENTRE NUTS BARRA PROTEICA CHOCO MANI",
-        "cantidad": {
-          "valor": 8,
-          "unidad": "",
-          "texto": "8"
-        },
-        "stock_real": "2",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Barrita Proteica Entre Nuts Choco Mani Blister x 10 unidades",
-          "product_id": "8923",
-          "sku": "×",
-          "nombre": "Barrita Proteica Entre Nuts Choco Mani Blister x 10 unidades",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/barrita-proteica-entre-nuts-choco-mani-blister-x-10-unidades/",
-          "precio": "$ 1.741,00",
-          "package_size": null,
-          "producto_buena_vida": "ENTRE NUTS BARRA PROTEICA CHOCO MANI",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
-      },
-      {
-        "linea_id": "50",
-        "sku_interno": "",
-        "producto_interno": "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI",
+        "producto_interno": "INTEGRA BARRA SIN TACC CHOCOLATE Y SEMILLAS",
         "cantidad": {
           "valor": 7,
           "unidad": "",
@@ -2046,78 +1556,797 @@
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "Barrita Proteica Entre Nuts Frutilla Deli Blister x 10 unidades",
-          "product_id": "8927",
-          "sku": "×",
-          "nombre": "Barrita Proteica Entre Nuts Frutilla Deli Blister x 10 unidades",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/barrita-proteica-entre-nuts-frutilla-deli-blister-x-10-unidades/",
-          "precio": "$ 1.741,00",
+          "busqueda_usable": "405",
+          "product_id": "405",
+          "sku": "2062",
+          "nombre": "barras sin tacc semillas y chocolate - 10u - integra",
+          "descripcion": "Descripción BARRA DE SEMILLAS, CACAO Y CHIPS DE CHOCOLATELIBRE DE GLUTEN10U X 38G",
+          "url": "https://www.cvnatural.com/producto/405/barras-sin-tacc-semillas-y-chocolate-10u-integra",
+          "precio": "11.388,05",
           "package_size": null,
-          "producto_buena_vida": "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI",
+          "producto_buena_vida": "INTEGRA BARRA SIN TACC CHOCOLATE Y SEMILLAS",
+          "codigo_buena_vida": "187",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "25",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA GRANOLA CHOCOLATE 350G",
+        "cantidad": {
+          "valor": 2,
+          "unidad": "",
+          "texto": "2"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1362",
+          "product_id": "1362",
+          "sku": "2539",
+          "nombre": "granola chocolate - 350g - integra",
+          "descripcion": "Descripción Como nutricionista soñaba con reunir tres características que los alimentos\"saludables\" no suelen tener: una tabla nutricional completa, ingredientes naturales (sin nombres raros!) y que sean riquísimos.Asinació INTEGRA, un proyecto de alimentos saludables creado junto a mi comunidad en redes sociales. Su composición está pensada para darte saciedad por mucho tiempo, evitando et picoteo y dándote la tranquilidad de que le estás dando a tu cuerpo algo que le hace bien.TESUMAS?",
+          "url": "https://www.cvnatural.com/producto/1362/granola-chocolate-350g-integra",
+          "precio": "5.693,99",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA GRANOLA CHOCOLATE 350G",
+          "codigo_buena_vida": "664",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "26",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA GRANOLA CLASICA CON ARANDANOS 350G",
+        "cantidad": {
+          "valor": 2,
+          "unidad": "",
+          "texto": "2"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1373",
+          "product_id": "1373",
+          "sku": "2550",
+          "nombre": "granola clasica - 350g - integra",
+          "descripcion": "Descripción Como nutricionista soñaba con reunir tres características que los alimentos\"saludables\" no suelen tener: una tabla nutricional completa, ingredientes naturales (sin nombres raros!) y que sean riquísimos.Asinació INTEGRA, un proyecto de alimentos saludables creado junto a mi comunidad en redes sociales. Su composición está pensada para darte saciedad por mucho tiempo, evitando et picoteo y dándote la tranquilidad de que le estás dando a tu cuerpo algo que le hace bien.TESUMAS?",
+          "url": "https://www.cvnatural.com/producto/1373/granola-clasica-350g-integra",
+          "precio": "5.693,99",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA GRANOLA CLASICA CON ARANDANOS 350G",
+          "codigo_buena_vida": "665",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "27",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA GRANOLA SIN TACC ALMENDRAS SEMILLAS Y ARANDANOS 250G",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1890",
+          "product_id": "1890",
+          "sku": "2571",
+          "nombre": "GRANOLA SIN TACC – 250G – INTEGRA",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/product/granola-sin-tacc-250g-integra/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA GRANOLA SIN TACC ALMENDRAS SEMILLAS Y ARANDANOS 250G",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "28",
+        "sku_interno": "",
+        "producto_interno": "KING PASTA DE MANI 485G",
+        "cantidad": {
+          "valor": 3,
+          "unidad": "",
+          "texto": "3"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "2123",
+          "product_id": "2123",
+          "sku": "653",
+          "nombre": "PASTA DE MANI – 485G – MANI KING",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/product/pasta-de-mani-485g-mani-king/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
+          "package_size": null,
+          "producto_buena_vida": "KING PASTA DE MANI 485G",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "29",
+        "sku_interno": "",
+        "producto_interno": "LEFIT MANTEQUILLA DE MANI CON STEVIA 380G",
+        "cantidad": {
+          "valor": 2,
+          "unidad": "",
+          "texto": "2"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "451",
+          "product_id": "451",
+          "sku": "1750",
+          "nombre": "mantequilla de mani stevia - 360gr - le fit",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/451/mantequilla-de-mani-stevia-360gr-le-fit",
+          "precio": "3.444,87",
+          "package_size": null,
+          "producto_buena_vida": "LEFIT MANTEQUILLA DE MANI CON STEVIA 380G",
+          "codigo_buena_vida": "914",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "30",
+        "sku_interno": "",
+        "producto_interno": "LEFIT MANTEQUILLA DE MANI NATURAL 380G",
+        "cantidad": {
+          "valor": 3,
+          "unidad": "",
+          "texto": "3"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "454",
+          "product_id": "454",
+          "sku": "1562",
+          "nombre": "mantequilla de mani natural - 360gr - le fit",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/454/mantequilla-de-mani-natural-360gr-le-fit",
+          "precio": "3.444,87",
+          "package_size": null,
+          "producto_buena_vida": "LEFIT MANTEQUILLA DE MANI NATURAL 380G",
+          "codigo_buena_vida": "915",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "31",
+        "sku_interno": "",
+        "producto_interno": "LEFIT MANTEQUILLA DE MANI TEMPTATION CON DULCE DE LECHE 380G",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1147",
+          "product_id": "1147",
+          "sku": "2987",
+          "nombre": "pasta de mani temptation - con dulce de leche - 360gr - le fit",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/1147/pasta-de-mani-temptation-con-dulce-de-leche-360gr-le-fit",
+          "precio": "6.292,00",
+          "package_size": null,
+          "producto_buena_vida": "LEFIT MANTEQUILLA DE MANI TEMPTATION CON DULCE DE LECHE 380G",
+          "codigo_buena_vida": "3650",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "32",
+        "sku_interno": "",
+        "producto_interno": "LEGUME PASTA LENTEJAS",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "2145",
+          "product_id": "2145",
+          "sku": "916",
+          "nombre": "PASTA SECA DE LENTEJA – 284 GR – LEGUME",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/product/pasta-seca-de-lenteja-284-gr-legume/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
+          "package_size": null,
+          "producto_buena_vida": "LEGUME PASTA LENTEJAS",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "33",
+        "sku_interno": "",
+        "producto_interno": "LEGUME PASTA QUINOA Y CHIA",
+        "cantidad": {
+          "valor": 2,
+          "unidad": "",
+          "texto": "2"
+        },
+        "stock_real": "0",
+        "observaciones": ""
+      },
+      {
+        "linea_id": "34",
+        "sku_interno": "",
+        "producto_interno": "NATIER ACEITE DE OREGANO 30CC",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "983",
+          "product_id": "983",
+          "sku": "2178",
+          "nombre": "aceite de oregano con vit. e x 30 cc - natier",
+          "descripcion": "Descripción Lo identificamos como una hierba aromática. Pero es además una potente planta medicinal con virtudes antibacterianas, antisépticas y antifúngicas. Dos de sus principios activos fundamentales son el Timol y el Carvacrol, que combinados convierten a este aceite en un poderoso antioxidante con excelentes propiedades antisépticas naturales en casos de: Candidiasis e infecciones respiratorias. Además, ayuda a mejorar afecciones de la piel como el acné, verrugas, heridas o la descamación en casos de psoriasis. Es un buen tónico digestivo. El aceite esencial esta compuesto por: Ácidos: palmítico, oleico, esteárico, ursólico, rosmarínico, cáprico. Minerales: potasio, magnesio, zinc, cobre y hierro. Vitaminas: retinol, tiamina, riboflavina, niacina, B6, C, E. Taninos. Betacarotenos. Además de: cineol, borneol, limoneno, beta pineno, canfeno y alfa terpineno.Ayuda a Combatir la CandidiasisActúa favorablemente en combatir infecciones respiratorias.Ayuda en casos de Hongos en las uñasEs un excelente soporte para el tratamiento de infecciones urinariasContribuye de forma tópica en casos de descamación de psoriasisEs útil para prevenir la formación de cálculos en la vesículaActúa como analgésico en contracturas y baja la inflamación articular.Calmar el escozor o picor provocado por picaduras de insectos.Es expectorante, antiespasmódico y antiséptico.",
+          "url": "https://www.cvnatural.com/producto/983/aceite-de-oregano-con-vit-e-x-30-cc-natier",
+          "precio": "20.978,16",
+          "package_size": null,
+          "producto_buena_vida": "NATIER ACEITE DE OREGANO 30CC",
+          "codigo_buena_vida": "3225",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "35",
+        "sku_interno": "",
+        "producto_interno": "NATIER ADELPLUS 50 CAPS ADELGAZANTE INTENSIVO",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": ""
+      },
+      {
+        "linea_id": "36",
+        "sku_interno": "",
+        "producto_interno": "NATIER CAPSULAS DE K2 + D3",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_alto",
+          "confianza": 0.84,
+          "requiere_revision": false,
+          "busqueda_usable": "VITAMINA K2 + D3 X 50  CAPSULAS - NATIER",
+          "product_id": "529",
+          "sku": "",
+          "nombre": "VITAMINA K2 + D3 X 50  CAPSULAS - NATIER",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/529/vitamina-k2-d3-x-50-capsulas-natier",
+          "precio": 29370.11,
+          "package_size": {
+            "value": 50.0,
+            "family": "unidad",
+            "multiplier": 50,
+            "title": "VITAMINA K2 + D3 X 50  CAPSULAS - NATIER",
+            "kind": "units_only"
+          },
+          "producto_buena_vida": "NATIER CAPSULAS DE K2 + D3",
           "codigo_buena_vida": "",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
           "ultima_vez_visto": "",
           "reaparecido_pendiente_revision": false
         }
+      },
+      {
+        "linea_id": "37",
+        "sku_interno": "",
+        "producto_interno": "NATIER CENTELLA ASIATICA 50 CAPS",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "552",
+          "product_id": "552",
+          "sku": "67",
+          "nombre": "capsulas de centella asiatica x 50 - natier",
+          "descripcion": "Descripción La Centella Asiática es un suplemento nutricional vitamínico que facilita la formación de colágeno. Acelera los procesos de reparación de la piel. Tradicionalmente utilizado para el control de la celulitis debido a sus propiedades regenerativas. Mejora la nutrición a nivel cutáneo al mismo tiempo que promueve la hidratación, revierte la sequedad y favorece la cicatrización. Los principios activos están concentrados en las hojas; tiene gran poder antioxidante. Un aliado contra las piernas cansadas, varices y adiposidades.Tiene función depurativa y detoxAporta firmeza y elasticidad a la pielEs una gran aliada contra la celulitisMejora la acción venotónicaActua como soporte circulatorioModo de uso: Ingerir de 1 a 2 cápsulas diarias antes de las principales comidas o en cualquier momento del dia. Se puede consumir en forma continua y no requiere periodos de descanso.Como todo nutriente sus beneficios sólo se mantienen mientras perdure la ingesta. No posee efectos secundarios.Contraindicado en casos de embarazo, lactancia y niños menores a 10 años.Presentación: 50 cápsulas",
+          "url": "https://www.cvnatural.com/producto/552/capsulas-de-centella-asiatica-x-50-natier",
+          "precio": "16.782,18",
+          "package_size": null,
+          "producto_buena_vida": "NATIER CENTELLA ASIATICA 50 CAPS",
+          "codigo_buena_vida": "400140",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "38",
+        "sku_interno": "",
+        "producto_interno": "NATIER COLAGENO BEAUTY PLUS 250G CON LICOPENO BETACAROT Y CALENDULA",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1104",
+          "product_id": "1104",
+          "sku": "2285",
+          "nombre": "colageno beauty plus x 250 grs - con licopeno, betacaroteno y calendula - natier",
+          "descripcion": "Descripción El colágeno es la proteína más abundante de nuestro organismo: está presente en pelo, piel, uñas, sistema digestivo, músculos, articulaciones, cartílagos, ligamentos, dientes y encías. Cumple funciones como dar elasticidad a la piel o fortalecer los huesos.Su función consiste en la formación de fibras a partir de las cuales se crean las estructuras del organismo. Es el responsable de su grado de firmeza y elasticidad y cumple un papel esencial en su hidratación. La producción de colágeno se reduce irremediablemente con la edad, Colágeno Beauty Plus ayuda a restaurar sus deficiencias.Utilizamos Colágeno hidrolizado Multitipo de Origen Marino que es transformado mediante un proceso de hidrólisis, para obtener los aminoácidos necesarios para su correcta absorción.Su fórmula con Betacaroteno, Licopeno, Caléndula y Vitamina C refuerza la función y absorción del Colágeno para crear y mantener las estructuras de los tejidos de la piel, aportando nutrientes decisivos para regenerar su firmeza y flexibilidad.El agregado de los extractos concentrados a nuestro Colágeno Beauty Plus de Origen Marino aporta a tu organismo los siguientes beneficios:Extracto de Zanahoria (Betacaroteno): Aporta antioxidantes (Protegen a la piel de la acción de los radicales libres y el envejecimiento prematuro) y buena calidad de Vitamina A natural que mantiene y mejora la salud ósea y de la piel. Mejora la eficiencia del bronceado permitiendo una mejor coloración y persistencia del mismo con menor tiempo de exposición.Extracto de Tomate (Licopeno): Un nutriente destacado por su alto contenido en el trío de vitaminas antioxidantes C, E y A. Previenen la degeneración de los tejidos, el envejecimiento prematuro y colaboran con el sistema inmunológico.Extracto de Caléndula (Aceite esencial): Es una de las mejores opciones orientadas a la salud de la piel mejorando su elasticidad. Aporta buena calidad de Triterpenos, esteroles, flavonoides, aminoácidos, saponinas, sustancias fenólicas y taninos encargados de la regeneración de la piel en casos de quemaduras, inflamaciones, heridas, descamaciones, cicatrices, etc.Vitamina C: Permite mejorar la absorción de colágeno incrementando su biodisponibilidad y eficiencia nutricional. MEJORA LA ELASTICIDAD Y APARIENCIA DE LA PIELPREVIENE EL ENVEJECIMIENTO PREMATUROAPORTA VITAMINA A, C Y E DE MANERA NATURALAPORTA ANTIOXIDANTES ANTI RADICALES LIBRESAYUDA A EVITAR EL STRESS OXIDATIVOMEJORA LA PERSISTENCIA Y COLORACIÓN DEL BRONCEADO MODO DE USOIngerir entre 1 cucharada de polvo al ras (Provista en el envase) en cualquier momento del día o bien 30 min antes o después de cualquiera de tus principales comidas.- Puede combinarse con otros productos tanto en cápsulas como bebibles.- Puede ingerirse con agua, jugo de frutas o una infusión.- La ingesta diaria puede aumentarse según se encuentren los resultados deseados.",
+          "url": "https://www.cvnatural.com/producto/1104/colageno-beauty-plus-x-250-grs-con-licopeno-betacaroteno-y-calendula-natier",
+          "precio": "27.972,03",
+          "package_size": null,
+          "producto_buena_vida": "NATIER COLAGENO BEAUTY PLUS 250G CON LICOPENO BETACAROT Y CALENDULA",
+          "codigo_buena_vida": "3502",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "39",
+        "sku_interno": "",
+        "producto_interno": "NATIER CURCUMA + PIMIENTA NEGRA 50CAP",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "556",
+          "product_id": "556",
+          "sku": "1795",
+          "nombre": "capsulas de curcuma + pimienta negra x 50 - natier",
+          "descripcion": "Descripción La cúrcuma contiene un principio activo denominado curcumina, responsable de sus propiedades antioxidantes, analgésicas,neuroprotectoras, antimicrobianas y cicatrizantes. Su poder antiinflamatorio la convierte en un gran remedio natural para el dolor, los problemasdigestivos y el envejecimiento prematuro. La combinación de cúrcuma con extracto concentrado de pimienta negra incrementa la biodisponibilidad y absorción de sus nutrientes y beneficios hasta en un 2000%. Puede ser ingerida en cualquier momento del día o bien 30 minutos antes o después de cualquiera de las principales comidas para su correcta y total absorción.Su ingrediente activo, la curcumina, puede reducir la inflamación y los niveles de azúcar en la sangre, al tiempo que reduce el riesgo de desarrollar enfermedades cardíacas.Más importante aún, la curcumina parece beneficiar la salud renal en personas con diabetes, Y esto es importante, ya que la diabetes es una de las principales causas de enfermedad de los riñones.  ACTIVA EL SISTEMA INMUNILOGICO MEJORA LOS PROCESOS ANTIIFLAMATORIOS POSEE PROPIEDADES ANTIVIRALES Y ANTICEPTICAS AUMENTA LA VITALIDAD MEJORA LA FUNCIÓN CIRCULATORIA Y CARDIOVASCULAR",
+          "url": "https://www.cvnatural.com/producto/556/capsulas-de-curcuma-pimienta-negra-x-50-natier",
+          "precio": "19.580,07",
+          "package_size": null,
+          "producto_buena_vida": "NATIER CURCUMA + PIMIENTA NEGRA 50CAP",
+          "codigo_buena_vida": "1064",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "40",
+        "sku_interno": "",
+        "producto_interno": "NATIER RELAX BLEND CAPSULAS",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "568",
+          "product_id": "568",
+          "sku": "81",
+          "nombre": "capsulas de relax blend x 50 - natier",
+          "descripcion": "Descripción La ansiedad forma parte de la condición humana y nos ayuda a enfrentar situaciones de peligro o riesgo.Todos sentimos ansiedad y estrés de vez en cuando, debido a las situaciones cotidianas que suelen generar tensión.Cuando el temor es extremo o el alerta es permanente y las preocupaciones se hacen crónicas, pueden provocarnos lo que se conoce comúnmente como trastorno de ansiedad.Gracias a la investigación y al aporte de la fitomedicina se dan a conocer soluciones alternativas que, con el uso periódico y su habitual incorporación en nuestra dieta cotidiana, llegan a ser muy efectivas.Relax Blend es una combinación de extractos vegetales tradicionalmente utilizados para disminuir la ansiedad de manera paulatina,  que puede contribuir y potenciar el tratamiento empleado para estos trastornos.Relax Blend combina Pasionaria, Valeriana y Melisa. Pasionaria, que actúa como un sedante suave que ayuda a promover la calma y bajar la tensión, los alcaloides en su composición poseen cualidades anti-depresivas. Valeriana, que aumenta la disponibilidad del ácido gamma-aminobutírico (GABA), segundo neurotransmisor químico más común en el cerebro humano que, calma la actividad neuronal, reduce la irritabilidad y la ansiedad, estimula la relajación y brinda sensación de tranquilidad. Por último Melisa, una de las mejores alternativas vegetales contra los problemas nerviosos dado su alto contenido en ácidos caféico y oleanólico.",
+          "url": "https://www.cvnatural.com/producto/568/capsulas-de-relax-blend-x-50-natier",
+          "precio": "16.782,18",
+          "package_size": null,
+          "producto_buena_vida": "NATIER RELAX BLEND CAPSULAS",
+          "codigo_buena_vida": "3673",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "41",
+        "sku_interno": "",
+        "producto_interno": "PROPOLEO PREMIUM AL 20% 125CC",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "615",
+          "product_id": "615",
+          "sku": "100",
+          "nombre": "propoleo premium al 20% x 125 cc - noble apicultor",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/615/propoleo-premium-al-20-x-125-cc-noble-apicultor",
+          "precio": "13.986,01",
+          "package_size": null,
+          "producto_buena_vida": "PROPOLEO PREMIUM AL 20% 125CC",
+          "codigo_buena_vida": "3223",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "42",
+        "sku_interno": "",
+        "producto_interno": "PROPOLEO PREMIUM AL 30% 30CC",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "609",
+          "product_id": "609",
+          "sku": "95",
+          "nombre": "propoleo atomizador al 20 % x 30 cc - noble apicultor",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/609/propoleo-atomizador-al-20-x-30-cc-noble-apicultor",
+          "precio": "12.586,20",
+          "package_size": null,
+          "producto_buena_vida": "PROPOLEO PREMIUM AL 30% 30CC",
+          "codigo_buena_vida": "3224",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "43",
+        "sku_interno": "",
+        "producto_interno": "SATYA INCIENSO CHAMPA 12U",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_alto",
+          "confianza": 1.314,
+          "requiere_revision": false,
+          "busqueda_usable": "SATYA - INCIENSO CHAMPA - 12U - PARISI",
+          "product_id": "1014",
+          "sku": "",
+          "nombre": "SATYA - INCIENSO CHAMPA - 12U - PARISI",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/1014/satya-incienso-champa-12u-parisi",
+          "precio": 1688.24,
+          "package_size": null,
+          "producto_buena_vida": "SATYA INCIENSO CHAMPA 12U",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "44",
+        "sku_interno": "",
+        "producto_interno": "SATYA INCIENSO DRAGONS BLOOD 12U",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_medio",
+          "confianza": 0.696,
+          "requiere_revision": true,
+          "busqueda_usable": "SATYA - INCIENSO DRAGON'S BLOOD - 12U - PARISI",
+          "product_id": "1011",
+          "sku": "",
+          "nombre": "SATYA - INCIENSO DRAGON'S BLOOD - 12U - PARISI",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/1011/satya-incienso-dragon-s-blood-12u-parisi",
+          "precio": 1688.24,
+          "package_size": null,
+          "producto_buena_vida": "SATYA INCIENSO DRAGONS BLOOD 12U",
+          "codigo_buena_vida": "",
+          "origen": "catalogo_cvnatural_aprendido"
+        }
+      },
+      {
+        "linea_id": "45",
+        "sku_interno": "",
+        "producto_interno": "SATYA INCIENSO MIRRA 12U",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_medio",
+          "confianza": 0.675,
+          "requiere_revision": true,
+          "busqueda_usable": "INCIENSO SATYA - LAVANDA - 12U",
+          "product_id": "413",
+          "sku": "",
+          "nombre": "INCIENSO SATYA - LAVANDA - 12U",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/413/incienso-satya-lavanda-12u",
+          "precio": 1688.24,
+          "package_size": null,
+          "producto_buena_vida": "SATYA INCIENSO MIRRA 12U",
+          "codigo_buena_vida": "",
+          "origen": "catalogo_cvnatural_aprendido",
+          "nota_pack_validation": "Top-2 candidato cercano (delta 0.00): \"INCIENSO SATYA - ROSA - 12U\"."
+        }
+      },
+      {
+        "linea_id": "46",
+        "sku_interno": "",
+        "producto_interno": "SATYA INCIENSO NAG CHAMPA 12U",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_alto",
+          "confianza": 1.32,
+          "requiere_revision": false,
+          "busqueda_usable": "SATYA - INCIENSO NAG CHAMPA - 12U - PARISI",
+          "product_id": "1009",
+          "sku": "",
+          "nombre": "SATYA - INCIENSO NAG CHAMPA - 12U - PARISI",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/1009/satya-incienso-nag-champa-12u-parisi",
+          "precio": 1688.24,
+          "package_size": null,
+          "producto_buena_vida": "SATYA INCIENSO NAG CHAMPA 12U",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "47",
+        "sku_interno": "",
+        "producto_interno": "SATYA INCIENSO SUPER HIT 12U",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_alto",
+          "confianza": 1.32,
+          "requiere_revision": false,
+          "busqueda_usable": "SATYA - INCIENSO SUPER HIT- 12U - PARISI",
+          "product_id": "1006",
+          "sku": "",
+          "nombre": "SATYA - INCIENSO SUPER HIT- 12U - PARISI",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/1006/satya-incienso-super-hit-12u-parisi",
+          "precio": 1688.24,
+          "package_size": null,
+          "producto_buena_vida": "SATYA INCIENSO SUPER HIT 12U",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "48",
+        "sku_interno": "",
+        "producto_interno": "SMOOKIES GALLETITAS BABY DE VAINILLA 150G",
+        "cantidad": {
+          "valor": 2,
+          "unidad": "",
+          "texto": "2"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "697",
+          "product_id": "697",
+          "sku": "1983",
+          "nombre": "smookies baby - galletitas x 150 grs - vainilla y trigo - smookies",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/697/smookies-baby-galletitas-x-150-grs-vainilla-y-trigo-smookies",
+          "precio": "4.152,72",
+          "package_size": null,
+          "producto_buena_vida": "SMOOKIES GALLETITAS BABY DE VAINILLA 150G",
+          "codigo_buena_vida": "40017",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "49",
+        "sku_interno": "",
+        "producto_interno": "TREVER STEVIA PREMIUM X 100 ML",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "2429",
+          "product_id": "2429",
+          "sku": "1640",
+          "nombre": "STEVIA PREMIUM – SIN SUCRALOSA – 100 ML – TREVER",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/product/stevia-premium-sin-sucralosa-100-ml-trever/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
+          "package_size": null,
+          "producto_buena_vida": "TREVER STEVIA PREMIUM X 100 ML",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "50",
+        "sku_interno": "",
+        "producto_interno": "WAKAS PASTA DE LEGUMBRES GARBANZO Y CHIA",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": ""
       },
       {
         "linea_id": "51",
         "sku_interno": "",
-        "producto_interno": "ENTRE NUTS BARRA PROTEICA LEMON PIE",
+        "producto_interno": "WAKAS PASTA DE LEGUMBRES POROTO Y CHIA X250G",
         "cantidad": {
-          "valor": 8,
+          "valor": 1,
           "unidad": "",
-          "texto": "8"
+          "texto": "1"
         },
-        "stock_real": "2",
-        "observaciones": "",
-        "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Barrita Proteica Entre Nuts Lemon Pie Blister x 10 unidades",
-          "product_id": "8929",
-          "sku": "×",
-          "nombre": "Barrita Proteica Entre Nuts Lemon Pie Blister x 10 unidades",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/barrita-proteica-entre-nuts-lemon-pie-blister-x-10-unidades/",
-          "precio": "$ 9.145,00",
-          "package_size": null,
-          "producto_buena_vida": "ENTRE NUTS BARRA PROTEICA LEMON PIE",
-          "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores",
-          "probable_fuera_de_catalogo": false,
-          "ultima_vez_visto": "",
-          "reaparecido_pendiente_revision": false
-        }
+        "stock_real": "0",
+        "observaciones": ""
       },
       {
         "linea_id": "52",
         "sku_interno": "",
-        "producto_interno": "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO",
+        "producto_interno": "WAKAS PASTAS FUSILLI CON KALE",
         "cantidad": {
-          "valor": 9,
+          "valor": 2,
           "unidad": "",
-          "texto": "9"
+          "texto": "2"
         },
-        "stock_real": "1",
+        "stock_real": "0",
         "observaciones": "",
         "match_proveedor": {
           "estado": "confirmado",
           "confianza": 1,
           "requiere_revision": false,
-          "busqueda_usable": "Barrita Proteica Entre Nuts Naran Choc Blister x 10 unidades",
-          "product_id": "8925",
-          "sku": "×",
-          "nombre": "Barrita Proteica Entre Nuts Naran Choc Blister x 10 unidades",
-          "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/barrita-proteica-entre-nuts-naran-choc-blister-x-10-unidades/",
-          "precio": "$ 1.741,00",
+          "busqueda_usable": "864",
+          "product_id": "864",
+          "sku": "1494",
+          "nombre": "pasta fusilli multicereal con kale x 250 grs - wakas gluten free",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/864/pasta-fusilli-multicereal-con-kale-x-250-grs-wakas-gluten-free",
+          "precio": "2.832,50",
           "package_size": null,
-          "producto_buena_vida": "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO",
-          "codigo_buena_vida": "",
+          "producto_buena_vida": "WAKAS PASTAS FUSILLI CON KALE",
+          "codigo_buena_vida": "1632",
           "origen": "equivalencias_proveedores",
           "probable_fuera_de_catalogo": false,
           "ultima_vez_visto": "",
@@ -2127,7 +2356,740 @@
       {
         "linea_id": "53",
         "sku_interno": "",
-        "producto_interno": "NUESTROS SABORES TOTILLA CHIPS",
+        "producto_interno": "WAKAS PASTAS FUSILLI CON QUINOA",
+        "cantidad": {
+          "valor": 6,
+          "unidad": "",
+          "texto": "6"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "866",
+          "product_id": "866",
+          "sku": "1269",
+          "nombre": "pasta multicereal quinoa fusilli - 300 grs - wakas",
+          "descripcion": "Descripción PASTA MULTICEREAL DE QUINOA ESTILO FUSILLI SIN TACC",
+          "url": "https://www.cvnatural.com/producto/866/pasta-multicereal-quinoa-fusilli-300-grs-wakas",
+          "precio": "2.832,50",
+          "package_size": null,
+          "producto_buena_vida": "WAKAS PASTAS FUSILLI CON QUINOA",
+          "codigo_buena_vida": "1633",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "54",
+        "sku_interno": "",
+        "producto_interno": "ZELFA PEPAS CON ARANDANOS",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "kg",
+          "texto": "1 kg"
+        },
+        "stock_real": "0.0 kg",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "2151",
+          "product_id": "2151",
+          "sku": "1469",
+          "nombre": "PEPAS DE ARÁNDANOS – 1 KG – ZELFA",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/product/pepas-de-arandanos-1-kg-zelfa/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
+          "package_size": null,
+          "producto_buena_vida": "ZELFA PEPAS CON ARANDANOS",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "55",
+        "sku_interno": "",
+        "producto_interno": "ZELFA PEPAS CON FRUTOS DEL BOSQUE",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "kg",
+          "texto": "1 kg"
+        },
+        "stock_real": "0.0 kg",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "980",
+          "product_id": "980",
+          "sku": "2138",
+          "nombre": "pepas de frutos del bosque x 1kg - zelfa",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/980/pepas-de-frutos-del-bosque-x-1kg-zelfa",
+          "precio": "9.506,68",
+          "package_size": null,
+          "producto_buena_vida": "ZELFA PEPAS CON FRUTOS DEL BOSQUE X100G",
+          "codigo_buena_vida": "3727",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "56",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA GALLETITAS CACAO Y CHOCOLATE 200G",
+        "cantidad": {
+          "valor": 15,
+          "unidad": "",
+          "texto": "15"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1846",
+          "product_id": "1846",
+          "sku": "3123",
+          "nombre": "GALLETITA 100% INTEGRAL DE CACAO Y CHOCOLATE – 200GR – INTEGRA",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/product/galletita-100-integral-de-cacao-y-chocolate-200gr-integra/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA GALLETITAS CACAO Y CHOCOLATE 200G",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "57",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA GALLETITAS MANI Y ALMENDRAS 200G",
+        "cantidad": {
+          "valor": 12,
+          "unidad": "",
+          "texto": "12"
+        },
+        "stock_real": "3",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1428",
+          "product_id": "1428",
+          "sku": "3101",
+          "nombre": "galletita 100% integral de mani y almendras x 200gr - integra",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/1428/galletita-100-integral-de-mani-y-almendras-x-200gr-integra",
+          "precio": "2.411,57",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA GALLETITAS MANI Y ALMENDRAS 200G",
+          "codigo_buena_vida": "84521",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "58",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA GALLETITAS CHIA Y ARANDANOS 200G",
+        "cantidad": {
+          "valor": 10,
+          "unidad": "",
+          "texto": "10"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1427",
+          "product_id": "1427",
+          "sku": "3100",
+          "nombre": "galletita 100% integrales de chia y arandanos x 200gr - integra",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/1427/galletita-100-integrales-de-chia-y-arandanos-x-200gr-integra",
+          "precio": "2.411,57",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA GALLETITAS CHIA Y ARANDANOS 200G",
+          "codigo_buena_vida": "321054",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "59",
+        "sku_interno": "",
+        "producto_interno": "PRAAT MARINERITAS CON SAL MARINA SABOR QUESO 125G",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_alto",
+          "confianza": 0.9,
+          "requiere_revision": false,
+          "busqueda_usable": "MARINERITAS CON SAL MARINA SABOR QUESO - 125G - PRAAT",
+          "product_id": "1440",
+          "sku": "",
+          "nombre": "MARINERITAS CON SAL MARINA SABOR QUESO - 125G - PRAAT",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/1440/marineritas-con-sal-marina-sabor-queso-125g-praat",
+          "precio": 1414.85,
+          "package_size": {
+            "value": 0.125,
+            "family": "peso",
+            "multiplier": 1,
+            "title": "MARINERITAS CON SAL MARINA SABOR QUESO - 125G - PRAAT"
+          },
+          "producto_buena_vida": "PRAAT MARINERITAS CON SAL MARINA SABOR QUESO 125G",
+          "codigo_buena_vida": "",
+          "origen": "catalogo_cvnatural_aprendido"
+        }
+      },
+      {
+        "linea_id": "60",
+        "sku_interno": "",
+        "producto_interno": "ZELFA BANDEJA PEPAS DE ARANDANOS CON INULINA 180G",
+        "cantidad": {
+          "valor": 3,
+          "unidad": "",
+          "texto": "3"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "277",
+          "product_id": "277",
+          "sku": "3052",
+          "nombre": "bandeja pepas de arandanos y chia - 180g - zelfa",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/277/bandeja-pepas-de-arandanos-y-chia-180g-zelfa",
+          "precio": "2.647,14",
+          "package_size": null,
+          "producto_buena_vida": "ZELFA BANDEJA PEPAS DE ARANDANOS CON INULINA 180G",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "61",
+        "sku_interno": "",
+        "producto_interno": "LEFIT HARINA DE MANI DESGRASADA PROTEICA 300G",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": ""
+      },
+      {
+        "linea_id": "62",
+        "sku_interno": "",
+        "producto_interno": "DOÑA MAGDALENA DULCE DE LECHE SABOR CACAO Y STEVIA X400GR",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_medio",
+          "confianza": 0.7714,
+          "requiere_revision": true,
+          "busqueda_usable": "DULCE DE LECHE CON CACAO Y STEVIA X 400 G - DOÑA MAGDALENA",
+          "product_id": "186",
+          "sku": "",
+          "nombre": "DULCE DE LECHE CON CACAO Y STEVIA X 400 G - DOÑA MAGDALENA",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/186/dulce-de-leche-con-cacao-y-stevia-x-400-g-dona-magdalena",
+          "precio": 5684.73,
+          "package_size": {
+            "value": 0.4,
+            "family": "peso",
+            "multiplier": 1,
+            "title": "DULCE DE LECHE CON CACAO Y STEVIA X 400 G - DOÑA MAGDALENA"
+          },
+          "producto_buena_vida": "DOÑA MAGDALENA DULCE DE LECHE SABOR CACAO Y STEVIA X400GR",
+          "codigo_buena_vida": "",
+          "origen": "catalogo_cvnatural_aprendido"
+        }
+      },
+      {
+        "linea_id": "63",
+        "sku_interno": "",
+        "producto_interno": "PRAAT GALLETITAS DULCES SABOR NAJANJA Y LIMA",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_medio",
+          "confianza": 0.696,
+          "requiere_revision": true,
+          "busqueda_usable": "GALLETITAS DULCES SABOR NARANJA Y LIMA - 125G - PRAAT",
+          "product_id": "1446",
+          "sku": "",
+          "nombre": "GALLETITAS DULCES SABOR NARANJA Y LIMA - 125G - PRAAT",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/1446/galletitas-dulces-sabor-naranja-y-lima-125g-praat",
+          "precio": 1289.77,
+          "package_size": {
+            "value": 0.125,
+            "family": "peso",
+            "multiplier": 1,
+            "title": "GALLETITAS DULCES SABOR NARANJA Y LIMA - 125G - PRAAT"
+          },
+          "producto_buena_vida": "PRAAT GALLETITAS DULCES SABOR NAJANJA Y LIMA",
+          "codigo_buena_vida": "",
+          "origen": "catalogo_cvnatural_aprendido"
+        }
+      },
+      {
+        "linea_id": "64",
+        "sku_interno": "",
+        "producto_interno": "PRAAT MARINERITAS CON SAL MARINA BAÑADAS 125G",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_alto",
+          "confianza": 0.9,
+          "requiere_revision": false,
+          "busqueda_usable": "MARINERITAS CON SAL MARINA BAÑADAS - 125G - PRAAT",
+          "product_id": "1442",
+          "sku": "",
+          "nombre": "MARINERITAS CON SAL MARINA BAÑADAS - 125G - PRAAT",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/1442/marineritas-con-sal-marina-banadas-125g-praat",
+          "precio": 2692.52,
+          "package_size": {
+            "value": 0.125,
+            "family": "peso",
+            "multiplier": 1,
+            "title": "MARINERITAS CON SAL MARINA BAÑADAS - 125G - PRAAT"
+          },
+          "producto_buena_vida": "PRAAT MARINERITAS CON SAL MARINA BAÑADAS 125G",
+          "codigo_buena_vida": "",
+          "origen": "catalogo_cvnatural_aprendido"
+        }
+      },
+      {
+        "linea_id": "65",
+        "sku_interno": "",
+        "producto_interno": "PRAAT GALL. AVENTURA CHOCOLATE RELLENA DE FRUTOS ROJOS X85G",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": ""
+      },
+      {
+        "linea_id": "66",
+        "sku_interno": "",
+        "producto_interno": "PRAAT GALLETITAS DULCES SABOR LECHE CONDENSADA 125G",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_alto",
+          "confianza": 0.9,
+          "requiere_revision": false,
+          "busqueda_usable": "GALLETITAS DULCES SABOR LECHE CONDENSADA - 125G - PRAAT",
+          "product_id": "1447",
+          "sku": "",
+          "nombre": "GALLETITAS DULCES SABOR LECHE CONDENSADA - 125G - PRAAT",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/1447/galletitas-dulces-sabor-leche-condensada-125g-praat",
+          "precio": 1183.53,
+          "package_size": {
+            "value": 0.125,
+            "family": "peso",
+            "multiplier": 1,
+            "title": "GALLETITAS DULCES SABOR LECHE CONDENSADA - 125G - PRAAT"
+          },
+          "producto_buena_vida": "PRAAT GALLETITAS DULCES SABOR LECHE CONDENSADA 125G",
+          "codigo_buena_vida": "",
+          "origen": "catalogo_cvnatural_aprendido"
+        }
+      },
+      {
+        "linea_id": "67",
+        "sku_interno": "",
+        "producto_interno": "PRAAT GALL. VAINILLA RELLENA SABOR FRUTOS ROJOS",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": ""
+      },
+      {
+        "linea_id": "68",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA BARRA CHOCOLATE COCO Y DDL",
+        "cantidad": {
+          "valor": 12,
+          "unidad": "",
+          "texto": "12"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "4004",
+          "product_id": "4004",
+          "sku": "3276",
+          "nombre": "BARRA CHOCOLATE, COCO Y DULCE DE LECHE – 12U – SOMOS INTEGRA",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/product/barra-chocolate-coco-y-dulce-de-leche-12u-somos-integra/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA BARRA CHOCOLATE COCO Y DDL",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "69",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA BARRA CHOCOLATE CON AVELLANAS",
+        "cantidad": {
+          "valor": 12,
+          "unidad": "",
+          "texto": "12"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "4018",
+          "product_id": "4018",
+          "sku": "3283",
+          "nombre": "BARRA CHOCOLATE Y AVELLANAS – 12U – SOMOS INTEGRA",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/product/barra-chocolate-pasta-de-mani-y-avellanas-12u-somos-integra/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA BARRA CHOCOLATE CON AVELLANAS",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "70",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA BARRA CHOCOLATE CON PASTA DE MANI",
+        "cantidad": {
+          "valor": 12,
+          "unidad": "",
+          "texto": "12"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "4524",
+          "product_id": "4524",
+          "sku": "3278",
+          "nombre": "BARRA CHOCOLATE Y PASTA DE MANI – 12U – SOMOS INTEGRA",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/product/barra-chocolate-y-pasta-de-mani-12u-somos-integra-2/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA BARRA CHOCOLATE CON PASTA DE MANI",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "71",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA BARRA DOBLE CHOCOLATE",
+        "cantidad": {
+          "valor": 12,
+          "unidad": "",
+          "texto": "12"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1614",
+          "product_id": "1614",
+          "sku": "3284",
+          "nombre": "barra chocolate y doble chocolate - 12u - somos integra",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/1614/barra-chocolate-y-doble-chocolate-12u-somos-integra",
+          "precio": "20.096,65",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA BARRA DOBLE CHOCOLATE",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "72",
+        "sku_interno": "",
+        "producto_interno": "PRAAT TAPITAS DE VAINILLA PARA ALFAJORES",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": ""
+      },
+      {
+        "linea_id": "73",
+        "sku_interno": "",
+        "producto_interno": "PRAAT MARINERITAS CON SEMILLAS X125G",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": ""
+      },
+      {
+        "linea_id": "74",
+        "sku_interno": "",
+        "producto_interno": "PRAAT GALL. VAINILLA RELLENA SABOR FRAMBUESA X85G",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": ""
+      },
+      {
+        "linea_id": "75",
+        "sku_interno": "",
+        "producto_interno": "GALL. AVENTURA CHOCO. RELLENA DE CHOCO X85G",
+        "cantidad": {
+          "valor": 1,
+          "unidad": "",
+          "texto": "1"
+        },
+        "stock_real": "0",
+        "observaciones": ""
+      },
+      {
+        "linea_id": "76",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA GRANOLA PROTEICA DE PASTA DE MANI X250G",
+        "cantidad": {
+          "valor": 4,
+          "unidad": "",
+          "texto": "4"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1491",
+          "product_id": "1491",
+          "sku": "3176",
+          "nombre": "granola proteica - pasta de mani - 250g - integra",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/1491/granola-proteica-pasta-de-mani-250g-integra",
+          "precio": "6.364,36",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA GRANOLA PROTEICA DE PASTA DE MANI X250G",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "77",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA GRANOLA PROTEICA DE BANANA Y CHOCOLATE X250G",
+        "cantidad": {
+          "valor": 4,
+          "unidad": "",
+          "texto": "4"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "4149",
+          "product_id": "4149",
+          "sku": "3175",
+          "nombre": "GRANOLA PROTEICA – BANANA Y CHOCOLATE – 250G – INTEGRA",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/product/granola-proteica-banana-y-chocolate-250g-integra/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA GRANOLA PROTEICA DE BANANA Y CHOCOLATE X250G",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "78",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA BARRA PROTEICA DE BANANA (AFA SELECCION)",
+        "cantidad": {
+          "valor": 10,
+          "unidad": "",
+          "texto": "10"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_medio",
+          "confianza": 0.7286,
+          "requiere_revision": true,
+          "busqueda_usable": "BARRA AFA PROTEICA BANANA - 10U - SOMOS INTEGRA",
+          "product_id": "1625",
+          "sku": "",
+          "nombre": "BARRA AFA PROTEICA BANANA - 10U - SOMOS INTEGRA",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/1625/barra-afa-proteica-banana-10u-somos-integra",
+          "precio": 15405.96,
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA BARRA PROTEICA DE BANANA (AFA SELECCION)",
+          "codigo_buena_vida": "",
+          "origen": "catalogo_cvnatural_aprendido"
+        }
+      },
+      {
+        "linea_id": "79",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA BARRA DOBLE CHOCOLATE (AFA SELECCION)",
+        "cantidad": {
+          "valor": 6,
+          "unidad": "",
+          "texto": "6"
+        },
+        "stock_real": "4",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "4020",
+          "product_id": "4020",
+          "sku": "3284",
+          "nombre": "BARRA CHOCOLATE Y DOBLE CHOCOLATE – 12U – SOMOS INTEGRA",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/product/barra-chocolate-pasta-de-mani-y-cacao-12u-somos-integra/",
+          "precio": "$ 43.947,79 El precio original era: $ 43.947,79.$ 20.354,01El precio actual es: $ 20.354,01.",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA BARRA DOBLE CHOCOLATE (AFA SELECCION)",
+          "codigo_buena_vida": "",
+          "origen": "equivalencias_proveedores"
+        }
+      },
+      {
+        "linea_id": "80",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA BARRA CHOCO BANANA Y DDL (AFA SELECCION)",
+        "cantidad": {
+          "valor": 10,
+          "unidad": "",
+          "texto": "10"
+        },
+        "stock_real": "0",
+        "observaciones": ""
+      },
+      {
+        "linea_id": "81",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA GALLETITAS MANI Y ALMENDRA 72G",
+        "cantidad": {
+          "valor": 10,
+          "unidad": "",
+          "texto": "10"
+        },
+        "stock_real": "0",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "confirmado",
+          "confianza": 1,
+          "requiere_revision": false,
+          "busqueda_usable": "1435",
+          "product_id": "1435",
+          "sku": "3108",
+          "nombre": "galletita 100% integral de mani & almendras - 72g - integra",
+          "descripcion": "Descripción",
+          "url": "https://www.cvnatural.com/producto/1435/galletita-100-integral-de-mani-almendras-72g-integra",
+          "precio": "1.205,78",
+          "package_size": null,
+          "producto_buena_vida": "INTEGRA GALLETITAS MANI Y ALMENDRA 72G",
+          "codigo_buena_vida": "85423150",
+          "origen": "equivalencias_proveedores",
+          "probable_fuera_de_catalogo": false,
+          "ultima_vez_visto": "",
+          "reaparecido_pendiente_revision": false
+        }
+      },
+      {
+        "linea_id": "82",
+        "sku_interno": "",
+        "producto_interno": "WAKAS PASTA MULTICEREAL PENNE RIGATE QUINOA X300GR",
         "cantidad": {
           "valor": 2,
           "unidad": "",
@@ -2137,59 +3099,102 @@
         "observaciones": "",
         "match_proveedor": {
           "estado": "sugerido_medio",
-          "confianza": 0.675,
+          "confianza": 0.6643,
           "requiere_revision": true,
-          "busqueda_usable": "ZANAHORA",
-          "product_id": "4709",
-          "sku": "ZANAHORA",
-          "nombre": "Nuestros Sabores chips Zanahoria",
+          "busqueda_usable": "PASTA PENNE MULTI CEREAL QUINOA - 300G - WAKAS",
+          "product_id": "1645",
+          "sku": "",
+          "nombre": "PASTA PENNE MULTI CEREAL QUINOA - 300G - WAKAS",
           "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/nuestros-sabores-chips-zanahoria/",
-          "precio": "1235",
-          "package_size": null,
-          "producto_buena_vida": "NUESTROS SABORES TOTILLA CHIPS",
+          "url": "https://www.cvnatural.com/producto/1645/pasta-penne-multi-cereal-quinoa-300g-wakas",
+          "precio": 2831.4,
+          "package_size": {
+            "value": 0.3,
+            "family": "peso",
+            "multiplier": 1,
+            "title": "PASTA PENNE MULTI CEREAL QUINOA - 300G - WAKAS"
+          },
+          "producto_buena_vida": "WAKAS PASTA MULTICEREAL PENNE RIGATE QUINOA X300GR",
           "codigo_buena_vida": "",
-          "origen": "catalogo_bensordistribuidora_aprendido",
-          "nota_pack_validation": "Top-2 candidato cercano (delta 0.00): \"Nuestros Sabores Tortilla Chips\"."
+          "origen": "catalogo_cvnatural_aprendido"
         }
       },
       {
-        "linea_id": "54",
+        "linea_id": "83",
         "sku_interno": "",
-        "producto_interno": "LA FRANCIA RUSTICO SELECCION BONIATO Y BECHAMEL",
+        "producto_interno": "INTEGRA GALLETITA DE CACAO Y CHOCOLATE X72G",
         "cantidad": {
-          "valor": 2,
+          "valor": 7,
           "unidad": "",
-          "texto": "2"
+          "texto": "7"
         },
-        "stock_real": "0",
+        "stock_real": "3",
         "observaciones": "",
         "match_proveedor": {
-          "estado": "confirmado",
-          "confianza": 1,
-          "requiere_revision": false,
-          "busqueda_usable": "Rustico Seleccion Boniato y Bechamel",
-          "product_id": "11292",
-          "sku": "×",
-          "nombre": "Rustico Seleccion Boniato y Bechamel",
+          "estado": "sugerido_medio",
+          "confianza": 0.6789,
+          "requiere_revision": true,
+          "busqueda_usable": "GALLETITA 100% INTEGRAL DE CACAO & CHOCOLATE - 72G - INTEGRA",
+          "product_id": "1433",
+          "sku": "",
+          "nombre": "GALLETITA 100% INTEGRAL DE CACAO & CHOCOLATE - 72G - INTEGRA",
           "descripcion": "",
-          "url": "https://bensordistribuidora.com.ar/producto/rustico-seleccion-boniato-y-bechamel/",
-          "precio": "$ 9.145,00",
-          "package_size": null,
-          "producto_buena_vida": "LA FRANCIA RUSTICO SELECCION BONIATO Y BECHAMEL",
+          "url": "https://www.cvnatural.com/producto/1433/galletita-100-integral-de-cacao-chocolate-72g-integra",
+          "precio": 1205.78,
+          "package_size": {
+            "value": 0.072,
+            "family": "peso",
+            "multiplier": 1,
+            "title": "GALLETITA 100% INTEGRAL DE CACAO & CHOCOLATE - 72G - INTEGRA"
+          },
+          "producto_buena_vida": "INTEGRA GALLETITA DE CACAO Y CHOCOLATE X72G",
           "codigo_buena_vida": "",
-          "origen": "equivalencias_proveedores"
+          "origen": "catalogo_cvnatural_aprendido",
+          "nota_pack_validation": "Top-2 candidato cercano (delta 0.00): \"GALLETITA 100% INTEGRAL DE CACAO Y CHOCOLATE - 200\"."
+        }
+      },
+      {
+        "linea_id": "84",
+        "sku_interno": "",
+        "producto_interno": "INTEGRA GRANOLA PROTEICA PASTA DE MANI",
+        "cantidad": {
+          "valor": 2,
+          "unidad": "kg",
+          "texto": "2 kg"
+        },
+        "stock_real": "0.0 kg",
+        "observaciones": "",
+        "match_proveedor": {
+          "estado": "sugerido_alto",
+          "confianza": 0.87,
+          "requiere_revision": false,
+          "busqueda_usable": "GRANOLA PROTEICA - PASTA DE MANI - 250G - INTEGRA",
+          "product_id": "1491",
+          "sku": "",
+          "nombre": "GRANOLA PROTEICA - PASTA DE MANI - 250G - INTEGRA",
+          "descripcion": "",
+          "url": "https://www.cvnatural.com/producto/1491/granola-proteica-pasta-de-mani-250g-integra",
+          "precio": 5693.99,
+          "package_size": {
+            "value": 0.25,
+            "family": "peso",
+            "multiplier": 1,
+            "title": "GRANOLA PROTEICA - PASTA DE MANI - 250G - INTEGRA"
+          },
+          "producto_buena_vida": "INTEGRA GRANOLA PROTEICA PASTA DE MANI",
+          "codigo_buena_vida": "",
+          "origen": "catalogo_cvnatural_aprendido"
         }
       }
     ]
   },
-  "panel_text": "ARBANIT CUBANITO RELLENO CACAO | 1\nBOCCONE GALLETITAS INTEGRALES AVENA CHOCOLATE Y COCO | 4\nBOCCONE GALLETITAS INTEGRALES AVENA GIRASOL Y NARANJA | 5\nBOCCONE GALLETITAS INTEGRALES AVENA LIMON Y CHIA | 4\nBOCCONE GALLETITAS INTEGRALES AVENA Y NUEZ | 5\nBOCCONE GALLETITAS INTEGRALES CACAO MANI Y AVENA | 4\nCOCOON BEBIDA DE COCO LECHE DE COCO | 2\nCOCOON LECHE DE ALMENDRAS SIN AZUCAR X1LT | 3\nDONINAS GALLETAS CHIPS DE CHOCO 200G | 2\nDONINAS GALLETAS DE CHOCO Y MANI 200G SIN TACC | 2\nDONINAS GALLETAS FRUTOS SECOS 200G | 2\nDONINAS GALLETAS LIMON SIN AZUCAR 150G | 2\nDONINAS GALLETAS NARANJA SIN AZUCAR 150G | 2\nENTRE NUTS PASTA DE MANI CROCANTE | 3\nENTRE NUTS PASTA DE MANI NATURAL 400G | 12\nENTRE NUTS PASTA DE MANI NATURAL A GRANEL | 10 kg\nLA FRANCIA PAN RUSTICO 3 HARINAS | 4\nLA FRANCIA PAN RUSTICO INTEGRAL CALABAZA | 2\nLA FRANCIA PAN RUSTICO INTEGRAL DOBLE INTEGRAL | 1\nLA FRANCIA PAN RUSTICO INTEGRAL MULTICEREAL | 8\nLA FRANCIA PEPAS RUSTICAS ALGARROBA CON MEMBRILLO | 8 kg\nLA FRANCIA PEPAS RUSTICAS INTEGRALES BATATA | 4 kg\nLA FRANCIA PEPAS RUSTICAS INTEGRALES MEMBRILLO | 12 kg\nNAQUET GRISINES CLASICOS 140G | 2\nNAQUET GRISINES CON QUESO 140G | 2\nNAQUET GRISINES CON SEMILLA 140G | 1\nNAQUET HOJALDRITAS 140G | 1\nNAQUET PALMERITAS SIN TACC | 2\nPAMPA VIDA LECHE DE ALMENDRAS PROTEICA | 1\nPAMPA VIDA LECHE DE ALMENDRAS SIN AZUCAR 1LT | 3\nPAMPA VIDA LECHE DE ALMENDRAS VAINILLA 1 LITRO | 2\nPAMPA VIDA LECHE DE NUEZ PECAN SIN AZUCAR 1LT | 1\nPAMPA VIDA YOGURCREAM | 1\nALMADRE PITA CHIPS CURCUMA 115G | 1\nALMADRE PITA CHIPS TOMATE Y ROMERO | 2\nENTRE NUTS ACEITE DE COCO NEUTRO 500CC | 6\nALMADRE PITA CHIPS ORIGINAL 115G | 2\nLA FRANCIA PAN RUSTICO DOBLE SALVADO | 1\nALMADRE SNACK SESAMO Y SAL MARINA 130 | 1\nALMADRE PITA CHIPS CEBOLLA 115G | 1\nENTRE NUTS NATURAL PASTA DE MANI 1 KG. | 4\nKYROS HUMMUS CON PIMENTON | 2\nENTRE NUTS ACEITE DE COCO NEUTRO 1000CC | 3\nALMADRE SNACK RAWMESAN Y REMOLACHA 130G | 1\nDONINAS TAPITA ALFAJOR VAINILLA 200G | 2\nENTRE NUTS PASTA DE MANI PROTEICA SALTED CARAMEL X370 | 2\nALMADRE SNACKS TOMATE Y ROMERO 130G | 2\nARBANI ALFAJOR BAÑADO CHOCOLATE DE PISTACHO | 6\nENTRE NUTS BARRA PROTEICA CHOCO MANI | 8\nENTRE NUTS BARRA PROTEICA FRUTILLA DELI | 7\nENTRE NUTS BARRA PROTEICA LEMON PIE | 8\nENTRE NUTS BARRA PROTEICA NARANJA CHOCO | 9\nNUESTROS SABORES TOTILLA CHIPS | 2\nLA FRANCIA RUSTICO SELECCION BONIATO Y BECHAMEL | 2",
+  "panel_text": "BLUE PATNA FIDEOS DEDALITOS 500G SIN TACC | 1\nBLUE PATNA FIDEOS FETTUCCINI 500G SIN TACC | 1\nBLUE PATNA FIDEOS SPAGHETTI 500G SIN TACC | 1\nBLUE PATNA FIDEOS TIRABUZON 500G SIN TACC | 1\nCOSMICO YERBA MATE 500G | 4\nDOÑA MAGDALENA DULCE DE COCO SIN AZUCAR SIN PROTEINA LACTEA | 1\nDOÑA MAGDALENA DULCE DE LECHE 0% LACTOSAX 450GR | 2\nDOÑA MAGDALENA DULCE DE LECHE REPOSTERO CON STEVIA 400G | 1\nDOÑA MAGDALENA DULCE DE LECHE SIN AZUCAR CON STEVIA ETIQUETA AZUL | 5\nDOÑA MAGDALENA DULCE DE LECHE SIN AZUCAR CON STEVIA SIN FRUCTOSA ETIQUETA VERDE | 4\nDOÑA MAGDALENA FIT DULCE DE LECHE CON PROTEINA Y STEVIA | 1\nHEREDIA TE HARMONY X25 SAQ | 1\nHEREDIA TE SURTIDO CLASICO X25 SAQ | 1\nHEREDIA TE SURTIDO MAGICO | 1\nHEREDIA TE SURTIDO MONOHIERBAS X25 SAQ | 1\nHEREDIA TE X 20 MEZCLA DE HIERBAS BIENESTAR | 1\nHEREDIA WANG LEE EN SAQUITOS | 1\nINTEGRA BARRA ALMENDRA Y NUEZ | 10\nINTEGRA BARRA CACAO | 20\nINTEGRA BARRA CHOCOLATE Y ARANDANOS | 18\nINTEGRA BARRA CHOCOLATE Y MANI | 20\nINTEGRA BARRA PROTEICA ARANDANOS Y PASTA DE MANI | 27\nINTEGRA BARRA PROTEICA MANI CON CHOCOLATE | 20\nINTEGRA BARRA SIN TACC CHOCOLATE Y SEMILLAS | 7\nINTEGRA GRANOLA CHOCOLATE 350G | 2\nINTEGRA GRANOLA CLASICA CON ARANDANOS 350G | 2\nINTEGRA GRANOLA SIN TACC ALMENDRAS SEMILLAS Y ARANDANOS 250G | 1\nKING PASTA DE MANI 485G | 3\nLEFIT MANTEQUILLA DE MANI CON STEVIA 380G | 2\nLEFIT MANTEQUILLA DE MANI NATURAL 380G | 3\nLEFIT MANTEQUILLA DE MANI TEMPTATION CON DULCE DE LECHE 380G | 1\nLEGUME PASTA LENTEJAS | 1\nLEGUME PASTA QUINOA Y CHIA | 2\nNATIER ACEITE DE OREGANO 30CC | 1\nNATIER ADELPLUS 50 CAPS ADELGAZANTE INTENSIVO | 1\nNATIER CAPSULAS DE K2 + D3 | 1\nNATIER CENTELLA ASIATICA 50 CAPS | 1\nNATIER COLAGENO BEAUTY PLUS 250G CON LICOPENO BETACAROT Y CALENDULA | 1\nNATIER CURCUMA + PIMIENTA NEGRA 50CAP | 1\nNATIER RELAX BLEND CAPSULAS | 1\nPROPOLEO PREMIUM AL 20% 125CC | 1\nPROPOLEO PREMIUM AL 30% 30CC | 1\nSATYA INCIENSO CHAMPA 12U | 1\nSATYA INCIENSO DRAGONS BLOOD 12U | 1\nSATYA INCIENSO MIRRA 12U | 1\nSATYA INCIENSO NAG CHAMPA 12U | 1\nSATYA INCIENSO SUPER HIT 12U | 1\nSMOOKIES GALLETITAS BABY DE VAINILLA 150G | 2\nTREVER STEVIA PREMIUM X 100 ML | 1\nWAKAS PASTA DE LEGUMBRES GARBANZO Y CHIA | 1\nWAKAS PASTA DE LEGUMBRES POROTO Y CHIA X250G | 1\nWAKAS PASTAS FUSILLI CON KALE | 2\nWAKAS PASTAS FUSILLI CON QUINOA | 6\nZELFA PEPAS CON ARANDANOS | 1 kg\nZELFA PEPAS CON FRUTOS DEL BOSQUE | 1 kg\nINTEGRA GALLETITAS CACAO Y CHOCOLATE 200G | 15\nINTEGRA GALLETITAS MANI Y ALMENDRAS 200G | 12\nINTEGRA GALLETITAS CHIA Y ARANDANOS 200G | 10\nPRAAT MARINERITAS CON SAL MARINA SABOR QUESO 125G | 1\nZELFA BANDEJA PEPAS DE ARANDANOS CON INULINA 180G | 3\nLEFIT HARINA DE MANI DESGRASADA PROTEICA 300G | 1\nDOÑA MAGDALENA DULCE DE LECHE SABOR CACAO Y STEVIA X400GR | 1\nPRAAT GALLETITAS DULCES SABOR NAJANJA Y LIMA | 1\nPRAAT MARINERITAS CON SAL MARINA BAÑADAS 125G | 1\nPRAAT GALL. AVENTURA CHOCOLATE RELLENA DE FRUTOS ROJOS X85G | 1\nPRAAT GALLETITAS DULCES SABOR LECHE CONDENSADA 125G | 1\nPRAAT GALL. VAINILLA RELLENA SABOR FRUTOS ROJOS | 1\nINTEGRA BARRA CHOCOLATE COCO Y DDL | 12\nINTEGRA BARRA CHOCOLATE CON AVELLANAS | 12\nINTEGRA BARRA CHOCOLATE CON PASTA DE MANI | 12\nINTEGRA BARRA DOBLE CHOCOLATE | 12\nPRAAT TAPITAS DE VAINILLA PARA ALFAJORES | 1\nPRAAT MARINERITAS CON SEMILLAS X125G | 1\nPRAAT GALL. VAINILLA RELLENA SABOR FRAMBUESA X85G | 1\nGALL. AVENTURA CHOCO. RELLENA DE CHOCO X85G | 1\nINTEGRA GRANOLA PROTEICA DE PASTA DE MANI X250G | 4\nINTEGRA GRANOLA PROTEICA DE BANANA Y CHOCOLATE X250G | 4\nINTEGRA BARRA PROTEICA DE BANANA (AFA SELECCION) | 10\nINTEGRA BARRA DOBLE CHOCOLATE (AFA SELECCION) | 6\nINTEGRA BARRA CHOCO BANANA Y DDL (AFA SELECCION) | 10\nINTEGRA GALLETITAS MANI Y ALMENDRA 72G | 10\nWAKAS PASTA MULTICEREAL PENNE RIGATE QUINOA X300GR | 2\nINTEGRA GALLETITA DE CACAO Y CHOCOLATE X72G | 7\nINTEGRA GRANOLA PROTEICA PASTA DE MANI | 2 kg",
   "summary": {
-    "proveedor": "BENSOR",
-    "fecha": "09/09/2026",
+    "proveedor": "CV NATURAL",
+    "fecha": "08/10/2026",
     "contacto": "Tati: 3406457748",
-    "productos": 54,
-    "adaptador": "woocommerce_bensor",
+    "productos": 84,
+    "adaptador": "php_api_custom_cv_natural",
     "modalidad": "web"
   }
 }

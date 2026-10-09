@@ -27,3 +27,34 @@ def build_order_export(mode: str, location: str, week: int, threshold: float) ->
         f"{datetime.now().strftime('%Y-%m-%d')}.zip"
     )
     return zip_bytes, filename
+
+
+_LOCATION_LABELS = {"san-jorge": "San Jorge", "el-trebol": "El Trebol"}
+
+
+def build_orders_zip_from_selection(payload: dict) -> tuple[bytes, str]:
+    """Arma el zip desde la seleccion editada en la UI (tildes, cantidades,
+    proveedor por producto). El Excel usa item['diferencia'] como cantidad, asi
+    que la cantidad final va ahi. Mismo formato que el export por defecto."""
+    location = str(payload.get("location", "san-jorge"))
+    localidad = _LOCATION_LABELS.get(location, "San Jorge")
+
+    items = []
+    for it in payload.get("items", []):
+        qty = float(it.get("qty", 0) or 0)
+        if qty <= 0:
+            continue
+        items.append({
+            "supplier": str(it.get("supplier", "")).strip(),
+            "product": str(it.get("product", "")),
+            "stock_real": float(it.get("stock_real", 0) or 0),
+            "es_frac": bool(it.get("es_frac", False)),
+            "diferencia": qty,
+        })
+
+    review = {"items": items, "location_label": localidad}
+    zip_bytes = build_orders_zip(review, datetime.now().strftime("%d/%m/%Y"))
+    mode = str(payload.get("mode", "weekly"))
+    week = payload.get("week", "")
+    filename = f"pedidos_{location}_sem{week}_{mode}_{datetime.now().strftime('%Y-%m-%d')}.zip"
+    return zip_bytes, filename

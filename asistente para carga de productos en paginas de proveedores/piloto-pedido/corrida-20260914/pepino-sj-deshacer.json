@@ -1,0 +1,26 @@
+[
+ {
+  "product_id": "2620",
+  "nombre": "Tutucas x 200grs",
+  "cargado": 30,
+  "correcto": 15
+ },
+ {
+  "product_id": "2251",
+  "nombre": "Arroz koshihikari (Sushi) x 1kg - Cundis",
+  "cargado": 2,
+  "correcto": 1
+ },
+ {
+  "product_id": "2229",
+  "nombre": "Maiz frito tradicional español x 1kg - Cundis",
+  "cargado": 2,
+  "correcto": 1
+ },
+ {
+  "product_id": "4470",
+  "nombre": "Semillas de Chia x 1kg - Cundis",
+  "cargado": 14,
+  "correcto": 7
+ }
+]

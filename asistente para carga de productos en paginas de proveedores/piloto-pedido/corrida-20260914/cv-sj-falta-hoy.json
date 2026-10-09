@@ -1,0 +1,482 @@
+[
+ {
+  "bv": "COCOON BEBIDA DE COCO LECHE DE COCO",
+  "pidio": "2",
+  "prov": "BEBIDA de COCO x1l - Cocoon",
+  "product_id": "3800"
+ },
+ {
+  "bv": "COCOON LECHE DE ALMENDRAS SIN AZUCAR X1LT",
+  "pidio": "3",
+  "prov": "BEBIDAS de ALMENDRAS s/AZUCAR x1l - Cocoon",
+  "product_id": "5012"
+ },
+ {
+  "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO FRUTILLA SIN AZUCAR",
+  "pidio": "1",
+  "prov": "Yogur s/azucar sabor FRUTILLA - QU S.A.",
+  "product_id": "3751"
+ },
+ {
+  "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO FRUTOS DEL BOSQUE SIN AZUCAR",
+  "pidio": "1",
+  "prov": "Yogur s/azucar sabor FRUTOS DEL BOSQUE - QU S.A.",
+  "product_id": "3752"
+ },
+ {
+  "bv": "CRUDDA YOGURT DE COCO NEUTRO GRANDE 320G COCO IOGO",
+  "pidio": "1",
+  "prov": "Yogur de coco NEUTRO x320g - QU S.A.",
+  "product_id": "3745"
+ },
+ {
+  "bv": "FELICES LAS VACAS KARNEVIL PARTY X4U",
+  "pidio": "1",
+  "prov": "Hamburguesas KARNEVIL PARTY x4u - Felices",
+  "product_id": "4018"
+ },
+ {
+  "bv": "FELICES LAS VACAS MEDALLONES DE ESPINACA X2",
+  "pidio": "2",
+  "prov": "Medallon de ESPINACA x2u - Felices",
+  "product_id": "4077"
+ },
+ {
+  "bv": "FRANKS PAN DE TRIGO SARRACENO",
+  "pidio": "2",
+  "prov": "Pan con SARRACENO y LINO x300g - Frank's",
+  "product_id": "4170"
+ },
+ {
+  "bv": "NUTRIRAW ALFAJOR CHOCO CON MANTEQUILLA DE MANI",
+  "pidio": "2",
+  "prov": "Caja x8u - Alfajor de CACAO y DATILES s/AZUCAR - Nutriraw",
+  "product_id": "9272"
+ },
+ {
+  "bv": "NUTRIRAW ALFAJOR COCO Y MANI RELLENO DE CHOCO",
+  "pidio": "2",
+  "prov": "Pack x8 alfajores MARRAWCO (mani, chocolate y coco) - Nutriraw",
+  "product_id": "3596"
+ },
+ {
+  "bv": "NUTRIRAW ALFAJOR MANI Y PASAS SIN AZUCAR",
+  "pidio": "2",
+  "prov": "Pack x8 alfajores SIN AZUCAR (mani y pasas de uva) - Nutriraw",
+  "product_id": "3598"
+ },
+ {
+  "bv": "ORALI SOJA TEXTURIZADA SABOR CARNE 250G",
+  "pidio": "1",
+  "prov": "SOJA TEXTURIZADA sabor CARNE x250g - Orali",
+  "product_id": "3707"
+ },
+ {
+  "bv": "SMOOKIES GALLETITAS BABY DE VAINILLA 150G",
+  "pidio": "2",
+  "prov": "Galletitas Baby de VAINILLA x150g - Smookies",
+  "product_id": "3424"
+ },
+ {
+  "bv": "SOYANA TOFU ORGANICO",
+  "pidio": "3",
+  "prov": "Tofu organico x350g - Soyana",
+  "product_id": "3718"
+ },
+ {
+  "bv": "VENTO ALFAJOR DULCE DE LECHE X1",
+  "pidio": "45",
+  "prov": "Caja x6u - Alfajor KETO DDL s/azucar - Vento",
+  "product_id": "8859"
+ },
+ {
+  "bv": "VENTO BUDIN KETO PISTACHO",
+  "pidio": "1",
+  "prov": "Postre KETO de PISTACHO - Vento",
+  "product_id": "4221"
+ },
+ {
+  "bv": "VENTO CHEESCAKE FRUTOS ROJOS X 300 CON ALMENDRAS",
+  "pidio": "1",
+  "prov": "CHEESECAKE KETO x200g - Vento",
+  "product_id": "8864"
+ },
+ {
+  "bv": "VENTO DISCO PARA TARTA",
+  "pidio": "1",
+  "prov": "Pascualina KETO - Vento",
+  "product_id": "5393"
+ },
+ {
+  "bv": "VENTO DONAS DE ALMENDRA CON RELLENO DE DULCE DE LECHE SIN AZUCAR X2",
+  "pidio": "1",
+  "prov": "Caja x2u - Dona KETO c/DDL s/azucar - Vento",
+  "product_id": "3875"
+ },
+ {
+  "bv": "VENTO MUFFINS KETO MARMOLADO COCO Y DDL X1",
+  "pidio": "10",
+  "prov": "Caja x3u - Muffin KETO MARMOLADO y DDL - Vento",
+  "product_id": "3879"
+ },
+ {
+  "bv": "VENTO PAN DE ALMENDRAS CON SEMILLAS TIPO MOLDE KETO 700G",
+  "pidio": "11",
+  "prov": "Pan de ALMENDRAS x600g - Vento",
+  "product_id": "4172"
+ },
+ {
+  "bv": "VENTO POSTRE DE LIMON KETO",
+  "pidio": "1",
+  "prov": "Postre KETO de LIMON - Vento",
+  "product_id": "4220"
+ },
+ {
+  "bv": "YIN YANG TOSTADAS DE CHIA Y ARROZ INTEGRAL",
+  "pidio": "2",
+  "prov": "Tostadas de CHIA y arroz integral - Yin Yang",
+  "product_id": "3723"
+ },
+ {
+  "bv": "YIN YANG TOSTADAS DE QUINOA Y ARROZ INTEGRAL",
+  "pidio": "2",
+  "prov": "Tostadas de QUINOA y arroz integral - Yin Yang",
+  "product_id": "3724"
+ },
+ {
+  "bv": "KAY YOGUR GRIEGO",
+  "pidio": "2",
+  "prov": "POR ENCARGUE - Yogur griego x170g - Kay",
+  "product_id": "4210"
+ },
+ {
+  "bv": "VENTO POSTRE DE PISTACHO KETO",
+  "pidio": "1",
+  "prov": "Postre KETO de PISTACHO - Vento",
+  "product_id": "4221"
+ },
+ {
+  "bv": "GRANGER PREMEZCLA KETO PANCAKES X200G",
+  "pidio": "2",
+  "prov": "Premezcla PANCAKE KETO sabor VAINILLA x200g - Granger",
+  "product_id": ""
+ },
+ {
+  "bv": "MUNDO VEGETAL MILANESAS DE GARBANZOS Y BONIATO X4U",
+  "pidio": "1",
+  "prov": "Milanesas de garbanzos y boniato x4u - Mundo Vegetal",
+  "product_id": "3544"
+ },
+ {
+  "bv": "ETOSHA MEDALLON VEGANO SABOR CARNE X2U",
+  "pidio": "1",
+  "prov": "Medallon Next Too x2u - Etosha",
+  "product_id": "7721"
+ },
+ {
+  "bv": "ETOSHA CHORIZO PARRILLERO VEGANO X2U",
+  "pidio": "1",
+  "prov": "Chori Next Too x3u - Etosha",
+  "product_id": "7658"
+ },
+ {
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS",
+  "pidio": "4",
+  "prov": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar",
+  "product_id": "4535"
+ },
+ {
+  "bv": "GRANGER PREMEZCLA KETO PANCAKES CHOCOLATE X200G",
+  "pidio": "2",
+  "prov": "Premezcla PANCAKE KETO sabor CHOCOLATE x200g - Granger",
+  "product_id": ""
+ },
+ {
+  "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICO COCO",
+  "pidio": "4",
+  "prov": "Caja x10 barritas - proteicas COCO - LadduBar",
+  "product_id": "4534"
+ },
+ {
+  "bv": "BYGIRO PANCAKE BABY",
+  "pidio": "1",
+  "prov": "Pancakes BABY x16u - Bygiro",
+  "product_id": "5371"
+ },
+ {
+  "bv": "QUIMYA YOGUR POWER PRO CHOCOLATE",
+  "pidio": "2",
+  "prov": "Yog POWER PRO - CHOCOLATE - Quimya",
+  "product_id": "3742"
+ },
+ {
+  "bv": "INTEGRA BARRA DOBLE CHOCOLATE",
+  "pidio": "12",
+  "prov": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
+  "product_id": "8848"
+ },
+ {
+  "bv": "HOLSOM BARRA PROTEICA CHOCO NARANJA",
+  "pidio": "12",
+  "prov": "Caja x12 barritas proteicas - CHOCOLATE AMARGO c/NARANJA - Holsom",
+  "product_id": "3858"
+ },
+ {
+  "bv": "SNACK CROWIE GREEN CROPS ZANAHORIA",
+  "pidio": "1",
+  "prov": "Snack GREENCROPS sabor ZANAHORIA TERIYAKI x45g - Crowie",
+  "product_id": "4283"
+ },
+ {
+  "bv": "SNACKS CROWIE GREEN CROPS PALTA",
+  "pidio": "1",
+  "prov": "Snack GREENCROPS sabor PALTA y LIMON x45g - Crowie",
+  "product_id": "4277"
+ },
+ {
+  "bv": "VENTO ALFAJOR CHOCOLATE BLANCO CON DULCE DE LECHE X1",
+  "pidio": "6",
+  "prov": "Caja x6u - Alfajor KETO DDL y CHOCOLATE BLANCO - Vento",
+  "product_id": "5100"
+ },
+ {
+  "bv": "VENTO ALFAJOR PISTACHO Y CHOCOLATE BLANCO X1",
+  "pidio": "6",
+  "prov": "Caja x6u - Alfajor KETO PISTACHO y CHOCOLATE BLANCO - Vento",
+  "product_id": "5102"
+ },
+ {
+  "bv": "FELICES LAS VACAS GRANOLA CON CACAO X300GR",
+  "pidio": "3",
+  "prov": "Granola c/CACAO x300g - Felices",
+  "product_id": "3988"
+ },
+ {
+  "bv": "MEDALLONES MUNDO VEGETAL GARBANZOS HONGOS CALABAZA",
+  "pidio": "1",
+  "prov": "Medallones de GARBANZOS, champiñones, calabaza y zanahoria x4u - Mundo Vegetal",
+  "product_id": "4726"
+ },
+ {
+  "bv": "MEDALLONES MUNDO VEGETAL QUINOA ESPINACA Y ZUCHINNI",
+  "pidio": "1",
+  "prov": "Medallones de QUINOA, espinaca y zucchini x4u - Mundo Vegetal",
+  "product_id": "4733"
+ },
+ {
+  "bv": "INTEGRA BARRA PROTEICA DE BANANA (AFA SELECCION)",
+  "pidio": "10",
+  "prov": "Caja x10 barritas - PROTEICA BANANA - AFA - Integra",
+  "product_id": "7630"
+ },
+ {
+  "bv": "INTEGRA BARRA DOBLE CHOCOLATE (AFA SELECCION)",
+  "pidio": "10",
+  "prov": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
+  "product_id": "8848"
+ },
+ {
+  "bv": "INTEGRA BARRA CHOCO BANANA Y DDL (AFA SELECCION)",
+  "pidio": "10",
+  "prov": "Caja x12 barritas - BANANA y DDL - AFA - Integra",
+  "product_id": "7631"
+ },
+ {
+  "bv": "PORONGO YERBERO X250GR",
+  "pidio": "1",
+  "prov": "Yerbero x250g - Porongo",
+  "product_id": "7789"
+ },
+ {
+  "bv": "SR. KEFIR LIMA Y JENGIBRE X1LT",
+  "pidio": "1",
+  "prov": "Kefir de LIMA y JENGIBRE x934ml - Sr Kefir",
+  "product_id": "3487"
+ },
+ {
+  "bv": "SR. KEFIR MANZANA X1LT",
+  "pidio": "1",
+  "prov": "Kefir de MANZANA x934ml - Sr Kefir",
+  "product_id": "4698"
+ },
+ {
+  "bv": "SR. KEFIR ARANDANOS X1LT",
+  "pidio": "1",
+  "prov": "Kefir de ARANDANOS x934ml - Sr Kefir",
+  "product_id": "4696"
+ },
+ {
+  "bv": "SRA KOMBUCHA DE HIBISCUS",
+  "pidio": "1",
+  "prov": "Kombucha de HIBISCUS x934ml - Sr Kefir",
+  "product_id": "4712"
+ },
+ {
+  "bv": "GRANGER PREMEZCLA PANCAKES PROTEICOS CHOCOLATE X400G",
+  "pidio": "3",
+  "prov": "Premezcla PANCAKE PROTEICO sabor CHOCOLATE x400g - Granger",
+  "product_id": ""
+ },
+ {
+  "bv": "GRANGER PREMEZCLA PANCAKES PROTEICOS VAINILLA X400G",
+  "pidio": "3",
+  "prov": "Premezcla PANCAKE PROTEICO sabor VAINILLA x400g - Granger",
+  "product_id": ""
+ },
+ {
+  "bv": "CONOSUD ESPINACA CONGELADA X1KG",
+  "pidio": "2",
+  "prov": "Espinaca CONGELADA x1kg - Conosud",
+  "product_id": "8876"
+ },
+ {
+  "bv": "CONOSUD MIX CHOP SUEY CONGELADO X1KG",
+  "pidio": "1",
+  "prov": "Products | ConscienciaV",
+  "product_id": "7729"
+ },
+ {
+  "bv": "CONOSUD WOK DE VEGETALES 1KG",
+  "pidio": "1",
+  "prov": "Mix WOK de VEGETALES CONGELADO x1kg - Conosud",
+  "product_id": "8988"
+ },
+ {
+  "bv": "NUTRIRAW ALFAJOR BLACK CACA Y DATILES SIN AZUCAR",
+  "pidio": "6",
+  "prov": "Caja x8u - Alfajor BLACK- CACAO y DATILES s/AZUCAR - Nutriraw",
+  "product_id": ""
+ },
+ {
+  "bv": "CONOSUD MIX PARA TACOS",
+  "pidio": "1 kg",
+  "prov": "Mix p/TACOS CONGELADO x1kg - Conosud",
+  "product_id": "8943"
+ },
+ {
+  "bv": "MUNDO VEGETAL PREMEZCLA PARA PIZZA PROTEICA X450G",
+  "pidio": "1",
+  "prov": "Premezcla para PIZZA PROTEICA de QUINOA, ALMENDRA y SEMILLAS de ZAPALLO x450g - Mundo Vegetal",
+  "product_id": "10621"
+ },
+ {
+  "bv": "FELICES LAS VACAS BARRAS PROTEICAS CAJU Y DATILES",
+  "pidio": "10",
+  "prov": "Caja x12 barritas PROTEICAS - CAJU y DATILES - Felices",
+  "product_id": "10530"
+ },
+ {
+  "bv": "NUTRIRAW BARRA PROTEICA DE MANI S/AZUCAR X1",
+  "pidio": "10",
+  "prov": "Caja x12u - Barrita PROTEICA de MANI s/AZUCAR - Nutriraw",
+  "product_id": "10480"
+ },
+ {
+  "bv": "RUFFO CAFE BRASIL MOLIDO 250G",
+  "pidio": "1",
+  "prov": "Cafe BRASIL MOLIDO x250g - Ruffo",
+  "product_id": ""
+ },
+ {
+  "bv": "RUFFO CAFE COLOMBIA MOLIDO 250G",
+  "pidio": "1",
+  "prov": "Cafe COLOMBIA MOLIDO x250g - Ruffo",
+  "product_id": ""
+ },
+ {
+  "bv": "ALUNEXA CITRATO DE MAGNESIO X 50CAP",
+  "pidio": "1",
+  "prov": "Products | ConscienciaV",
+  "product_id": "9212"
+ },
+ {
+  "bv": "MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO",
+  "pidio": "1",
+  "prov": "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mundo Vegetal",
+  "product_id": "10618"
+ },
+ {
+  "bv": "VENTO REBOZADOR PROTEICO 500G",
+  "pidio": "1",
+  "prov": "Rebozador PROTEICO x500g - Vento",
+  "product_id": "10632"
+ },
+ {
+  "bv": "2GOOD BARRA PROTEICA COCO Y D.DE LECHE",
+  "pidio": "12",
+  "prov": "Caja x10u barritas PROTEICAS - COCO y DDL - 2Good",
+  "product_id": ""
+ },
+ {
+  "bv": "2GOOD BARRA PROTEICA YOGUR DE FRUTILLA",
+  "pidio": "12",
+  "prov": "Caja x10u barritas PROTEICAS - YOGUR de FRUTILLA - 2Good",
+  "product_id": ""
+ },
+ {
+  "bv": "2GOOD BARRA PROTEICA SALTED CARAMEL",
+  "pidio": "12",
+  "prov": "Caja x10u barritas PROTEICAS - SALTED CARAMEL - 2Good",
+  "product_id": ""
+ },
+ {
+  "bv": "2GOOD BARRA PROTEICA CHOCOLATE",
+  "pidio": "12",
+  "prov": "Caja x10u barritas PROTEICAS - CHOCOLATE - 2Good",
+  "product_id": ""
+ },
+ {
+  "bv": "CONOSUD RELLENO DE ESPINACA 1KG",
+  "pidio": "1",
+  "prov": "Relleno de ESPINACA CONGELADO x1kg - Conosud",
+  "product_id": "8962"
+ },
+ {
+  "bv": "BIBA BEBIDA PROTEICA SABOR VAINILLA 500ML",
+  "pidio": "3",
+  "prov": "BEBIDA PROTEICA sabor VAINILLA x500ml - Biba",
+  "product_id": "10738"
+ },
+ {
+  "bv": "VIVET CREMA DE CAJU SABOR NATURAL",
+  "pidio": "1",
+  "prov": "Crema de CAJU sabor NATURAL - Vivet",
+  "product_id": "10818"
+ },
+ {
+  "bv": "CERAL TOSTADAS DE SALVADO 200G",
+  "pidio": "1",
+  "prov": "TOSTADAS de SALVADO x200g - Ceral",
+  "product_id": "5525"
+ },
+ {
+  "bv": "CERAL TOSTADAS DE SALVADO SIN SAL 200G",
+  "pidio": "2",
+  "prov": "TOSTADAS de SALVADO S/SAL x200g - Ceral",
+  "product_id": "5524"
+ },
+ {
+  "bv": "RUFFO CAFE MOLIDO ETIOPIA 250G",
+  "pidio": "1",
+  "prov": "Cafe ETIOPIA MOLIDO x250g - Ruffo",
+  "product_id": ""
+ },
+ {
+  "bv": "VANCOUVER BARRA PROTEICA CHOCOLATE Y ALMENDRAS",
+  "pidio": "10",
+  "prov": "Caja x10 barritas PROTEICAS - CHOCOLATE y ALMENDRAS - Vancouver",
+  "product_id": ""
+ },
+ {
+  "bv": "VANCOUVER BARRA PROTEICA CHOCOLATE Y AVELLANAS",
+  "pidio": "10",
+  "prov": "Caja x10 barritas PROTEICAS - CHOCOLATE y AVELLANAS - Vancouver",
+  "product_id": ""
+ },
+ {
+  "bv": "VANCOUVER BARRA PROTEICA CHOCO BLANCO Y NUECES",
+  "pidio": "10",
+  "prov": "Caja x10 barritas PROTEICAS - CHOCOLATE BLANCO y NUECES - Vancouver",
+  "product_id": ""
+ }
+]

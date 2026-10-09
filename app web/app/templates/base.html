@@ -3,42 +3,29 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ page_title }} | Buena Vida V5</title>
+    <title>{{ page_title }} | Buena Vida</title>
     <link rel="stylesheet" href="{{ url_for('static', path='/css/app.css') }}">
   </head>
   <body>
-    <div class="shell">
-      <aside class="sidebar">
-        <div>
-          <p class="eyebrow">Buena Vida</p>
-          <h1>V5 Web</h1>
-          <p class="muted">Base nueva para compras, stock y crecimiento futuro.</p>
+    {% set path = request.url.path %}
+    {% set qmode = request.query_params.get('mode', 'weekly') %}
+    <div class="app">
+      <header class="appbar">
+        <div class="brand"><b>BUENA VIDA</b><span>Sistema de pedidos</span></div>
+        <div class="status-pills">
+          <span class="pill {{ 'on' if platform.sheets_ready else 'off' }}"><span class="dot"></span>Google Sheet</span>
+          <span class="pill dux {{ 'on' if platform.dux_ready else 'off' }}"><span class="dot"></span>Dux</span>
         </div>
-        <nav class="nav">
-          <a href="/dashboard">Dashboard</a>
-          <a href="/orders?mode=weekly">Pedido semanal</a>
-          <a href="/control">Control rapido stock</a>
-          <a href="/orders?mode=extraordinary">Extraordinario</a>
-          <a href="/sync">Sync Dux</a>
-          <a href="/products/incomplete">Productos sin datos</a>
-          <a href="/products">Productos</a>
-          <a href="/setup">Setup</a>
-        </nav>
-        <div class="status-box">
-          <div class="status-row">
-            <span>Fuente</span>
-            <strong>{{ platform.data_backend }}</strong>
-          </div>
-          <div class="status-row">
-            <span>Sheet</span>
-            <strong>{{ "Listo" if platform.sheets_ready else "Pendiente" }}</strong>
-          </div>
-          <div class="status-row">
-            <span>Dux</span>
-            <strong>{{ "Listo" if platform.dux_ready else "Pendiente" }}</strong>
-          </div>
-        </div>
-      </aside>
+      </header>
+
+      <nav class="tabs">
+        <a class="tab {{ 'active' if path == '/orders' and qmode == 'weekly' else '' }}" href="/orders?mode=weekly">Pedido semanal</a>
+        <a class="tab {{ 'active' if path == '/control' else '' }}" href="/control">Control rapido stock</a>
+        <a class="tab {{ 'active' if path == '/orders' and qmode == 'extraordinary' else '' }}" href="/orders?mode=extraordinary">Pedido extraordinario</a>
+        <a class="tab {{ 'active' if path == '/sync' else '' }}" href="/sync">Sincronizar con Dux</a>
+        <a class="tab {{ 'active' if path.startswith('/products') else '' }}" href="/products/incomplete">Productos sin datos</a>
+        <a class="tab soon" href="/historico">Base historica</a>
+      </nav>
 
       <main class="content">
         {% block content %}{% endblock %}

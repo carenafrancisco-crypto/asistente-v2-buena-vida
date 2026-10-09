@@ -61,7 +61,17 @@
       "Bash(node -e \"new Function\\(require\\('fs'\\).readFileSync\\('extension_chrome_buena_vida/web-unified-content.js','utf8'\\)\\); console.log\\('JS OK'\\);\")",
       "Bash(Get-ChildItem \"C:/Users/Usuario/Desktop/sandbox de codex/SISTEMA DE GESTION DE DIETETICAS-NEGOCIOS/app generadora de pedidos buena vida/asistente para carga de productos en paginas de proveedores/datos/\" -Filter \"sombra_matcheo*\")",
       "Bash(Select-Object Name, Length, LastWriteTime)",
-      "Bash(python3 *)"
+      "Bash(python3 *)",
+      "Bash(node --check extension_chrome_buena_vida/web-unified-content.js)",
+      "Bash(node -e \"new Function\\(require\\('fs'\\).readFileSync\\('extension_chrome_buena_vida/web-unified-content.js','utf8'\\)\\); console.log\\('web-unified-content.js OK'\\)\")",
+      "Bash(node -e \"new Function\\(require\\('fs'\\).readFileSync\\('extension_chrome_buena_vida/background.js','utf8'\\)\\); console.log\\('background.js OK'\\)\")",
+      "Bash(netstat -ano)",
+      "Bash(findstr :8765)",
+      "Bash(wmic process *)",
+      "Bash(grep -v \"^$\")",
+      "Bash(node *)",
+      "WebFetch(domain:www.conscienciav.com)",
+      "WebFetch(domain:conscienciav.com)"
     ]
   }
 }

@@ -1,11 +1,16 @@
 from fastapi import APIRouter, Form, Query, Request
-from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
 from app.core.db import get_platform_status
 from app.core.setup import build_setup_summary
 from app.services.dashboard_service import build_dashboard_context
-from app.services.order_service import build_order_export, build_order_review, list_order_modes
+from app.services.order_service import (
+    build_order_export,
+    build_order_review,
+    build_orders_zip_from_selection,
+    list_order_modes,
+)
 from app.services.product_service import (
     get_product_editor,
     list_incomplete_products,
@@ -14,7 +19,11 @@ from app.services.product_service import (
 )
 from app.services.stock_control_service import build_stock_control_context
 from app.services.sync_service import build_sync_context
-from app.services.sync_runtime import start_dux_sync_in_background
+from app.services.sync_runtime import (
+    cancel_dux_sync,
+    get_sync_runtime_status,
+    start_dux_sync_in_background,
+)
 
 
 router = APIRouter()
@@ -23,7 +32,12 @@ templates = Jinja2Templates(directory="app/templates")
 
 @router.get("/", include_in_schema=False)
 def root() -> RedirectResponse:
-    return RedirectResponse(url="/dashboard", status_code=302)
+    return RedirectResponse(url="/orders?mode=weekly", status_code=302)
+
+
+@router.get("/dashboard", include_in_schema=False)
+def dashboard_redirect() -> RedirectResponse:
+    return RedirectResponse(url="/orders?mode=weekly", status_code=302)
 
 
 @router.get("/login", response_class=HTMLResponse)
@@ -34,13 +48,6 @@ def login_page(request: Request) -> HTMLResponse:
         "platform": get_platform_status(),
     }
     return templates.TemplateResponse("auth/login.html", context)
-
-
-@router.get("/dashboard", response_class=HTMLResponse)
-def dashboard_page(request: Request) -> HTMLResponse:
-    context = build_dashboard_context()
-    context["request"] = request
-    return templates.TemplateResponse("dashboard.html", context)
 
 
 @router.get("/setup", response_class=HTMLResponse)
@@ -134,6 +141,18 @@ def sync_run() -> RedirectResponse:
     return RedirectResponse(url=f"/sync?notice={notice}", status_code=303)
 
 
+@router.post("/sync/cancel", include_in_schema=False)
+def sync_cancel() -> RedirectResponse:
+    cancelled = cancel_dux_sync()
+    notice = "Cancelando sync..." if cancelled else "No hay sync en curso."
+    return RedirectResponse(url=f"/sync?notice={notice}", status_code=303)
+
+
+@router.get("/api/sync/status")
+def sync_status() -> dict:
+    return get_sync_runtime_status()
+
+
 @router.get("/control", response_class=HTMLResponse)
 def control_page(
     request: Request,
@@ -152,9 +171,11 @@ def orders_page(
 ) -> HTMLResponse:
     modes = list_order_modes()
     selected_mode = mode if mode in {item["code"] for item in modes} else "weekly"
+    mode_label = next((m["label"] for m in modes if m["code"] == selected_mode), "Pedido semanal")
     context = {
         "request": request,
-        "page_title": "Pedidos",
+        "page_title": mode_label,
+        "mode_label": mode_label,
         "platform": get_platform_status(),
         "modes": modes,
         "selected_mode": selected_mode,
@@ -162,22 +183,22 @@ def orders_page(
     return templates.TemplateResponse("orders/index.html", context)
 
 
-@router.get("/orders/review", response_class=HTMLResponse)
-def order_review_page(
-    request: Request,
+@router.get("/api/orders/review")
+def api_order_review(
     mode: str = Query(default="weekly"),
     location: str = Query(default="san-jorge"),
     week: int = Query(default=1),
     threshold: float = Query(default=0.3),
-) -> HTMLResponse:
-    context = build_order_review(
-        mode=mode,
-        location=location,
-        week=week,
-        threshold=threshold,
-    )
-    context["request"] = request
-    return templates.TemplateResponse("orders/review.html", context)
+) -> JSONResponse:
+    review = build_order_review(mode=mode, location=location, week=week, threshold=threshold)
+    return JSONResponse({
+        "mode": review["mode"],
+        "location": review["location"],
+        "week": review["week"],
+        "items": review["items"],
+        "alertas": review.get("alertas", {"sin_proveedor": [], "prov_no_reg": [], "sin_stock_ideal": [], "total": 0}),
+        "totals": review["totals"],
+    })
 
 
 @router.get("/orders/export")
@@ -193,6 +214,17 @@ def order_export(
         week=week,
         threshold=threshold,
     )
+    return Response(
+        content=zip_bytes,
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.post("/orders/export")
+async def order_export_selection(request: Request) -> Response:
+    payload = await request.json()
+    zip_bytes, filename = build_orders_zip_from_selection(payload)
     return Response(
         content=zip_bytes,
         media_type="application/zip",

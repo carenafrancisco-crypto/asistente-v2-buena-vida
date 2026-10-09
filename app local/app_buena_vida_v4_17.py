@@ -329,18 +329,27 @@ def leer_token_dux():
     return None
 
 # â”€â”€ API Dux â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-def dux_get(token, endpoint, params=None, cancelar_flag=None):
-    """cancelar_flag: threading.Event â€” si estÃ¡ seteado, aborta."""
-    if cancelar_flag and cancelar_flag.is_set():
-        raise InterruptedError("ImportaciÃ³n cancelada por el usuario.")
+def dux_get(token, endpoint, params=None, cancelar_flag=None, intentos=5):
+    """cancelar_flag: threading.Event - si esta seteado, aborta."""
     url     = f"{DUX_BASE_URL}/{endpoint}"
     headers = {"Authorization": token, "Content-Type": "application/json"}
-    resp    = requests.get(url, headers=headers, params=params or {}, timeout=20)
-    if resp.status_code == 429:
-        time.sleep(6)
-        return dux_get(token, endpoint, params, cancelar_flag)
-    resp.raise_for_status()
-    return resp.json()
+    ultimo  = "HTTP 429"
+    for intento in range(intentos):
+        if cancelar_flag and cancelar_flag.is_set():
+            raise InterruptedError("Importacion cancelada por el usuario.")
+        try:
+            resp = requests.get(url, headers=headers, params=params or {}, timeout=20)
+        except requests.RequestException as ex:
+            ultimo = f"{type(ex).__name__}: {ex}"
+            time.sleep(6 * (intento + 1))
+            continue
+        if resp.status_code == 429 or resp.status_code >= 500:
+            ultimo = f"HTTP {resp.status_code}"
+            time.sleep(6 * (intento + 1))
+            continue
+        resp.raise_for_status()
+        return resp.json()
+    raise RuntimeError(f"Dux no respondio tras {intentos} intentos en '{endpoint}' ({ultimo}).")
 
 def dux_importar_stock(token, log_fn=None, cancelar_flag=None):
     """
@@ -360,21 +369,42 @@ def dux_importar_stock(token, log_fn=None, cancelar_flag=None):
 
     while True:
         if cancelar_flag and cancelar_flag.is_set():
-            raise InterruptedError("ImportaciÃ³n cancelada por el usuario.")
+            raise InterruptedError("Importacion cancelada por el usuario.")
 
-        data    = dux_get(token, "items", {"offset": offset, "limit": limit}, cancelar_flag)
-        results = data.get("results", [])
-        if total is None:
-            total = data.get("paging", {}).get("total", "?")
-            log(f"Total de productos en Dux: {total}")
+        # Dux a veces devuelve una pagina corta o vacia en medio de la descarga.
+        # Eso no es fin de catalogo: se reintenta el mismo offset antes de aceptarlo.
+        for intento in range(3):
+            data    = dux_get(token, "items", {"offset": offset, "limit": limit}, cancelar_flag)
+            results = data.get("results", [])
+            if total is None:
+                paging = data.get("paging") or {}
+                if paging.get("total") is None:
+                    raise RuntimeError("Dux no informo 'paging.total'. Se aborta sin escribir nada.")
+                total = int(paging["total"])
+                log(f"Total de productos en Dux: {total}")
+            if len(results) == limit or offset + limit >= total:
+                break
+            log(f"  Dux devolvio {len(results)} de {limit} en el offset {offset}. Reintento {intento + 1}/3...")
+            time.sleep(6 * (intento + 1))
+
+        if len(results) < limit and offset + limit < total:
+            raise RuntimeError(
+                f"Dux corto la descarga en el offset {offset}: devolvio {len(results)} de {limit} "
+                f"despues de 3 reintentos ({len(todos)} de {total} productos). NO se escribio nada."
+            )
 
         todos.extend(results)
         log(f"  Importando... {len(todos)} / {total}")
 
-        if len(results) < limit:
-            break
         offset += limit
+        if offset >= total:
+            break
         time.sleep(6)
+
+    if not todos or len(todos) < total:
+        raise RuntimeError(
+            f"Descarga incompleta: {len(todos)} de {total} productos. NO se escribio nada."
+        )
 
     log(f"Descarga completa: {len(todos)} productos.")
 
@@ -859,6 +889,76 @@ def cargar_pedido_extraordinario_v2(localidad, semana, umbral=0.3):
     return df, prov
 
 
+def listar_proveedores_registrados():
+    prov = leer_excel("proveedores datos", dtype={"Whatsapp": str})
+    return sorted(prov["Proveedor"].dropna().astype(str).str.strip().unique().tolist())
+
+
+def cargar_pedido_por_proveedor(localidad, proveedor_elegido, umbral=0.3):
+    """Igual a cargar_datos, pero sin filtrar por semana: trae TODO lo que
+    esta bajo de stock para el proveedor elegido, sin importar que semana
+    tenga asignada."""
+    sr = leer_excel("Stock real y codigos de product")
+    si = leer_excel("Stock")
+
+    sr = _asegurar_columna_codigo(sr)
+    si = _asegurar_columna_codigo(si)
+    sr["CODIGO"] = norm_cod(sr["CODIGO"])
+    si["CODIGO"] = norm_cod(si["CODIGO"])
+
+    col_sr = f"Stock Real {localidad}"
+    if col_sr not in sr.columns:
+        col_sr = "Stock Real" if "Stock Real" in sr.columns else sr.columns[2] if len(sr.columns) > 2 else None
+        if col_sr is None:
+            raise ValueError("No se encontrÃ³ columna de Stock Real en la hoja.")
+    sr[col_sr] = pd.to_numeric(
+        sr[col_sr].astype(str).str.replace(",", ".", regex=False), errors="coerce"
+    ).fillna(0).clip(lower=0)
+    stock_real = sr[["CODIGO", col_sr]].rename(columns={col_sr: "Stock Real"}).copy()
+
+    mapa_costo = {}
+    if "Costo Dux" in sr.columns:
+        sr["Costo Dux"] = pd.to_numeric(sr["Costo Dux"].astype(str).str.replace(",", ".", regex=False), errors="coerce").fillna(0)
+        mapa_costo = dict(zip(sr["CODIGO"], sr["Costo Dux"]))
+
+    col_ideal = f"Stock Ideal {localidad}"
+    if col_ideal not in si.columns:
+        raise ValueError(f"No existe la columna '{col_ideal}' en la hoja Stock.")
+
+    cols = ["Producto", "CODIGO", "Proveedor"]
+    if "Proveedor 2" in si.columns:
+        cols.append("Proveedor 2")
+    cols.append(col_ideal)
+
+    df = si[cols].copy()
+    df.rename(columns={col_ideal: "Stock Ideal"}, inplace=True)
+    df["Stock Ideal"] = pd.to_numeric(df["Stock Ideal"].astype(str).str.replace(",", ".", regex=False), errors="coerce").fillna(0)
+    df = pd.merge(df, stock_real, on="CODIGO", how="left")
+    df["Stock Real"] = df["Stock Real"].fillna(0)
+
+    df["Es_Frac"] = df["Producto"].apply(es_frac)
+    df["Stock Real"]  = df["Stock Real"].astype(float)
+    df["Stock Ideal"] = df["Stock Ideal"].astype(float)
+    df.loc[df["Es_Frac"], "Stock Real"]  = df.loc[df["Es_Frac"], "Stock Real"]  / 10
+    df.loc[df["Es_Frac"], "Stock Ideal"] = df.loc[df["Es_Frac"], "Stock Ideal"] / 10
+
+    df = df[(df["Stock Ideal"] > 0) &
+            ((df["Stock Ideal"] == 1) | (df["Stock Real"] <= df["Stock Ideal"] * umbral))].copy()
+    df["Diferencia"] = df["Stock Ideal"] - df["Stock Real"]
+    df = df[df["Diferencia"] > 0].copy()
+    df["Costo"] = df["CODIGO"].map(mapa_costo).fillna(0)
+
+    p2 = "Proveedor 2" if "Proveedor 2" in df.columns else None
+    df["Proveedor2"] = df[p2].fillna("").astype(str) if p2 else ""
+
+    clave = normalizar_proveedor(proveedor_elegido)
+    es_p1 = df["Proveedor"].apply(lambda p: normalizar_proveedor(p) == clave)
+    es_p2 = df["Proveedor2"].apply(lambda p: normalizar_proveedor(p) == clave)
+    df = df[es_p1 | es_p2].copy()
+
+    return df
+
+
 def sincronizar_stock(df_dux, df_stock):
     codigos_dux   = set(df_dux["CODIGO"].astype(str).str.strip())
     codigos_stock = set(df_stock["CODIGO"].astype(str).str.strip())
@@ -1043,6 +1143,13 @@ class App(tk.Tk):
         self.extra_prov_original = {}
         self.extra_recal_vars = {}
         self.extra_recal_window = None
+        self.puntual_df_global = None
+        self.puntual_checks = {}
+        self.puntual_cantidades = {}
+        self.puntual_cant_original = {}
+        self.loc_puntual_var = tk.StringVar(value="San Jorge")
+        self.umbral_puntual_var = tk.DoubleVar(value=0.3)
+        self.proveedor_puntual_var = tk.StringVar()
         self.ctrl_stock_df = None
         self.ctrl_stock_vars = {}
         self.ctrl_stock_ok = {}
@@ -1258,17 +1365,21 @@ class App(tk.Tk):
                      font=F_SMALL, bg=C_BG, fg=C_SUB).pack(side="left")
 
     def _panel_proveedores_rich(self, df, mapa_sem, sem):
+        claves = df.apply(
+            lambda r: str(r["Proveedor"]).strip() if r["hab_p1"] else str(r.get("Proveedor2", "")).strip(),
+            axis=1,
+        )
         vistos = set()
-        for _, row in df.iterrows():
+        for idx, row in df.iterrows():
+            key = claves.loc[idx]
+            if key in vistos:
+                continue
+            vistos.add(key)
             p1 = str(row["Proveedor"]).strip()
             p2 = str(row.get("Proveedor2", "")).strip()
             h1 = row["hab_p1"]
             h2 = row["hab_p2"]
-            key = p1 if h1 else p2
-            if key in vistos:
-                continue
-            vistos.add(key)
-            mask = df["Proveedor"].astype(str).str.strip() == p1
+            mask = claves == key
             self._card_rich(key, p1, p2, h1, h2, df[mask], mapa_sem, sem)
 
     def _card_rich(self, key, p1, p2, h1, h2, grupo, mapa_sem, sem):
@@ -1276,12 +1387,38 @@ class App(tk.Tk):
                          highlightthickness=1)
         frame.pack(fill="x", padx=14, pady=(8, 0))
 
-        hdr = tk.Frame(frame, bg=C_HEADER, padx=12, pady=6)
+        hdr = tk.Frame(frame, bg=C_HEADER, padx=12, pady=6, cursor="hand2")
         hdr.pack(fill="x")
         metodo = grupo["met_p1"].iloc[0] or grupo["met_p2"].iloc[0]
-        tk.Label(hdr, text=key, font=F_SUB, fg="white", bg=C_HEADER).pack(side="left")
-        tk.Label(hdr, text=f"[{metodo.upper()}]", font=F_SMALL, fg="#a8dadc", bg=C_HEADER).pack(side="left", padx=8)
+
+        var_prov = tk.BooleanVar(value=True)
+
+        def _marcar_prov(v=var_prov, k=key):
+            self._marcar(k, v.get())
+
+        tk.Checkbutton(hdr, variable=var_prov, bg=C_HEADER, activebackground=C_HEADER,
+                       selectcolor=C_HEADER, command=_marcar_prov, cursor="hand2").pack(side="left", padx=(0, 4))
+
+        lbl_flecha = tk.Label(hdr, text="[+]", font=F_SUB, fg="white", bg=C_HEADER, width=3)
+        lbl_flecha.pack(side="left")
+        lbl_key = tk.Label(hdr, text=key, font=F_SUB, fg="white", bg=C_HEADER)
+        lbl_key.pack(side="left")
+        lbl_metodo = tk.Label(hdr, text=f"[{metodo.upper()}]", font=F_SMALL, fg="#a8dadc", bg=C_HEADER)
+        lbl_metodo.pack(side="left", padx=8)
         tk.Label(hdr, text=f"{len(grupo)} productos", font=F_SMALL, fg="#a8dadc", bg=C_HEADER).pack(side="right")
+
+        body = tk.Frame(frame, bg=C_WHITE)
+
+        def _toggle_body(event=None):
+            if body.winfo_ismapped():
+                body.pack_forget()
+                lbl_flecha.config(text="[+]")
+            else:
+                body.pack(fill="x")
+                lbl_flecha.config(text="[-]")
+
+        for w in (hdr, lbl_flecha, lbl_key, lbl_metodo):
+            w.bind("<Button-1>", _toggle_body)
 
         hay_alguno_con_ambos = any(
             row["hab_p1"] and row["hab_p2"] and str(row.get("Proveedor 2", row.get("Proveedor2", ""))).strip() not in ("", "nan")
@@ -1290,18 +1427,18 @@ class App(tk.Tk):
         if not hay_alguno_con_ambos and not grupo["hab_p1"].iloc[0] and grupo["hab_p2"].iloc[0]:
             p2_first = str(grupo.iloc[0].get("Proveedor2", "")).strip()
             if p2_first not in ("", "nan"):
-                av = tk.Frame(frame, bg="#e3f2fd", padx=10, pady=4)
+                av = tk.Frame(body, bg="#e3f2fd", padx=10, pady=4)
                 av.pack(fill="x")
                 ss1 = ",".join(map(str, mapa_sem.get(p1, [])))
                 tk.Label(av, text=f"'{p1}' corresponde a sem. {ss1}. Esta semana se pide a '{p2}'.",
                          font=F_SMALL, bg="#e3f2fd", fg="#0d47a1").pack(anchor="w")
         elif hay_alguno_con_ambos:
-            av = tk.Frame(frame, bg="#e8f5e9", padx=10, pady=4)
+            av = tk.Frame(body, bg="#e8f5e9", padx=10, pady=4)
             av.pack(fill="x")
             tk.Label(av, text="Algunos productos tienen ambos proveedores disponibles; podÃ©s cambiar con el botÃ³n.",
                      font=F_SMALL, bg="#e8f5e9", fg="#1b5e20").pack(anchor="w")
 
-        tbl = tk.Frame(frame, bg=C_WHITE, padx=10, pady=4)
+        tbl = tk.Frame(body, bg=C_WHITE, padx=10, pady=4)
         tbl.pack(fill="x")
         cols_hdr = [("OK", 3, "center"), ("Producto", 36, "w"),
                     ("Stock real", 11, "center"), ("A pedir", 12, "center"),
@@ -1406,7 +1543,7 @@ class App(tk.Tk):
                 else:
                     tk.Label(tbl, text="", bg=bg).grid(row=i, column=5)
 
-        ctrl = tk.Frame(frame, bg=C_WHITE, padx=10, pady=3)
+        ctrl = tk.Frame(body, bg=C_WHITE, padx=10, pady=3)
         ctrl.pack(fill="x")
         self._btn(ctrl, "Marcar todos", lambda k=key: self._marcar(k, True), "#e8f5e9", fg=C_BTN, size=9).pack(side="left", padx=2)
         self._btn(ctrl, "Desmarcar todos", lambda k=key: self._marcar(k, False), "#fce4e4", fg=C_WARN, size=9).pack(side="left", padx=2)
@@ -1873,6 +2010,239 @@ class App(tk.Tk):
         self.btn_gen_extra.pack(side="left", padx=16)
         self.lbl_extra_resumen = tk.Label(ft, text="", font=F_SMALL, bg="#e8e8e0", fg=C_SUB)
         self.lbl_extra_resumen.pack(side="left", padx=8)
+
+        ttk.Separator(p).pack(fill="x", side="bottom", pady=4)
+
+        punt = tk.LabelFrame(p, text="  Pedido a proveedor puntual (ignora semana asignada)  ",
+                             font=F_SUB, bg="#eef6ff", fg="#0d47a1", padx=12, pady=10, relief="groove")
+        punt.pack(fill="x", side="bottom", padx=16, pady=(4, 8))
+
+        fila1 = tk.Frame(punt, bg="#eef6ff")
+        fila1.pack(fill="x")
+        tk.Label(fila1, text="Proveedor:", font=F_SUB, bg="#eef6ff").pack(side="left", padx=(0, 6))
+        self.cb_proveedor_puntual = ttk.Combobox(fila1, textvariable=self.proveedor_puntual_var,
+                                                 values=[], state="readonly", width=32)
+        self.cb_proveedor_puntual.pack(side="left", padx=(0, 16))
+
+        tk.Label(fila1, text="Localidad:", font=F_SUB, bg="#eef6ff").pack(side="left", padx=(0, 6))
+        for loc in ["San Jorge", "El Trebol"]:
+            tk.Radiobutton(fila1, text=loc, variable=self.loc_puntual_var, value=loc,
+                          font=F_BODY, bg="#eef6ff", activebackground="#eef6ff").pack(side="left", padx=2)
+
+        tk.Label(fila1, text="Umbral:", font=F_SUB, bg="#eef6ff").pack(side="left", padx=(16, 6))
+        for lbl, val in [("0%", 0.0), ("10%", 0.1), ("20%", 0.2), ("30%", 0.3), ("40%", 0.4), ("50%", 0.5)]:
+            tk.Radiobutton(fila1, text=lbl, variable=self.umbral_puntual_var, value=val,
+                          font=F_BODY, bg="#eef6ff", activebackground="#eef6ff").pack(side="left", padx=2)
+
+        self._btn(fila1, "Buscar", self._cargar_puntual, "#0d47a1").pack(side="left", padx=(16, 0))
+
+        self.lbl_puntual_estado = tk.Label(punt, text="", font=F_SMALL, bg="#eef6ff", fg=C_SUB)
+        self.lbl_puntual_estado.pack(anchor="w", pady=(6, 0))
+
+        punt_list_wrap = tk.Frame(punt, bg="#eef6ff")
+        punt_list_wrap.pack(fill="both", expand=True)
+
+        self.puntual_canvas = tk.Canvas(punt_list_wrap, bg="#eef6ff", highlightthickness=0, height=320)
+        sc_p = ttk.Scrollbar(punt_list_wrap, orient="vertical", command=self.puntual_canvas.yview)
+        self.puntual_canvas.configure(yscrollcommand=sc_p.set)
+        sc_p.pack(side="right", fill="y")
+        self.puntual_canvas.pack(side="left", fill="both", expand=True)
+        self.puntual_canvas.bind("<Enter>",
+                                 lambda e: self.puntual_canvas.bind_all("<MouseWheel>",
+                                     lambda ev: self.puntual_canvas.yview_scroll(int(-1*(ev.delta/120)), "units")))
+        self.puntual_canvas.bind("<Leave>",
+                                 lambda e: self.puntual_canvas.unbind_all("<MouseWheel>"))
+
+        self.puntual_inner = tk.Frame(self.puntual_canvas, bg="#eef6ff")
+        self._cwin_puntual = self.puntual_canvas.create_window((0, 0), window=self.puntual_inner, anchor="nw")
+        self.puntual_canvas.bind("<Configure>",
+                                 lambda e: self.puntual_canvas.itemconfig(self._cwin_puntual, width=e.width))
+        self.puntual_inner.bind("<Configure>",
+                                lambda e: self.puntual_canvas.configure(scrollregion=self.puntual_canvas.bbox("all")))
+
+        self.btn_gen_puntual = self._btn(punt, "Generar pedido de este proveedor en Excel",
+                                        self._confirmar_y_generar_puntual, "#0d47a1", state="disabled")
+        self.btn_gen_puntual.pack(anchor="w", pady=(8, 0))
+
+        try:
+            self.cb_proveedor_puntual["values"] = listar_proveedores_registrados()
+        except Exception:
+            pass
+
+    def _cargar_puntual(self):
+        for w in self.puntual_inner.winfo_children():
+            w.destroy()
+        self.puntual_checks.clear()
+        self.puntual_cantidades.clear()
+        self.puntual_cant_original.clear()
+        self.btn_gen_puntual.config(state="disabled")
+        self.lbl_puntual_estado.config(text="Buscando...")
+        self.update()
+
+        proveedor = self.proveedor_puntual_var.get().strip()
+        if not proveedor:
+            self.lbl_puntual_estado.config(text="Elegi un proveedor de la lista.")
+            return
+
+        loc = self.loc_puntual_var.get()
+        umbral = self.umbral_puntual_var.get()
+
+        try:
+            df = cargar_pedido_por_proveedor(loc, proveedor, umbral)
+        except Exception as ex:
+            messagebox.showerror("Error", str(ex))
+            self.lbl_puntual_estado.config(text="Error al buscar productos")
+            return
+
+        self.puntual_df_global = df
+
+        if df.empty:
+            tk.Label(self.puntual_inner,
+                    text="Este proveedor no tiene productos bajo el umbral elegido.",
+                    font=F_BODY, bg="#eef6ff", fg=C_SUB, pady=16).pack()
+            self.lbl_puntual_estado.config(text=f"Sin productos para {proveedor} en {loc}")
+            return
+
+        self._card_puntual(proveedor, df)
+        self.btn_gen_puntual.config(state="normal")
+        self.lbl_puntual_estado.config(text=f"{len(df)} producto(s) | {proveedor} | {loc}")
+
+    def _card_puntual(self, proveedor, grupo):
+        frame = tk.Frame(self.puntual_inner, bg=C_WHITE, highlightbackground="#9dc3e6",
+                         highlightthickness=1)
+        frame.pack(fill="x", pady=(6, 0))
+
+        hdr = tk.Frame(frame, bg="#0d47a1", padx=12, pady=6)
+        hdr.pack(fill="x")
+        tk.Label(hdr, text=proveedor, font=F_SUB, fg="white", bg="#0d47a1").pack(side="left")
+        tk.Label(hdr, text=f"{len(grupo)} productos", font=F_SMALL, fg="#bcd7f5", bg="#0d47a1").pack(side="right")
+
+        tbl = tk.Frame(frame, bg=C_WHITE, padx=10, pady=4)
+        tbl.pack(fill="x")
+        cols_hdr = [("OK", 3, "center"), ("Producto", 40, "w"),
+                   ("Stock real", 11, "center"), ("A pedir", 12, "center"), ("Ajustar", 14, "center")]
+        for ci, (h, w, anc) in enumerate(cols_hdr):
+            tk.Label(tbl, text=h, font=("Segoe UI", 9, "bold"), bg="#d6e4f5",
+                    fg="#0d47a1", width=w, anchor=anc, pady=3, padx=3).grid(
+                row=0, column=ci, padx=1, pady=0, sticky="ew"
+            )
+        ttk.Separator(tbl, orient="horizontal").grid(
+            row=1, column=0, columnspan=len(cols_hdr), sticky="ew", pady=1
+        )
+
+        self.puntual_checks[proveedor] = {}
+        self.puntual_cantidades[proveedor] = {}
+        self.puntual_cant_original[proveedor] = {}
+
+        for i, (_, row) in enumerate(grupo.iterrows(), 2):
+            nombre = row["Producto"]
+            codigo = row["CODIGO"]
+            frac = row["Es_Frac"]
+            cant_v, _ = fmt_cant(row["Diferencia"], frac)
+            if cant_v is None:
+                continue
+
+            disp = limpiar(nombre) if frac else nombre
+            real_s = f"{row['Stock Real']:.1f}{'kg' if frac else ''}"
+            bg = C_WHITE if i % 2 == 0 else C_ROW_ALT
+            paso = 0.5 if frac else 1.0
+
+            var = tk.BooleanVar(value=True)
+            cant_var = tk.DoubleVar(value=cant_v)
+            self.puntual_checks[proveedor][codigo] = var
+            self.puntual_cantidades[proveedor][codigo] = cant_var
+            self.puntual_cant_original[proveedor][codigo] = cant_v
+
+            tk.Checkbutton(tbl, variable=var, bg=bg, activebackground=bg).grid(row=i, column=0, pady=1)
+            tk.Label(tbl, text=disp, font=F_SMALL, bg=bg, anchor="w", width=40, wraplength=320).grid(
+                row=i, column=1, sticky="w", padx=2
+            )
+            tk.Label(tbl, text=real_s, font=F_SMALL, bg=bg, fg="#999").grid(row=i, column=2)
+
+            def _fmt(v, f=frac):
+                if f:
+                    s = f"{v:.1f}".rstrip("0").rstrip(".")
+                    return f"{s} kg"
+                s = f"{v:.2f}".rstrip("0").rstrip(".")
+                return s
+
+            lbl_cant = tk.Label(tbl, text=_fmt(cant_v), font=("Segoe UI", 11, "bold"),
+                               bg=bg, fg="#0d47a1", relief="flat", padx=4, width=8)
+            lbl_cant.grid(row=i, column=3, sticky="ew")
+
+            adj = tk.Frame(tbl, bg=bg)
+            adj.grid(row=i, column=4, padx=2)
+
+            def _menos(cv=cant_var, lbl=lbl_cant, p=paso, f=frac, cod=codigo, k=proveedor):
+                nuevo = max(0.0, round((cv.get() - p) * 100) / 100)
+                cv.set(nuevo)
+                lbl.config(text=_fmt(nuevo, f))
+                orig = self.puntual_cant_original[k][cod]
+                lbl.config(fg="#e76f51" if abs(nuevo - orig) > 0.01 else "#0d47a1")
+
+            def _mas(cv=cant_var, lbl=lbl_cant, p=paso, f=frac, cod=codigo, k=proveedor):
+                nuevo = round((cv.get() + p) * 100) / 100
+                cv.set(nuevo)
+                lbl.config(text=_fmt(nuevo, f))
+                orig = self.puntual_cant_original[k][cod]
+                lbl.config(fg="#e76f51" if abs(nuevo - orig) > 0.01 else "#0d47a1")
+
+            tk.Button(adj, text="-", command=_menos, font=("Segoe UI", 9, "bold"),
+                     bg="#fce4e4", fg=C_WARN, relief="flat", width=2, cursor="hand2").pack(side="left", padx=1)
+            tk.Button(adj, text="+", command=_mas, font=("Segoe UI", 9, "bold"),
+                     bg="#e8f5e9", fg=C_BTN, relief="flat", width=2, cursor="hand2").pack(side="left", padx=1)
+
+        ctrl = tk.Frame(frame, bg=C_WHITE, padx=10, pady=3)
+        ctrl.pack(fill="x")
+        self._btn(ctrl, "Marcar todos", lambda k=proveedor: self._marcar_puntual(k, True), "#e8f5e9", fg=C_BTN, size=9).pack(side="left", padx=2)
+        self._btn(ctrl, "Desmarcar todos", lambda k=proveedor: self._marcar_puntual(k, False), "#fce4e4", fg=C_WARN, size=9).pack(side="left", padx=2)
+
+    def _marcar_puntual(self, proveedor, val):
+        for v in self.puntual_checks[proveedor].values():
+            v.set(val)
+
+    def _confirmar_y_generar_puntual(self):
+        if self.puntual_df_global is None or self.puntual_df_global.empty:
+            return
+
+        proveedor = self.proveedor_puntual_var.get().strip()
+        df = self.puntual_df_global.copy()
+        checks = self.puntual_checks.get(proveedor, {})
+        cants = self.puntual_cantidades.get(proveedor, {})
+
+        cods_marcados = [cod for cod, v in checks.items() if v.get()]
+        if not cods_marcados:
+            messagebox.showinfo("Sin productos", "No hay productos marcados.")
+            return
+
+        for cod in cods_marcados:
+            nueva = cants.get(cod, tk.DoubleVar()).get()
+            df.loc[df["CODIGO"] == cod, "Diferencia"] = nueva
+
+        sub = df[df["CODIGO"].isin(cods_marcados) & (df["Diferencia"] > 0)].copy()
+        total_costo = float((sub["Costo"] * sub["Diferencia"]).sum())
+
+        msg = (
+            f"RESUMEN DEL PEDIDO PUNTUAL\n{'-'*35}\n"
+            f"Proveedor:      {proveedor}\n"
+            f"Productos:      {len(sub)}\n"
+            f"Costo estimado: ${total_costo:,.0f}\n"
+            f"\n{'-'*35}\nConfirmas la generacion de este pedido?"
+        )
+        if not messagebox.askyesno("Confirmar pedido puntual", msg):
+            return
+
+        loc = self.loc_puntual_var.get()
+        fecha_dt = datetime.now()
+        fecha = fecha_dt.strftime("%d/%m/%Y")
+        carpeta = _crear_carpeta_local_pedidos(loc, f"Puntual-{proveedor}", True, fecha_dt)
+
+        ruta = generar_excel_pedido(proveedor, sub, loc, fecha, carpeta)
+        if ruta:
+            messagebox.showinfo("Pedido generado", f"Se genero el pedido de '{proveedor}' en:\n{carpeta}")
+            webbrowser.open(carpeta)
+        else:
+            messagebox.showinfo("Sin pedido", "No se genero ningun pedido.")
 
     def _cargar_extra(self):
         for w in self.extra_inner.winfo_children():

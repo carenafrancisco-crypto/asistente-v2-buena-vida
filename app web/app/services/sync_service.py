@@ -1,5 +1,4 @@
 from app.core.db import get_platform_status
-from app.repositories.sync_repository import list_sync_runs
 from app.services.sync_runtime import get_sync_runtime_status
 
 
@@ -10,11 +9,11 @@ def build_sync_context(notice: str | None = None) -> dict:
         "page_title": "Sincronizacion Dux",
         "platform": platform,
         "summary": [
-            "Importa stock real por sucursal desde Dux.",
-            "Actualiza costos conocidos para el resumen del pedido.",
-            "Registra corridas y cambios para tener trazabilidad.",
+            "Trae todos los productos habilitados de Dux con su stock real por deposito.",
+            "Actualiza 'Stock real y codigos de product' en la Sheet (incluye costo).",
+            "Detecta productos nuevos y los agrega a 'Stock'. Avisa los eliminados.",
+            "Hace backup fechado de las dos hojas antes de escribir.",
         ],
         "runtime": runtime,
         "notice": notice or "",
-        "last_runs": list_sync_runs(),
     }

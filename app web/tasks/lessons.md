@@ -5,3 +5,19 @@
   decision suya, cuando quiera. La web se arma AL LADO, la desktop no se apaga sola.
 - 2026-07-20: Hablar en criollo con Tati. NO usar "milestone" ni jerga sin traducir.
   Decir "etapa" o "paso". El codigo y los commits van en ingles tecnico igual.
+- 2026-07-21: EJECUTAR AUTONOMO. Tati se va y vuelve; si freno a preguntar de a un
+  paso, quedo trabado sin avanzar y pierde el tiempo. Una vez que el objetivo y el
+  diseno estan aprobados (o me delega "lo que te parezca mejor"), construir TODO de
+  punta a punta -> probar -> mostrar andando. NO pedir OK por cada subpaso, NO usar
+  el gate de brainstorming paso-a-paso con ella. Preguntar solo si hay una decision
+  real irreversible o ambiguedad que cambia el rumbo. "Hace todo" = hacer todo.
+- 2026-08-20: API Dux, medido contra el ERP real (detalle en
+  `sandbox de codex/gestor finanzas/tasks/lessons.md`):
+  - `dux_sync_service.py` usa `httpx` y eso ESTA BIEN. Dux devuelve 403 al User-Agent
+    `Python-urllib`, pero deja pasar `python-httpx/0.27.0`. No migrar estas llamadas a
+    `urllib` de stdlib "para sacar una dependencia": rompe el sync.
+  - Ademas de `/items` existen `/facturas`, `/pedidos`, `/rubros`, `/sucursales`.
+    `/facturas` trae la forma de pago real de cada venta en
+    `detalles_cobro[].detalles_mov_cobro[].tipo_de_valor`.
+  - `/facturas` exige `idEmpresa` (5462), `idSucursal` (1..4) y rango de fechas en
+    `YYYY-MM-DD`. Con `DD/MM/YYYY` devuelve 200 con lista vacia y sin error.

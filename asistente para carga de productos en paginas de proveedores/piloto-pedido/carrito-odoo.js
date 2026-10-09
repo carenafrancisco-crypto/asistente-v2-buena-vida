@@ -266,10 +266,26 @@ async function evaluar(pws, id, expr) {
   }
 
   console.log("\n=== CARGANDO ===");
-  let ok = 0, fallo = 0;
+  let ok = 0, fallo = 0, parciales = 0;
   for (const it of items) {
-    const r = await evaluar(pws, id++, agregar(it.product_id, it.cant));
+    let r = await evaluar(pws, id++, agregar(it.product_id, it.cant));
     await sleep(700);
+
+    // Si no hay para la cantidad pedida, se lleva la que haya (leccion L-021).
+    // El 2026-09-14 se pidieron 5 kg de arandanos habiendo 4, y la linea quedo en CERO:
+    // se perdieron los 4 que si estaban por medio kilo que no. Un empleado se lleva los 4
+    // y avisa que falto. Odoo dice cuanto hay en el aviso: "solo hay 4.0".
+    const disp = String(r.aviso || "").match(/solo hay\s+([\d.,]+)/i);
+    if (disp && Number(r.quantity) !== it.cant) {
+      const hay = Math.floor(parseFloat(disp[1].replace(",", ".")));
+      if (hay >= 1 && hay < it.cant) {
+        console.log(`   PARCIAL ${String(it.product_id).padEnd(7)} pedi ${it.cant}, hay ${hay}. Cargo ${hay}.`);
+        r = await evaluar(pws, id++, fijar_cantidad(it.product_id, hay));
+        await sleep(600);
+        parciales++;
+        it.cargado_parcial = { pedido: it.cant, cargado: hay };
+      }
+    }
     // No alcanza con que la cantidad suba: hay que confirmar que entro ESTE producto.
     // El 2026-09-13 se cargaron 28 productos equivocados porque el chequeo era quantity>0.
     const mismoProducto = mismoNombre(r.nombre_linea, it.nombre);
@@ -288,7 +304,13 @@ async function evaluar(pws, id, expr) {
     }
   }
   const despues = await evaluar(pws, id++, LEER);
-  console.log(`\n  cargados ${ok} | fallaron ${fallo} | el carrito quedo con ${despues.total} unidades`);
+  console.log(`\n  cargados ${ok} | fallaron ${fallo} | parciales ${parciales} | el carrito quedo con ${despues.total} unidades`);
+  if (parciales) {
+    console.log("\n  ENTRARON DE A MENOS (el proveedor no tenia la cantidad pedida):");
+    items.filter((i) => i.cargado_parcial).forEach((i) =>
+      console.log(`     pedi ${i.cargado_parcial.pedido}, entraron ${i.cargado_parcial.cargado}   ${String(i.nombre || "").slice(0, 46)}`));
+    console.log("  Esto va al informe de Tati: le cambia lo que recibe.");
+  }
   console.log("  La compra la confirma Tati.\n");
   await salir(0);
 })();

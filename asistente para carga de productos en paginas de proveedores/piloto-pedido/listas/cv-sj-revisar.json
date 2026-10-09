@@ -1,0 +1,1130 @@
+{
+ "revisar": [
+  {
+   "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO ARANDANOS CON AZUCAR",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO DURAZNO SIN AZUCAR",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "FITCREAM HELADO DE CHOCOLATE AMARGO Y MASCARPONE",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "FITCREAM HELADO DE DULCE DE LECHE Y BANANA SPLIT",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "FITCREAM HELADO DE VOLCAN DE CHOCOLATE Y FRUTILLA",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "JULICROC PALITOS SALADOS 150G",
+   "pide": {
+    "valor": 3,
+    "unidad": "",
+    "texto": "3"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "NOTCO NOT DULCE DE LECHE 250G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "NOTCO NOT ICE CREAM SABORES SURTIDOS GRANDE 330G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "VENTO BUDIN CACAO NUEZ X500GR CON HARINA ALMENDRA",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "VENTO BUDIN LIMON Y GLASE X 500 CON HARINA DE ALMENDRAS",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "VENTO COOKIES CHIP DE CHOCOLATE CON HARINA ALMENDRA X150",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "VENTO PEPAS CON MEMBRILLO KETO",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "VENTO TIRAMISU KETO",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "PONT BARRA PROTEICA VEGANA 17G DE PROTE",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "GRANGER PREMEZCLA KETO PANCAKES X200G",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA 50G",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 50G",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "ETOSHA MILANESA VEGANA SABOR POLLO X2U",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "GRANGER CREATINA 300G",
+   "pide": {
+    "valor": 3,
+    "unidad": "",
+    "texto": "3"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 200G",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICOS FRUTOS SECOS",
+   "pide": {
+    "valor": 4,
+    "unidad": "",
+    "texto": "4"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "TIRA FINA - MASSA FIT",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Tira FINA - Massa Fit",
+   "url": "https://conscienciav.adhoc.ar/shop/3651-tira-fina-massa-fit-4923?page=10",
+   "motivo": "la equivalencia no esta confirmada (sugerido_alto)"
+  },
+  {
+   "bv": "FELICES LAS VACAS YOGUR WHOLE LIFE COCURT -300G-",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "SRI SRI PASTA DENTAL EN GEL SABOR MENTA NEGRO 100G",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "GRANGER PREMEZCLA KETO PANCAKES CHOCOLATE X200G",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "LADDUBAR BARRITA PROTEICA PROBIOTICO COCO",
+   "pide": {
+    "valor": 4,
+    "unidad": "",
+    "texto": "4"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 50G",
+   "pide": {
+    "valor": 3,
+    "unidad": "",
+    "texto": "3"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "DILETTO YOGUR NATURAL X200G",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "prov": "Yogur natural x200g - Diletto",
+   "url": "https://conscienciav.adhoc.ar/shop/2352-yogur-natural-x200g-diletto-5567?category=49",
+   "motivo": "la equivalencia no esta confirmada (sugerido_alto)"
+  },
+  {
+   "bv": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 200G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "INTEGRA BARRA CHOCOLATE COCO Y DDL",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "prov": "Caja x12 barritas - CHOCOLATE, COCO y DDL - Integra",
+   "url": "https://conscienciav.adhoc.ar/shop/4034-caja-x12-barritas-chocolate-coco-y-ddl-integra-8844?page=25",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "INTEGRA BARRA CHOCOLATE CON AVELLANAS",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "prov": "Caja x12 barritas - CHOCOLATE y AVELLANAS - Integra",
+   "url": "https://conscienciav.adhoc.ar/shop/4035-caja-x12-barritas-chocolate-y-avellanas-integra-8845?page=25",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "INTEGRA BARRA DOBLE CHOCOLATE",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "prov": "Caja x12 barritas - DOBLE CHOCOLATE - Integra",
+   "url": "https://conscienciav.adhoc.ar/shop/4039-caja-x12-barritas-doble-chocolate-integra-8849?page=26",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "SNACK CROWIE GREEN CROP PAPINES",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "VENTO PEPAS DE CACAO CON FRUTOS ROJOS",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "HOLSOM BARRA PROTEICA DE CHOCOLATE",
+   "pide": {
+    "valor": 10,
+    "unidad": "",
+    "texto": "10"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "GRANGER PREMEZCLA PANCAKES PROTEICOS CHOCOLATE X400G",
+   "pide": {
+    "valor": 3,
+    "unidad": "",
+    "texto": "3"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "GRANGER PREMEZCLA PANCAKES PROTEICOS VAINILLA X400G",
+   "pide": {
+    "valor": 3,
+    "unidad": "",
+    "texto": "3"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "ETOSHA FILETE SABORIZADO X6U",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Filete saborizado x6u - Etosha",
+   "url": "https://conscienciav.adhoc.ar/shop/4068-filete-saborizado-x6u-etosha-8878?page=26",
+   "motivo": "la equivalencia no esta confirmada (sugerido_alto)"
+  },
+  {
+   "bv": "INTEGRA GALLETITAS MANI Y ALMENDRA 72G",
+   "pide": {
+    "valor": 10,
+    "unidad": "",
+    "texto": "10"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "CONOSUD MIX CHOP SUEY CONGELADO X1KG",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Products | ConscienciaV",
+   "url": "https://conscienciav.adhoc.ar/shop?search=Mix%20CHOP%20SUEY%20CONGELADO%20x1kg%20-%20Conosud",
+   "motivo": "la equivalencia apunta al titulo de la pagina, no a un producto"
+  },
+  {
+   "bv": "CONOSUD WOK DE VEGETALES 1KG",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Wok de VEGETALES CONGELADOS x1kg - Conosud",
+   "url": "https://conscienciav.adhoc.ar/shop/4180-wok-de-vegetales-congelados-x1kg-conosud-8988?page=29",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "ALUNEXA RESVERATROL 50CAP",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "SOYLAND QUESOJA 360G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "NUTRIRAW ALFAJOR BLACK CACA Y DATILES SIN AZUCAR",
+   "pide": {
+    "valor": 6,
+    "unidad": "",
+    "texto": "6"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "MUNDO VEGETAL MEDALLONES ZANAHORIA, CEBOLLA Y QUINOA X4",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Medallones de ZANAHORIA, cebolla, quinoa x4u - Mundo Vegetal",
+   "url": "https://conscienciav.adhoc.ar/shop/446-medallones-de-zanahoria-cebolla-quinoa-x4u-mundo-vegetal-4743?page=8",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "ORALI TAPAS DE EMPANADAS SIN TACC",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Tapa de empanadas SIN TACC - Orali",
+   "url": "https://conscienciav.adhoc.ar/shop/773-tapa-de-empanadas-sin-tacc-orali-4921?page=25",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "MUNDO VEGETAL MILANESAS DE ESPINACA X4",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Milanesas de ESPINACA x4u - Mundo Vegetal",
+   "url": "https://conscienciav.adhoc.ar/shop/448-milanesas-de-espinaca-x4u-mundo-vegetal-4753?page=7",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "BRAVA BARRA CASTAÑAS, DATILES Y CHOCOLATE",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "ORALI PASCUALINA SIN TACC",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Pascualina SIN TACC - Orali",
+   "url": "https://conscienciav.adhoc.ar/shop/772-pascualina-sin-tacc-orali-4814?page=23",
+   "motivo": "la equivalencia no esta confirmada (sugerido_alto)"
+  },
+  {
+   "bv": "MUNDO VEGETAL REBOZADOR PROTEICO X350G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Rebozador PROTEICO x350g - Mundo Vegetal",
+   "url": "https://conscienciav.adhoc.ar/shop/458-rebozador-proteico-x350g-mundo-vegetal-4873?page=2&category=11",
+   "motivo": "la equivalencia no esta confirmada (sugerido_alto)"
+  },
+  {
+   "bv": "CONOSUD MIX PARA TACOS",
+   "pide": {
+    "valor": 1,
+    "unidad": "kg",
+    "texto": "1 kg"
+   },
+   "prov": "Mix p/TACOS CONGELADO x1kg - Conosud",
+   "url": "https://conscienciav.adhoc.ar/shop/4133-mix-p-tacos-congelado-x1kg-conosud-8943?page=28",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "MUNDO VEGETAL PREMEZCLA PARA PIZZA PROTEICA X450G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Premezcla para PIZZA de QUINOA x450g - Mundo Vegetal",
+   "url": "https://conscienciav.adhoc.ar/shop/457-premezcla-para-pizza-de-quinoa-x450g-mundo-vegetal-4861?page=2&category=11",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "FELICES LAS VACAS BARRAS PROTEICAS CAJU Y DATILES",
+   "pide": {
+    "valor": 10,
+    "unidad": "",
+    "texto": "10"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "ORALI ÑOQUIS DE ESPINACA SIN TACC X500G",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "prov": "ÑOQUIS de ESPINACA SIN TACC x500g - Orali",
+   "url": "https://conscienciav.adhoc.ar/shop/776-noquis-de-espinaca-sin-tacc-x500g-orali-4761?page=11",
+   "motivo": "la equivalencia no esta confirmada (sugerido_alto)"
+  },
+  {
+   "bv": "FELICES LAS VACAS DULCE DE LECHE DE ALMENDRA X250G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Dulce de leche de almendras x250g - Felices",
+   "url": "https://conscienciav.adhoc.ar/shop/195-dulce-de-leche-de-almendras-x250g-felices-5132?page=16",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "FELICES LAS VACAS BARRAS PROTEICAS PISTACHO Y DATILES",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "NUTRIRAW BARRA PROTEICA DE MANI S/AZUCAR X1",
+   "pide": {
+    "valor": 10,
+    "unidad": "",
+    "texto": "10"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "FELICES LAS VACAS PROVOLETA PROVOLONE DE ALMENDRAS X250G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "PROVOLETA de almendras x250g - Felices",
+   "url": "https://conscienciav.adhoc.ar/shop/225-provoleta-de-almendras-x250g-felices-5442?page=21",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "FOLIVORA MILANESA DE QUINOA,LENTEJA Y VEGETALES ASADOS X2U",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "FOLIVORA MILANESA ESPINACA Y QUESO X2U",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "FOLIVORA MILANESA DE KALE,YAMANI,HONGOS X2U",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "FOLIVORA MILANESA DE CALABAZA,TOFU,FRUTOS SECOS X2U",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "FOLIVORA NUGGETS DE BROCOLI Y VERDEO X300GR",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "FOLIVORA NUGGETS DE GARBANZO Y SEMILLAS X300GR",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "RUFFO CAFE COLOMBIA MOLIDO 100G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "RUFFO CAFE BRASIL MOLIDO 250G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "RUFFO CAFE COLOMBIA MOLIDO 250G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "NOTCO NOT MILA MEAT X2",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "ALUNEXA CITRATO DE MAGNESIO X 50CAP",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Products | ConscienciaV",
+   "url": "https://conscienciav.adhoc.ar/shop?search=Citrato%20de%20magnesio%20x%2050%20capsulas-%20ALUNEXA",
+   "motivo": "la equivalencia apunta al titulo de la pagina, no a un producto"
+  },
+  {
+   "bv": "MUNDO VEGETAL PANCAKES PROTEICOS AVENA ALMENDRA Y SEMILLAS DE ZAPALLO",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "VENTO REBOZADOR PROTEICO 500G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "LADDU ALFAJOR PROTEICO RELLENO PISTACHO",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "LADDU ALFAJOR PROTEICO RELLENO MANI",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "LADDU ALFAJOR PROTEICO RELLENO CHOCOLATE",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "SAN LUCAS GRANOLA FRUTOS SECOS S/AZUCAR X250GR",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "2GOOD BARRA PROTEICA COCO Y D.DE LECHE",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "2GOOD BARRA PROTEICA YOGUR DE FRUTILLA",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "2GOOD BARRA PROTEICA SALTED CARAMEL",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "2GOOD BARRA PROTEICA CHOCOLATE",
+   "pide": {
+    "valor": 12,
+    "unidad": "",
+    "texto": "12"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "CERAL FIDEOS TIRABUZON PROTEICOS GARBANZO Y ARVEJA X250GR S/TACC",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "CONOSUD RELLENO DE ESPINACA 1KG",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Relleno de ESPINACA CONGELADO x1kg - Conosud",
+   "url": "https://conscienciav.adhoc.ar/shop/4153-relleno-de-espinaca-congelado-x1kg-conosud-8962?page=28",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "DAHI YOGUR PROTEICO FRUTOS ROJOS",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "DAHI YOGUR PROTEICO NEUTRO",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "DAHI YOGUR PROTEICO VAINILLA",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Yogur firme descremado VAINILLA - Dahi",
+   "url": "https://conscienciav.adhoc.ar/shop/972-yogur-firme-descremado-vainilla-dahi-5556?page=24",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "BIBA BEBIDA PROTEICA SABOR VAINILLA 500ML",
+   "pide": {
+    "valor": 3,
+    "unidad": "",
+    "texto": "3"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "VIVET CREMA DE CAJU SABOR FINAS HIERBAS",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "INTEGRA GRANOLA PROTEICA PASTA DE MANI",
+   "pide": {
+    "valor": 2,
+    "unidad": "kg",
+    "texto": "2 kg"
+   },
+   "prov": "Granola PROTEICA PASTA DE MANI x250g - Integra",
+   "url": "https://conscienciav.adhoc.ar/shop/828-granola-proteica-pasta-de-mani-x250g-integra-5221?page=17",
+   "motivo": "la equivalencia no esta confirmada (sugerido_alto)"
+  },
+  {
+   "bv": "VIVET CREMA DE CAJU SABOR NATURAL",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "VIVET CREMA DE CAJU SABOR ACEITUNAS",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "CERAL TOSTADAS DE SALVADO 200G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "TOSTADAS de SALVADO x200g - Ceral",
+   "url": "https://conscienciav.adhoc.ar/shop/2226-tostadas-de-salvado-x200g-ceral-5525?page=24",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "CERAL TOSTADAS DE SALVADO SIN SAL 200G",
+   "pide": {
+    "valor": 2,
+    "unidad": "",
+    "texto": "2"
+   },
+   "prov": "TOSTADAS de SALVADO S/SAL x200g - Ceral",
+   "url": "https://conscienciav.adhoc.ar/shop/2225-tostadas-de-salvado-s-sal-x200g-ceral-5524?page=24",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "INTEGRA GRANOLA PROTEICA PASTA DE MANI 700G",
+   "pide": {
+    "valor": 2,
+    "unidad": "kg",
+    "texto": "2 kg"
+   },
+   "prov": "Granola PROTEICA PASTA DE MANI x250g - Integra",
+   "url": "https://conscienciav.adhoc.ar/shop/828-granola-proteica-pasta-de-mani-x250g-integra-5221?page=17",
+   "motivo": "la equivalencia no esta confirmada (sugerido_medio)"
+  },
+  {
+   "bv": "RUFFO CAFE MOLIDO ETIOPIA 250G",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "VANCOUVER BARRA PROTEICA CHOCOLATE Y ALMENDRAS",
+   "pide": {
+    "valor": 10,
+    "unidad": "",
+    "texto": "10"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "VANCOUVER BARRA PROTEICA CHOCOLATE Y AVELLANAS",
+   "pide": {
+    "valor": 10,
+    "unidad": "",
+    "texto": "10"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "VANCOUVER BARRA PROTEICA CHOCO BLANCO Y NUECES",
+   "pide": {
+    "valor": 10,
+    "unidad": "",
+    "texto": "10"
+   },
+   "motivo": "no hay equivalencia con este proveedor"
+  },
+  {
+   "bv": "NUTREE MEDALLONES CRIOLLA X4 SIN TACC",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Medallones de QUINOA y AZDUKI x4u - Nutree",
+   "url": "https://conscienciav.adhoc.ar/shop/3200-medallones-de-quinoa-y-azduki-x4u-nutree-4735?page=8#attribute_values=129",
+   "motivo": "dos productos de Buena Vida apuntan a este mismo producto: una equivalencia esta mal"
+  },
+  {
+   "bv": "NUTREE MEDALLONES DE QUINOA Y AZDUKI X4U",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Medallones de QUINOA y AZDUKI x4u - Nutree",
+   "url": "https://conscienciav.adhoc.ar/shop/3200-medallones-de-quinoa-y-azduki-x4u-nutree-4735?search=Medallones+de+QUINOA+y+AZDUKI+x4u+-+Nutree&order=name+asc#attribute_values=129",
+   "motivo": "dos productos de Buena Vida apuntan a este mismo producto: una equivalencia esta mal"
+  },
+  {
+   "bv": "BYGIRO PANCAKES CHOCOLATE",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Pancakes de CHOCOLATE x4u - Bygiro",
+   "url": "https://conscienciav.adhoc.ar/shop/3453-pancakes-de-chocolate-x4u-bygiro-5374?page=13",
+   "motivo": "dos productos de Buena Vida apuntan a este mismo producto: una equivalencia esta mal"
+  },
+  {
+   "bv": "BY GIRO PANCAKES CHOCOLATE 4U",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Pancakes de CHOCOLATE x4u - Bygiro",
+   "url": "https://conscienciav.adhoc.ar/shop/3453-pancakes-de-chocolate-x4u-bygiro-5374?search=Pancakes+de+CHOCOLATE+x4u+-+Bygiro&order=name+asc#attribute_values=89",
+   "motivo": "dos productos de Buena Vida apuntan a este mismo producto: una equivalencia esta mal"
+  },
+  {
+   "bv": "BY GIRO PANCAKES KETO 4U",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Pancakes KETO x4u - Bygiro",
+   "url": "https://conscienciav.adhoc.ar/shop/3457-pancakes-keto-x4u-bygiro-5378?search=Pancakes+KETO+x4u+-+Bygiro&order=name+asc#attribute_values=89",
+   "motivo": "dos productos de Buena Vida apuntan a este mismo producto: una equivalencia esta mal"
+  },
+  {
+   "bv": "BYGIRO PANCAKES KETO",
+   "pide": {
+    "valor": 1,
+    "unidad": "",
+    "texto": "1"
+   },
+   "prov": "Pancakes KETO x4u - Bygiro",
+   "url": "https://conscienciav.adhoc.ar/shop/3457-pancakes-keto-x4u-bygiro-5378?page=21#attribute_values=89",
+   "motivo": "dos productos de Buena Vida apuntan a este mismo producto: una equivalencia esta mal"
+  }
+ ],
+ "avisos": [
+  {
+   "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO FRUTILLA SIN AZUCAR",
+   "prov": "Yogur s/azucar sabor FRUTILLA - QU S.A.",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "CRUDDA COCO IOGO YOGUR DE LECHE DE COCO FRUTOS DEL BOSQUE SIN AZUCAR",
+   "prov": "Yogur s/azucar sabor FRUTOS DEL BOSQUE - QU S.A.",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "KYROS HUMMUS CLASICO",
+   "prov": "Hummus CLASICO - Kyros",
+   "cant": 3,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 3 unidades"
+  },
+  {
+   "bv": "SHIVA TOSTADITAS SARRACENO GERMINADO",
+   "prov": "Tostis SARRACENO activado - Shiva",
+   "cant": 2,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 2 unidades"
+  },
+  {
+   "bv": "SOYLAND TOFU AHUMADO",
+   "prov": "Tofu AHUMADO - Soyland",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "SOYLAND TOFU PESTO",
+   "prov": "Tofu PESTO - Soyland",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "VENTO BUDIN KETO PISTACHO + VENTO POSTRE DE PISTACHO KETO",
+   "prov": "Postre KETO de PISTACHO - Vento",
+   "cant": 2,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 2 unidades"
+  },
+  {
+   "bv": "VENTO DISCO PARA TARTA",
+   "prov": "Pascualina KETO - Vento",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "VENTO FIDEOS CINTAS CON H ALMENDRA",
+   "prov": "Fideos KETO CINTAS - Vento",
+   "cant": 2,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 2 unidades"
+  },
+  {
+   "bv": "VENTO ÑOQUIS KETO DE ESPINACA",
+   "prov": "Ñoquis KETO de ESPINACA - Vento",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "VENTO POSTRE DE LIMON KETO",
+   "prov": "Postre KETO de LIMON - Vento",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "YIN YANG TOSTADAS DE CHIA Y ARROZ INTEGRAL",
+   "prov": "Tostadas de CHIA y arroz integral - Yin Yang",
+   "cant": 2,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 2 unidades"
+  },
+  {
+   "bv": "YIN YANG TOSTADAS DE QUINOA Y ARROZ INTEGRAL",
+   "prov": "Tostadas de QUINOA y arroz integral - Yin Yang",
+   "cant": 2,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 2 unidades"
+  },
+  {
+   "bv": "KYROS HUMMUS DE AJO AHUMADO",
+   "prov": "Hummus de AJO AHUMADO - Kyros",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "QUIMYA YOGUR DE PIÑA S/AZUCAR",
+   "prov": "Yog COLCHON - PIÑA s/AZUCAR - Quimya",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "VENTO TARTA CAPRESE CON HARINA ALM",
+   "prov": "Tarta KETO CAPRESSE - Vento",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "QUIMYA YOGUR POWER PRO VAINILLA CARAMEL",
+   "prov": "Yog POWER PRO - VAINILLA CARAMEL - Quimya",
+   "cant": 2,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 2 unidades"
+  },
+  {
+   "bv": "QUIMYA S/AZUCAR FRUTOS DEL BOSQUE",
+   "prov": "Yog - ARANDANOS s/AZUCAR (de coco) - Quimya",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "SRISRI REPELENTE NATURAL",
+   "prov": "Repelente natural - Sri Sri",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "QUIMYA YOGUR POWER PRO CHOCOLATE",
+   "prov": "Yog POWER PRO - CHOCOLATE - Quimya",
+   "cant": 2,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 2 unidades"
+  },
+  {
+   "bv": "KYROS HUMMUS BABAGANUSH",
+   "prov": "Babaganush - Kyros",
+   "cant": 2,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 2 unidades"
+  },
+  {
+   "bv": "ZENISSIMO GALLETAS SALADAS SNACK X90GR",
+   "prov": "Salmas Galletitas Horneadas - Zenissimo",
+   "cant": 4,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 4 unidades"
+  },
+  {
+   "bv": "VENTO TARTA VERDURA Y QUESO CON H ALMENDRA",
+   "prov": "Tarta KETO de VERDURA y QUESO - Vento",
+   "cant": 1,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 1 unidades"
+  },
+  {
+   "bv": "PORONGO YERBA ORGANICA",
+   "prov": "Yerba organica - Porongo",
+   "cant": 2,
+   "motivo": "AVISAR: no pude leer el tamano del envase, cargo 2 unidades"
+  }
+ ]
+}

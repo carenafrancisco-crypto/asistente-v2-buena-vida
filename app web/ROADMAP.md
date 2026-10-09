@@ -68,6 +68,112 @@ adelante, si alguna vez hace falta. No ahora.
 
 ---
 
+## Rediseño UI a "app operativa" (2026-07-21)
+
+Tati rechazo el look anterior (folleto: prosa de marketing, datos MOCK en el
+dashboard, cuadrados con aire, sin navegacion clara, serif tipo pagina de ventas).
+Pidio clonar el FUNCIONAMIENTO de la desktop (una sola pantalla por funcion) con
+estilo "Toyota": denso, claro, practico, sin explicaciones.
+
+Hecho:
+- Shell nuevo (`base.html`): header verde con estado (Sheet/Dux) + fila de PESTANAS
+  arriba (las 6 funciones de la desktop), sin sidebar. Fuente Segoe UI, paleta de la
+  desktop (verde #2d6a4f, gris #e9edeb, naranja alerta).
+- Pantalla operativa unica del pedido (`orders/index.html` + `static/js/orders.js`):
+  franja de control (Localidad/Semana/Umbral segmentados + "Cargar productos") ->
+  tarjetas por proveedor (colapsadas) -> barra de accion fija abajo (metricas en vivo
+  + "Generar pedido (Excel)"). Igual mecanica que la desktop: elegir -> cargar ->
+  tildar/ajustar -> generar, TODO en una pantalla. Carga por AJAX (`GET
+  /api/orders/review` JSON), genera por `POST /orders/export`.
+- Dashboard brochure + mocks ELIMINADO: `/` y `/dashboard` redirigen a `/orders`.
+- Ruta vieja de 2 pasos (`/orders/review`) sacada; template quedo huerfano.
+- Bug CSS: `display:flex/grid` pisaba el atributo `hidden` (modales y detalle de
+  alertas siempre visibles). Fix: `[hidden]{display:none!important}`.
+- CSS de compat para que control/sync/productos no queden sin estilo (tablas y
+  paneles funcionales en la paleta nueva). Faltan pasar 1:1 al estilo nuevo.
+- Verificado en navegador: cargar 284 productos SJ sem1, 17 tarjetas, metricas
+  284/17/$1.716.066, generar habilitado, alertas colapsadas. Control rapido OK.
+
+## Backlog / proxima sesion (anotado 2026-07-21)
+
+### 0. Arranque de la proxima sesion
+- [ ] SEGUIR con el rediseño a app operativa. Pasar fino Sync Dux y Productos sin
+      datos al estilo nuevo (hoy funcionan con CSS de compat, falta pulido 1:1).
+- [ ] PASADA DE BUGS: revisar toda la app buscando errores + oportunidades de mejora
+      (el diff web vs desktop tiene que seguir dando IDENTICO; probar generar de
+      verdad y abrir el zip; probar extraordinario en la pantalla nueva; celular).
+- [ ] Limpiar huerfanos del rediseño: `orders/review.html`, `dashboard.html`,
+      `dashboard_service` e import `build_dashboard_context` quedaron sin uso.
+
+### 1. Captura de pendientes / encargues multi-canal (Telegram, Alexa, HomeAssistant)
+Idea de Tati: cuando un empleado o ella notan que falta algo, o un cliente encarga
+algo que no hay, mandar un mensaje al bot ("anota que tengo que comprar tal cosa") y
+que caiga en una lista de pendientes que despues alimenta el pedido (sobre todo el
+extraordinario).
+- [ ] Bot de Telegram: recibe texto y notas de voz. Nota de voz -> texto (Whisper/IA).
+- [ ] Endpoint webhook unico para que empujen Telegram / Alexa / Google / HomeAssistant.
+- [ ] Lista de pendientes: `{ texto, quien, fecha, localidad?, estado }`. Estados:
+      pendiente -> pedido -> recibido. Persistencia (JSON/DB con backup).
+- [ ] Pestaña "Pendientes / encargues" en la app. Match difuso al catalogo por IA
+      ("castañas" -> SKU real). Si no matchea, queda como "producto nuevo a evaluar".
+- [ ] Volcar pendientes al pedido extraordinario con un clic.
+- [ ] Confirmacion de vuelta por el mismo canal ("anotado: X, sumado a El Trebol").
+
+### 2. Modulo IA copiloto de compras (el asistente que mira todo)
+Que este mirando el Sheet (ideales, stock) + Dux via API (ventas, altas, stock,
+costos) y le avise a Tati que pedir, que ajustar y que se esta olvidando.
+- [ ] Altas nuevas en Dux sin ideal cargado -> sugerir ideal y proveedor.
+- [ ] Sugerir stock ideal por historico (portar `_sugerir_stock_ideal_historico` de la
+      desktop). Subir ideal si hay quiebres repetidos; bajar si hay sobre-stock.
+- [ ] Productos que se dejaron de vender -> candidatos a bajar ideal / discontinuar.
+- [ ] "Olvidos": proveedor que toca esta semana y no se le pidio; critico sin pedir.
+- [ ] Cantidad mas fina que ideal-real: dias de cobertura / media movil de ventas.
+- [ ] Resumen diario/semanal ("hoy conviene pedir a X e Y; ojo Z que se queda corto").
+- [ ] Chat: "cuanto compre de X el mes pasado?", "que me falta del proveedor Y?".
+- [ ] Deteccion de estacionalidad / picos.
+
+### 3. Integraciones futuras (ecosistema)
+- [ ] Vincular con el ASISTENTE DE CARGA a paginas de proveedores: el pedido generado
+      se carga solo en la web del proveedor (ya existe ese proyecto en el ecosistema).
+- [ ] Vincular con el ERP PROPIO (ERPNext) que se esta desarrollando: stock, compras,
+      recepcion. Dux como fuente de ventas hasta el destete.
+
+### 4. Pulido / afilado del pedido (mejoras que veo, para hacerle la vida mas facil)
+- [x] Recordar ultima seleccion (localidad/semana/umbral) en el navegador (2026-07-22,
+      localStorage por modo, verificado con recarga).
+- [x] Buscador/filtro de productos dentro del pedido cargado (2026-07-22, filtra sin
+      acentos, contador de coincidencias, verificado en navegador).
+- [x] Editar cantidad tipeando (2026-07-22, input con coma decimal + botones +/- de
+      siempre, verificado). Falta: colapsar/expandir y marcar/desmarcar TODO global.
+- [ ] Mostrar por producto: ultima venta / dias de cobertura (contexto para decidir).
+- [ ] Enviar el pedido directo por WhatsApp al proveedor (la Sheet ya dice metodo
+      WSP/EXCEL y el telefono). Un clic -> mensaje armado.
+- [ ] Historial de pedidos generados: consultar y re-descargar el zip.
+- [ ] Borrador: guardar el estado del pedido a medio armar y retomar.
+- [ ] Celular de verdad: cargar desde el deposito con el telefono (responsive / PWA
+      instalable).
+- [ ] Login real multiusuario (varios empleados, quien genero cada pedido).
+- [ ] Desde "Productos sin datos": completar y volver al pedido sin recargar.
+
+### 5. Calidad / infra
+- [x] Cache de lectura del Sheet (2026-07-22): TTL 60s + reuso de cliente gspread en
+      google_sheets.py. Carga 4.0s -> 0.1s en repeticiones, datos identicos. La sync
+      invalida el cache antes del backup y despues de escribir.
+- [ ] Test automatico de paridad web vs desktop (convertir el diff en test que corre
+      solo).
+- [ ] Deploy al VPS (uvicorn + reverse proxy + secretos). Ya en la seccion de abajo.
+- [ ] Escrituras (sync Dux, guardar sugerencias) con backup fechado + confirmacion.
+
+### 6. Ideas de productos similares del mercado / open source (para robar lo bueno)
+- [ ] Min/max y punto de reorden por producto (replenishment clasico de inventario).
+- [ ] Lead time por proveedor (cuanto tarda) para pedir con anticipacion.
+- [ ] Clasificacion ABC de productos (los que mueven la plata primero).
+- [ ] Sugerencia de bulto/pack optimo (comprar por bulto cerrado si conviene).
+- [ ] Alertas de vencimientos (dietetica: productos con caducidad).
+- [ ] Panel simple de KPIs: quiebres del mes, fill rate, plata comprada por proveedor.
+
+---
+
 ## Estado actual (2026-07-20)
 
 - La web es un andamiaje FastAPI + templates server-side, congelado desde marzo 2026.
@@ -104,10 +210,18 @@ anterior. Primero las de solo lectura, al final las que escriben la Sheet.
 ### 1. Generar pedidos (pedido semanal)
 - [x] Calculo + Excel por proveedor. Diff web vs desktop: IDENTICO (San Jorge +
       El Trebol, semanas 1-4). `sheets_orders.py`, `order_export.py`.
-- [ ] Flujo interactivo: tildar/destildar productos, ajustar cantidad, override
-      P1/P2, tildar proveedor entero, alertas. Hoy la web exporta con los defaults
-      (todo tildado, cantidad calculada). ROCA grande = plomeria de UI sobre logica
-      ya verde.
+- [x] Flujo interactivo (2026-07-21): tarjetas por proveedor colapsables, tilde por
+      producto, cantidad +/- (0.5 kg frac / 1 u), toggle proveedor P1<->P2 (solo si
+      ambos tocan), checkbox de proveedor entero, marcar/desmarcar todos, panel de
+      alertas (datos incompletos), resumen en vivo (productos/proveedores/costo) +
+      modal de confirmacion con top proveedores. Export desde la seleccion editada
+      via POST /orders/export (no recalcula defaults). Verificado: POST con todos los
+      items y cantidad default da el MISMO zip que el export por defecto (paridad
+      intacta); destildar/editar se refleja. Archivos: `review.html`, `app.css`,
+      `order_service.build_orders_zip_from_selection`, campos nuevos en
+      `sheets_orders.build_order_review` (alt_supplier, both_available, metodo, step,
+      unit_cost, stock_real_str, original_qty) + alertas portadas de `cargar_datos`.
+      Pendiente menor: verificacion visual en navegador (server local en :8011).
 
 ### 2. Control rapido de stock (solo lectura)
 - [x] Muestreo prioritario (Critico/Atencion/Control) por localidad y cantidad.
@@ -116,8 +230,14 @@ anterior. Primero las de solo lectura, al final las que escriben la Sheet.
 
 ### 3. Pedido extraordinario (solo lectura para calcular)
 - [x] Urgencias fuera de semana. Port fiel de `cargar_pedido_extraordinario_v2`
-      (con mask_completo). Diff vs desktop: IDENTICO (8 combos). Falta la UI
-      interactiva (misma roca que el semanal).
+      (con mask_completo). Diff vs desktop CERRADO 2026-07-21: IDENTICO en los 8
+      combos (San Jorge + El Trebol x semanas 1-4), item por item por proveedor
+      (CODIGO, producto, stock real, cantidad). Ambos lados leyendo la MISMA Sheet
+      viva. Falta la UI interactiva (misma roca que el semanal).
+      NOTA para la UI interactiva: `_cargar_extra_df` hoy NO trae `ProveedorExtra2`
+      (la desktop lo usa para el toggle p1->p2 por producto, lineas 2371-2380).
+      Cuando se arme la UI del extraordinario hay que agregarlo. Para el export por
+      defecto (todo tildado, sin override) no hace falta: por eso el diff da igual.
 - [ ] Pedido a proveedor puntual (nuevo v4.17). Port de `cargar_pedido_por_proveedor`.
 - [ ] Recalibracion extra.
 
@@ -128,9 +248,19 @@ anterior. Primero las de solo lectura, al final las que escriben la Sheet.
 - [ ] (escribe Sheet) Guardar sugerencias de stock ideal / proveedores.
 
 ### 5. Sincronizar con Dux (ESCRIBE la Sheet) - va al final
-- [ ] Traer de Dux, actualizar `Stock real y codigos de product`, sincronizar
-      catalogo (altas/bajas). Port de `_importar_dux` / `_sync_procesar`.
-      Segundo escritor de la Sheet: backup + confirmacion antes de habilitar.
+- [x] Port de `_importar_dux` / `_sync_procesar` / `sincronizar_stock` (2026-07-22).
+      La sync vieja escribia en Supabase (proyecto MUERTO, dominio no resuelve: ese
+      era el error `getaddrinfo failed`). Reescrito `dux_sync_service.py`: Dux ->
+      Sheet igual que la desktop. Log de progreso en vivo (poll `/api/sync/status`
+      cada 2s), boton Cancelar (solo corta durante la descarga, antes de escribir),
+      confirmacion en el navegador antes de arrancar, backup fechado automatico de
+      las 2 hojas en `backups_sheet/` ANTES de escribir (si el backup falla, no se
+      escribe). Pausa 6s entre paginas (paridad desktop; la vieja usaba 1.5s).
+      Verificado: token Dux OK (3153 items), backup real OK, escritura round-trip
+      probada en pestana descartable de la Sheet real (gspread 6.2.1, resize OK),
+      encabezados de ambas hojas IDENTICOS a los de la desktop (dry-run con hoja
+      Stock real, 3340 filas). Falta: primera corrida completa en vivo (la dispara
+      Tati desde /sync; ~7 min por 64 paginas x 6s).
 
 ### 6. Productos sin datos (ESCRIBE la Sheet) - va al final
 - [ ] Detectar y corregir stock ideal / proveedor. Port de `_cargar_sin_datos` /
@@ -175,4 +305,23 @@ anterior. Primero las de solo lectura, al final las que escriben la Sheet.
   "sheets" en config/db. Verificado con datos reales: diff web vs desktop, 8 combos
   (San Jorge + El Trebol x semanas 1-4), IDENTICO por proveedor. Bug corregido:
   round(stock_real,2) corria el borde del .1f en fraccionados (la desktop usa float
-  crudo). Pendiente menor: diff del extraordinario.
+  crudo).
+- 2026-07-21: diff del extraordinario CERRADO. Script temporal comparo item por item
+  (por proveedor) el output web vs desktop en los 8 combos, ambos leyendo la Sheet
+  viva (desktop via _init_drive, no el xlsx local). 0 diferencias. Etapa 1 solo-lectura
+  del extraordinario queda 100% verde. Detectado para tarea 1: falta ProveedorExtra2
+  en _cargar_extra_df para el toggle de proveedor de la UI interactiva.
+- 2026-07-22: Sync Dux -> Sheet portada de la desktop (ver seccion 5). Adios camino
+  Supabase en la sync (el proyecto Supabase ya no existe). Nuevo: log en vivo +
+  cancelar + confirmacion + backup automatico. `iniciar_app_web.bat` para levantar
+  la app con doble click (sin --reload para no matar una sync en curso).
+- 2026-07-22 (pt2): DECISION de Tati: la sync se sigue haciendo en la DESKTOP; la
+  web lee la misma Sheet y no necesita escribir. El boton de sync web queda con su
+  confirmacion, para el futuro VPS. Batch impacto/esfuerzo: cache Sheet (40x mas
+  rapido, mata el 429), recordar seleccion, buscador en el pedido, cantidad
+  tipeada. Todo verificado en navegador (Playwright) + export zip real integro.
+- 2026-07-21: flujo interactivo del pedido semanal LISTO (gemela exacta de la desktop:
+  las 5 funciones). ProveedorExtra2 agregado tambien al extraordinario (toggle). Nuevo
+  camino de export POST desde la seleccion editada. .env local: DATA_BACKEND=sheets +
+  GOOGLE_CREDENTIALS_PATH apuntando al service account de `app local`. Verificado con
+  Sheet real (paridad POST-default == GET-default) y HTTP 200 en /orders/review.

@@ -1,28 +1,83 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="panel">
-  <div class="panel-header">
-    <div>
-      <p class="eyebrow">Pedidos operativos</p>
-      <h2>Elegir flujo</h2>
+<div class="page-title">
+  <h1>{{ mode_label }}</h1>
+  <span class="sub">Elegi localidad, semana y umbral. Carga, tilda y genera.</span>
+</div>
+
+<div class="controls" id="controls" data-mode="{{ selected_mode }}">
+  <div class="ctl">
+    <label>Localidad</label>
+    <div class="seg" data-group="location">
+      <button data-val="san-jorge" class="on">San Jorge</button>
+      <button data-val="el-trebol">El Trebol</button>
     </div>
   </div>
-
-  <div class="callout">
-    <p>En V5 el pedido semanal y el extraordinario comparten la misma base de productos, stock, costos y proveedores.</p>
-    <p>Eso nos deja crecer rapido sin duplicar logica.</p>
+  <div class="ctl">
+    <label>Semana</label>
+    <div class="seg" data-group="week">
+      <button data-val="1" class="on">1</button>
+      <button data-val="2">2</button>
+      <button data-val="3">3</button>
+      <button data-val="4">4</button>
+    </div>
   </div>
-
-  <div class="mode-grid">
-    {% for item in modes %}
-    <article class="card {% if item.code == selected_mode %}selected{% endif %}">
-      <p class="card-label">{{ item.label }}</p>
-      <p class="muted">{{ item.description }}</p>
-      <a class="button primary" href="/orders/review?mode={{ item.code }}&location=san-jorge&week=1&threshold=0.3">San Jorge</a>
-      <a class="button secondary" href="/orders/review?mode={{ item.code }}&location=el-trebol&week=1&threshold=0.3">El Trebol</a>
-    </article>
-    {% endfor %}
+  <div class="ctl">
+    <label>Pedir si stock &le;</label>
+    <div class="seg" data-group="threshold">
+      <button data-val="0">0%</button>
+      <button data-val="0.1">10%</button>
+      <button data-val="0.2">20%</button>
+      <button data-val="0.3" class="on">30%</button>
+      <button data-val="0.4">40%</button>
+      <button data-val="0.5">50%</button>
+    </div>
   </div>
-</section>
+  <div class="spacer"></div>
+  <button class="btn primary" id="btn-load">Cargar productos</button>
+</div>
+
+<div class="search-row" id="search-row" hidden>
+  <input type="text" id="search-input" placeholder="Buscar producto en el pedido...">
+  <span class="match-count" id="search-count"></span>
+  <button class="clear-btn" id="search-clear" hidden>limpiar</button>
+</div>
+
+<div class="results" id="results">
+  <div class="hint-row">Toca "Cargar productos" para traer las sugerencias.</div>
+</div>
+
+<div class="actionbar">
+  <div class="metrics">
+    <div class="metric"><span>Productos</span><strong id="m-prod">0</strong></div>
+    <div class="metric"><span>Proveedores</span><strong id="m-sup">0</strong></div>
+    <div class="metric"><span>Costo estimado</span><strong id="m-cost">$0</strong></div>
+  </div>
+  <button class="btn ghost sm" id="btn-top" disabled>Top proveedores</button>
+  <div class="spacer"></div>
+  <span class="status" id="status"></span>
+  <button class="btn primary" id="btn-gen" disabled>Generar pedido (Excel)</button>
+</div>
+
+<div class="backdrop" id="modal" hidden>
+  <div class="modal">
+    <h3>Confirmar pedido</h3>
+    <div class="msum" id="modal-sum"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modal-cancel">Cancelar</button>
+      <button class="btn primary" id="modal-gen">Confirmar y generar</button>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="top-modal" hidden>
+  <div class="modal">
+    <h3>Top proveedores por costo</h3>
+    <div class="msum" id="top-sum"></div>
+    <div class="modal-actions"><button class="btn primary" id="top-close">Cerrar</button></div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', path='/js/orders.js') }}"></script>
 {% endblock %}

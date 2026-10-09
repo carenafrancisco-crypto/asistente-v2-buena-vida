@@ -1,274 +1,285 @@
+"""Sync Dux -> Google Sheet. Port fiel de la desktop v4.17:
+dux_importar_stock + _sync_procesar + sincronizar_stock.
+
+Escribe la MISMA Sheet que usa la desktop. Antes de escribir hace backup
+fechado local de las dos hojas. Si el backup falla, NO escribe.
+"""
+import threading
 import time
-from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
 
 import httpx
+import pandas as pd
 
 from app.core.config import get_settings
-from app.core.db import get_supabase_admin_client
-from app.repositories.supabase_support import fetch_all_rows
+from app.core.google_sheets import (
+    invalidate_sheet_cache,
+    read_sheet_as_dataframe,
+    write_sheet_dataframe,
+)
 
 
 DUX_DEPOSITO_SAN_JORGE = 10752
 DUX_DEPOSITO_EL_TREBOL = 10754
 
+SHEET_STOCK_REAL = "Stock real y codigos de product"
+SHEET_STOCK = "Stock"
 
-def run_dux_sync() -> dict:
+BACKUP_ROOT = Path(__file__).resolve().parents[2] / "backups_sheet"
+
+
+class SyncCancelled(Exception):
+    pass
+
+
+def run_dux_sync(log=None, cancel_flag: threading.Event | None = None) -> dict:
+    def _log(text: str) -> None:
+        if log:
+            log(text)
+
     settings = get_settings()
     if not settings.dux_token:
         raise RuntimeError("Falta DUX_TOKEN en el .env.")
 
-    client = get_supabase_admin_client()
-    if client is None:
-        raise RuntimeError("No hay cliente admin de Supabase configurado.")
-
-    sync_run_response = client.table("sync_runs").insert(
-        {
-            "source": "dux",
-            "status": "running",
-            "stats": {},
-        }
-    ).execute()
-    sync_run_id = sync_run_response.data[0]["id"]
-
-    try:
-        items = _download_dux_items(settings.dux_base_url, settings.dux_token)
-        summary = _apply_dux_items(client, items, sync_run_id)
-        client.table("sync_runs").update(
-            {
-                "status": "success",
-                "stats": summary,
-            }
-        ).eq("id", sync_run_id).execute()
-        return summary
-    except Exception as exc:
-        client.table("sync_runs").update(
-            {
-                "status": "failed",
-                "error_text": str(exc),
-            }
-        ).eq("id", sync_run_id).execute()
-        raise
+    df_dux = _dux_importar_stock(settings, _log, cancel_flag)
+    return _sync_procesar(settings, df_dux, _log)
 
 
-def _download_dux_items(base_url: str, token: str) -> list[dict]:
-    items: list[dict] = []
+def _check_cancel(cancel_flag: threading.Event | None) -> None:
+    if cancel_flag and cancel_flag.is_set():
+        raise SyncCancelled("Importacion cancelada por el usuario.")
+
+
+def _dux_get(settings, endpoint: str, params: dict, cancel_flag, intentos: int = 5) -> dict:
+    url = f"{settings.dux_base_url}/{endpoint}"
+    headers = {"Authorization": settings.dux_token, "Content-Type": "application/json"}
+    ultimo = "HTTP 429"
+    for intento in range(intentos):
+        _check_cancel(cancel_flag)
+        try:
+            response = httpx.get(url, headers=headers, params=params, timeout=30.0)
+        except httpx.HTTPError as exc:
+            ultimo = f"{type(exc).__name__}: {exc}"
+            time.sleep(6 * (intento + 1))
+            continue
+        if response.status_code == 429 or response.status_code >= 500:
+            ultimo = f"HTTP {response.status_code}"
+            time.sleep(6 * (intento + 1))
+            continue
+        response.raise_for_status()
+        return response.json()
+    raise RuntimeError(f"Dux no respondio tras {intentos} intentos en '{endpoint}' ({ultimo}).")
+
+
+def _dux_importar_stock(settings, log, cancel_flag) -> pd.DataFrame:
+    todos = []
     offset = 0
     limit = 50
+    total = None
+
+    log("Conectando con Dux...")
+
     while True:
-        data = _dux_get(
-            base_url=base_url,
-            token=token,
-            endpoint="items",
-            params={"offset": offset, "limit": limit},
-        )
-        results = data.get("results", [])
-        items.extend(results)
-        if len(results) < limit:
-            break
+        _check_cancel(cancel_flag)
+
+        # Dux a veces devuelve una pagina corta o vacia en medio de la descarga.
+        # Eso no es fin de catalogo: se reintenta el mismo offset antes de aceptarlo.
+        for intento in range(3):
+            data = _dux_get(settings, "items", {"offset": offset, "limit": limit}, cancel_flag)
+            results = data.get("results", [])
+            if total is None:
+                paging = data.get("paging") or {}
+                if paging.get("total") is None:
+                    raise RuntimeError("Dux no informo 'paging.total'. Se aborta sin escribir nada.")
+                total = int(paging["total"])
+                log(f"Total de productos en Dux: {total}")
+            if len(results) == limit or offset + limit >= total:
+                break
+            log(f"  Dux devolvio {len(results)} de {limit} en el offset {offset}. Reintento {intento + 1}/3...")
+            time.sleep(6 * (intento + 1))
+
+        if len(results) < limit and offset + limit < total:
+            raise RuntimeError(
+                f"Dux corto la descarga en el offset {offset}: devolvio {len(results)} de {limit} "
+                f"despues de 3 reintentos ({len(todos)} de {total} productos). NO se escribio nada."
+            )
+
+        todos.extend(results)
+        log(f"  Importando... {len(todos)} / {total}")
+
         offset += limit
-        time.sleep(1.5)
-    return items
-
-
-def _dux_get(base_url: str, token: str, endpoint: str, params: dict | None = None) -> dict:
-    url = f"{base_url}/{endpoint}"
-    headers = {"Authorization": token, "Content-Type": "application/json"}
-    response = httpx.get(url, headers=headers, params=params or {}, timeout=30.0)
-    if response.status_code == 429:
+        if offset >= total:
+            break
         time.sleep(6)
-        response = httpx.get(url, headers=headers, params=params or {}, timeout=30.0)
-    response.raise_for_status()
-    return response.json()
 
-
-def _apply_dux_items(client, items: list[dict], sync_run_id: str) -> dict:
-    normalized_items = [_normalize_dux_item(item) for item in items]
-    normalized_items = [item for item in normalized_items if item["enabled"]]
-
-    products = fetch_all_rows(client, "products", "id,sku,name")
-    suppliers = fetch_all_rows(client, "suppliers", "id,name,normalized_name")
-    locations = fetch_all_rows(client, "locations", "id,code,dux_deposit_id")
-
-    product_by_sku = {row["sku"]: row for row in products}
-    supplier_by_normalized_name = {row["normalized_name"]: row for row in suppliers}
-    location_by_code = {row["code"]: row for row in locations}
-
-    new_products = []
-    new_suppliers = []
-    for item in normalized_items:
-        if item["sku"] not in product_by_sku:
-            new_products.append(
-                {
-                    "sku": item["sku"],
-                    "name": item["name"],
-                    "unit_type": "unit",
-                    "dux_item_id": item["sku"],
-                    "is_active": True,
-                }
-            )
-        supplier_key = item["supplier_normalized_name"]
-        if supplier_key and supplier_key not in supplier_by_normalized_name:
-            new_suppliers.append(
-                {
-                    "name": item["supplier_name"],
-                    "normalized_name": supplier_key,
-                    "whatsapp": None,
-                    "contact_channel": None,
-                    "active_weeks": [],
-                    "is_active": True,
-                }
-            )
-
-    if new_suppliers:
-        client.table("suppliers").upsert(
-            _dedupe_dicts(new_suppliers, "normalized_name"),
-            on_conflict="normalized_name",
-        ).execute()
-        suppliers = fetch_all_rows(client, "suppliers", "id,name,normalized_name")
-        supplier_by_normalized_name = {row["normalized_name"]: row for row in suppliers}
-
-    if new_products:
-        client.table("products").upsert(
-            _dedupe_dicts(new_products, "sku"),
-            on_conflict="sku",
-        ).execute()
-        products = fetch_all_rows(client, "products", "id,sku,name")
-        product_by_sku = {row["sku"]: row for row in products}
-
-    product_suppliers = fetch_all_rows(client, "product_suppliers", "product_id,supplier_id,priority,is_active")
-    known_product_supplier_pairs = {
-        (row["product_id"], row["supplier_id"], row["priority"]) for row in product_suppliers
-    }
-    known_product_supplier_any_priority = {
-        (row["product_id"], row["supplier_id"]) for row in product_suppliers
-    }
-    supplier_links = []
-    for item in normalized_items:
-        supplier_key = item["supplier_normalized_name"]
-        if not supplier_key:
-            continue
-        product_id = product_by_sku[item["sku"]]["id"]
-        supplier_id = supplier_by_normalized_name[supplier_key]["id"]
-        pair = (product_id, supplier_id, 1)
-        if pair in known_product_supplier_pairs or (product_id, supplier_id) in known_product_supplier_any_priority:
-            continue
-        known_product_supplier_pairs.add(pair)
-        known_product_supplier_any_priority.add((product_id, supplier_id))
-        supplier_links.append(
-            {
-                "product_id": product_id,
-                "supplier_id": supplier_id,
-                "priority": 1,
-                "is_active": True,
-            }
+    if not todos or len(todos) < total:
+        raise RuntimeError(
+            f"Descarga incompleta: {len(todos)} de {total} productos. NO se escribio nada."
         )
-    if supplier_links:
-        _upsert_in_chunks(client, "product_suppliers", supplier_links, "product_id,priority")
 
-    snapshots = []
-    snapshots_by_location = defaultdict(int)
-    for item in normalized_items:
-        product_id = product_by_sku[item["sku"]]["id"]
-        for location_code, stock_value in item["stock_by_location"].items():
-            location = location_by_code.get(location_code)
-            if not location:
-                continue
-            snapshots.append(
-                {
-                    "product_id": product_id,
-                    "location_id": location["id"],
-                    "sync_run_id": sync_run_id,
-                    "stock_real": stock_value,
-                    "unit_cost": item["unit_cost"],
-                    "source": "dux",
-                }
-            )
-            snapshots_by_location[location_code] += 1
+    log(f"Descarga completa: {len(todos)} productos.")
 
-    _insert_in_chunks(client, "stock_snapshots", snapshots)
+    rows = []
+    for item in todos:
+        _check_cancel(cancel_flag)
+        cod = str(item.get("cod_item", "")).strip()
+        nombre = str(item.get("item", "")).strip()
+        proveedor = ""
+        prov_obj = item.get("proveedor")
+        if prov_obj and prov_obj.get("proveedor"):
+            proveedor = str(prov_obj["proveedor"]).strip()
 
-    return {
-        "products_seen": len(normalized_items),
-        "products_created": len(_dedupe_dicts(new_products, "sku")),
-        "suppliers_created": len(_dedupe_dicts(new_suppliers, "normalized_name")),
-        "stock_snapshots_created": len(snapshots),
-        "san_jorge_snapshots": snapshots_by_location["san-jorge"],
-        "el_trebol_snapshots": snapshots_by_location["el-trebol"],
-    }
-
-
-def _normalize_dux_item(item: dict) -> dict:
-    supplier_name = ""
-    supplier = item.get("proveedor")
-    if supplier and supplier.get("proveedor"):
-        supplier_name = str(supplier["proveedor"]).strip()
-
-    stock_by_location = {
-        "san-jorge": 0.0,
-        "el-trebol": 0.0,
-    }
-    for row in item.get("stock", []):
-        deposit_id = row.get("id")
         try:
-            stock_value = max(float(row.get("stock_real") or 0), 0.0)
+            costo = float(item.get("costo") or 0)
         except Exception:
-            stock_value = 0.0
-        if deposit_id == DUX_DEPOSITO_SAN_JORGE:
-            stock_by_location["san-jorge"] = stock_value
-        elif deposit_id == DUX_DEPOSITO_EL_TREBOL:
-            stock_by_location["el-trebol"] = stock_value
+            costo = 0.0
 
-    try:
-        unit_cost = float(item.get("costo") or 0)
-    except Exception:
-        unit_cost = 0.0
+        stock_sj = 0.0
+        stock_et = 0.0
+        for dep in item.get("stock", []):
+            dep_id = dep.get("id")
+            val = dep.get("stock_real")
+            try:
+                val = float(val) if val is not None else 0.0
+            except Exception:
+                val = 0.0
+            val = max(val, 0.0)
+            if dep_id == DUX_DEPOSITO_SAN_JORGE:
+                stock_sj = val
+            elif dep_id == DUX_DEPOSITO_EL_TREBOL:
+                stock_et = val
 
+        if str(item.get("habilitado", "S")).strip().upper() != "S":
+            continue
+
+        rows.append({
+            "Producto": nombre,
+            "CODIGO": cod,
+            "Proveedor_Dux": proveedor,
+            "Stock Real San Jorge": stock_sj,
+            "Stock Real El Trebol": stock_et,
+            "Costo Dux": costo,
+        })
+
+    return pd.DataFrame(rows)
+
+
+def _read(settings, worksheet: str) -> pd.DataFrame:
+    return read_sheet_as_dataframe(
+        spreadsheet_id=settings.google_spreadsheet_id,
+        worksheet_name=worksheet,
+        credentials_path=settings.google_credentials_path,
+    )
+
+
+def _write(settings, worksheet: str, df: pd.DataFrame) -> None:
+    write_sheet_dataframe(
+        spreadsheet_id=settings.google_spreadsheet_id,
+        worksheet_name=worksheet,
+        credentials_path=settings.google_credentials_path,
+        df=df,
+    )
+
+
+def _backup_sheets(settings, log) -> None:
+    """Backup fechado de las dos hojas ANTES de escribir. Falla = no se escribe."""
+    invalidate_sheet_cache()  # el backup lee la Sheet fresca, nunca del cache
+    stamp = datetime.now().strftime("%Y-%m-%d_%H%M%S")
+    carpeta = BACKUP_ROOT / f"_backup_{stamp}"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    for hoja in (SHEET_STOCK_REAL, SHEET_STOCK):
+        df = _read(settings, hoja)
+        if df.empty:
+            raise RuntimeError(f"Backup aborta: la hoja '{hoja}' vino vacia.")
+        nombre = hoja.replace(" ", "_") + ".csv"
+        df.to_csv(carpeta / nombre, index=False, encoding="utf-8-sig")
+    log(f"Backup de la Sheet guardado en {carpeta}")
+
+
+def _norm_cod(serie: pd.Series) -> pd.Series:
+    return serie.astype(str).str.strip()
+
+
+def _sincronizar_stock(df_dux: pd.DataFrame, df_stock: pd.DataFrame):
+    codigos_dux = set(df_dux["CODIGO"].astype(str).str.strip())
+    codigos_stock = set(df_stock["CODIGO"].astype(str).str.strip())
+    nuevos = codigos_dux - codigos_stock
+    eliminados = codigos_stock - codigos_dux
+
+    nuevos_df = df_dux[df_dux["CODIGO"].astype(str).str.strip().isin(nuevos)][["Producto", "CODIGO"]].copy()
+    nuevos_df["Proveedor"] = ""
+    nuevos_df["Proveedor 2"] = ""
+    nuevos_df["Stock Ideal San Jorge"] = 0
+    nuevos_df["Stock Ideal El Trebol"] = 0
+
+    # No eliminamos filas automaticamente: pueden tener configuracion manual valiosa.
+    df_actualizado = pd.concat([df_stock.copy(), nuevos_df], ignore_index=True)
+    return list(nuevos), list(eliminados), df_actualizado
+
+
+def _sync_procesar(settings, df_dux: pd.DataFrame, log) -> dict:
+    log(f"\nOK  {len(df_dux)} productos importados de Dux.")
+
+    _backup_sheets(settings, log)
+
+    # 1. Escribir hoja stock real (incluye costo)
+    log(f"\nActualizando '{SHEET_STOCK_REAL}'...")
+    df_sr = df_dux[["Producto", "CODIGO",
+                    "Stock Real San Jorge", "Stock Real El Trebol",
+                    "Costo Dux"]].copy()
+    df_sr.rename(columns={"CODIGO": "Codigo Producto"}, inplace=True)
+    _write(settings, SHEET_STOCK_REAL, df_sr)
+    log("  OK  Hoja de stock real actualizada.")
+
+    # 2. Sincronizar catalogo
+    log("\nAnalizando cambios en catalogo...")
+    si = _read(settings, SHEET_STOCK)
+    si.rename(columns={"CÓDIGO": "CODIGO"}, inplace=True)
+    si["CODIGO"] = _norm_cod(si["CODIGO"])
+    df_dux = df_dux.copy()
+    df_dux["CODIGO"] = _norm_cod(df_dux["CODIGO"])
+
+    nuevos, eliminados, df_actualizado = _sincronizar_stock(df_dux, si)
+
+    if not nuevos and not eliminados:
+        log("OK  Sin cambios en el catalogo.")
+    else:
+        if nuevos:
+            log(f"\n+  {len(nuevos)} producto(s) NUEVOS en Dux:")
+            for c in nuevos[:30]:
+                row = df_dux[df_dux["CODIGO"].astype(str).str.strip() == c]
+                nombre = row["Producto"].iloc[0] if not row.empty else "?"
+                log(f"    {c}  -  {nombre}")
+            if len(nuevos) > 30:
+                log(f"    ...y {len(nuevos) - 30} mas")
+
+        if eliminados:
+            log(f"\n-  {len(eliminados)} producto(s) ELIMINADOS de Dux:")
+            for c in eliminados[:30]:
+                row = si[si["CODIGO"].astype(str).str.strip() == c]
+                nombre = row["Producto"].iloc[0] if not row.empty else "?"
+                log(f"    {c}  -  {nombre}")
+            if len(eliminados) > 30:
+                log(f"    ...y {len(eliminados) - 30} mas")
+
+        log("\nGuardando catalogo...")
+        cols_orden = ["Producto", "Stock Ideal San Jorge", "Proveedor",
+                      "Proveedor 2", "CODIGO", "Stock Ideal El Trebol"]
+        cols_base = [c for c in cols_orden if c in df_actualizado.columns]
+        cols_extra = [c for c in df_actualizado.columns if c not in cols_base]
+        _write(settings, SHEET_STOCK, df_actualizado[cols_base + cols_extra])
+        log("  OK  Hoja 'Stock' actualizada.")
+
+        if nuevos:
+            log(
+                f"\nATENCION: Hay {len(nuevos)} producto(s) nuevos sin datos.\n"
+                "   Anda a 'Productos sin datos' para completarlos."
+            )
+
+    log(f"\n---- Completado {datetime.now().strftime('%H:%M')} ----")
     return {
-        "sku": str(item.get("cod_item", "")).strip(),
-        "name": str(item.get("item", "")).strip(),
-        "supplier_name": supplier_name,
-        "supplier_normalized_name": _normalize_supplier_name(supplier_name),
-        "unit_cost": unit_cost,
-        "enabled": str(item.get("habilitado", "S")).strip().upper() == "S",
-        "stock_by_location": stock_by_location,
+        "productos": len(df_dux),
+        "nuevos": len(nuevos),
+        "eliminados": len(eliminados),
     }
-
-
-def _normalize_supplier_name(value: str) -> str:
-    import re
-    import unicodedata
-
-    text = str(value or "").strip().upper()
-    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
-    text = re.sub(r"\([^)]*\)", " ", text)
-    text = re.sub(r"[.,;:_/-]+", " ", text)
-    text = re.sub(r"\bS\s*A\s*S\b", " ", text)
-    text = re.sub(r"\bS\s*R\s*L\b", " ", text)
-    text = re.sub(r"\bS\s*A\b", " ", text)
-    text = re.sub(r"\bSOCIEDAD ANONIMA\b", " ", text)
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def _dedupe_dicts(rows: list[dict], key: str) -> list[dict]:
-    seen = {}
-    for row in rows:
-        seen[row[key]] = row
-    return list(seen.values())
-
-
-def _upsert_in_chunks(client, table_name: str, rows: list[dict], on_conflict: str) -> None:
-    if not rows:
-        return
-    for chunk in _chunks(rows, 200):
-        client.table(table_name).upsert(chunk, on_conflict=on_conflict).execute()
-
-
-def _insert_in_chunks(client, table_name: str, rows: list[dict]) -> None:
-    if not rows:
-        return
-    for chunk in _chunks(rows, 500):
-        client.table(table_name).insert(chunk).execute()
-
-
-def _chunks(rows: list[dict], size: int) -> list[list[dict]]:
-    return [rows[index:index + size] for index in range(0, len(rows), size)]

@@ -1,0 +1,242 @@
+[
+ {
+  "product_id": "2502",
+  "cant": 4,
+  "nombre": "Arandanos Ocean Spray USA x 1kg",
+  "bv": "ARANDANOS ROJOS",
+  "url": "https://distribuidorapepino.com.ar/shop/fsarabs001-arandanos-ocean-spray-usa-x-1kg-2513",
+  "template_id": "2513",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "2251",
+  "cant": 1,
+  "nombre": "Arroz koshihikari (Sushi) x 1kg - Cundis",
+  "bv": "ARROZ PARA SUSHI KOSHIHARI",
+  "url": "https://distribuidorapepino.com.ar/shop/clarfbs001-arroz-koshihikari-sushi-x-1kg-2262",
+  "template_id": "2262",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4470",
+  "cant": 7,
+  "nombre": "Semillas de Chia x 1kg - Cundis",
+  "bv": "CHIA SEMILLLA",
+  "url": "https://distribuidorapepino.com.ar/shop/sechiakpq001-semillas-de-chia-x-1kg-x-1u-cundis-4532",
+  "template_id": "4532",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2644",
+  "cant": 1,
+  "nombre": "Ciruelas D`gen sin Carozo 110-132 x 5kg",
+  "bv": "CIRUELAS SIN CAROZO",
+  "url": "https://distribuidorapepino.com.ar/shop/fdcdsc110cj05-ciruelas-d-gen-sin-carozo-110-132-x-5kg-2652?search=CIRUELAS+CAROZO",
+  "template_id": "2652",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2033",
+  "cant": 3,
+  "nombre": "Fecula de Maiz x 1kg - Cundis",
+  "bv": "FECULA DE MAIZ MAICENA",
+  "url": "https://distribuidorapepino.com.ar/shop/hafemaiz001-fecula-de-maiz-x-1kg-cundis-2033",
+  "template_id": "2033",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2142",
+  "cant": 3,
+  "nombre": "Aceite de oliva extra virgen organico x 500ml x 1u - Frutos del Norte",
+  "bv": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 500CC",
+  "url": "https://distribuidorapepino.com.ar/shop/ayaaoeofn5001-aceite-de-oliva-extra-virgen-organico-x-500ml-x-1u-frutos-del-norte-2153",
+  "template_id": "2153",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "1691",
+  "cant": 10,
+  "nombre": "Harina de avena x 1kg - Cundis",
+  "bv": "HARINA DE AVENA",
+  "url": "https://distribuidorapepino.com.ar/shop/hahavbs001-harina-de-avena-x-1kg-cundis-1691",
+  "template_id": "1691",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2229",
+  "cant": 1,
+  "nombre": "Maiz frito tradicional español x 1kg - Cundis",
+  "bv": "MAIZ FRITO CLASICO",
+  "url": "https://distribuidorapepino.com.ar/shop/bsmaftbs001-maiz-frito-tradicional-espanol-x-1kg-2240",
+  "template_id": "2240",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "2011",
+  "cant": 1,
+  "nombre": "Levadura Natural en copos x 200grs x 1u - Titan",
+  "bv": "TITAN LEVADURA NUTRICIONAL EN COPOS 200G",
+  "url": "https://distribuidorapepino.com.ar/shop/valentcpq2001-levadura-natural-en-copos-x-200grs-x-1u-2011",
+  "template_id": "2011",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "2620",
+  "cant": 15,
+  "nombre": "Tutucas x 200grs",
+  "bv": "TUTUCA MAIZ INFLADO AZUCARADO",
+  "url": "https://distribuidorapepino.com.ar/shop/bstutbs200-tutucas-x-200grs-x-1u-2628",
+  "template_id": "2628",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "2161",
+  "cant": 1,
+  "nombre": "Aceite de lino prensado en frio x 250cc x 1u - Vitalika",
+  "bv": "VITALIKA ACEITE DE LINO 250CC",
+  "url": "https://distribuidorapepino.com.ar/shop/ayaalvbt25001-aceite-de-lino-prensado-en-frio-x-250cc-x-1u-2172?search=AYAALVBT25001&order=name+asc",
+  "template_id": "2172",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3061",
+  "cant": 2,
+  "nombre": "Pasta dental ayurvedica ultra blanqueadora Sudanta x 50grs x 1u - Sri ",
+  "bv": "SRI SRI PASTA DENTAL ULTRA BLANQUEADORA NARANJA 50G",
+  "url": "https://distribuidorapepino.com.ar/shop/cspdsubcj5001-pasta-dental-ayurvedica-ultra-blanqueadora-sudanta-x-50grs-x-1u-sri-sri-3090",
+  "template_id": "3090",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "1175",
+  "cant": 1,
+  "nombre": "Garrapiñada de mani x 1kg",
+  "bv": "GARRAPIÑADA DE MANI",
+  "url": "https://distribuidorapepino.com.ar/shop/bsgarmabs001-garrapinada-de-mani-x-1kg-1175?page=31",
+  "template_id": "1175",
+  "cambio_id": false,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3380",
+  "cant": 1,
+  "nombre": "Arandanos Rojos Deshidratados x 250grs x 1u - Cumana",
+  "bv": "CUMANA ARANDANOS ROJOS 250G",
+  "url": "https://distribuidorapepino.com.ar/shop/fsaracupq25001-arandanos-rojos-deshidratados-x-250grs-x-1u-cumana-3409?search=ARANDANOS+&order=name+asc",
+  "template_id": "3409",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "3129",
+  "cant": 3,
+  "nombre": "Aceite de oliva extra virgen organico x 250ml x 1u - Frutos del Norte",
+  "bv": "FRUTOS DEL NORTE ACEITE DE OLIVA ORGANICO EXTRA VIRGEN 250CC",
+  "url": "https://distribuidorapepino.com.ar/shop/ayaaoefn25001-aceite-de-oliva-extra-virgen-organico-x-250ml-x-1u-frutos-del-norte-3158",
+  "template_id": "3158",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "3071",
+  "cant": 3,
+  "nombre": "Pasta dental ayurvedica en gel Sudanta Encias sanas con hinojo y menta",
+  "bv": "SRI SRI PASTA DENTAL ENCIAS SANAS HINOJO Y MENTA LILA 50G",
+  "url": "https://distribuidorapepino.com.ar/shop/cspdashmc5001-pasta-dental-ayurvedica-en-gel-sudanta-encias-sanas-con-hinojo-y-menta-x-50grs-x-1u-sri-sri-3100",
+  "template_id": "3100",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "2396",
+  "cant": 1,
+  "nombre": "Albahaca x 1kg",
+  "bv": "ALBAHACA  SUELTO",
+  "url": "https://distribuidorapepino.com.ar/shop/esalbabs001-albahaca-x-1kg-2407",
+  "template_id": "2407",
+  "cambio_id": true,
+  "tiene_variantes": true
+ },
+ {
+  "product_id": "4148",
+  "cant": 1,
+  "nombre": "Barritas de Castañas de Caju y Chocolate semiamargo x 50grs x 12u x 1 ",
+  "bv": "QUE LO PALEO CASTAÑAS DE CAJU Y CHOCO SEMIAMARGO",
+  "url": "https://distribuidorapepino.com.ar/shop/bsbcpchsqlpcj012-barritas-de-castanas-de-caju-y-chocolate-semiamargo-x-50grs-x-12u-que-lo-paleo-4208",
+  "template_id": "4208",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4150",
+  "cant": 1,
+  "nombre": "Barritas de Avellanas y Chocolate Semiamargo x 50grs x 12u x 1 caja - ",
+  "bv": "QUE LO PALEO BARRITAS AVELLANA Y CHOCO SEMIAMARGO",
+  "url": "https://distribuidorapepino.com.ar/shop/bsbpachsqlpcj012-barritas-de-avellanas-y-chocolate-semiamargo-x-50grs-x-12u-que-lo-paleo-4210",
+  "template_id": "4210",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4292",
+  "cant": 1,
+  "nombre": "Barritas Proteicas Choco-Mani x 46grs x 10u x 1 caja - Entrenuts",
+  "bv": "ENTRE NUTS BARRA PROTEICA CHOCO MANI",
+  "url": "https://distribuidorapepino.com.ar/shop/bsbenpchmcj001-barritas-proteicas-choco-mani-x-46grs-x-10u-x-1-caja-entrenuts-4354?search=Entrenuts",
+  "template_id": "4354",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4298",
+  "cant": 1,
+  "nombre": "Barritas Proteicas Frutilla x 46grs x 10u x 1 caja - Entrenuts",
+  "bv": "ENTRE NUTS BARRA PROTEICA FRUTILLA DELI",
+  "url": "https://distribuidorapepino.com.ar/shop/bsbenpfrcj001-barritas-proteicas-frutilla-x-46grs-x-10u-x-1-caja-entrenuts-4360?search=Entrenuts",
+  "template_id": "4360",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4301",
+  "cant": 1,
+  "nombre": "Barritas Proteicas Lemon Pie x 46grs x 10u x 1 caja - Entrenuts",
+  "bv": "ENTRE NUTS BARRA PROTEICA LEMON PIE",
+  "url": "https://distribuidorapepino.com.ar/shop/bsbenplpcj001-barritas-proteicas-lemon-pie-x-46grs-x-10u-x-1-caja-entrenuts-4363?search=Lemon+Pie",
+  "template_id": "4363",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4295",
+  "cant": 1,
+  "nombre": "Barritas Proteicas Naranja - Chocolate x 46grs x 10u x 1 caja - Entren",
+  "bv": "ENTRE NUTS BARRA PROTEICA NARANJA CHOCO",
+  "url": "https://distribuidorapepino.com.ar/shop/bsbenpnchcj001-barritas-proteicas-naranja-chocolate-x-46grs-x-10u-x-1-caja-entrenuts-4357?search=Barritas+Proteicas+Choco",
+  "template_id": "4357",
+  "cambio_id": true,
+  "tiene_variantes": false
+ },
+ {
+  "product_id": "4226",
+  "cant": 3,
+  "nombre": "Cacao amargo en polvo alcalino x 1kg",
+  "bv": "CACAO AMARGO ALCALINO R",
+  "url": "https://distribuidorapepino.com.ar/shop/hacacapq001-cacao-amargo-en-polvo-alcalino-x-1kg-4288?search=CACAO+AMARGO+ALCALINO",
+  "template_id": "4226",
+  "cambio_id": false,
+  "tiene_variantes": true
+ }
+]
