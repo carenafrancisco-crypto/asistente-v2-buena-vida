@@ -264,7 +264,49 @@ def escribir_hoja(sheet_name, df):
         raise RuntimeError("No hay conexiÃ³n a Drive.")
 
 def modo_conexion():
-    return "Google Drive" if _drive_ok else "Archivo local"
+    return "Google Drive" if _drive_ok else "SIN CONEXION A GOOGLE"
+
+
+def revisar_salud():
+    """Dice si la app puede trabajar bien, y que hacer si no.
+
+    Devuelve dos listas: problemas y avisos. Cada uno es (que pasa, que hacer).
+
+    Existe porque si Google Drive falla, leer_excel() se cae SIN AVISAR a un Excel
+    del disco (stock_v3.xlsx) que puede estar viejo o no existir. El pedido sale con
+    datos de otra fecha y nadie se entera. El 2026-10-09, probando la app en una
+    carpeta recien bajada, fallo exactamente asi: el unico aviso era un cartelito
+    de 8 puntos que decia "Archivo local", que no suena a problema.
+    """
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    problemas, avisos = [], []
+
+    if not _drive_ok:
+        if os.path.exists(os.path.join(aqui, CREDENCIALES_JSON)):
+            problemas.append((
+                "No me puedo conectar a la planilla de Google.",
+                "Fijate que haya internet y volve a abrir la app. Si sigue igual, "
+                "avisale a Francisco antes de hacer ningun pedido."))
+        else:
+            problemas.append((
+                "Falta el archivo de la llave de Google (%s)." % CREDENCIALES_JSON,
+                "Copialo con un pendrive a esta misma carpeta y volve a abrir la app."))
+        if os.path.exists(os.path.join(aqui, ARCHIVO_EXCEL)):
+            problemas.append((
+                "Va a usar una copia vieja que quedo en esta computadora (%s)." % ARCHIVO_EXCEL,
+                "NO generes pedidos asi: las cantidades pueden estar desactualizadas."))
+        else:
+            problemas.append((
+                "Tampoco hay una copia de los datos en esta computadora.",
+                "Sin conexion a Google la app no puede armar ningun pedido."))
+
+    if not leer_token_dux():
+        avisos.append((
+            "No esta el token de Dux (el archivo .env).",
+            "Los pedidos se hacen igual. Lo unico que no vas a poder es traer el "
+            "stock desde Dux con el boton de importar."))
+
+    return problemas, avisos
 
 def _canon_col(nombre):
     s = str(nombre or "").strip().upper()
@@ -1163,6 +1205,14 @@ class App(tk.Tk):
         self.hist_provider_vars = {}
 
         self._ui()
+        self._avisar_si_algo_anda_mal()
+
+    def _avisar_si_algo_anda_mal(self):
+        """Un cartel al abrir, ademas de la franja, cuando hay algo que impide trabajar."""
+        if not getattr(self, "problemas_salud", None):
+            return
+        texto = "\n\n".join("%s\n\nQue hacer: %s" % (q, h) for q, h in self.problemas_salud)
+        messagebox.showerror("Revisar antes de hacer un pedido", texto)
 
     # â”€â”€ Header y tabs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
@@ -1182,6 +1232,27 @@ class App(tk.Tk):
         dux_txt = "  Dux API conectada  " if self.dux_token else "  Sin token Dux  "
         tk.Label(bar, text=dux_txt, font=("Segoe UI", 8, "bold"),
                  fg="white", bg=dux_bg, padx=6, pady=2).pack(side="left", padx=4)
+
+        # Franja de salud, siempre a la vista. Si algo esta mal tiene que saltar a los
+        # ojos y decir QUE HACER, no quedar en un cartelito que se pasa por alto.
+        self.problemas_salud, self.avisos_salud = revisar_salud()
+        if self.problemas_salud or self.avisos_salud:
+            rojo = bool(self.problemas_salud)
+            fondo = "#c1121f" if rojo else C_WARN_BG
+            letra = "white" if rojo else C_TEXT
+            franja = tk.Frame(self, bg=fondo, pady=6)
+            franja.pack(fill="x")
+            tk.Label(franja,
+                     text=("REVISAR ESTO ANTES DE HACER UN PEDIDO" if rojo else "Para tener en cuenta"),
+                     font=("Segoe UI", 10, "bold"), fg=letra, bg=fondo,
+                     anchor="w").pack(fill="x", padx=12)
+            for que, hacer in (self.problemas_salud + self.avisos_salud):
+                tk.Label(franja, text="- " + que, font=("Segoe UI", 9, "bold"),
+                         fg=letra, bg=fondo, anchor="w", justify="left",
+                         wraplength=930).pack(fill="x", padx=24)
+                tk.Label(franja, text="Que hacer: " + hacer, font=("Segoe UI", 9),
+                         fg=letra, bg=fondo, anchor="w", justify="left",
+                         wraplength=930).pack(fill="x", padx=36, pady=(0, 4))
 
         style = ttk.Style()
         style.theme_use("clam")
