@@ -97,23 +97,28 @@ de 6: seis veces el stock, en silencio. **El factor es `value / value_de_dux`, e
 **`id_sucursal` 2 = El Trebol**, confirmado contra una compra real (su `personal` dice
 "BUENA VIDA, EL TREBOL"). San Jorge todavia no esta confirmado del mismo modo.
 
-## 5. Dos cosas que frenan la carga, y son de Francisco y Tati
+## 5. Esto es reposicion de stock, no contabilidad
 
-### a) El papel dice "Pedido", no es la factura
+**Resuelto por Francisco el 2026-10-19.** Estos papeles no son facturas de ARCA y no hay
+que tratarlos como tales:
 
-Arriba dice **Pedido** y abajo **"Doc. no valido como factura"**. El numero 00052779 es el
-del pedido. Si se carga como compra con ese numero, cuando llegue la factura de verdad
-queda cargada dos veces o con el numero equivocado.
+- Son lo que el distribuidor **mando de verdad**, dias despues del pedido. A veces manda lo
+  pedido, a veces manda lo que hay. **El papel gana siempre sobre el pedido generado**: las
+  cantidades salen del papel, nunca del pedido.
+- Se cargan **como compra**, con el numero que trae el papel en `nro_comprobante`.
+- Ninguno de los 59 endpoints de Dux es un ajuste de stock. `POST /v2/compras` con
+  `id_deposito` es la unica forma de que la mercaderia entre al deposito, asi que por ahi va.
 
-### b) Las compras que hay en Dux no tienen renglones
+**No volver a frenar la carga** por que el papel diga "Pedido" o "Documento no valido como
+factura", ni por que las compras que ya estan en Dux vengan sin renglones. Las dos cosas ya
+se preguntaron y la respuesta fue que no importan.
 
-Se miraron las 20 compras de agosto a octubre: **ninguna trae items**. Y los numeros de
-comprobante son automaticos (`8888888888888888888890417`), no el numero del proveedor.
+### Lo unico que si frena
 
-No se puede distinguir si Dux no devuelve los renglones en el listado, o si las compras se
-cargan sin detalle. Si es lo segundo, significa que **hoy las compras se cargan como un
-total para contabilidad y el stock no entra por ahi**, y cargar con renglones seria una
-practica nueva. Eso lo decide Tati con el contador, no el programa.
+**Un papel sin nombre de distribuidor no se carga.** Sin proveedor no hay `id_proveedor`, y
+sin eso Dux rechaza la compra. Varios de los papeles escritos a mano no dicen de quien son:
+en ese caso **se pregunta**, no se adivina. El indice de `boletas/INDICE.md` los tiene
+separados por eso.
 
 ## 6. El freno que no se puede olvidar
 
