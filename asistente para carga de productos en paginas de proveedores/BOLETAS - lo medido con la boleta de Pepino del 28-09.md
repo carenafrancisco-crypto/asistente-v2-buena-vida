@@ -110,8 +110,22 @@ que tratarlos como tales:
   `id_deposito` es la unica forma de que la mercaderia entre al deposito, asi que por ahi va.
 
 **No volver a frenar la carga** por que el papel diga "Pedido" o "Documento no valido como
-factura", ni por que las compras que ya estan en Dux vengan sin renglones. Las dos cosas ya
-se preguntaron y la respuesta fue que no importan.
+factura". Ya se pregunto y no importa.
+
+### Correccion: las compras de Dux SI tienen renglones
+
+Lo que decia antes este documento ("ninguna de las 20 compras trae items") era un error mio
+de parametro, no un dato de la cuenta. `GET /v2/compras` **necesita `incluir_detalle=true`**
+para devolver los renglones. Sin ese parametro vienen `items: []` siempre.
+
+Medido el 2026-10-19 sobre una compra real de ese mismo dia (DON KEFIR, El Trebol): trae
+`items` con `cod_item`, `ctd`, `ctd_recepcionada`, `precio_uni`, `porc_iva`.
+**Hoy las compras ya se cargan con detalle de productos.** Cargar con renglones no es una
+practica nueva: es la que ya usan.
+
+El `nro_comprobante` automatico (`8888888888888888888890448`) es lo que pone Dux cuando se
+carga desde su pantalla sin numero. Para el freno de duplicados sirve filtrar
+`GET /v2/compras` por `id_proveedor` + `fecha_desde`/`fecha_hasta` y comparar el total.
 
 ### Lo unico que si frena
 

@@ -1,77 +1,99 @@
-# DevReminders - replica TENDREL
+# Pestaña del asistente para cargar boletas al stock de Dux
 
-- [ ] Crear `app_local/static/dev-reminders.js` con el mismo modelo de notas, localStorage, File System Access API, IndexedDB, descarga, estados de sync y borrado de TENDREL.
-- [ ] Crear `app_local/static/dev-reminders.css` adaptando solo la presentacion al dashboard y a mobile.
-- [ ] Integrar ambos archivos en `app_local/static/index.html` sin modificar la logica existente.
-- [ ] Crear `dev-reminders.json` vacio en la raiz y verificar que ya este ignorado por Git.
-- [ ] Agregar a `AGENTS.md` la regla de lectura inmediata de notas para futuros agentes.
-- [ ] Ejecutar validacion sintactica, pruebas Python/JavaScript disponibles y comprobacion del servidor.
-- [ ] Verificar en navegador escritorio y mobile: widget, crear, recargar, borrar, sync, estados y consola.
-- [ ] Actualizar `ROADMAP.md` con evidencia y cerrar este checklist solo si todo pasa.
+Pedido de Francisco el 2026-10-19:
 
-## Fix carrito Almacen del Celiaco
+> "que haya una pestaña del asistente solamente para carga de productos cuando llegan las
+> boletas o facturas, que quede claro como se hace. Despues tambien ahi que diga el stock
+> que hay. Y la verdad que tambien estaria bueno, no se si se puede o no, desde el
+> asistente, de ultima tambien, corregir el stock de DUX."
 
-- [x] Identificar el falso positivo de carga.
-- [x] Navegar por el codigo correcto de cada producto.
-- [x] Usar el codigo confirmado en el POST.
-- [x] Verificar el carrito real antes de marcar "Cargado".
-- [x] Ejecutar validaciones y prueba controlada.
+**Decidido: va como pestaña nueva adentro del asistente** (`app_local/server.py`, la pagina
+que Tati ya abre con `abrir_asistente.bat`). No se construye una app nueva: ahi ya estan
+cargados el catalogo de Dux y las equivalencias, y el token ya vive en esa maquina.
 
-## Indicador de cobertura del pedido
+**Falta una respuesta de Francisco antes de construir** (abajo del todo).
 
-- [x] Definir una clasificacion compartida que distinga equivalencia confirmada, sugerencia y sin match usando el estado real del match.
-- [x] Agregar al panel una barra horizontal verde, amarilla y roja con el porcentaje de cada grupo.
-- [x] Actualizar el indicador al importar desde el asistente, importar Excel y confirmar o cambiar equivalencias.
-- [x] Verificar sintaxis JavaScript y probar los casos pedido vacio, un solo grupo y mezcla de los tres grupos.
+## 1. El flujo
 
-## Deshacer equivalencia confirmada
+1. Llega la foto del papel -> se guarda en `boletas/fotos/` y se anota en `boletas/INDICE.md`.
+2. Se arma el renglonaje: cada linea del papel contra `equivalencias_proveedores.json` y el
+   catalogo de Dux, con la conversion de unidad (kg del proveedor -> X100G de Dux) y el
+   control de que cantidad x precio cierre contra el total impreso.
+3. Queda `boletas/pendientes/<fecha>_<proveedor>_<nro>.json` con cabecera, renglones, y el
+   estado de cada renglon: `listo`, `dudoso` o `sin-equivalencia`.
+4. **Tati abre la pestaña, mira y da el OK.**
+5. Recien ahi sale el `POST /v2/compras`, uno solo, y el archivo pasa a `boletas/cargadas/`
+   con la respuesta de Dux adentro.
 
-- [x] Crear una operacion backend atomica que revierta solo la ultima confirmacion y restaure el registro anterior si existia.
-- [x] Guardar con cada confirmacion el estado y match previos del producto para poder restaurarlos exactamente.
-- [x] Transformar "Confirmar equiv." en "Deshacer equivalencia" solo cuando exista una reversion valida.
-- [x] Pedir confirmacion antes de deshacer y actualizar pedido, barra de cobertura y matcher.
-- [x] Crear backup fechado de equivalencias antes de probar cualquier reversion sobre datos reales.
-- [x] Verificar confirmar, deshacer una equivalencia nueva, deshacer un reemplazo y rechazar una reversion obsoleta.
+## 2. Lo que muestra la pestaña
 
-## Confirmacion segura y metodo de busqueda
+Arriba, grande: **distribuidor, numero del papel y deposito con nombre** ("DEPOSITO SAN
+JORGE"), nunca el numero del deposito.
 
-- [x] Bloquear "Confirmar equiv." fuera de una ficha valida del producto, especialmente en resultados `?bus=` de Almacen del Celiaco.
-- [x] Exigir al backend un identificador estable del proveedor para impedir equivalencias con el titulo o URL general de la tienda.
-- [x] Antes de guardar, mostrar el producto Buena Vida, producto proveedor, codigo, URL y metodo de busqueda elegido.
-- [x] Permitir elegir busqueda futura por codigo, nombre o URL, usando codigo como opcion recomendada cuando exista.
-- [x] Verificar que Almacen guarde `?cod=...`, codigo y nombre reales, nunca "El Almacen del Celiaco".
+Una fila por renglon, con estas columnas:
 
-## Orden y categoria Sin match en tabla de revision
+| Lo que dice el papel | Lo que entra a Dux | Stock ahora | Stock despues | Costo |
+|---|---|---|---|---|
+| Semillas de Chia x 1kg, vienen 8 | CHIA SEMILLLA X100G (cod 340) | 31,7 | 111,7 | 522,39 |
 
-- [x] Separar propuestas sin candidato en un filtro propio "Sin match" y quitarlas de "Menos de 80%".
-- [x] Ordenar cada filtro por confianza de mayor a menor, con desempate alfabetico estable.
-- [x] Mostrar el motivo original de la IA y un motivo explicativo cuando no hubo candidatos o fallo la IA.
-- [x] Deshabilitar aprobacion masiva dentro de "Sin match" para impedir confirmar registros vacios.
-- [x] Actualizar contadores y verificar filtros, orden, atajos y decisiones existentes sin tocar datos reales.
+- La conversion escrita en palabras: *"8 bolsas de 1 kg = 80 paquetes de 100 g"*.
+- El stock sale de `GET /v2/stock?id_deposito=...` **pedido en el momento, con la hora al
+  lado** ("leido 10:42"). Nunca del catalogo guardado: el stock se mueve mientras se vende.
+- En rojo y aparte, los renglones que **no** se cargan y por que: sin equivalencia, nombre
+  ambiguo, o conversion que no da entera.
+- Marcar en rojo el costo si cambia mucho contra el costo actual del producto (ver seccion 5).
+- Arriba: "la suma de los renglones da igual que el total del papel: SI / NO".
+- Una sola advertencia: *"Esto no se puede borrar desde aca. Si sale mal, se arregla a mano
+  adentro de Dux"*.
+- El boton dice lo que hace: **"Cargar 22 productos a San Jorge"**. Queda apagado mientras
+  quede un renglon dudoso sin resolver o excluir.
+- Despues de cargar: el antes y el despues, releidos de Dux.
 
-## Correccion navegacion Almacen por codigo
+## 3. Corregir el stock de Dux desde el asistente
 
-- [ ] Confirmar mediante la web o evidencia de red como se localiza visualmente un codigo de Almacen.
-- [ ] Dejar de tratar `?cod=...` como ficha de producto.
-- [ ] Separar identificador para carrito de URL de busqueda o revision visual.
-- [ ] Ajustar confirmacion individual y por tabla para guardar una ruta realmente reutilizable.
-- [ ] Verificar busqueda futura y POST de carrito con pruebas sin agregar productos reales.
+**La API no tiene ningun endpoint de ajuste de stock.** Medido y confirmado contra la
+documentacion: la seccion Stock de la v2 tiene un solo recurso y es de lectura.
 
-## Ciclo de vida producto en catalogo (probable fuera de catalogo)
+Lo que se evaluo:
 
-Problema: catalogo aprendido acumula productos viejos. Si el proveedor saca producto, queda como valido en equivalencias pero el carrito lo rechaza (codigo 11571 caso real 2026-06-21).
+| Camino | Veredicto |
+|---|---|
+| `PUT /v2/items/{cod_item}` con el array `stock` | Existe el campo, pero **no esta documentado si pisa el stock**. Ese PUT pide 9 campos obligatorios: si reemplaza el producto entero, un PUT incompleto le borra el costo o las listas de precio a un producto real. Solo se prueba contra un producto descartable. |
+| Compra de ajuste con la diferencia | Solo sirve para **subir**. Y una compra con precio inventado puede pisar el costo, que es de donde salen los precios de gondola. |
+| `POST /v2/remitos_venta` para bajar | Inventa ventas que no existieron. **No.** |
+| `POST /v2/facturas` | **Nunca.** Emite comprobante real en AFIP con CAE. |
 
-Diseño antifragil:
-- Cada producto en catalogo lleva `ultima_vez_visto` (ISO) y `probable_fuera_de_catalogo` (bool).
-- Al refrescar catalogo: productos en el batch = visto hoy, no fuera. Productos viejos no en batch = marcar fuera.
-- Productos que reaparecen (estaban fuera y vuelven): clear flag + flag `reaparecido_pendiente_revision = true` para que IA re-evalue equivalencia.
-- En el pedido: items cuya equivalencia apunta a producto "fuera" se ven con tag amarillo "OJO: puede no estar en catalogo".
+**Lo que se propone:** la pestaña **muestra** la diferencia ("Dux dice -3, deberia decir
+X") y Tati la corrige a mano adentro de Dux. No hay puerta segura para escribir stock desde
+afuera, y las correcciones son la excepcion, no lo de todos los dias.
 
-- [x] catalog_store: `merge_catalog_with_freshness(current, incoming, now_iso)` que marca `ultima_vez_visto` + `probable_fuera_de_catalogo` + `reaparecido_pendiente_revision`.
-- [x] server.py save_catalog: usa helper, devuelve contadores `probable_fuera_de_catalogo` y `reaparecidos_pendiente_revision`.
-- [x] matcher_store: `build_catalog_status_index` + `enrich_match_with_catalog_status` enriquecen el match con flags.
-- [x] server.py load_equivalence_lookup: enriquece matches con flags antes de devolver al extension.
-- [x] web-unified-content.js: match incluye flags; renderStatus muestra warning total + tag por item.
-- [x] Tests test_catalog_lifecycle.py: incoming nuevo, producto desaparece, producto reaparece. 3 tests pasan.
-- [x] Verificacion: 8 tests pasan (5 matcher + 3 catalog), import server OK.
-- [ ] Pendiente real: probar end-to-end refrescando catalogo Almacen del Celiaco, verificar que producto 11571 (si no esta en el catalogo de almacen) se marque fuera.
+El negativo no es basura: un `-0,25` en granel es el error normal de pesar, pero un `-3`
+entero en algo envasado es una boleta que no se cargo o un 8 cargado donde iban 80. Sirve
+como lista de "productos a revisar".
+
+## 4. Freno de duplicados
+
+`GET /v2/compras` filtra por `id_proveedor`, `fecha_desde`/`fecha_hasta` y `nro_comprobante`.
+Como el numero que pone Dux es automatico (`8888...`), **el duplicado se busca por proveedor
++ fecha + total**, no por numero.
+
+## 5. Control antes de la primera carga real
+
+Las listas de precio de Buena Vida son "SOBRE COSTO" (costo 1660 -> precio 2490). Si el
+`precio_unitario` de la compra pisa el costo del producto, mandar un precio por kilo a un
+producto que en Dux esta en X100G mueve el precio de gondola diez veces.
+
+Antes de la primera carga: anotar costo y precio de un producto en Dux, cargar **una sola
+compra de un renglon**, y comparar. La API **no tiene DELETE**: lo que se carga mal se
+arregla a mano adentro de Dux.
+
+## Pendientes
+
+- [ ] **Francisco:** si Dux dice -3 de un producto y llegan 10, ¿en la gondola hay 10, o
+      puede haber mas? (define si la boleta suma sobre el negativo o lo pisa)
+- [ ] LA FAYETTE esta dos veces en Dux (`9015667` y `9015746`): preguntar cual usa Tati
+- [ ] Confirmar que `id_sucursal` es San Jorge (de El Trebol ya se sabe: 2)
+- [ ] `tipo_comprobante`: la documentacion no trae la lista de valores, solo el ejemplo
+      "FACTURA A". Hay que ver cual usa Tati hoy al cargar una compra a mano
+- [ ] Medir una compra real de un renglon: ¿pisa el costo?, ¿suma bien con decimales?
+- [ ] Recien despues: construir la pestaña
