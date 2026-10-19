@@ -1,3 +1,6 @@
 
 # Ventas bajadas de Dux: son datos del negocio, se regeneran con scripts/bajar_ventas_dux.py
 datos/ventas_por_producto.json
+
+# Fotos de boletas: pesan y son de Tati, no van al repo
+boletas/fotos/
