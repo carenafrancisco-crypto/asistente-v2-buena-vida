@@ -63,9 +63,29 @@ Lo que se evaluo:
 | `POST /v2/remitos_venta` para bajar | Inventa ventas que no existieron. **No.** |
 | `POST /v2/facturas` | **Nunca.** Emite comprobante real en AFIP con CAE. |
 
-**Lo que se propone:** la pestaña **muestra** la diferencia ("Dux dice -3, deberia decir
-X") y Tati la corrige a mano adentro de Dux. No hay puerta segura para escribir stock desde
-afuera, y las correcciones son la excepcion, no lo de todos los dias.
+**Decidido por Francisco el 2026-10-19: la boleta pisa el stock.** Si Dux dice -3 y llegan
+10, tiene que quedar **10**, no 7. Una vez cargado el papel con el que llego la mercaderia,
+ese numero es el definitivo.
+
+Eso obliga a escribir el stock, porque la compra sola deja 7. O sea: **hay que medir si
+`PUT /v2/items/{cod_item}` con el array `stock` pisa el stock de verdad**, y si al hacerlo
+rompe algo del producto.
+
+Esa medicion **no se hace contra un producto que este a la venta**. Se hace creando un
+producto de prueba (`POST /v2/items`, con un nombre que grite que no se use) y probando
+contra ese. Como la API no tiene DELETE, el producto de prueba queda para siempre en la
+cuenta: se puede dejar deshabilitado, pero queda. **Por eso hace falta el OK de Francisco
+antes de crearlo.**
+
+Si el PUT no sirve, el plan B es que la pestaña **muestre** la diferencia ("Dux dice -3,
+tiene que decir 10") y Tati la corrija a mano adentro de Dux.
+
+### El riesgo de pisar, escrito para no olvidarlo
+
+Entre que se lee el stock y se escribe el numero nuevo puede haber una venta en el
+mostrador. Si se lee 12, se venden 2 y despues se escribe 12, esas 2 ventas desaparecen.
+La pestaña tiene que leer el stock, escribir y releer **en el momento**, y mostrar el antes
+y el despues.
 
 El negativo no es basura: un `-0,25` en granel es el error normal de pesar, pero un `-3`
 entero en algo envasado es una boleta que no se cargo o un 8 cargado donde iban 80. Sirve
