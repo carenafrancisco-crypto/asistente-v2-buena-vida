@@ -231,3 +231,35 @@ La pestaña le llega a Tati recien despues de un push y una descarga nueva.
    Alpino) para tener una boleta que se pueda cargar entera.
 4. La lista de los 327 negativos de San Jorge y 188 de El Trebol, ordenada por el peor
    primero, para ir contando y corrigiendo a mano.
+
+---
+
+# Bug encontrado de casualidad el 2026-10-20 (NO es de la pestaña de boletas)
+
+Levantar `app_local/server.py` **degrada equivalencias confirmadas a mano**.
+
+Despues de arrancar el asistente dos veces para probar la pestaña, una equivalencia quedo
+asi:
+
+| | antes | despues de arrancar |
+|---|---|---|
+| `proveedor` | BENSOR | BENSOR_DISTRIBUIDORA |
+| `producto_buena_vida` | ENTRE NUTS ACEITE DE COCO NEUTRO **360CC** | ...**200CC** |
+| `origen` | **confirmado_por_usuario** | catalogo_bensordistribuidora_aprendido |
+| `estado` | **confirmado** | sugerido_medio |
+| `usable_directo` | **True** | False |
+
+Es exactamente lo que el CLAUDE.md prohibe: pisar un `origen: confirmado_por_usuario`.
+Y el producto que quedo no es el mismo (360cc contra 200cc).
+
+Se restauro desde git y quedo copia en `_backup_2026-10-20/`. El resto del archivo solo
+cambio timestamps y orden: 5883 equivalencias antes y 5883 despues, ninguna perdida, y
+**una sola** con cambios de contenido.
+
+**No lo causa la pestaña de boletas**: `boletas_store.py` no escribe equivalencias nunca.
+Es el refresco de arranque del asistente, que ya estaba.
+
+Hay que mirarlo aparte, porque cada vez que Tati abre el asistente puede estar perdiendo
+trabajo confirmado. Lo que habria que revisar: por que al re-aprender el catalogo de Bensor
+machaca el registro viejo cuyo `proveedor` se llama distinto (BENSOR contra
+BENSOR_DISTRIBUIDORA) en vez de dejarlo quieto.
