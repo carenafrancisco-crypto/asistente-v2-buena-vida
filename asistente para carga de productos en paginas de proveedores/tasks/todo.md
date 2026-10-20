@@ -198,3 +198,36 @@ Francisco dijo OK a construir la pestaña. **No se escribio nada de codigo todav
 
 Todo esto son commits locales, adelante de `origin`. La notebook corre un ZIP de `847360e`.
 La pestaña le llega a Tati recien despues de un push y una descarga nueva.
+
+---
+
+# Estado al 2026-10-20
+
+## Hecho
+
+- **La pestaña existe y anda**: `/boletas` adentro del asistente. Lista, detalle, stock en
+  vivo con la hora, conversion explicada, dudosos aparte, boton apagado con el motivo.
+  Codigo en `app_local/boletas_store.py` + `static/boletas.{html,css,js}`; en `server.py`
+  solo tres lineas de ruta.
+- Probada con una boleta real (`boletas/pendientes/2026-10-07_raiz_00001-00024034.json`).
+  El control del total cierra por IVA con 0,01 de diferencia, y los dos renglones dudosos
+  quedan marcados y fuera de la carga.
+- Medido contra la cuenta: **sucursal 4 es la de Tati (San Jorge)**, sucursal 2 El Trebol.
+- **LA FAYETTE es la `9015667`** (tiene 3 compras; la `9015746` tiene cero).
+- **La boleta de PLACER VEGANO 21135 ya estaba cargada** (14/10, total 67.400 exacto),
+  aunque el papel diga "Falta cargar" a mano. El control por proveedor + total la encontro.
+  De los 8 papeles con distribuidor, es la unica que ya estaba.
+
+## Lo que sigue
+
+1. Enchufar el `POST`. Antes hay que medir una compra de prueba de un renglon contra
+   `ZZPRUEBAAPI1`: **falta el OK de Francisco**, porque esa compra queda en la cuenta de un
+   proveedor y no se puede borrar. Lo que hay que mirar: si el `precio_unitario` pisa el
+   `costo` del producto, y como se porta con decimales.
+2. `tipo_comprobante`: filtrar `GET /v2/compras` por "FACTURA A", "FACTURA C" y "REMITO"
+   devolvio **cero filas en los tres**, y la respuesta de una compra no trae el campo. No se
+   puede averiguar leyendo: hay que ver que elige Tati en la pantalla de Dux.
+3. Resolver los dos dudosos de la boleta de Raiz (pistachos con cascara, baño de reposteria
+   Alpino) para tener una boleta que se pueda cargar entera.
+4. La lista de los 327 negativos de San Jorge y 188 de El Trebol, ordenada por el peor
+   primero, para ir contando y corrigiendo a mano.
