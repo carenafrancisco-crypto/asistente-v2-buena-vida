@@ -33,7 +33,9 @@ Abrir Claude Code **parado en esta carpeta** (`subida de boletas`) y escribir:
 
 > vamos a cargar boletas
 
-Con eso alcanza: las instrucciones estan en el `CLAUDE.md` de esta carpeta y se leen solas.
+Con eso alcanza. Esa frase sola hace que la sesion **prenda el asistente si estaba apagado**,
+chequee que este publicado en la red de Tailscale, y te diga la direccion para Tati. No hay
+que abrir ningun programa a mano.
 
 **2. Mandar las fotos**
 

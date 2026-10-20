@@ -7,6 +7,51 @@ Si la sesion arranca aca, hace falta leer solo esto. Lo demas esta linkeado al f
 
 ---
 
+## LO PRIMERO: dejar todo prendido, sin que lo pidan
+
+Apenas el usuario diga algo como **"vamos a cargar boletas"**, **"hay que cargar boletas"**,
+**"llegaron boletas"** o mande una foto de un papel, hacer esto **antes de contestar**, en
+este orden, sin preguntar:
+
+**1. Ver si el asistente esta prendido**
+
+```bash
+curl -s --max-time 3 http://127.0.0.1:8765/api/health
+```
+
+Si no contesta, prenderlo en segundo plano desde la carpeta de arriba:
+
+```bash
+cd "<...>/asistente para carga de productos en paginas de proveedores/app_local"
+python server.py --port 8765
+```
+
+(va en segundo plano, y hay que esperar a que `/api/health` conteste antes de seguir)
+
+**2. Ver si esta publicado en la red de Tailscale**
+
+```bash
+"C:\Program Files\Tailscale\tailscale.exe" serve status
+```
+
+Tiene que aparecer `https://desktop-pci48ed.tail327208.ts.net/` apuntando a
+`http://127.0.0.1:8765`. **Si no aparece**, pedirle al usuario que corra esto el mismo
+(cambia como se publica el servicio en la red, asi que lo decide una persona):
+
+```
+tailscale serve --bg 8765
+```
+
+**3. Avisar en una linea y pedir las fotos**
+
+Algo asi: *"Asistente prendido. Tati entra a
+https://desktop-pci48ed.tail327208.ts.net/boletas . Mandame las fotos."*
+
+Si algo de esto falla, decirlo en una linea y seguir igual: las fotos se pueden leer y las
+boletas se pueden dejar listas aunque el asistente este apagado.
+
+---
+
 ## Que es una boleta
 
 Lo que manda el distribuidor junto con la mercaderia: remito, boleta, nota de pedido,
