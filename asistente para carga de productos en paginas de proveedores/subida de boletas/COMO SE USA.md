@@ -5,6 +5,26 @@
 1. Prender el control remoto en la computadora del asistente.
 2. Tener esa computadora y la de Tati en la misma red de Tailscale.
 
+## La direccion para entrar al asistente
+
+```
+https://desktop-pci48ed.tail327208.ts.net/boletas
+```
+
+Se abre desde cualquier computadora o celular que este en la red de Tailscale. **No anda
+desde afuera de esa red**, que es justamente lo que la hace segura.
+
+Para que funcione, el asistente tiene que estar **prendido en la computadora de siempre**
+(el `.bat` de abrir el asistente, en el puerto 8765). Si la direccion no abre, es casi
+seguro que el asistente esta apagado.
+
+Esa direccion la publica Tailscale con este comando, que ya se corrio una vez y queda
+andando solo:
+
+```
+tailscale serve --bg 8765
+```
+
 ## Cada vez que llegan boletas
 
 **1. Abrir la sesion**
