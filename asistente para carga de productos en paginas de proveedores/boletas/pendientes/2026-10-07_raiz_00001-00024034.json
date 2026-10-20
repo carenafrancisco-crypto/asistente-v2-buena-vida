@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "papel": {
+    "distribuidor": "RAIZ",
+    "id_proveedor": 6421977,
+    "numero": "00001-00024034",
+    "tipo": "FACTURA A",
+    "fecha": "2026-10-07",
+    "sucursal": "SAN JORGE",
+    "total_impreso": 205104.46,
+    "foto": "boletas/fotos/2026-10-07_raiz_factura-A-00001-00024034.jpg"
+  },
+  "renglones": [
+    {
+      "texto_papel": "BEBIDA DE QUINOA BIBA X 1 LT (3 unidades)",
+      "cantidad_papel": 3,
+      "precio_papel": 2416.08,
+      "importe_papel": 7248.24,
+      "porc_iva": 21,
+      "cod_item": "979491919497",
+      "item_dux": "BIBA BEBIDA DE QUINOA",
+      "factor": 1,
+      "motivo_factor": "la misma unidad",
+      "estado": "listo"
+    },
+    {
+      "texto_papel": "LENTEJAS TURCAS (2,5 kg)",
+      "cantidad_papel": 2.5,
+      "precio_papel": 3579.69,
+      "importe_papel": 8949.22,
+      "porc_iva": 21,
+      "cod_item": "843",
+      "item_dux": "LENTEJAS TURCAS X100G",
+      "factor": 10,
+      "motivo_factor": "el papel va por kilo y en Dux el producto es de 100 g",
+      "estado": "listo"
+    },
+    {
+      "texto_papel": "MANTEQUILLA DE MANI NINA'S X 380 GRS (15 unidades, 10% de bonificacion)",
+      "cantidad_papel": 15,
+      "precio_papel": 2814.75,
+      "importe_papel": 37999.12,
+      "porc_descuento": 10,
+      "porc_iva": 21,
+      "cod_item": "1096",
+      "item_dux": "NINAS MANTEQUILLA DE MANI NATURAL",
+      "factor": 1,
+      "motivo_factor": "la misma unidad",
+      "estado": "listo"
+    },
+    {
+      "texto_papel": "PISTACHOS CON CASCARA TOSTADO SALADO (2 kg)",
+      "cantidad_papel": 2,
+      "precio_papel": 32240.0,
+      "importe_papel": 64480.0,
+      "porc_iva": 21,
+      "cod_item": "1224",
+      "item_dux": "PISTACHOS X100G",
+      "factor": 10,
+      "motivo_factor": "el papel va por kilo y en Dux el producto es de 100 g",
+      "estado": "dudoso",
+      "nota": "El papel dice CON CASCARA y el de Dux dice PISTACHOS a secas. Con cascara pesa distinto: si es el mismo producto hay que confirmarlo."
+    },
+    {
+      "texto_papel": "ACEITE DE OLIVA VIRGEN EXTRA BLENDS AZEITUNATO (2 unidades)",
+      "cantidad_papel": 2,
+      "precio_papel": 9878.7,
+      "importe_papel": 19757.4,
+      "porc_iva": 21,
+      "cod_item": "6325545",
+      "item_dux": "AZEITUNATO ACEITE DE OLIVA VIRGEN EXTRA BLEND X500CC",
+      "factor": 1,
+      "motivo_factor": "la misma unidad",
+      "estado": "listo"
+    },
+    {
+      "texto_papel": "ACEITE DE COCO NEUTRO EL COSACO X 360 ML (2 unidades)",
+      "cantidad_papel": 2,
+      "precio_papel": 4170.27,
+      "importe_papel": 8340.54,
+      "porc_iva": 21,
+      "cod_item": "2169",
+      "item_dux": "COSACO ACEITE DE COCO X 360",
+      "factor": 1,
+      "motivo_factor": "la misma unidad",
+      "estado": "listo"
+    },
+    {
+      "texto_papel": "CXHIPS BAÑO DE REPOSTERIA ALPINO SEMIAMARGO X 1 KG (2 unidades)",
+      "cantidad_papel": 2,
+      "precio_papel": 8950.57,
+      "importe_papel": 17901.14,
+      "porc_iva": 21,
+      "cod_item": "54987489894",
+      "item_dux": "ALPINO CHIPS CHOCOLATE SEMI AMARGO X100G",
+      "factor": 10,
+      "motivo_factor": "el papel va por kilo y en Dux el producto es de 100 g",
+      "estado": "dudoso",
+      "nota": "Hay dos candidatos en Dux: ALPINO CHIPS CHOCOLATE SEMI AMARGO X100G y ALPINO PINS MONEDITAS SEMI AMARGO X 100G (cod 40027). El papel dice BAÑO DE REPOSTERIA, que se parece mas a las moneditas para moldeo."
+    },
+    {
+      "texto_papel": "BEBIDA DE ALMENDRAS BIBA X 1 LT (2 unidades)",
+      "cantidad_papel": 2,
+      "precio_papel": 2416.08,
+      "importe_papel": 4832.16,
+      "porc_iva": 21,
+      "cod_item": "201",
+      "item_dux": "BIBA BEBIDA DE ALMENDRAS 1LT",
+      "factor": 1,
+      "motivo_factor": "la misma unidad",
+      "estado": "listo"
+    }
+  ]
+}

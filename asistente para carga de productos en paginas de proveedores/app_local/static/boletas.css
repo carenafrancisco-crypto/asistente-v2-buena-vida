@@ -1,0 +1,195 @@
+.panel-boletas {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.panel-boletas h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.ayuda {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 0 0 14px;
+}
+
+.lista-boletas {
+  display: grid;
+  gap: 12px;
+}
+
+.tarjeta-boleta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 18px;
+  background: var(--surface);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+}
+
+.tarjeta-boleta:hover {
+  border-color: var(--accent);
+}
+
+.tarjeta-boleta strong {
+  font-size: 1.05rem;
+}
+
+.tarjeta-boleta .meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.tarjeta-boleta .crece {
+  flex: 1 1 220px;
+}
+
+.cabecera-boleta {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+
+.cabecera-boleta .deposito {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 4px 0 0;
+}
+
+.cabecera-boleta .dato {
+  opacity: 0.9;
+  font-size: 0.92rem;
+}
+
+.control-total {
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.control-total.cierra {
+  border-left: 6px solid var(--accent);
+}
+
+.control-total.no-cierra {
+  border-left: 6px solid #b3261e;
+  background: #fff6f5;
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+#tablaRenglones {
+  width: 100%;
+}
+
+#tablaRenglones td {
+  vertical-align: top;
+}
+
+/* La hoja de estilos general angosta la primera columna a 52px porque ahi suele ir un
+   numero de orden. Aca la primera columna es el texto del papel y necesita lugar. */
+#tablaRenglones td:first-child,
+#tablaRenglones th:first-child {
+  width: 30%;
+  min-width: 250px;
+  color: inherit;
+}
+
+#tablaRenglones td:nth-child(2),
+#tablaRenglones th:nth-child(2) {
+  width: 38%;
+}
+
+#tablaRenglones .num {
+  text-align: right;
+  white-space: nowrap;
+  width: 96px;
+}
+
+#tablaRenglones tr.no-se-carga {
+  background: #fff6f5;
+  color: #7a1f1a;
+}
+
+.conversion {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 3px;
+}
+
+#tablaRenglones tr.no-se-carga .conversion {
+  color: #a3433c;
+}
+
+.en-rojo {
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.negativo {
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.etiqueta {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.etiqueta.alerta {
+  background: #fdeceb;
+  border-color: #f3c3bf;
+  color: #b3261e;
+}
+
+.zona-boton {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.advertencia {
+  color: var(--warning);
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.zona-boton .primary {
+  font-size: 1.05rem;
+  padding: 12px 28px;
+}
+
+#listaRevisar p {
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border-left: 4px solid #b3261e;
+  background: #fff6f5;
+  border-radius: 0 10px 10px 0;
+}

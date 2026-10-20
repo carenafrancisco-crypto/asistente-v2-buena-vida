@@ -1,0 +1,373 @@
+"""Boletas de proveedor: leer lo que llego y dejarlo listo para que alguien de el OK.
+
+Una boleta pendiente es un archivo en `boletas/pendientes/`. Lo escribe quien lee la foto,
+con los renglones tal como figuran en el papel. Este modulo nunca lee fotos: hace las
+cuentas, le pregunta a Dux como esta el producto hoy, y arma lo que se muestra en pantalla.
+
+La conversion de unidades se calcula **aca**, no viene hecha en el archivo: el archivo trae
+la cantidad y el precio del papel mas el factor, y de ahi salen la cantidad y el precio que
+van a Dux. Asi no puede pasar que el stock quede bien y la plata quede multiplicada.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+DEPOSITOS = {
+    "SAN JORGE": {"id_deposito": 10752, "nombre": "DEPOSITO SAN JORGE"},
+    "EL TREBOL": {"id_deposito": 10754, "nombre": "DEPOSITO EL TREBOL"},
+}
+
+DUX_BASE_V2 = "https://erp.duxsoftware.com.ar/WSERP/rest/services/v2"
+
+ESTADOS_QUE_NO_SE_CARGAN = {"dudoso", "sin-equivalencia", "excluido"}
+
+
+def boletas_dir(root: Path) -> Path:
+    return root / "boletas"
+
+
+def pendientes_dir(root: Path) -> Path:
+    return boletas_dir(root) / "pendientes"
+
+
+def cargadas_dir(root: Path) -> Path:
+    return boletas_dir(root) / "cargadas"
+
+
+def _dux_get(path: str, params: dict) -> dict:
+    """GET contra la v2 de Dux.
+
+    Va con `requests` a proposito: `urllib` recibe 403 de Cloudflare (error 1010) en estas
+    rutas, sin importar el token.
+    """
+    import requests  # import tardio: el resto del asistente anda sin esta libreria
+
+    token = os.environ.get("DUX_TOKEN", "").strip()
+    if not token:
+        raise ValueError("Falta DUX_TOKEN en el .env. Sin eso no se puede preguntarle nada a Dux.")
+
+    response = requests.get(
+        DUX_BASE_V2 + path,
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
+        params=params,
+        timeout=45,
+    )
+    response.raise_for_status()
+    return response.json()
+
+
+def _numero(valor, por_defecto: float = 0.0) -> float:
+    try:
+        return float(valor)
+    except (TypeError, ValueError):
+        return por_defecto
+
+
+def _redondear(valor: float, decimales: int = 2) -> float:
+    return round(valor + 0.0, decimales)
+
+
+def boleta_id_desde_archivo(path: Path) -> str:
+    return path.stem
+
+
+def listar_pendientes(root: Path) -> list[dict]:
+    carpeta = pendientes_dir(root)
+    if not carpeta.exists():
+        return []
+
+    resumenes = []
+    for path in sorted(carpeta.glob("*.json")):
+        try:
+            boleta = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            resumenes.append({
+                "id": boleta_id_desde_archivo(path),
+                "roto": True,
+                "detalle": "No se pudo leer el archivo.",
+            })
+            continue
+
+        papel = boleta.get("papel", {}) if isinstance(boleta.get("papel"), dict) else {}
+        renglones = boleta.get("renglones", []) if isinstance(boleta.get("renglones"), list) else []
+        resumenes.append({
+            "id": boleta_id_desde_archivo(path),
+            "distribuidor": papel.get("distribuidor", ""),
+            "numero": papel.get("numero", ""),
+            "fecha": papel.get("fecha", ""),
+            "sucursal": papel.get("sucursal", ""),
+            "total_impreso": _numero(papel.get("total_impreso")),
+            "renglones": len(renglones),
+            "listos": len([r for r in renglones if r.get("estado") == "listo"]),
+            "a_revisar": len([r for r in renglones if r.get("estado") in ESTADOS_QUE_NO_SE_CARGAN]),
+            "enviando": bool(boleta.get("enviando")),
+        })
+    return resumenes
+
+
+def leer_pendiente(root: Path, boleta_id: str) -> dict | None:
+    path = ruta_pendiente(root, boleta_id)
+    if path is None or not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def ruta_pendiente(root: Path, boleta_id: str) -> Path | None:
+    """Resuelve el archivo de una boleta sin dejar salir del directorio."""
+    limpio = re.sub(r"[^A-Za-z0-9._-]", "", str(boleta_id or ""))
+    if not limpio or limpio != str(boleta_id):
+        return None
+    return pendientes_dir(root) / f"{limpio}.json"
+
+
+def preparar_renglones(boleta: dict) -> list[dict]:
+    """Las cuentas de cada renglon, sin tocar Dux. Es la parte que se puede probar sola."""
+    preparados = []
+    for indice, renglon in enumerate(boleta.get("renglones", [])):
+        if not isinstance(renglon, dict):
+            continue
+
+        cantidad_papel = _numero(renglon.get("cantidad_papel"))
+        precio_papel = _numero(renglon.get("precio_papel"))
+        porc_descuento = _numero(renglon.get("porc_descuento"))
+        factor = _numero(renglon.get("factor"), 1.0) or 1.0
+
+        importe_papel = renglon.get("importe_papel")
+        importe_papel = _numero(importe_papel) if importe_papel is not None else cantidad_papel * precio_papel
+
+        cantidad_dux = cantidad_papel * factor
+        precio_dux = precio_papel / factor if factor else precio_papel
+
+        # El importe no puede cambiar por convertir la unidad: si cambia, la conversion esta mal.
+        importe_convertido = cantidad_dux * precio_dux
+        conversion_sana = abs(importe_convertido - cantidad_papel * precio_papel) < 0.01
+
+        # El importe impreso ya viene con la bonificacion aplicada, asi que hay que restarla.
+        bruto = cantidad_papel * precio_papel
+        esperado = _redondear(bruto - bruto * porc_descuento / 100.0)
+        cierra = abs(esperado - _redondear(importe_papel)) <= 0.05
+
+        estado = str(renglon.get("estado") or "listo")
+        if not renglon.get("cod_item"):
+            estado = "sin-equivalencia"
+        elif not conversion_sana:
+            estado = "dudoso"
+
+        preparados.append({
+            "indice": indice,
+            "texto_papel": renglon.get("texto_papel", ""),
+            "cantidad_papel": cantidad_papel,
+            "precio_papel": precio_papel,
+            "importe_papel": _redondear(importe_papel),
+            "importe_calculado": esperado,
+            "renglon_cierra": cierra,
+            "porc_descuento": porc_descuento,
+            "porc_iva": _numero(renglon.get("porc_iva")),
+            "cod_item": str(renglon.get("cod_item") or ""),
+            "item_dux": renglon.get("item_dux", ""),
+            "factor": factor,
+            "motivo_factor": renglon.get("motivo_factor", ""),
+            "cantidad_dux": _redondear(cantidad_dux, 4),
+            "precio_dux": _redondear(precio_dux, 4),
+            "estado": estado,
+            "nota": renglon.get("nota", ""),
+            "se_carga": estado not in ESTADOS_QUE_NO_SE_CARGAN,
+        })
+    return preparados
+
+
+def control_del_total(boleta: dict, renglones: list[dict]) -> dict:
+    """La suma de los renglones contra el total impreso en el papel.
+
+    Se compara el neto (lo que suman los renglones con su descuento) y el total con IVA por
+    separado, porque hay distribuidoras que facturan con IVA discriminado y otras no.
+    """
+    neto = 0.0
+    con_iva = 0.0
+    for renglon in renglones:
+        base = renglon["cantidad_papel"] * renglon["precio_papel"]
+        base -= base * renglon["porc_descuento"] / 100.0
+        neto += base
+        con_iva += base + base * renglon["porc_iva"] / 100.0
+
+    total_impreso = _numero((boleta.get("papel") or {}).get("total_impreso"))
+    tolerancia = max(0.05, abs(total_impreso) * 0.0001)
+
+    cierra_neto = abs(neto - total_impreso) <= tolerancia
+    cierra_con_iva = abs(con_iva - total_impreso) <= tolerancia
+
+    return {
+        "neto": _redondear(neto),
+        "con_iva": _redondear(con_iva),
+        "total_impreso": _redondear(total_impreso),
+        "cierra": bool(cierra_neto or cierra_con_iva),
+        "cierra_por": "neto" if cierra_neto else ("con IVA" if cierra_con_iva else ""),
+        "diferencia": _redondear(min(abs(neto - total_impreso), abs(con_iva - total_impreso))),
+        "renglones_que_no_cierran": [r["indice"] for r in renglones if not r["renglon_cierra"]],
+    }
+
+
+def estado_en_dux(cod_items: list[str], id_deposito: int) -> dict:
+    """Stock y costo de cada producto, pedidos a Dux en el momento.
+
+    Se pide producto por producto con `/items?cod_item=`, que trae el stock de todos los
+    depositos y ademas el costo. `/stock?cod_item=` devuelve 404 y `/stock?id_deposito=`
+    obliga a recorrer los 5254 renglones del deposito.
+    """
+    resultado = {}
+    for cod_item in cod_items:
+        if not cod_item or cod_item in resultado:
+            continue
+        try:
+            datos = _dux_get("/items", {"cod_item": cod_item}).get("datos") or []
+        except Exception as error:  # noqa: BLE001 - lo que falle se muestra en pantalla
+            resultado[cod_item] = {"error": str(error)}
+            continue
+
+        if not datos:
+            resultado[cod_item] = {"error": "Dux no tiene ese codigo."}
+            continue
+
+        item = datos[0]
+        stock_deposito = None
+        for fila in item.get("stock") or []:
+            if fila.get("id") == id_deposito:
+                stock_deposito = _numero(fila.get("stock_real"))
+                break
+
+        resultado[cod_item] = {
+            "item": item.get("item", ""),
+            "stock": stock_deposito,
+            "costo": _numero(item.get("costo")),
+            "habilitado": bool(item.get("habilitado")),
+        }
+    return resultado
+
+
+def armar_vista(root: Path, boleta_id: str, con_dux: bool = True) -> dict | None:
+    """Todo lo que necesita la pantalla para una boleta."""
+    boleta = leer_pendiente(root, boleta_id)
+    if boleta is None:
+        return None
+
+    papel = boleta.get("papel", {}) if isinstance(boleta.get("papel"), dict) else {}
+    sucursal = str(papel.get("sucursal") or "").upper()
+    deposito = DEPOSITOS.get(sucursal, {})
+
+    renglones = preparar_renglones(boleta)
+    total = control_del_total(boleta, renglones)
+
+    aviso_dux = ""
+    if con_dux and deposito:
+        try:
+            estado = estado_en_dux([r["cod_item"] for r in renglones], deposito["id_deposito"])
+        except ValueError as error:
+            estado, aviso_dux = {}, str(error)
+        for renglon in renglones:
+            info = estado.get(renglon["cod_item"], {})
+            renglon["stock_ahora"] = info.get("stock")
+            renglon["costo_dux"] = info.get("costo")
+            renglon["item_en_dux"] = info.get("item", "")
+            renglon["problema_dux"] = info.get("error", "")
+            if renglon["stock_ahora"] is not None and renglon["se_carga"]:
+                renglon["stock_despues"] = _redondear(renglon["stock_ahora"] + renglon["cantidad_dux"], 4)
+            else:
+                renglon["stock_despues"] = None
+            # El costo es de donde salen los precios de gondola: si cambia mucho, se avisa.
+            costo = renglon.get("costo_dux")
+            renglon["costo_sospechoso"] = bool(
+                costo and renglon["precio_dux"] and (
+                    renglon["precio_dux"] > costo * 3 or renglon["precio_dux"] < costo / 3
+                )
+            )
+
+    a_revisar = [r for r in renglones if not r["se_carga"]]
+    return {
+        "id": boleta_id,
+        "papel": papel,
+        "deposito": deposito,
+        "renglones": renglones,
+        "total": total,
+        "a_revisar": len(a_revisar),
+        "se_cargan": len(renglones) - len(a_revisar),
+        "enviando": bool(boleta.get("enviando")),
+        "leido_a_las": datetime.now().strftime("%H:%M"),
+        "aviso_dux": aviso_dux,
+        "puede_cargar": bool(
+            deposito
+            and total["cierra"]
+            and not a_revisar
+            and not boleta.get("enviando")
+            and len(renglones) > 0
+        ),
+    }
+
+
+def buscar_duplicado(id_proveedor: int, fecha: str, total: float) -> dict:
+    """Busca si esa compra ya esta en Dux.
+
+    Igual = mismo proveedor y mismo total: no se carga.
+    Parecida = mismo proveedor, fecha cerca y total a menos del 5%: se avisa y decide la persona.
+    """
+    if not id_proveedor or not fecha:
+        return {"consultado": False, "iguales": [], "parecidas": []}
+
+    dia = datetime.strptime(fecha, "%Y-%m-%d")
+    desde = dia.replace(day=1).strftime("%Y-%m-%d")
+    hasta = datetime.now().strftime("%Y-%m-%d")
+
+    datos = _dux_get("/compras", {
+        "id_proveedor": id_proveedor,
+        "fecha_desde": desde,
+        "fecha_hasta": max(hasta, fecha),
+        "limit": 50,
+    }).get("datos") or []
+
+    iguales, parecidas = [], []
+    for compra in datos:
+        total_compra = _numero((compra.get("montos") or {}).get("total"))
+        resumen = {
+            "fecha": compra.get("fecha", ""),
+            "total": total_compra,
+            "nro_comprobante": compra.get("nro_comprobante", ""),
+            "id_compra": compra.get("id_compra"),
+        }
+        if abs(total_compra - total) < 0.5:
+            iguales.append(resumen)
+        elif total and abs(total_compra - total) / total < 0.05:
+            parecidas.append(resumen)
+
+    return {"consultado": True, "iguales": iguales, "parecidas": parecidas}
+
+
+def marcar_enviando(root: Path, boleta_id: str) -> bool:
+    """Deja escrito en el disco que esta boleta se esta mandando.
+
+    Es el freno contra cargar dos veces: Dux no tiene forma de borrar una compra, asi que un
+    doble click o un F5 dejarian un duplicado que despues hay que arreglar a mano.
+    """
+    path = ruta_pendiente(root, boleta_id)
+    if path is None or not path.exists():
+        return False
+
+    boleta = json.loads(path.read_text(encoding="utf-8"))
+    if boleta.get("enviando"):
+        return False
+
+    boleta["enviando"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    path.write_text(json.dumps(boleta, ensure_ascii=False, indent=2), encoding="utf-8")
+    return True
+
+
+def soltar_enviando(root: Path, boleta_id: str) -> None:
+    path = ruta_pendiente(root, boleta_id)
+    if path is None or not path.exists():
+        return
+    boleta = json.loads(path.read_text(encoding="utf-8"))
+    boleta.pop("enviando", None)
+    path.write_text(json.dumps(boleta, ensure_ascii=False, indent=2), encoding="utf-8")

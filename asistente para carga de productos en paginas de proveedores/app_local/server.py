@@ -43,6 +43,10 @@ from provider_registry import (
     provider_for_supplier as provider_for_supplier_from_registry,
     provider_slug,
 )
+from boletas_store import (
+    armar_vista as armar_vista_boleta,
+    listar_pendientes as listar_boletas_pendientes,
+)
 from matcher_store import (
     package_size_from_title,
     append_equivalence_journal as append_equivalence_journal_from_store,
@@ -3089,6 +3093,19 @@ class AssistantHandler(BaseHTTPRequestHandler):
             return self.send_json(load_central_catalog_payload())
         if parsed.path == "/api/catalog":
             return self.send_json(load_catalog_payload(query.get("provider", ["pepino"])[0]))
+        if parsed.path == "/boletas":
+            return self.send_static("boletas.html")
+        if parsed.path == "/api/boletas":
+            return self.send_json({"ok": True, "boletas": listar_boletas_pendientes(ROOT)})
+        if parsed.path == "/api/boletas/detalle":
+            boleta_id = query.get("id", [""])[0]
+            try:
+                vista = armar_vista_boleta(ROOT, boleta_id)
+            except Exception as error:  # noqa: BLE001 - el motivo se muestra en pantalla
+                return self.send_json({"ok": False, "error": str(error)}, status=502)
+            if vista is None:
+                return self.send_json({"ok": False, "error": "No encontre esa boleta."}, status=404)
+            return self.send_json({"ok": True, **vista})
         self.send_error(404)
 
     def do_POST(self) -> None:
