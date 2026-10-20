@@ -40,7 +40,10 @@ TIPO_COMPROBANTE = "FACTURA"
 
 ID_EMPRESA = 5462
 
+# Un renglon "excluido" lo saco la persona a proposito (no llego, lo devolvio): no se carga
+# pero tampoco frena. Los otros dos son dudas sin resolver, y esas si frenan.
 ESTADOS_QUE_NO_SE_CARGAN = {"dudoso", "sin-equivalencia", "excluido"}
+ESTADOS_SIN_RESOLVER = {"dudoso", "sin-equivalencia"}
 
 
 def boletas_dir(root: Path) -> Path:
@@ -302,24 +305,26 @@ def armar_vista(root: Path, boleta_id: str, con_dux: bool = True) -> dict | None
                 )
             )
 
-    a_revisar = [r for r in renglones if not r["se_carga"]]
+    sin_resolver = [r for r in renglones if r["estado"] in ESTADOS_SIN_RESOLVER]
+    se_cargan = [r for r in renglones if r["se_carga"]]
     return {
         "id": boleta_id,
         "papel": papel,
         "deposito": deposito,
         "renglones": renglones,
         "total": total,
-        "a_revisar": len(a_revisar),
-        "se_cargan": len(renglones) - len(a_revisar),
+        "a_revisar": len(sin_resolver),
+        "excluidos": len([r for r in renglones if r["estado"] == "excluido"]),
+        "se_cargan": len(se_cargan),
         "enviando": bool(boleta.get("enviando")),
         "leido_a_las": datetime.now().strftime("%H:%M"),
         "aviso_dux": aviso_dux,
         "puede_cargar": bool(
             deposito
             and total["cierra"]
-            and not a_revisar
+            and not sin_resolver
             and not boleta.get("enviando")
-            and len(renglones) > 0
+            and se_cargan
         ),
     }
 
@@ -378,6 +383,69 @@ def marcar_enviando(root: Path, boleta_id: str) -> bool:
     boleta["enviando"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     path.write_text(json.dumps(boleta, ensure_ascii=False, indent=2), encoding="utf-8")
     return True
+
+
+def buscar_productos(root: Path, texto: str, limite: int = 12) -> list[dict]:
+    """Busca productos en el catalogo de Buena Vida para que la persona elija uno.
+
+    Es el catalogo guardado, no Dux: responde al toque y alcanza, porque lo unico que hace
+    falta de aca es el codigo. El nombre y el stock de verdad se releen de Dux despues.
+    """
+    palabras = [p for p in re.split(r"\s+", (texto or "").strip().upper()) if p]
+    if not palabras:
+        return []
+
+    path = root / "datos" / "catalogo_buena_vida.json"
+    if not path.exists():
+        return []
+
+    productos = json.loads(path.read_text(encoding="utf-8")).get("productos", [])
+    encontrados = []
+    for producto in productos:
+        nombre = str(producto.get("producto") or "").upper()
+        if all(palabra in nombre for palabra in palabras):
+            encontrados.append({
+                "cod_item": str(producto.get("codigo") or ""),
+                "producto": producto.get("producto", ""),
+                "proveedor": producto.get("proveedor", ""),
+            })
+            if len(encontrados) >= limite:
+                break
+    return encontrados
+
+
+def editar_renglon(root: Path, boleta_id: str, indice: int, accion: str, cod_item: str = "", factor: float | None = None) -> dict:
+    """Arregla un renglon desde la pantalla: elegir el producto, excluirlo, o volver atras."""
+    path = ruta_pendiente(root, boleta_id)
+    if path is None or not path.exists():
+        return {"ok": False, "error": "No encontre esa boleta."}
+
+    boleta = json.loads(path.read_text(encoding="utf-8"))
+    renglones = boleta.get("renglones", [])
+    if not isinstance(indice, int) or indice < 0 or indice >= len(renglones):
+        return {"ok": False, "error": "Ese renglon no existe."}
+
+    renglon = renglones[indice]
+    if accion == "asignar":
+        if not cod_item:
+            return {"ok": False, "error": "Falta el codigo del producto."}
+        renglon["cod_item"] = str(cod_item)
+        renglon["estado"] = "listo"
+        renglon["nota"] = ""
+        renglon["elegido_a_mano"] = True
+        if factor:
+            renglon["factor"] = factor
+    elif accion == "excluir":
+        renglon["estado"] = "excluido"
+        renglon["nota"] = "Marcado a mano: no entra al stock."
+    elif accion == "volver":
+        renglon["estado"] = "dudoso" if renglon.get("cod_item") else "sin-equivalencia"
+        renglon.pop("elegido_a_mano", None)
+    else:
+        return {"ok": False, "error": "No se que hacer con eso."}
+
+    path.write_text(json.dumps(boleta, ensure_ascii=False, indent=2), encoding="utf-8")
+    return {"ok": True}
 
 
 def armar_compra(vista: dict) -> dict:

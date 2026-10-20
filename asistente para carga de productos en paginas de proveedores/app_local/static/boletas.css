@@ -1,195 +1,410 @@
-.panel-boletas {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 22px 24px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow);
+/* La pantalla pone el papel del proveedor al lado de lo que entra a Dux. La columna del
+   papel imita el talonario azul que usan las distribuidoras: renglon rayado y tinta azul.
+   El verde del asistente se queda en el marco; el rojo aparece solo donde algo frena. */
+
+:root {
+  --papel-tinta: #27417a;
+  --papel-linea: #ccd7ea;
+  --papel-fondo: #f7f9fd;
+  --frena: #a4302a;
+  --frena-fondo: #fdf3f1;
+  --listo: #41663c;
 }
 
-.panel-boletas h2 {
-  margin: 0 0 6px;
-  font-size: 1.05rem;
+.workspace {
+  max-width: 1080px;
 }
 
-.ayuda {
+.encabezado {
+  margin: 0 0 22px;
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  letter-spacing: -0.015em;
+}
+
+.bajada {
+  margin: 6px 0 0;
   color: var(--muted);
-  font-size: 0.88rem;
-  margin: 0 0 14px;
+  max-width: 62ch;
+  line-height: 1.5;
 }
+
+.side-note p {
+  margin: 0 0 10px;
+}
+
+.volver-pedidos {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--accent-dark);
+  font-size: 0.9rem;
+}
+
+.volver {
+  background: none;
+  border: 0;
+  color: var(--accent-dark);
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 18px;
+}
+
+.volver::before {
+  content: "\2190\00a0";
+}
+
+/* ---------- lista de papeles ---------- */
 
 .lista-boletas {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .tarjeta-boleta {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 20px;
   align-items: center;
-  gap: 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px 18px;
-  background: var(--surface);
-  cursor: pointer;
-  text-align: left;
   width: 100%;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 4px;
+  background: var(--panel);
+  padding: 16px 20px;
   font: inherit;
   color: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.tarjeta-boleta:hover {
+.tarjeta-boleta:hover,
+.tarjeta-boleta:focus-visible {
   border-color: var(--accent);
+  background: var(--surface);
 }
 
-.tarjeta-boleta strong {
-  font-size: 1.05rem;
+.tarjeta-boleta.con-dudas {
+  border-left-color: var(--frena);
 }
 
-.tarjeta-boleta .meta {
-  color: var(--muted);
-  font-size: 0.85rem;
+.tarjeta-boleta .quien {
+  font-size: 1.15rem;
+  font-weight: 600;
 }
 
-.tarjeta-boleta .crece {
-  flex: 1 1 220px;
-}
-
-.cabecera-boleta {
-  background: var(--accent);
-  color: #fff;
-  border-radius: 18px;
-  padding: 22px 24px;
-  margin-bottom: 20px;
-}
-
-.cabecera-boleta .deposito {
-  font-size: 1.6rem;
-  font-weight: 700;
-  margin: 4px 0 0;
-}
-
-.cabecera-boleta .dato {
-  opacity: 0.9;
-  font-size: 0.92rem;
-}
-
-.control-total {
-  border-radius: 14px;
-  padding: 16px 20px;
-  margin-bottom: 20px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-}
-
-.control-total.cierra {
-  border-left: 6px solid var(--accent);
-}
-
-.control-total.no-cierra {
-  border-left: 6px solid #b3261e;
-  background: #fff6f5;
-}
-
-.tabla-scroll {
-  overflow-x: auto;
-}
-
-#tablaRenglones {
-  width: 100%;
-}
-
-#tablaRenglones td {
-  vertical-align: top;
-}
-
-/* La hoja de estilos general angosta la primera columna a 52px porque ahi suele ir un
-   numero de orden. Aca la primera columna es el texto del papel y necesita lugar. */
-#tablaRenglones td:first-child,
-#tablaRenglones th:first-child {
-  width: 30%;
-  min-width: 250px;
-  color: inherit;
-}
-
-#tablaRenglones td:nth-child(2),
-#tablaRenglones th:nth-child(2) {
-  width: 38%;
-}
-
-#tablaRenglones .num {
+.tarjeta-boleta .cuanto {
+  font-size: 1.15rem;
   text-align: right;
   white-space: nowrap;
-  width: 96px;
 }
 
-#tablaRenglones tr.no-se-carga {
-  background: #fff6f5;
-  color: #7a1f1a;
-}
-
-.conversion {
-  display: block;
+.tarjeta-boleta .detalle,
+.tarjeta-boleta .pendiente {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.88rem;
+}
+
+.tarjeta-boleta .pendiente {
+  text-align: right;
+}
+
+.tarjeta-boleta.con-dudas .pendiente {
+  color: var(--frena);
+}
+
+/* ---------- avisos de estado ---------- */
+
+.aviso {
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.aviso.frena {
+  background: var(--frena-fondo);
+  border: 1px solid #eccdc8;
+  color: #6f201c;
+}
+
+.aviso.listo {
+  background: #f1f6ef;
+  border: 1px solid #d3e2cf;
+  color: #2f4a2c;
+}
+
+.aviso strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 2px;
+}
+
+.cuentas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cuentas .mal {
+  color: var(--frena);
+  font-weight: 600;
+}
+
+/* ---------- renglones: papel a la izquierda, Dux a la derecha ---------- */
+
+.renglon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 0 28px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.renglon.frenado {
+  background: var(--frena-fondo);
+  margin: 0 -20px;
+  padding: 18px 20px;
+  border-bottom-color: #eccdc8;
+}
+
+.renglon.afuera .papel,
+.renglon.afuera .dux {
+  opacity: 0.55;
+}
+
+.papel {
+  align-self: start;
+  background: var(--papel-fondo);
+  border-left: 3px solid var(--papel-linea);
+  padding: 10px 14px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    var(--papel-linea) 27px,
+    var(--papel-linea) 28px
+  );
+}
+
+.papel .que {
+  color: var(--papel-tinta);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.papel .cuenta {
+  color: #5d6f93;
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+.dux {
+  padding-top: 10px;
+}
+
+.dux .producto {
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.dux .entran {
+  color: var(--muted);
+  font-size: 0.88rem;
   margin-top: 3px;
 }
 
-#tablaRenglones tr.no-se-carga .conversion {
-  color: #a3433c;
-}
-
-.en-rojo {
-  color: #b3261e;
-  font-weight: 600;
-}
-
-.negativo {
-  color: #b3261e;
-  font-weight: 600;
-}
-
-.etiqueta {
-  display: inline-block;
-  border-radius: 999px;
-  padding: 2px 10px;
-  font-size: 0.75rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
+.dux .movimiento {
+  margin-top: 8px;
+  font-size: 0.88rem;
   color: var(--muted);
 }
 
-.etiqueta.alerta {
-  background: #fdeceb;
-  border-color: #f3c3bf;
-  color: #b3261e;
-}
-
-.zona-boton {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 22px 24px;
-  text-align: center;
-  box-shadow: var(--shadow);
-}
-
-.advertencia {
-  color: var(--warning);
+.dux .movimiento b {
+  color: var(--ink);
   font-weight: 600;
-  margin: 0 0 14px;
 }
 
-.zona-boton .primary {
-  font-size: 1.05rem;
-  padding: 12px 28px;
+.dux .movimiento .negativo {
+  color: var(--frena);
 }
 
-#listaRevisar p {
-  margin: 0 0 10px;
+.problema {
+  font-weight: 600;
+  color: var(--frena);
+  margin: 0 0 4px;
+}
+
+.porque {
+  margin: 0 0 12px;
+  color: #6f201c;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ---------- resolver una duda, sin salir de la pantalla ---------- */
+
+.resolver {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.resolver input[type="search"] {
+  flex: 1 1 240px;
+  padding: 9px 12px;
+  border: 1px solid #d9bdb9;
+  border-radius: 3px;
+  font: inherit;
+  background: #fff;
+}
+
+.resolver input[type="search"]:focus-visible {
+  outline: 2px solid var(--frena);
+  outline-offset: 1px;
+}
+
+.boton-quieto {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin-top: 10px;
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.boton-quieto:hover {
+  color: var(--frena);
+}
+
+.boton-chico {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 3px;
+  padding: 9px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.boton-chico:hover {
+  border-color: var(--muted);
+}
+
+.candidatos {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: #e8cfcb;
+  border: 1px solid #e8cfcb;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.candidatos li button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: #fff;
   padding: 10px 14px;
-  border-left: 4px solid #b3261e;
-  background: #fff6f5;
-  border-radius: 0 10px 10px 0;
+  font: inherit;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.candidatos li button:hover,
+.candidatos li button:focus-visible {
+  background: #f1f6ef;
+}
+
+.candidatos .codigo {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.sin-resultados {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ---------- el cierre ---------- */
+
+.cierre {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 2px solid var(--line);
+  text-align: center;
+}
+
+.cargar {
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+
+.cargar:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.cargar:disabled {
+  background: #e9ece8;
+  color: #7d8a7c;
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+.letra-chica {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 12px auto 0;
+  max-width: 52ch;
+  line-height: 1.5;
+}
+
+@media (max-width: 820px) {
+  .renglon {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .renglon.frenado {
+    margin: 0 -16px;
+    padding: 18px 16px;
+  }
+
+  .tarjeta-boleta {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta-boleta .cuanto,
+  .tarjeta-boleta .pendiente {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

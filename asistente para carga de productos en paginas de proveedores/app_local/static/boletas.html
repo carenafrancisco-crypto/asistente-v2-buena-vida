@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Boletas que llegaron - Buena Vida</title>
+    <title>Lo que llegó - Buena Vida</title>
     <link rel="stylesheet" href="/static/styles.css">
     <link rel="stylesheet" href="/static/boletas.css">
   </head>
@@ -13,83 +13,46 @@
         <span class="brand-mark">BV</span>
         <div>
           <strong>Buena Vida</strong>
-          <small>Boletas que llegaron</small>
+          <small>Lo que llegó</small>
         </div>
       </div>
 
-      <nav class="steps" aria-label="Pasos">
-        <span class="step">1. Llega la mercaderia con su papel</span>
-        <span class="step">2. Se leen los renglones del papel</span>
-        <span class="step is-active">3. Mirar esta pantalla y dar el OK</span>
-        <span class="step">4. Entra al stock de la dietetica</span>
-      </nav>
-
       <div class="side-note">
-        Entra <strong>lo que dice el papel</strong>, que es lo que mandaron de verdad, no lo
-        que se habia pedido.
-        <br><br>
-        <a href="/">Volver a los pedidos</a>
+        <p>Acá entra al stock la mercadería que trajo el distribuidor, con el papel adelante.</p>
+        <p><strong>Nada se toca en Dux hasta que apretás el botón del final.</strong></p>
+        <p>Entra lo que dice el papel, que es lo que mandaron de verdad, aunque no sea lo que se había pedido.</p>
       </div>
+
+      <a class="volver-pedidos" href="/">Volver a los pedidos</a>
     </aside>
 
     <main class="workspace">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow">Cargar al stock de Dux</p>
-          <h1 id="titulo">Boletas que llegaron</h1>
-        </div>
-        <div class="status-pill" id="statusPill">Buscando papeles...</div>
-      </header>
-
-      <section id="listado" class="panel-boletas">
-        <h2>Papeles esperando el OK</h2>
+      <section id="listado">
+        <header class="encabezado">
+          <h1>Papeles esperando</h1>
+          <p class="bajada" id="bajadaListado">Buscando…</p>
+        </header>
         <div id="listaBoletas" class="lista-boletas"></div>
       </section>
 
       <section id="detalle" hidden>
-        <button class="quiet" id="volver">&larr; Volver a la lista</button>
+        <button class="volver" id="volver" type="button">Volver a la lista</button>
 
-        <section class="cabecera-boleta" id="cabecera"></section>
+        <header class="encabezado">
+          <h1 id="tituloBoleta">—</h1>
+          <p class="bajada" id="bajadaBoleta"></p>
+        </header>
 
-        <section class="control-total" id="controlTotal"></section>
+        <div class="aviso" id="avisoEstado"></div>
 
-        <section class="panel-boletas">
-          <h2>Renglon por renglon</h2>
-          <p class="ayuda">
-            A la izquierda, lo que dice el papel. A la derecha, lo que va a entrar a Dux.
-          </p>
-          <div class="tabla-scroll">
-            <table id="tablaRenglones">
-              <thead>
-                <tr>
-                  <th>Lo que dice el papel</th>
-                  <th>Lo que entra a Dux</th>
-                  <th class="num">Stock ahora</th>
-                  <th class="num">Stock despues</th>
-                  <th class="num">Costo</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </section>
+        <div class="cuentas" id="cuentas"></div>
 
-        <section class="panel-boletas" id="panelRevisar" hidden>
-          <h2>Estos no se cargan</h2>
-          <p class="ayuda">
-            Hay que resolverlos antes de poder cargar la boleta. Se resuelven corrigiendo el
-            archivo de la boleta, no desde esta pantalla.
-          </p>
-          <div id="listaRevisar"></div>
-        </section>
+        <div class="renglones" id="renglones"></div>
 
-        <section class="zona-boton">
-          <p class="advertencia">
-            Esto no se puede borrar desde aca. Si sale mal, se arregla a mano adentro de Dux.
-          </p>
-          <button class="primary" id="botonCargar" disabled>Cargar</button>
-          <p class="ayuda" id="motivoBoton"></p>
-        </section>
+        <footer class="cierre">
+          <button class="cargar" id="botonCargar" type="button" disabled>—</button>
+          <p class="letra-chica" id="letraChica"></p>
+        </footer>
       </section>
     </main>
 

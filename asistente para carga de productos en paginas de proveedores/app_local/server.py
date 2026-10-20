@@ -45,7 +45,9 @@ from provider_registry import (
 )
 from boletas_store import (
     armar_vista as armar_vista_boleta,
+    buscar_productos as buscar_productos_boleta,
     cargar_en_dux as cargar_boleta_en_dux,
+    editar_renglon as editar_renglon_boleta,
     listar_pendientes as listar_boletas_pendientes,
 )
 from matcher_store import (
@@ -3096,6 +3098,11 @@ class AssistantHandler(BaseHTTPRequestHandler):
             return self.send_json(load_catalog_payload(query.get("provider", ["pepino"])[0]))
         if parsed.path == "/boletas":
             return self.send_static("boletas.html")
+        if parsed.path == "/api/boletas/buscar-producto":
+            return self.send_json({
+                "ok": True,
+                "productos": buscar_productos_boleta(ROOT, query.get("q", [""])[0]),
+            })
         if parsed.path == "/api/boletas":
             return self.send_json({"ok": True, "boletas": listar_boletas_pendientes(ROOT)})
         if parsed.path == "/api/boletas/detalle":
@@ -3111,6 +3118,16 @@ class AssistantHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
+        if parsed.path == "/api/boletas/renglon":
+            payload = self.read_json_body()
+            resultado = editar_renglon_boleta(
+                ROOT,
+                str(payload.get("id") or ""),
+                payload.get("indice"),
+                str(payload.get("accion") or ""),
+                str(payload.get("cod_item") or ""),
+            )
+            return self.send_json(resultado, status=200 if resultado.get("ok") else 400)
         if parsed.path == "/api/boletas/cargar":
             payload = self.read_json_body()
             if payload.get("confirmar") is not True:
