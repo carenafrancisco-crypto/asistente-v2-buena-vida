@@ -11,6 +11,8 @@ const listaRevisar = document.getElementById("listaRevisar");
 const botonCargar = document.getElementById("botonCargar");
 const motivoBoton = document.getElementById("motivoBoton");
 
+let boletaAbierta = null;
+
 const pesos = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const cantidad = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 3 });
 
@@ -62,6 +64,7 @@ async function cargarListado() {
 }
 
 async function abrirBoleta(id) {
+  boletaAbierta = id;
   statusPill.textContent = "Preguntandole a Dux como esta el stock...";
   const respuesta = await fetch("/api/boletas/detalle?id=" + encodeURIComponent(id));
   const vista = await respuesta.json();
@@ -143,7 +146,7 @@ function pintar(vista) {
 
   botonCargar.disabled = !vista.puede_cargar;
   botonCargar.textContent = vista.puede_cargar
-    ? `Cargar ${vista.se_cargan} productos a ${(vista.deposito || {}).nombre || ""}`
+    ? `Cargar ${vista.se_cargan} producto${vista.se_cargan === 1 ? "" : "s"} a ${(vista.deposito || {}).nombre || ""}`
     : "No se puede cargar todavia";
 
   const motivos = [];
@@ -162,8 +165,44 @@ document.getElementById("volver").addEventListener("click", () => {
   cargarListado();
 });
 
-botonCargar.addEventListener("click", () => {
-  alert("El boton de cargar todavia no esta enchufado. Primero hay que medir una compra de prueba.");
+botonCargar.addEventListener("click", async () => {
+  const texto = botonCargar.textContent;
+  if (!confirm(texto + "?\n\nEsto no se puede borrar despues. Si sale mal, se arregla a mano adentro de Dux.")) {
+    return;
+  }
+
+  botonCargar.disabled = true;
+  botonCargar.textContent = "Cargando a Dux...";
+
+  let resultado;
+  try {
+    const respuesta = await fetch("/api/boletas/cargar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: boletaAbierta, confirmar: true }),
+    });
+    resultado = await respuesta.json();
+  } catch (error) {
+    // Si se corta aca no se sabe si Dux la creo: el servidor dejo la boleta marcada.
+    alert("Se corto la comunicacion.\n\nAntes de volver a intentar, fijate en Dux si la compra quedo cargada.");
+    return;
+  }
+
+  if (!resultado.ok) {
+    botonCargar.textContent = texto;
+    botonCargar.disabled = resultado.sin_respuesta === true;
+    alert(resultado.error || "No se pudo cargar.");
+    return;
+  }
+
+  alert(
+    `Listo. Entraron ${resultado.productos} producto${resultado.productos === 1 ? "" : "s"} a ${resultado.deposito}.\n\n` +
+      `Dux le puso el numero ${resultado.nro_comprobante || resultado.id_compra}.`
+  );
+  detalle.hidden = true;
+  listado.hidden = false;
+  titulo.textContent = "Boletas que llegaron";
+  cargarListado();
 });
 
 cargarListado();

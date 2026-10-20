@@ -45,6 +45,7 @@ from provider_registry import (
 )
 from boletas_store import (
     armar_vista as armar_vista_boleta,
+    cargar_en_dux as cargar_boleta_en_dux,
     listar_pendientes as listar_boletas_pendientes,
 )
 from matcher_store import (
@@ -3110,6 +3111,15 @@ class AssistantHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
+        if parsed.path == "/api/boletas/cargar":
+            payload = self.read_json_body()
+            if payload.get("confirmar") is not True:
+                return self.send_json({"ok": False, "error": "Falta confirmar la carga."}, status=400)
+            try:
+                resultado = cargar_boleta_en_dux(ROOT, str(payload.get("id") or ""))
+            except Exception as error:  # noqa: BLE001 - el motivo se muestra en pantalla
+                return self.send_json({"ok": False, "error": str(error)}, status=500)
+            return self.send_json(resultado, status=200 if resultado.get("ok") else 409)
         if parsed.path == "/api/open-chrome":
             return self.open_chrome()
         if parsed.path == "/api/catalog/pepino/save":

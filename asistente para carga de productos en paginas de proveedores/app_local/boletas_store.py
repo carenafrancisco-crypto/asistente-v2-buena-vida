@@ -18,11 +18,27 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 DEPOSITOS = {
-    "SAN JORGE": {"id_deposito": 10752, "nombre": "DEPOSITO SAN JORGE"},
-    "EL TREBOL": {"id_deposito": 10754, "nombre": "DEPOSITO EL TREBOL"},
+    "SAN JORGE": {
+        "id_deposito": 10752,
+        "nombre": "DEPOSITO SAN JORGE",
+        "id_sucursal": 4,
+        "id_personal": 6341352,
+    },
+    "EL TREBOL": {
+        "id_deposito": 10754,
+        "nombre": "DEPOSITO EL TREBOL",
+        "id_sucursal": 2,
+        "id_personal": 6440418,
+    },
 }
 
 DUX_BASE_V2 = "https://erp.duxsoftware.com.ar/WSERP/rest/services/v2"
+
+# Medido contra la cuenta el 2026-10-20: "FACTURA A", "FACTURA B" y "FACTURA C" devuelven
+# 400 "Comprobante no reconocido.". El valor que acepta es "FACTURA", a secas.
+TIPO_COMPROBANTE = "FACTURA"
+
+ID_EMPRESA = 5462
 
 ESTADOS_QUE_NO_SE_CARGAN = {"dudoso", "sin-equivalencia", "excluido"}
 
@@ -362,6 +378,131 @@ def marcar_enviando(root: Path, boleta_id: str) -> bool:
     boleta["enviando"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     path.write_text(json.dumps(boleta, ensure_ascii=False, indent=2), encoding="utf-8")
     return True
+
+
+def armar_compra(vista: dict) -> dict:
+    """El cuerpo del POST, armado desde lo que se vio en pantalla."""
+    papel = vista["papel"]
+    deposito = vista["deposito"]
+    return {
+        "id_empresa": ID_EMPRESA,
+        "id_sucursal": deposito["id_sucursal"],
+        "id_deposito": deposito["id_deposito"],
+        "id_personal": deposito["id_personal"],
+        "id_proveedor": papel["id_proveedor"],
+        "fecha": papel["fecha"],
+        "tipo_comprobante": TIPO_COMPROBANTE,
+        "nro_comprobante": str(papel.get("numero") or ""),
+        "observaciones": f"Cargado desde el asistente. Papel: {papel.get('tipo') or ''} {papel.get('numero') or ''}".strip(),
+        "productos": [
+            {
+                "cod_item": renglon["cod_item"],
+                "ctd": renglon["cantidad_dux"],
+                "precio_unitario": renglon["precio_dux"],
+                "porc_descuento": renglon["porc_descuento"],
+            }
+            for renglon in vista["renglones"]
+            if renglon["se_carga"]
+        ],
+    }
+
+
+def cargar_en_dux(root: Path, boleta_id: str) -> dict:
+    """Manda la compra a Dux. Una sola vez, y con freno de duplicados.
+
+    Dux no tiene forma de borrar una compra, asi que todo el cuidado esta antes del POST:
+    se revisa que la pantalla diera el visto bueno, que esa compra no este ya en Dux, y se
+    deja marcado en el disco que se esta mandando.
+    """
+    vista = armar_vista(root, boleta_id)
+    if vista is None:
+        return {"ok": False, "error": "No encontre esa boleta."}
+    if not vista["puede_cargar"]:
+        return {"ok": False, "error": "La boleta todavia no esta lista para cargar."}
+
+    papel = vista["papel"]
+    duplicado = buscar_duplicado(
+        papel.get("id_proveedor"), papel.get("fecha", ""), _numero(papel.get("total_impreso"))
+    )
+    if duplicado["iguales"]:
+        igual = duplicado["iguales"][0]
+        return {
+            "ok": False,
+            "error": (
+                f"Esta compra ya esta en Dux: {papel.get('distribuidor')} por "
+                f"$ {igual['total']:,.2f} con fecha {igual['fecha']}. No se carga de nuevo."
+            ),
+            "duplicado": duplicado,
+        }
+
+    if not marcar_enviando(root, boleta_id):
+        return {"ok": False, "error": "Esta boleta ya se esta mandando. Esperá a que termine."}
+
+    compra = armar_compra(vista)
+    try:
+        import requests
+
+        token = os.environ.get("DUX_TOKEN", "").strip()
+        response = requests.post(
+            DUX_BASE_V2 + "/compras",
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+            json=compra,
+            timeout=90,
+        )
+    except Exception as error:  # noqa: BLE001 - se corto antes de saber el resultado
+        # Aca no se sabe si Dux llego a crear la compra. Se deja marcada a proposito, para
+        # que nadie vuelva a apretar sin antes mirar en Dux.
+        return {
+            "ok": False,
+            "sin_respuesta": True,
+            "error": (
+                "Se corto la comunicacion con Dux y no se sabe si la compra quedo cargada. "
+                "Antes de volver a intentar, mirala adentro de Dux. "
+                f"Detalle: {error}"
+            ),
+        }
+
+    if response.status_code not in (200, 201):
+        # Dux la rechazo: no quedo nada creado, asi que se libera para poder corregir.
+        soltar_enviando(root, boleta_id)
+        try:
+            motivo = (response.json().get("error") or {}).get("mensaje") or response.text[:300]
+        except ValueError:
+            motivo = response.text[:300]
+        return {"ok": False, "error": f"Dux no la acepto: {motivo}", "status": response.status_code}
+
+    datos = (response.json() or {}).get("datos") or {}
+    archivar(root, boleta_id, compra, datos)
+    return {
+        "ok": True,
+        "id_compra": datos.get("id_compra"),
+        "nro_comprobante": datos.get("nro_comprobante"),
+        "productos": len(compra["productos"]),
+        "deposito": vista["deposito"].get("nombre", ""),
+        "aviso_duplicado_parecido": duplicado["parecidas"],
+    }
+
+
+def archivar(root: Path, boleta_id: str, compra: dict, respuesta: dict) -> None:
+    """Saca la boleta de pendientes y la guarda con lo que se mando y lo que contesto Dux."""
+    origen = ruta_pendiente(root, boleta_id)
+    if origen is None or not origen.exists():
+        return
+
+    boleta = json.loads(origen.read_text(encoding="utf-8"))
+    boleta.pop("enviando", None)
+    boleta["cargada"] = {
+        "cuando": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "se_mando": compra,
+        "contesto_dux": respuesta,
+    }
+
+    destino = cargadas_dir(root)
+    destino.mkdir(parents=True, exist_ok=True)
+    (destino / f"{boleta_id}.json").write_text(
+        json.dumps(boleta, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    origen.unlink()
 
 
 def soltar_enviando(root: Path, boleta_id: str) -> None:

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "papel": {
+    "distribuidor": "ZZZ PRUEBA API - NO USAR - BORRAR",
+    "id_proveedor": 29293856,
+    "numero": "A 0001-00000009",
+    "tipo": "PRUEBA",
+    "fecha": "2026-10-20",
+    "sucursal": "SAN JORGE",
+    "total_impreso": 173.25
+  },
+  "renglones": [
+    {
+      "texto_papel": "PRODUCTO DE PRUEBA (3 unidades)",
+      "cantidad_papel": 3,
+      "precio_papel": 57.75,
+      "importe_papel": 173.25,
+      "porc_iva": 0,
+      "cod_item": "ZZPRUEBAAPI1",
+      "item_dux": "ZZZ PRUEBA API - NO USAR - BORRAR",
+      "factor": 1,
+      "motivo_factor": "la misma unidad",
+      "estado": "listo"
+    }
+  ],
+  "cargada": {
+    "cuando": "2026-10-20T20:41:33+00:00",
+    "se_mando": {
+      "id_empresa": 5462,
+      "id_sucursal": 4,
+      "id_deposito": 10752,
+      "id_personal": 6341352,
+      "id_proveedor": 29293856,
+      "fecha": "2026-10-20",
+      "tipo_comprobante": "FACTURA",
+      "nro_comprobante": "A 0001-00000009",
+      "observaciones": "Cargado desde el asistente. Papel: PRUEBA A 0001-00000009",
+      "productos": [
+        {
+          "cod_item": "ZZPRUEBAAPI1",
+          "ctd": 3.0,
+          "precio_unitario": 57.75,
+          "porc_descuento": 0.0
+        }
+      ]
+    },
+    "contesto_dux": {
+      "id_compra": 6443998,
+      "id_empresa": 5462,
+      "id_sucursal": 4,
+      "nro_comprobante": "A 0001-00000009",
+      "fecha": "2026-10-20",
+      "fecha_vencimiento": null,
+      "fecha_imputacion_contable": "2026-10-20",
+      "condicion_pago": null,
+      "forma_pago": null,
+      "proveedor": {
+        "id_proveedor": 29293856,
+        "razon_social": "ZZZ PRUEBA API - NO USAR - BORRAR"
+      },
+      "personal": {
+        "id_personal": 6341352,
+        "nombre": "BUENAVIDA, TATI ADRI"
+      },
+      "montos": {
+        "monto_gravado": 0.0,
+        "monto_exento": 173.25,
+        "monto_iva": 0.0,
+        "monto_descuento": 0.0,
+        "monto_percepciones": 0.0,
+        "total": 173.25,
+        "monto_aplicado": 0.0,
+        "monto_pendiente": 173.25,
+        "moneda": "ARS"
+      },
+      "estado_recepcion": "PENDIENTE",
+      "provincia": null,
+      "creado_en": "2026-10-20T20:41:33Z"
+    }
+  }
+}
