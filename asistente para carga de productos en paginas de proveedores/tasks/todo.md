@@ -67,18 +67,26 @@ Lo que se evaluo:
 10, tiene que quedar **10**, no 7. Una vez cargado el papel con el que llego la mercaderia,
 ese numero es el definitivo.
 
-Eso obliga a escribir el stock, porque la compra sola deja 7. O sea: **hay que medir si
-`PUT /v2/items/{cod_item}` con el array `stock` pisa el stock de verdad**, y si al hacerlo
-rompe algo del producto.
+### Medido el 2026-10-19: no se puede. Dux no deja escribir la cantidad de stock.
 
-Esa medicion **no se hace contra un producto que este a la venta**. Se hace creando un
-producto de prueba (`POST /v2/items`, con un nombre que grite que no se use) y probando
-contra ese. Como la API no tiene DELETE, el producto de prueba queda para siempre en la
-cuenta: se puede dejar deshabilitado, pero queda. **Por eso hace falta el OK de Francisco
-antes de crearlo.**
+Se creo el producto de prueba `ZZPRUEBAAPI1` y se probo contra ese. Mandar `ctd_disponible`
+o `ctd_inicial` en el array `stock` del PUT devuelve siempre
+`400 "El registro que desea eliminar posee otros registros asociados."`. Mandar solo
+`ctd_minima` y `ctd_ideal` devuelve 200 y **si** se escriben.
 
-Si el PUT no sirve, el plan B es que la pestaña **muestre** la diferencia ("Dux dice -3,
-tiene que decir 10") y Tati la corrija a mano adentro de Dux.
+O sea: **lo unico que mueve la cantidad de stock es una compra, y solo hacia arriba.**
+Fijar un numero o bajarlo se hace a mano adentro de Dux.
+
+**Entonces la pestaña hace esto:** carga la compra con lo que dice el papel (Dux pasa de -3
+a 7), y despues muestra en grande:
+
+> *"Dux quedo en 7. Segun el papel tendria que decir 10. Faltan 3: corregilo adentro de Dux."*
+
+con el codigo del producto listo para copiar. Dos pasos en vez de uno, pero sin inventarle
+cantidades a la compra ni falsear el total contra el papel.
+
+**Lo que no se va a hacer:** cargar 13 en la compra para que quede 10. Eso rompe el control
+de que la suma cierre contra el total del papel y le mete deuda de mas al proveedor.
 
 ### El riesgo de pisar, escrito para no olvidarlo
 
@@ -117,3 +125,9 @@ arregla a mano adentro de Dux.
       "FACTURA A". Hay que ver cual usa Tati hoy al cargar una compra a mano
 - [ ] Medir una compra real de un renglon: ¿pisa el costo?, ¿suma bien con decimales?
 - [ ] Recien despues: construir la pestaña
+
+## Para limpiar adentro de Dux (no se puede desde la API)
+
+Quedo creado el producto de prueba **`ZZPRUEBAAPI1` - "ZZZ PRUEBA API - NO USAR - BORRAR"**.
+No tiene stock ni precio. `habilitado: false` por API devuelve 200 **y no hace nada**, y no
+hay DELETE: hay que borrarlo o apagarlo a mano adentro de Dux.
