@@ -131,3 +131,70 @@ arregla a mano adentro de Dux.
 Quedo creado el producto de prueba **`ZZPRUEBAAPI1` - "ZZZ PRUEBA API - NO USAR - BORRAR"**.
 No tiene stock ni precio. `habilitado: false` por API devuelve 200 **y no hace nada**, y no
 hay DELETE: hay que borrarlo o apagarlo a mano adentro de Dux.
+
+---
+
+# Mañana arranca por aca (sesion del 2026-10-19, cortada)
+
+Francisco dijo OK a construir la pestaña. **No se escribio nada de codigo todavia.**
+
+## Como se arma, decidido
+
+- Logica nueva en `app_local/boletas_store.py`. En `server.py` solo las lineas de ruta.
+- Paginas: `static/boletas.html` + `static/boletas.js`, reusando `styles.css`.
+- Rutas: `GET /boletas` (la pagina), `GET /api/boletas` (lista), `GET /api/boletas/<id>`
+  (una, con el stock pedido en vivo), `POST /api/boletas/cargar`.
+- Los renglones los escribo yo leyendo la foto, en `boletas/pendientes/<archivo>.json`.
+  **La pagina no lee fotos.**
+
+## Orden de trabajo
+
+1. **Primero solo lo que lee**: lista, detalle y stock en vivo con la hora de lectura.
+2. Probarlo con PLACER VEGANO 21135 (id_proveedor 6421973, 3 renglones, San Jorge).
+3. Recien despues enchufar el `POST`.
+4. La lista de los 327 negativos va al final, despues de la primera carga real.
+
+## Lo que hay que medir antes del POST (todo lectura, no escribe nada)
+
+- [ ] **Que sucursal es San Jorge**: `GET /v2/compras?id_sucursal=1` y `=4` con
+      `incluir_detalle=true`, ultimos 30 dias. La que traiga personal TATI es la buena.
+      (El Trebol ya se sabe: sucursal 2, personal HUENS MELANI.)
+- [ ] **`tipo_comprobante`**: filtrar `GET /v2/compras?tipo_comprobante=X` probando
+      "FACTURA A", "FACTURA C", "REMITO". Si devuelve filas, ese valor existe.
+- [ ] **¿La 21135 ya se cargo?**: `GET /v2/compras?id_proveedor=6421973` alrededor del
+      09/10, buscando total 67.400.
+- [ ] **Con que cliente HTTP habla el server con Dux.** `server.py` importa
+      `urllib.request`, pero urllib come 403 de Cloudflare. Si el refresh de Dux anda hoy,
+      copiar ese patron; si hace falta `requests`, confirmar que lo tenga el Python que
+      levanta `abrir_asistente.bat` (Python313, si no `py -3`).
+
+## Tres cosas que no se pueden olvidar al escribir el codigo
+
+1. **Freno de doble carga.** Dux no tiene DELETE: un doble click, un F5 o un POST que se
+   corta despues de que Dux ya creo la compra dejan un duplicado que no se borra.
+   El server marca el archivo como "enviando" **en el disco** antes de mandar, y se niega si
+   ya esta marcado o ya esta en `cargadas/`. Si se corta, **no reintentar solo**: primero
+   `GET /v2/compras` por proveedor y fecha, comparar el total, y recien ahi dejar reintentar.
+
+2. **El control de la suma hay que hacerlo bien.** Solo se probo contra Pepino, que no tiene
+   IVA ni descuentos. Zucchi tiene descuentos de 5 y 10% mas IVA 21%, Raiz tiene IVA, el
+   Almacen del Celiaco tiene 10% de bonificacion. Hay que llevar `porc_descuento` y
+   `porc_iva` por renglon (los dos son campos del POST) y comparar neto y total por separado.
+
+3. **La cuenta de la conversion la hace el server, no el archivo.** En cada renglon se
+   guardan solo los valores del papel y el factor. El server calcula
+   `ctd = ctd_papel x factor` y `precio_unitario = precio_papel / factor`.
+   Asi no puede pasar que el stock quede bien y la plata quede x10.
+
+## Lo que todavia necesita OK de Francisco
+
+- Una compra de prueba de 1 renglon contra `ZZPRUEBAAPI1` para ver **si el
+  `precio_unitario` pisa el `costo` del producto** (de ahi salen los precios de gondola).
+  Esa compra queda en la cuenta de algun proveedor y no se borra. **Preguntarle antes.**
+- Cual de las dos LA FAYETTE usa Tati (`9015667` o `9015746`).
+- Borrar a mano adentro de Dux el producto `ZZPRUEBAAPI1`.
+
+## Para que llegue a otra computadora
+
+Todo esto son commits locales, adelante de `origin`. La notebook corre un ZIP de `847360e`.
+La pestaña le llega a Tati recien despues de un push y una descarga nueva.
