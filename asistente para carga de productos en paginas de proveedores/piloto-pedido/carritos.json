@@ -33,6 +33,67 @@
       "pedido": "CONSCIENCIA VEGANA (EL TREBOL)",
       "proveedor": "conscienciav",
       "cuenta_esperada": "Melani"
+    },
+    "almacen-sj": {
+      "nombre": "Almacen del Celiaco - San Jorge",
+      "tipo": "almacen",
+      "puerto": 9223,
+      "url": "https://tienda.almacendelceliaco.com.ar",
+      "pedido": "ALMACEN DEL CELIACO (SAN JORGE)",
+      "excel": "PEDIDO - ALMACEN DEL CELIACO.xlsx",
+      "sucursal": "SAN JORGE",
+      "cuenta_compartida": false
+    },
+    "almacen-et": {
+      "nombre": "Almacen del Celiaco - El Trebol",
+      "tipo": "almacen",
+      "puerto": 9222,
+      "url": "https://tienda.almacendelceliaco.com.ar",
+      "pedido": "ALMACEN DEL CELIACO (EL TREBOL)",
+      "excel": "PEDIDO - ALMACEN DEL CELIACO.xlsx",
+      "sucursal": "EL TREBOL",
+      "cuenta_compartida": false
+    },
+    "zucchi-sj": {
+      "nombre": "Zucchi - San Jorge",
+      "tipo": "woo",
+      "puerto": 9223,
+      "url": "https://alimentoszucchi.com.ar",
+      "pedido": "ZUCCHI (SAN JORGE)",
+      "excel": "PEDIDO - ZUCCHI.xlsx",
+      "sucursal": "SAN JORGE",
+      "cuenta_compartida": true
+    },
+    "zucchi-et": {
+      "nombre": "Zucchi - El Trebol",
+      "tipo": "woo",
+      "puerto": 9222,
+      "url": "https://alimentoszucchi.com.ar",
+      "pedido": "ZUCCHI (EL TREBOL)",
+      "excel": "PEDIDO - ZUCCHI.xlsx",
+      "sucursal": "EL TREBOL",
+      "cuenta_compartida": true
+    },
+    "bensor-sj": {
+      "nombre": "Bensor - San Jorge",
+      "tipo": "woo",
+      "puerto": 9223,
+      "url": "https://bensordistribuidora.com.ar",
+      "pedido": "BENSOR (SAN JORGE)",
+      "excel": "PEDIDO - BENSOR.xlsx",
+      "sucursal": "SAN JORGE",
+      "cuenta_compartida": true
+    },
+    "bensor-et": {
+      "nombre": "Bensor - El Trebol",
+      "tipo": "woo",
+      "puerto": 9222,
+      "url": "https://bensordistribuidora.com.ar",
+      "pedido": "BENSOR (EL TREBOL)",
+      "excel": "PEDIDO - BENSOR.xlsx",
+      "sucursal": "EL TREBOL",
+      "cuenta_compartida": true
     }
-  }
+  },
+  "_tipos": "tipo = odoo (si falta), almacen o woo. Los que tienen 'sucursal' buscan solos el Excel mas nuevo en las carpetas PEDIDOS ... <SUCURSAL> del escritorio y lo suben al asistente. cuenta_compartida = una sola cuenta para las dos sucursales: se arma una sola por corrida."
 }

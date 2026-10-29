@@ -24,7 +24,8 @@ function cmd(ws, id, method, params) {
   await new Promise((r) => (ws.onopen = r));
   let id = 1;
   for (const base of URLS) {
-    const url = base.replace(/\/$/, "") + "/shop/cart";
+    // Si ya viene con la pagina del carrito (Woo, Almacen) se abre tal cual.
+    const url = /^https?:\/\/[^/]+\/./.test(base) ? base : base.replace(/\/$/, "") + "/shop/cart";
     await cmd(ws, id++, "Target.createTarget", { url });
     console.log("   abierto: " + url);
   }

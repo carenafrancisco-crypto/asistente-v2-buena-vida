@@ -101,6 +101,13 @@ async function evaluar(pws, id, expr) {
   }
   let id = 10;
 
+  // Sin el CUIT cargado la tienda es MINORISTA: otros precios, y el carrito no es el de la sucursal.
+  const mayorista = await evaluar(pws, id++, `JSON.stringify({ ok: true, si: /MAYORISTA/.test(document.body.innerText) })`);
+  if (!mayorista.si) {
+    console.log("\n  No hay sesion MAYORISTA en este Chrome. Correr login-proveedor.js antes.");
+    await salir(1);
+  }
+
   const antes = await evaluar(pws, id++, LEER_CARRITO);
   if (!antes.ok) {
     console.log(`\n  No pude leer el carrito: ${antes.motivo}. Probablemente no hay sesion.`);

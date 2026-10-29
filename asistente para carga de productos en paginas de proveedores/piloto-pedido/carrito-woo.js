@@ -46,20 +46,22 @@ function cmd(ws, id, method, params) {
 // usuario en /carrito/. El 2026-09-13 reporto 0 productos mientras la pagina mostraba 36.
 // Por eso el nonce se saca de la API (que es donde hace falta) pero el CONTENIDO se lee de
 // la pagina del carrito, que es lo que realmente va a comprar Tati.
+const NONCE = `(async function(){
+  try {
+    var ra = await fetch('/wp-json/wc/store/v1/cart', { credentials:'include', cache:'no-store' });
+    return JSON.stringify({ ok:true, nonce: ra.headers.get('Nonce') || ra.headers.get('X-WC-Store-API-Nonce') || '' });
+  } catch(e){ return JSON.stringify({ ok:false, motivo:String(e) }); }
+})()`;
+
+// Leer /carrito/ con fetch tambien daba 0 (P-006): el HTML que devuelve no es el que se ve.
+// Esto corre en la pestaña YA NAVEGADA a /carrito/ (ver leerCarrito), sobre el documento real.
 const VER = `(async function(){
   try {
-    var nonce = '';
-    try {
-      var ra = await fetch('/wp-json/wc/store/v1/cart', { credentials:'include', cache:'no-store' });
-      nonce = ra.headers.get('Nonce') || ra.headers.get('X-WC-Store-API-Nonce') || '';
-    } catch(e){}
-    var r = await fetch('/carrito/', { credentials:'include', cache:'no-store' });
-    var t = await r.text();
-    var doc = new DOMParser().parseFromString(t, 'text/html');
+    var doc = document;
     var items = [];
     // Cada tema de WooCommerce arma la tabla distinto. Lo estable es el input de cantidad:
     // se busca cada uno y se toma el nombre de la fila que lo contiene.
-    doc.querySelectorAll('input.qty, input[name^="cart["]').forEach(function(qi){
+    doc.querySelectorAll('form.woocommerce-cart-form input.qty, input[name^="cart["], .wc-block-cart-items input[type="number"]').forEach(function(qi){
       var row = qi.closest('tr') || qi.closest('li') || qi.parentElement;
       if (!row) return;
       var a = row.querySelector('a[href*="/producto/"], a[href*="/product/"], .product-name a, td a');
@@ -74,7 +76,9 @@ const VER = `(async function(){
       if (!nombre) return;
       items.push({ id:'', nombre: nombre.slice(0,60), cant: Number(qi.value) || null });
     });
-    return JSON.stringify({ ok:true, nonce: nonce, items: items, total: null });
+    // Sin sesion WooCommerce muestra un carrito de visitante, vacio, y la carga iria ahi.
+    var logueado = document.body.classList.contains('logged-in') || /Cerrar sesi/i.test(document.body.innerText);
+    return JSON.stringify({ ok:true, logueado: logueado, items: items, total: null });
   } catch(e){ return JSON.stringify({ ok:false, motivo:String(e) }); }
 })()`;
 
@@ -105,6 +109,14 @@ function agregar(pid, cant, nonce) {
       return JSON.stringify({ ok:true, nombre_linea: mio ? String(mio.name) : '', cant: mio ? mio.quantity : 0 });
     } catch(e){ return JSON.stringify({ ok:false, motivo:String(e) }); }
   })()`;
+}
+
+// Navega la pestaña a /carrito/ y lee lo que se ve. Despues la pestaña queda ahi: los fetch
+// de agregar andan igual desde cualquier pagina del sitio.
+async function leerCarrito(pws, id) {
+  await cmd(pws, id, "Page.navigate", { url: BASE.replace(/\/$/, "") + "/carrito/" });
+  await sleep(6000);
+  return ev(pws, id + 1, VER);
 }
 
 async function ev(pws, id, expr) {
@@ -151,8 +163,9 @@ function mismoNombre(a, b) {
   }
   let id = 10;
 
-  const antes = await ev(pws, id++, VER);
+  const antes = await leerCarrito(pws, id); id += 2;
   if (!antes.ok) { console.log(`\n  No pude leer el carrito: ${antes.motivo}`); await salir(1); }
+  if (!antes.logueado) { console.log("\n  No hay sesion iniciada en este Chrome. Correr login-proveedor.js antes."); await salir(1); }
   console.log(`\n=== CARRITO ACTUAL (${antes.items.length} productos) ===`);
   antes.items.forEach((i) => console.log(`   ${String(i.id).padEnd(7)} x${String(i.cant).padEnd(4)} ${i.nombre}`));
   if (!antes.items.length) console.log("   (vacio)");
@@ -189,7 +202,7 @@ function mismoNombre(a, b) {
   console.log("\n=== CARGANDO ===");
   let ok = 0, fallo = 0;
   for (const it of items) {
-    const est = await ev(pws, id++, VER);
+    const est = await ev(pws, id++, NONCE);
     const r = await ev(pws, id++, agregar(it.id, it.cant, est.nonce || ""));
     await sleep(700);
     if (!r.ok) { fallo++; console.log(`   FALLO  ${String(it.id).padEnd(7)} ${r.motivo}  ${String(it.nombre||"").slice(0,32)}`); continue; }
@@ -202,7 +215,7 @@ function mismoNombre(a, b) {
       console.log(`                  entro   : ${String(r.nombre_linea||"?").slice(0,50)}`);
     }
   }
-  const fin = await ev(pws, id++, VER);
+  const fin = await leerCarrito(pws, id); id += 2;
   console.log(`\n  cargados ${ok} | fallaron ${fallo} | el carrito quedo con ${fin.items.length} productos`);
   console.log("  La compra la confirma Tati.\n");
   await salir(0);

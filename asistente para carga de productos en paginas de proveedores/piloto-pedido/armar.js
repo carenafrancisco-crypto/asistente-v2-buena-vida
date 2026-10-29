@@ -13,6 +13,11 @@
 //   4. reconciliar.js       otra vez, tiene que dar CERO diferencias
 //   5. abrir-carritos.js    deja los carritos abiertos para que Tati los mire
 //
+// Almacen del Celiaco, Zucchi y Bensor (los que tienen "sucursal" en carritos.json) van
+// distinto: antes del paso 1 buscan solos el Excel mas nuevo en el escritorio y lo suben al
+// asistente, y los pasos 2 a 4 los hace su propio cargador (carrito-almacen.js o
+// carrito-woo.js). Esos cargadores SUMAN, por eso solo cargan sobre un carrito vacio.
+//
 // NO APRIETA COMPRAR. Ese endpoint no esta escrito en ningun archivo del proyecto.
 
 const { spawnSync } = require("child_process");
@@ -23,6 +28,11 @@ const AQUI = __dirname;
 const CONF = JSON.parse(fs.readFileSync(path.join(AQUI, "carritos.json"), "utf8")).carritos;
 const LISTAS = path.join(AQUI, "listas");
 const CACHES = path.join(AQUI, "..", "datos");
+
+const ESCRITORIO = path.join(process.env.USERPROFILE || "C:\\Users\\Usuario", "Desktop");
+const BACKEND = "http://127.0.0.1:8765";
+// Un pedido mas viejo que esto casi seguro ya se compro. No se carga sin que alguien mire.
+const DIAS_MAXIMO = 7;
 
 const cual = process.argv[2] || "todos";
 const ENSAYO = process.argv.includes("--ensayo");
@@ -49,6 +59,7 @@ function armarUno(clave, PY) {
   const c = CONF[clave];
   if (!c) { console.log(`  No conozco el carrito "${clave}". Los que hay: ${Object.keys(CONF).join(", ")}`); return null; }
   console.log(`\n${"=".repeat(64)}\n  ${c.nombre}\n${"=".repeat(64)}`);
+  if (c.tipo === "almacen" || c.tipo === "woo") return armarOtro(clave, c, PY);
 
   const lista = path.join(LISTAS, `${clave}.json`);
   const resuelta = path.join(LISTAS, `${clave}-ids.json`);
@@ -98,15 +109,120 @@ function armarUno(clave, PY) {
   return { clave, tiempos, convergio };
 }
 
+// El Excel mas nuevo de este proveedor en las carpetas de la sucursal del escritorio.
+// La fecha sale del nombre de la carpeta ("Pedido semanal - Semana 4 - 2026-10-24 10.30").
+function buscarExcel(c) {
+  let mejor = null;
+  for (const tipo of ["PEDIDOS GENERADOS", "PEDIDOS EXTRAORDINARIOS"]) {
+    const raiz = path.join(ESCRITORIO, `${tipo} ${c.sucursal}`);
+    if (!fs.existsSync(raiz)) continue;
+    for (const sub of fs.readdirSync(raiz)) {
+      const m = sub.match(/(\d{4})-(\d{2})-(\d{2}) (\d{2})\.(\d{2})$/);
+      const ruta = path.join(raiz, sub, c.excel);
+      if (!m || !fs.existsSync(ruta)) continue;
+      const fecha = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+      if (!mejor || fecha > mejor.fecha) mejor = { ruta, fecha, carpeta: `${tipo} ${c.sucursal}\\${sub}` };
+    }
+  }
+  return mejor;
+}
+
+// Almacen, Zucchi y Bensor: el pedido sale del escritorio y lo carga su propio cargador.
+function armarOtro(clave, c, PY) {
+  const tiempos = [];
+  const ex = buscarExcel(c);
+  if (!ex) {
+    console.log(`  No hay ningun "${c.excel}" en las carpetas de ${c.sucursal} del escritorio. Nada que armar.`);
+    return { clave, tiempos, error: "no hay pedido para esta sucursal" };
+  }
+  const dias = (Date.now() - ex.fecha) / 86400000;
+  console.log(`  pedido: ${ex.carpeta}  (de hace ${dias.toFixed(0)} dias)`);
+  if (dias > DIAS_MAXIMO) {
+    console.log(`  FRENO: tiene mas de ${DIAS_MAXIMO} dias, casi seguro ya se compro. No lo cargo solo.`);
+    return { clave, tiempos, error: "el pedido es viejo" };
+  }
+  if (!ENSAYO && fs.existsSync(marcaDe(clave)) && fs.readFileSync(marcaDe(clave), "utf8").trim() === ex.ruta) {
+    console.log("\n  FRENO: este pedido ya se cargo en el carrito. Volver a cargarlo seria un segundo pedido.");
+    console.log(`  Para armarlo de nuevo a proposito, borrar: ${marcaDe(clave)}\n`);
+    return { clave, tiempos, error: "ya estaba armado" };
+  }
+
+  // La primera fila dice para que sucursal es. Si no coincide con la carpeta, no se elige.
+  const fila = spawnSync(PY, ["-I", "-c",
+    "import sys,openpyxl;ws=openpyxl.load_workbook(sys.argv[1],read_only=True).active;print(next(ws.iter_rows(values_only=True))[0])",
+    ex.ruta], { encoding: "utf8" });
+  if (!String(fila.stdout || "").toUpperCase().includes(c.sucursal)) {
+    console.log(`  FRENO: el Excel dice "${String(fila.stdout || fila.stderr).trim()}" y esta en la carpeta de ${c.sucursal}.`);
+    return { clave, tiempos, error: "el Excel es de otra sucursal" };
+  }
+
+  // Se sube con la sucursal en el nombre, asi preparar-pedido.py encuentra ESTE y no el de la otra.
+  const nombre = c.excel.replace(/\.xlsx$/i, ` (${c.sucursal}).xlsx`);
+  const p0 = correr("curl", ["-s", "-m", "180", "--data-binary", `@${ex.ruta}`,
+    "-H", "Content-Type: application/octet-stream",
+    `${BACKEND}/api/parse-xlsx?filename=${encodeURIComponent(nombre)}`], "0. subir el pedido al asistente");
+  tiempos.push(p0);
+  if (p0.codigo !== 0 || !/"ok":\s*true/.test(p0.salida)) {
+    console.log(`  No pude subir el pedido al asistente. Esta prendido? (${BACKEND})`);
+    console.log("  " + p0.salida.slice(0, 200));
+    return { clave, tiempos, error: "no pude subir el pedido" };
+  }
+
+  const lista = path.join(LISTAS, `${clave}.json`);
+  const p1 = correr(PY, ["preparar-pedido.py", c.pedido, lista], "1. leer el pedido");
+  process.stdout.write(p1.salida);
+  tiempos.push(p1);
+  if (p1.codigo !== 0) return { clave, tiempos, error: "no pude leer el pedido" };
+
+  // Cada cargador quiere el id con otro nombre: Almacen el codigo, WooCommerce el numero.
+  const carga = path.join(LISTAS, `${clave}-carga.json`);
+  const items = JSON.parse(fs.readFileSync(lista, "utf8")).map((x) => c.tipo === "almacen"
+    ? { cod: String(x.product_id), cant: x.cant, nombre: x.nombre }
+    : { id: Number(x.product_id), cant: x.cant, nombre: x.nombre });
+  fs.writeFileSync(carga, JSON.stringify(items, null, 1), "utf8");
+  if (!items.length) return { clave, tiempos, error: "ningun producto se puede cargar solo" };
+
+  const args = c.tipo === "almacen"
+    ? ["carrito-almacen.js", String(c.puerto), "cargar", carga]
+    : ["carrito-woo.js", String(c.puerto), c.url, "cargar", carga];
+  if (!ENSAYO) args.push("--confirmar");
+  const p2 = correr("node", args, ENSAYO ? "2. ENSAYO, no toca nada" : "2. cargar el carrito");
+  process.stdout.write(p2.salida);
+  tiempos.push(p2);
+  if (ENSAYO) return { clave, tiempos };
+  if (p2.codigo === 2) return { clave, tiempos, error: "el carrito ya tenia cosas: preguntarle a Tati" };
+  if (p2.codigo !== 0) return { clave, tiempos, error: "no pude entrar al carrito (sesion vencida?)" };
+
+  const fallaron = Number((p2.salida.match(/fallaron (\d+)/) || [])[1]);
+  const quedo = Number((p2.salida.match(/quedo con (\d+) productos/) || [])[1]);
+  const convergio = fallaron === 0 && (c.tipo === "almacen" || quedo === items.length);
+  fs.writeFileSync(marcaDe(clave), ex.ruta, "utf8");
+  if (convergio) console.log("  Entraron todos los productos de la lista.");
+  else console.log("  OJO: no entro todo lo de la lista. Mirar arriba antes de comprar.");
+  if (c.cuenta_compartida) {
+    console.log(`\n  ESTE CARRITO ES DE ${c.sucursal}. Zucchi y Bensor usan una sola cuenta para las dos`);
+    console.log("  sucursales: compralo antes de armar el de la otra, porque se mezclarian.");
+  }
+  return { clave, tiempos, convergio, cargo: true };
+}
+
 (async () => {
   if (!fs.existsSync(LISTAS)) fs.mkdirSync(LISTAS);
   const PY = py();
   const claves = cual === "todos" ? Object.keys(CONF) : [cual];
   const t0 = Date.now();
   const hechos = [];
+  const compartidasCargadas = new Set();
   for (const k of claves) {
+    const c = CONF[k];
+    if (c && c.cuenta_compartida && compartidasCargadas.has(c.url)) {
+      console.log(`\n  SALTEO ${c.nombre}: comparte cuenta con la otra sucursal, que ya se cargo en esta corrida.`);
+      console.log("  Se arma despues de que Tati compre el otro.");
+      continue;
+    }
     const r = armarUno(k, PY);
     if (r) hechos.push(r);
+    if (r && r.cargo && c.cuenta_compartida) compartidasCargadas.add(c.url);
   }
 
   console.log(`\n${"=".repeat(64)}\n  CUANTO TARDO CADA COSA\n${"=".repeat(64)}`);
@@ -121,8 +237,18 @@ function armarUno(clave, PY) {
 
   if (!ENSAYO) {
     console.log("\n  Abriendo los carritos para que los mires...");
-    const r = correr("node", ["abrir-carritos.js"], "abrir");
-    process.stdout.write(r.salida);
+    // Antes se llamaba sin puerto ni direccion y no abria nada.
+    const porPuerto = {};
+    for (const h of hechos) {
+      const c = CONF[h.clave];
+      if (h.error && !h.cargo) continue;
+      const pagina = c.tipo === "woo" ? "/carrito/" : c.tipo === "almacen" ? "/index.php" : "/shop/cart";
+      (porPuerto[c.puerto] = porPuerto[c.puerto] || []).push(c.url.replace(/\/$/, "") + pagina);
+    }
+    for (const [puerto, urls] of Object.entries(porPuerto)) {
+      const r = correr("node", ["abrir-carritos.js", puerto, ...urls], "abrir");
+      process.stdout.write(r.salida);
+    }
   }
   console.log("\n  La compra la confirma Tati. Este programa no aprieta comprar.\n");
 })();

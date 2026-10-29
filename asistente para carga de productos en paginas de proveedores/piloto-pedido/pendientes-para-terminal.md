@@ -33,6 +33,10 @@ permisos. Esta bien que sea asi, pero significa que este paso es manual.
 
 ### P-006 - El lector de carrito de WooCommerce no ve el contenido
 
+**[ARREGLADO 2026-10-29, falta 1 prueba]** `carrito-woo.js` ahora navega a `/carrito/` y lee la
+pagina real, y frena si no hay sesion iniciada. Probado con Zucchi San Jorge logueado: lee
+"vacio" y la pagina dice "Tu carrito esta vacio". Falta verlo con un carrito CON productos.
+
 **Que pasa:** `carrito-woo.js` carga bien (36 productos en Bensor, verificado abriendo
 `/carrito/` en el navegador) pero al releer reporta 0.
 
