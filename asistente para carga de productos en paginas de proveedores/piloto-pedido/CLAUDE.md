@@ -337,8 +337,9 @@ observaciones del carrito o les manda un mensaje aparte, y recien despues hace e
 2. **Antes de cargar el primer producto, mirar el carrito.** Si tiene algo adentro, PARAR y
    avisarle a Tati: puede ser un pedido de la otra sucursal sin comprar todavia. No cargar
    arriba de eso ni vaciarlo por cuenta propia.
-3. **Escribir la sucursal en el campo de observaciones del carrito**, con el texto que use
-   Tati (preguntarselo la primera vez y guardarlo en `memoria/criterios.json`).
+3. **La sucursal la escribe el humano que compra**, no el piloto. Tati, 2026-10-30: el campo de
+   observaciones aparece recien en la pantalla de finalizar compra, que el piloto no toca nunca.
+   El piloto solo le RECUERDA que la ponga.
 4. Al terminar, decirle explicitamente: *"este carrito es de SAN JORGE. Compralo antes de que
    armemos el de El Trebol, porque comparten cuenta y se mezclarian."*
 

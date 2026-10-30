@@ -202,6 +202,7 @@ function armarOtro(clave, c, PY) {
   if (c.cuenta_compartida) {
     console.log(`\n  ESTE CARRITO ES DE ${c.sucursal}. Zucchi y Bensor usan una sola cuenta para las dos`);
     console.log("  sucursales: compralo antes de armar el de la otra, porque se mezclarian.");
+    console.log(`  Al finalizar la compra, escribi "${c.sucursal}" en observaciones.`);
   }
   return { clave, tiempos, convergio, cargo: true };
 }
