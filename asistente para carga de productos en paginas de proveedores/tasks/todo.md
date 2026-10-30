@@ -263,3 +263,44 @@ Hay que mirarlo aparte, porque cada vez que Tati abre el asistente puede estar p
 trabajo confirmado. Lo que habria que revisar: por que al re-aprender el catalogo de Bensor
 machaca el registro viejo cuyo `proveedor` se llama distinto (BENSOR contra
 BENSOR_DISTRIBUIDORA) en vez de dejarlo quieto.
+
+---
+
+# Piloto-pedido: sumar los proveedores que faltan a `armar.js` (2026-10-29)
+
+Pedido de Tati: "Que funcione ya. Con los proveedores que quedaron pendientes".
+ESPERA OK antes de tocar codigo.
+
+## Lo que se puede hoy (es codigo)
+
+- [ ] 1. `carritos.json`: campo `tipo` (odoo / almacen / woo) y `cuenta_compartida`. Los 4 de Odoo quedan igual.
+- [ ] 2. `preparar-pedido.py`: para Almacen sacar `cod` del `sku`; para Woo el `product_id` (ya esta guardado).
+- [ ] 3. `armar.js`: elegir resolver y cargador segun `tipo`. Salida 2 del cargador = FRENO (carrito con cosas).
+- [ ] 4. ALMACEN DEL CELIACO: enchufar `carrito-almacen.js`. 121 de 182 lineas tienen codigo confirmado. Cuenta por sucursal.
+- [ ] 5. P-006: `carrito-woo.js` lee el carrito navegando a `/carrito/` (hoy da 0). Sin esto NO se carga Zucchi/Bensor: comparten cuenta y no veria el pedido de la otra sucursal.
+- [ ] 6. ZUCCHI (10 de 41 con id) y BENSOR (35 de 43): una sucursal por vez, nunca `todos` con las dos.
+- [ ] 7. Pedido por sucursal: los pedidos de estos proveedores no dicen la sucursal en el nombre. Tomarlo de la carpeta del escritorio.
+- [ ] 8. Backup fechado de `datos/` antes de la primera corrida real.
+
+## Verificacion
+
+- [ ] `node armar.js cv-sj --ensayo` da lo mismo que antes del cambio.
+- [ ] `--ensayo` de cada proveedor nuevo, se le muestra a Tati ANTES de cualquier `--confirmar`.
+- [ ] Carga real de uno, mirando el carrito con captura.
+
+## Lo que NO es codigo (lo tiene que dar Tati) -> ROADMAP seccion 6
+
+- QTV: las 18 equivalencias apuntan a productos que ya no existen. Hay que rehacerlas.
+- BABKA: 0 equivalencias.
+- CV NATURAL y NUTRER: no hay usuario/clave cargados.
+- DARIDIET, RAIZ, TAHONA, FL DISTRIBUIDORA: aparecen en pedidos, no hay nada armado.
+
+## Donde quedamos (2026-10-29, corte de Tati)
+
+- Logins OK en todos (ambas sucursales) menos Nutrer, que Tati dijo que no importa.
+  Se corrigieron mails mal tipeados en .env (QTV, Pepino SJ). CV Natural es WooCommerce.
+- SIGUIENTE: buscar en la web las equivalencias que faltan (Bensor SJ 13, Zucchi SJ 33) y
+  decidirlas el piloto, no Tati. La busqueda por Store API en Bensor dio 0 para todo:
+  probar el buscador de la pagina (/?s=) antes de concluir que no estan.
+- Despues: sumar QTV, Babka y CV Natural a carritos.json.
+- El backend se apago por falta de memoria: prenderlo al arrancar.

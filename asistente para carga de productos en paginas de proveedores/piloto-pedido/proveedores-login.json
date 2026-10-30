@@ -77,13 +77,14 @@
     },
     "cv_natural": {
       "nombre": "CV NATURAL",
-      "tipo_login": "desconocido",
-      "url_login": "https://www.cvnatural.com/",
-      "url_verificar": "https://www.cvnatural.com/",
+      "tipo_login": "woocommerce",
+      "url_login": "https://www.cvnatural.com/mi-cuenta/",
+      "url_verificar": "https://www.cvnatural.com/mi-cuenta/",
       "url_tienda": "https://www.cvnatural.com/",
-      "cuenta_compartida": null,
+      "cuenta_compartida": true,
       "env_prefijo": "CVNATURAL",
-      "nota": "Sin credenciales cargadas todavia."
+      "nota": "WooCommerce, campos username/password en /mi-cuenta/. Tati usa el mismo usuario para las dos sucursales (2026-10-29).",
+      "señal_logueado": "Cerrar sesi"
     },
     "nutrerfoods": {
       "nombre": "NUTRER FOODS",
