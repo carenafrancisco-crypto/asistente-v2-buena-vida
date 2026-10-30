@@ -304,3 +304,9 @@ ESPERA OK antes de tocar codigo.
   probar el buscador de la pagina (/?s=) antes de concluir que no estan.
 - Despues: sumar QTV, Babka y CV Natural a carritos.json.
 - El backend se apago por falta de memoria: prenderlo al arrancar.
+
+## 2026-10-30
+- Zucchi aprendido: 118 equivalencias desde la web (piloto_web), 24 viejas con id completado.
+  Pedido Zucchi SJ 24/10: 48 de 53 se cargan solos; 5 Zucchi no los vende (rechazos_matcheo_zucchi.jsonl).
+- Pedido de Francisco: app de celu para que Tati resuelva las dudas que solo ella puede. Pendiente,
+  despues de que salga el primer carrito de Zucchi.

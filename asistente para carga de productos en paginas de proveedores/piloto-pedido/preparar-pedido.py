@@ -72,6 +72,17 @@ def cuanto_comprar(cantidad, pack):
     return max(1, int(round(valor))), "AVISAR: no pude leer el tamano del envase, cargo %g unidades" % valor
 
 
+def tamano_bv(nombre):
+    """Tamano del paquete de Buena Vida segun su nombre en Dux. En Dux "X100" a secas son
+    100 gramos (lo fraccionado), y el lector general no lo entiende sin la G."""
+    pack = package_size_from_title(nombre)
+    if pack and pack.get("multiplier", 1) == 1 and pack.get("family") in ("peso", "volumen"):
+        return pack
+    if re.search(r"\bX\s*100\s*$", nombre.strip(), re.I):
+        return {"value": 0.1, "family": "peso"}
+    return None
+
+
 def main():
     if len(sys.argv) < 3:
         print(__doc__)
@@ -142,6 +153,7 @@ def main():
         unidades_pedidas = None
         familia = None
         ok = True
+        pack_prov = package_size_from_title(lineas[0]["nombre"]) or {}
         for l in lineas:
             c = l["cantidad"]
             uni = normalize_unit(str(c.get("unidad") or ""))
@@ -153,12 +165,23 @@ def main():
             if fam is None:
                 ok = False
                 break
+            v = float(val) if not uni else to_base_amount(float(val), uni)["value"]
+            # Un numero pelado son paquetes DE BUENA VIDA, no del proveedor. Si el de Buena Vida
+            # dice su tamano ("X100G") y el proveedor vende por peso o volumen, se pasa a kilos:
+            # el 2026-10-30 "MIX TROPICALISIMO X100" pedia 10 (= 1 kg) y se cargaron 10 bolsas de 1 kg.
+            # Solo para lo fraccionado (la bolsa del proveedor es 2 veces o mas el paquete de
+            # Buena Vida). Un envasado de otro tamano se pide por unidad: 11 panes de 700 g son
+            # 11 panes de 600 g, no 13.
+            if fam == "pelado" and pack_prov.get("family") in ("peso", "volumen"):
+                pack_bv = tamano_bv(l["bv"])
+                if (pack_bv and pack_bv["family"] == pack_prov["family"]
+                        and float(pack_prov["value"]) >= 2 * pack_bv["value"]):
+                    fam, v = pack_bv["family"], v * pack_bv["value"]
             if familia is None:
                 familia = fam
             elif familia != fam:
                 ok = False
                 break
-            v = float(val) if not uni else to_base_amount(float(val), uni)["value"]
             unidades_pedidas = v if unidades_pedidas is None else unidades_pedidas + v
         primera = lineas[0]
         bvs = " + ".join(l["bv"] for l in lineas)
@@ -169,6 +192,12 @@ def main():
             continue
 
         pack = package_size_from_title(primera["nombre"])
+        # "Caldo x 10 sobres" es lo que trae UN paquete, no una caja de 10 paquetes: si el
+        # producto de Buena Vida dice lo mismo ("10 SOBRES"), el numero del pedido son paquetes.
+        if familia == "pelado" and pack and pack.get("family") == "unidad":
+            m = re.search(r"\bx\s*(\d+)\s*([a-z]+)", primera["nombre"], re.I)
+            if m and re.search(r"\b%s\s*%s" % (m.group(1), re.escape(m.group(2))), bvs, re.I):
+                pack = {"family": "contenido", "value": 1}
         if familia == "pelado":
             cantidad = {"valor": unidades_pedidas, "unidad": ""}
         else:

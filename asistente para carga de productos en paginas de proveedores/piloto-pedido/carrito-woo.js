@@ -3,6 +3,7 @@
 //   node carrito-woo.js <puerto> <urlBase> ver
 //   node carrito-woo.js <puerto> <urlBase> buscar <terminos.json>
 //   node carrito-woo.js <puerto> <urlBase> cargar <items.json> [--confirmar]
+//   node carrito-woo.js <puerto> <urlBase> vaciar --confirmar   (solo si Tati lo pidio)
 //
 // items.json: [{ "id": 11982, "cant": 2, "nombre": "Alfajor Doninas ..." }, ...]
 //
@@ -64,17 +65,21 @@ const VER = `(async function(){
     doc.querySelectorAll('form.woocommerce-cart-form input.qty, input[name^="cart["], .wc-block-cart-items input[type="number"]').forEach(function(qi){
       var row = qi.closest('tr') || qi.closest('li') || qi.parentElement;
       if (!row) return;
-      var a = row.querySelector('a[href*="/producto/"], a[href*="/product/"], .product-name a, td a');
-      var nombre = String((a && a.textContent) || '').split(/\s+/).join(' ').trim();
+      // .product-name primero: con 'td a' suelto agarraba la "x" de borrar como nombre (2026-10-30).
+      var a = row.querySelector('.product-name a') || row.querySelector('a[href*="/producto/"], a[href*="/product/"]');
+      // Doble barra: esto vive adentro de un template de JS y "\s" solo se vuelve "s" (comia las s).
+      var nombre = String((a && a.textContent) || '').split(/\\s+/).join(' ').trim();
       if (!nombre) {
         var celdas = row.querySelectorAll('td');
         for (var k = 0; k < celdas.length && !nombre; k++) {
-          var txt = String(celdas[k].textContent || '').split(/\s+/).join(' ').trim();
+          var txt = String(celdas[k].textContent || '').split(/\\s+/).join(' ').trim();
           if (txt.length > 6 && txt.indexOf('$') < 0) nombre = txt;
         }
       }
       if (!nombre) return;
-      items.push({ id:'', nombre: nombre.slice(0,60), cant: Number(qi.value) || null });
+      var rm = row.querySelector('a.remove');
+      items.push({ id: rm ? (rm.getAttribute('data-product_id') || '') : '', nombre: nombre.slice(0,60), cant: Number(qi.value) || null,
+                   borrar: rm ? rm.href : '' });
     });
     // Sin sesion WooCommerce muestra un carrito de visitante, vacio, y la carga iria ahi.
     var logueado = document.body.classList.contains('logged-in') || /Cerrar sesi/i.test(document.body.innerText);
@@ -124,7 +129,13 @@ async function ev(pws, id, expr) {
   const v = r.result && r.result.result && r.result.result.value;
   return v ? JSON.parse(v) : { ok: false, motivo: "sin respuesta" };
 }
-const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+// La Store API devuelve el nombre con entidades HTML (&#8220; en vez de comillas): sin
+// decodificarlas, el mismo producto daba "entro OTRO producto" (medido 2026-10-30, 32 falsos).
+const sinEntidades = (s) => String(s || "")
+  .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+  .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#039;/g, "'");
+const norm = (s) => sinEntidades(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/[^a-z0-9]+/g, " ").trim();
 // Comparar solo los primeros N caracteres no alcanza. Los tres aceites Ebenezer
 // (2LT / 1LT / 500ML) comparten los primeros 34 caracteres: con una ventana corta
 // se confunden entre si, que es justo donde esta la diferencia de precio.
@@ -171,6 +182,20 @@ function mismoNombre(a, b) {
   if (!antes.items.length) console.log("   (vacio)");
 
   if (ACCION === "ver") await salir(0);
+
+  // Vaciar usa los mismos links de borrar que la "x" de la pagina. Nunca por cuenta propia:
+  // puede ser un pedido de la otra sucursal sin comprar.
+  if (ACCION === "vaciar") {
+    if (!CONFIRMAR) { console.log("\n  Para vaciar de verdad: --confirmar (solo si Tati lo pidio)\n"); await salir(0); }
+    for (const i of antes.items) {
+      if (!i.borrar) continue;
+      await ev(pws, id++, `fetch(${JSON.stringify(i.borrar)}, { credentials: 'include' }).then(function(r){ return JSON.stringify({ ok: r.ok }); })`);
+      await sleep(400);
+    }
+    const fin = await leerCarrito(pws, id); id += 2;
+    console.log(`\n  carrito vaciado: quedan ${fin.items.length} productos\n`);
+    await salir(fin.items.length ? 1 : 0);
+  }
 
   if (ACCION === "buscar") {
     const terms = JSON.parse(fs.readFileSync(ARCHIVO, "utf8"));

@@ -557,3 +557,15 @@ Entonces es del producto, y "no hay" es verdad.
 
 **Regla: antes de escribir "no hay" por un 403, probarlo con la otra sucursal.** Vale para
 cualquier motivo que vaya a un informe (L-021).
+
+## L-030 a L-033 - Primera carga real de Zucchi (2026-10-30)
+
+- L-030: Un numero pelado en el pedido son paquetes DE BUENA VIDA. "MIX TROPICALISIMO X100" pedia 10
+  (= 1 kg) y se cargaron 10 bolsas de 1 kg. Si lo de Buena Vida es fraccionado (la bolsa del
+  proveedor es 2x o mas), se pasa a kilos. Si es un envasado de otro tamano, va por unidad.
+- L-031: "x 10 sobres", "x2u" puede ser el CONTENIDO de un paquete, no una caja. Si el nombre de
+  Buena Vida dice lo mismo, el numero son paquetes (milanesas x2u se pedian a la mitad).
+- L-032: La Store API devuelve nombres con &#8220; y los guardados viejos tienen mojibake (â€œ):
+  comparar nombres sin decodificar dio 32 "entro OTRO producto" falsos. Comparar por id primero.
+- L-033: La foto del carrito destapo los tres errores en un minuto; los numeros del script no.
+  Total de la prueba: $1.169.000 -> $951.112 despues de arreglar.
