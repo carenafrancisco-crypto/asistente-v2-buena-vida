@@ -45,6 +45,8 @@ def dux_get(token: str, endpoint: str, params: dict[str, object] | None = None) 
         headers={
             "Authorization": token,
             "Content-Type": "application/json",
+            # Dux responde 403 al User-Agent por defecto de urllib (medido 2026-10-30; con curl anda).
+            "User-Agent": "curl/8.0",
         },
         method="GET",
     )
