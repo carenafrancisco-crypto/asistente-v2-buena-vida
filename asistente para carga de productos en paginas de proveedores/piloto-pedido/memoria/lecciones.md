@@ -569,3 +569,13 @@ cualquier motivo que vaya a un informe (L-021).
   comparar nombres sin decodificar dio 32 "entro OTRO producto" falsos. Comparar por id primero.
 - L-033: La foto del carrito destapo los tres errores en un minuto; los numeros del script no.
   Total de la prueba: $1.169.000 -> $951.112 despues de arreglar.
+
+## L-034 a L-036 - Almacen aprendido y probado (2026-10-30)
+
+- L-034: La equivalencia apunta al producto SUELTO. Si existe suelto y en caja, cual se pide lo
+  decide la cantidad (C-013), no la equivalencia. Amadda apuntaba a la caja de 12 y se pedian 6.
+- L-035: 38 equivalencias "confirmadas" de Almacen apuntaban a codigos que ya no existen y 13 al
+  nombre de la tienda. Antes de cargar, cruzar cada codigo contra la web bajada ese dia.
+- L-036: Almacen: la lista completa sale de galeria.php (menu=1, 138 paginas de 15). El tope de 5
+  por producto es solo de la pantalla: add_carrito.php acepta mas (prueba real: 12 y 13 entraron).
+  Total del pedido ET del 3/10: $1.323.010 con IVA, sin cajas infladas: era un pedido grande.

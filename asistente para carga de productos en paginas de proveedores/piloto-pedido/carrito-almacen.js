@@ -2,12 +2,13 @@
 //
 //   node carrito-almacen.js <puerto> ver
 //   node carrito-almacen.js <puerto> cargar <items.json>     [--confirmar]
+//   node carrito-almacen.js <puerto> vaciar --confirmar      (solo si Tati lo pidio)
 //
 // items.json: [{ "cod": "05000", "cant": 2, "nombre": "Mixcroc x45g" }, ...]
 //
 // SEGURIDAD
-// - Solo usa /add_carrito.php (agregar) y /carritoJson.php (leer). Esos son los dos unicos
-//   endpoints que toca. NO existe aca ninguna llamada que confirme o finalice una compra:
+// - Solo usa /add_carrito.php (agregar) y /carritoJson.php (leer y, para vaciar, action=delete,
+//   que es lo que hace la "x" de la pagina). Esos son los dos unicos endpoints que toca. NO existe aca ninguna llamada que confirme o finalice una compra:
 //   no es que este prohibido, es que no esta escrito.
 // - Sin --confirmar no carga nada: muestra lo que haria y sale (modo espejo).
 // - Antes de cargar avisa si el carrito ya tiene cosas, para no pisar un pedido a medio
@@ -51,7 +52,8 @@ const LEER_CARRITO = `(async function(){
     var arts = (c && c.articulos) || {};
     Object.keys(arts).forEach(function (k) {
       var a = arts[k];
-      items.push({ cod: String(a.codigo || ''), cant: Number(a.cantidad) || 0, nombre: String(a.descripcion || a.nombre || '') });
+      items.push({ cod: String(a.codigo || ''), cant: Number(a.cantidad) || 0, nombre: String(a.descrip || a.descripcion || a.nombre || ''),
+                   orden: a.orden, precio: Number(a.precio) || null });
     });
     return JSON.stringify({ ok: true, items: items });
   } catch (e) { return JSON.stringify({ ok: false, motivo: String(e) }); }
@@ -118,6 +120,19 @@ async function evaluar(pws, id, expr) {
   if (!antes.items.length) console.log("   (vacio)");
 
   if (ACCION === "ver") { await salir(0); }
+
+  // De a uno, releyendo cada vez: el indice ("orden") de los que quedan puede cambiar al borrar.
+  if (ACCION === "vaciar") {
+    if (!CONFIRMAR) { console.log("\n  Para vaciar de verdad: --confirmar (solo si Tati lo pidio)\n"); await salir(0); }
+    let quedan = antes.items;
+    for (let vuelta = 0; quedan.length && vuelta < 400; vuelta++) {
+      await evaluar(pws, id++, `fetch('/carritoJson.php?action=delete&ind=' + encodeURIComponent(${JSON.stringify(String(quedan[0].orden))}), { credentials: 'include' }).then(function(r){ return JSON.stringify({ ok: r.ok }); })`);
+      await sleep(300);
+      quedan = (await evaluar(pws, id++, LEER_CARRITO)).items || [];
+    }
+    console.log(`\n  carrito vaciado: quedan ${quedan.length} productos\n`);
+    await salir(quedan.length ? 1 : 0);
+  }
 
   const items = JSON.parse(fs.readFileSync(ARCHIVO, "utf8"));
   console.log(`\n=== A CARGAR (${items.length}) ===`);

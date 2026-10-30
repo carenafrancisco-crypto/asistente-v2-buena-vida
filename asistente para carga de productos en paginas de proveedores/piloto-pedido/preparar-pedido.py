@@ -196,7 +196,8 @@ def main():
         # producto de Buena Vida dice lo mismo ("10 SOBRES"), el numero del pedido son paquetes.
         if familia == "pelado" and pack and pack.get("family") == "unidad":
             m = re.search(r"\bx\s*(\d+)\s*([a-z]+)", primera["nombre"], re.I)
-            if m and re.search(r"\b%s\s*%s" % (m.group(1), re.escape(m.group(2))), bvs, re.I):
+            # Sin \b: "X12U" (pegado) tiene que coincidir con "x 12 u".
+            if m and re.search(r"(?<!\d)%s\s*%s" % (m.group(1), re.escape(m.group(2))), bvs, re.I):
                 pack = {"family": "contenido", "value": 1}
         if familia == "pelado":
             cantidad = {"valor": unidades_pedidas, "unidad": ""}
