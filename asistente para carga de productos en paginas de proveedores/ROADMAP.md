@@ -550,6 +550,8 @@ Si pudieras 3: 2 + 3 + 4 (4 proveedores robustos en 2 meses).
 | Confirmar si `asistente_web_unificado.user.js` es legacy | Fase 1b | [X DONE 2026-06-12] (default si, movido) |
 | .HAR de Zucchi en carga real | Fase 5 | [X DONE 2026-06-12] (`alimentoszucchi.com.ar.har` 8MB, jun 12 07:28) |
 | Confirmar si `pedidos online` (submodulo) debe quedar como submodulo o embebido | - | PENDIENTE |
+| Corregir en Dux el proveedor de 111 productos que su proveedor no vende: `piloto-pedido/PARA CORREGIR EN DUX.md` | Piloto | PENDIENTE (2026-10-30) |
+| Usuario y clave de Nutrer | Piloto | NO HACE FALTA (Tati 2026-10-29: "Nutrer ni imp") |
 
 ---
 
