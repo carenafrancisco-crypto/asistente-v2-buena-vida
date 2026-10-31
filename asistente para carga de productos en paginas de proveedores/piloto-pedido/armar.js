@@ -200,7 +200,7 @@ function armarOtro(clave, c, PY) {
   if (convergio) console.log("  Entraron todos los productos de la lista.");
   else console.log("  OJO: no entro todo lo de la lista. Mirar arriba antes de comprar.");
   if (c.cuenta_compartida) {
-    console.log(`\n  ESTE CARRITO ES DE ${c.sucursal}. Zucchi y Bensor usan una sola cuenta para las dos`);
+    console.log(`\n  ESTE CARRITO ES DE ${c.sucursal}. ${c.nombre.split(" - ")[0]} usa una sola cuenta para las dos`);
     console.log("  sucursales: compralo antes de armar el de la otra, porque se mezclarian.");
     console.log(`  Al finalizar la compra, escribi "${c.sucursal}" en observaciones.`);
   }

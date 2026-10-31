@@ -90,10 +90,18 @@ def equivalence_record_key(provider: str, code: str, product: str) -> str:
 
 
 def add_lookup_entry(lookup: dict[str, dict], product: str, code: str, match: dict) -> None:
+    # Una confirmada no la pisa una sugerida del mismo nombre: el 2026-10-30 equivalencias
+    # recien confirmadas (por codigo) quedaban tapadas por sugeridas viejas (por nombre).
+    def poner(clave: str) -> None:
+        previo = lookup.get(clave)
+        if previo and previo.get("estado") == "confirmado" and match.get("estado") != "confirmado":
+            return
+        lookup[clave] = match
+
     if code:
-        lookup[f"codigo:{normalize_text(code)}"] = match
+        poner(f"codigo:{normalize_text(code)}")
     if product:
-        lookup[normalize_product_key(product)] = match
+        poner(normalize_product_key(product))
 
 
 def match_from_stable_record(item: dict) -> dict:

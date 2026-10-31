@@ -93,6 +93,26 @@
       "excel": "PEDIDO - BENSOR.xlsx",
       "sucursal": "EL TREBOL",
       "cuenta_compartida": true
+    },
+    "cvnatural-sj": {
+      "nombre": "CV Natural - San Jorge",
+      "tipo": "woo",
+      "puerto": 9223,
+      "url": "https://www.cvnatural.com",
+      "pedido": "CV NATURAL (SAN JORGE)",
+      "excel": "PEDIDO - CV NATURAL.xlsx",
+      "sucursal": "SAN JORGE",
+      "cuenta_compartida": true
+    },
+    "cvnatural-et": {
+      "nombre": "CV Natural - El Trebol",
+      "tipo": "woo",
+      "puerto": 9222,
+      "url": "https://www.cvnatural.com",
+      "pedido": "CV NATURAL (EL TREBOL)",
+      "excel": "PEDIDO - CV NATURAL.xlsx",
+      "sucursal": "EL TREBOL",
+      "cuenta_compartida": true
     }
   },
   "_tipos": "tipo = odoo (si falta), almacen o woo. Los que tienen 'sucursal' buscan solos el Excel mas nuevo en las carpetas PEDIDOS ... <SUCURSAL> del escritorio y lo suben al asistente. cuenta_compartida = una sola cuenta para las dos sucursales: se arma una sola por corrida."

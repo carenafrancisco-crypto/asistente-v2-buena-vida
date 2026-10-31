@@ -48,8 +48,10 @@ from boletas_store import (
     buscar_productos as buscar_productos_boleta,
     cargar_en_dux as cargar_boleta_en_dux,
     editar_renglon as editar_renglon_boleta,
+    guardar_quien as guardar_quien_boleta,
     listar_pendientes as listar_boletas_pendientes,
 )
+import matcher_store
 from matcher_store import (
     package_size_from_title,
     append_equivalence_journal as append_equivalence_journal_from_store,
@@ -676,10 +678,8 @@ def match_from_stable_record(item: dict) -> dict:
 
 
 def add_lookup_entry(lookup: dict[str, dict], product: str, code: str, match: dict) -> None:
-    if code:
-        lookup[f"codigo:{normalize_text(code)}"] = match
-    if product:
-        lookup[normalize_product_key(product)] = match
+    # Una sola regla para los dos: la de matcher_store (una confirmada no la pisa una sugerida).
+    matcher_store.add_lookup_entry(lookup, product, code, match)
 
 
 def token_set(value: str) -> set[str]:
@@ -3118,6 +3118,15 @@ class AssistantHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         parsed = urlparse(self.path)
+        if parsed.path == "/api/boletas/quien":
+            payload = self.read_json_body()
+            resultado = guardar_quien_boleta(
+                ROOT,
+                str(payload.get("id") or ""),
+                payload.get("id_sucursal") or 0,
+                payload.get("id_personal") or 0,
+            )
+            return self.send_json(resultado, status=200 if resultado.get("ok") else 400)
         if parsed.path == "/api/boletas/renglon":
             payload = self.read_json_body()
             resultado = editar_renglon_boleta(
