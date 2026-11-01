@@ -7,3 +7,4 @@ Nota: las lecciones de navegacion/matching que usa el piloto IA (escalon 3) vive
 `piloto-pedido/memoria/lecciones.md` - son doctrina operativa que el piloto lee antes de cada
 corrida (`/pedido <proveedor>`), no lecciones sobre trabajar en este codigo. No se fusionan aca
 a proposito: mezclarlas diluiria ambas listas para sus lectores respectivos.
+- Cuando Tati pega una charla con otra IA y dice "es para vos", NO redactar un prompt: primero confirmar que se entendio lo que ella quiere (y si se coincide con como lo entendio la otra IA), despues actuar.

@@ -1,0 +1,210 @@
+# Plan - Asistente Buena Vida v2
+
+## COMO SEGUIR (2026-11-01 en adelante) - LEER PRIMERO
+
+**OK de Tati (2026-10-31):** "si vos consideras que no se va a romper nada y que cada paso mejora
+la experiencia actual y certifica que las cosas van a andar mejor, adelante". Condicion dura: nada
+de lo que anda se rompe; cada paso probado sobre copia y mostrado andando. Tati quedo mareada con
+el detalle: reportarle en 3-4 lineas en criollo.
+
+**Pendiente de respuesta de Tati (no bloquea la etapa 0a):** D2 (desktop) y D6 (desde que PC hace
+los pedidos). Ver seccion 9.
+
+**Hecho al cierre del 2026-10-31:**
+- [x] Backup fechado de equivalencias + journal en `_backup_2026-10-31/` (ignorado por git, a proposito).
+- [x] Mapa de quien escribe `datos/equivalencias_proveedores.json` (sin tocar codigo todavia):
+  - `app_local/matcher_store.py`: `save_equivalences_db` (l.539) desde 5 funciones (l.711, 779,
+    853, 937, 1254). `load_equivalences_db` (l.521) devuelve base VACIA si el JSON esta roto.
+    `write_json_atomic` (l.443) cae a escritura NO atomica si falla el rename.
+  - `app_local/server.py`: copia propia de `load_equivalences_db` (l.2895, mismo problema) y 3
+    escrituras directas sin backup ni journal: l.2404 (batch), l.2868, l.2967. Handler
+    `upsert_equivalence` (l.3439) sin `EQUIVALENCES_LOCK`.
+  - `piloto-pedido/aprender-proveedor.py`: escribe via `matcher_store.upsert_equivalence_record`
+    desde OTRO proceso (l.37, 52).
+  - `scripts/consolidar_equivalencias_proveedor.py`: su propio uso de ejemplo (l.12) apunta
+    `--output` al archivo VIVO y escribe sin backup (l.119). Hay que frenarlo.
+  - Solo leen (no tocar): `piloto-pedido/auditar-cajas.py`, `candidatos-proveedor.py`,
+    `medir-envases.py`, `preparar_paquete_revision_ia.bat`, `preparar_texto_revision_ia.ps1`.
+  - Al 2026-10-31 no habia cambios sin commitear en server.py / matcher_store.py / aprender-proveedor.py.
+
+**Proximo paso exacto (etapa 0a, equivalencias):**
+1. Correr los tests de `tests/` y anotar cuales ya fallaban (linea de base).
+2. Contar registros totales vs claves unicas (`equivalence_record_key`) en el archivo vivo. Si hay
+   duplicados, el freno "no bajar la cantidad" tiene que comparar contra la cantidad SIN duplicados
+   (las escrituras del server ya los colapsan via dict). Deduplicar solo con conocimiento de Tati.
+3. Ubicar los borrados legitimos (deshacer, y lo que corre cerca de matcher_store l.1190-1254):
+   esos pasan `allow_shrink=True`.
+4. En `matcher_store.py`:
+   - `EquivalencesCorruptError`: `load` levanta error si el archivo existe y no se puede leer o no
+     es un dict. Archivo inexistente = base vacia (como hoy).
+   - `equivalences_lock(root)`: RLock de hilos + contador; el candado de archivo (`msvcrt.locking`
+     sobre `datos/equivalencias_proveedores.lock`) se toma solo al pasar de 0 a 1. Cubre
+     leer -> modificar -> guardar, no solo guardar.
+   - `save_equivalences_db(root, payload, allow_shrink=False)`: dentro del candado; relee la
+     cantidad en disco; niega si baja sin `allow_shrink`; si falla el backup NO escribe; rename
+     atomico con reintentos mas largos y error claro (sin caer a escritura no atomica).
+   - Envolver las 5 funciones escritoras en el candado.
+5. En `server.py`: su `load_equivalences_db` delega al store; las 3 escrituras pasan por
+   `save_equivalences_db` + candado de archivo + una linea de journal por registro escrito.
+6. `aprender-proveedor.py`: ver si guarda una vez por registro. Si si, cargar una vez, aplicar
+   todo y guardar una vez (si no, cada guardado hace un backup de 6,7 MB y una corrida barre los
+   120 backups rotativos).
+7. `consolidar_equivalencias_proveedor.py`: negarse si `--output` es el archivo vivo.
+8. Pruebas: JSON truncado -> niega y avisa; escritura que baja registros -> niega; 2 procesos x 50
+   escrituras = 100 registros y 100 lineas de journal; humo sobre COPIA del archivo real (leer y
+   guardar sin cambios = misma cantidad); suite completa vs linea de base.
+9. NO matar un backend corriendo en 8765 (puede haber pedido o boleta en curso): el codigo nuevo
+   entra la proxima vez que se prenda.
+10. Commit solo de archivos propios. Nada de `datos/` ni de los cambios de boletas sin commitear.
+
+**Movido de 0a a la etapa 1** (van juntos con el chat, que es lo que protegen): hook de frenos y
+segundo puerto local. El hook NO se escribe solo en `.claude/settings*`: se deja el script + un
+texto para que lo pegue una persona (como se hizo con PERMISOS).
+
+Version: borrador 2, 2026-10-31. Claude (Opus 5.5) + 2 revisiones de Fable (la 2da corrigio puerto, frenos, sesion unica, etapa 0 partida).
+Estado: ESPERA OK de Tati. No se toco codigo.
+
+---
+
+## 1. Que es
+
+Una sola pantalla en la PC de siempre, que acompania el ciclo entero:
+
+```
+elegir sucursal -> ver las 4 semanas y sus proveedores -> revisar el pedido de cada uno
+-> mandar a armar carritos -> Tati compra -> llega la boleta -> se carga a Dux
+-> las ventas alimentan el proximo pedido
+```
+
+Con un **chat fijo a la derecha**. Del otro lado esta Claude Code (Opus 5.5): ve lo que Tati
+escribe y lo que la pantalla tiene abierto, aprende y anota, y tiene manos en todo el proyecto.
+La pantalla es la cara de Claude, no lo reemplaza.
+
+Reglas que no se negocian:
+1. Nada de lo que anda se rompe: desktop v4.17, piloto, `HACER PEDIDO.bat`, boletas, extension
+   (hasta el destete).
+2. Los numeros (stock, consumo, cobertura, cantidades) los calcula codigo con tests. Claude explica.
+3. Nunca se aprieta comprar. "Comprado" lo marca Tati con un click.
+4. Nada se carga a Dux sin el boton de Tati.
+5. La pantalla tiene que andar aunque Claude este caido (numeros, estados y boletas).
+
+## 2. Donde vive
+
+- **Pantalla + puente del chat: modulos nuevos `v2_*.py` del backend del asistente, pero en un
+  SEGUNDO PUERTO solo local (127.0.0.1) que `tailscale serve` NO publica.** El 8765 queda como esta
+  (boletas por Tailscale siguen igual). Motivo: lo que entra por Tailscale llega como loopback y el
+  server no lo distingue; si el chat viviera en 8765 quedaria publicado en la red. El proceso corre
+  en la PC del Chrome con las sesiones de los proveedores, es dueno de las equivalencias y tiene boletas.
+- **El calculo del pedido lo hace `app web`** (ya da identico a la desktop), corriendo local, solo
+  lectura. El 8765 le pide el resultado por HTTP. Sin imports cruzados.
+- Estilo visual: el "app operativa" ya aprobado (denso, claro, sin prosa).
+- Por Tailscale: solo lo que ya sale hoy (8765, boletas). El chat NO sale por la red: seria una
+  terminal remota de la PC. Ponerle clave a boletas es decision de Tati (cambia un flujo que anda).
+
+## 3. La pantalla
+
+1. **Inicio**: El Trebol / San Jorge. Por cada una: semana actual, pedidos pendientes, boletas
+   pendientes.
+2. **Sucursal**: grilla de 4 semanas. Un renglon por proveedor con su estado:
+   `calculado -> mandado a armar -> carrito armado -> comprado (click de Tati) -> recibido (boleta)`.
+   La asignacion proveedor/semana se edita con tildes en una grilla (no arrastrar).
+3. **Pedido de un proveedor**: tabla con stock de Dux y **hora en que se leyo**, consumo por dia,
+   para cuantos dias alcanza, cantidad del generador, cantidad sugerida y motivo. Tildes, +/-,
+   aprobar, "armar carrito". En la semana: armar uno, varios o todos.
+4. **Boletas**: la que existe, sin rehacer.
+5. **Equivalencias**: el editor del dashboard viejo (filtrar, corregir, confirmar, deshacer,
+   ver alternativas), sin jerga.
+6. **Ventas** (al final): ranking de rotacion, cobertura, mercaderia parada.
+7. **Chat** a la derecha, siempre.
+
+## 4. El chat con Claude (como se construye)
+
+- El backend arranca la CLI de Claude Code sin terminal, UNA sola sesion (Tati es una sola; dos
+  sesiones pisarian lecciones/criterios a la vez), parada en `piloto-pedido` (misma memoria y login).
+  La sucursal va en el bloque de contexto. El prompt de v2 pisa el arranque del CLAUDE.md del piloto
+  (que lista Excels) y no usa `BV_SUCURSAL`:
+  `claude -p --input-format stream-json --output-format stream-json --include-partial-messages --model claude-opus-5-5 --session-id <id>`
+  (y `--resume <id>` si se cae). Flags exactos a confirmar en la etapa 1.
+- Cada mensaje de Tati va con un bloque que arma el **servidor** con lo que hay en pantalla
+  (sucursal, semana, proveedor, tildes, cantidades). Por eso cada tilde/cantidad se guarda en el
+  server al momento; el estado de la pantalla vive en el server, no en el navegador.
+- Claude cambia la pantalla llamando a endpoints del backend, no editando archivos a mano.
+- Lo que Claude aprende queda en archivos que se pueden leer y borrar (criterios.json,
+  lecciones.md, reglas v2). La conversacion se puede perder; el aprendizaje no.
+- **Frenos fuertes (hook), NO absolutos**: comprar/checkout/pago, cualquier POST a Dux,
+  `/api/boletas/cargar`, escribir a mano en `datos/*.json`, y LEER `.env` (ahi esta el token de
+  Dux). El hook revisa el comando y tambien el contenido de lo que se escribe con Write/Edit. Limite
+  honesto: un script podria manejar el Chrome logueado; el freno reduce el riesgo, no lo elimina.
+  La doctrina del piloto ("nunca comprar") sigue siendo la primera barrera.
+
+## 5. Datos
+
+- **Sheet**: v2 NUNCA escribe las hojas `Stock` ni `Stock real...` (la desktop las reescribe
+  enteras). Para la asignacion por sucursal:
+  - columnas nuevas en `proveedores datos`: `semana El Trebol`, `semana San Jorge`
+    (celda vacia = vale `semana`; "0" = esta sucursal no le compra. Se mira la celda cruda antes de
+    parsear: hoy `parse_semanas` trata igual "" y "0"). La desktop nunca escribe esa hoja.
+  - hoja nueva `excepciones sucursal`: CODIGO, sucursal, proveedor, proveedor 2.
+  - Escritura celda por celda: releer antes, backup fechado, anotar quien/cuando/viejo/nuevo.
+- **Equivalencias** (el activo del negocio): candado entre procesos, si la lectura falla NO se
+  escribe, se niega toda escritura que baje la cantidad de registros sin borrado explicito, backup +
+  journal en TODA escritura. Esto toca `aprender-proveedor.py` (escribe desde su propio proceso; con
+  el se aprendieron 6 proveedores): toma el mismo candado y se prueba que siga igual. Revisar que
+  `scripts/consolidar_equivalencias_proveedor.py` no pueda apuntar al archivo vivo.
+- **Lo que Tati no edita a mano** (historial de pedidos, estados, decisiones, ventas, fotos de
+  stock): SQLite local con backup diario.
+
+## 6. Numeros verificables
+
+- Se calcula en la unidad de Dux (fraccionados = x100 g) y se convierte UNA vez al final.
+- Consumo por dia: ventas de los ultimos 90 dias, sin contar los dias sin stock (cuando haya
+  fotos diarias acumuladas). Tendencia: ultimos 30 dias vs 90.
+- Sugerida = consumo x (dias REALES de calendario hasta el proximo pedido de ese proveedor en esa
+  sucursal + demora + colchon) - stock. En unidades de Dux. El tamanio del envase se resuelve en un
+  solo lugar (preparar-pedido), nunca dos veces.
+- Antes de confiar: comprobar que las facturas de Dux cubren todas las ventas (stock inicial +
+  compras - ventas = stock final, en una semana de muestra) y probar la formula hacia atras 90
+  dias contra los quiebres reales.
+- Dux ya tiene `ctd_ideal`/`ctd_minima` por deposito: se nombra para no tener dos "stock ideal"
+  sin saberlo; no se usa por ahora.
+
+## 7. Carritos
+
+- Motor: el del piloto (reconciliar.js, resolver-id, preparar-pedido, cargadores). La extension se
+  archiva en el destete.
+- El pedido viaja como JSON guardado por pedido (no la sesion unica de hoy, que solo sabe de uno).
+- Las cargas corren como **trabajos del backend** (id, log, estado), no dentro de Claude. Si
+  Claude se cae, la carga sigue o se puede retomar.
+- **Candado por CUENTA del proveedor**. Babka, QTV, Zucchi, Bensor (y otras marcadas
+  `cuenta_compartida`) tienen una cuenta para las dos sucursales: el boton "armar todos" las hace de
+  a una y espera que Tati compre antes de armar la de la otra sucursal.
+- Retomar: en Odoo se re-corre reconciliar (seguro). En Woo/Almacen se lee el carrito, se compara y
+  se carga solo lo que falta. Nunca se relanza a ciegas.
+
+## 8. Etapas
+
+Cada una se usa sola. Nada de lo que anda se apaga.
+
+| # | Que | Termina cuando |
+|---|---|---|
+| 0a | **Seguridad** (backup fechado y pruebas sobre COPIA primero): equivalencias blindadas (incl. `aprender-proveedor.py` y `consolidar_equivalencias_proveedor.py`). Enmendar docs viejos que guian sesiones: ROADMAP 1.2 (modelo chico) y 1.5 (extension no removible), reglas de app web ("no escribe la Sheet", "no mezclar"). | JSON truncado -> la escritura se niega y avisa; escritura que baja registros se niega; 2 procesos x 50 escrituras = 100 registros y 100 lineas de journal; humo sobre copia real sin cambio de cantidad |
+| 0b | **Datos** (en paralelo con 1): foto diaria de stock de Dux a SQLite (Programador de tareas de Windows, o recuperar dias faltantes al arrancar; ~140 llamadas, ~30 s). Medir facturas de Dux: volumen, comprobantes, unidad de fraccionados, cierre de stock de una semana. | N dias seguidos con foto y huecos anotados; umbral del cierre de stock escrito ANTES de medir |
+| 1 | **Pantalla de solo lectura + chat** con lanzador nuevo (`HACER PEDIDO.bat` intacto), en segundo puerto local, con hook de frenos + prohibido leer `.env` (el hook lo pega una persona). Sucursal -> 4 semanas -> proveedor -> detalle, con numeros del generador rotulados "stock de la planilla" (el stock vivo de Dux entra en la 4). | diff 0 contra el Excel de la desktop (misma semana y sucursal); anda con Claude apagado; un cambio de tilde aparece en el contexto del mensaje siguiente; reiniciar el backend retoma la sesion; el puerto del chat no responde desde Tailscale |
+| 2 | **Mandar a armar** desde la pantalla: JSON por pedido (entrada nueva en `preparar-pedido.py` y `armar.js`, sin romper el camino Excel), trabajos, estados, candado por cuenta. **Requiere cerrar antes P-006** (lector del carrito Woo). | segunda pasada de reconciliar = 0 diferencias; carga cortada a la mitad en Odoo y en Woo se retoma sin duplicar; 2do pedido de cuenta compartida queda en espera; el camino Excel viejo sigue andando |
+| 3 | **Asignacion por sucursal** editable (columnas + excepciones). | columnas/excepciones vacias = diff 0 contra desktop; una excepcion cambia una sola sucursal y un "0" excluye; cada cambio deja renglon de auditoria; las columnas nuevas sobreviven a una sync de la desktop |
+| 4 | **Sugerida vs generador** con stock vivo de Dux: consumo, cobertura, explicacion de Claude, aceptar/rechazar, "solo esta vez" o "regla" (visible y borrable). | backtest 90 dias contra quiebres reales con umbral escrito antes; borrar una regla cambia el calculo siguiente |
+| 5 | **Boletas vinculadas al pedido**: que falto, que cambio de precio. | cruce por proveedor + sucursal + ventana de fechas probado con una boleta real |
+| 6 | **Ventas**: rotacion, cobertura, parada, diferencias entre sucursales. Estrategias: Claude contesta en el chat marcando evidencia / practica / hipotesis. | panel con datos reales |
+| 7 | **Destete del asistente 1**: se apagan el dashboard viejo y la extension (se archivan, no se borran). | v2 cubre todo lo que hacian |
+
+## 9. Lo que tiene que decidir Tati
+
+- **D2 - La desktop.** Cuando haya excepciones por sucursal, la desktop no las va a ver y va a dar
+  un pedido distinto. Opciones: (a) la v2 pasa a generar el pedido y la desktop queda de respaldo
+  tal como esta; (b) se le ensenia a la desktop tambien (son 4 lugares en su codigo + la web).
+  Recomendacion: (a).
+- **D6 - Donde se sienta para hacer pedidos.** Los carritos viven en el Chrome de la PC del
+  asistente. Si los pedidos se hacen siempre ahi, todo es simple. Si quiere hacerlos desde otra
+  PC, hay que pensar como revisar y comprar esos carritos.
+- Ya decidido: semanas + proveedor por sucursal (D1), el ERP queda afuera (D3), cerebro Opus 5.5
+  (D4), la extension se archiva en el destete (D5).

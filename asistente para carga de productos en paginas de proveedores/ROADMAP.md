@@ -605,6 +605,20 @@ Documento se actualiza cada sesion. Cada fase completada marcar `[X DONE YYYY-MM
 
 ---
 
+## 21. SESION 2026-10-31 - ASISTENTE V2 (plan aprobado) - LEER `PLAN ASISTENTE V2.md`
+
+Tati pidio un sistema definitivo: pantalla por sucursal -> 4 semanas -> proveedores, chat con
+Claude Code (Opus 5.5) adentro, carritos, boletas, ventas, y destete del asistente 1. El plan
+(revisado 2 veces por Fable) y el **proximo paso exacto** estan en `PLAN ASISTENTE V2.md`
+(seccion "COMO SEGUIR"). Arranca por la etapa 0a: blindar `equivalencias_proveedores.json`.
+Backup del 2026-10-31 hecho. Codigo todavia sin tocar.
+
+Esto deja viejos dos puntos de este ROADMAP: 1.2 (pasar a modelo chico: ya no es prioridad, Tati
+prefiere Opus 5.5 sin escatimar tokens) y 1.5 (la extension no es removible: hoy cargan los
+scripts del piloto; la extension se archiva en el destete). Se enmiendan en la etapa 0a.
+
+---
+
 ## 19. SESION 2026-09-13 (cont. 3) - El piloto carga carritos: 3 motores, 4 carritos reales
 
 Tercera parte de la sesion. El piloto paso de "te digo que cargar" a **cargar de verdad**.
