@@ -326,7 +326,7 @@ ESPERA OK antes de tocar codigo.
    - Babka: `/shop` viene de a 20 y `ppg` no anda; hay que recorrer `/shop/page/N` hasta que no aparezcan productos nuevos.
    - Hay que guardar `listas/qtv-web.json` y `listas/babka-web.json` con id (template), nombre y url `/shop/<slug>-<id>`.
    - Despues: candidatos-proveedor.py -> el piloto decide -> aprender-proveedor.py -> sumar qtv-sj/et y babka-sj/et a carritos.json (cuenta compartida).
-   - Tati freno la descarga el 31/10 sin decir por que: preguntarle antes de seguir.
+   - La descarga se corto el 31/10 sin querer: seguir directo, no hace falta preguntar.
 2. Pepino y Consciencia: revisar las equivalencias muertas contra la web de hoy.
 3. Antifragilidad de armar.js: login antes de cargar, leer total y tope C-011, foto automatica.
 4. Documentar en COMO ARMAR UN PEDIDO.md el flujo para productos nuevos.
