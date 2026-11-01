@@ -310,3 +310,27 @@ ESPERA OK antes de tocar codigo.
   Pedido Zucchi SJ 24/10: 48 de 53 se cargan solos; 5 Zucchi no los vende (rechazos_matcheo_zucchi.jsonl).
 - Pedido de Francisco: app de celu para que Tati resuelva las dudas que solo ella puede. Pendiente,
   despues de que salga el primer carrito de Zucchi.
+
+# Mañana arranca por aca (corte del 2026-10-31)
+
+## Hecho hasta hoy
+- Aprendidos desde la web: Zucchi, Almacen, Bensor, CV Natural (ver tabla en lecciones L-030 a L-036).
+- Pruebas de carga reales OK y carritos vaciados: Zucchi SJ ($951.112) y Almacen ET ($1.323.010).
+- `piloto-pedido/PARA CORREGIR EN DUX.md`: arriba los 45 para borrar en Dux. Los borra Tati a mano.
+  Tati decidio NO borrar las obleas Santa Maria ni los chips Nuestros Sabores.
+  No se puede desde la API: la conexion con Dux solo lee productos y carga compras.
+
+## Siguiente (en este orden, de a uno)
+1. QTV y Babka (Odoo). Se llego a probar:
+   - QTV: `https://distribuidoraqtv.com.ar/shop?ppg=6000` trae los 2187 productos en una sola pagina, sin login.
+   - Babka: `/shop` viene de a 20 y `ppg` no anda; hay que recorrer `/shop/page/N` hasta que no aparezcan productos nuevos.
+   - Hay que guardar `listas/qtv-web.json` y `listas/babka-web.json` con id (template), nombre y url `/shop/<slug>-<id>`.
+   - Despues: candidatos-proveedor.py -> el piloto decide -> aprender-proveedor.py -> sumar qtv-sj/et y babka-sj/et a carritos.json (cuenta compartida).
+   - Tati freno la descarga el 31/10 sin decir por que: preguntarle antes de seguir.
+2. Pepino y Consciencia: revisar las equivalencias muertas contra la web de hoy.
+3. Antifragilidad de armar.js: login antes de cargar, leer total y tope C-011, foto automatica.
+4. Documentar en COMO ARMAR UN PEDIDO.md el flujo para productos nuevos.
+
+## Antes de cargar algo
+- Prender Chrome (abrir-chrome-pedidos.bat) y loguear: `node login-proveedor.js <prov> <sj|et>`.
+- Prender el backend: `python app_local/server.py` (puerto 8765). Hoy esta apagado.
