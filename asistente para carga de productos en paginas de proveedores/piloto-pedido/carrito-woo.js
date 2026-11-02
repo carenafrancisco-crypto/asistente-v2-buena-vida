@@ -66,7 +66,9 @@ const VER = `(async function(){
       var row = qi.closest('tr') || qi.closest('li') || qi.parentElement;
       if (!row) return;
       // .product-name primero: con 'td a' suelto agarraba la "x" de borrar como nombre (2026-10-30).
-      var a = row.querySelector('.product-name a') || row.querySelector('a[href*="/producto/"], a[href*="/product/"]');
+      // Carrito "de bloques" (Bensor, 2026-11-02): el nombre esta en .wc-block-components-product-name;
+      // el primer link a /producto/ es la foto, sin texto, y la linea se perdia.
+      var a = row.querySelector('.product-name a, a.wc-block-components-product-name') || row.querySelector('a[href*="/producto/"], a[href*="/product/"]');
       // Doble barra: esto vive adentro de un template de JS y "\s" solo se vuelve "s" (comia las s).
       var nombre = String((a && a.textContent) || '').split(/\\s+/).join(' ').trim();
       if (!nombre) {
@@ -79,7 +81,7 @@ const VER = `(async function(){
       if (!nombre) return;
       var rm = row.querySelector('a.remove');
       items.push({ id: rm ? (rm.getAttribute('data-product_id') || '') : '', nombre: nombre.slice(0,60), cant: Number(qi.value) || null,
-                   borrar: rm ? rm.href : '' });
+                   borrar: rm ? rm.href : '', key: row.getAttribute('data-cart-item-key') || '' });
     });
     // Sin sesion WooCommerce muestra un carrito de visitante, vacio, y la carga iria ahi.
     var logueado = document.body.classList.contains('logged-in') || /Cerrar sesi/i.test(document.body.innerText);
@@ -187,9 +189,16 @@ function mismoNombre(a, b) {
   // puede ser un pedido de la otra sucursal sin comprar.
   if (ACCION === "vaciar") {
     if (!CONFIRMAR) { console.log("\n  Para vaciar de verdad: --confirmar (solo si Tati lo pidio)\n"); await salir(0); }
+    // El carrito de bloques no tiene links de borrar: ahi se borra por la Store API con la clave de la linea.
+    const n = antes.items.some((i) => !i.borrar && i.key) ? await ev(pws, id++, NONCE) : {};
     for (const i of antes.items) {
-      if (!i.borrar) continue;
-      await ev(pws, id++, `fetch(${JSON.stringify(i.borrar)}, { credentials: 'include' }).then(function(r){ return JSON.stringify({ ok: r.ok }); })`);
+      if (i.borrar) {
+        await ev(pws, id++, `fetch(${JSON.stringify(i.borrar)}, { credentials: 'include' }).then(function(r){ return JSON.stringify({ ok: r.ok }); })`);
+      } else if (i.key) {
+        await ev(pws, id++, `fetch('/wp-json/wc/store/v1/cart/remove-item', { method:'POST', credentials:'include',
+          headers:{ 'Content-Type':'application/json', 'Nonce': ${JSON.stringify(n.nonce || "")} },
+          body: JSON.stringify({ key: ${JSON.stringify(i.key)} }) }).then(function(r){ return JSON.stringify({ ok: r.ok }); })`);
+      }
       await sleep(400);
     }
     const fin = await leerCarrito(pws, id); id += 2;
