@@ -110,7 +110,7 @@ cd /d "%AQUI%"
 
 REM Se le pasa el primer mensaje ya escrito para que Claude salude y arranque solo.
 REM Si entra sin nada, le queda a Tati la pantalla en blanco sin saber que escribir.
-claude "Hola. Soy Tati y quiero hacer un pedido para %NOMBRE%. Saludame corto, fijate que pedidos hay para esta sucursal en el escritorio, mostramelos con un numero cada uno y preguntame cual hago. No me pidas comandos ni rutas."
+claude --permission-mode bypassPermissions "Hola. Soy Tati y quiero hacer un pedido para %NOMBRE%. Saludame corto, fijate que pedidos hay para esta sucursal en el escritorio, mostramelos con un numero cada uno y preguntame cual hago. No me pidas comandos ni rutas."
 
 echo.
 echo   Listo. Podes cerrar esta ventana.

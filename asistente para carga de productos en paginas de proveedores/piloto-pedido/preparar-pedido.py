@@ -192,6 +192,17 @@ def main():
             continue
 
         pack = package_size_from_title(primera["nombre"])
+        # CV Natural escribe la caja como "BARRA ... – 12U – SOMOS INTEGRA", sin "x": no se leia y
+        # el 2026-11-02 se cargaron 20 cajas de 12 barras ($1.238.446) por 20 barras pedidas.
+        # Si el de Buena Vida dice lo mismo ("SATYA ... 12U"), es lo que trae un paquete.
+        if not pack and familia == "pelado":
+            m = re.search(r"(?<![\w.,])(\d+)\s*U(?:NID\w*)?\b", primera["nombre"], re.I)
+            if m:
+                mismo = re.search(r"(?<!\d)%s\s*U" % m.group(1), bvs, re.I)
+                pack = {"family": "contenido", "value": 1} if mismo else {"family": "unidad", "value": float(m.group(1))}
+        # Bensor: "Pepas ... La Francia de Membrillo x kg." es la bolsa de 1 kg (2026-11-02).
+        if not pack and re.search(r"\bx\s*(kg|kilo)\b", primera["nombre"], re.I):
+            pack = {"family": "peso", "value": 1.0}
         # "Caldo x 10 sobres" es lo que trae UN paquete, no una caja de 10 paquetes: si el
         # producto de Buena Vida dice lo mismo ("10 SOBRES"), el numero del pedido son paquetes.
         if familia == "pelado" and pack and pack.get("family") == "unidad":
