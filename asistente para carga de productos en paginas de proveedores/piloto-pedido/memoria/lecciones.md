@@ -579,3 +579,11 @@ cualquier motivo que vaya a un informe (L-021).
 - L-036: Almacen: la lista completa sale de galeria.php (menu=1, 138 paginas de 15). El tope de 5
   por producto es solo de la pantalla: add_carrito.php acepta mas (prueba real: 12 y 13 entraron).
   Total del pedido ET del 3/10: $1.323.010 con IVA, sin cajas infladas: era un pedido grande.
+
+## L-037 (2026-11-02) Si esta en el pedido y en la web, se carga. No se pregunta.
+Tati: "hace el carrito en base a los pedidos, si en el pedido estan, agregalos al carrito! no entiendo porque me lo preguntas".
+El piloto encontro en la web dos productos del pedido (granola Integra 700 g, barras proteicas) y pregunto en vez de cargarlos.
+Regla: todo lo que va a "revisar" se busca en la web en vivo ANTES de entregar el carrito; si esta, se carga y se graba
+la equivalencia (aprender-proveedor.py). A Tati se le informa solo lo que de verdad no se consigue.
+Tambien: el aviso "no pude leer el envase" en barras/displays (10U, 12U) cargo cajas en vez de barras (CV $1.238.446).
+Antes de entregar, mirar el total (C-011) y las lineas caras.
