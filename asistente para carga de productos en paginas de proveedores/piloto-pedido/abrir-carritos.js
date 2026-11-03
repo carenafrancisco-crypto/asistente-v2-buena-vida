@@ -23,6 +23,8 @@ function cmd(ws, id, method, params) {
   const ws = new WebSocket(v.webSocketDebuggerUrl);
   await new Promise((r) => (ws.onopen = r));
   let id = 1;
+  // El recuadro del resumen: si Chrome se abrio sin los .bat, aca se instala igual.
+  await cmd(ws, id++, "Extensions.loadUnpacked", { path: require("path").join(__dirname, "extension-resumen") });
   for (const base of URLS) {
     // Si ya viene con la pagina del carrito (Woo, Almacen) se abre tal cual.
     const url = /^https?:\/\/[^/]+\/./.test(base) ? base : base.replace(/\/$/, "") + "/shop/cart";

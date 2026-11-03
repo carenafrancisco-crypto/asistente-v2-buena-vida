@@ -250,6 +250,12 @@ function armarOtro(clave, c, PY) {
       const r = correr("node", ["abrir-carritos.js", puerto, ...urls], "abrir");
       process.stdout.write(r.salida);
     }
+    // El recuadro con lo que se cargo, lo que no y por que, en la misma pagina del carrito.
+    for (const h of hechos) {
+      if (h.error && !h.cargo) continue;
+      const r = correr("node", ["resumen-carrito.js", h.clave], "resumen");
+      process.stdout.write(r.salida);
+    }
   }
   console.log("\n  La compra la confirma Tati. Este programa no aprieta comprar.\n");
 })();

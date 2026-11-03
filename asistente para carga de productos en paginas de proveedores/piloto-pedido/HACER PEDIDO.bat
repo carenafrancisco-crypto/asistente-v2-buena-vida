@@ -78,6 +78,8 @@ if errorlevel 1 (
   echo         no abrio. Avisale a Claude cuando entres.
 ) else (
   echo         listo
+  REM El recuadro del resumen del carrito. Chrome lo borra al cerrarse: se instala cada vez.
+  node "%AQUI%cargar-extension.js" %PUERTO% >nul 2>&1
 )
 
 REM ---------- 3. claude ----------

@@ -235,12 +235,19 @@ function mismoNombre(a, b) {
 
   console.log("\n=== CARGANDO ===");
   let ok = 0, fallo = 0;
+  // Lo que contesto la web por cada producto. Lo lee resumen-carrito.js para el recuadro de Tati.
+  const resultado = [];
+  const archivoResultado = ARCHIVO.replace(/-carga\.json$/, "") + "-resultado.json";
   for (const it of items) {
     const est = await ev(pws, id++, NONCE);
     const r = await ev(pws, id++, agregar(it.id, it.cant, est.nonce || ""));
     await sleep(700);
-    if (!r.ok) { fallo++; console.log(`   FALLO  ${String(it.id).padEnd(7)} ${r.motivo}  ${String(it.nombre||"").slice(0,32)}`); continue; }
+    if (!r.ok) {
+      fallo++; resultado.push({ id: it.id, estado: "fallo", motivo: r.motivo });
+      console.log(`   FALLO  ${String(it.id).padEnd(7)} ${r.motivo}  ${String(it.nombre||"").slice(0,32)}`); continue;
+    }
     const mismo = mismoNombre(r.nombre_linea, it.nombre);
+    resultado.push({ id: it.id, estado: mismo ? "ok" : "mal", motivo: mismo ? "" : "entro OTRO producto: " + r.nombre_linea });
     if (mismo) { ok++; console.log(`   OK     ${String(it.id).padEnd(7)} quedo x${r.cant}  ${String(it.nombre||"").slice(0,46)}`); }
     else {
       fallo++;
@@ -249,6 +256,7 @@ function mismoNombre(a, b) {
       console.log(`                  entro   : ${String(r.nombre_linea||"?").slice(0,50)}`);
     }
   }
+  fs.writeFileSync(archivoResultado, JSON.stringify(resultado, null, 1), "utf8");
   const fin = await leerCarrito(pws, id); id += 2;
   console.log(`\n  cargados ${ok} | fallaron ${fallo} | el carrito quedo con ${fin.items.length} productos`);
   console.log("  La compra la confirma Tati.\n");

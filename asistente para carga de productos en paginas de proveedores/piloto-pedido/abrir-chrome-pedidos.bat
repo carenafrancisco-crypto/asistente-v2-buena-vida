@@ -70,6 +70,8 @@ if errorlevel 1 (
   echo   Cerra ese Chrome y volve a correr este archivo.
 ) else (
   echo   Listo. Chrome de %NOMBRE% abierto y conectado.
+  REM El recuadro del resumen del carrito. Chrome lo borra al cerrarse: se instala cada vez.
+  node "%~dp0cargar-extension.js" %PUERTO%
 )
 echo.
 pause

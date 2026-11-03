@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Buena Vida - resumen del carrito",
+  "version": "1.0",
+  "description": "Muestra en el carrito del proveedor lo que cargo el piloto, lo que no y por que. No compra nada.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.cvnatural.com/*",
+        "https://cvnatural.com/*",
+        "https://bensordistribuidora.com.ar/*",
+        "https://www.bensordistribuidora.com.ar/*",
+        "https://alimentoszucchi.com.ar/*",
+        "https://www.alimentoszucchi.com.ar/*",
+        "https://distribuidorapepino.com.ar/*",
+        "https://conscienciav.adhoc.ar/*",
+        "https://tienda.almacendelceliaco.com.ar/*"
+      ],
+      "js": ["panel.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

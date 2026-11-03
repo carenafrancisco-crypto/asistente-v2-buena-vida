@@ -168,6 +168,33 @@ Un archivo nuevo, **nunca pisar uno que ella pueda tener abierto**. Con:
 Un "no hay" va al informe y **a ningun lado mas**: no se graba como que el producto no
 existe, porque el mes que viene puede volver (C-015).
 
+### 8b. El recuadro en el carrito (pedido de Tati, 2026-11-03)
+
+Tati quiere ver el resumen **en la misma pagina del carrito**, no solo en el chat. Al terminar
+cada carrito, siempre:
+
+```
+node resumen-carrito.js <clave>          (clave de carritos.json: cvnatural-et, bensor-sj...)
+```
+
+Pone un recuadro abajo a la izquierda del carrito: cuantos se cargaron de cuantos, los que no
+entraron y por que, los que no se cargaron, las cantidades a mirar, la sucursal. Aparece cada
+vez que Tati abre o recarga el carrito, tambien al dia siguiente. Si el carrito cambia, avisa.
+`armar.js` ya lo llama solo; si el carrito se armo a mano o se corrigio despues, correrlo de nuevo.
+
+Lo que el piloto sabe y los archivos no (lo que busco en la web, lo que cargo a mano, dudas)
+va en `listas/<clave>-notas.json` ANTES de correrlo. Solo cosas comprobadas:
+
+```json
+{ "notas": ["texto corto para Tati"],
+  "motivos": { "<nombre BV tal cual el pedido>": "Lo busque en la web el 2/11: no lo venden." },
+  "cargados_a_mano": { "<nombre BV>": "<nombre exacto en la web>" } }
+```
+
+La extension (`extension-resumen/`) la instala `cargar-extension.js`: Chrome la borra al
+cerrarse, por eso la llaman los .bat, `abrir-carritos.js` y `resumen-carrito.js` cada vez.
+Solo muestra: no toca el carrito.
+
 ## 9. Recien ahora, aprender
 
 Con el pedido terminado y verificado:
