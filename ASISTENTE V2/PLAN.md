@@ -8,7 +8,9 @@ de lo que anda se rompe; cada paso probado sobre copia y mostrado andando. Tati 
 el detalle: reportarle en 3-4 lineas en criollo.
 
 **Objetivo de Tati (2026-11-03): trabajar poco y ganar lo mismo.** Linea de base: 10 horas o MAS por
-semana en pedidos y boletas (el 14/09 fueron 10 h para 4 pedidos). Cada etapa se mide en horas
+semana en pedidos y boletas (el 14/09 fueron 10 h para 4 pedidos). Cargando a mano: ~40 min por
+proveedor en promedio (30 min a 1 h) => ~15 proveedores/semana o mas. Meta: Tati solo revisa el
+carrito armado, ~5 min por proveedor. Cada etapa se mide en horas
 ahorradas. Orden reajustado ese dia: primero lo que ahorra horas y plata (carritos con un click,
 sugerida segun ventas, mercaderia parada); la pantalla crece de a poco. Tiene que poder evolucionar:
 piezas separadas que se hablan, y el chat con Claude agrega lo que se pida.
