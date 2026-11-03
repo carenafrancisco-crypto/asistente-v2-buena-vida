@@ -67,6 +67,12 @@ la experiencia actual y certifica que las cosas van a andar mejor, adelante". Co
 de lo que anda se rompe; cada paso probado sobre copia y mostrado andando. Tati quedo mareada con
 el detalle: reportarle en 3-4 lineas en criollo.
 
+**META MEDIBLE (Tati, 2026-11-03): desde que se pone a generar el pedido hasta tener el carrito
+cargado, unos pocos minutos. Con eso alcanza.** No hace falta que mida a mano: el criterio de
+aceptacion de la etapa 1 es cronometrar ese recorrido completo en un pedido real.
+**Regla de pruebas con carritos reales:** nunca tocar un carrito que Tati tenga pendiente de
+comprar (2026-11-03: el de CV Natural). Probar con otra distribuidora y preguntar antes cual.
+
 **Objetivo de Tati (2026-11-03): trabajar poco y ganar lo mismo.** Linea de base: 10 horas o MAS por
 semana en pedidos y boletas (el 14/09 fueron 10 h para 4 pedidos). Cargando a mano: ~40 min por
 proveedor en promedio (30 min a 1 h) => ~15 proveedores/semana o mas. Meta: Tati solo revisa el
