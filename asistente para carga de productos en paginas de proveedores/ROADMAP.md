@@ -605,11 +605,11 @@ Documento se actualiza cada sesion. Cada fase completada marcar `[X DONE YYYY-MM
 
 ---
 
-## 21. SESION 2026-10-31 - ASISTENTE V2 (plan aprobado) - LEER `PLAN ASISTENTE V2.md`
+## 21. SESION 2026-10-31 - ASISTENTE V2 (plan aprobado) - LEER `../ASISTENTE V2/PLAN.md`
 
 Tati pidio un sistema definitivo: pantalla por sucursal -> 4 semanas -> proveedores, chat con
 Claude Code (Opus 5.5) adentro, carritos, boletas, ventas, y destete del asistente 1. El plan
-(revisado 2 veces por Fable) y el **proximo paso exacto** estan en `PLAN ASISTENTE V2.md`
+(revisado 2 veces por Fable) y el **proximo paso exacto** estan en `../ASISTENTE V2/PLAN.md`
 (seccion "COMO SEGUIR"). Arranca por la etapa 0a: blindar `equivalencias_proveedores.json`.
 Backup del 2026-10-31 hecho. Codigo todavia sin tocar.
 
