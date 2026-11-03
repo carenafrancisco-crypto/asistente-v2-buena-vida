@@ -9,7 +9,7 @@ Ejemplo:
   python scripts/consolidar_equivalencias_proveedor.py ^
     --proveedor PEPINO ^
     --sugeridas datos/equivalencias_pepino_sugeridas.json ^
-    --output datos/equivalencias_proveedores.json
+    --output datos/equivalencias_consolidadas_para_revisar.json
 """
 
 from __future__ import annotations
@@ -85,6 +85,13 @@ def main() -> int:
     parser.add_argument("--sugeridas", type=Path, required=True)
     parser.add_argument("--output", "-o", type=Path, required=True)
     args = parser.parse_args()
+
+    # El archivo vivo solo se escribe por matcher_store (candado, backup, journal). Este script
+    # usa otra clave de registro y escribia sin backup: contra el vivo, se niega.
+    vivo = (Path(__file__).resolve().parents[1] / "datos" / "equivalencias_proveedores.json").resolve()
+    if args.output.resolve() == vivo:
+        print("No se escribe el archivo vivo de equivalencias desde este script. Usar otro --output.")
+        return 2
 
     provider = args.proveedor.upper()
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")

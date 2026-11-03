@@ -34,7 +34,8 @@ RAIZ = Path(AQUI).parent
 sys.path.insert(0, str(RAIZ / "app_local"))
 
 from matcher_store import (  # noqa: E402
-    equivalence_record_key, load_equivalences_db, resolve_provider_key, upsert_equivalence_record,
+    build_equivalence_record, equivalence_record_key, equivalences_lock, load_equivalences_db,
+    resolve_provider_key, upsert_equivalence_records,
 )
 
 URL_POR_PROVEEDOR = {"almacendelceliaco": "/index.php?cod={id}"}
@@ -49,11 +50,18 @@ def main():
     web = {str(w.get("id") or w.get("cod")): w for w in json.load(io.open(web_path, encoding="utf-8"))}
     dec = json.load(io.open(dec_path, encoding="utf-8"))
     dux = {p["codigo"]: p for p in json.load(io.open(RAIZ / "datos" / "catalogo_dux.json", encoding="utf-8"))["productos"]}
+    # El candado cubre leer -> decidir -> guardar: nadie escribe las equivalencias en el medio.
+    with equivalences_lock(RAIZ):
+        return aprender(proveedor, clave, web, dec, dux)
+
+
+def aprender(proveedor, clave, web, dec, dux):
     db = load_equivalences_db(RAIZ)
     existentes = {equivalence_record_key(x.get("proveedor", ""), str(x.get("codigo_buena_vida", "") or ""),
                                          x.get("producto_buena_vida", "")): x for x in db["equivalencias"]}
     hoy = datetime.date.today().isoformat()
     guardadas, de_tati, no_vende, errores = 0, [], [], []
+    registros = []
 
     for k, (pid, nota) in dec.items():
         if k.startswith("N:"):
@@ -78,15 +86,22 @@ def main():
                                % (nombre_bv, prev.get("producto_proveedor"), w["nombre"]))
                 continue
         url = w.get("url") or URL_POR_PROVEEDOR.get(clave, "").format(id=pid)
-        upsert_equivalence_record(RAIZ, {
-            "proveedor": proveedor, "codigo_buena_vida": codigo, "producto_buena_vida": nombre_bv,
-            "producto_proveedor": w["nombre"], "product_id_proveedor": str(pid),
-            "sku_proveedor": str(pid) if clave == "almacendelceliaco" else "",
-            "url_proveedor": url, "estado": "confirmado", "origen": "piloto_web",
-            "criterio_decision": {"fecha": hoy, "fuente": "web del proveedor en vivo (%d productos)" % len(web),
-                                  "como": "mirado por el piloto contra la lista completa, no por parecido automatico",
-                                  "nota": nota}})
+        try:
+            registros.append(build_equivalence_record({
+                "proveedor": proveedor, "codigo_buena_vida": codigo, "producto_buena_vida": nombre_bv,
+                "producto_proveedor": w["nombre"], "product_id_proveedor": str(pid),
+                "sku_proveedor": str(pid) if clave == "almacendelceliaco" else "",
+                "url_proveedor": url, "estado": "confirmado", "origen": "piloto_web",
+                "criterio_decision": {"fecha": hoy, "fuente": "web del proveedor en vivo (%d productos)" % len(web),
+                                      "como": "mirado por el piloto contra la lista completa, no por parecido automatico",
+                                      "nota": nota}}))
+        except ValueError as exc:
+            errores.append("%s: %s" % (nombre_bv, exc))
+            continue
         guardadas += 1
+
+    # Un solo guardado (y un solo backup) para toda la corrida.
+    upsert_equivalence_records(RAIZ, registros)
 
     with io.open(RAIZ / "datos" / ("rechazos_matcheo_%s.jsonl" % clave), "a", encoding="utf-8") as f:
         for codigo, nombre_bv, motivo in no_vende:

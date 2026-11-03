@@ -1,10 +1,14 @@
 ﻿from __future__ import annotations
 
+import functools
 import json
 import hashlib
+import msvcrt
 import re
+import threading
 import time
 import unicodedata
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -440,18 +444,21 @@ def legacy_pepino_equivalences_path(root: Path) -> Path:
     return root / "datos" / LEGACY_PEPINO_EQ_FILENAME
 
 
-def write_json_atomic(path: Path, payload: dict) -> None:
+def write_json_atomic(path: Path, payload: dict, strict: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temp_path = path.with_suffix(path.suffix + ".tmp")
     temp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     last_error: Exception | None = None
-    for attempt in range(6):
+    for attempt in range(12 if strict else 6):
         try:
             temp_path.replace(path)
             return
         except PermissionError as exc:
             last_error = exc
             time.sleep(0.15 * (attempt + 1))
+    if strict:
+        # Nunca escribir en el lugar: si se corta a la mitad, el archivo queda roto.
+        raise PermissionError(f"No se pudo reemplazar {path.name} (otro programa lo tiene abierto). No se escribio nada.") from last_error
     try:
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         try:
@@ -518,30 +525,104 @@ def append_equivalence_journal(root: Path, action: str, record: dict) -> None:
         handle.write(json.dumps(event, ensure_ascii=False) + "\n")
 
 
+class EquivalencesCorruptError(RuntimeError):
+    """El archivo de equivalencias existe pero no se puede leer. No se escribe nada encima."""
+
+
+class EquivalencesShrinkError(RuntimeError):
+    """Una escritura iba a dejar menos equivalencias de las que hay, sin borrado explicito."""
+
+
+_EQ_THREAD_LOCK = threading.RLock()
+_EQ_FILE_LOCKS: dict[str, list] = {}
+
+
+def equivalences_lock_path(root: Path) -> Path:
+    return root / "datos" / "equivalencias_proveedores.lock"
+
+
+@contextmanager
+def equivalences_lock(root: Path, timeout: float = 120.0):
+    """Candado entre procesos (server, aprender-proveedor.py, ...) para leer-modificar-guardar.
+
+    Reentrante dentro del proceso: el candado de archivo se toma solo la primera vez.
+    """
+    key = str(equivalences_lock_path(root).resolve())
+    with _EQ_THREAD_LOCK:
+        entry = _EQ_FILE_LOCKS.get(key)
+        if entry is None:
+            lock_path = equivalences_lock_path(root)
+            lock_path.parent.mkdir(parents=True, exist_ok=True)
+            handle = open(lock_path, "a+b")
+            deadline = time.monotonic() + timeout
+            while True:
+                try:
+                    handle.seek(0)
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:
+                    if time.monotonic() > deadline:
+                        handle.close()
+                        raise TimeoutError("Otro programa esta escribiendo las equivalencias hace mucho. No se escribio nada.")
+                    time.sleep(0.05)
+            entry = _EQ_FILE_LOCKS[key] = [handle, 0]
+        entry[1] += 1
+        try:
+            yield
+        finally:
+            entry[1] -= 1
+            if entry[1] == 0:
+                del _EQ_FILE_LOCKS[key]
+                handle = entry[0]
+                try:
+                    handle.seek(0)
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+                finally:
+                    handle.close()
+
+
+def _with_equivalences_lock(func):
+    @functools.wraps(func)
+    def wrapper(root, *args, **kwargs):
+        with equivalences_lock(root):
+            return func(root, *args, **kwargs)
+    return wrapper
+
+
 def load_equivalences_db(root: Path) -> dict:
     path = equivalences_db_path(root)
-    if path.exists():
-        try:
-            payload = json.loads(path.read_text(encoding="utf-8"))
-            if isinstance(payload, dict):
-                payload.setdefault("schema_version", "equivalencias_proveedor.v1")
-                payload.setdefault("equivalencias", [])
-                return payload
-        except json.JSONDecodeError:
-            pass
-    return {
-        "schema_version": "equivalencias_proveedor.v1",
-        "descripcion": "Mapa paralelo entre productos Buena Vida/Dux y productos de proveedores.",
-        "equivalencias": [],
-    }
-
-
-def save_equivalences_db(root: Path, payload: dict) -> None:
+    if not path.exists():
+        return {
+            "schema_version": "equivalencias_proveedor.v1",
+            "descripcion": "Mapa paralelo entre productos Buena Vida/Dux y productos de proveedores.",
+            "equivalencias": [],
+        }
     try:
-        backup_equivalences_db(root)
-    except Exception:
-        pass
-    write_json_atomic(equivalences_db_path(root), payload)
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise EquivalencesCorruptError(
+            f"{path.name} esta danado y no se puede leer ({exc}). No se escribio nada. "
+            "Restaurar desde datos/backups/equivalencias_proveedores/ o una carpeta _backup_*."
+        ) from exc
+    if not isinstance(payload, dict) or not isinstance(payload.get("equivalencias", []), list):
+        raise EquivalencesCorruptError(f"{path.name} no tiene la forma esperada. No se escribio nada.")
+    payload.setdefault("schema_version", "equivalencias_proveedor.v1")
+    payload.setdefault("equivalencias", [])
+    return payload
+
+
+def save_equivalences_db(root: Path, payload: dict, allow_shrink: bool = False) -> None:
+    with equivalences_lock(root):
+        path = equivalences_db_path(root)
+        if path.exists():
+            before = len(load_equivalences_db(root)["equivalencias"])
+            after = len(payload.get("equivalencias") or [])
+            if after < before and not allow_shrink:
+                raise EquivalencesShrinkError(
+                    f"Se iban a guardar {after} equivalencias y hay {before}. No se escribio nada."
+                )
+            backup_equivalences_db(root)  # si falla el backup, no se escribe
+        write_json_atomic(path, payload, strict=True)
 
 
 def load_equivalence_lookup(root: Path, adapter: str) -> dict[str, dict]:
@@ -680,6 +761,7 @@ def build_suggested_equivalence_record(provider_id: str, item: dict, match: dict
     }
 
 
+@_with_equivalences_lock
 def save_suggested_equivalence(root: Path, provider_id: str, item: dict, match: dict) -> None:
     internal_product = str(item.get("producto_interno") or "").strip()
     provider_product = str(match.get("nombre") or "").strip()
@@ -722,6 +804,7 @@ def sort_equivalence_records(records) -> list[dict]:
     )
 
 
+@_with_equivalences_lock
 def save_confirmed_equivalence(root: Path, payload: dict) -> dict:
     now = iso_now()
     provider = str(payload.get("proveedor") or "PROVEEDOR").strip().upper()
@@ -800,6 +883,7 @@ def find_equivalence_record(root: Path, payload: dict) -> dict | None:
     return None
 
 
+@_with_equivalences_lock
 def undo_confirmed_equivalence(root: Path, payload: dict) -> dict:
     provider = str(payload.get("proveedor") or "").strip()
     internal_code = str(payload.get("codigo_buena_vida") or "").strip()
@@ -850,12 +934,41 @@ def undo_confirmed_equivalence(root: Path, payload: dict) -> dict:
 
     db["equivalencias"] = sort_equivalence_records(records_by_key.values())
     db["actualizado_en"] = iso_now()
-    save_equivalences_db(root, db)
+    save_equivalences_db(root, db, allow_shrink=previous_record is None)
     append_equivalence_journal(root, "undo_confirmed_equivalence", current)
     return {"ok": True, "equivalencia": previous_record, "eliminada": previous_record is None}
 
 
 def upsert_equivalence_record(root: Path, payload: dict) -> dict:
+    return upsert_equivalence_records(root, [build_equivalence_record(payload)])[0]
+
+
+@_with_equivalences_lock
+def upsert_equivalence_records(root: Path, records: list[dict]) -> list[dict]:
+    """Guarda varios registros ya armados con build_equivalence_record: una lectura, un guardado."""
+    if not records:
+        return []
+    db = load_equivalences_db(root)
+    records_by_key = {
+        equivalence_record_key(
+            item.get("proveedor", ""),
+            str(item.get("codigo_buena_vida", "") or ""),
+            item.get("producto_buena_vida", ""),
+        ): item
+        for item in db.get("equivalencias", [])
+        if isinstance(item, dict)
+    }
+    for record in records:
+        records_by_key[equivalence_record_key(record["proveedor"], record["codigo_buena_vida"], record["producto_buena_vida"])] = record
+    db["equivalencias"] = sort_equivalence_records(records_by_key.values())
+    db["actualizado_en"] = iso_now()
+    save_equivalences_db(root, db)
+    for record in records:
+        append_equivalence_journal(root, "upsert_equivalence_record", record)
+    return records
+
+
+def build_equivalence_record(payload: dict) -> dict:
     provider = str(payload.get("proveedor") or "PROVEEDOR").strip().upper()
     internal_product = str(payload.get("producto_buena_vida") or "").strip()
     internal_code = str(payload.get("codigo_buena_vida") or "").strip()
@@ -920,22 +1033,6 @@ def upsert_equivalence_record(root: Path, payload: dict) -> dict:
     }
     if isinstance(payload.get("criterio_decision"), dict):
         record["criterio_decision"] = payload["criterio_decision"]
-
-    db = load_equivalences_db(root)
-    records_by_key = {
-        equivalence_record_key(
-            item.get("proveedor", ""),
-            str(item.get("codigo_buena_vida", "") or ""),
-            item.get("producto_buena_vida", ""),
-        ): item
-        for item in db.get("equivalencias", [])
-        if isinstance(item, dict)
-    }
-    records_by_key[equivalence_record_key(provider, internal_code, internal_product)] = record
-    db["equivalencias"] = sort_equivalence_records(records_by_key.values())
-    db["actualizado_en"] = iso_now()
-    save_equivalences_db(root, db)
-    append_equivalence_journal(root, "upsert_equivalence_record", record)
     return record
 
 
@@ -1173,6 +1270,7 @@ def build_global_match_catalog(root: Path, providers_config: dict, query: str = 
     }
 
 
+@_with_equivalences_lock
 def mass_match_supported_providers(root: Path, providers_config: dict) -> dict:
     central_catalog_path = root / "datos" / "catalogo_buena_vida.json"
     if not central_catalog_path.exists():

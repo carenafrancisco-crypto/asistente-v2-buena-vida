@@ -59,14 +59,17 @@ from matcher_store import (
     build_matcher_state as build_matcher_state_from_store,
     build_global_match_catalog as build_global_match_catalog_from_store,
     enrich_match_with_catalog_status as enrich_match_with_catalog_status_from_store,
+    equivalences_lock as equivalences_lock_from_store,
     equivalence_detail_rows as equivalence_detail_rows_from_store,
     equivalence_record_fingerprint as equivalence_record_fingerprint_from_store,
     find_equivalence_record as find_equivalence_record_from_store,
+    load_equivalences_db as load_equivalences_db_from_store,
     load_matcher_state as load_matcher_state_from_store,
     matcher_summary as matcher_summary_from_store,
     matcher_summary_for_order as matcher_summary_for_order_from_store,
     refresh_matcher as refresh_matcher_from_store,
     save_confirmed_equivalence as save_confirmed_equivalence_from_store,
+    save_equivalences_db as save_equivalences_db_from_store,
     undo_confirmed_equivalence as undo_confirmed_equivalence_from_store,
     upsert_equivalence_record as upsert_equivalence_record_from_store,
 )
@@ -2280,7 +2283,7 @@ def confirm_batch_decisions(provider_id: str, decisiones: list[dict]) -> dict:
     resolved_path = _resolved_matches_path(provider_id)
     resolved_to_append: list[dict] = []
 
-    with BATCH_MATCH_LOCK, EQUIVALENCES_LOCK:
+    with BATCH_MATCH_LOCK, EQUIVALENCES_LOCK, equivalences_lock_from_store(equivalences_root()):
         db = load_equivalences_db()
         records_by_key = {
             equivalence_record_key(
@@ -2401,7 +2404,7 @@ def confirm_batch_decisions(provider_id: str, decisiones: list[dict]) -> dict:
                 key=lambda row: (provider_key(row.get("proveedor", "")), normalize_product_key(row.get("producto_buena_vida", ""))),
             )
             db["actualizado_en"] = now
-            write_json_atomic(EQUIVALENCES_DB_PATH, db)
+            save_equivalences_db_from_store(equivalences_root(), db)
 
         # Persistir resueltos para que load_sombra_matcheo no los muestre de nuevo
         for r in resolved_to_append:
@@ -2848,7 +2851,7 @@ def save_suggested_equivalence(provider_id: str, item: dict, match: dict) -> Non
         "actualizado_en": now,
     }
 
-    with EQUIVALENCES_LOCK:
+    with EQUIVALENCES_LOCK, equivalences_lock_from_store(equivalences_root()):
         db = load_equivalences_db()
         key = equivalence_record_key(provider, internal_code, internal_product)
         records_by_key = {
@@ -2865,7 +2868,8 @@ def save_suggested_equivalence(provider_id: str, item: dict, match: dict) -> Non
             key=lambda row: (provider_key(row.get("proveedor", "")), normalize_product_key(row.get("producto_buena_vida", ""))),
         )
         db["actualizado_en"] = now
-        write_json_atomic(EQUIVALENCES_DB_PATH, db)
+        save_equivalences_db_from_store(equivalences_root(), db)
+        append_equivalence_journal_from_store(equivalences_root(), "save_suggested_equivalence", record)
 
 
 def enrich_payload_with_matches(payload: dict) -> dict:
@@ -2892,22 +2896,13 @@ def enrich_payload_with_matches(payload: dict) -> dict:
     return payload
 
 
+def equivalences_root() -> Path:
+    return EQUIVALENCES_DB_PATH.parents[1]
+
+
 def load_equivalences_db() -> dict:
     with EQUIVALENCES_LOCK:
-        if EQUIVALENCES_DB_PATH.exists():
-            try:
-                payload = json.loads(EQUIVALENCES_DB_PATH.read_text(encoding="utf-8"))
-                if isinstance(payload, dict):
-                    payload.setdefault("schema_version", "equivalencias_proveedor.v1")
-                    payload.setdefault("equivalencias", [])
-                    return payload
-            except json.JSONDecodeError:
-                pass
-    return {
-        "schema_version": "equivalencias_proveedor.v1",
-        "descripcion": "Mapa paralelo entre productos Buena Vida/Dux y productos de proveedores.",
-        "equivalencias": [],
-    }
+        return load_equivalences_db_from_store(equivalences_root())
 
 
 def save_confirmed_equivalence(payload: dict) -> dict:
@@ -2951,7 +2946,7 @@ def save_confirmed_equivalence(payload: dict) -> dict:
         "actualizado_en": now,
     }
 
-    with EQUIVALENCES_LOCK:
+    with EQUIVALENCES_LOCK, equivalences_lock_from_store(equivalences_root()):
         db = load_equivalences_db()
         records_by_key = {
             equivalence_record_key(item.get("proveedor", ""), str(item.get("codigo_buena_vida", "") or ""), item.get("producto_buena_vida", "")): item
@@ -2964,7 +2959,8 @@ def save_confirmed_equivalence(payload: dict) -> dict:
             key=lambda item: (provider_key(item.get("proveedor", "")), normalize_product_key(item.get("producto_buena_vida", ""))),
         )
         db["actualizado_en"] = now
-        write_json_atomic(EQUIVALENCES_DB_PATH, db)
+        save_equivalences_db_from_store(equivalences_root(), db)
+        append_equivalence_journal_from_store(equivalences_root(), "save_confirmed_equivalence", record)
     return record
 
 

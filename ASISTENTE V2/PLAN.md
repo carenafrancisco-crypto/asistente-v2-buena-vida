@@ -2,6 +2,57 @@
 
 ## COMO SEGUIR (2026-11-01 en adelante) - LEER PRIMERO
 
+**ULTIMO ESTADO (2026-11-03):** etapa 0a de equivalencias HECHA y probada (ver "Hecho el
+2026-11-03" abajo). Proximo: lo que queda de 0a (enmendar reglas de app web, espera D2) y arrancar
+0b + el primer paso de 1a. El backend 8765 estaba apagado: el codigo nuevo entra la proxima vez que
+se prenda (por `HACER PEDIDO.bat` o `CARGAR BOLETAS.bat`), sin que nadie haga nada.
+
+**Hecho el 2026-11-03 (etapa 0a, equivalencias):**
+- [x] Backup fresco `_backup_2026-11-03/` (el del 31 ya estaba viejo: el archivo cambio el 2/11).
+- [x] Linea de base de tests: 83 pasaban. Despues: 89 pasan (6 nuevos en `tests/test_equivalencias_blindaje.py`).
+- [x] Archivo vivo: 6093 registros, 0 claves duplicadas (el freno de "no bajar cantidad" no choca).
+- [x] `matcher_store.py`: `EquivalencesCorruptError` (archivo roto = error, nunca base vacia);
+      `equivalences_lock` (candado entre procesos, reentrante, `datos/equivalencias_proveedores.lock`,
+      ignorado por git); `save_equivalences_db(..., allow_shrink=False)` (niega bajar cantidad, backup
+      obligatorio, rename atomico estricto sin caer a escritura en el lugar); las 5 escritoras con
+      candado; deshacer una equivalencia nueva usa `allow_shrink`; `upsert_equivalence_records`
+      (varias de una: una lectura, un guardado, un backup) + `build_equivalence_record`.
+- [x] `server.py`: su lector delega al store; las 3 escrituras pasan por el store con candado; las 2
+      que no tenian journal ahora lo tienen.
+- [x] `aprender-proveedor.py`: candado durante toda la corrida y UN guardado (antes: un backup de
+      6,7 MB por producto, que barria los 120 backups rotativos). Errores de un producto ya no cortan
+      la corrida: van a la lista de errores.
+- [x] `consolidar_equivalencias_proveedor.py`: se niega a escribir el archivo vivo.
+- [x] ROADMAP del asistente 1: 1.2 y 1.5 marcados como viejos.
+- [x] Pruebas: archivo truncado -> niega leer y escribir, archivo intacto; bajar cantidad -> niega;
+      2 procesos x 50 = 100 registros y 100 lineas de journal (SIN el candado se perdian 8 de 100:
+      la prueba mide lo que dice); humo sobre COPIA del archivo real: 6093 -> 6093 al guardar igual,
+      6094 tras un alta, 0,3 s guardar / 0,6 s alta. Archivo vivo intacto (cmp con el backup).
+- [ ] Pendiente de 0a: enmendar reglas de `app web/ROADMAP.md` ("no escribe la Sheet", "no mezclar
+      con el asistente"). Depende de D2.
+
+**3ra revision de Fable (2026-11-03) sobre el reorden. De acuerdo con la direccion, con ajustes
+(ya incorporados abajo):**
+- Etapa 1 partida: **1a** sin pantalla (P-006 para Woo, pedido JSON, trabajos, candado por cuenta,
+  hook, que protege tambien al piloto de hoy) y **1b** (pantalla minima + chat + segundo puerto; espera D6).
+  `armar.js todos` ya existe: 1a es hacerlo confiable y cubrir mas proveedores.
+- **Primer paso de 1a:** listar los proveedores de una semana real con su `metodo de pedido` (hoja
+  `proveedores datos`). Hoy solo 6 proveedores x 2 sucursales tienen motor de carrito
+  (`piloto-pedido/carritos.json`); Babka, QTV, Nutrer configurados sin carrito; los de WhatsApp
+  necesitan otra cosa (mensaje listo para pegar). Los "5 min por proveedor" valen solo para los
+  que tienen motor.
+- **Medir minutos reales por proveedor ahora** (la linea de base es estimacion de Tati).
+- P-006 frena solo a Zucchi y Bensor, no al resto.
+- **Etapa 2:** la mercaderia parada sale ya (stock + ventas + costo). La sugerida se muestra SOLO
+  para comparar al lado del generador hasta tener ~3 meses de fotos de stock para el backtest.
+  "Dias hasta el proximo pedido" en una sola funcion.
+- **Para que pueda evolucionar sin romper:** Claude nunca edita el proceso que esta corriendo;
+  todo cambio se hace sobre copia, con tests, y se aplica al reiniciar. Contratos con version entre
+  piezas (pedido JSON, respuesta de app web). Calendario en una sola funcion (`sem_actual` mete
+  29-31 en semana 4). Asignacion por sucursal mejor en formato largo (sucursal, proveedor, semanas)
+  que una columna por sucursal.
+
+
 **OK de Tati (2026-10-31):** "si vos consideras que no se va a romper nada y que cada paso mejora
 la experiencia actual y certifica que las cosas van a andar mejor, adelante". Condicion dura: nada
 de lo que anda se rompe; cada paso probado sobre copia y mostrado andando. Tati quedo mareada con
@@ -197,8 +248,8 @@ Cada una se usa sola. Nada de lo que anda se apaga.
 |---|---|---|
 | 0a | **Seguridad** (backup fechado y pruebas sobre COPIA primero): equivalencias blindadas (incl. `aprender-proveedor.py` y `consolidar_equivalencias_proveedor.py`). Enmendar docs viejos que guian sesiones: ROADMAP 1.2 (modelo chico) y 1.5 (extension no removible), reglas de app web ("no escribe la Sheet", "no mezclar"). | JSON truncado -> la escritura se niega y avisa; escritura que baja registros se niega; 2 procesos x 50 escrituras = 100 registros y 100 lineas de journal; humo sobre copia real sin cambio de cantidad |
 | 0b | **Datos** (arranca YA, en paralelo: el historial necesita dias acumulados): foto diaria de stock de Dux a SQLite (Programador de tareas de Windows, o recuperar dias faltantes al arrancar; ~140 llamadas, ~30 s). Medir facturas de Dux: volumen, comprobantes, unidad de fraccionados, cierre de stock de una semana. | N dias seguidos con foto y huecos anotados; umbral del cierre de stock escrito ANTES de medir |
-| 1 | **Armar los carritos de la semana con un click**: pantalla minima (sucursal -> semana -> proveedores con su estado) + chat + mandar a armar uno, varios o todos. Une las viejas etapas 1 y 2: lanzador nuevo (`HACER PEDIDO.bat` intacto), segundo puerto local, hook de frenos + prohibido leer `.env` (lo pega una persona), JSON por pedido (entrada nueva en `preparar-pedido.py` y `armar.js`, sin romper el camino Excel), trabajos, estados, candado por cuenta. **Requiere cerrar antes P-006** (lector del carrito Woo). Cantidades = las del generador, rotuladas "stock de la planilla". | todos los criterios de las viejas etapas 1 y 2: diff 0 contra el Excel de la desktop; anda con Claude apagado; un cambio de tilde aparece en el contexto del mensaje siguiente; reiniciar el backend retoma la sesion; el puerto del chat no responde desde Tailscale; segunda pasada de reconciliar = 0 diferencias; carga cortada en Odoo y Woo se retoma sin duplicar; 2do pedido de cuenta compartida queda en espera; el camino Excel viejo sigue andando; **horas de una semana real de pedidos medidas contra la linea de base** |
-| 2 | **Sugerida segun ventas** (adelantada: es lo que evita revisar a mano y ahorra plata) con stock vivo de Dux + **lista de mercaderia parada** (plata inmovilizada): consumo, cobertura, explicacion de Claude, aceptar/rechazar, "solo esta vez" o "regla" (visible y borrable). | backtest 90 dias contra quiebres reales con umbral escrito antes; borrar una regla cambia el calculo siguiente |
+| 1 | **(se parte en 1a sin pantalla y 1b pantalla+chat, ver 3ra revision de Fable arriba)** **Armar los carritos de la semana con un click**: pantalla minima (sucursal -> semana -> proveedores con su estado) + chat + mandar a armar uno, varios o todos. Une las viejas etapas 1 y 2: lanzador nuevo (`HACER PEDIDO.bat` intacto), segundo puerto local, hook de frenos + prohibido leer `.env` (lo pega una persona), JSON por pedido (entrada nueva en `preparar-pedido.py` y `armar.js`, sin romper el camino Excel), trabajos, estados, candado por cuenta. **Requiere cerrar antes P-006** (lector del carrito Woo). Cantidades = las del generador, rotuladas "stock de la planilla". | todos los criterios de las viejas etapas 1 y 2: diff 0 contra el Excel de la desktop; anda con Claude apagado; un cambio de tilde aparece en el contexto del mensaje siguiente; reiniciar el backend retoma la sesion; el puerto del chat no responde desde Tailscale; segunda pasada de reconciliar = 0 diferencias; carga cortada en Odoo y Woo se retoma sin duplicar; 2do pedido de cuenta compartida queda en espera; el camino Excel viejo sigue andando; **horas de una semana real de pedidos medidas contra la linea de base** |
+| 2 | **(sugerida solo para comparar hasta tener historial; la mercaderia parada sale ya)** **Sugerida segun ventas** (adelantada: es lo que evita revisar a mano y ahorra plata) con stock vivo de Dux + **lista de mercaderia parada** (plata inmovilizada): consumo, cobertura, explicacion de Claude, aceptar/rechazar, "solo esta vez" o "regla" (visible y borrable). | backtest 90 dias contra quiebres reales con umbral escrito antes; borrar una regla cambia el calculo siguiente |
 | 3 | **Asignacion por sucursal** editable (columnas + excepciones). | columnas/excepciones vacias = diff 0 contra desktop; una excepcion cambia una sola sucursal y un "0" excluye; cada cambio deja renglon de auditoria; las columnas nuevas sobreviven a una sync de la desktop |
 | 4 | **Boletas vinculadas al pedido**: que falto, que cambio de precio. | cruce por proveedor + sucursal + ventana de fechas probado con una boleta real |
 | 5 | **Ventas completo**: rotacion, cobertura, diferencias entre sucursales. Estrategias: Claude contesta en el chat marcando evidencia / practica / hipotesis. | panel con datos reales |

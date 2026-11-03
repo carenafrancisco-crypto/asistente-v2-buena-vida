@@ -52,6 +52,9 @@ A nivel codigo, separacion estricta:
 
 ### 1.2. Distillation: IA pesada ensena, baby-IA hereda
 
+> **VIEJO desde 2026-10-31.** Tati prefiere pagar tokens y que el cerebro sea Opus 5.5. Pasar a un
+> modelo chico ya NO es prioridad. Lo que sigue vale como historia. Ver `../ASISTENTE V2/PLAN.md`.
+
 - Cada decision que la IA pesada toma + Tati confirma = se persiste estructurada:
   - Equivalencia producto interno -> producto proveedor (campo: `producto_interno`, `proveedor_producto_id`, `package_size`, `cantidad_aprendida`, `razonamiento_breve`, `confianza`, `fecha_confirmacion`).
   - Reglas aprendidas (sinonimos, packs, variantes confusas).
@@ -78,6 +81,9 @@ A nivel codigo, separacion estricta:
 - "Funciona" no alcanza. Tiene que estar en el modulo correcto.
 
 ### 1.5. Restricciones fisicas que no van a cambiar
+
+> **VIEJO desde 2026-10-31:** "la extension es el unico brazo ejecutor" ya no es cierto. Los carritos
+> los cargan los scripts del piloto (CDP); la extension se archiva en el destete del asistente v2.
 
 - Cookies del proveedor viven en Chrome de quien hace la carga. Extension Chrome es el unico brazo ejecutor en el navegador. No es removible.
 - Tati confirma siempre la compra final. No se automatiza ese click ultimo.
