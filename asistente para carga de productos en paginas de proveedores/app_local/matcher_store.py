@@ -535,6 +535,11 @@ class EquivalencesShrinkError(RuntimeError):
 
 _EQ_THREAD_LOCK = threading.RLock()
 _EQ_FILE_LOCKS: dict[str, list] = {}
+# Cantidad de registros del archivo tal como se leyo/escribio por ultima vez: (mtime_ns, tamanio, cantidad).
+_EQ_KNOWN_COUNTS: dict[str, tuple[int, int, int]] = {}
+# Al cargar un pedido se guarda una vez por producto: un backup de 6,7 MB en cada guardado barreria
+# los 120 rotativos en un par de pedidos. Entre backups manda el journal.
+EQUIVALENCES_BACKUP_MIN_SECONDS = 600
 
 
 def equivalences_lock_path(root: Path) -> Path:
@@ -597,6 +602,7 @@ def load_equivalences_db(root: Path) -> dict:
             "descripcion": "Mapa paralelo entre productos Buena Vida/Dux y productos de proveedores.",
             "equivalencias": [],
         }
+    st = path.stat()  # antes de leer: si otro proceso lo reemplaza en el medio, el cache no coincide y se relee
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
@@ -608,21 +614,38 @@ def load_equivalences_db(root: Path) -> dict:
         raise EquivalencesCorruptError(f"{path.name} no tiene la forma esperada. No se escribio nada.")
     payload.setdefault("schema_version", "equivalencias_proveedor.v1")
     payload.setdefault("equivalencias", [])
+    _remember_count(path, len(payload["equivalencias"]), st)
     return payload
+
+
+def _remember_count(path: Path, count: int, st=None) -> None:
+    st = st or path.stat()
+    _EQ_KNOWN_COUNTS[str(path)] = (st.st_mtime_ns, st.st_size, count)
+
+
+def _count_on_disk(root: Path, path: Path) -> int:
+    st = path.stat()
+    known = _EQ_KNOWN_COUNTS.get(str(path))
+    if known and known[:2] == (st.st_mtime_ns, st.st_size):
+        return known[2]
+    return len(load_equivalences_db(root)["equivalencias"])
 
 
 def save_equivalences_db(root: Path, payload: dict, allow_shrink: bool = False) -> None:
     with equivalences_lock(root):
         path = equivalences_db_path(root)
+        after = len(payload.get("equivalencias") or [])
         if path.exists():
-            before = len(load_equivalences_db(root)["equivalencias"])
-            after = len(payload.get("equivalencias") or [])
+            before = _count_on_disk(root, path)
             if after < before and not allow_shrink:
                 raise EquivalencesShrinkError(
                     f"Se iban a guardar {after} equivalencias y hay {before}. No se escribio nada."
                 )
-            backup_equivalences_db(root)  # si falla el backup, no se escribe
+            latest = equivalences_backup_dir(root) / "equivalencias_latest.json"
+            if not latest.exists() or time.time() - latest.stat().st_mtime > EQUIVALENCES_BACKUP_MIN_SECONDS:
+                backup_equivalences_db(root)  # si falla el backup, no se escribe
         write_json_atomic(path, payload, strict=True)
+        _remember_count(path, after)
 
 
 def load_equivalence_lookup(root: Path, adapter: str) -> dict[str, dict]:

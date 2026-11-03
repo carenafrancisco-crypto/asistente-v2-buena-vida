@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -89,11 +90,28 @@ class EquivalencesBlindajeTests(unittest.TestCase):
         save_equivalences_db(self.root, db, allow_shrink=True)
         self.assertEqual(len(load_equivalences_db(self.root)["equivalencias"]), 1)
 
-    def test_every_save_leaves_a_backup(self) -> None:
-        upsert_equivalence_record(self.root, payload(1))
-        upsert_equivalence_record(self.root, payload(2))
-        backups = list((self.root / "datos" / "backups" / "equivalencias_proveedores").glob("equivalencias_2*.json"))
-        self.assertEqual(len(backups), 1)  # el primer guardado no tenia archivo previo
+    def test_backup_at_most_every_ten_minutes(self) -> None:
+        backup_dir = self.root / "datos" / "backups" / "equivalencias_proveedores"
+        for n in range(5):
+            upsert_equivalence_record(self.root, payload(n))
+        backups = list(backup_dir.glob("equivalencias_2*.json"))
+        self.assertEqual(len(backups), 1)  # el primer guardado no tenia archivo previo; los otros, dentro de 10 min
+
+        latest = backup_dir / "equivalencias_latest.json"
+        old = latest.stat().st_mtime - 3600
+        os.utime(latest, (old, old))
+        upsert_equivalence_record(self.root, payload(9))
+        self.assertEqual(len(list(backup_dir.glob("equivalencias_2*.json"))), 2)
+
+    def test_shrink_check_sees_changes_made_by_another_process(self) -> None:
+        for n in range(3):
+            upsert_equivalence_record(self.root, payload(n))
+        db = load_equivalences_db(self.root)  # deja la cantidad (3) en el cache de este proceso
+        other = json.loads(equivalences_db_path(self.root).read_text(encoding="utf-8"))
+        other["equivalencias"].append(dict(other["equivalencias"][0], codigo_buena_vida="X1", producto_buena_vida="Otro"))
+        equivalences_db_path(self.root).write_text(json.dumps(other, indent=2) + "\n", encoding="utf-8")
+        with self.assertRaises(EquivalencesShrinkError):
+            save_equivalences_db(self.root, db)  # 3 contra 4 en disco
 
     def test_two_processes_do_not_lose_writes(self) -> None:
         procs = [

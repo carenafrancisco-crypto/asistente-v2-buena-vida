@@ -2,7 +2,7 @@
 
 ## COMO SEGUIR (2026-11-01 en adelante) - LEER PRIMERO
 
-**ULTIMO ESTADO (2026-11-03):** etapa 0a de equivalencias HECHA y probada (ver "Hecho el
+**ULTIMO ESTADO (2026-11-03):** etapa 0a de equivalencias HECHA, probada en tests y andando sobre una copia (ver "Hecho el
 2026-11-03" abajo). Proximo: lo que queda de 0a (enmendar reglas de app web, espera D2) y arrancar
 0b + el primer paso de 1a. El backend 8765 estaba apagado: el codigo nuevo entra la proxima vez que
 se prenda (por `HACER PEDIDO.bat` o `CARGAR BOLETAS.bat`), sin que nadie haga nada.
@@ -28,6 +28,15 @@ se prenda (por `HACER PEDIDO.bat` o `CARGAR BOLETAS.bat`), sin que nadie haga na
       2 procesos x 50 = 100 registros y 100 lineas de journal (SIN el candado se perdian 8 de 100:
       la prueba mide lo que dice); humo sobre COPIA del archivo real: 6093 -> 6093 al guardar igual,
       6094 tras un alta, 0,3 s guardar / 0,6 s alta. Archivo vivo intacto (cmp con el backup).
+- [x] Ajuste tras prueba: al cargar un pedido se guarda una vez por producto. Backup como maximo
+      cada 10 min (entre backups manda el journal) y la cantidad en disco se recuerda por fecha y tamanio
+      del archivo para no releer 6,7 MB en cada guardado. 90 tests pasan (83 antes + 7 nuevos).
+- [x] **Probado ANDANDO sobre una copia del asistente** (puerto 8799, sin Chrome ni carritos):
+      health OK, /boletas 200, /api/equivalences OK, pedido real de Pepino SJ (51 items) cargado:
+      mismo resultado item por item que el codigo viejo y mismo tiempo (4,5-4,9 s nuevo vs 4,6-4,7 s
+      viejo, con el mismo archivo de sesion); confirmar + deshacer: 6093 -> 6094 -> 6093;
+      aprender-proveedor.py con 3 decisiones: 2 guardadas, 1 error informado, 1 solo guardado.
+      Archivo real intacto (cmp con `_backup_2026-11-03`).
 - [ ] Pendiente de 0a: enmendar reglas de `app web/ROADMAP.md` ("no escribe la Sheet", "no mezclar
       con el asistente"). Depende de D2.
 
