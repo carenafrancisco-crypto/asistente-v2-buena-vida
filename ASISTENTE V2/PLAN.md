@@ -7,6 +7,12 @@ la experiencia actual y certifica que las cosas van a andar mejor, adelante". Co
 de lo que anda se rompe; cada paso probado sobre copia y mostrado andando. Tati quedo mareada con
 el detalle: reportarle en 3-4 lineas en criollo.
 
+**Objetivo de Tati (2026-11-03): trabajar poco y ganar lo mismo.** Linea de base: 10 horas o MAS por
+semana en pedidos y boletas (el 14/09 fueron 10 h para 4 pedidos). Cada etapa se mide en horas
+ahorradas. Orden reajustado ese dia: primero lo que ahorra horas y plata (carritos con un click,
+sugerida segun ventas, mercaderia parada); la pantalla crece de a poco. Tiene que poder evolucionar:
+piezas separadas que se hablan, y el chat con Claude agrega lo que se pida.
+
 **Pendiente de respuesta de Tati (no bloquea la etapa 0a):** D2 (desktop) y D6 (desde que PC hace
 los pedidos). Ver seccion 9.
 
@@ -188,14 +194,13 @@ Cada una se usa sola. Nada de lo que anda se apaga.
 | # | Que | Termina cuando |
 |---|---|---|
 | 0a | **Seguridad** (backup fechado y pruebas sobre COPIA primero): equivalencias blindadas (incl. `aprender-proveedor.py` y `consolidar_equivalencias_proveedor.py`). Enmendar docs viejos que guian sesiones: ROADMAP 1.2 (modelo chico) y 1.5 (extension no removible), reglas de app web ("no escribe la Sheet", "no mezclar"). | JSON truncado -> la escritura se niega y avisa; escritura que baja registros se niega; 2 procesos x 50 escrituras = 100 registros y 100 lineas de journal; humo sobre copia real sin cambio de cantidad |
-| 0b | **Datos** (en paralelo con 1): foto diaria de stock de Dux a SQLite (Programador de tareas de Windows, o recuperar dias faltantes al arrancar; ~140 llamadas, ~30 s). Medir facturas de Dux: volumen, comprobantes, unidad de fraccionados, cierre de stock de una semana. | N dias seguidos con foto y huecos anotados; umbral del cierre de stock escrito ANTES de medir |
-| 1 | **Pantalla de solo lectura + chat** con lanzador nuevo (`HACER PEDIDO.bat` intacto), en segundo puerto local, con hook de frenos + prohibido leer `.env` (el hook lo pega una persona). Sucursal -> 4 semanas -> proveedor -> detalle, con numeros del generador rotulados "stock de la planilla" (el stock vivo de Dux entra en la 4). | diff 0 contra el Excel de la desktop (misma semana y sucursal); anda con Claude apagado; un cambio de tilde aparece en el contexto del mensaje siguiente; reiniciar el backend retoma la sesion; el puerto del chat no responde desde Tailscale |
-| 2 | **Mandar a armar** desde la pantalla: JSON por pedido (entrada nueva en `preparar-pedido.py` y `armar.js`, sin romper el camino Excel), trabajos, estados, candado por cuenta. **Requiere cerrar antes P-006** (lector del carrito Woo). | segunda pasada de reconciliar = 0 diferencias; carga cortada a la mitad en Odoo y en Woo se retoma sin duplicar; 2do pedido de cuenta compartida queda en espera; el camino Excel viejo sigue andando |
+| 0b | **Datos** (arranca YA, en paralelo: el historial necesita dias acumulados): foto diaria de stock de Dux a SQLite (Programador de tareas de Windows, o recuperar dias faltantes al arrancar; ~140 llamadas, ~30 s). Medir facturas de Dux: volumen, comprobantes, unidad de fraccionados, cierre de stock de una semana. | N dias seguidos con foto y huecos anotados; umbral del cierre de stock escrito ANTES de medir |
+| 1 | **Armar los carritos de la semana con un click**: pantalla minima (sucursal -> semana -> proveedores con su estado) + chat + mandar a armar uno, varios o todos. Une las viejas etapas 1 y 2: lanzador nuevo (`HACER PEDIDO.bat` intacto), segundo puerto local, hook de frenos + prohibido leer `.env` (lo pega una persona), JSON por pedido (entrada nueva en `preparar-pedido.py` y `armar.js`, sin romper el camino Excel), trabajos, estados, candado por cuenta. **Requiere cerrar antes P-006** (lector del carrito Woo). Cantidades = las del generador, rotuladas "stock de la planilla". | todos los criterios de las viejas etapas 1 y 2: diff 0 contra el Excel de la desktop; anda con Claude apagado; un cambio de tilde aparece en el contexto del mensaje siguiente; reiniciar el backend retoma la sesion; el puerto del chat no responde desde Tailscale; segunda pasada de reconciliar = 0 diferencias; carga cortada en Odoo y Woo se retoma sin duplicar; 2do pedido de cuenta compartida queda en espera; el camino Excel viejo sigue andando; **horas de una semana real de pedidos medidas contra la linea de base** |
+| 2 | **Sugerida segun ventas** (adelantada: es lo que evita revisar a mano y ahorra plata) con stock vivo de Dux + **lista de mercaderia parada** (plata inmovilizada): consumo, cobertura, explicacion de Claude, aceptar/rechazar, "solo esta vez" o "regla" (visible y borrable). | backtest 90 dias contra quiebres reales con umbral escrito antes; borrar una regla cambia el calculo siguiente |
 | 3 | **Asignacion por sucursal** editable (columnas + excepciones). | columnas/excepciones vacias = diff 0 contra desktop; una excepcion cambia una sola sucursal y un "0" excluye; cada cambio deja renglon de auditoria; las columnas nuevas sobreviven a una sync de la desktop |
-| 4 | **Sugerida vs generador** con stock vivo de Dux: consumo, cobertura, explicacion de Claude, aceptar/rechazar, "solo esta vez" o "regla" (visible y borrable). | backtest 90 dias contra quiebres reales con umbral escrito antes; borrar una regla cambia el calculo siguiente |
-| 5 | **Boletas vinculadas al pedido**: que falto, que cambio de precio. | cruce por proveedor + sucursal + ventana de fechas probado con una boleta real |
-| 6 | **Ventas**: rotacion, cobertura, parada, diferencias entre sucursales. Estrategias: Claude contesta en el chat marcando evidencia / practica / hipotesis. | panel con datos reales |
-| 7 | **Destete del asistente 1**: se apagan el dashboard viejo y la extension (se archivan, no se borran). | v2 cubre todo lo que hacian |
+| 4 | **Boletas vinculadas al pedido**: que falto, que cambio de precio. | cruce por proveedor + sucursal + ventana de fechas probado con una boleta real |
+| 5 | **Ventas completo**: rotacion, cobertura, diferencias entre sucursales. Estrategias: Claude contesta en el chat marcando evidencia / practica / hipotesis. | panel con datos reales |
+| 6 | **Destete del asistente 1**: se apagan el dashboard viejo y la extension (se archivan, no se borran). | v2 cubre todo lo que hacian |
 
 ## 9. Lo que tiene que decidir Tati
 
