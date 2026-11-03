@@ -587,3 +587,9 @@ Regla: todo lo que va a "revisar" se busca en la web en vivo ANTES de entregar e
 la equivalencia (aprender-proveedor.py). A Tati se le informa solo lo que de verdad no se consigue.
 Tambien: el aviso "no pude leer el envase" en barras/displays (10U, 12U) cargo cajas en vez de barras (CV $1.238.446).
 Antes de entregar, mirar el total (C-011) y las lineas caras.
+
+## L-038 (2026-11-02) Si el nombre no dice el envase, mirar la ficha antes de cargar
+"Cubanito Pasta de Mani Proteico" (Bensor 14116) no dice que es caja de 10: el aviso "no pude leer el envase"
+cargo 10 cajas por 10 cubanitos. Lo corrigio Tati. Ahora el tamano queda en package_size de la equivalencia con
+"confirmado_por" y preparar-pedido.py lo usa. Regla: todo aviso "no pude leer el envase" con cantidad > 2 se abre
+la ficha y se mira antes de entregar el carrito.

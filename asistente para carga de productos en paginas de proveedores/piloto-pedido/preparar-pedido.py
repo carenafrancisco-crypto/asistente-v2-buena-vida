@@ -192,6 +192,12 @@ def main():
             continue
 
         pack = package_size_from_title(primera["nombre"])
+        # Cuando el nombre no dice el envase ("Cubanito Pasta de Mani Proteico" es una caja de 10),
+        # vale el que quedo grabado en la equivalencia, solo si alguien lo confirmo mirando.
+        # El 2026-11-02 se cargaron 10 cajas por 10 cubanitos pedidos.
+        ps = primera["mp"].get("package_size")
+        if not pack and isinstance(ps, dict) and ps.get("confirmado_por"):
+            pack = {"family": ps["family"], "value": float(ps["value"])}
         # CV Natural escribe la caja como "BARRA ... – 12U – SOMOS INTEGRA", sin "x": no se leia y
         # el 2026-11-02 se cargaron 20 cajas de 12 barras ($1.238.446) por 20 barras pedidas.
         # Si el de Buena Vida dice lo mismo ("SATYA ... 12U"), es lo que trae un paquete.
