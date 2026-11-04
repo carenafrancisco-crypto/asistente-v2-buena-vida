@@ -23,7 +23,10 @@ function cargarMismoNombre(archivo) {
   assert.ok(iFn >= 0, `${archivo}: no encontre mismoNombre()`);
   const fin = src.indexOf("\n}", iFn) + 2;
   const mod = {};
-  new Function("mod", src.slice(iNorm, src.indexOf(";", iNorm) + 1) + src.slice(iFn, fin) + "\nmod.f = mismoNombre;")(mod);
+  // norm() puede depender de sinEntidades(), definida justo antes.
+  const iEnt = src.indexOf("const sinEntidades = ");
+  const inicio = iEnt >= 0 && iEnt < iNorm ? iEnt : iNorm;
+  new Function("mod", src.slice(inicio, fin) + "\nmod.f = mismoNombre;")(mod);
   return mod.f;
 }
 
