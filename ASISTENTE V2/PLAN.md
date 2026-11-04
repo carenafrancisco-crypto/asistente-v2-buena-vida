@@ -2,6 +2,14 @@
 
 ## COMO SEGUIR (2026-11-01 en adelante) - LEER PRIMERO
 
+**PROXIMO PASO DE LA APP (2026-11-04): frenos de seguridad -> carritos con un click -> pantalla con chat.**
+El recuadro NO es la app: queda como esta y sus pendientes (abajo) son aparte.
+**Requisito nuevo (Tati, 2026-11-04):** a futuro la app se tiene que poder usar desde cualquier
+computadora; hoy se usa esta PC. No atar el diseno a esta maquina. Falta averiguar como comprar desde otra PC un
+carrito armado en el Chrome del sistema. D2 (programa de escritorio) sin decidir: Tati dijo "no se";
+no bloquea hasta la etapa 3.
+**Regla (Tati, 2026-11-04):** si la charla se va del plan, avisarlo en el momento.
+
 **RECUADRO DEL CARRITO (2026-11-04, commit d38aad0):** hecho y probado en pagina falsa + Chrome aparte:
 arrastrable, lista unica "Falta resolver", otras distribuidoras, boton "Ya lo compre", Almacen.
 Pendiente del recuadro:
