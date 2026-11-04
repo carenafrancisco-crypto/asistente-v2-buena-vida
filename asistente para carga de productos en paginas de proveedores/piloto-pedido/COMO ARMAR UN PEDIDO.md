@@ -177,10 +177,15 @@ cada carrito, siempre:
 node resumen-carrito.js <clave>          (clave de carritos.json: cvnatural-et, bensor-sj...)
 ```
 
-Pone un recuadro abajo a la izquierda del carrito: cuantos se cargaron de cuantos, los que no
-entraron y por que, los que no se cargaron, las cantidades a mirar, la sucursal. Aparece cada
-vez que Tati abre o recarga el carrito, tambien al dia siguiente. Si el carrito cambia, avisa.
+Pone un recuadro en el carrito, que Tati puede arrastrar a donde quiera: cuantos se cargaron de
+cuantos, lo que falta resolver con el motivo y en que otra distribuidora esta, las cantidades a
+mirar, la sucursal, y el boton "Ya lo compre" (lo anota en `datos/pedidos_comprados.jsonl`).
+Aparece cada vez que Tati abre o recarga el carrito, tambien al dia siguiente. En Almacen del
+Celiaco, que no tiene pagina de carrito, aparece en toda la tienda.
 `armar.js` ya lo llama solo; si el carrito se armo a mano o se corrigio despues, correrlo de nuevo.
+
+**Regla de Tati (2026-11-03): toda mejora o correccion se aplica a TODAS las distribuidoras,
+adaptada a las diferencias de cada una.** No solo a la que se esta usando.
 
 Lo que el piloto sabe y los archivos no (lo que busco en la web, lo que cargo a mano, dudas)
 va en `listas/<clave>-notas.json` ANTES de correrlo. Solo cosas comprobadas:
@@ -193,7 +198,7 @@ va en `listas/<clave>-notas.json` ANTES de correrlo. Solo cosas comprobadas:
 
 La extension (`extension-resumen/`) la instala `cargar-extension.js`: Chrome la borra al
 cerrarse, por eso la llaman los .bat, `abrir-carritos.js` y `resumen-carrito.js` cada vez.
-Solo muestra: no toca el carrito.
+No toca el carrito. "Ya lo compre" solo le avisa al asistente de esta PC (`fondo.js`).
 
 ## 9. Recien ahora, aprender
 

@@ -84,6 +84,41 @@ function motivoFallo(m) {
 }
 const cantDe = (p) => Array.isArray(p) ? p.map(cantDe).join(" + ") : p && typeof p === "object" ? (p.texto || p.valor) : p;
 
+// Donde mas se consigue lo que falta: otras distribuidoras con equivalencia CONFIRMADA para el
+// mismo producto de Buena Vida. El precio es el de referencia guardado: puede estar viejo.
+const normProv = (s) => norm(String(s || "").split(" (")[0]);
+const EQUIV = (() => {
+  const por = {};
+  try {
+    const db = JSON.parse(fs.readFileSync(path.join(AQUI, "..", "datos", "equivalencias_proveedores.json"), "utf8"));
+    for (const e of db.equivalencias || []) {
+      if (e.estado !== "confirmado") continue;
+      (por[norm(e.producto_buena_vida)] = por[norm(e.producto_buena_vida)] || []).push(e);
+    }
+  } catch (e) { /* sin equivalencias no hay sugerencias, el resumen sale igual */ }
+  return por;
+})();
+function precioRef(p) {
+  if (typeof p === "number") return p;
+  const s = String(p || "").trim();
+  if (!s) return null;
+  const n = Number(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s);
+  return isFinite(n) && n > 0 ? n : null;
+}
+function otrasDistribuidoras(bv, propio) {
+  const vistos = new Set([propio]), out = [];
+  for (const b of [].concat(bv)) {
+    for (const e of EQUIV[norm(b)] || []) {
+      const k = normProv(e.proveedor);
+      if (vistos.has(k)) continue;
+      vistos.add(k);
+      const p = precioRef(e.precio_referencia);
+      out.push(e.proveedor.replace(/_/g, " ") + (p ? " ($ " + Math.round(p).toLocaleString("es-AR") + ")" : ""));
+    }
+  }
+  return out.length ? "Tambien lo tiene: " + out.join(", ") : "";
+}
+
 // Lo que se ve en la pagina del carrito, el mismo criterio que el recuadro.
 const LEER = `(function(){
   var q = document.querySelectorAll('form.woocommerce-cart-form input.qty, .wc-block-cart-items input[type="number"], input.js_quantity, .js_cart_lines .js_quantity');
@@ -98,6 +133,21 @@ const LEER = `(function(){
   var total = null;
   if (t) { var s = t.textContent.replace(/[^0-9,]/g, '').replace(',', '.'); total = s ? Number(s) : null; }
   return JSON.stringify({ lineas: q.length, unidades: unidades, nombres: nombres, total: total });
+})()`;
+// Almacen del Celiaco no tiene pagina de carrito (es una ventana): se lee su propio JSON,
+// el mismo que usa carrito-almacen.js.
+const LEER_ALMACEN = `(async function(){
+  try {
+    var r = await fetch('/carritoJson.php?action=show&_=' + Date.now(), { credentials: 'include', cache: 'no-store' });
+    var c = await r.json(), arts = (c && c.articulos) || {}, nombres = [], unidades = 0, total = 0, conPrecio = true;
+    Object.keys(arts).forEach(function (k) {
+      var a = arts[k], cant = Number(a.cantidad) || 0, precio = Number(a.precio);
+      unidades += cant;
+      nombres.push({ nombre: String(a.descrip || a.descripcion || a.nombre || ''), cant: cant || null });
+      if (isFinite(precio) && precio > 0) total += precio * cant; else conPrecio = false;
+    });
+    return JSON.stringify({ lineas: nombres.length, unidades: unidades, nombres: nombres, total: conPrecio && nombres.length ? total : null });
+  } catch (e) { return JSON.stringify({ lineas: 0, nombres: [], total: null }); }
 })()`;
 
 (async () => {
@@ -129,7 +179,7 @@ const LEER = `(function(){
   // La pestaña puede estar recien abierta, y el carrito de bloques se dibuja tarde: esperar.
   let carrito = { lineas: 0, nombres: [], total: null };
   for (let i = 0; i < 20 && !carrito.lineas; i++) {
-    carrito = JSON.parse(await ev(pws, LEER) || '{"lineas":0,"nombres":[],"total":null}');
+    carrito = JSON.parse(await ev(pws, c.tipo === "almacen" ? LEER_ALMACEN : LEER) || '{"lineas":0,"nombres":[],"total":null}');
     if (!carrito.lineas) await sleep(1000);
   }
   if (!carrito.lineas) { console.log("  El carrito se ve vacio (o no cargo la pagina). No dejo resumen."); process.exit(1); }
@@ -145,7 +195,8 @@ const LEER = `(function(){
     const enCarrito = carrito.nombres.find((n) => mismo(n.nombre, it.nombre));
     const fila = { nombre: it.nombre, cant: enCarrito ? enCarrito.cant : it.cant, url: it.url };
     if (r ? r.estado === "ok" : enCarrito) cargados.push(fila);
-    else noEntraron.push({ ...fila, motivo: notas.motivos[it.bv] || (r ? motivoFallo(r.motivo) : "No esta en el carrito.") });
+    else noEntraron.push({ ...fila, motivo: notas.motivos[it.bv] || (r ? motivoFallo(r.motivo) : "No esta en el carrito."),
+      otros: otrasDistribuidoras(it.bv, normProv(c.pedido)) });
   }
   // Lo que el piloto cargo a mano despues de mirar la web: sale de "para revisar" y va a cargados.
   const aMano = notas.cargados_a_mano || {};
@@ -158,6 +209,7 @@ const LEER = `(function(){
     cant: cantDe(x.pide),
     url: x.url,
     motivo: notas.motivos[x.bv] || motivoRevisar(x.motivo) + (x.prov ? ` (en la web: ${x.prov})` : ""),
+    otros: otrasDistribuidoras(x.bv, normProv(c.pedido)),
   }));
   const dudas = (rev.avisos || [])
     .map((a) => ({ a, k: cargados.find((k) => mismo(k.nombre, a.prov)) }))

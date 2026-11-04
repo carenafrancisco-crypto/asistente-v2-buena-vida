@@ -4,7 +4,9 @@
 // el de San Jorge. Esto solo muestra: no toca el carrito ni ningun boton.
 (function () {
   var CLAVE = "buenavida.resumen";
-  if (!/carrito|\/cart/i.test(location.pathname + location.search)) return;
+  // Almacen del Celiaco no tiene pagina de carrito (es una ventana adentro de la tienda): ahi va en toda la tienda.
+  var almacen = /almacendelceliaco/i.test(location.hostname);
+  if (!almacen && !/carrito|\/cart/i.test(location.pathname + location.search)) return;
 
   var inf;
   try { inf = JSON.parse(localStorage.getItem(CLAVE) || "null"); } catch (e) { inf = null; }
@@ -18,6 +20,49 @@
 
   var abierto = true;
   try { abierto = sessionStorage.getItem(CLAVE + ".cerrado") !== "1"; } catch (e) {}
+
+  // Tati lo puede arrastrar a donde quiera; la posicion queda guardada para este sitio.
+  var POS = CLAVE + ".pos";
+  function ubicar(left, top) {
+    var w = host.offsetWidth || 360, h = host.offsetHeight || 60;
+    left = Math.max(0, Math.min(left, window.innerWidth - w));
+    top = Math.max(0, Math.min(top, window.innerHeight - h));
+    host.style.left = left + "px"; host.style.top = top + "px"; host.style.bottom = "auto";
+  }
+  function restaurarPos() {
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(POS) || "null"); } catch (e) {}
+    if (p) ubicar(p.left, p.top);
+  }
+  // Devuelve una funcion que dice si el ultimo click fue en realidad un arrastre.
+  function arrastrable(manija) {
+    var movio = false;
+    manija.style.cursor = "move";
+    manija.addEventListener("pointerdown", function (ev) {
+      if (ev.button !== 0) return;
+      var r = host.getBoundingClientRect(), dx = ev.clientX - r.left, dy = ev.clientY - r.top;
+      var x0 = ev.clientX, y0 = ev.clientY;
+      movio = false;
+      function mover(e) {
+        if (!movio && Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) < 5) return;
+        movio = true;
+        ubicar(e.clientX - dx, e.clientY - dy);
+      }
+      function soltar() {
+        window.removeEventListener("pointermove", mover);
+        window.removeEventListener("pointerup", soltar);
+        if (movio) {
+          try { localStorage.setItem(POS, JSON.stringify({ left: parseInt(host.style.left, 10), top: parseInt(host.style.top, 10) })); } catch (e) {}
+        }
+      }
+      window.addEventListener("pointermove", mover);
+      window.addEventListener("pointerup", soltar);
+    });
+    return function () { return movio; };
+  }
+  window.addEventListener("resize", function () {
+    if (host.style.top) ubicar(parseInt(host.style.left, 10), parseInt(host.style.top, 10));
+  });
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
@@ -56,12 +101,13 @@
       items.map(function (i) {
         var nombre = i.url ? '<a href="' + esc(i.url) + '" target="_blank">' + esc(i.nombre) + "</a>" : esc(i.nombre);
         return "<li>" + nombre + (i.cant != null ? " <b>x" + esc(i.cant) + "</b>" : "") +
-          (i.motivo ? '<div class="m">' + esc(i.motivo) + "</div>" : "") + "</li>";
+          (i.motivo ? '<div class="m">' + esc(i.motivo) + "</div>" : "") +
+          (i.otros ? '<div class="m otros">' + esc(i.otros) + "</div>" : "") + "</li>";
       }).join("") + "</ul></details>";
   }
 
   function pintar() {
-    if (vacio() && !lineasAhora()) { host.style.display = "none"; return; }
+    if (!almacen && vacio() && !lineasAhora()) { host.style.display = "none"; return; }
     host.style.display = "";
     var css = "<style>" +
       ":host{all:initial}" +
@@ -73,27 +119,27 @@
       ".num{font-size:20px;font-weight:700}.ok{color:#2e7d32}.mal{color:#c62828}.ojo{color:#b26a00}" +
       "details{margin:6px 0}summary{cursor:pointer;font-weight:600}ul{margin:4px 0 0 0;padding-left:18px}li{margin:3px 0}" +
       ".m{font-size:12px;color:#555}a{color:#1565c0}.chico{font-size:12px;color:#555}.alerta{background:#fff3e0;border:1px solid #ffb74d;border-radius:6px;padding:6px 8px;margin:6px 0}" +
+      ".otros{color:#1565c0}.compre{display:block;width:100%;margin-top:8px;background:#2e7d32;color:#fff;border:0;border-radius:6px;padding:8px;font:600 14px system-ui,Segoe UI,Arial,sans-serif;cursor:pointer}" +
+      ".compre[disabled]{background:#9e9e9e;cursor:default}.hecho{background:#e8f5e9;border:1px solid #81c784;border-radius:6px;padding:6px 8px;margin-top:8px}" +
       ".pildora{font:600 14px system-ui,Segoe UI,Arial,sans-serif;background:#2e7d32;color:#fff;border:0;border-radius:20px;padding:8px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}" +
       "</style>";
 
-    var noEntraron = (inf.no_entraron || []).length + (inf.para_revisar || []).length;
+    // Lo que le toca a Tati, en una sola lista: lo que no entro y lo que el piloto no cargo.
+    var falta = (inf.no_entraron || []).concat(inf.para_revisar || []);
+    var dudas = inf.dudas || [];
+    // Las "dudas" estan cargadas: no se repiten en "cargados bien".
+    var bien = (inf.cargados || []).filter(function (c) {
+      return !dudas.some(function (d) { return d.nombre === c.nombre; });
+    });
     if (!abierto) {
       raiz.innerHTML = css + '<button class="pildora">Resumen del piloto: cargue ' + inf.cargados.length +
-        (noEntraron ? " - faltan " + noEntraron : "") + "</button>";
-      raiz.querySelector("button").onclick = function () { abierto = true; guardar(); pintar(); };
+        (falta.length ? " - faltan " + falta.length : "") + "</button>";
+      var fueArrastre = arrastrable(raiz.querySelector("button"));
+      raiz.querySelector("button").onclick = function () { if (fueArrastre()) return; abierto = true; guardar(); pintar(); };
       return;
     }
 
-    var ahora = lineasAhora(), uni = unidadesAhora();
     var alertas = "";
-    // Firma = lineas + unidades. Si no coincide, el carrito no es el que arme (lo toco Tati, o
-    // en las cuentas compartidas es el pedido de la otra sucursal): las listas quedan cerradas.
-    var cambio = ahora && inf.carrito && inf.carrito.lineas != null &&
-      (ahora !== inf.carrito.lineas || (inf.carrito.unidades != null && uni !== inf.carrito.unidades));
-    if (cambio) {
-      alertas += '<div class="alerta"><b>El carrito cambio desde que lo arme</b>: tenia ' + inf.carrito.lineas +
-        " productos y ahora tiene " + ahora + ". Si lo tocaste vos, esta bien. Si no, este resumen puede ser de otro pedido.</div>";
-    }
     if (inf.carrito && inf.carrito.total != null && inf.tope && inf.carrito.total > inf.tope) {
       alertas += '<div class="alerta"><b>Ojo: el total pasa ' + plata(inf.tope) + ".</b> Puede haber algo cargado de mas.</div>";
     }
@@ -105,23 +151,49 @@
     raiz.innerHTML = css + '<div class="caja"><div class="cab"><b>Lo que hizo el piloto</b><button>Achicar</button></div><div class="cuerpo">' +
       '<div class="chico">' + esc(inf.proveedor || "") + " - armado el " + esc(fecha(inf.fecha)) + "</div>" +
       '<div style="margin:6px 0"><span class="num ok">' + inf.cargados.length + "</span> cargados" +
-      (inf.lineas_pedido ? " de <b>" + inf.lineas_pedido + "</b> lineas del pedido" : "") +
+      (inf.lineas_pedido ? " de <b>" + inf.lineas_pedido + "</b> productos del pedido" : "") +
+      (dudas.length ? ' <span class="ojo">(' + dudas.length + " con cantidad para revisar)</span>" : "") +
+      (falta.length ? '<br><span class="mal"><b>' + falta.length + "</b> faltan resolver</span>" : "") +
       (inf.carrito && inf.carrito.total != null ? '<br>Total al armarlo: <b>' + plata(inf.carrito.total) + "</b>" : "") + "</div>" +
       alertas +
-      lista("Notas del piloto", (inf.notas || []).map(function (n) { return { nombre: n }; }), "#1565c0", !cambio) +
-      lista("No entraron al carrito", inf.no_entraron, "#c62828", !cambio) +
-      lista("No los cargue (los tenes que ver vos)", inf.para_revisar, "#c62828", !cambio) +
-      lista("Cargados, pero mira la cantidad", inf.dudas, "#b26a00", false) +
-      lista("Cargados bien", inf.cargados, "#2e7d32", false) +
+      lista("Falta resolver", falta, "#c62828", true) +
+      lista("Cargados, pero mira la cantidad", dudas, "#b26a00", true) +
+      lista("Notas del piloto", (inf.notas || []).map(function (n) { return { nombre: n }; }), "#1565c0", false) +
+      lista("Cargados bien", bien, "#2e7d32", false) +
+      (inf.comprado
+        ? '<div class="hecho">Marcado como comprado el ' + esc(fecha(inf.comprado)) + "</div>"
+        : '<button class="compre">Ya lo compre</button><div class="chico" id="aviso"></div>') +
       '<div class="chico" style="margin-top:8px">El piloto no compra. Comprar lo haces vos.</div>' +
       "</div></div>";
     raiz.querySelector(".cab button").onclick = function () { abierto = false; guardar(); pintar(); };
+    raiz.querySelector(".cab button").addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    var compre = raiz.querySelector(".compre");
+    if (compre) compre.onclick = function () {
+      // Lo anota el asistente (puerto 8765, en esta misma PC). No toca la pagina del proveedor.
+      compre.disabled = true;
+      var ahora = new Date().toISOString();
+      chrome.runtime.sendMessage({
+        tipo: "comprado", clave: inf.clave || "", proveedor: inf.proveedor || "", sucursal: inf.sucursal || "",
+        armado_en: inf.fecha, total_al_armar: inf.carrito ? inf.carrito.total : null, comprado_en: ahora,
+      }, function (r) {
+        if (r && r.ok) {
+          inf.comprado = ahora;
+          try { localStorage.setItem(CLAVE, JSON.stringify(inf)); } catch (e) {}
+          pintar();
+        } else {
+          compre.disabled = false;
+          raiz.querySelector("#aviso").textContent = "No pude anotarlo: el asistente esta apagado. Prendelo y apreta de nuevo.";
+        }
+      });
+    };
+    arrastrable(raiz.querySelector(".cab"));
   }
   function guardar() {
     try { sessionStorage.setItem(CLAVE + ".cerrado", abierto ? "0" : "1"); } catch (e) {}
   }
 
   pintar();
+  restaurarPos();
   // El carrito de bloques de WooCommerce se dibuja despues de cargar la pagina, y al borrar
   // una linea la pagina cambia sin recargar: se vuelve a pintar cuando cambia la cuenta.
   var ultima = lineasAhora() + "/" + unidadesAhora(), espera = null;

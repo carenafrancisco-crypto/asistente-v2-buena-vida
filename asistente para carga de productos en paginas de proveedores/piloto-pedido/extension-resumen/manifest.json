@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Buena Vida - resumen del carrito",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Muestra en el carrito del proveedor lo que cargo el piloto, lo que no y por que. No compra nada.",
   "content_scripts": [
     {
@@ -16,8 +16,16 @@
         "https://conscienciav.adhoc.ar/*",
         "https://tienda.almacendelceliaco.com.ar/*"
       ],
-      "js": ["panel.js"],
+      "js": [
+        "panel.js"
+      ],
       "run_at": "document_idle"
     }
+  ],
+  "background": {
+    "service_worker": "fondo.js"
+  },
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
   ]
 }

@@ -83,6 +83,8 @@ CURRENT_ORDER_PATH = ROOT / "datos" / "pedido_actual_asistente.json"
 CURRENT_SESSION_PATH = ROOT / "datos" / "sesion_dashboard_asistente.json"
 CENTRAL_CATALOG_PATH = ROOT / "datos" / "catalogo_buena_vida.json"
 SERVER_RUNTIME_PATH = ROOT / "datos" / "server_runtime.json"
+# Lo que Tati marca como comprado desde el recuadro del carrito (extension-resumen). Un renglon por compra.
+PURCHASED_ORDERS_PATH = ROOT / "datos" / "pedidos_comprados.jsonl"
 CATALOG_REFRESH_STATE_PATH = ROOT / "datos" / "estado_actualizacion_catalogos.json"
 PEPINO_CATALOG_PATH = ROOT / "datos" / "catalogo_pepino_aprendido.json"
 EQUIVALENCES_DB_PATH = ROOT / "datos" / "equivalencias_proveedores.json"
@@ -3156,6 +3158,8 @@ class AssistantHandler(BaseHTTPRequestHandler):
             return self.undo_equivalence()
         if parsed.path == "/api/equivalences/upsert":
             return self.upsert_equivalence()
+        if parsed.path == "/api/pedidos/comprado":
+            return self.mark_order_purchased()
         if parsed.path == "/api/matcher/refresh":
             return self.refresh_matcher()
         if parsed.path == "/api/matcher/provider-queue":
@@ -3431,6 +3435,31 @@ class AssistantHandler(BaseHTTPRequestHandler):
             self.send_json({"ok": False, "error": "JSON invalido."}, status=400)
         except Exception as exc:  # noqa: BLE001
             self.send_json({"ok": False, "error": str(exc)}, status=409)
+
+    def mark_order_purchased(self) -> None:
+        length = int(self.headers.get("Content-Length", "0"))
+        try:
+            payload = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
+        except json.JSONDecodeError:
+            return self.send_json({"ok": False, "error": "JSON invalido."}, status=400)
+        if not str(payload.get("proveedor") or "").strip():
+            return self.send_json({"ok": False, "error": "Falta el proveedor."}, status=400)
+        record = {
+            "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "clave": str(payload.get("clave") or ""),
+            "proveedor": str(payload.get("proveedor") or ""),
+            "sucursal": str(payload.get("sucursal") or ""),
+            "armado_en": payload.get("armado_en"),
+            "comprado_en": payload.get("comprado_en"),
+            "total_al_armar": payload.get("total_al_armar"),
+        }
+        try:
+            PURCHASED_ORDERS_PATH.parent.mkdir(parents=True, exist_ok=True)
+            with PURCHASED_ORDERS_PATH.open("a", encoding="utf-8") as fp:
+                fp.write(json.dumps(record, ensure_ascii=False) + "\n")
+        except OSError as exc:
+            return self.send_json({"ok": False, "error": f"No pude anotarlo: {exc}"}, status=500)
+        self.send_json({"ok": True, "registro": record})
 
     def upsert_equivalence(self) -> None:
         length = int(self.headers.get("Content-Length", "0"))
