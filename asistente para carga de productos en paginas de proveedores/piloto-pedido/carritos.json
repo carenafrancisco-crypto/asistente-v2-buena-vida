@@ -1,5 +1,5 @@
 {
-  "_que_es": "Los cuatro carritos que se arman todas las semanas. armar.js lee esto. Para agregar una distribuidora nueva, se agrega una entrada aca y nada mas.",
+  "_que_es": "Los carritos que se arman todas las semanas. armar.js lee esto. Para agregar una distribuidora nueva, se agrega una entrada aca y nada mas.",
   "_puertos": "9222 = EL TREBOL, 9223 = SAN JORGE. Los abre abrir-chrome-pedidos.bat.",
   "carritos": {
     "pepino-sj": {
@@ -8,7 +8,10 @@
       "url": "https://distribuidorapepino.com.ar",
       "pedido": "PEPINO (SAN JORGE)",
       "proveedor": "pepino",
-      "cuenta_esperada": "Tatiana"
+      "cuenta_esperada": "Tatiana",
+      "excel": "PEDIDO - PEPINO.xlsx",
+      "sucursal": "SAN JORGE",
+      "cuenta_compartida": false
     },
     "pepino-et": {
       "nombre": "Pepino - El Trebol",
@@ -16,7 +19,10 @@
       "url": "https://distribuidorapepino.com.ar",
       "pedido": "PEPINO (EL TREBOL)",
       "proveedor": "pepino",
-      "cuenta_esperada": "Melani"
+      "cuenta_esperada": "Melani",
+      "excel": "PEDIDO - PEPINO.xlsx",
+      "sucursal": "EL TREBOL",
+      "cuenta_compartida": false
     },
     "cv-sj": {
       "nombre": "Consciencia Vegana - San Jorge",
@@ -24,7 +30,10 @@
       "url": "https://conscienciav.adhoc.ar",
       "pedido": "CONSCIENCIA VEGANA (SAN JORGE)",
       "proveedor": "conscienciav",
-      "cuenta_esperada": "Tatiana"
+      "cuenta_esperada": "Tatiana",
+      "excel": "PEDIDO - CONSCIENCIA VEGANA.xlsx",
+      "sucursal": "SAN JORGE",
+      "cuenta_compartida": false
     },
     "cv-et": {
       "nombre": "Consciencia Vegana - El Trebol",
@@ -32,7 +41,10 @@
       "url": "https://conscienciav.adhoc.ar",
       "pedido": "CONSCIENCIA VEGANA (EL TREBOL)",
       "proveedor": "conscienciav",
-      "cuenta_esperada": "Melani"
+      "cuenta_esperada": "Melani",
+      "excel": "PEDIDO - CONSCIENCIA VEGANA.xlsx",
+      "sucursal": "EL TREBOL",
+      "cuenta_compartida": false
     },
     "almacen-sj": {
       "nombre": "Almacen del Celiaco - San Jorge",

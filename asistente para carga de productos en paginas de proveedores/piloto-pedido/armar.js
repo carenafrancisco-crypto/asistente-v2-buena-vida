@@ -6,17 +6,20 @@
 //
 // Los carritos estan en carritos.json. Agregar una distribuidora es agregar una entrada.
 //
-// Los pasos, en orden, y cuanto tarda cada uno se imprime al final:
-//   1. preparar-pedido.py   la lista de lo que tiene que haber, sacada DEL PEDIDO
-//   2. resolver-id-odoo.js  el id que quiere el carrito (con cache, la 2a vez es gratis)
-//   3. reconciliar.js       deja el carrito igual a la lista
-//   4. reconciliar.js       otra vez, tiene que dar CERO diferencias
-//   5. abrir-carritos.js    deja los carritos abiertos para que Tati los mire
+// TODOS los carritos arrancan igual (prepararPedido): buscan solos el Excel mas nuevo de esa
+// sucursal en el escritorio, frenan si es viejo, ya se cargo o es de otra sucursal, lo suben al
+// asistente y sacan de ahi la lista de lo que tiene que haber.
 //
-// Almacen del Celiaco, Zucchi y Bensor (los que tienen "sucursal" en carritos.json) van
-// distinto: antes del paso 1 buscan solos el Excel mas nuevo en el escritorio y lo suben al
-// asistente, y los pasos 2 a 4 los hace su propio cargador (carrito-almacen.js o
+// Despues, los Odoo (Pepino, Consciencia):
+//   resolver-id-odoo.js  el id que quiere el carrito (con cache, la 2a vez es gratis)
+//   reconciliar.js       sin tocar: si el carrito tiene cosas que no estan en el pedido, frena
+//   reconciliar.js       deja el carrito igual a la lista
+//   reconciliar.js       otra vez, tiene que dar CERO diferencias
+// Y Almacen, Zucchi, Bensor y CV Natural usan su propio cargador (carrito-almacen.js o
 // carrito-woo.js). Esos cargadores SUMAN, por eso solo cargan sobre un carrito vacio.
+//
+// Al final abrir-carritos.js los deja abiertos para que Tati los mire, y cuanto tardo cada
+// paso se imprime.
 //
 // NO APRIETA COMPRAR. Ese endpoint no esta escrito en ningun archivo del proyecto.
 
@@ -30,7 +33,7 @@ const LISTAS = path.join(AQUI, "listas");
 const CACHES = path.join(AQUI, "..", "datos");
 
 const ESCRITORIO = path.join(process.env.USERPROFILE || "C:\\Users\\Usuario", "Desktop");
-const BACKEND = "http://127.0.0.1:8765";
+const BACKEND = process.env.BV_BACKEND || "http://127.0.0.1:8765";
 // Un pedido mas viejo que esto casi seguro ya se compro. No se carga sin que alguien mire.
 const DIAS_MAXIMO = 7;
 
@@ -61,15 +64,12 @@ function armarUno(clave, PY) {
   console.log(`\n${"=".repeat(64)}\n  ${c.nombre}\n${"=".repeat(64)}`);
   if (c.tipo === "almacen" || c.tipo === "woo") return armarOtro(clave, c, PY);
 
-  const lista = path.join(LISTAS, `${clave}.json`);
+  const tiempos = [];
+  const prep = prepararPedido(clave, c, PY, tiempos);
+  if (prep.error) return { clave, tiempos, error: prep.error };
+  const { ex, lista } = prep;
   const resuelta = path.join(LISTAS, `${clave}-ids.json`);
   const cache = path.join(CACHES, `ids_carrito_${c.proveedor}.json`);
-  const tiempos = [];
-
-  const p1 = correr(PY, ["preparar-pedido.py", c.pedido, lista], "1. leer el pedido");
-  process.stdout.write(p1.salida);
-  tiempos.push(p1);
-  if (p1.codigo !== 0) return { clave, tiempos, error: "no pude leer el pedido" };
 
   const p2 = correr("node", ["resolver-id-odoo.js", String(c.puerto), c.url, lista, resuelta, cache],
     "2. buscar los id del carrito");
@@ -77,18 +77,22 @@ function armarUno(clave, PY) {
   tiempos.push(p2);
   if (p2.codigo !== 0) return { clave, tiempos, error: "no pude resolver los id" };
 
+  // Sin tocar nada: si hay lineas que no estan en este pedido, puede ser otro pedido sin comprar.
+  const mira = correr("node", ["reconciliar.js", String(c.puerto), c.url, resuelta], ENSAYO ? "3. ENSAYO, no toca nada" : "3. mirar el carrito");
+  tiempos.push(mira);
   if (ENSAYO) {
-    const p3 = correr("node", ["reconciliar.js", String(c.puerto), c.url, resuelta], "3. ENSAYO, no toca nada");
-    process.stdout.write(p3.salida);
-    tiempos.push(p3);
+    process.stdout.write(mira.salida);
     return { clave, tiempos };
   }
-
-  if (fs.existsSync(marcaDe(clave))) {
-    console.log(`\n  FRENO: este carrito ya se armo (${fs.readFileSync(marcaDe(clave), "utf8").trim()}).`);
-    console.log("  Si ya se compro, el carrito esta vacio y volver a cargarlo seria un segundo pedido.");
-    console.log(`  Para armarlo de nuevo a proposito, borrar: ${marcaDe(clave)}\n`);
-    return { clave, tiempos, error: "ya estaba armado" };
+  if (mira.codigo !== 0) {
+    process.stdout.write(mira.salida);
+    return { clave, tiempos, error: "no pude leer el carrito (sesion vencida?)" };
+  }
+  if (/EN EL CARRITO PERO NO EN LA LISTA/.test(mira.salida)) {
+    process.stdout.write(mira.salida);
+    console.log("\n  FRENO: el carrito tiene cosas que no estan en este pedido. Puede ser otro pedido sin comprar.");
+    console.log("  No toque nada. Hay que preguntarle a Tati si lo compro o si se borra.");
+    return { clave, tiempos, error: "el carrito ya tenia cosas: preguntarle a Tati" };
   }
 
   const p3 = correr("node", ["reconciliar.js", String(c.puerto), c.url, resuelta, "--confirmar"], "3. cargar el carrito");
@@ -101,7 +105,7 @@ function armarUno(clave, PY) {
   tiempos.push(p4);
 
   if (convergio) {
-    fs.writeFileSync(marcaDe(clave), new Date().toISOString(), "utf8");
+    fs.writeFileSync(marcaDe(clave), ex.ruta, "utf8");
     console.log("  El carrito dice exactamente lo que dice la lista.");
   } else {
     console.log("  OJO: quedaron diferencias. Mirar arriba antes de comprar.");
@@ -127,24 +131,23 @@ function buscarExcel(c) {
   return mejor;
 }
 
-// Almacen, Zucchi y Bensor: el pedido sale del escritorio y lo carga su propio cargador.
-function armarOtro(clave, c, PY) {
-  const tiempos = [];
+// El arranque de TODOS los carritos: del Excel del escritorio a la lista de lo que tiene que haber.
+function prepararPedido(clave, c, PY, tiempos) {
   const ex = buscarExcel(c);
   if (!ex) {
     console.log(`  No hay ningun "${c.excel}" en las carpetas de ${c.sucursal} del escritorio. Nada que armar.`);
-    return { clave, tiempos, error: "no hay pedido para esta sucursal" };
+    return { error: "no hay pedido para esta sucursal" };
   }
   const dias = (Date.now() - ex.fecha) / 86400000;
   console.log(`  pedido: ${ex.carpeta}  (de hace ${dias.toFixed(0)} dias)`);
   if (dias > DIAS_MAXIMO) {
     console.log(`  FRENO: tiene mas de ${DIAS_MAXIMO} dias, casi seguro ya se compro. No lo cargo solo.`);
-    return { clave, tiempos, error: "el pedido es viejo" };
+    return { error: "el pedido es viejo" };
   }
   if (!ENSAYO && fs.existsSync(marcaDe(clave)) && fs.readFileSync(marcaDe(clave), "utf8").trim() === ex.ruta) {
     console.log("\n  FRENO: este pedido ya se cargo en el carrito. Volver a cargarlo seria un segundo pedido.");
     console.log(`  Para armarlo de nuevo a proposito, borrar: ${marcaDe(clave)}\n`);
-    return { clave, tiempos, error: "ya estaba armado" };
+    return { error: "ya estaba armado" };
   }
 
   // La primera fila dice para que sucursal es. Si no coincide con la carpeta, no se elige.
@@ -153,7 +156,7 @@ function armarOtro(clave, c, PY) {
     ex.ruta], { encoding: "utf8" });
   if (!String(fila.stdout || "").toUpperCase().includes(c.sucursal)) {
     console.log(`  FRENO: el Excel dice "${String(fila.stdout || fila.stderr).trim()}" y esta en la carpeta de ${c.sucursal}.`);
-    return { clave, tiempos, error: "el Excel es de otra sucursal" };
+    return { error: "el Excel es de otra sucursal" };
   }
 
   // Se sube con la sucursal en el nombre, asi preparar-pedido.py encuentra ESTE y no el de la otra.
@@ -165,14 +168,23 @@ function armarOtro(clave, c, PY) {
   if (p0.codigo !== 0 || !/"ok":\s*true/.test(p0.salida)) {
     console.log(`  No pude subir el pedido al asistente. Esta prendido? (${BACKEND})`);
     console.log("  " + p0.salida.slice(0, 200));
-    return { clave, tiempos, error: "no pude subir el pedido" };
+    return { error: "no pude subir el pedido" };
   }
 
   const lista = path.join(LISTAS, `${clave}.json`);
   const p1 = correr(PY, ["preparar-pedido.py", c.pedido, lista], "1. leer el pedido");
   process.stdout.write(p1.salida);
   tiempos.push(p1);
-  if (p1.codigo !== 0) return { clave, tiempos, error: "no pude leer el pedido" };
+  if (p1.codigo !== 0) return { error: "no pude leer el pedido" };
+  return { ex, lista };
+}
+
+// Almacen, Zucchi, Bensor y CV Natural: los carga su propio cargador.
+function armarOtro(clave, c, PY) {
+  const tiempos = [];
+  const prep = prepararPedido(clave, c, PY, tiempos);
+  if (prep.error) return { clave, tiempos, error: prep.error };
+  const { ex, lista } = prep;
 
   // Cada cargador quiere el id con otro nombre: Almacen el codigo, WooCommerce el numero.
   const carga = path.join(LISTAS, `${clave}-carga.json`);

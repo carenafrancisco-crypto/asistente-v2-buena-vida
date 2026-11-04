@@ -17,13 +17,26 @@ boletas. Frena comprar, escribirle a Dux, escribir a mano en datos/ y tocar el f
 deja, con la clave: el piloto y boletas buscan ahi lo que no esta en las listas guardadas (pedido de Tati,
 2026-11-04). Cuando exista la pantalla, evaluar que la consulta pase por el asistente y Claude no vea la clave.
 
+**Hecho 2026-11-04 - `armar.js` igual para todas:** Pepino y Consciencia ahora arrancan como las demas
+(Excel mas nuevo del escritorio; frenan si es viejo, ya cargado o de otra sucursal). Antes usaban lo
+ultimo subido al asistente, que podia ser viejo, y quedaban trabados tras armar una vez. Frena tambien
+si el carrito Odoo tiene cosas fuera del pedido. Probado en copia, escritorio falso y SIN Chrome: los 4
+frenos y la subida. **Falta probar con carrito real:** los pasos que tocan Chrome no corrieron.
+Pepino SJ (51 lineas): 35 se cargan solas; las otras 16 son el limite real para "unos minutos".
+
 **Inventario medido 2026-11-04 (hoja `proveedores datos`, solo lectura; ojo: leer con
 `numericise_ignore=["all"]` o "1,2" llega como 12):** 89 proveedores, 50 con semana. Metodo: wsp 69,
 pagina web 10, excel 4, vacio 6. Proveedores por semana / con motor de carrito: S1 20/0, S2 17/2,
 S3 26/3, S4 28/3.
-**Consecuencia para la meta "en unos minutos":** la mayoria de los pedidos de cada semana NO son
-carritos, son WhatsApp. Por eso **1a suma: mensaje de WhatsApp listo para mandar** (telefono de la
-hoja, un click, lo manda Tati). Web sin motor: Babka, QTV, Dulce Vida, Esteban Sbodio, Gruppo Naturale, Vento.
+**Decision de Tati (2026-11-04), esto manda:** a los de WhatsApp se les manda el pedido generado (hoy
+Excel; PDF o texto para copiar son opciones de ultima) y listo. **Boton o mensaje que abra WhatsApp:
+idea guardada para mas adelante, no descartada; ahora no se gasta energia ahi.** Ahora el sistema se
+enfoca en dos tipos:
+1. **Pagina web, carga a mano (lo principal, para esto existe):** 6 con motor. Faltan Babka, QTV, Dulce
+   Vida, Esteban Sbodio, Gruppo Naturale, Vento.
+2. **Excel personalizado por WhatsApp (AL FINAL):** Tahona. Tati va a pasar el link de donde se baja
+   el Excel, para que el sistema aprenda como se baja y como se llena. Gluten Free y Vitalia tambien
+   figuran como `excel` en la hoja: preguntar si son igual cuando se llegue a esto.
 **Para 0b:** ya existe `scripts/bajar_ventas_dux.py`; leerlo antes de escribir nada.
 
 **RECUADRO DEL CARRITO (2026-11-04, commit d38aad0):** hecho y probado en pagina falsa + Chrome aparte:
