@@ -2,6 +2,16 @@
 
 ## COMO SEGUIR (2026-11-01 en adelante) - LEER PRIMERO
 
+**RECUADRO DEL CARRITO (2026-11-04, commit d38aad0):** hecho y probado en pagina falsa + Chrome aparte:
+arrastrable, lista unica "Falta resolver", otras distribuidoras, boton "Ya lo compre", Almacen.
+Pendiente del recuadro:
+- [ ] Probar en una pagina real (distribuidora que Tati NO tenga por comprar), sobre todo Almacen.
+- [ ] Chat con Claude adentro del recuadro. Tati dijo "hace todo eso". Requiere antes el hook de frenos.
+- [ ] Mostrar en algun lado lo marcado en `datos/pedidos_comprados.jsonl` (hoy solo se anota).
+- [ ] Regla "todas las distribuidoras": `carrito-odoo.js` y `carrito-almacen.js` no guardan
+      `<clave>-resultado.json` como `carrito-woo.js`: en Pepino, Consciencia y Almacen el motivo
+      sale generico ("No esta en el carrito") en vez de lo que contesto la web.
+
 **ULTIMO ESTADO (2026-11-03):** etapa 0a de equivalencias HECHA, probada en tests y andando sobre una copia (ver "Hecho el
 2026-11-03" abajo). Proximo: lo que queda de 0a (enmendar reglas de app web, espera D2) y arrancar
 0b + el primer paso de 1a. El backend 8765 estaba apagado: el codigo nuevo entra la proxima vez que
