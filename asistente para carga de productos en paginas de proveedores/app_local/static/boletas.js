@@ -90,6 +90,7 @@ function pintar(vista) {
     `Entra al stock de ${deposito.nombre ? deposito.nombre.replace("DEPOSITO ", "") : "(falta saber a qué local)"}. ` +
     `Stock leído a las ${vista.leido_a_las}.`;
 
+  pintarQuien(vista);
   pintarAviso(vista);
   pintarCuentas(vista);
 
@@ -99,6 +100,41 @@ function pintar(vista) {
   }
 
   pintarBoton(vista);
+}
+
+function pintarQuien(vista) {
+  const opciones = vista.opciones || { sucursales: [], personales: [] };
+  const caja = document.getElementById("quien");
+  if (!opciones.sucursales.length) {
+    caja.innerHTML = "";
+    return;
+  }
+
+  const armarSelect = (lista, elegido) =>
+    lista
+      .map((o) => `<option value="${o.id}"${o.id === elegido ? " selected" : ""}>${texto(o.nombre)}</option>`)
+      .join("");
+
+  caja.innerHTML = `
+    <span>La compra queda a nombre de</span>
+    <select id="selSucursal" aria-label="Sucursal">${armarSelect(opciones.sucursales, vista.id_sucursal)}</select>
+    <span>y la carga</span>
+    <select id="selPersonal" aria-label="Persona">${armarSelect(opciones.personales, vista.id_personal)}</select>
+  `;
+
+  const guardar = async () => {
+    await fetch("/api/boletas/quien", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: boletaAbierta,
+        id_sucursal: Number(document.getElementById("selSucursal").value),
+        id_personal: Number(document.getElementById("selPersonal").value),
+      }),
+    });
+  };
+  document.getElementById("selSucursal").addEventListener("change", guardar);
+  document.getElementById("selPersonal").addEventListener("change", guardar);
 }
 
 function pintarAviso(vista) {

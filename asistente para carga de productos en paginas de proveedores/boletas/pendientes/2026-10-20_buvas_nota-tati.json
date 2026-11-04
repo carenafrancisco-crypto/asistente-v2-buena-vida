@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "papel": {
+    "distribuidor": "BUVAS",
+    "id_proveedor": 6421926,
+    "numero": "SN-2026-10-20",
+    "tipo": "NOTA A MANO",
+    "fecha": "2026-10-20",
+    "sucursal": "SAN JORGE",
+    "total_impreso": 49800,
+    "foto": "boletas/fotos/2026-10-20_buvas_nota-tati.jpg"
+  },
+  "renglones": [
+    {
+      "texto_papel": "2 postres cacao (3500)",
+      "cantidad_papel": 2,
+      "precio_papel": 3500,
+      "importe_papel": 7000,
+      "porc_descuento": 0,
+      "porc_iva": 0,
+      "cod_item": "BUVAS1",
+      "item_dux": "BUVAS POSTRE CACAO",
+      "factor": 1,
+      "estado": "listo"
+    },
+    {
+      "texto_papel": "2 ens. de fruta (4000)",
+      "cantidad_papel": 2,
+      "precio_papel": 4000,
+      "importe_papel": 8000,
+      "porc_descuento": 0,
+      "porc_iva": 0,
+      "cod_item": "91738264",
+      "item_dux": "BUVAS ENSALADA DE FRUTAS",
+      "factor": 1,
+      "estado": "listo"
+    },
+    {
+      "texto_papel": "4 uvas (4700)",
+      "cantidad_papel": 4,
+      "precio_papel": 4700,
+      "importe_papel": 18800,
+      "porc_descuento": 0,
+      "porc_iva": 0,
+      "cod_item": "282",
+      "item_dux": "BUVAS ENSALADA UVA Y ROQUEFORT",
+      "factor": 1,
+      "estado": "listo"
+    },
+    {
+      "texto_papel": "2 paltas (4900)",
+      "cantidad_papel": 2,
+      "precio_papel": 4900,
+      "importe_papel": 9800,
+      "porc_descuento": 0,
+      "porc_iva": 0,
+      "cod_item": "280",
+      "item_dux": "BUVAS ENSALADA PALTA",
+      "factor": 1,
+      "estado": "listo"
+    },
+    {
+      "texto_papel": "1 arroz lentejas (4700)",
+      "cantidad_papel": 1,
+      "precio_papel": 4700,
+      "importe_papel": 4700,
+      "porc_descuento": 0,
+      "porc_iva": 0,
+      "cod_item": "BUVAS2",
+      "item_dux": "BUVAS ENSALADA LENTEJAS Y ARROZ",
+      "factor": 1,
+      "estado": "listo"
+    },
+    {
+      "texto_papel": "3 aderezos (500)",
+      "cantidad_papel": 3,
+      "precio_papel": 500,
+      "importe_papel": 1500,
+      "porc_descuento": 0,
+      "porc_iva": 0,
+      "cod_item": "BUVAS3",
+      "item_dux": "BUVAS ADEREZO PARA ENSALADA",
+      "factor": 1,
+      "estado": "listo"
+    }
+  ]
+}

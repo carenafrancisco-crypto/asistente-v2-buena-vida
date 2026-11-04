@@ -8,7 +8,7 @@
 ## La direccion para entrar al asistente
 
 ```
-https://desktop-pci48ed.tail327208.ts.net/boletas
+https://desktop-pci48ed.tail327208.ts.net:8765/boletas
 ```
 
 Se abre desde cualquier computadora o celular que este en la red de Tailscale. **No anda
@@ -22,7 +22,7 @@ Esa direccion la publica Tailscale con este comando, que ya se corrio una vez y 
 andando solo:
 
 ```
-tailscale serve --bg 8765
+tailscale serve --bg --https=8765 8765
 ```
 
 ## Cada vez que llegan boletas

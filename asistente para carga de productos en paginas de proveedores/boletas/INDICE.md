@@ -19,6 +19,7 @@ Cargado el 2026-10-19 con las 20 fotos que mando Francisco.
 | 08/10/2026 | LA FAYETTE | sin nro | 214.710 | `2026-10-08_la-fayette_san-jorge.jpg` |
 | 09/10/2026 | PLACER VEGANO (Betiana Paola Pizzino) | 21135 | 67.400 | `2026-10-09_placer-vegano_21135.jpg` |
 | 09/10/2026 | ZUCCHI | FACTURA A 0008-00000589 | 444.567,89 | `2026-10-09_zucchi_factura-A-0008-00000589_p1.jpg` + `_p2.jpg` |
+| 20/10/2026 | BUVAS (nota a mano de Tati) | sin nro | 49.800 | `2026-10-20_buvas_nota-tati.jpg` |
 
 ## Sin nombre de distribuidor: hay que preguntarle a Tati
 

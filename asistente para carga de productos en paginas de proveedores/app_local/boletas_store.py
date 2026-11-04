@@ -17,11 +17,14 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+# La sucursal es a nombre de quien queda la compra en Dux; el deposito es donde entra la
+# mercaderia. Son cosas distintas y no se llaman igual: la sucursal 1 "CASA CENTRAL TATIANA"
+# es la de San Jorge, y la 4 "FRANCISCO GABRIEL CARENA" no es un local.
 DEPOSITOS = {
     "SAN JORGE": {
         "id_deposito": 10752,
         "nombre": "DEPOSITO SAN JORGE",
-        "id_sucursal": 4,
+        "id_sucursal": 1,
         "id_personal": 6341352,
     },
     "EL TREBOL": {
@@ -305,6 +308,7 @@ def armar_vista(root: Path, boleta_id: str, con_dux: bool = True) -> dict | None
                 )
             )
 
+    id_sucursal, id_personal = quien_carga(papel, deposito)
     sin_resolver = [r for r in renglones if r["estado"] in ESTADOS_SIN_RESOLVER]
     se_cargan = [r for r in renglones if r["se_carga"]]
     return {
@@ -318,6 +322,9 @@ def armar_vista(root: Path, boleta_id: str, con_dux: bool = True) -> dict | None
         "se_cargan": len(se_cargan),
         "enviando": bool(boleta.get("enviando")),
         "leido_a_las": datetime.now().strftime("%H:%M"),
+        "id_sucursal": id_sucursal,
+        "id_personal": id_personal,
+        "opciones": opciones_de_quien() if con_dux else {"sucursales": [], "personales": []},
         "aviso_dux": aviso_dux,
         "puede_cargar": bool(
             deposito
@@ -448,15 +455,57 @@ def editar_renglon(root: Path, boleta_id: str, indice: int, accion: str, cod_ite
     return {"ok": True}
 
 
+def quien_carga(papel: dict, deposito: dict) -> tuple[int, int]:
+    """A nombre de que sucursal y de que persona queda la compra.
+
+    Sale del local, salvo que alguien lo haya cambiado a mano en la pantalla.
+    """
+    return (
+        int(papel.get("id_sucursal") or deposito.get("id_sucursal") or 0),
+        int(papel.get("id_personal") or deposito.get("id_personal") or 0),
+    )
+
+
+def opciones_de_quien() -> dict:
+    """Las sucursales y las personas que tiene la cuenta, para poder elegir."""
+    try:
+        sucursales = [
+            {"id": s.get("id_sucursal"), "nombre": s.get("sucursal") or s.get("nombre") or ""}
+            for s in (_dux_get("/sucursales", {"limit": 50}).get("datos") or [])
+        ]
+        personales = [
+            {"id": p.get("id_personal"), "nombre": p.get("personal") or p.get("nombre") or ""}
+            for p in (_dux_get("/personales", {"limit": 50}).get("datos") or [])
+            if (p.get("personal") or p.get("nombre"))
+        ]
+    except Exception:  # noqa: BLE001 - sin esto la pantalla igual sirve
+        return {"sucursales": [], "personales": []}
+    return {"sucursales": sucursales, "personales": personales}
+
+
+def guardar_quien(root: Path, boleta_id: str, id_sucursal: int, id_personal: int) -> dict:
+    path = ruta_pendiente(root, boleta_id)
+    if path is None or not path.exists():
+        return {"ok": False, "error": "No encontre esa boleta."}
+    boleta = json.loads(path.read_text(encoding="utf-8"))
+    if id_sucursal:
+        boleta.setdefault("papel", {})["id_sucursal"] = int(id_sucursal)
+    if id_personal:
+        boleta.setdefault("papel", {})["id_personal"] = int(id_personal)
+    path.write_text(json.dumps(boleta, ensure_ascii=False, indent=2), encoding="utf-8")
+    return {"ok": True}
+
+
 def armar_compra(vista: dict) -> dict:
     """El cuerpo del POST, armado desde lo que se vio en pantalla."""
     papel = vista["papel"]
     deposito = vista["deposito"]
+    id_sucursal, id_personal = quien_carga(papel, deposito)
     return {
         "id_empresa": ID_EMPRESA,
-        "id_sucursal": deposito["id_sucursal"],
+        "id_sucursal": id_sucursal,
         "id_deposito": deposito["id_deposito"],
-        "id_personal": deposito["id_personal"],
+        "id_personal": id_personal,
         "id_proveedor": papel["id_proveedor"],
         "fecha": papel["fecha"],
         "tipo_comprobante": TIPO_COMPROBANTE,

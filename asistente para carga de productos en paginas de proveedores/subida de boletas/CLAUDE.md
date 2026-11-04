@@ -39,13 +39,13 @@ Tiene que aparecer `https://desktop-pci48ed.tail327208.ts.net/` apuntando a
 (cambia como se publica el servicio en la red, asi que lo decide una persona):
 
 ```
-tailscale serve --bg 8765
+tailscale serve --bg --https=8765 8765
 ```
 
 **3. Avisar en una linea y pedir las fotos**
 
 Algo asi: *"Asistente prendido. Tati entra a
-https://desktop-pci48ed.tail327208.ts.net/boletas . Mandame las fotos."*
+https://desktop-pci48ed.tail327208.ts.net:8765/boletas . Mandame las fotos."*
 
 Si algo de esto falla, decirlo en una linea y seguir igual: las fotos se pueden leer y las
 boletas se pueden dejar listas aunque el asistente este apagado.
@@ -181,12 +181,12 @@ Despues **la persona abre el asistente y da el OK ahi**.
 | `tipo_comprobante` | siempre `FACTURA` (lo pone el asistente) |
 
 `id_proveedor` de los distribuidores: estan en
-`../../../API DE DUX - la v2, medido contra la cuenta real.md`. Si falta uno,
+`../../API DE DUX - la v2, medido contra la cuenta real.md`. Si falta uno,
 `GET /v2/proveedores` y recorrer la lista (el filtro `id_proveedor` no funciona).
 
 ## Para leer si hace falta mas detalle
 
 - `../BOLETAS - lo medido con la boleta de Pepino del 28-09.md` - las conversiones de unidad
   y donde se rompe la cadena.
-- `../../../API DE DUX - la v2, medido contra la cuenta real.md` - todo lo medido de la API.
+- `../../API DE DUX - la v2, medido contra la cuenta real.md` - todo lo medido de la API.
 - `../tasks/todo.md` - en que estado esta esto.

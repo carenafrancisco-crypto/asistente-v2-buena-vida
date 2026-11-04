@@ -1,5 +1,98 @@
+# Claves: NUNCA van al repositorio. Ver ASISTENTE V2/INSTALAR EN OTRA COMPUTADORA.md
 .env
+.env.*
+!.env.example
+*.key
+*_secret.json
+glass-setting-*.json
+credentials*.json
+*credenciales*.json
+
+# Capturas de red: tienen cookies y sesiones
+*.har
+.playwright-mcp/
+
+# De cada PC
+.claude/*
+**/.claude/*
+!.claude/settings.json
+!**/.claude/settings.json
+dev-reminders.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python, node
 __pycache__/
 *.pyc
-.pytest_cache/
+*.pyo
+*.pyd
+.Python
+*.egg-info/
 .venv/
+venv/
+env/
+node_modules/
+dist/
+build/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs y temporales
+*.log
+logs/
+*.tmp
+*.bak
+*.swp
+*.swo
+~$*.xlsx
+
+# Pedidos generados y datos del negocio en planillas
+**/PEDIDOS GENERADOS */
+**/PEDIDOS EXTRAORDINARIOS */
+**/PEDIDOS GENERADOS/
+**/pedidos_generados/
+**/pedidos San Jorge - */
+**/pedidos El Trebol - */
+**/PEDIDO - *.xlsx
+**/pedido_*.xlsx
+*.xls
+**/Consulta*.xlsx
+**/Stock real*.xlsx
+**/BASE DE DATOS DE VENTAS HISTORICAS Y CLIENTES/
+**/uploads/
+
+# Copias de seguridad y archivo
+**/_backup_*/
+**/_archivo_*/
+**/_backup_datos_*/
+**/scripts versiones anteriores/
+**/screenshots/
+**/_runtime/
+**/datos/backups/
+**/datos/*.archived_*.jsonl
+**/datos/*.backup_*
+
+# Pesados
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.zip
+*.rar
+*.7z
+
+# Estado del asistente mientras corre: cambia todo el tiempo y se regenera solo
+**/datos/equivalencias_proveedores.lock
+**/datos/sesion_dashboard_asistente.json
+**/datos/pedido_actual_asistente.json
+**/datos/server_runtime.json
+**/piloto-pedido/listas/*
+!**/piloto-pedido/listas/*decisiones*
+*.bak-*
+
+# Nota con una clave escrita: queda solo en esta PC
+**/SESION DE 19 DE JUNIO 26 QUEDO A LA MITAD .txt

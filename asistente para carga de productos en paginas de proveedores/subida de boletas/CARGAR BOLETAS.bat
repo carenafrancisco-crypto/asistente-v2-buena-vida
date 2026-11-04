@@ -6,7 +6,7 @@ cd /d "%~dp0"
 
 set "ASISTENTE=%~dp0.."
 set "URL_LOCAL=http://127.0.0.1:8765/"
-set "URL_RED=https://desktop-pci48ed.tail327208.ts.net/boletas"
+set "URL_RED=https://desktop-pci48ed.tail327208.ts.net:8765/boletas"
 
 echo.
 echo   CARGAR BOLETAS - BUENA VIDA
@@ -36,7 +36,7 @@ if exist "C:\Program Files\Tailscale\tailscale.exe" (
   "C:\Program Files\Tailscale\tailscale.exe" serve status | find "8765" >nul 2>nul
   if errorlevel 1 (
     echo         NO esta publicado. Para que Tati entre de afuera, correr:
-    echo             tailscale serve --bg 8765
+    echo             tailscale serve --bg --https=8765 8765
   ) else (
     echo         publicado, Tati puede entrar.
   )
