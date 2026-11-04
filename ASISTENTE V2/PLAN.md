@@ -12,6 +12,21 @@ Hasta entonces conviven: nada se apaga. Excepciones por sucursal: la app nueva l
 generador actual sigue dando su resultado.
 **Regla (Tati, 2026-11-04):** si la charla se va del plan, avisarlo en el momento.
 
+**Hecho 2026-11-04 - frenos:** `piloto-pedido/frenos/freno.js` + `.claude/settings.json` en piloto y
+boletas. Probado de verdad con `claude -p` en modo sin permisos: lo normal corre, comprar y leer `.env`
+se frenan. `tests/test_frenos.js`: 34 frena, 26 deja. **Falta:** agregar `--permitir-clave` al comando en
+`subida de boletas/.claude/settings.json` (lo tiene que hacer una persona: el clasificador le nego el
+cambio a Claude). Hasta entonces esa sesion no puede consultar Dux con la clave; el catalogo local anda.
+
+**Inventario medido 2026-11-04 (hoja `proveedores datos`, solo lectura; ojo: leer con
+`numericise_ignore=["all"]` o "1,2" llega como 12):** 89 proveedores, 50 con semana. Metodo: wsp 69,
+pagina web 10, excel 4, vacio 6. Proveedores por semana / con motor de carrito: S1 20/0, S2 17/2,
+S3 26/3, S4 28/3.
+**Consecuencia para la meta "en unos minutos":** la mayoria de los pedidos de cada semana NO son
+carritos, son WhatsApp. Por eso **1a suma: mensaje de WhatsApp listo para mandar** (telefono de la
+hoja, un click, lo manda Tati). Web sin motor: Babka, QTV, Dulce Vida, Esteban Sbodio, Gruppo Naturale, Vento.
+**Para 0b:** ya existe `scripts/bajar_ventas_dux.py`; leerlo antes de escribir nada.
+
 **RECUADRO DEL CARRITO (2026-11-04, commit d38aad0):** hecho y probado en pagina falsa + Chrome aparte:
 arrastrable, lista unica "Falta resolver", otras distribuidoras, boton "Ya lo compre", Almacen.
 Pendiente del recuadro:

@@ -24,12 +24,16 @@ const ESCRIBE_DATOS = [
 const CODIGO_ESCRIBE = /write_text|write_bytes|json\.dump\(|writeFileSync|appendFileSync|open\([^)]*['"][wa]b?\+?['"]/;
 const SCRIPT = /\.(js|mjs|cjs|py|ps1|bat|cmd|sh|html)$/i;
 
+// La sesion de boletas consulta productos y proveedores en Dux (GET): ahi la clave se puede leer.
+// Escribirle a Dux sigue frenado igual.
+const PERMITIR_CLAVE = process.argv.includes("--permitir-clave");
+
 function revisarTexto(t) {
   if (COMPRA_URL.test(t)) return "toca una direccion de compra (checkout, pago, confirmar). Comprar lo hace Tati.";
   if (CLICK.test(t) && COMPRA_TEXTO.test(t)) return "aprieta un boton de compra. Comprar lo hace Tati.";
   if (BOTON_DUX.test(t)) return "carga una boleta a Dux. Eso sale solo del boton de Tati en la pantalla Boletas.";
   if (DUX.test(t) && ESCRIBE_HTTP.test(t)) return "le escribe a Dux. Dux no tiene deshacer: eso sale solo del boton de Tati.";
-  if (CLAVE.test(t)) return "lee la clave de Dux (.env).";
+  if (!PERMITIR_CLAVE && CLAVE.test(t)) return "lee la clave de Dux (.env).";
   return null;
 }
 
@@ -51,7 +55,7 @@ function revisar(tool, input) {
   }
 
   if (tool === "Read" || tool === "Grep") {
-    if (/(^|\/)\.env$/.test(ruta)) return "lee la clave de Dux (.env).";
+    if (!PERMITIR_CLAVE && /(^|\/)\.env$/.test(ruta)) return "lee la clave de Dux (.env).";
     return null;
   }
 
