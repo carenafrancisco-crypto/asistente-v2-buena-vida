@@ -2,6 +2,13 @@
 
 ## COMO SEGUIR (2026-11-01 en adelante) - LEER PRIMERO
 
+**REPOSITORIO (2026-11-04):** `carenafrancisco-crypto/asistente-v2-buena-vida`, privado. Es la carpeta
+`app generadora de pedidos buena vida` entera, con su historia; el repo viejo dejo de seguirla. Nada se
+movio. La nota `SESION DE 19 DE JUNIO...txt` tenia la clave de Memanto: quedo fuera de este repo, pero
+sigue en la historia del repo viejo (privado). Rotar esa clave. Backup previo:
+`../_backup_2026-11-04/` (historia completa, trabajo sin guardar, datos). Subir a main lo hace una
+persona: la configuracion global no deja a Claude.
+
 **PROXIMO PASO DE LA APP (2026-11-04): frenos de seguridad -> carritos con un click -> pantalla con chat.**
 El recuadro NO es la app: queda como esta y sus pendientes (abajo) son aparte.
 **Requisito nuevo (Tati, 2026-11-04):** a futuro la app se tiene que poder usar desde cualquier
