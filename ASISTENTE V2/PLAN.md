@@ -6,8 +6,10 @@
 El recuadro NO es la app: queda como esta y sus pendientes (abajo) son aparte.
 **Requisito nuevo (Tati, 2026-11-04):** a futuro la app se tiene que poder usar desde cualquier
 computadora; hoy se usa esta PC. No atar el diseno a esta maquina. Falta averiguar como comprar desde otra PC un
-carrito armado en el Chrome del sistema. D2 (programa de escritorio) sin decidir: Tati dijo "no se";
-no bloquea hasta la etapa 3.
+carrito armado en el Chrome del sistema. **D2 RESUELTA (2026-11-04):** las apps generadoras de hoy (local y web) siguen como estan. La
+migracion se hace SOLO cuando el sistema nuevo sea identico y ampliamente superador al que se usa.
+Hasta entonces conviven: nada se apaga. Excepciones por sucursal: la app nueva las usa, y el
+generador actual sigue dando su resultado.
 **Regla (Tati, 2026-11-04):** si la charla se va del plan, avisarlo en el momento.
 
 **RECUADRO DEL CARRITO (2026-11-04, commit d38aad0):** hecho y probado en pagina falsa + Chrome aparte:
