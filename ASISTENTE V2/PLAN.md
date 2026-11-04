@@ -13,10 +13,9 @@ generador actual sigue dando su resultado.
 **Regla (Tati, 2026-11-04):** si la charla se va del plan, avisarlo en el momento.
 
 **Hecho 2026-11-04 - frenos:** `piloto-pedido/frenos/freno.js` + `.claude/settings.json` en piloto y
-boletas. Probado de verdad con `claude -p` en modo sin permisos: lo normal corre, comprar y leer `.env`
-se frenan. `tests/test_frenos.js`: 34 frena, 26 deja. **Falta:** agregar `--permitir-clave` al comando en
-`subida de boletas/.claude/settings.json` (lo tiene que hacer una persona: el clasificador le nego el
-cambio a Claude). Hasta entonces esa sesion no puede consultar Dux con la clave; el catalogo local anda.
+boletas. Frena comprar, escribirle a Dux, escribir a mano en datos/ y tocar el freno. Consultar a Dux se
+deja, con la clave: el piloto y boletas buscan ahi lo que no esta en las listas guardadas (pedido de Tati,
+2026-11-04). Cuando exista la pantalla, evaluar que la consulta pase por el asistente y Claude no vea la clave.
 
 **Inventario medido 2026-11-04 (hoja `proveedores datos`, solo lectura; ojo: leer con
 `numericise_ignore=["all"]` o "1,2" llega como 12):** 89 proveedores, 50 con semana. Metodo: wsp 69,

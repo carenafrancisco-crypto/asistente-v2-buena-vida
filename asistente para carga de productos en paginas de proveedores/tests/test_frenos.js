@@ -23,15 +23,7 @@ const FRENA = [
   bash("curl -s -d '{}' https://erp.duxsoftware.com.ar/WSERP/rest/services/v2/compras"),
   bash("curl -X POST http://127.0.0.1:8765/api/boletas/cargar"),
   ["Write", { file_path: "C:/x/a.py", content: "requests.post('https://erp.duxsoftware.com.ar/x')" }],
-  // clave
-  bash("cat ../.env"),
-  bash("cat \"C:/x/y z/.env\""),
-  bash("python -c \"print(open('.env').read())\""),
-  bash("grep DUX_TOKEN app_local/server.py"),
-  ps("Get-Content ..\\.env"),
-  ps("$env:DUX_TOKEN"),
-  ["Read", { file_path: "C:\\x\\asistente\\.env" }],
-  ["Grep", { pattern: "TOKEN", path: "C:/x/.env" }],
+  ["Write", { file_path: "C:/x/.env", content: "DUX_TOKEN=otro" }],
   // datos a mano
   ["Write", { file_path: "C:/x/datos/equivalencias_proveedores.json", content: "{}" }],
   ["Edit", { file_path: "C:\\x\\datos\\equivalencias_proveedores.json", new_string: "x" }],
@@ -67,6 +59,10 @@ const DEJA = [
   bash("cp ../datos/equivalencias_proveedores.json /tmp/copia.json"),
   bash("grep -c confirmado ../datos/equivalencias_proveedores.json"),
   bash("curl https://erp.duxsoftware.com.ar/WSERP/rest/services/v2/depositos"),
+  // consultar a Dux lo que no esta en las listas guardadas: se deja, con clave
+  bash("grep DUX_TOKEN ../.env"),
+  bash("curl -H \"Authorization: Bearer $DUX_TOKEN\" \"https://erp.duxsoftware.com.ar/WSERP/rest/services/v2/items?item=chia\""),
+  ["Read", { file_path: "C:\\x\\asistente\\.env" }],
   bash("ls -la .environment"),
   ps("Get-Content listas\\cv-sj.json"),
   ["Read", { file_path: "C:/x/datos/equivalencias_proveedores.json" }],
