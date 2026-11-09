@@ -887,3 +887,47 @@ RESPUESTA: quiero 6 unidades, si la caja es de 12, seria 1 caja a pedir. pero co
 ---
 
 _Ultima actualizacion: 2026-09-13_
+
+---
+
+## 2026-11-09 - QTV y Babka (los aprendi mirando su web completa)
+
+Para cada una, contesta con el numero de la opcion. Si ninguna, escribi "ninguna".
+
+### [ ] P-031 - QTV: MARACAIBO PITAYA X200GR
+En la web no hay de 200 gr. Hay: 1) Pitaya 450 gr  2) Pitaya 360 cc.
+TU RESPUESTA:
+
+### [ ] P-032 - QTV: BY GIRO BYGIRITOS PANCAKES BABY 16U
+En la web dice pack de 18 unidades (400 gr), no 16. Hay: 1) Mini pancakes bygiritos x18
+2) Mini pancakes CHOCO bygiritos x18. Es el mismo que cambio de tamano?
+TU RESPUESTA:
+
+### [ ] P-033 - QTV: CASA VEGANA MEDALLONES Y REMOLACHA
+No hay medallones de remolacha. Lo mas parecido: 1) Croquetas de alubias y remolacha 300 gr.
+TU RESPUESTA:
+
+### [ ] P-034 - BABKA: MANANTIALES LENGUITAS INTEGRALES MIX SEMILLAS X100G
+En la web solo esta de 1 kg: 1) Lenguitas integrales con mix de semillas x 1 kg.
+TU RESPUESTA:
+
+### [ ] P-035 - BABKA: MANANTIALES GRISINES INTEGRALES MIX SEMILLAS X100G
+En la web solo esta de 1 kg: 1) Grisines integrales con mix de semillas x 1 kg.
+TU RESPUESTA:
+
+### [ ] P-036 - BABKA: QUINOA CATAMARCA TALLARINES
+No hay tallarines. Hay: 1) Spaghetti de quinoa 500 gr  2) Fusilli  3) Rigate.
+TU RESPUESTA:
+
+### [ ] P-037 - BABKA: SOZOE ORGANICO TOFU (no dice tamano)
+Hay: 1) Tofu organico 300 gr  2) Tofu organico 500 gr.
+TU RESPUESTA:
+
+### [ ] P-038 - BABKA: LACASA CHOCOLATE CON LECHE PISTACHO 100G
+Hay: 1) TABLETA chocolate con leche con pistacho 100 g  2) PISTACHOS con chocolate con leche 100 g
+3) PISTACHOS con chocolate con leche estilo Dubai 100 g.
+TU RESPUESTA:
+
+### [ ] P-039 - BABKA: DIABLA SUPER PROTEINA CACAO (no dice formato)
+Hay: 1) Caja x 20 sobres de 33 g  2) Doypack 660 g.
+TU RESPUESTA:

@@ -4,6 +4,7 @@ import functools
 import json
 import hashlib
 import msvcrt
+import os
 import re
 import threading
 import time
@@ -486,7 +487,11 @@ def backup_equivalences_db(root: Path) -> None:
     source = equivalences_db_path(root)
     if not source.exists():
         return
-    backup_dir = equivalences_backup_dir(root)
+    backup_dir = equivalences_backup_dir(root).resolve()
+    # Las copias quedan a mas de 260 caracteres en la PC de siempre y Windows no las escribia
+    # (fallaba sin avisar desde 2026-05). El prefijo \\?\ habilita las rutas largas.
+    if os.name == "nt" and not str(backup_dir).startswith("\\\\?\\"):
+        backup_dir = Path("\\\\?\\" + str(backup_dir))
     backup_dir.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     snapshot_path = backup_dir / f"equivalencias_{timestamp}.json"
