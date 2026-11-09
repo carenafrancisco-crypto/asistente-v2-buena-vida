@@ -593,3 +593,10 @@ Antes de entregar, mirar el total (C-011) y las lineas caras.
 cargo 10 cajas por 10 cubanitos. Lo corrigio Tati. Ahora el tamano queda en package_size de la equivalencia con
 "confirmado_por" y preparar-pedido.py lo usa. Regla: todo aviso "no pude leer el envase" con cantidad > 2 se abre
 la ficha y se mira antes de entregar el carrito.
+
+## L-039 (2026-11-09) Pepino: "x 50grs x 12u" son cajas, y el armado no lo dividio
+Pepino El Trebol quedo en $1.628.460: 6 barritas (Que lo Paleo "x 50grs x 12u", Entrenuts "x 46grs x 10u x 1 caja")
+se cargaron como cajas por la cantidad de barritas (11 cajas de 12 por 11 barritas). Corregido a 1 caja cada una:
+$792.493. preparar-pedido.py puso "10 unidades sueltas" sin leer el "x 12u" del final. Lo vio el chequeo de lineas caras.
+Regla: despues de armar, mirar las 8 lineas mas caras SIEMPRE, aunque el total parezca normal.
+Ademas: `login-proveedor.js --verificar` antes del ensayo. Sin sesion, el carrito "vacio" del ensayo no prueba nada.
