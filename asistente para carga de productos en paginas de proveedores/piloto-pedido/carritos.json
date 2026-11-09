@@ -125,6 +125,46 @@
       "excel": "PEDIDO - CV NATURAL.xlsx",
       "sucursal": "EL TREBOL",
       "cuenta_compartida": true
+    },
+    "babka-sj": {
+      "nombre": "Babka - San Jorge",
+      "puerto": 9223,
+      "url": "https://www.babkadistribuidora.com.ar",
+      "pedido": "BABKA (SAN JORGE)",
+      "proveedor": "babka",
+      "excel": "PEDIDO - BABKA.xlsx",
+      "sucursal": "SAN JORGE",
+      "cuenta_compartida": true
+    },
+    "babka-et": {
+      "nombre": "Babka - El Trebol",
+      "puerto": 9222,
+      "url": "https://www.babkadistribuidora.com.ar",
+      "pedido": "BABKA (EL TREBOL)",
+      "proveedor": "babka",
+      "excel": "PEDIDO - BABKA.xlsx",
+      "sucursal": "EL TREBOL",
+      "cuenta_compartida": true
+    },
+    "qtv-sj": {
+      "nombre": "QTV - San Jorge",
+      "puerto": 9223,
+      "url": "https://distribuidoraqtv.com.ar",
+      "pedido": "QTV (SAN JORGE)",
+      "proveedor": "qtv",
+      "excel": "PEDIDO - QTV.xlsx",
+      "sucursal": "SAN JORGE",
+      "cuenta_compartida": true
+    },
+    "qtv-et": {
+      "nombre": "QTV - El Trebol",
+      "puerto": 9222,
+      "url": "https://distribuidoraqtv.com.ar",
+      "pedido": "QTV (EL TREBOL)",
+      "proveedor": "qtv",
+      "excel": "PEDIDO - QTV.xlsx",
+      "sucursal": "EL TREBOL",
+      "cuenta_compartida": true
     }
   },
   "_tipos": "tipo = odoo (si falta), almacen o woo. Los que tienen 'sucursal' buscan solos el Excel mas nuevo en las carpetas PEDIDOS ... <SUCURSAL> del escritorio y lo suben al asistente. cuenta_compartida = una sola cuenta para las dos sucursales: se arma una sola por corrida."

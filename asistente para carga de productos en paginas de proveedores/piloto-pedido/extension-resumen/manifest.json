@@ -14,7 +14,11 @@
         "https://www.alimentoszucchi.com.ar/*",
         "https://distribuidorapepino.com.ar/*",
         "https://conscienciav.adhoc.ar/*",
-        "https://tienda.almacendelceliaco.com.ar/*"
+        "https://tienda.almacendelceliaco.com.ar/*",
+        "https://www.babkadistribuidora.com.ar/*",
+        "https://babkadistribuidora.com.ar/*",
+        "https://distribuidoraqtv.com.ar/*",
+        "https://www.distribuidoraqtv.com.ar/*"
       ],
       "js": [
         "panel.js"

@@ -68,6 +68,7 @@ function armarUno(clave, PY) {
   const prep = prepararPedido(clave, c, PY, tiempos);
   if (prep.error) return { clave, tiempos, error: prep.error };
   const { ex, lista } = prep;
+  if (!JSON.parse(fs.readFileSync(lista, "utf8")).length) return { clave, tiempos, error: "ningun producto se puede cargar solo" };
   const resuelta = path.join(LISTAS, `${clave}-ids.json`);
   const cache = path.join(CACHES, `ids_carrito_${c.proveedor}.json`);
 
@@ -94,6 +95,14 @@ function armarUno(clave, PY) {
     console.log("  No toque nada. Hay que preguntarle a Tati si lo compro o si se borra.");
     return { clave, tiempos, error: "el carrito ya tenia cosas: preguntarle a Tati" };
   }
+  // Cuenta compartida: aunque todas las lineas esten en este pedido, pueden ser de la otra
+  // sucursal. Fijar cantidades pisaria su pedido, asi que solo se arma sobre un carrito vacio.
+  const lineasAntes = Number((mira.salida.match(/=== CARRITO: (\d+) lineas/) || [])[1] || 0);
+  if (c.cuenta_compartida && lineasAntes > 0) {
+    console.log(`\n  FRENO: ${c.nombre.split(" - ")[0]} usa una sola cuenta para las dos sucursales y el carrito tiene ${lineasAntes} productos.`);
+    console.log("  Puede ser el pedido de la otra sucursal. No toque nada: que Tati lo compre o lo borre.");
+    return { clave, tiempos, error: "el carrito ya tenia cosas: preguntarle a Tati" };
+  }
 
   const p3 = correr("node", ["reconciliar.js", String(c.puerto), c.url, resuelta, "--confirmar"], "3. cargar el carrito");
   process.stdout.write(p3.salida);
@@ -110,7 +119,8 @@ function armarUno(clave, PY) {
   } else {
     console.log("  OJO: quedaron diferencias. Mirar arriba antes de comprar.");
   }
-  return { clave, tiempos, convergio };
+  // cargo: para que "todos" no arme despues la otra sucursal de una cuenta compartida.
+  return { clave, tiempos, convergio, cargo: true };
 }
 
 // El Excel mas nuevo de este proveedor en las carpetas de la sucursal del escritorio.
