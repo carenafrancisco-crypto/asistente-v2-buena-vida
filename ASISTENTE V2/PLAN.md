@@ -2,6 +2,12 @@
 
 ## COMO SEGUIR (2026-11-01 en adelante) - LEER PRIMERO
 
+**2026-11-09:** QTV (47) y Babka (28) aprendidos mirando su web completa (`bajar-web-odoo.js`); 9 dudas en
+PREGUNTAS PARA TATI (P-031 a P-039). Arreglado un error mio del 3/11: la copia de seguridad pasaba los 260
+caracteres de Windows y, como sin copia no se guarda, ninguna equivalencia se podia grabar (y cargar un
+pedido con productos nuevos fallaba). Babka y QTV ya estan en `carritos.json`: falta un pedido real.
+Faltan las direcciones web de Dulce Vida, Gruppo Naturale, Vento y Esteban Sbodio.
+
 **REPOSITORIO (2026-11-04):** `carenafrancisco-crypto/asistente-v2-buena-vida`, privado. Es la carpeta
 `app generadora de pedidos buena vida` entera, con su historia; el repo viejo dejo de seguirla. Nada se
 movio. La nota `SESION DE 19 DE JUNIO...txt` tenia la clave de Memanto: quedo fuera de este repo, pero
