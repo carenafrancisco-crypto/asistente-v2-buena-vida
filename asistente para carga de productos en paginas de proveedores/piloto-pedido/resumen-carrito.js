@@ -125,8 +125,9 @@ const LEER = `(function(){
   var nombres = [], unidades = 0;
   q.forEach(function(i){
     unidades += Number(i.value) || 0;
-    var row = i.closest('tr') || i.closest('li') || i.parentElement;
-    var a = row && (row.querySelector('.product-name a, a.wc-block-components-product-name, .td-product_name a, h6, strong') || row.querySelector('a[href*="/product"]'));
+    // Odoo 17 (Pepino, Consciencia) arma cada linea como div.o_cart_product, no como tr.
+    var row = i.closest('tr') || i.closest('.o_cart_product') || i.closest('li') || i.parentElement;
+    var a = row && (row.querySelector('.product-name a, a.wc-block-components-product-name, .td-product_name a, .td-product_name, h6, strong') || row.querySelector('a[href*="/product"], a[href*="/shop/"]'));
     nombres.push({ nombre: String((a && a.textContent) || '').trim(), cant: Number(i.value) || null });
   });
   var t = document.querySelector('.order-total .amount, .wc-block-components-totals-footer-item .wc-block-components-totals-item__value, #order_total .oe_currency_value');
@@ -176,6 +177,10 @@ const LEER_ALMACEN = `(async function(){
     tab = tabs.find((x) => x.id === t.result.targetId);
   }
   const pws = await conectar(tab.webSocketDebuggerUrl);
+  // Una pestaña abierta de antes muestra el carrito viejo (2026-11-09: decia $1.628.460 con el
+  // carrito ya corregido a $792.493). Se recarga antes de leer.
+  await cmd(pws, "Page.reload", {});
+  await sleep(8000);
   // La pestaña puede estar recien abierta, y el carrito de bloques se dibuja tarde: esperar.
   let carrito = { lineas: 0, nombres: [], total: null };
   for (let i = 0; i < 20 && !carrito.lineas; i++) {
