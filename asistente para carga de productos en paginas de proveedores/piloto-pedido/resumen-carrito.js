@@ -144,7 +144,7 @@ const LEER_ALMACEN = `(async function(){
     Object.keys(arts).forEach(function (k) {
       var a = arts[k], cant = Number(a.cantidad) || 0, precio = Number(a.precio);
       unidades += cant;
-      nombres.push({ nombre: String(a.descrip || a.descripcion || a.nombre || ''), cant: cant || null });
+      nombres.push({ nombre: String(a.descrip || a.descripcion || a.nombre || ''), cant: cant || null, cod: String(a.codigo || '') });
       if (isFinite(precio) && precio > 0) total += precio * cant; else conPrecio = false;
     });
     return JSON.stringify({ lineas: nombres.length, unidades: unidades, nombres: nombres, total: conPrecio && nombres.length ? total : null });
@@ -197,7 +197,8 @@ const LEER_ALMACEN = `(async function(){
   for (const it of lista) {
     const r = resultado && resultado.find((x) => String(x.id) === String(it.product_id));
     // La cantidad que se muestra es la del carrito, no la de la lista: puede haberse corregido despues.
-    const enCarrito = carrito.nombres.find((n) => mismo(n.nombre, it.nombre));
+    // Almacen trae el codigo: se compara por codigo (L-022). El nombre cambia (acentos, tamaño).
+    const enCarrito = carrito.nombres.find((n) => (n.cod && n.cod === String(it.product_id)) || mismo(n.nombre, it.nombre));
     const fila = { nombre: it.nombre, cant: enCarrito ? enCarrito.cant : it.cant, url: it.url };
     if (r ? r.estado === "ok" : enCarrito) cargados.push(fila);
     else noEntraron.push({ ...fila, motivo: notas.motivos[it.bv] || (r ? motivoFallo(r.motivo) : "No esta en el carrito."),
