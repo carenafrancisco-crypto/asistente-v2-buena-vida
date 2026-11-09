@@ -92,10 +92,10 @@
   "pregunta": "C-011",
   "respondido": true,
   "descripcion": "Monto maximo por pedido, o aviso si sale mucho mas caro que lo normal",
-  "valor": "Arriba de $1.000.000 un pedido es un exceso y hay que revisar si no hay algo mal cargado (caso real: faltaban 7 cubanitos y se cargaron 7 cajas de 10). El unico proveedor que puede llegar legitimamente a ese monto es Pepino; Almacen del Celiaco para El Trebol tal vez. Si se pasa, revisar el carrito y dejar de lado lo de baja rotacion para priorizar lo importante.",
+  "valor": "Arriba de $2.000.000 un pedido es un exceso (Francisco lo subio de 1 a 2 millones el 2026-11-09) y hay que revisar si no hay algo mal cargado (caso real: faltaban 7 cubanitos y se cargaron 7 cajas de 10). El unico proveedor que puede llegar legitimamente a ese monto es Pepino; Almacen del Celiaco para El Trebol tal vez. Si se pasa, revisar el carrito y dejar de lado lo de baja rotacion para priorizar lo importante.",
   "cita_tati": "generalmente si un pedido sale arriba de 1 millon es un exceso, hay que ver si no esta mal cargado algo (por ejemplo, faltaban 7 unidades de cubanitos arbanit en el stock y el asistente en lugar de cargar 1 caja de 10 cubanitos arbanit cargó 7 cajas, porque puede pasar que en la descripcion del producto en la web del proveedor no este bien detallado que es por caja). el unico proveedor que puede llegar a esos importes es Pepino, el resto son todos menos. Almacen del celiaco para el trebol puede ser, pero habria que revisar el carrito para ver si podemos dejar de lado algunos productos de baja rotacion para priorizar los importantes y no generar un gasto excesivo.",
   "respondido_en": "2026-09-14",
-  "efecto_hoy": "Falta: sumar el total del carrito al terminar y avisar si pasa de $1.000.000."
+  "efecto_hoy": "Falta: sumar el total del carrito al terminar y avisar si pasa de $2.000.000."
  },
  "productos_discontinuados": {
   "pregunta": "C-012",

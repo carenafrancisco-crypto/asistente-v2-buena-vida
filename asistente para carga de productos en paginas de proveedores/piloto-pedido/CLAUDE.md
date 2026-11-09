@@ -110,7 +110,7 @@ porque verificaban lo que el codigo sabia mirar: nombres y cantidades, nunca pre
 total. Una captura lo mostro en dos minutos (L-017).
 
 Al terminar de cargar, **siempre**: `node foto-carrito.js <puerto> <urlBase> foto.png 900 0`
-y MIRAR la foto. Leer el total. Si pasa de $1.000.000, hay algo mal cargado (C-011).
+y MIRAR la foto. Leer el total. Si pasa de $2.000.000, hay algo mal cargado (C-011).
 
 ### Si tenes una duda de criterio, preguntala
 

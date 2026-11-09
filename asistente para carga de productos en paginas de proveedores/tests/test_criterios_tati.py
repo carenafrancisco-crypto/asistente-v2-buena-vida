@@ -67,20 +67,20 @@ class TestRedondeoAlMasCercano(unittest.TestCase):
 
 
 class TestTopeDeGasto(unittest.TestCase):
-    """C-011. Tati: arriba de 1 millon hay que revisar si no hay algo mal cargado."""
+    """C-011. Tati: arriba de 1 millon hay que revisar. Francisco lo subio a 2 millones el 2026-11-09."""
 
-    def test_avisa_arriba_del_millon(self):
-        aviso = gasto_excesivo(1_200_000)
+    def test_avisa_arriba_de_dos_millones(self):
+        aviso = gasto_excesivo(2_200_000)
         self.assertIsNotNone(aviso)
-        self.assertEqual(aviso["total"], 1_200_000)
+        self.assertEqual(aviso["total"], 2_200_000)
 
-    def test_no_avisa_abajo_del_millon(self):
-        self.assertIsNone(gasto_excesivo(999_999))
+    def test_no_avisa_abajo_de_dos_millones(self):
+        self.assertIsNone(gasto_excesivo(1_999_999))
         self.assertIsNone(gasto_excesivo(0))
 
     def test_el_caso_que_conto_tati(self):
         """Faltaban 7 cubanitos y se cargaron 7 cajas de 10. Eso tiene que saltar."""
-        self.assertIsNotNone(gasto_excesivo(1_000_001))
+        self.assertIsNotNone(gasto_excesivo(2_000_001))
 
     def test_sin_total_no_inventa(self):
         self.assertIsNone(gasto_excesivo(None))

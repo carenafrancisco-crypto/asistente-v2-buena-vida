@@ -182,7 +182,7 @@ const ARRANCAR = !fs.existsSync(ARCHIVO);
     if (!f.length) return;
     const total = f.reduce((a, x) => a + x.subtotal, 0);
     console.log(`\n  TOTAL $ ${total.toLocaleString("es-AR", { maximumFractionDigits: 0 })}   (${f.length} lineas con precio)`);
-    if (total > 1000000) console.log("  OJO: arriba de un millon. En Pepino puede ser real; en los demas casi seguro esta mal.");
+    if (total > 2000000) console.log("  OJO: arriba de dos millones. Casi seguro hay algo mal cargado (C-011).");
     console.log("  Las 8 lineas mas caras, que es donde aparecen las cajas cargadas como unidades:");
     [...f].sort((a, b) => b.subtotal - a.subtotal).slice(0, 8).forEach((x) =>
       console.log(`     $ ${String(Math.round(x.subtotal)).padStart(9)}  x${String(x.cant).padEnd(4)} ${x.nombre.slice(0, 46)}`));

@@ -30,7 +30,7 @@ const AQUI = __dirname;
 const CONF = JSON.parse(fs.readFileSync(path.join(AQUI, "carritos.json"), "utf8")).carritos;
 const LISTAS = path.join(AQUI, "listas");
 const EXTENSION = path.join(AQUI, "extension-resumen");
-const TOPE = 1000000; // C-011
+const TOPE = 2000000; // C-011, subido de 1 a 2 millones por Francisco el 2026-11-09
 
 const CLAVE = process.argv[2];
 const c = CONF[CLAVE];

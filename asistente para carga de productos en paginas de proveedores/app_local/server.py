@@ -1197,7 +1197,7 @@ def _clamp_units(units: int, stock_max: int | None) -> int:
     return units_int
 
 
-TOPE_DE_GASTO = 1_000_000
+TOPE_DE_GASTO = 2_000_000
 
 
 def gasto_excesivo(total: float | None) -> dict | None:

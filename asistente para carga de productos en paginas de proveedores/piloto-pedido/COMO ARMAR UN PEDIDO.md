@@ -146,7 +146,7 @@ node foto-carrito.js <puerto> <urlBase> foto.png 900 0
 
 Y mirar la foto. Chequear:
 
-1. **El total.** Arriba de $1.000.000 hay algo mal (C-011). Pepino es el unico que llega
+1. **El total.** Arriba de $2.000.000 hay algo mal (C-011, subido de 1 a 2 millones el 2026-11-09). Pepino es el unico que llega
    legitimamente a ese monto.
 2. **La cuenta**, arriba a la derecha. Que sea la de la sucursal correcta.
 3. **Las lineas mas caras.** Ahi aparecen las cajas cargadas como unidades.
