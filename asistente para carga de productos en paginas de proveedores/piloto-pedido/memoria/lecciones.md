@@ -600,3 +600,17 @@ se cargaron como cajas por la cantidad de barritas (11 cajas de 12 por 11 barrit
 $792.493. preparar-pedido.py puso "10 unidades sueltas" sin leer el "x 12u" del final. Lo vio el chequeo de lineas caras.
 Regla: despues de armar, mirar las 8 lineas mas caras SIEMPRE, aunque el total parezca normal.
 Ademas: `login-proveedor.js --verificar` antes del ensayo. Sin sesion, el carrito "vacio" del ensayo no prueba nada.
+
+## L-040 (2026-11-09) Por que tardo 2 horas lo que tarda 5 minutos
+Cargar los 3 carritos Odoo tardo 3,5 a 5 minutos cada uno (medido). El resto se fue en:
+1. El Chrome de El Trebol no estaba abierto y Pepino/Consciencia no tenian sesion en NINGUNA sucursal.
+   Se vio recien despues de un ensayo que dio "carrito vacio" falso. Arrancar SIEMPRE con:
+   abrir los dos Chrome con abrir-chrome-pedidos.bat y `login-proveedor.js <prov> <suc>` SOLO de los que se van
+   a armar. NO usar `--verificar` (abre todas las distribuidoras, Babka incluida, y asusta a Tati).
+2. Ensayo + carga = todo dos veces. Con sesion verificada, ir directo a `armar.js <clave>`; reconciliar ya frena solo.
+3. 130 productos sin equivalencia confirmada: la vez pasada se cargaron a mano pero quedaron como "sugerido",
+   no confirmados, y no se usaron. Al terminar cada pedido, grabar con aprender-proveedor.py TODO lo que se
+   cargo a mano (hoy: 53). Asi la proxima vuelve a ser de 5 minutos.
+4. Bugs nuevos: cajas de barritas de Pepino (L-039) y el recuadro que no leia Odoo (arreglado).
+Regla: Tati no ve el proceso. Mostrar % de avance en cada paso (pedido de Francisco).
+Y C-017: producto repetido en dos proveedores -> uno solo, el mas barato.
