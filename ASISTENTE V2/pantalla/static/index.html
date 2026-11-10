@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedidos Buena Vida</title>
+<link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+<div class="app">
+  <header class="appbar">
+    <div class="brand"><b>BUENA VIDA</b><span>Pedidos</span></div>
+    <div class="sucursales" id="sucursales">
+      <button data-suc="el-trebol">El Trébol</button>
+      <button data-suc="san-jorge">San Jorge</button>
+    </div>
+    <div class="hoy" id="hoy"></div>
+    <div class="luces" id="luces"></div>
+    <button class="btn-claro" id="actualizar" title="Volver a leer la planilla">Actualizar</button>
+  </header>
+
+  <div class="cuerpo">
+    <main class="trabajo" id="trabajo">
+      <section id="vista-tablero">
+        <div class="aviso" id="aviso-tablero" hidden></div>
+        <div class="semanas" id="semanas"><div class="cargando">Leyendo la planilla y calculando los pedidos...</div></div>
+      </section>
+
+      <section id="vista-pedido" hidden>
+        <div class="pedido-cab">
+          <button class="volver" id="volver">&larr; Volver a las semanas</button>
+          <div class="pedido-titulo">
+            <h1 id="p-nombre"></h1>
+            <div class="pedido-sub" id="p-sub"></div>
+          </div>
+          <div class="pasos" id="p-pasos"></div>
+        </div>
+        <div class="aviso" id="p-aviso" hidden></div>
+        <div class="trabajo-armado" id="p-trabajo" hidden></div>
+        <div class="tabla" id="p-tabla"></div>
+        <div class="barra" id="p-barra">
+          <div class="totales" id="p-totales"></div>
+          <div class="acciones" id="p-acciones"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="chat" id="chat">
+      <div class="chat-cab">
+        <b>Claude</b><span>ve lo que tenés abierto</span>
+        <button class="btn-chico" id="chat-nueva" title="Empezar una charla nueva">Nueva charla</button>
+      </div>
+      <div class="chat-mensajes" id="chat-mensajes">
+        <div class="chat-vacio">Preguntale lo que quieras sobre el pedido que tenés abierto: "¿por qué pide 12 de esto?", "bajá la avena a 2", "¿qué falta comprar esta semana?"</div>
+      </div>
+      <form class="chat-escribir" id="chat-form">
+        <textarea id="chat-texto" rows="2" placeholder="Escribile a Claude... (Enter manda)"></textarea>
+        <button type="submit" class="btn" id="chat-enviar">Enviar</button>
+        <button type="button" class="btn-chico" id="chat-parar" hidden>Parar</button>
+      </form>
+    </aside>
+  </div>
+</div>
+
+<div class="confirmar" id="confirmar" hidden>
+  <div class="confirmar-caja">
+    <div id="confirmar-texto"></div>
+    <div class="confirmar-botones">
+      <button class="btn-claro" id="confirmar-no">Cancelar</button>
+      <button class="btn" id="confirmar-si">Sí, dale</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

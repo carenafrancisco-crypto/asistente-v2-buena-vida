@@ -2,6 +2,87 @@
 
 ## COMO SEGUIR (2026-11-01 en adelante) - LEER PRIMERO
 
+**2026-11-09 tarde - EN CURSO: LA PANTALLA (etapa 1b), construida de una vez.** Tati se enojo con razon:
+despues de semanas habia solo "pedales" (frenos, equivalencias, armar.js), ninguna pantalla para usar
+("sos un vende humo"). Pidio "algo como la gente, que pueda usar alguien que no sabe usar Claude Code",
+sin apuro. Regla nueva: en cada reporte decir PRIMERO que se puede abrir y usar hoy y que no existe.
+Checklist viva: `../tasks/todo.md`. Archivos: `ASISTENTE V2/pantalla/`.
+- `servidor.py` (FastAPI, 127.0.0.1:8770, solo local). Decisiones:
+  - El calculo NO se reescribe: pide a la app web por HTTP (`/api/orders/review`, `/orders/export`,
+    diff 0 contra la desktop). Se niega a trabajar si `/health` de la app web no dice `sheets`
+    (si no, calcularia con datos de prueba = pedido falso). La app web corre en 8000 con cwd `app web/`.
+  - Semanas por proveedor: hoja `proveedores datos` leida cruda con gspread (la llave de `app local`).
+  - Generar = mismos Excel y misma carpeta que la desktop (`Escritorio/PEDIDOS GENERADOS <SUC>/Pedido
+    semanal - Semana N - AAAA-MM-DD HH.MM/PEDIDO - X.xlsx`) + NOTA DE CONTROL portada. Asi el piloto
+    viejo y `armar.js` los encuentran sin cambios.
+  - Estado de cada proveedor, leido de lo que ya escriben las herramientas: generado (carpeta del
+    escritorio, ultimos 10 dias, por numero de semana), carrito armado (`listas/<clave>.hecho` = ruta
+    del Excel), comprado (`datos/pedidos_comprados.jsonl`, via el 8765).
+  - Armar carrito = `node armar.js <clave>` en fila, UNO POR VEZ (el 8765 guarda un solo pedido a la
+    vez: dos cargas juntas se pisan). Prende el 8765 y el Chrome de la sucursal si estan apagados.
+  - Cambios de Tati (tildes, cantidades, pasar a proveedor 2) se guardan en el servidor
+    (`pantalla/estado/ajustes.json`), no en el navegador: asi el chat los ve. Al generar se borran.
+  - Chat: `claude -p --output-format stream-json --include-partial-messages`, cwd `piloto-pedido`
+    (mismos frenos de `freno.js`), una sola charla (`--session-id` y despues `--resume`), contexto
+    de pantalla armado por el servidor en cada mensaje, instrucciones en `instrucciones_chat.md`.
+- Mientras se construia, Tati estaba usando el piloto viejo: NO se toco 8765, Chrome 9222/9223, ni
+  las carpetas PEDIDOS del escritorio real. Pruebas con escritorio falso (`BV_ESCRITORIO`) y copia.
+- **FRENADO por Tati a mitad ("ya fue, sos muy lento").** Escrito sin probar ni commitear:
+  `pantalla/servidor.py`, `pantalla/instrucciones_chat.md`, `pantalla/static/index.html`. Faltan
+  `static/estilo.css`, `static/app.js`, `ABRIR PEDIDOS.bat`, acceso directo, `.gitignore` de
+  `pantalla/estado/`, y todas las pruebas de `tasks/todo.md`. No retomar sin que Tati lo pida.
+- Falta despues (no hoy): editar semana por sucursal (etapa 3, escribe la hoja), sugerida por
+  ventas, boletas en la misma pantalla.
+
+**PROPUESTA A EVALUAR (2026-11-09 noche, sesion del piloto con Francisco). NO es decision.** La
+proxima sesion la lee junto con lo pendiente y la ADOPTA solo si es mejor y complementa lo que ya
+estaba pensado; si no, la DESCARTA y anota por que en una linea. Lo que ya esta en el plan (0b foto
+de Dux, calculo por app web, JSON por pedido, trabajos, candado por cuenta, "armar" con boton de
+Tati) no se repite aca. Lo que NO estaba:
+1. **Pre-armado al prender la PC (sin Claude, sin tocar carritos):** foto de Dux (0b) -> abrir los
+   dos Chrome (9222/9223) -> chequear sesion SOLO de los proveedores con motor (no abrir todas las
+   webs: el 9/11 Tati vio Babka abrirse y se asusto) -> mirar si los carritos estan vacios ->
+   bajar catalogo completo con PRECIO de cada distribuidora con motor (`bajar-web-odoo.js`) ->
+   aviso "todo listo". Claude entra solo si ese dia hay pedido. Origen: el 9/11 se perdieron 2 h
+   en Chrome cerrado y sesiones vencidas descubiertas tarde (L-040).
+2. **Pedidos del dia generados solos como BORRADOR:** nunca en las carpetas `PEDIDOS ...` del
+   escritorio (`armar.js` toma el Excel mas nuevo y cargaria el borrador). Carpeta aparte, se
+   compara contra el que genera Tati; pasa a oficial solo tras varias semanas iguales (D2).
+3. **C-017 en codigo:** producto repetido en pedidos de dos distribuidoras -> una sola vez, en la
+   mas barata. Necesita precios comparables: Zucchi/Bensor esconden el mayorista sin sesion (el
+   9/11 no se pudieron leer).
+4. **Prerrequisitos antes de automatizar nada** (si no, se repiten los errores sin nadie mirando):
+   - L-039: `preparar-pedido.py` no divide cajas de Pepino ("x 50grs x 12u", "x 10u x 1 caja").
+   - Grabar solo con `aprender-proveedor.py` lo que se carga a mano en cada corrida (el 9/11 hubo
+     ~130 productos que la vez anterior no se grabaron).
+5. **Permisos:** `HACER PEDIDO.bat` arranca Claude con `--permission-mode bypassPermissions`; el
+   cartel asusto a Tati y no lo uso. Sin bypass pide permiso todo el tiempo. Cambiar a modo normal
+   + lista de permitidos en `.claude/settings.json` (los frenos de `freno.js` siguen). Definir lo
+   mismo para el chat de la pantalla (`claude -p`), que hoy no dice con que modo corre.
+6. **Riesgos anotados:** token de Dux (que lo lea un programa, no Claude); pedido con stock viejo
+   (mostrar hora de la foto); duplicar generacion; cuentas compartidas.
+
+**HECHO 2026-11-09 al cierre:** todo lo de abajo quedo commiteado en 2 commits: `data(piloto)` con lo
+aprendido y `wip(pantalla)` con el borrador y este plan. Falta solo SUBIR (lo hace una persona):
+`git -C "<carpeta app generadora>" push`.
+
+**(viejo) ANTES DE GUARDAR NADA (Francisco, 2026-11-09): leer y ordenar lo que quedo sin commitear.** Al
+cierre del 9/11, `main` esta 5 commits adelante de `origin/main` (sin subir) y quedo esto suelto.
+La proxima sesion LEE cada cosa (diff o contenido) antes de commitear, la agrupa en commits
+coherentes por tema y deja todo listo para subir. Subir lo hace una persona (ver REPOSITORIO).
+Modificados:
+- `ASISTENTE V2/PLAN.md` (bloque "pantalla" de la tarde + esta propuesta).
+- `datos/equivalencias_proveedores.json` + `.journal.jsonl`, `datos/ids_carrito_conscienciav.json`
+  (aprendido el 9/11: Pepino 12, CV 39, Zucchi 2, Almacen 1). Dato critico: backup fechado antes de
+  cualquier movimiento; mirar si `datos/` se commitea o esta excluido a proposito.
+- `piloto-pedido/listas/cv-sj*.json` (4 archivos de la corrida de CV San Jorge).
+Nuevos sin seguimiento:
+- `ASISTENTE V2/pantalla/` (servidor.py, instrucciones_chat.md, static/index.html): escrito SIN
+  probar, frenado por Tati. Decidir si va como borrador o espera; falta su `.gitignore` de `estado/`.
+- `datos/ids_carrito_pepino.json`, `datos/pedidos_comprados.jsonl`, `datos/rechazos_matcheo_pepino.jsonl`.
+- `piloto-pedido/listas/*-decisiones-2026-11-09.json` (almacen, conscienciav, pepino, zucchi).
+- `tasks/` (todo.md de la pantalla).
+
 **2026-11-09:** QTV (47) y Babka (28) aprendidos mirando su web completa (`bajar-web-odoo.js`); 9 dudas en
 PREGUNTAS PARA TATI (P-031 a P-039). Arreglado un error mio del 3/11: la copia de seguridad pasaba los 260
 caracteres de Windows y, como sin copia no se guarda, ninguna equivalencia se podia grabar (y cargar un
