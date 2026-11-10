@@ -5,6 +5,12 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "3342": {
+  "product_id": "3342",
+  "nombre": "Caja x12 barritas RAW - ALMENDRAS - LadduBar",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "3344": {
   "product_id": "3344",
   "nombre": "Caja x12 barritas RAW - AVELLANAS - LadduBar",
@@ -28,6 +34,18 @@
   "nombre": "Caja x12 barritas RAW - MENTA GRANIZADA - LadduBar",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "3373": {
+  "product_id": "3373",
+  "nombre": "Cepillo de dientes (cerdas suave) - Sri Sri",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "3421": {
+  "product_id": "3421",
+  "nombre": "Galletitas Baby de BANANA x150g - Smookies",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "3423": {
   "product_id": "3423",
@@ -59,6 +77,12 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "3569": {
+  "product_id": "3569",
+  "nombre": "NotMila Chicken 2x110g - Nueva receta (suprema) - NotCo",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "3578": {
   "product_id": "3578",
   "nombre": "NotProteinBar crunchy CHOCOMANI x12u - NotCo",
@@ -77,11 +101,23 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "3629": {
+  "product_id": "3629",
+  "nombre": "Pizza CAPRESSE x300g - Naturalrroz",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "3665": {
   "product_id": "3665",
   "nombre": "Repelente natural - Sri Sri",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "3691": {
+  "product_id": "3691",
+  "nombre": "Salchichas x5u - Veggieland",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "3707": {
   "product_id": "3707",
@@ -221,11 +257,29 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "4151": {
+  "product_id": "4151",
+  "nombre": "Mozzarella de almendras x250g - Felices",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "4162": {
   "product_id": "4162",
   "nombre": "Pancakes CLASICOS x4u - Bygiro",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "4164": {
+  "product_id": "4164",
+  "nombre": "Pancakes de CHOCOLATE x4u - Bygiro",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "4168": {
+  "product_id": "4168",
+  "nombre": "Pancakes KETO x4u - Bygiro",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "4170": {
   "product_id": "4170",
@@ -299,6 +353,12 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "4321": {
+  "product_id": "4321",
+  "nombre": "Veganesa doypack x200g - Felices",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "4324": {
   "product_id": "4324",
   "nombre": "Waffles congelados AVENA x6u - Belgica",
@@ -335,6 +395,18 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "4534": {
+  "product_id": "3324",
+  "nombre": "Caja x10 barritas - proteicas COCO - LadduBar",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "4535": {
+  "product_id": "3325",
+  "nombre": "Caja x10 barritas - proteicas CRANBERRIES - LadduBar",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "4545": {
   "product_id": "3335",
   "nombre": "Caja x12 alfajores PROTEICOS - LIMON y MARROC- Meltaim",
@@ -352,6 +424,18 @@
   "nombre": "Caja x12 barritas RAW - BROWNIE - LadduBar",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "4560": {
+  "product_id": "3350",
+  "nombre": "Caja x12 barritas RAW - NARANJA y CACAO - LadduBar",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "4597": {
+  "product_id": "3387",
+  "nombre": "Chorizo x3u - Veggieland",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "4696": {
   "product_id": "3486",
@@ -389,11 +473,29 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "4737": {
+  "product_id": "3527",
+  "nombre": "Medallones de QUINOA y ESPINACA x4u - Nutree",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "4738": {
   "product_id": "3528",
   "nombre": "Medallones de QUINOA y LENTEJAS x4u - Nutree",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "4758": {
+  "product_id": "3548",
+  "nombre": "Milanesas veggies CLASICAS x2u - Nutree",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "4759": {
+  "product_id": "3549",
+  "nombre": "Milanesas veggies ESPINACA x2u - Nutree",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "4762": {
   "product_id": "3552",
@@ -401,11 +503,29 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "4768": {
+  "product_id": "3558",
+  "nombre": "NotChicken BURGER 2x80g - NotCo",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "4769": {
+  "product_id": "3559",
+  "nombre": "NotChicken CRISPY 2x100g - NotCo",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "4776": {
   "product_id": "3566",
   "nombre": "NotChori x4u - NotCo",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "4780": {
+  "product_id": "3570",
+  "nombre": "NotMila Chicken c/SEMILLAS 2x110g - NotCo",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "4781": {
   "product_id": "3571",
@@ -437,17 +557,53 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "4797": {
+  "product_id": "3587",
+  "nombre": "NUTRICREM x450g - Nutriraw",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "4808": {
   "product_id": "3598",
   "nombre": "Pack x8 alfajores SIN AZUCAR (mani y pasas de uva) - Nutriraw",
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "4814": {
+  "product_id": "3604",
+  "nombre": "Pascualina SIN TACC - Orali",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "4820": {
+  "product_id": "3610",
+  "nombre": "Pasta dental x100g - Sri Sri",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "4822": {
+  "product_id": "3612",
+  "nombre": "Pasta dental x50g - Sri Sri",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "4841": {
+  "product_id": "3631",
+  "nombre": "Pizza c/QUESO x300g - Naturalrroz",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "4902": {
   "product_id": "3692",
   "nombre": "Salmas Galletitas Horneadas - Zenissimo",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "4925": {
+  "product_id": "3715",
+  "nombre": "Tofu clasico FIRME - Soyland",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "4928": {
   "product_id": "3718",
@@ -461,11 +617,23 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "4939": {
+  "product_id": "3729",
+  "nombre": "Ultra blanqueadora x100g - Sri Sri",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "4945": {
   "product_id": "3735",
   "nombre": "Yog COLCHON - PIÑA s/AZUCAR - Quimya",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "4946": {
+  "product_id": "3736",
+  "nombre": "Yog COLCHON - PITAYA y GUAYABA s/AZUCARc - Quimya",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "4953": {
   "product_id": "3743",
@@ -515,6 +683,12 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "5048": {
+  "product_id": "3838",
+  "nombre": "Caja x12 alfajores - PISTACHO - Felices",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "5059": {
   "product_id": "3849",
   "nombre": "Caja x12 barras - FRUTILLA, NARANJA y FRUTOS SECOS - Brava",
@@ -526,6 +700,12 @@
   "nombre": "Caja x12 barras proteicas - DATILES y CHOCOLATE - Brava",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "5069": {
+  "product_id": "3859",
+  "nombre": "Caja x12 barritas proteicas - CHOCOLATE - Holsom",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "5070": {
   "product_id": "3860",
@@ -557,11 +737,23 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "5132": {
+  "product_id": "3922",
+  "nombre": "Dulce de leche de almendras x250g - Felices",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "5133": {
   "product_id": "3923",
   "nombre": "Dulce de leche REPOSTERO x350g - Felices",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "5173": {
+  "product_id": "3963",
+  "nombre": "Galletitas de MANI y ALMENDRAS x72g - Integra",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "5228": {
   "product_id": "4018",
@@ -653,11 +845,41 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "5440": {
+  "product_id": "4230",
+  "nombre": "Premezcla KETO sabor VAINILLA - Vento",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "5442": {
+  "product_id": "4232",
+  "nombre": "PROVOLETA de almendras x250g - Felices",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "5448": {
   "product_id": "4238",
   "nombre": "Queso cremoso de almendras x250g - Felices",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "5453": {
+  "product_id": "4243",
+  "nombre": "Queso untable de almendras x200g - Felices",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "5489": {
+  "product_id": "4279",
+  "nombre": "Snack GREENCROPS sabor PAPINES c/NUEZ MOSCADA x45g - Crowie",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "5499": {
+  "product_id": "4289",
+  "nombre": "Tapas EMPANADAS keto x12u- Vento",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "5501": {
   "product_id": "4291",
@@ -670,6 +892,12 @@
   "nombre": "Tarta KETO de VERDURA y QUESO - Vento",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "5524": {
+  "product_id": "4314",
+  "nombre": "TOSTADAS de SALVADO S/SAL x200g - Ceral",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "5529": {
   "product_id": "4319",
@@ -688,6 +916,12 @@
   "nombre": "Waffles congelados BANANA x6u - Belgica",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "5537": {
+  "product_id": "4327",
+  "nombre": "Waffles congelados BANANA y COCO x6u - Belgica",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "5538": {
   "product_id": "4328",
@@ -712,6 +946,12 @@
   "nombre": "Caja x12 barritas - BANANA y DDL - AFA - Integra",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "7657": {
+  "product_id": "7657",
+  "nombre": "CHOCOTORTA KETO x200g - Vento",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "7667": {
   "product_id": "7667",
@@ -743,6 +983,18 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "8844": {
+  "product_id": "7634",
+  "nombre": "Caja x12 barritas - CHOCOLATE, COCO y DDL - Integra",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "8845": {
+  "product_id": "7635",
+  "nombre": "Caja x12 barritas - CHOCOLATE y AVELLANAS - Integra",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "8846": {
   "product_id": "7636",
   "nombre": "Caja x12 barritas - CHOCOLATE y PASTA de MANI - Integra",
@@ -754,6 +1006,12 @@
   "nombre": "Caja x12 barritas - DOBLE CHOCOLATE - AFA - Integra",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "8851": {
+  "product_id": "7641",
+  "nombre": "Caja x12 barritas - Protein Bar - Pont",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "8858": {
   "product_id": "7648",
@@ -773,11 +1031,29 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "8943": {
+  "product_id": "7733",
+  "nombre": "Mix p/TACOS CONGELADO x1kg - Conosud",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "8962": {
+  "product_id": "7752",
+  "nombre": "Relleno de ESPINACA CONGELADO x1kg - Conosud",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
  "8963": {
   "product_id": "7753",
   "nombre": "Relleno de ZUCCHINI CONGELADO x1kg - Conosud",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "8988": {
+  "product_id": "7778",
+  "nombre": "Mix WOK de VEGETALES CONGELADO x1kg - Conosud",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  },
  "8998": {
   "product_id": "7788",
@@ -790,5 +1066,77 @@
   "nombre": "Caja x8u - Alfajor de CACAO y DATILES s/AZUCAR - Nutriraw",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "10420": {
+  "product_id": "9210",
+  "nombre": "Resveratrol x 50 capsulas- ALUNEXA",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "10507": {
+  "product_id": "9297",
+  "nombre": "Creatina micronizada x300g - Granger",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "10618": {
+  "product_id": "9408",
+  "nombre": "Pancakes PROTEICOS de avena ALMENDRAS y SEMILLAS de ZAPALLO x4u - Mundo Vegetal",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "10622": {
+  "product_id": "9412",
+  "nombre": "Caja x6 barras - CASTAÑAS, DATILES y CHOCOLATE - Brava",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "10632": {
+  "product_id": "9422",
+  "nombre": "Rebozador PROTEICO x500g - Vento",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "10697": {
+  "product_id": "9487",
+  "nombre": "Granola c/FRUTOS SECOS s/AZUCAR x230g - San Lucas",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "10701": {
+  "product_id": "9491",
+  "nombre": "Yogur batido PROTEICO s/AZUCAR - Dahi",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "10702": {
+  "product_id": "9492",
+  "nombre": "Yogur batido PROTEICO de VAINILLA - Dahi",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "10703": {
+  "product_id": "9493",
+  "nombre": "Yogur batido PROTEICO FRUTOS ROJOS - Dahi",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "10816": {
+  "product_id": "9606",
+  "nombre": "Crema de CAJU sabor FINAS HIERBAS - Vivet",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "10818": {
+  "product_id": "9608",
+  "nombre": "Crema de CAJU sabor NATURAL - Vivet",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
+ },
+ "10819": {
+  "product_id": "9609",
+  "nombre": "Crema de CAJU sabor ACEITUNAS - Vivet",
+  "tiene_variantes": true,
+  "visto": "2026-11-09"
  }
 }

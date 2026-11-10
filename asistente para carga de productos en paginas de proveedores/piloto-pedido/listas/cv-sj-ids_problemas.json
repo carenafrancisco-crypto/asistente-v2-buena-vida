@@ -5,7 +5,7 @@
   "nombre": "Milanesas de garbanzos y boniato x4u - Mundo Vegetal",
   "bv": "MUNDO VEGETAL MILANESAS DE GARBANZOS Y BONIATO X4U",
   "url": "https://conscienciav.adhoc.ar/shop/450-milanesas-de-garbanzos-y-boniato-x4u-mundo-vegetal-4754?page=8#attribute_values=125",
-  "cuenta": "1 unidades / caja de 4 = 1 cajas",
+  "cuenta": "1 unidades sueltas",
   "motivo": "no encontre el product_id en la ficha: Milanesas de garbanzos y boniato x4u - Mundo Vegetal"
  },
  {
@@ -14,7 +14,7 @@
   "nombre": "Medallon Next Too x2u - Etosha",
   "bv": "ETOSHA MEDALLON VEGANO SABOR CARNE X2U",
   "url": "https://conscienciav.adhoc.ar/shop/4121-medallon-next-too-x2u-etosha-8931#attribute_values=168",
-  "cuenta": "1 unidades / caja de 2 = 1 cajas",
+  "cuenta": "1 unidades sueltas",
   "motivo": "no encontre el product_id en la ficha: Medallon Next Too x2u - Etosha"
  },
  {
@@ -27,14 +27,14 @@
   "motivo": "no encontre el product_id en la ficha: Chori Next Too x3u - Etosha"
  },
  {
-  "product_id": "8876",
+  "product_id": "10633",
   "cant": 2,
-  "nombre": "Espinaca CONGELADA x1kg - Conosud",
-  "bv": "CONOSUD ESPINACA CONGELADA X1KG",
-  "url": "https://conscienciav.adhoc.ar/shop/4006-espinaca-congelada-x1kg-conosud-8876?page=26#attribute_values=164",
+  "nombre": "Premezcla PANCAKE PROTEICO sabor CHOCOLATE y AVELLANAS x400g - Granger",
+  "bv": "GRANGER PREMEZCLA PANCAKES PROTEICO CHOCOLATE Y AVELLANAS X400G",
+  "url": "https://conscienciav.adhoc.ar/shop/2772-premezcla-pancake-proteico-sabor-chocolate-y-avellanas-x400g-granger-10633?category=11&search=granger#attribute_values=178",
   "cuenta": "2 unidades sueltas",
-  "product_id_real": "7666",
-  "nombre_real": "Espinaca CONGELADA x400g - Conosud",
-  "motivo": "cambio el TAMAÑO: estaba guardado como 1kg y la ficha dice 0.4kg"
+  "product_id_real": "9423",
+  "nombre_real": "Premezcla PANCAKES PROTEICO sabor CHOCOLATE y AVELLANAS x300g - Grange",
+  "motivo": "cambio el TAMAÑO: estaba guardado como 0.4kg y la ficha dice 0.3kg"
  }
 ]
