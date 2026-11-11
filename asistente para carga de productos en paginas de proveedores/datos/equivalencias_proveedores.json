@@ -8679,6 +8679,39 @@
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
       "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "417",
+      "producto_buena_vida": "CRISPPINO GALLETAS DE ARROZ CLASICAS",
+      "proveedor_operativo": "ALMACEN_DEL_CELIACO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "04240",
+      "product_id_proveedor": "04240",
+      "producto_proveedor": "Galleta Arroz ClÁsica X 100 Gr Crisppino",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=04240",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.1,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Galleta Arroz ClÁsica X 100 Gr Crisppino"
+      },
+      "busqueda_usable": "04240",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "piloto_web",
+      "actualizado_en": "2026-11-11T00:10:38+00:00",
+      "criterio_decision": {
+        "fecha": "2026-11-10",
+        "fuente": "web del proveedor en vivo (4 productos)",
+        "como": "mirado por el piloto contra la lista completa, no por parecido automatico",
+        "nota": "Busqueda 'crisppino' 10/11: unica galleta de arroz clasica suelta de la marca (la otra es caja x9). Marca y variedad coinciden."
+      }
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "169",
       "producto_buena_vida": "CROWIE BARRA CHOCO BLANCO",
       "sku_proveedor": "02816",
@@ -17801,7 +17834,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_almacendelceliaco_aprendido",
-      "actualizado_en": "2026-11-09T21:04:55+00:00"
+      "actualizado_en": "2026-11-10T23:42:16+00:00"
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -28249,13 +28282,15 @@
       "actualizado_en": "2026-06-22T13:09:51+00:00"
     },
     {
-      "proveedor": "ALMACEN-DEL-CELIACO",
+      "proveedor": "ALMACEN_DEL_CELIACO",
       "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "6525",
       "producto_buena_vida": "SANTA MARIA OBLEA FRUTILLA 90G",
+      "proveedor_operativo": "ALMACEN_DEL_CELIACO",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "02841",
       "product_id_proveedor": "02841",
-      "producto_proveedor": "OBLEAS SABOR FRUTILLA X 90 GRS SANTA MARIA",
+      "producto_proveedor": "Obleas Sabor Frutilla X 90 Grs Santa Maria",
       "descripcion_proveedor": "",
       "url_proveedor": "/index.php?cod=02841",
       "precio_referencia": "",
@@ -28263,17 +28298,21 @@
         "value": 0.09,
         "family": "peso",
         "multiplier": 1,
-        "title": "OBLEAS SABOR FRUTILLA X 90 GRS SANTA MARIA"
+        "title": "Obleas Sabor Frutilla X 90 Grs Santa Maria"
       },
       "busqueda_usable": "02841",
-      "estado": "pendiente",
-      "confianza": 0.95,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "batch_ia_revisado",
-      "ia_motivo": "Coincide exactamente en sabor (frutilla), peso (90g) y marca (Santa Maria) con el producto solicitado.",
-      "actualizado_en": "2026-06-19T21:19:27+00:00",
-      "motivo_revision": "2026-10-30: el codigo 02841 ya no esta en la web de Almacen (2060 productos mirados)"
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "piloto_web",
+      "actualizado_en": "2026-11-11T00:10:38+00:00",
+      "criterio_decision": {
+        "fecha": "2026-11-10",
+        "fuente": "web del proveedor en vivo (4 productos)",
+        "como": "mirado por el piloto contra la lista completa, no por parecido automatico",
+        "nota": "Busqueda 'oblea' 10/11: marca, sabor y 90 g coinciden."
+      }
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -28357,13 +28396,15 @@
       "motivo_revision": "2026-10-30: el codigo 02830 ya no esta en la web de Almacen (2060 productos mirados)"
     },
     {
-      "proveedor": "ALMACEN-DEL-CELIACO",
+      "proveedor": "ALMACEN_DEL_CELIACO",
       "proveedor_key": "almacendelceliaco",
       "codigo_buena_vida": "2304",
       "producto_buena_vida": "SANTA MARIA OBLEA VAINILLA 90G",
+      "proveedor_operativo": "ALMACEN_DEL_CELIACO",
+      "proveedor_operativo_2": "",
       "sku_proveedor": "02849",
       "product_id_proveedor": "02849",
-      "producto_proveedor": "OBLEAS SABOR VAINILLA 90 GRS SANTA MARIA",
+      "producto_proveedor": "Obleas Sabor Vainilla 90 Grs Santa Maria",
       "descripcion_proveedor": "",
       "url_proveedor": "/index.php?cod=02849",
       "precio_referencia": "",
@@ -28371,17 +28412,21 @@
         "value": 0.09,
         "family": "peso",
         "multiplier": 1,
-        "title": "OBLEAS SABOR VAINILLA 90 GRS SANTA MARIA"
+        "title": "Obleas Sabor Vainilla 90 Grs Santa Maria"
       },
       "busqueda_usable": "02849",
-      "estado": "pendiente",
-      "confianza": 0.95,
-      "requiere_revision": true,
-      "usable_directo": false,
-      "origen": "batch_ia_revisado",
-      "ia_motivo": "Coincide exactamente en marca, producto (oblea sabor vainilla) y peso (90g).",
-      "actualizado_en": "2026-06-19T21:19:27+00:00",
-      "motivo_revision": "2026-10-30: el codigo 02849 ya no esta en la web de Almacen (2060 productos mirados)"
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "piloto_web",
+      "actualizado_en": "2026-11-11T00:10:38+00:00",
+      "criterio_decision": {
+        "fecha": "2026-11-10",
+        "fuente": "web del proveedor en vivo (4 productos)",
+        "como": "mirado por el piloto contra la lista completa, no por parecido automatico",
+        "nota": "Busqueda 'oblea' 10/11: marca, sabor y 90 g coinciden."
+      }
     },
     {
       "proveedor": "ALMACEN_DEL_CELIACO",
@@ -29108,6 +29153,39 @@
       "origen": "batch_ia_revisado",
       "ia_motivo": "Coincidencia exacta en marca (SMAMS), tipo (crackers con semillas) y presentación individual de 150g. Es la unidad directa del producto solicitado.",
       "actualizado_en": "2026-06-19T21:19:27+00:00"
+    },
+    {
+      "proveedor": "ALMACEN_DEL_CELIACO",
+      "proveedor_key": "almacendelceliaco",
+      "codigo_buena_vida": "0073",
+      "producto_buena_vida": "SMAMS GALLETAS SURTIDAS S/TACC X200GR",
+      "proveedor_operativo": "ALMACEN_DEL_CELIACO",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "06400",
+      "product_id_proveedor": "06400",
+      "producto_proveedor": "Galletitas Surtidas X 200g Smams",
+      "descripcion_proveedor": "",
+      "url_proveedor": "/index.php?cod=06400",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.2,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "Galletitas Surtidas X 200g Smams"
+      },
+      "busqueda_usable": "06400",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "piloto_web",
+      "actualizado_en": "2026-11-11T00:10:38+00:00",
+      "criterio_decision": {
+        "fecha": "2026-11-10",
+        "fuente": "web del proveedor en vivo (4 productos)",
+        "como": "mirado por el piloto contra la lista completa, no por parecido automatico",
+        "nota": "Busqueda 'surtidas' 10/11: marca y 200 g coinciden; la otra Smams es caja x16."
+      }
     },
     {
       "proveedor": "ALMACEN-DEL-CELIACO",
@@ -153453,5 +153531,5 @@
       "actualizado_en": "2026-06-19T16:31:19+00:00"
     }
   ],
-  "actualizado_en": "2026-11-09T21:17:04+00:00"
+  "actualizado_en": "2026-11-11T00:10:39+00:00"
 }

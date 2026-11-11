@@ -19,8 +19,14 @@
 
 ## Como buscar en este proveedor
 
-_(completar en la primera corrida: el buscador acepta codigo o solo nombre? donde esta el
-input? los resultados salen en lista o hay que entrar a la ficha?)_
+- `buscar-almacen.js <puerto> terminos.json` (lista de strings). Una palabra sola: la marca
+  ("crisppino", "smams") o la mas rara ("oblea", "surtidas"). Devuelve como mucho 15 por
+  busqueda: si la marca tiene mas, buscar por otra palabra.
+- Sin pagina de carrito. Total y lineas: `/carritoJson.php?action=show` (campos `importe`,
+  `subtotal`, y `total` del carrito). El script de `armar.js` todavia dice "total ?".
+- Corrida ET 2026-11-10: 112 de 125 en ~15 min en total, $957.450, sin cajas infladas.
+- Cargar arriba de lo que cargo uno mismo en la misma corrida: `cargar ... --igual-cargar`.
+- Un "no esta" cambia de una semana a otra: el 9/11 no habia obleas Santa Maria, el 10/11 si.
 
 ## Como nombra las cosas
 
