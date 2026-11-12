@@ -89308,6 +89308,34 @@
     {
       "proveedor": "CV_NATURAL",
       "proveedor_key": "cvnatural",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "INTEGRA GRANOLA DE KILO ALMENDRA CAJU Y ARANDANOS",
+      "proveedor_operativo": "CV_NATURAL",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "1886",
+      "producto_proveedor": "GRANOLA CLASICA – 1K – INTEGRA",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://www.cvnatural.com/product/granola-clasica-1k-integra/",
+      "precio_referencia": "",
+      "package_size": null,
+      "busqueda_usable": "GRANOLA CLASICA – 1K – INTEGRA",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "piloto_web",
+      "actualizado_en": "2026-11-12T11:37:20+00:00",
+      "criterio_decision": {
+        "fecha": "2026-11-12",
+        "fuente": "web del proveedor en vivo (1 productos)",
+        "como": "mirado por el piloto contra la lista completa, no por parecido automatico",
+        "nota": "Tati confirmo 12/11 (\"SI\"): es la GRANOLA CLASICA 1K de Integra"
+      }
+    },
+    {
+      "proveedor": "CV_NATURAL",
+      "proveedor_key": "cvnatural",
       "codigo_buena_vida": "667",
       "producto_buena_vida": "INTEGRA GRANOLA DE KILO CHOCOLATE X100G",
       "proveedor_operativo": "CV_NATURAL",
@@ -153584,5 +153612,5 @@
       "actualizado_en": "2026-06-19T16:31:19+00:00"
     }
   ],
-  "actualizado_en": "2026-11-12T11:29:46+00:00"
+  "actualizado_en": "2026-11-12T11:37:20+00:00"
 }

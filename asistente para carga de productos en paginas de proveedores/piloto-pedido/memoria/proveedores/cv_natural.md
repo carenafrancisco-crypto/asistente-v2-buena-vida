@@ -40,6 +40,6 @@ sin login son minoristas; los del carrito logueado son los mayoristas.
 - Barras Integra almendra-nuez / cacao / caju-arandanos pasaron de caja de 10 a caja de 15
   (mismo id 1636/1638/1639). preparar-pedido divide por 10 hasta que se regrabe el package_size.
 - Granola Clasica 1K (1886) no dice ingredientes; Tati pide "granola de kilo almendra caju y
-  arandanos". Cargada 12/11 sin grabar equivalencia hasta que Tati confirme.
+  arandanos". Tati confirmo 12/11 que es esa: equivalencia grabada.
 - No vende (12/11): Integra bocaditos (mani-choco y arandanos-choco), Legume quinoa y chia,
   Wakas pastas de legumbres con chia. Integra bocaditos y galletita cacao los tiene Consciencia.
