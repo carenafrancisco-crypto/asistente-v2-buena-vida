@@ -108,7 +108,8 @@ def _cargar_df(localidad: str, semana: int, umbral: float):
     df.rename(columns={col_ideal: "Stock Ideal"}, inplace=True)
     # Igual que la desktop: to_numeric pelado (sin coma->punto) para Stock Ideal.
     df["Stock Ideal"] = pd.to_numeric(df["Stock Ideal"], errors="coerce").fillna(0)
-    df = pd.merge(df, stock_real, on="CODIGO", how="left")
+    # Si el codigo no esta en Dux, el producto se borro: no se pide (Tati, 2026-11-11).
+    df = pd.merge(df, stock_real, on="CODIGO", how="inner")
     df["Stock Real"] = df["Stock Real"].fillna(0)
 
     df["Es_Frac"] = df["Producto"].apply(es_frac)
@@ -198,7 +199,8 @@ def _cargar_extra_df(localidad: str, semana: int, umbral: float):
     df = si.loc[mask_completo, cols].copy()
     df.rename(columns={col_ideal: "Stock Ideal"}, inplace=True)
     df["Stock Ideal"] = _to_num(df["Stock Ideal"]).fillna(0)
-    df = pd.merge(df, stock_real, on="CODIGO", how="left")
+    # Si el codigo no esta en Dux, el producto se borro: no se pide (Tati, 2026-11-11).
+    df = pd.merge(df, stock_real, on="CODIGO", how="inner")
     df["Stock Real"] = df["Stock Real"].fillna(0)
 
     df["Es_Frac"] = df["Producto"].apply(es_frac)

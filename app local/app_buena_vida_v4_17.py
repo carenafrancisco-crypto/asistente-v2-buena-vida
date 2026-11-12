@@ -685,7 +685,8 @@ def cargar_datos(localidad, semana, umbral=0.3):
     df = si[cols].copy()
     df.rename(columns={col_ideal: "Stock Ideal"}, inplace=True)
     df["Stock Ideal"] = pd.to_numeric(df["Stock Ideal"], errors="coerce").fillna(0)
-    df = pd.merge(df, stock_real, on="CODIGO", how="left")
+    # Si el codigo no esta en Dux, el producto se borro: no se pide (Tati, 2026-11-11).
+    df = pd.merge(df, stock_real, on="CODIGO", how="inner")
     df["Stock Real"] = df["Stock Real"].fillna(0)
 
     df["Es_Frac"] = df["Producto"].apply(es_frac)
@@ -776,7 +777,8 @@ def cargar_pedido_extraordinario(localidad, semana, umbral=0.3):
     df = si.loc[mask_completo, cols].copy()
     df.rename(columns={col_ideal: "Stock Ideal"}, inplace=True)
     df["Stock Ideal"] = pd.to_numeric(df["Stock Ideal"], errors="coerce").fillna(0)
-    df = pd.merge(df, stock_real, on="CODIGO", how="left")
+    # Si el codigo no esta en Dux, el producto se borro: no se pide (Tati, 2026-11-11).
+    df = pd.merge(df, stock_real, on="CODIGO", how="inner")
     df["Stock Real"] = df["Stock Real"].fillna(0)
 
     df["Es_Frac"] = df["Producto"].apply(es_frac)
@@ -891,7 +893,8 @@ def cargar_pedido_extraordinario_v2(localidad, semana, umbral=0.3):
         df["Stock Ideal"].astype(str).str.replace(",", ".", regex=False),
         errors="coerce"
     ).fillna(0)
-    df = pd.merge(df, stock_real, on="CODIGO", how="left")
+    # Si el codigo no esta en Dux, el producto se borro: no se pide (Tati, 2026-11-11).
+    df = pd.merge(df, stock_real, on="CODIGO", how="inner")
     df["Stock Real"] = df["Stock Real"].fillna(0)
 
     df["Es_Frac"] = df["Producto"].apply(es_frac)
@@ -975,7 +978,8 @@ def cargar_pedido_por_proveedor(localidad, proveedor_elegido, umbral=0.3):
     df = si[cols].copy()
     df.rename(columns={col_ideal: "Stock Ideal"}, inplace=True)
     df["Stock Ideal"] = pd.to_numeric(df["Stock Ideal"].astype(str).str.replace(",", ".", regex=False), errors="coerce").fillna(0)
-    df = pd.merge(df, stock_real, on="CODIGO", how="left")
+    # Si el codigo no esta en Dux, el producto se borro: no se pide (Tati, 2026-11-11).
+    df = pd.merge(df, stock_real, on="CODIGO", how="inner")
     df["Stock Real"] = df["Stock Real"].fillna(0)
 
     df["Es_Frac"] = df["Producto"].apply(es_frac)

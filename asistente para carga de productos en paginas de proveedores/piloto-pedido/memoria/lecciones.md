@@ -614,3 +614,20 @@ Cargar los 3 carritos Odoo tardo 3,5 a 5 minutos cada uno (medido). El resto se 
 4. Bugs nuevos: cajas de barritas de Pepino (L-039) y el recuadro que no leia Odoo (arreglado).
 Regla: Tati no ve el proceso. Mostrar % de avance en cada paso (pedido de Francisco).
 Y C-017: producto repetido en dos proveedores -> uno solo, el mas barato.
+
+## L-041 (2026-11-11) El Excel puede pedir algo que sobra: codigo de la planilla "Stock" que en Dux es otro
+Tati: "los alfajores Arbanit de pistacho en el Trebol hay 38 y cargaste una caja" (idem dulce de leche Trini, Kony Life).
+El piloto cargo lo que decia el Excel; el error viene de antes. El generador cruza la hoja "Stock" (stock ideal) con
+"Stock real y codigos de product" (Dux) por CODIGO y si no lo encuentra pone stock 0 sin avisar (sheets_orders.py:201).
+- ARBANI ALFAJOR BANADO CHOCOLATE DE PISTACHO [8887548887] no existe en Dux -> 0 -> pide 6. El real es
+  ARBANIT ALFAJOR RELLENO DE PISTACHO [500011], 38 en ET. Producto duplicado en la planilla.
+- TRINI DULCE DE LECHE CON STEVIA X400G [5139]: en Dux 5139 es la de 200G (0 en ET). La de 440G es [,42], 7 en ET.
+- KONY EDULCORANTE LIFE 200ML [416515]: en Dux es el CLASICO 200ML. KONY STEVIA LIQUIDA 500ML [4624] = CLASICO 500ML.
+Escaneo del 11/11: 154 filas de "Stock" con codigo que no existe en Dux (siempre se piden como si hubiera 0) y ~10
+con codigo de otro tamano/variedad. Script: stock-scan.py / stock-scan2.py (scratchpad de la sesion 705f4228).
+Tati: "si el producto esta deshabilitado de Dux es porque no se quiere pedir. Si vuelve a aparecer, se vuelve a
+pedir. Eso lo manejan las chicas." ARREGLADO en el generador (merge how="inner" en app_buena_vida_v4_17.py y
+sheets_orders.py): lo que no esta en Dux no se pide. No tocar la planilla Stock por esto.
+Siguen pidiendose mal los codigos que en Dux son OTRO producto (Trini X400G=200G, Kony Life=Clasico): esos si los
+corrige Tati en la planilla.
+Ademas: con calor baja mucho la venta de alfajores (Tati). Un alfajor que falta no es urgente en verano.
