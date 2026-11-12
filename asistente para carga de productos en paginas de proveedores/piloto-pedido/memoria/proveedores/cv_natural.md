@@ -18,18 +18,28 @@
 
 ## Como buscar en este proveedor
 
-_(completar en la primera corrida: el buscador acepta codigo o solo nombre? donde esta el
-input? los resultados salen en lista o hay que entrar a la ficha?)_
+WooCommerce. Lo mas rapido: Store API publica `/wp-json/wc/store/v1/products?search=<x>&per_page=50`
+(da id, nombre, is_in_stock). `buscar-woo.js` muestra solo 10 por termino. Los precios de la API
+sin login son minoristas; los del carrito logueado son los mayoristas.
 
 ## Como nombra las cosas
 
-_(completar: patrones de nombre. Ej: pone la marca al final, usa "X 500g" con espacios,
-abrevia de tal forma...)_
+`PRODUCTO – TAMANO – MARCA` (marca al final, guiones largos). Nombres con &#8211; en la API.
 
 ## Con que se traba
 
-_(completar: selectores que fallan, pasos que hay que repetir, timeouts)_
+- El carrito armado es Woo "clasico": se corrige por Store API (`remove-item`, `update-item`
+  con la `key` de la linea). carrito-woo.js no tiene accion para borrar una sola linea.
+- `foto-carrito.js` es para Odoo (/shop/cart). Para CV usar `foto-pagina-tmp.js 9223 <url> /carrito/ <png>`.
 
 ## Productos trampa
 
-_(completar: duplicados, variantes que se confunden, packs con minimo de compra)_
+- 2026-11-12: el id 4526 (era Magda Fit) ahora es ACEITE COCO 220ML y el 1491 (granola proteica
+  pasta de mani 250g) ahora es ACEITE DE JOJOBA. La web reusa numeros: ids viejos pueden meter
+  otra cosa. Regrabados: Magda Fit 1811, granola p. mani 250g 1889.
+- Barras Integra almendra-nuez / cacao / caju-arandanos pasaron de caja de 10 a caja de 15
+  (mismo id 1636/1638/1639). preparar-pedido divide por 10 hasta que se regrabe el package_size.
+- Granola Clasica 1K (1886) no dice ingredientes; Tati pide "granola de kilo almendra caju y
+  arandanos". Cargada 12/11 sin grabar equivalencia hasta que Tati confirme.
+- No vende (12/11): Integra bocaditos (mani-choco y arandanos-choco), Legume quinoa y chia,
+  Wakas pastas de legumbres con chia. Integra bocaditos y galletita cacao los tiene Consciencia.

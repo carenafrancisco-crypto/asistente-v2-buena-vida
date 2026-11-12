@@ -54611,7 +54611,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_bensordistribuidora_aprendido",
-      "actualizado_en": "2026-11-03T00:37:38+00:00"
+      "actualizado_en": "2026-11-11T12:16:29+00:00"
     },
     {
       "proveedor": "BENSOR_DISTRIBUIDORA",
@@ -56678,7 +56678,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_bensordistribuidora_aprendido",
-      "actualizado_en": "2026-11-03T00:37:38+00:00"
+      "actualizado_en": "2026-11-11T12:16:29+00:00"
     },
     {
       "proveedor": "BENSOR_DISTRIBUIDORA",
@@ -84808,27 +84808,37 @@
       }
     },
     {
-      "proveedor": "CV NATURAL",
+      "proveedor": "CV_NATURAL",
       "proveedor_key": "cvnatural",
       "codigo_buena_vida": "",
       "producto_buena_vida": "DOÑA MAGDALENA FIT DULCE DE LECHE CON PROTEINA Y STEVIA",
-      "proveedor_operativo": "CV NATURAL",
+      "proveedor_operativo": "CV_NATURAL",
       "proveedor_operativo_2": "",
-      "sku_proveedor": "2362",
-      "product_id_proveedor": "4526",
+      "sku_proveedor": "",
+      "product_id_proveedor": "1811",
       "producto_proveedor": "DULCE DE LECHE MAGDA FIT- STEVIA /PROTEINA – 400 G – DONA MAGDALENA",
       "descripcion_proveedor": "",
       "url_proveedor": "https://www.cvnatural.com/product/dulce-de-leche-magda-fit-stevia-y-proteina-400-g-dona-magdalena/",
-      "precio_referencia": "$ 16.746,16 El precio original era: $ 16.746,16.$ 8.373,08El precio actual es: $ 8.373,08.",
-      "package_size": null,
-      "busqueda_usable": "4526",
-      "metodo_busqueda": "",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.4,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "DULCE DE LECHE MAGDA FIT- STEVIA /PROTEINA – 400 G – DONA MAGDALENA"
+      },
+      "busqueda_usable": "DULCE DE LECHE MAGDA FIT- STEVIA /PROTEINA – 400 G – DONA MAGDALENA",
       "estado": "confirmado",
       "confianza": 1,
       "requiere_revision": false,
       "usable_directo": true,
-      "origen": "confirmado_por_usuario",
-      "actualizado_en": "2026-10-08T15:03:52+00:00"
+      "origen": "piloto_web",
+      "actualizado_en": "2026-11-12T11:29:45+00:00",
+      "criterio_decision": {
+        "fecha": "2026-11-12",
+        "fuente": "web del proveedor en vivo (3 productos)",
+        "como": "mirado por el piloto contra la lista completa, no por parecido automatico",
+        "nota": "ficha abierta 12/11: mismo nombre, 400 g. La equivalencia vieja (4526) ahora es aceite de coco"
+      }
     },
     {
       "proveedor": "CV NATURAL",
@@ -88369,7 +88379,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-11-02T23:44:20+00:00"
+      "actualizado_en": "2026-11-12T11:12:01+00:00"
     },
     {
       "proveedor": "CV_NATURAL",
@@ -88825,7 +88835,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-11-02T23:44:20+00:00"
+      "actualizado_en": "2026-11-11T22:35:21+00:00"
     },
     {
       "proveedor": "CV NATURAL",
@@ -88868,7 +88878,7 @@
       "requiere_revision": true,
       "usable_directo": false,
       "origen": "catalogo_cvnatural_aprendido",
-      "actualizado_en": "2026-11-02T23:44:21+00:00"
+      "actualizado_en": "2026-11-12T11:12:02+00:00"
     },
     {
       "proveedor": "CV_NATURAL",
@@ -89357,6 +89367,39 @@
       }
     },
     {
+      "proveedor": "CV_NATURAL",
+      "proveedor_key": "cvnatural",
+      "codigo_buena_vida": "",
+      "producto_buena_vida": "INTEGRA GRANOLA PROTEICA DE BANANA Y CHOCOLATE",
+      "proveedor_operativo": "CV_NATURAL",
+      "proveedor_operativo_2": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "5128",
+      "producto_proveedor": "GRANOLA PROTEICA – BANANA Y CHOCOLATE – 700G – INTEGRA",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://www.cvnatural.com/product/granola-proteica-banana-y-chocolate-700g-integra/",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.7,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "GRANOLA PROTEICA – BANANA Y CHOCOLATE – 700G – INTEGRA"
+      },
+      "busqueda_usable": "GRANOLA PROTEICA – BANANA Y CHOCOLATE – 700G – INTEGRA",
+      "estado": "confirmado",
+      "confianza": 1,
+      "requiere_revision": false,
+      "usable_directo": true,
+      "origen": "piloto_web",
+      "actualizado_en": "2026-11-12T11:29:45+00:00",
+      "criterio_decision": {
+        "fecha": "2026-11-12",
+        "fuente": "web del proveedor en vivo (3 productos)",
+        "como": "mirado por el piloto contra la lista completa, no por parecido automatico",
+        "nota": "BV pide en kg; bolsa 700 g, igual que la de pasta de mani 1.5 kg -> 700g (12/11)"
+      }
+    },
+    {
       "proveedor": "CV NATURAL",
       "proveedor_key": "cvnatural",
       "codigo_buena_vida": "",
@@ -89414,27 +89457,37 @@
       }
     },
     {
-      "proveedor": "CV NATURAL",
+      "proveedor": "CV_NATURAL",
       "proveedor_key": "cvnatural",
       "codigo_buena_vida": "",
       "producto_buena_vida": "INTEGRA GRANOLA PROTEICA DE PASTA DE MANI X250G",
-      "proveedor_operativo": "CV NATURAL",
+      "proveedor_operativo": "CV_NATURAL",
       "proveedor_operativo_2": "",
-      "sku_proveedor": "3176",
-      "product_id_proveedor": "1491",
-      "producto_proveedor": "granola proteica - pasta de mani - 250g - integra",
-      "descripcion_proveedor": "Descripción",
-      "url_proveedor": "https://www.cvnatural.com/producto/1491/granola-proteica-pasta-de-mani-250g-integra",
-      "precio_referencia": "6.364,36",
-      "package_size": null,
-      "busqueda_usable": "1491",
-      "metodo_busqueda": "",
+      "sku_proveedor": "",
+      "product_id_proveedor": "1889",
+      "producto_proveedor": "GRANOLA PROTEICA – PASTA DE MANI – 250G – INTEGRA",
+      "descripcion_proveedor": "",
+      "url_proveedor": "https://www.cvnatural.com/product/granola-proteica-pasta-de-mani-250g-integra/",
+      "precio_referencia": "",
+      "package_size": {
+        "value": 0.25,
+        "family": "peso",
+        "multiplier": 1,
+        "title": "GRANOLA PROTEICA – PASTA DE MANI – 250G – INTEGRA"
+      },
+      "busqueda_usable": "GRANOLA PROTEICA – PASTA DE MANI – 250G – INTEGRA",
       "estado": "confirmado",
       "confianza": 1,
       "requiere_revision": false,
       "usable_directo": true,
-      "origen": "confirmado_por_usuario",
-      "actualizado_en": "2026-07-20T19:50:32+00:00"
+      "origen": "piloto_web",
+      "actualizado_en": "2026-11-12T11:29:45+00:00",
+      "criterio_decision": {
+        "fecha": "2026-11-12",
+        "fuente": "web del proveedor en vivo (3 productos)",
+        "como": "mirado por el piloto contra la lista completa, no por parecido automatico",
+        "nota": "ficha 12/11: mismo nombre y 250 g. La vieja (1491) ahora es aceite de jojoba"
+      }
     },
     {
       "proveedor": "CV_NATURAL",
@@ -153531,5 +153584,5 @@
       "actualizado_en": "2026-06-19T16:31:19+00:00"
     }
   ],
-  "actualizado_en": "2026-11-11T00:10:39+00:00"
+  "actualizado_en": "2026-11-12T11:29:46+00:00"
 }
