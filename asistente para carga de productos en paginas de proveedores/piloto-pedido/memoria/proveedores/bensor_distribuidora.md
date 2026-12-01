@@ -39,7 +39,7 @@
 - Pepas La Francia "x kg": el pedido ET pide 17-22 kg de cada una todas las veces. Es normal.
 - "ARBANI ALFAJOR BANADO CHOCO CON DDL" y "ARBANIT ALFAJOR RELLENO DE DDL" van los dos a
   "Arbajor Relleno de dulce de leche x 6" (equivalencia de Tati). Bensor no tiene banado.
-  Queda en 2 cajas; preguntado a Tati si es el mismo producto (L-019, L-041).
+  Tati 2026-12-01: es el MISMO producto, va 1 caja. Grabado en memoria/duplicados.json (L-042).
 - Pan Rustico Calabaza ya no esta; hay "Rustico Seleccion Calabaza y Mascabo" (otra linea).
 - Pampa Vida vainilla: no la tiene. La sugerencia apuntaba a la sin azucar: mal.
 - Levex viene en blister x 25 pares.

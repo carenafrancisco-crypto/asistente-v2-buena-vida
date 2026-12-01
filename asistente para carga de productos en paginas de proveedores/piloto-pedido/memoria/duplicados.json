@@ -1,0 +1,15 @@
+{
+ "_que_es": "Productos de Buena Vida que estan anotados dos veces en la planilla/Dux. El renglon de la izquierda NO se pide: lo cubre el otro. Lo lee preparar-pedido.py. Solo se agrega con la palabra de Tati.",
+ "duplicados": {
+  "ARBANI ALFAJOR BAÑADO CHOCO CON DULCE DE LECHE": {
+   "es_el_mismo_que": "ARBANIT ALFAJOR RELLENO DE DULCE DE LECHE",
+   "fecha": "2026-12-01",
+   "dijo_tati": "BAJA A UNA CAJA Y TENELO EN CUENTA PARA LA PROXIMA"
+  },
+  "ARBANI ALFAJOR BAÑADO CHOCOLATE DE PISTACHO": {
+   "es_el_mismo_que": "ARBANIT ALFAJOR RELLENO DE PISTACHO",
+   "fecha": "2026-11-11",
+   "dijo_tati": "los alfajores Arbanit de pistacho en el Trebol hay 38 y cargaste una caja (L-041)"
+  }
+ }
+}

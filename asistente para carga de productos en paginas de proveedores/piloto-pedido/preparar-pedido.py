@@ -34,6 +34,16 @@ from matcher_store import package_size_from_title, normalize_unit  # noqa: E402
 from server import unidades_a_comprar, to_base_amount  # noqa: E402
 
 SESION = os.path.join(RAIZ, "datos", "sesion_dashboard_asistente.json")
+DUPLICADOS = os.path.join(AQUI, "memoria", "duplicados.json")
+
+
+def clave_bv(nombre):
+    """Nombre BV comparable: sin acentos, mayusculas, espacios simples. El Excel trae la Ñ
+    rota ("BA�ADO"): se toma como N, igual que la Ñ buena."""
+    import unicodedata
+    s = str(nombre or "").replace("�", "N")
+    s = unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode()
+    return re.sub(r"[^A-Z0-9]+", " ", s.upper()).strip()
 
 
 def cuanto_comprar(cantidad, pack):
@@ -103,6 +113,11 @@ def main():
 
     items = orden["payload"]["contract"]["items"]
     revisar, avisos = [], []
+    # Renglones que la planilla tiene dos veces (Tati, 2026-12-01): se saltean, los cubre el otro.
+    dups = {}
+    if os.path.exists(DUPLICADOS):
+        dups = {clave_bv(k): v for k, v in
+                json.load(io.open(DUPLICADOS, encoding="utf-8")).get("duplicados", {}).items()}
 
     # 1. Quedarse con las lineas que tienen una equivalencia usable.
     usables = []
@@ -110,6 +125,12 @@ def main():
         mp = it.get("match_proveedor") or {}
         bv = it.get("producto_interno")
         nombre_prov = str(mp.get("nombre") or "")
+        dup = dups.get(clave_bv(bv))
+        if dup:
+            avisos.append({"bv": bv, "prov": nombre_prov, "cant": 0,
+                           "motivo": "NO SE PIDE: es el mismo producto que %s (Tati, %s)"
+                                     % (dup["es_el_mismo_que"], dup["fecha"])})
+            continue
         if not mp.get("product_id"):
             revisar.append({"bv": bv, "pide": it.get("cantidad"),
                             "motivo": "no hay equivalencia con este proveedor"})
@@ -241,8 +262,12 @@ def main():
     print("  lineas del pedido      : %d" % len(items))
     print("  se pueden cargar solas : %d" % len(cargar))
     print("  tiene que mirar Tati   : %d" % len(revisar))
-    if avisos:
-        print("  cargadas sin poder leer el envase (mirar en el informe): %d" % len(avisos))
+    sin_envase = sum(1 for a in avisos if a["motivo"].startswith("AVISAR"))
+    if sin_envase:
+        print("  cargadas sin poder leer el envase (mirar en el informe): %d" % sin_envase)
+    for a in avisos:
+        if a["motivo"].startswith("NO SE PIDE"):
+            print("  salteado (duplicado): %s" % a["bv"])
     print("  escrito: %s" % salida)
     print("  escrito: %s" % rev)
     return 0

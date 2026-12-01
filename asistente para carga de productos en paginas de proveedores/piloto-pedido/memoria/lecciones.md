@@ -631,3 +631,11 @@ sheets_orders.py): lo que no esta en Dux no se pide. No tocar la planilla Stock 
 Siguen pidiendose mal los codigos que en Dux son OTRO producto (Trini X400G=200G, Kony Life=Clasico): esos si los
 corrige Tati en la planilla.
 Ademas: con calor baja mucho la venta de alfajores (Tati). Un alfajor que falta no es urgente en verano.
+
+## L-042 (2026-12-01) Renglon duplicado en la planilla: no se suma, se saltea
+Bensor ET: "ARBANI ALFAJOR BANADO CHOCO CON DDL" (pide 6, stock 0) y "ARBANIT ALFAJOR RELLENO DE DDL"
+(pide 4) iban al mismo producto y se sumaron: 2 cajas. Tati: "BAJA A UNA CAJA Y TENELO EN CUENTA PARA LA
+PROXIMA". Es el mismo producto anotado dos veces; el de stock 0 es el fantasma (mismo caso que L-041).
+Ahora: `memoria/duplicados.json` lista esos renglones y preparar-pedido.py los saltea con aviso.
+Regla: si dos renglones BV van al mismo producto del proveedor y uno tiene stock 0 siempre, preguntar a
+Tati si es duplicado; con su si, se agrega a duplicados.json (nunca sin su palabra).
