@@ -1,1 +1,3 @@
 {"ts": "2026-11-09T23:57:37+00:00", "clave": "almacen-sj", "proveedor": "Almacen del Celiaco", "sucursal": "SAN JORGE", "armado_en": "2026-11-09T21:16:54.696Z", "comprado_en": "2026-11-09T23:57:37.491Z", "total_al_armar": null}
+{"ts": "2026-11-11T12:14:39+00:00", "clave": "almacen-et", "proveedor": "Almacen del Celiaco", "sucursal": "EL TREBOL", "armado_en": "2026-11-11T11:23:45.225Z", "comprado_en": "2026-11-11T12:14:39.900Z", "total_al_armar": null}
+{"ts": "2026-11-11T12:41:12+00:00", "clave": "bensor-et", "proveedor": "Bensor", "sucursal": "EL TREBOL", "armado_en": "2026-11-11T12:18:45.636Z", "comprado_en": "2026-11-11T12:41:12.730Z", "total_al_armar": 658367}
