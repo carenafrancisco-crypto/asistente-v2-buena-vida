@@ -9,6 +9,14 @@ Formato por entrada: que paso, que intente, que hace falta.
 
 ## Abierto
 
+### P-011 - Bensor (WooCommerce): dos falsos avisos (2026-12-01)
+
+1. `foto-carrito.js` saca la foto de la url de Odoo: en Bensor da "Oops, no se encontro la
+   pagina". Hace falta que use `/carrito/` cuando el carrito es tipo woo.
+2. `carrito-woo.js` marca "entro OTRO producto" cuando el proveedor solo renombro (mismo id).
+   Paso con 3 alfajores Doninas. Si el id coincide, deberia ser OK con aviso, no MAL.
+   Se corrigio a mano en `listas/bensor-et-resultado.json`.
+
 ### P-007 - [X CERRADO 2026-09-14] El acceso directo del escritorio
 
 Quedo andando. Lo que se hizo el 14/09:

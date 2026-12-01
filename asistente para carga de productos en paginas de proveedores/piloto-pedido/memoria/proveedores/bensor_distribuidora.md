@@ -17,18 +17,29 @@
 
 ## Como buscar en este proveedor
 
-_(completar en la primera corrida: el buscador acepta codigo o solo nombre? donde esta el
-input? los resultados salen en lista o hay que entrar a la ficha?)_
+- `/?s=<termino>&post_type=product` anda (probado 2026-12-01 con "arbanit", "pampa vida").
+  Si hay un solo resultado salta directo a la ficha. Muestra "N disponibles" (stock).
 
 ## Como nombra las cosas
 
-_(completar: patrones de nombre. Ej: pone la marca al final, usa "X 500g" con espacios,
-abrevia de tal forma...)_
+- Marca en el medio: "Pan Rustico La Francia Multicereal", "Leche Pampa Vida de Almendra...".
+- Renombra productos sin cambiar el id: el 2026-12-01 los alfajores Doninas pasaron de
+  "12 x 40 grs" a " x 40 grs" (id 11978/11980/11982). Son SUELTOS a $780, no caja.
+  carrito-woo.js lo marca "entro OTRO producto": es falso, comparar id y precio.
 
 ## Con que se traba
 
-_(completar: selectores que fallan, pasos que hay que repetir, timeouts)_
+- `foto-carrito.js` no sirve para Bensor: arma la url de Odoo y saca foto de un 404.
+  Para leer el carrito con precios: navegar a `/carrito/` y leer el texto de la pagina.
+- Login: `node login-proveedor.js bensor_distribuidora et|sj`. La cuenta se ve como
+  BUENAVIDA.SANJORGE aun para El Trebol (es la compartida).
 
 ## Productos trampa
 
-_(completar: duplicados, variantes que se confunden, packs con minimo de compra)_
+- Pepas La Francia "x kg": el pedido ET pide 17-22 kg de cada una todas las veces. Es normal.
+- "ARBANI ALFAJOR BANADO CHOCO CON DDL" y "ARBANIT ALFAJOR RELLENO DE DDL" van los dos a
+  "Arbajor Relleno de dulce de leche x 6" (equivalencia de Tati). Bensor no tiene banado.
+  Queda en 2 cajas; preguntado a Tati si es el mismo producto (L-019, L-041).
+- Pan Rustico Calabaza ya no esta; hay "Rustico Seleccion Calabaza y Mascabo" (otra linea).
+- Pampa Vida vainilla: no la tiene. La sugerencia apuntaba a la sin azucar: mal.
+- Levex viene en blister x 25 pares.
