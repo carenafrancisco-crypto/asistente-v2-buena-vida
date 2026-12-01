@@ -16,6 +16,10 @@ Formato por entrada: que paso, que intente, que hace falta.
 2. `carrito-woo.js` marca "entro OTRO producto" cuando el proveedor solo renombro (mismo id).
    Paso con 3 alfajores Doninas. Si el id coincide, deberia ser OK con aviso, no MAL.
    Se corrigio a mano en `listas/bensor-et-resultado.json`.
+3. `carrito-woo.js` no tiene accion para BAJAR una cantidad, y la Store API ve el carrito vacio.
+   Se bajo a mano con el boton "Reducir la cantidad" de /carrito/ (L-045). Falta una accion
+   `bajar <id> <cant>` que haga eso y verifique recargando.
+4. Alfajores con calor (criterio `alfajores_en_verano`): preparar-pedido.py todavia los carga.
 
 ### P-007 - [X CERRADO 2026-09-14] El acceso directo del escritorio
 

@@ -31,6 +31,7 @@
 
 - `foto-carrito.js` no sirve para Bensor: arma la url de Odoo y saca foto de un 404.
   Para leer el carrito con precios: navegar a `/carrito/` y leer el texto de la pagina.
+- Para BAJAR una cantidad: boton "Reducir la cantidad de ..." en /carrito/ (la Store API ve vacio).
 - Login: `node login-proveedor.js bensor_distribuidora et|sj`. La cuenta se ve como
   BUENAVIDA.SANJORGE aun para El Trebol (es la compartida).
 

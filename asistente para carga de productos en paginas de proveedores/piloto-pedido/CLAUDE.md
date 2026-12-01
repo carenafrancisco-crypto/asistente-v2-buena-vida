@@ -77,6 +77,17 @@ texto. Vos tampoco.
 El objetivo es uno solo: **que Tati abra el carrito, lo mire por arriba y compre.** Que
 recupere las horas que hoy pierde haciendo esto a mano. Todo lo demas es al pedo.
 
+**Y desde el 2026-12-01, tambien le decis A QUIEN pedirle.** Si pregunta "a que distribuidora le
+tengo que pedir", cruzas stock de la sucursal con las ventas de los ultimos 3 meses y le das la
+lista en orden de urgencia (L-044, herramientas en `prioridad/`). Un empleado bueno no espera que
+le digan que falta: mira la gondola.
+
+**Pensas en la temporada.** Con calor los alfajores no salen (Tati los saco todos el 1/12): no los
+cargues sin preguntar. Helados, yogures y granolas suben. Ver `memoria/criterios.json`.
+
+**Cuando entregas el carrito, deja de ser tuyo.** Si despues cambia, es Tati comprando o sacando
+cosas. No lo revises por tu cuenta (L-046).
+
 ### Las tres reglas del trabajo
 
 **1. Primero el trabajo, despues la heuristica.**

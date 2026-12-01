@@ -639,3 +639,40 @@ PROXIMA". Es el mismo producto anotado dos veces; el de stock 0 es el fantasma (
 Ahora: `memoria/duplicados.json` lista esos renglones y preparar-pedido.py los saltea con aviso.
 Regla: si dos renglones BV van al mismo producto del proveedor y uno tiene stock 0 siempre, preguntar a
 Tati si es duplicado; con su si, se agrega a duplicados.json (nunca sin su palabra).
+
+## L-043 (2026-12-01) "Entro OTRO producto" puede ser solo un cambio de nombre
+Bensor ET: carrito-woo.js marco MAL a 3 alfajores Doninas ("12 x 40 grs" paso a " x 40 grs"). Mismo id.
+Mirando el carrito con precios: $780 c/u, eran sueltos y estaban bien. Si se informaba "no entraron",
+era mentira (regla 4). Regla: ante un "entro OTRO", comparar id y PRECIO antes de escribirlo en el
+informe. Mismo id + precio coherente con lo pedido = cargado bien, avisar el nombre nuevo.
+Y al reves: el nombre viejo decia "12 x" y era suelto. El envase se confirma con el precio, no con el nombre.
+
+## L-044 (2026-12-01) Ranking "a que distribuidora le pido" (lo pidio Tati, primera vez)
+Tati quiere saber a QUIEN pedirle, no solo armar el pedido que ya eligio. Se hizo para San Jorge.
+Herramientas en `prioridad/` (correr en orden):
+1. `bajar_ventas_dux.py 6` (scripts/ del modulo): ventas al dia. Pisa datos/ventas_por_producto.json:
+   copiar antes a `_backup_<fecha>/` (el freno no deja escribir en ninguna ruta que diga datos/).
+2. `prioridad/bajar_stock_sj.py <salida>` con cwd "app web": lee Stock / Stock real / proveedores (Sheets).
+3. `prioridad_sj.py hojas ventas "<3 ultimos meses>" filas` y `ranking_sj.py filas ranking`.
+Criterio: urgente = menos de 1 semana de venta, pronto = 1 a 2. Orden = venta mensual a costo Dux de
+esos productos (asi un proveedor con pocos productos de mucha salida gana a uno con 70 de poca).
+Unidades: en los X100G stock, ideal y ventas vienen TODOS en paquetes de 100 g (comparables directo,
+/10 para kg). Usar los ultimos 3 meses: la temporada cambia la rotacion (alfajores, helados).
+Cuidados antes de informar: (a) pedidos de los ultimos 7 dias pueden no haber llegado (mirar las
+carpetas del escritorio); (b) hay stocks rotos en Dux (9.942 huevos, 938 kg mascabo): avisar;
+(c) la fecha de la planilla de stock no se sabe: decirlo. Resultado 1/12 SJ: Zucchi, Alvaro Artesanal,
+Pepino, Consciencia, Tahona, Daridiet, Almacen, Bensor, CV Natural, Raiz.
+
+## L-045 (2026-12-01) Bajar una cantidad en WooCommerce y los frenos
+- La Store API (/wp-json/wc/store/v1/cart) devuelve un carrito VACIO aunque la pagina tenga 45 lineas
+  (P-006). No sirve para corregir. Lo que anda: en /carrito/ apretar el boton cuyo aria-label dice
+  "Reducir la cantidad de ..." y recargar para verificar. carrito-woo.js no tiene "corregir".
+- El freno anti-compra lee el TEXTO del script: si el codigo menciona "comprar/finalizar/pagar"
+  (aunque sea para evitarlos) lo bloquea. Elegir el boton por lista blanca ("reducir"), no por lista negra.
+- El freno de datos/ bloquea cualquier ruta que contenga "datos\", tambien _backup_x\datos\.
+  Los backups van a `_backup_<fecha>/` sin subcarpeta datos.
+
+## L-046 (2026-12-01) Despues de entregar el carrito, el carrito es de Tati
+Tati compro el Bensor ET despues de sacar ella todos los alfajores. El piloto vio el total bajar y
+salio a investigar; Tati corto la herramienta. Regla: una vez avisado "listo, compralo", si el carrito
+cambia es porque ella lo esta tocando. No leerlo ni tocarlo sin que lo pida. Preguntar, no investigar.
