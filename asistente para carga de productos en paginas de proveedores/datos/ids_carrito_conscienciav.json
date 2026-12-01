@@ -107,6 +107,12 @@
   "tiene_variantes": true,
   "visto": "2026-11-09"
  },
+ "3630": {
+  "product_id": "3630",
+  "nombre": "Pizza c/QUESO VEGAN x300g - Naturalrroz",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
  "3665": {
   "product_id": "3665",
   "nombre": "Repelente natural - Sri Sri",
@@ -437,6 +443,12 @@
   "tiene_variantes": true,
   "visto": "2026-11-09"
  },
+ "4628": {
+  "product_id": "3418",
+  "nombre": "Falafel x300g - Mundo Vegetal",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
  "4696": {
   "product_id": "3486",
   "nombre": "Kefir de ARANDANOS x934ml - Sr Kefir",
@@ -473,6 +485,12 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "4735": {
+  "product_id": "3525",
+  "nombre": "Medallones de QUINOA y AZDUKI x4u - Nutree",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
  "4737": {
   "product_id": "3527",
   "nombre": "Medallones de QUINOA y ESPINACA x4u - Nutree",
@@ -485,6 +503,18 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "4750": {
+  "product_id": "3540",
+  "nombre": "Milanesas de CALABAZA x4u - Mundo Vegetal",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
+ "4753": {
+  "product_id": "3543",
+  "nombre": "Milanesas de ESPINACA x4u - Mundo Vegetal",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
  "4758": {
   "product_id": "3548",
   "nombre": "Milanesas veggies CLASICAS x2u - Nutree",
@@ -496,6 +526,12 @@
   "nombre": "Milanesas veggies ESPINACA x2u - Nutree",
   "tiene_variantes": true,
   "visto": "2026-11-09"
+ },
+ "4761": {
+  "product_id": "3551",
+  "nombre": "ÑOQUIS de ESPINACA SIN TACC x500g - Orali",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
  },
  "4762": {
   "product_id": "3552",
@@ -593,11 +629,23 @@
   "tiene_variantes": true,
   "visto": "2026-11-09"
  },
+ "4873": {
+  "product_id": "3663",
+  "nombre": "Rebozador PROTEICO x350g - Mundo Vegetal",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
  "4902": {
   "product_id": "3692",
   "nombre": "Salmas Galletitas Horneadas - Zenissimo",
   "tiene_variantes": true,
   "visto": "2026-09-16"
+ },
+ "4921": {
+  "product_id": "3711",
+  "nombre": "Tapa de empanadas SIN TACC - Orali",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
  },
  "4925": {
   "product_id": "3715",
@@ -935,6 +983,12 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "5567": {
+  "product_id": "4357",
+  "nombre": "Yogur natural x200g - Diletto",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
  "7630": {
   "product_id": "7630",
   "nombre": "Caja x10 barritas - PROTEICA BANANA - AFA - Integra",
@@ -1031,6 +1085,12 @@
   "tiene_variantes": true,
   "visto": "2026-09-16"
  },
+ "8939": {
+  "product_id": "7729",
+  "nombre": "Mix CHOP SUEY CONGELADO x1kg - Conosud",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
  "8943": {
   "product_id": "7733",
   "nombre": "Mix p/TACOS CONGELADO x1kg - Conosud",
@@ -1073,11 +1133,41 @@
   "tiene_variantes": true,
   "visto": "2026-11-09"
  },
+ "10422": {
+  "product_id": "9212",
+  "nombre": "Citrato de magnesio x 50 capsulas- ALUNEXA",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
+ "10465": {
+  "product_id": "9255",
+  "nombre": "Cafe COLOMBIA MOLIDO x250g - Ruffo",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
+ "10481": {
+  "product_id": "9271",
+  "nombre": "Caja x12u - Barrita PROTEICA de CACAO - Nutriraw",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
+ "10487": {
+  "product_id": "9277",
+  "nombre": "PANCAKES PROTEICO sabor VAINILLA x400g Premezcla - Granger",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
  "10507": {
   "product_id": "9297",
   "nombre": "Creatina micronizada x300g - Granger",
   "tiene_variantes": true,
   "visto": "2026-11-09"
+ },
+ "10512": {
+  "product_id": "9302",
+  "nombre": "Citrato de magnesio x144g - Granger",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
  },
  "10618": {
   "product_id": "9408",
@@ -1103,6 +1193,12 @@
   "tiene_variantes": true,
   "visto": "2026-11-09"
  },
+ "10699": {
+  "product_id": "9489",
+  "nombre": "Granola MULTI FIBRA s/AZUCAR  x230g - San Lucas",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
  "10701": {
   "product_id": "9491",
   "nombre": "Yogur batido PROTEICO s/AZUCAR - Dahi",
@@ -1121,11 +1217,53 @@
   "tiene_variantes": true,
   "visto": "2026-11-09"
  },
+ "10709": {
+  "product_id": "9499",
+  "nombre": "Fideos PROTEICOS de ARVEJA x250g - Ceral",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
+ "10728": {
+  "product_id": "9518",
+  "nombre": "Caja x10u barritas PROTEICAS - SALTED CARAMEL - 2Good",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
+ "10732": {
+  "product_id": "9522",
+  "nombre": "Caja x12 alfajores - CHOCOLATE - LadduBar",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
+ "10740": {
+  "product_id": "9530",
+  "nombre": "Untable sabor MANTECA x90g - Nuts",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
+ "10741": {
+  "product_id": "9531",
+  "nombre": "Madurado de CAJU CLASICO x150g - Nuts",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
+ "10748": {
+  "product_id": "9538",
+  "nombre": "Madurado de CAJU sabor FINAS HIERBAS x150g - Nuts",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
  "10816": {
   "product_id": "9606",
   "nombre": "Crema de CAJU sabor FINAS HIERBAS - Vivet",
   "tiene_variantes": true,
   "visto": "2026-11-09"
+ },
+ "10817": {
+  "product_id": "9607",
+  "nombre": "Crema de CAJU sabor CAPRESSE - Vivet",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
  },
  "10818": {
   "product_id": "9608",
@@ -1138,5 +1276,29 @@
   "nombre": "Crema de CAJU sabor ACEITUNAS - Vivet",
   "tiene_variantes": true,
   "visto": "2026-11-09"
+ },
+ "10820": {
+  "product_id": "9610",
+  "nombre": "Caja x10 barritas PROTEICAS - CHOCOLATE  y ALMENDRAS -  Vancouver",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
+ "10842": {
+  "product_id": "9632",
+  "nombre": "Caja x8 alfajores - MOUSSE de AVELLANAS - Felices",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
+ "10875": {
+  "product_id": "9665",
+  "nombre": "Bebida HYDRO PROTEIN - UVA - Moving",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
+ },
+ "10876": {
+  "product_id": "9666",
+  "nombre": "Bebida HYDRO PROTEIN - MANDARINA - Moving",
+  "tiene_variantes": true,
+  "visto": "2026-11-23"
  }
 }

@@ -1,5 +1,71 @@
 {
- "crackitas": [],
- "pepas membrillo kapac": [],
- "budin vainilla cookies": []
+ "quesitas": [],
+ "bizcochitos": [
+  {
+   "cod": "02001",
+   "nombre": "Smams Bizcochitos Dulces X 150 Gr",
+   "precio": "$1,900",
+   "sin_impuestos": "$1,570.25"
+  },
+  {
+   "cod": "02004",
+   "nombre": "Caja Bizcochitos Dulces X 160 Gr X 36 U Aldana",
+   "precio": "$116,700",
+   "sin_impuestos": "$96,446.28"
+  },
+  {
+   "cod": "02063",
+   "nombre": "Bizcochitos Dulces X 160 Gr Aldana",
+   "precio": "$3,400",
+   "sin_impuestos": "$2,809.92"
+  },
+  {
+   "cod": "03050",
+   "nombre": "Caja Bizcochitos Salados X 160 Gr X 36 U Aldana",
+   "precio": "$116,700",
+   "sin_impuestos": "$96,446.28"
+  },
+  {
+   "cod": "03060",
+   "nombre": "Bizcochitos Salados X 160 G Aldana",
+   "precio": "$3,400",
+   "sin_impuestos": "$2,809.92"
+  },
+  {
+   "cod": "03085",
+   "nombre": "Bizcochitos De Grasa X 200 G Natuzen",
+   "precio": "$2,250",
+   "sin_impuestos": "$1,859.50"
+  },
+  {
+   "cod": "03092",
+   "nombre": "Bizcochitos Con Semillas Salados X 150 Gr Dimax",
+   "precio": "$2,650",
+   "sin_impuestos": "$2,190.08"
+  },
+  {
+   "cod": "03134",
+   "nombre": "Bizcochitos De Queso X 180gr Natuzen",
+   "precio": "$2,250",
+   "sin_impuestos": "$1,859.50"
+  },
+  {
+   "cod": "03150",
+   "nombre": "Bizcochitos Sabor Queso Caja X200g Dimax",
+   "precio": "$2,800",
+   "sin_impuestos": "$2,314.05"
+  },
+  {
+   "cod": "23509",
+   "nombre": "Bizcochitos Salados X3u 100g Cresfood",
+   "precio": "$1,550",
+   "sin_impuestos": "$1,280.99"
+  },
+  {
+   "cod": "23510",
+   "nombre": "Bizcochitos Azucardos Pre Cocid X12u 360g Cresfood",
+   "precio": "$5,050",
+   "sin_impuestos": "$4,173.55"
+  }
+ ]
 }

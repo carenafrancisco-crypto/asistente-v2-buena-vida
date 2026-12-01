@@ -1,273 +1,419 @@
 {
- "leche de coco": [
+ "integra": [
   {
-   "nombre": "Leche de Coco Clasica Vegana Sin Tacc “Dicomere” x 150gr x 12 Unidades",
-   "precio": "$ 67.466,00",
+   "nombre": "BARRAS DE DULCE DE LECHE – 15U – INTEGRA",
+   "precio": "$ 12.980,88",
    "stock": ""
   },
   {
-   "nombre": "Leche de Coco Clasica Vegana Sin Tacc “Dicomere” x 150gr",
-   "precio": "$ 5.918,00",
+   "nombre": "GALLETITA 100% INTEGRAL DE LIMON Y AMAPOLA – 200GR – INTEGRA",
+   "precio": "$ 2.287,90",
    "stock": ""
   },
   {
-   "nombre": "0597-Leche De Coco “Kerala” x 400 Ml",
-   "precio": "$ 3.980,00",
+   "nombre": "BARRAS PROTEICAS DULCE DE LECHE – 10U – INTEGRA",
+   "precio": "$ 15.458,72",
    "stock": ""
   },
   {
-   "nombre": "0446 -Leche de Coco Sin Azúcar “Cocoon” x 1L x 8 Unidades",
-   "precio": "$ 26.760,00",
+   "nombre": "BARRA AFA PROTEICA ARANDANOS – 10U – SOMOS INTEGRA",
+   "precio": "$ 16.746,16",
    "stock": ""
   },
   {
-   "nombre": "0445 -Leche de Coco Sin Azúcar “Cocoon” x 1L x 1 Unidad",
-   "precio": "$ 3.486,00",
+   "nombre": "El precio original era: $ 16.746,16.",
+   "precio": "$ 8.373,08",
    "stock": ""
   },
   {
-   "nombre": "0385 -Leche de Coco en Polvo x 1 kg",
-   "precio": "$ 22.583,00",
+   "nombre": "GRANOLA PROTEICA – PASTA DE MANI – 700G – INTEGRA",
+   "precio": "$ 14.222,08",
    "stock": ""
   },
   {
-   "nombre": "Leche de Caju Sin Azúcar “Cocoon” x 1L x 8 Unidades",
-   "precio": "$ 26.760,00",
+   "nombre": "GRANOLA PROTEICA – BANANA Y CHOCOLATE – 700G – INTEGRA",
+   "precio": "$ 14.222,08",
    "stock": ""
   },
   {
-   "nombre": "Leche de Caju Sin Azúcar “Cocoon” x 1L x 1 Unidad",
-   "precio": "$ 3.486,00",
+   "nombre": "BARRA CHOCOLATE Y PASTA DE MANI – 12U – SOMOS INTEGRA",
+   "precio": "$ 18.550,75",
    "stock": ""
   },
   {
-   "nombre": "Leche de Almendras y Vainilla “Cocoon” x 1L x 8 Unidades",
-   "precio": "$ 26.760,00",
+   "nombre": "BARRAS PROTEICAS PASTA DE MANI Y BANANA – 10U – SOMOS INTEGRA",
+   "precio": "$ 15.458,72",
    "stock": ""
   },
   {
-   "nombre": "Leche de Almendras y Vainilla “Cocoon” x 1L x 1 Unidad",
-   "precio": "$ 3.486,00",
+   "nombre": "BARRA CHOCOLATE Y AVELLANAS – 12U – SOMOS INTEGRA",
+   "precio": "$ 18.550,75",
    "stock": ""
   },
   {
-   "nombre": "Leche de Almendras y Chocolate “Cocoon” x 1L x 8 Unidades",
-   "precio": "$ 26.760,00",
+   "nombre": "BARRA CHOCOLATE, BANANA Y DULCE DE LECHE – 12U – SOMOS INTEGRA",
+   "precio": "$ 18.550,75",
    "stock": ""
   },
   {
-   "nombre": "Leche de Almendras y Chocolate “Cocoon” x 1L x 1 Unidad",
-   "precio": "$ 3.486,00",
+   "nombre": "BARRA CHOCOLATE, COCO Y DULCE DE LECHE – 12U – SOMOS INTEGRA",
+   "precio": "$ 18.550,75",
    "stock": ""
   },
   {
-   "nombre": "0444 -Leche de Almendras Sin Azúcar “Cocoon” x 1L x 8 Unidades",
-   "precio": "$ 26.760,00",
+   "nombre": "SPAGUETTI DE SEMOLIN INTEGRAL TRADICIONAL – 227 GR – MI FIDEO",
+   "precio": "$ 1.528,72",
    "stock": ""
   },
   {
-   "nombre": "0443 -Leche de Almendras Sin Azúcar “Cocoon” x 1L x 1 Unidad",
-   "precio": "$ 3.486,00",
+   "nombre": "SPAGUETTI DE SEMOLIN INTEGRAL MORRON – 227 GR – MI FIDEO",
+   "precio": "$ 1.560,10",
    "stock": ""
   },
   {
-   "nombre": "0441 -Leche de Almendras Original “Cocoon” x 1L x 8 Unidades",
-   "precio": "$ 26.760,00",
+   "nombre": "SPAGUETTI DE SEMOLIN INTEGRAL ESPINACA – 227 GR – MI FIDEO",
+   "precio": "$ 1.560,10",
    "stock": ""
   },
   {
-   "nombre": "0442 -Leche de Almendras Original “Cocoon” x 1L x 1 Unidad",
-   "precio": "$ 3.486,00",
+   "nombre": "GRANOLA SIN TACC – 250G – INTEGRA",
+   "precio": "$ 5.874,79",
    "stock": ""
   },
   {
-   "nombre": "Alfajor de Dulce de Leche y Coco x 8 unidades",
-   "precio": "$ 7.918,00",
+   "nombre": "GRANOLA PROTEICA – PASTA DE MANI – 250G – INTEGRA",
+   "precio": "$ 5.874,79",
+   "stock": ""
+  },
+  {
+   "nombre": "GRANOLA CLASICA – 1K – INTEGRA",
+   "precio": "$ 14.222,34",
+   "stock": ""
+  },
+  {
+   "nombre": "GRANOLA PROTEICA – BANANA Y CHOCOLATE – 250G – INTEGRA",
+   "precio": "$ 5.874,79",
+   "stock": ""
+  },
+  {
+   "nombre": "GRANOLA CLASICA – 350G – INTEGRA",
+   "precio": "$ 5.874,79",
+   "stock": ""
+  },
+  {
+   "nombre": "GRANOLA CHOCOLATE – 350G – INTEGRA",
+   "precio": "$ 5.874,79",
+   "stock": ""
+  },
+  {
+   "nombre": "GRANOLA CHOCOLATE – 1K – INTEGRA",
+   "precio": "$ 14.222,34",
+   "stock": ""
+  },
+  {
+   "nombre": "GALLETITAS DULCES INTEGRALES- CON ALMENDRA, MIEL Y FRUTA – 1 KG – ZELFA",
+   "precio": "$ 8.611,81",
+   "stock": ""
+  },
+  {
+   "nombre": "GALLETITAS DULCES INTEGRALES – SIN AZUCAR DE COCO – 1 KG – ZELFA",
+   "precio": "$ 8.611,81",
+   "stock": ""
+  },
+  {
+   "nombre": "GALLETITA 100% INTEGRAL DE MANI Y ALMENDRAS – 200GR – INTEGRA",
+   "precio": "$ 2.287,90",
    "stock": ""
   }
  ],
- "sal marina": [
+ "arandanos": [
   {
-   "nombre": "Barritas Saludables Almendra y Sal Marina DISPLAYS X 12U",
-   "precio": "$ 11.299,00",
+   "nombre": "BARRA AFA PROTEICA ARANDANOS – 10U – SOMOS INTEGRA",
+   "precio": "$ 16.746,16",
    "stock": ""
   },
   {
-   "nombre": "0490-Sal Marina Fina Premium x 1 Kilo",
-   "precio": "$ 2.216,00",
+   "nombre": "El precio original era: $ 16.746,16.",
+   "precio": "$ 8.373,08",
    "stock": ""
   },
   {
-   "nombre": "0491-Sal Marina “Macrozen” GRUESA sin T.A.C.C x 500 gr",
-   "precio": "$ 2.002,00",
+   "nombre": "MY FIRST VEGGIE SNACK – BATATA Y ARANDANOS – 150G – SMOOKIES",
+   "precio": "$ 5.285,28",
    "stock": ""
   },
   {
-   "nombre": "0489-Sal Marina “Macrozen” FINA sin T.A.C.C x 500 gr",
-   "precio": "$ 2.002,00",
+   "nombre": "PEPAS DE ARÁNDANOS – 1 KG – ZELFA",
+   "precio": "$ 10.379,39",
+   "stock": ""
+  },
+  {
+   "nombre": "MERMELADA DE ARANDANOS CON STEVIA – 360G – KONY",
+   "precio": "$ 7.085,11",
+   "stock": ""
+  },
+  {
+   "nombre": "MERMELADA ARANDANOS CON STEVIA – 360 G – DONA MAGDALENA",
+   "precio": "$ 7.698,54",
+   "stock": ""
+  },
+  {
+   "nombre": "ICE TEA FLOWER FRESH – HIBISCUS, MANZANA, ARANDANOS Y FRUTILLA – 10SAQ – 20G – HEREDIA",
+   "precio": "$ 2.012,65",
+   "stock": ""
+  },
+  {
+   "nombre": "GALLETITA 100% INTEGRAL DE CHIA Y ARANDANOS – 200GR – INTEGRA",
+   "precio": "$ 2.287,90",
+   "stock": ""
+  },
+  {
+   "nombre": "GALLETITA 100% INTEGRAL DE CHIA Y ARANDANOS – 72G – INTEGRA",
+   "precio": "$ 1.174,87",
+   "stock": ""
+  },
+  {
+   "nombre": "BARRAS SIN TACC SEMILLAS Y ARÁNDANOS – 10U – INTEGRA",
+   "precio": "$ 11.748,71",
+   "stock": ""
+  },
+  {
+   "nombre": "BARRAS DE CAJU Y ARANDANOS – 15U – INTEGRA",
+   "precio": "$ 12.980,88",
+   "stock": ""
+  },
+  {
+   "nombre": "BARRAS PROTEICAS PASTA DE MANI Y ARANDANOS – 10U – INTEGRA",
+   "precio": "$ 15.458,72",
+   "stock": ""
+  },
+  {
+   "nombre": "BARRAS DE GIRASOL Y ARANDANOS – 10U – INTEGRA",
+   "precio": "$ 12.980,88",
+   "stock": ""
+  },
+  {
+   "nombre": "BANDEJA PEPAS DE ARANDANOS Y CHIA – 180G – ZELFA",
+   "precio": "$ 2.890,15",
+   "stock": ""
+  },
+  {
+   "nombre": "FRUTOS ROJOS LIOFILIZADOS PREMIUM – 20G – POMONA",
+   "precio": "$ 7.260",
+   "stock": ""
+  },
+  {
+   "nombre": "ALOE VERA BERRIES – 250 ML – NATIER",
+   "precio": "$ 10.070,40",
+   "stock": ""
+  },
+  {
+   "nombre": "ALOE VERA BERRIES – 500 ML – NATIER",
+   "precio": "$ 16.993,01",
+   "stock": ""
+  },
+  {
+   "nombre": "SHAMPOO SIN SULFATOS – ARANDANOS – 350 ML – FRENZZI",
+   "precio": "$ 11.106,80",
+   "stock": "0"
+  },
+  {
+   "nombre": "CREMA CORPORAL – COCO Y ARANDANOS – 300 ML – FRENZZI",
+   "precio": "$ 9.148,10",
+   "stock": "0"
+  },
+  {
+   "nombre": "CAPSULAS DE ARANDANOS – 50C – NATIER",
+   "precio": "$ 17.307,69",
+   "stock": "0"
+  },
+  {
+   "nombre": "ACONDICIONADOR – ARANDANOS – 350 ML – FRENZZI",
+   "precio": "$ 8.486,26",
+   "stock": "0"
+  }
+ ],
+ "garbanzo": [
+  {
+   "nombre": "PASTA SECA DE GARBANZO – 284 GR – LEGUME",
+   "precio": "$ 3.853,85",
+   "stock": ""
+  },
+  {
+   "nombre": "PASTA SECA DE ARVEJA – 284 GR – LEGUME",
+   "precio": "$ 3.853,85",
+   "stock": ""
+  },
+  {
+   "nombre": "PASTA SECA DE KALE Y SPIRULINA – 284 GR – LEGUME",
+   "precio": "$ 3.853,85",
+   "stock": ""
+  },
+  {
+   "nombre": "PASTA SECA DE LENTEJA – 284 GR – LEGUME",
+   "precio": "$ 5.033,60",
+   "stock": ""
+  },
+  {
+   "nombre": "FIDEOS DE ARROZ CON HUEVO SPAGHETTI – 500G – BLUE PATNA",
+   "precio": "$ 4.893,60",
+   "stock": ""
+  },
+  {
+   "nombre": "PASTA DE SEMOLA – PENNE RIGATE – 500 G – MULINI",
+   "precio": "$ 1.444,01",
+   "stock": ""
+  },
+  {
+   "nombre": "PASTA SECA POROTOS ROJOS – 284 GR – LEGUME",
+   "precio": "$ 3.853,85",
+   "stock": ""
+  },
+  {
+   "nombre": "SPAGHETTI DE ARROZ – 280 GRS- PARTY BECK",
+   "precio": "$ 3.055,95",
    "stock": ""
   }
  ],
- "premezcla universal": [
+ "poroto": [
   {
-   "nombre": "Premezcla Universal con Psyllium Husk x 450gr x 12 Unidades",
-   "precio": "$ 19.040,00",
+   "nombre": "PASTA SECA POROTOS ROJOS – 284 GR – LEGUME",
+   "precio": "$ 3.853,85",
    "stock": ""
   },
   {
-   "nombre": "Premezcla Universal con Psyllium Husk x 450gr",
-   "precio": "$ 1.762,00",
+   "nombre": "PASTA SECA DE POROTOS NEGROS – 284 GR – LEGUME",
+   "precio": "$ 3.853,85",
+   "stock": ""
+  },
+  {
+   "nombre": "CAPSULAS DE CAFE VERDE – 50C – NATIER",
+   "precio": "$ 15.104,90",
+   "stock": ""
+  },
+  {
+   "nombre": "CAPSULAS DE CAFE VERDE PLUS – 50C – NATIER",
+   "precio": "$ 15.734,27",
+   "stock": ""
+  }
+ ],
+ "chia": [
+  {
+   "nombre": "SEMILLA DE CHIA – 250G – SOL AZTECA",
+   "precio": "$ 2.752,75",
+   "stock": ""
+  },
+  {
+   "nombre": "PREMIUM ORGANIC COOKIES – LIMON Y CHIA – 120G – SMOOKIES",
+   "precio": "$ 2.658,37",
+   "stock": ""
+  },
+  {
+   "nombre": "PASTA FUSILLI MULTICEREAL CHIA – 300G – WAKAS",
+   "precio": "$ 3.114,54",
+   "stock": ""
+  },
+  {
+   "nombre": "MIX TRES SEMILLAS – LINO, SÉSAMO, CHÍA – 250G – SOL AZTECA",
+   "precio": "$ 2.595,45",
+   "stock": ""
+  },
+  {
+   "nombre": "MIX DE FIBRAS NATURALES – CHIA, SESAMO, LINO – 250G – SOL AZTECA",
+   "precio": "$ 2.595,45",
+   "stock": ""
+  },
+  {
+   "nombre": "MIX CUATRO SEMILLAS – LINO, SÉSAMO, CHÍA, GIRASOL – 250G – SOL AZTECA",
+   "precio": "$ 2.595,45",
+   "stock": ""
+  },
+  {
+   "nombre": "GALLETITA 100% INTEGRAL DE CHIA Y ARANDANOS – 72G – INTEGRA",
+   "precio": "$ 1.174,87",
+   "stock": ""
+  },
+  {
+   "nombre": "GALLETITA 100% INTEGRAL DE CHIA Y ARANDANOS – 200GR – INTEGRA",
+   "precio": "$ 2.287,90",
+   "stock": ""
+  },
+  {
+   "nombre": "CHIA TRITURADA – 1K – SOL AZTECA",
+   "precio": "$ 7.786,35",
+   "stock": ""
+  },
+  {
+   "nombre": "CAPSULAS DE CHIA – 60 COMPRIMIDOS OMEGA 3 Y VIT- E – SOL AZTECA",
+   "precio": "$ 14.628,90",
+   "stock": ""
+  },
+  {
+   "nombre": "BANDEJA PEPAS DE ARANDANOS Y CHIA – 180G – ZELFA",
+   "precio": "$ 2.890,15",
+   "stock": ""
+  },
+  {
+   "nombre": "ACEITE DE CHIA – 150 CC – SOL AZTECA",
+   "precio": "$ 6.921,20",
+   "stock": ""
+  },
+  {
+   "nombre": "ACEITE DE CHIA – 250 CC – SOL AZTECA",
+   "precio": "$ 11.325,60",
+   "stock": ""
+  },
+  {
+   "nombre": "CAJA BARRITAS HIGH PROTEIN + OMEGA 3 – 12 U – SOL AZTCA",
+   "precio": "$ 20.999,03",
+   "stock": ""
+  },
+  {
+   "nombre": "OMEGA 3 VEGETAL – SABOR CACAO – 250 ML – NATIER",
+   "precio": "$ 37.762,24",
    "stock": ""
   }
  ],
  "quinoa": [
   {
-   "nombre": "927 – Grisines Italianos Quinoa x 1kg Integral",
-   "precio": "$ 8.878,00",
+   "nombre": "LECHE DE QUINOA – 1L – BIBA",
+   "precio": "$ 3.283,41",
    "stock": ""
   },
   {
-   "nombre": "859 Penne Multicereal con Quinoa x 300 gr “WAKAS” x 12u",
-   "precio": "$ 41.823,00",
+   "nombre": "DESODORANTE ROLL QUINOA Y PREBIÓTICO – 60ML – BOTANIKA",
+   "precio": "$ 11.013,98",
    "stock": ""
   },
   {
-   "nombre": "858 Penne Multicereal con Quinoa x 300 gr “WAKAS”",
-   "precio": "$ 3.593,00",
+   "nombre": "SEMILLA DE QUINOA – 250G – SOL AZTECA",
+   "precio": "$ 4.089,80",
    "stock": ""
   },
   {
-   "nombre": "841 – Premezlca Hamburguesa de Quinoa Real x 375gr",
-   "precio": "$ 8.045,31",
+   "nombre": "PASTA FUSILLI MULTICEREAL QUINOA – 300G – WAKAS",
+   "precio": "$ 3.114,54",
    "stock": ""
   },
   {
-   "nombre": "842 – Premezcla Brownie de Quinoa Real x 270gr",
-   "precio": "$ 11.422,30",
+   "nombre": "BARRAS PROTEICAS 30% COCO – 12U – VITA",
+   "precio": "$ 26.136",
    "stock": ""
   },
   {
-   "nombre": "839 – Pasta 95% Quinoa Real Roja x 227gr",
-   "precio": "$ 5.131,80",
+   "nombre": "SHAMPOO SOLIDO DETOX USO DIARIO – 90 GRS – BOTANIKA",
+   "precio": "$ 18.251,75",
    "stock": ""
   },
   {
-   "nombre": "838 – Pasta 95% Quinoa Real Negra x 227gr",
-   "precio": "$ 5.131,80",
-   "stock": ""
+   "nombre": "PASTA PENNE MULTI CEREAL QUINOA – 300G – WAKAS",
+   "precio": "$ 3.114,54",
+   "stock": "0"
   },
   {
-   "nombre": "837 – Pasta 95% Quinoa Real Blanca x 227gr",
-   "precio": "$ 5.131,80",
-   "stock": ""
-  },
-  {
-   "nombre": "840 – Hummus de Quinoa Real y Garbanzo x180gr",
-   "precio": "$ 3.948,71",
-   "stock": ""
-  },
-  {
-   "nombre": "Harina de Quinoa x 2 Kilos",
-   "precio": "$ 1.010,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0080 -Semilla de Quinoa Negra x 1 Kilo",
-   "precio": "$ 10.349,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0570 Pasta de Legumbre Alubia y Quinoa x 300 gr “WAKAS” x 12 Unidades",
-   "precio": "$ 57.174,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0569 Fusilli Multicereal con Quinoa x 300 gr “WAKAS” x 12 Unidades",
-   "precio": "$ 41.823,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0081 -Semilla de Quinoa Roja x 1 kilo",
-   "precio": "$ 10.349,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0571 Pasta de Legumbre Alubia y Quinoa x 300 gr “WAKAS”",
-   "precio": "$ 4.408,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0568 Fusilli Multicereal con Quinoa x 300 gr “WAKAS”",
-   "precio": "$ 3.012,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0058 Fideo Laminado Integral con Quinoa x 400gr “Colonia Matilde”",
-   "precio": "$ 2.088,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0079 -Semilla de Quinoa Blanca x 1 kilo",
-   "precio": "$ 9.508,00",
-   "stock": ""
-  }
- ],
- "galletas de arroz party beck": [
-  {
-   "nombre": "0347 Galletas de Arroz Dulces x 70 gr “Party Beck”",
-   "precio": "$ 1.303,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0348 Galletas de Arroz sin Sal x 70 gr “Party Beck”",
-   "precio": "$ 1.303,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0346 Galletas de Arroz con Sal x 70 gr “Party Beck”",
-   "precio": "$ 1.303,00",
-   "stock": ""
-  }
- ],
- "caldo": [
-  {
-   "nombre": "0340 -Caldo de Verdura sin Sal x 170 gr",
-   "precio": "$ 591,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0338 -Caldo de Verdura con Sal x 198 gr",
-   "precio": "$ 591,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0339 -Caldo de Verdura sin Sal x 10 sobres",
-   "precio": "$ 1.664,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0337 -Caldo de Verdura con Sal x 10 sobres",
-   "precio": "$ 1.664,00",
-   "stock": ""
-  }
- ],
- "harina garbanzo": [
-  {
-   "nombre": "0379 -Harina de Garbanzo x 2 kilos",
-   "precio": "$ 2.450,00",
-   "stock": ""
-  }
- ],
- "fecula papa": [
-  {
-   "nombre": "0676 Fecula de Papa x 450gr x 12 Unidades",
-   "precio": "$ 37.614,00",
-   "stock": ""
-  },
-  {
-   "nombre": "0677 Fécula de Papa x 450gr",
-   "precio": "$ 3.299,00",
-   "stock": ""
+   "nombre": "BITES PROTEICOS – 100GR – VITA",
+   "precio": "$ 4.573,80",
+   "stock": "0"
   }
  ]
 }
