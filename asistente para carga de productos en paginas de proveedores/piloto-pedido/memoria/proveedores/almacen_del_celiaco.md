@@ -27,6 +27,10 @@
 - Corrida ET 2026-11-10: 112 de 125 en ~15 min en total, $957.450, sin cajas infladas.
 - Cargar arriba de lo que cargo uno mismo en la misma corrida: `cargar ... --igual-cargar`.
 - Un "no esta" cambia de una semana a otra: el 9/11 no habia obleas Santa Maria, el 10/11 si.
+- Corrida ET 2026-12-04: 150 de 173 en ~2 min de carga, $1.297.190. 10 lineas de alfajores ($169.000) se
+  cargaron igual (preparar-pedido.py no aplica todavia `alfajores_en_verano`): se le pregunto a Tati.
+- `/index.php?cod=<codigo>` NO abre la ficha: muestra la portada. La unica info es nombre y precio del buscador.
+- El buscador no encuentra todo: 'lester' y 'cerveza' no devolvieron la Lester Free 1L (50131) que si se cargo.
 
 ## Como nombra las cosas
 
