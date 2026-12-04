@@ -20,6 +20,7 @@ Formato por entrada: que paso, que intente, que hace falta.
    Se bajo a mano con el boton "Reducir la cantidad" de /carrito/ (L-045). Falta una accion
    `bajar <id> <cant>` que haga eso y verifique recargando.
 4. Alfajores con calor (criterio `alfajores_en_verano`): preparar-pedido.py todavia los carga.
+   Paso de nuevo en Almacen El Trebol 2026-12-04 (10 lineas, $169.000). Vale para TODAS las distribuidoras.
 
 ### P-007 - [X CERRADO 2026-09-14] El acceso directo del escritorio
 
