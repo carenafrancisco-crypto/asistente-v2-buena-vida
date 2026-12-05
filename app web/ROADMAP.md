@@ -10,6 +10,9 @@
   da igual que el de la local, probado contra una copia de la planilla; (3) subida OCULTA en
   buenavidaonline.com, solo para admin (la tienda ya tiene login de admin, ver `../../pedidos online/`).
   Publicar en internet necesita el OK explicito de Francisco en el momento.
+  (4) Se usa COMODA DESDE EL CELULAR (requisito de Francisco, 2026-12-05): elegir sucursal y
+  semana, revisar, tildar, cambiar cantidades y generar, todo con el dedo; el pedido se baja o
+  se comparte (ej. a WhatsApp) desde el telefono. Probarlo en tamaño de pantalla de celular.
 - La regla de abajo "no mezclar con el asistente de carga" queda reemplazada por esto.
 
 Fuente de verdad viva de la version WEB de la app de pedidos. La version de
