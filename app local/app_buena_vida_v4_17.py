@@ -554,6 +554,20 @@ def normalizar_proveedor(nombre):
     return s
 
 
+def unificar_proveedores(df, prov):
+    """Mismo proveedor escrito distinto (mayusculas, espacios, S.A.) -> el nombre de
+    'proveedores datos'. Si no, cada variante armaba un Excel aparte con el mismo
+    nombre de archivo y en Windows uno pisaba al otro (2026-12-05)."""
+    canon = {}
+    for p in prov["Proveedor"].dropna().astype(str):
+        if p.strip():
+            canon.setdefault(normalizar_proveedor(p), p.strip())
+    for col in ("Proveedor", "Proveedor 2"):
+        if col in df.columns:
+            df[col] = df[col].map(lambda p: canon.get(normalizar_proveedor(p), p) if str(p).strip() else p)
+    return df
+
+
 def campo_vacio(serie):
     return serie.isna() | (serie.astype(str).str.strip() == "")
 
@@ -683,6 +697,7 @@ def cargar_datos(localidad, semana, umbral=0.3):
     }
 
     df = si[cols].copy()
+    df = unificar_proveedores(df, prov)
     df.rename(columns={col_ideal: "Stock Ideal"}, inplace=True)
     df["Stock Ideal"] = pd.to_numeric(df["Stock Ideal"], errors="coerce").fillna(0)
     # Si el codigo no esta en Dux, el producto se borro: no se pide (Tati, 2026-11-11).
@@ -888,6 +903,7 @@ def cargar_pedido_extraordinario_v2(localidad, semana, umbral=0.3):
     cols.append(col_ideal)
 
     df = si.loc[mask_completo, cols].copy()
+    df = unificar_proveedores(df, prov)
     df.rename(columns={col_ideal: "Stock Ideal"}, inplace=True)
     df["Stock Ideal"] = pd.to_numeric(
         df["Stock Ideal"].astype(str).str.replace(",", ".", regex=False),
@@ -1595,18 +1611,21 @@ class App(tk.Tk):
             fila_ambos_disp = row["hab_p1"] and row["hab_p2"] and p2_row not in ("", "nan")
             if hay_alguno_con_ambos:
                 if fila_ambos_disp:
-                    prov_var = tk.StringVar(value=p1)
+                    # El proveedor 1 de ESTE producto, no el del primero de la tarjeta:
+                    # con p1 los productos iban al proveedor equivocado (2026-12-05).
+                    p1_row = str(row["Proveedor"]).strip()
+                    prov_var = tk.StringVar(value=p1_row)
                     self.prov_override[codigo] = prov_var
-                    self.prov_original[codigo] = p1
+                    self.prov_original[codigo] = p1_row
 
                     pf = tk.Frame(tbl, bg=bg)
                     pf.grid(row=i, column=5, padx=4)
-                    lbl_prov = tk.Label(pf, text=p1, font=("Segoe UI", 8, "bold"),
+                    lbl_prov = tk.Label(pf, text=p1_row, font=("Segoe UI", 8, "bold"),
                                         bg=bg, fg=C_HEADER, width=18, anchor="w")
                     lbl_prov.pack(side="left")
                     alt = p2_row
 
-                    def _toggle(pv=prov_var, lp=lbl_prov, pr1=p1, pr2=alt):
+                    def _toggle(pv=prov_var, lp=lbl_prov, pr1=p1_row, pr2=alt):
                         actual = pv.get()
                         nuevo = pr2 if actual == pr1 else pr1
                         pv.set(nuevo)

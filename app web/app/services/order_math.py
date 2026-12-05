@@ -39,6 +39,20 @@ def normalizar_proveedor(nombre) -> str:
     return s
 
 
+def unificar_proveedores(df: pd.DataFrame, prov: pd.DataFrame, col_prov: str = "Proveedor") -> pd.DataFrame:
+    """Mismo proveedor escrito distinto (mayusculas, espacios, S.A.) -> el nombre de
+    'proveedores datos'. Si no, cada variante armaba un Excel aparte con el mismo
+    nombre de archivo y uno pisaba al otro (2026-12-05). Igual que la desktop."""
+    canon: dict[str, str] = {}
+    for p in prov[col_prov].dropna().astype(str):
+        if p.strip():
+            canon.setdefault(normalizar_proveedor(p), p.strip())
+    for col in ("Proveedor", "Proveedor 2"):
+        if col in df.columns:
+            df[col] = df[col].map(lambda p: canon.get(normalizar_proveedor(p), p) if str(p).strip() else p)
+    return df
+
+
 def norm_cod(serie: pd.Series) -> pd.Series:
     return serie.astype(str).str.strip()
 

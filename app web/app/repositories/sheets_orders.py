@@ -16,6 +16,7 @@ from app.services.order_math import (
     normalizar_proveedor,
     norm_cod,
     parse_semanas,
+    unificar_proveedores,
 )
 
 
@@ -105,6 +106,7 @@ def _cargar_df(localidad: str, semana: int, umbral: float):
     cols.append(col_ideal)
 
     df = si[cols].copy()
+    df = unificar_proveedores(df, prov, buscar_columna(prov, ["Proveedor"]) or "Proveedor")
     df.rename(columns={col_ideal: "Stock Ideal"}, inplace=True)
     # Igual que la desktop: to_numeric pelado (sin coma->punto) para Stock Ideal.
     df["Stock Ideal"] = pd.to_numeric(df["Stock Ideal"], errors="coerce").fillna(0)
@@ -197,6 +199,7 @@ def _cargar_extra_df(localidad: str, semana: int, umbral: float):
     cols.append(col_ideal)
 
     df = si.loc[mask_completo, cols].copy()
+    df = unificar_proveedores(df, prov, col_prov)
     df.rename(columns={col_ideal: "Stock Ideal"}, inplace=True)
     df["Stock Ideal"] = _to_num(df["Stock Ideal"]).fillna(0)
     # Si el codigo no esta en Dux, el producto se borro: no se pide (Tati, 2026-11-11).

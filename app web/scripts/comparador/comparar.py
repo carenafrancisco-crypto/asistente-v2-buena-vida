@@ -436,6 +436,18 @@ def armar_caso(base: dict, rng: random.Random) -> dict:
     return g
 
 
+def codigos_unicos(g: dict) -> dict:
+    h = g[H_ST][0]
+    i = h.index("CODIGO")
+    vistos = Counter()
+    for r in g[H_ST][1:]:
+        c = r[i].strip()
+        vistos[c] += 1
+        if vistos[c] > 1:
+            r[i] = f"{c}-rep{vistos[c]}"
+    return g
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -443,6 +455,8 @@ def main():
     ap.add_argument("--casos", type=int, default=300)
     ap.add_argument("--semilla", type=int, default=20261205)
     ap.add_argument("--mutante", action="store_true")
+    ap.add_argument("--sin-codigos-repetidos", action="store_true",
+                    help="vuelve unicos los codigos repetidos de la hoja Stock")
     args = ap.parse_args()
 
     desk, app, errores, carpetas = cargar_local()
@@ -456,6 +470,11 @@ def main():
         print("MUTANTE ACTIVO: la web tiene un error a proposito. El resultado DEBE dar diferencias.")
 
     base = json.loads(Path(ultima_copia()).read_text(encoding="utf-8"))
+    if args.sin_codigos_repetidos:
+        global armar_caso
+        _armar = armar_caso
+        armar_caso = lambda b, r: codigos_unicos(_armar(b, r))  # noqa: E731
+        base = codigos_unicos(base)
     rng = random.Random(args.semilla)
     tareas = []
     for loc in SLUG:
@@ -504,7 +523,8 @@ def main():
 
     informe = {"copia": Path(ultima_copia()).name, "corridas": len(tareas), "fallas": len(fallas),
                "cobertura": dict(total), "detalle_fallas": fallas, "mutante": args.mutante}
-    salida = AQUI / "_datos" / f"informe_{time.strftime('%Y-%m-%d_%H%M')}{'_mutante' if args.mutante else ''}.json"
+    marca = "".join(x for x, on in (("_mutante", args.mutante), ("_sinrepetidos", args.sin_codigos_repetidos)) if on)
+    salida = AQUI / "_datos" / f"informe_{time.strftime('%Y-%m-%d_%H%M%S')}{marca}.json"
     salida.write_text(json.dumps(informe, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
     print(f"\nCorridas: {len(tareas)}  |  con diferencias: {len(fallas)}  |  {time.time() - t0:.0f}s")
