@@ -1,5 +1,17 @@
 # ROADMAP - App Web Generadora de Pedidos Buena Vida
 
+## DECISION 2026-12-05 (Francisco) - LEER ANTES QUE TODO LO DE ABAJO
+
+- La app web es la BASE del asistente: Tati genera pedidos desde cualquier compu. Ya NO es un
+  proyecto aparte del asistente: leer la VISION al principio de `../ASISTENTE V2/PLAN.md`.
+- Meta de HOY: dejarla lista. "Lista" = (1) la cuenta base da IDENTICA a la local, probada con un
+  comparador automatico (todas las sucursales y semanas, urgentes, control, cientos de casos
+  armados sobre una COPIA de la planilla; no semanas de uso a mano); (2) el boton de stock de Dux
+  da igual que el de la local, probado contra una copia de la planilla; (3) subida OCULTA en
+  buenavidaonline.com, solo para admin (la tienda ya tiene login de admin, ver `../../pedidos online/`).
+  Publicar en internet necesita el OK explicito de Francisco en el momento.
+- La regla de abajo "no mezclar con el asistente de carga" queda reemplazada por esto.
+
 Fuente de verdad viva de la version WEB de la app de pedidos. La version de
 escritorio (Tkinter, `../app local/app_buena_vida_v4_17.py`) tiene su propio
 ROADMAP y sigue siendo la que se usa hoy. No mezclar con el ERP ni con el
