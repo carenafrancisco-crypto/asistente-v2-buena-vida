@@ -14,6 +14,31 @@
   semana, revisar, tildar, cambiar cantidades y generar, todo con el dedo; el pedido se baja o
   se comparte (ej. a WhatsApp) desde el telefono. Probarlo en tamaño de pantalla de celular.
 - La regla de abajo "no mezclar con el asistente de carga" queda reemplazada por esto.
+- Datos: la Google Sheet sigue siendo la fuente de verdad (la local la lee y la escribe). NO se
+  crea Supabase para esto (charlado 2026-12-05). Supabase recien si la web necesita guardar datos
+  propios (historial, aprendizaje del asistente).
+
+## HUECOS A TAPAR EN LA WEB (Francisco, 2026-12-05) - despues del comparador
+
+Hoy la planilla solo se actualiza cuando Tati aprieta "Sincronizar con Dux" en la local; nada
+avisa si el stock esta viejo. Todo esto va en la app web:
+1. Sync Dux sola todas las madrugadas (como la tienda: `dux-sync-nightly.ts`, 3:00) + boton manual.
+2. SALUD DEL SYNC, no solo "sincronizado a las 3": hubo una epoca en que no traia todos los
+   productos. Mostrar y verificar: productos que informa Dux vs bajados vs escritos en la planilla,
+   comparacion con el sync anterior (caida grande = alarma), relectura de una muestra contra Dux
+   despues de escribir. Si algo no cierra: ROJO y no se usa ese stock en silencio. "Ok" solo si
+   todos los chequeos dan.
+3. Antes de generar: mostrar de cuando es el stock; si el sync fallo o esta viejo, cartel grande
+   + "sincronizar ahora".
+4. Producto nuevo de Dux: proveedor precargado del de Dux (la local lo baja y lo tira).
+5. Distribuidor nuevo: se detecta solo y aparece en la pantalla ("nuevo: X, en que semanas se le
+   pide?"). Sus productos se muestran aparte; Tati decide si los pide.
+6. Lo que falte cargar (semanas, stock ideal): el asistente (Claude) lo repasa con los movimientos
+   reales del producto en las dos sucursales (ventas Dux) y SUGIERE; Tati acepta, cambia o
+   rechaza en la app. Nada se guarda sin su OK (ciclo de la VISION).
+- Ojo: 1, 4, 5 y 6 escriben la planilla. Tati decidio el 2026-07-22 que el sync quedaba en la
+  local: pedirle OK a ella. Backup antes de cada escritura. Corre de noche solo con la web subida
+  a un servidor (o esta compu prendida).
 
 Fuente de verdad viva de la version WEB de la app de pedidos. La version de
 escritorio (Tkinter, `../app local/app_buena_vida_v4_17.py`) tiene su propio
