@@ -1,71 +1,195 @@
 {
- "quesitas": [],
- "bizcochitos": [
+ "rice": [
   {
-   "cod": "02001",
-   "nombre": "Smams Bizcochitos Dulces X 150 Gr",
-   "precio": "$1,900",
-   "sin_impuestos": "$1,570.25"
+   "cod": "50158",
+   "nombre": "Bebida Alc. Base De Arroz Rice Gold X355cc Straus",
+   "precio": "$2,200",
+   "sin_impuestos": "$1,818.18"
+  }
+ ],
+ "free": [],
+ "negro": [
+  {
+   "cod": "01149",
+   "nombre": "Caja Alf Arroz Ch Negro Rell C/Ddl BaÑ X 12 U 4:8",
+   "precio": "$7,950",
+   "sin_impuestos": "$6,570.25"
   },
   {
-   "cod": "02004",
-   "nombre": "Caja Bizcochitos Dulces X 160 Gr X 36 U Aldana",
-   "precio": "$116,700",
-   "sin_impuestos": "$96,446.28"
+   "cod": "01211",
+   "nombre": "Caja Alf. Negro S/Azucar X 12 U Chocoleit",
+   "precio": "$29,580",
+   "sin_impuestos": "$24,446.28"
   },
   {
-   "cod": "02063",
-   "nombre": "Bizcochitos Dulces X 160 Gr Aldana",
-   "precio": "$3,400",
-   "sin_impuestos": "$2,809.92"
+   "cod": "01267",
+   "nombre": "Caja Alf. Chocolate Negro X 12 U Amadda",
+   "precio": "$21,400",
+   "sin_impuestos": "$17,685.95"
   },
   {
-   "cod": "03050",
-   "nombre": "Caja Bizcochitos Salados X 160 Gr X 36 U Aldana",
-   "precio": "$116,700",
-   "sin_impuestos": "$96,446.28"
+   "cod": "01269",
+   "nombre": "Caja X12u Alf.Negro Relleno Dulce De Leche 4:8",
+   "precio": "$14,100",
+   "sin_impuestos": "$11,652.89"
   },
   {
-   "cod": "03060",
-   "nombre": "Bizcochitos Salados X 160 G Aldana",
-   "precio": "$3,400",
-   "sin_impuestos": "$2,809.92"
+   "cod": "02029",
+   "nombre": "Gall S/Azucar Vain C/Chips Negro X 150 Gr Smams",
+   "precio": "$3,300",
+   "sin_impuestos": "$2,727.27"
   },
   {
-   "cod": "03085",
-   "nombre": "Bizcochitos De Grasa X 200 G Natuzen",
+   "cod": "02292",
+   "nombre": "Gall Vain C/Chips Negro X 150 Gr Smams",
+   "precio": "$2,600",
+   "sin_impuestos": "$2,148.76"
+  },
+  {
+   "cod": "03335",
+   "nombre": "Crackers Con Sesamo Negro X 100g Lennys",
+   "precio": "$2,700",
+   "sin_impuestos": "$2,231.41"
+  },
+  {
+   "cod": "04124",
+   "nombre": "Gall. De Arroz BaÑada Choco Negro X 88 Grs 4:8",
+   "precio": "$2,100",
+   "sin_impuestos": "$1,735.54"
+  },
+  {
+   "cod": "10062",
+   "nombre": "Lapiz Col.Negro Glace Listo P/Usar X130g Pastelar",
    "precio": "$2,250",
    "sin_impuestos": "$1,859.50"
   },
   {
-   "cod": "03092",
-   "nombre": "Bizcochitos Con Semillas Salados X 150 Gr Dimax",
-   "precio": "$2,650",
-   "sin_impuestos": "$2,190.08"
+   "cod": "10072",
+   "nombre": "Givre Comestible Color Negro X 4u Pastelar",
+   "precio": "$1,650",
+   "sin_impuestos": "$1,363.64"
   },
   {
-   "cod": "03134",
-   "nombre": "Bizcochitos De Queso X 180gr Natuzen",
-   "precio": "$2,250",
-   "sin_impuestos": "$1,859.50"
+   "cod": "10751",
+   "nombre": "Minigotitas Drops Chocolate Negro X 500g Mapsa",
+   "precio": "$5,850",
+   "sin_impuestos": "$4,834.71"
   },
   {
-   "cod": "03150",
-   "nombre": "Bizcochitos Sabor Queso Caja X200g Dimax",
-   "precio": "$2,800",
-   "sin_impuestos": "$2,314.05"
+   "cod": "21096",
+   "nombre": "Medallon Poroto Negro Vegano X 4 U Celimarket",
+   "precio": "$6,600",
+   "sin_impuestos": "$5,454.55"
   },
   {
-   "cod": "23509",
-   "nombre": "Bizcochitos Salados X3u 100g Cresfood",
-   "precio": "$1,550",
-   "sin_impuestos": "$1,280.99"
+   "cod": "25425",
+   "nombre": "Almendras BaÑadas Chocolate Negro X125g Lacasa",
+   "precio": "$8,600",
+   "sin_impuestos": "$7,107.44"
   },
   {
-   "cod": "23510",
-   "nombre": "Bizcochitos Azucardos Pre Cocid X12u 360g Cresfood",
-   "precio": "$5,050",
-   "sin_impuestos": "$4,173.55"
+   "cod": "61040",
+   "nombre": "Pasta De Poroto Negro X 170 Gr Huertana",
+   "precio": "$5,900",
+   "sin_impuestos": "$4,876.03"
+  },
+  {
+   "cod": "61062",
+   "nombre": "Hummus Con Ajo Negro X 175g Mestizo",
+   "precio": "$4,100",
+   "sin_impuestos": "$3,388.43"
+  }
+ ],
+ "vain": [
+  {
+   "cod": "01715",
+   "nombre": "Caja X12u Alf. BaÑ.Choc Vainilla S/Az Cerro Azul",
+   "precio": "$18,750",
+   "sin_impuestos": "$15,495.87"
+  },
+  {
+   "cod": "02020",
+   "nombre": "2x1 Galletitas Scones Vainilla X 200 G Kapac",
+   "precio": "$2,220",
+   "sin_impuestos": "$1,834.71"
+  },
+  {
+   "cod": "02029",
+   "nombre": "Gall S/Azucar Vain C/Chips Negro X 150 Gr Smams",
+   "precio": "$3,300",
+   "sin_impuestos": "$2,727.27"
+  },
+  {
+   "cod": "02036",
+   "nombre": "Galletita De Vainilla X 90 Grs Nani",
+   "precio": "$1,500",
+   "sin_impuestos": "$1,239.67"
+  },
+  {
+   "cod": "02039",
+   "nombre": "Polvoron Sin Azucar Agreg Vainilla X100g Smams",
+   "precio": "$2,950",
+   "sin_impuestos": "$2,438.02"
+  },
+  {
+   "cod": "02058",
+   "nombre": "Gall.Sabor Vainilla Colegial X 150 Gr Smams",
+   "precio": "$1,700",
+   "sin_impuestos": "$1,404.96"
+  },
+  {
+   "cod": "02205",
+   "nombre": "Cookies Sab. Vainilla Y Chips X 200g Delicel",
+   "precio": "$2,700",
+   "sin_impuestos": "$2,231.41"
+  },
+  {
+   "cod": "02209",
+   "nombre": "Galletitas Sabor Vainilla C/Chips X 130g Angiola",
+   "precio": "$1,800",
+   "sin_impuestos": "$1,487.60"
+  },
+  {
+   "cod": "02228",
+   "nombre": "Galletitas Vainilla C/Chips X 200g Denale",
+   "precio": "$4,150",
+   "sin_impuestos": "$3,429.75"
+  },
+  {
+   "cod": "02234",
+   "nombre": "Caja X36u Galletitas Vainilla C/Chips Denale",
+   "precio": "$142,500",
+   "sin_impuestos": "$117,768.60"
+  },
+  {
+   "cod": "02292",
+   "nombre": "Gall Vain C/Chips Negro X 150 Gr Smams",
+   "precio": "$2,600",
+   "sin_impuestos": "$2,148.76"
+  },
+  {
+   "cod": "02296",
+   "nombre": "Gall.Chispitas Vain C/Chips X 120 Gr Lyak",
+   "precio": "$1,800",
+   "sin_impuestos": "$1,487.60"
+  },
+  {
+   "cod": "02303",
+   "nombre": "Gall Rellenas Vainilla X 105 Gr Smams",
+   "precio": "$1,650",
+   "sin_impuestos": "$1,363.64"
+  },
+  {
+   "cod": "02304",
+   "nombre": "Cookies De Vainilla X 125g Crudencio",
+   "precio": "$4,300",
+   "sin_impuestos": "$3,553.72"
+  },
+  {
+   "cod": "02305",
+   "nombre": "Vainillas X 220g Madovic",
+   "precio": "$5,550",
+   "sin_impuestos": "$4,586.78"
   }
  ]
 }
