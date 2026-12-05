@@ -1,5 +1,24 @@
 # Plan - Asistente Buena Vida v2
 
+## VISION DEL ASISTENTE (Francisco, 2026-12-05) - MANDA SOBRE TODO LO DE ABAJO
+
+Francisco lo dijo muchas veces y estaba anotado solo para el piloto de carritos. Vale para TODO el asistente.
+
+1. **El asistente es un empleado con ojos en todo**, no solo en las webs de las distribuidoras:
+   Dux (stock, que se vende y que no, precios, costos, compras), la planilla, las webs, los
+   carritos y las boletas. Mira, gestiona y propone.
+2. **Lo primario es la inteligencia de Claude Code (tokens), no la heuristica.** Gastar tokens
+   esta bien; equivocarse no. Generar un pedido = Claude lee Dux y razona; la cuenta vieja
+   (ideal - real) es una referencia mas, no la verdad.
+3. **El ciclo de aprendizaje:** Claude propone -> Tati o Francisco dan OK -> recien ahi se aprende
+   (equivalencia, criterio, regla) -> lo confirmado y repetido pasa de a poco a automatico o
+   heuristica. Nunca al reves: nada sin OK se automatiza.
+4. **El codigo es memoria y manos, no cerebro:** guarda lo ya decidido, lee Dux, carga carritos.
+5. Comprar y cargar a Dux: siempre el boton de una persona.
+6. Requisito: Tati genera pedidos desde cualquier compu (app web, oculta en buenavidaonline.com,
+   solo admin). Antes de subirla: la base identica a la app local, probada con un comparador
+   automatico (cientos de casos), no con semanas de uso a mano.
+
 ## COMO SEGUIR (2026-11-01 en adelante) - LEER PRIMERO
 
 **2026-11-09 tarde - EN CURSO: LA PANTALLA (etapa 1b), construida de una vez.** Tati se enojo con razon:
