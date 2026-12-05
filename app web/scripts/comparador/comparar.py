@@ -117,6 +117,7 @@ def cargar_web():
 
     sheets_orders._read = grilla_a_df
     sheets_stock_control._read = grilla_a_df
+    order_service.repo_build_order_review = sheets_orders.build_order_review
     return sheets_orders, sheets_stock_control, order_export, order_service
 
 
@@ -203,6 +204,7 @@ def correr_semanal(ctx, loc, sem, umbral, rng, editar):
         exc_loc = errores[0] if errores else None
         archivos_loc = generados_local()
         if len(carpetas) > n0 and (Path(carpetas[-1]) / "NOTA DE CONTROL.xlsx").exists():
+            archivos_loc["NOTA DE CONTROL.xlsx"] = leer_xlsx(Path(carpetas[-1]) / "NOTA DE CONTROL.xlsx")
             nota = True
         alertas_loc = app.alertas_global
     except Exception as e:  # noqa: BLE001
@@ -244,7 +246,7 @@ def correr_semanal(ctx, loc, sem, umbral, rng, editar):
         if pisados(archivos_loc):
             cob["archivos_que_se_pisan_en_windows"] += 1
     if nota is not None:
-        cob["nota_control_solo_local"] += 1
+        cob["con_nota_de_control"] += 1
     return {"dif": dif, "cob": cob}
 
 

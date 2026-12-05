@@ -52,9 +52,14 @@ def build_orders_zip_from_selection(payload: dict) -> tuple[bytes, str]:
             "diferencia": qty,
         })
 
-    review = {"items": items, "location_label": localidad}
-    zip_bytes = build_orders_zip(review, datetime.now().strftime("%d/%m/%Y"))
     mode = str(payload.get("mode", "weekly"))
     week = payload.get("week", "")
+    review = {"items": items, "location_label": localidad, "mode": mode, "week": week}
+    if mode == "weekly":
+        # Las alertas no dependen del umbral: se recalculan aca, no se confia en el navegador.
+        review["alertas"] = repo_build_order_review(
+            mode="weekly", location=location, week=int(week), threshold=0.3
+        )["alertas"]
+    zip_bytes = build_orders_zip(review, datetime.now().strftime("%d/%m/%Y"))
     filename = f"pedidos_{location}_sem{week}_{mode}_{datetime.now().strftime('%Y-%m-%d')}.zip"
     return zip_bytes, filename

@@ -108,6 +108,43 @@ def _excel_pedido_bytes(proveedor: str, items: list[dict], localidad: str, fecha
     return buffer.getvalue()
 
 
+def _nota_control_bytes(alertas: dict, localidad: str, fecha: str, semana) -> bytes | None:
+    """Port fiel de generar_nota_control de la desktop: productos que no entran al
+    pedido por datos incompletos. Solo en el pedido semanal."""
+    sin_p = alertas.get("sin_proveedor") or []
+    pnr = alertas.get("prov_no_reg") or []
+    sin_si = alertas.get("sin_stock_ideal") or []
+    if not sin_p and not pnr and not sin_si:
+        return None
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Control"
+    ws["A1"] = "NOTA DE CONTROL - PRODUCTOS INCOMPLETOS"
+    ws["A2"] = f"Localidad: {localidad} | Semana: {semana} | Fecha: {fecha}"
+    fila = 4
+
+    def seccion(titulo, items, doble=False):
+        nonlocal fila
+        if not items:
+            return
+        ws[f"A{fila}"] = titulo
+        fila += 1
+        for it in items:
+            ws[f"A{fila}"] = f"- {it[0]} -> proveedor '{it[1]}'" if doble else f"- {it}"
+            fila += 1
+        fila += 1
+
+    seccion("Sin proveedor:", sin_p)
+    seccion("Proveedor no registrado:", pnr, doble=True)
+    seccion(f"Sin stock ideal ({localidad}):", sin_si)
+    ws[f"A{fila}"] = "Corregir en la app o en la hoja Stock y volver a cargar."
+
+    buffer = io.BytesIO()
+    wb.save(buffer)
+    return buffer.getvalue()
+
+
 def _safe_name(nombre: str) -> str:
     return re.sub(r'[\\/*?:"<>|]', "_", str(nombre))
 
@@ -126,4 +163,9 @@ def build_orders_zip(review: dict, fecha: str) -> bytes:
             if data is None:
                 continue
             zf.writestr(f"PEDIDO - {_safe_name(proveedor)}.xlsx", data)
+        # Igual que la desktop: el semanal lleva la NOTA DE CONTROL si hubo algo para pedir.
+        if review.get("mode") == "weekly" and review.get("alertas") and review["items"]:
+            nota = _nota_control_bytes(review["alertas"], localidad, fecha, review.get("week", ""))
+            if nota is not None:
+                zf.writestr("NOTA DE CONTROL.xlsx", nota)
     return zip_buffer.getvalue()
