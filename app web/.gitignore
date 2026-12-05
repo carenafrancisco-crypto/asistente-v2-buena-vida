@@ -5,3 +5,6 @@ __pycache__/
 .venv/
 backups_sheet/
 dev-reminders.json
+
+# Copia congelada de la planilla para el comparador (tiene costos)
+scripts/comparador/_datos/
