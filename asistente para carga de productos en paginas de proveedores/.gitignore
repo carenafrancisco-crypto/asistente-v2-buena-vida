@@ -4,3 +4,9 @@ datos/ventas_por_producto.json
 
 # Fotos de boletas: pesan y son de Tati, no van al repo
 boletas/fotos/
+
+# Copias de seguridad y cosas viejas: quedan en la compu, no van al repo
+_backups/
+_archivo/
+logs/
+dev-reminders.json
