@@ -39,6 +39,9 @@ avisa si el stock esta viejo. Todo esto va en la app web:
 - Ojo: 1, 4, 5 y 6 escriben la planilla. Tati decidio el 2026-07-22 que el sync quedaba en la
   local: pedirle OK a ella. Backup antes de cada escritura. Corre de noche solo con la web subida
   a un servidor (o esta compu prendida).
+7. Productos con 2 o mas proveedores posibles: la app ya deja elegir a quien se le pide. Sumar
+   que el asistente mire las webs de las distribuidoras y sugiera la mas barata (es C-017 del
+   ASISTENTE V2, `../ASISTENTE V2/PLAN.md`; Zucchi/Bensor esconden el precio sin sesion).
 
 Fuente de verdad viva de la version WEB de la app de pedidos. La version de
 escritorio (Tkinter, `../app local/app_buena_vida_v4_17.py`) tiene su propio
@@ -365,3 +368,16 @@ anterior. Primero las de solo lectura, al final las que escriben la Sheet.
   camino de export POST desde la seleccion editada. .env local: DATA_BACKEND=sheets +
   GOOGLE_CREDENTIALS_PATH apuntando al service account de `app local`. Verificado con
   Sheet real (paridad POST-default == GET-default) y HTTP 200 en /orders/review.
+- 2026-12-05: COMPARADOR AUTOMATICO (`scripts/comparador/`): baja una copia congelada de la
+  planilla (solo lectura) y corre las dos apps sobre ella; la local por su pantalla real (Tk
+  oculta). Compara Excel celda por celda, alertas, urgentes y control, con casos armados (bordes
+  del umbral, comas, x100g, proveedores mal escritos, codigos repetidos) y cambios de Tati
+  simulados. Mutante a proposito (web rota) -> da rojo: el comparador detecta errores.
+  Encontro 2 errores REALES de la local (OK de Francisco, arreglados en las dos, backup en
+  `../app local/_backup_20261205/`): (1) producto con 2 proveedores habilitados iba al proveedor
+  del primer producto de la tarjeta (panes DESTACCADO de DARIDIET salian en el pedido de PEPINO);
+  (2) proveedor escrito con otras mayusculas armaba otro Excel con el mismo nombre y en Windows
+  uno pisaba al otro (urgentes CONSCIENCIA VEGANA perdia 100+ productos). Celda Stock!C2750
+  corregida a "CONSCIENCIA VEGANA" (backup en backups_sheet/). PENDIENTE: avisarle a Tati.
+  Planilla real despues del arreglo: 0 diferencias (2 sucursales x 4 semanas, urgentes, control).
+  Faltan en la web: NOTA DE CONTROL en el zip y pedido puntual por proveedor.
