@@ -21,3 +21,6 @@
     `detalles_cobro[].detalles_mov_cobro[].tipo_de_valor`.
   - `/facturas` exige `idEmpresa` (5462), `idSucursal` (1..4) y rango de fechas en
     `YYYY-MM-DD`. Con `DD/MM/YYYY` devuelve 200 con lista vacia y sin error.
+- 2026-12-05: Francisco HIZO la app y es el que decide. No mandarle a "avisarle a Tati" ni
+  pedirle el OK de Tati por cada arreglo: le molesta ("como si yo fuera un inutil"). Los OK se
+  piden a Francisco; Tati es la usuaria.

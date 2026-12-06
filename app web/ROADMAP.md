@@ -17,6 +17,26 @@
 - Datos: la Google Sheet sigue siendo la fuente de verdad (la local la lee y la escribe). NO se
   crea Supabase para esto (charlado 2026-12-05). Supabase recien si la web necesita guardar datos
   propios (historial, aprendizaje del asistente).
+- QUIEN DECIDE (Francisco, 2026-12-05): Francisco hizo la app y decide sobre ella. Los OK, los
+  arreglos de la local y los cambios en la planilla se le piden a EL, no a Tati. Tati es la que la
+  usa; no hace falta pedirle permiso ni avisarle de cada arreglo. Donde abajo diga "OK/permiso de
+  Tati", vale Francisco.
+
+## PENDIENTES (seguir 2026-12-06, en este orden)
+
+1. Pedido PUNTUAL por proveedor en la web (la local lo tiene: `cargar_pedido_por_proveedor`).
+   Sumarlo al comparador.
+2. CELULAR: probar la web en tamaño de pantalla de celular (elegir sucursal y semana, revisar,
+   tildar, cambiar cantidades, generar, bajar o compartir a WhatsApp) y arreglar lo que no ande.
+3. Boton de stock de Dux de la web = el de la local, probado sobre una copia de la planilla
+   (nunca la real).
+4. Subida OCULTA en buenavidaonline.com, solo admin. Necesita el OK de Francisco en el momento.
+5. Despues: los huecos 1-7 de abajo (sync sola de madrugada con salud, alarma de codigos
+   repetidos, proveedor de Dux en productos nuevos, distribuidores nuevos, sugerencias del
+   asistente, el mas barato).
+6. Test viejo roto (ya fallaba antes del 2026-12-05): `tests/test_smoke.py::test_dashboard_page`
+   busca "Buena Vida V5", que cambio con el rediseno. Actualizar el test.
+7. Deuda: la local mezcla productos con el mismo codigo (`tasks/tech-debt.md`).
 
 ## HUECOS A TAPAR EN LA WEB (Francisco, 2026-12-05) - despues del comparador
 
@@ -38,8 +58,8 @@ avisa si el stock esta viejo. Todo esto va en la app web:
 6. Lo que falte cargar (semanas, stock ideal): el asistente (Claude) lo repasa con los movimientos
    reales del producto en las dos sucursales (ventas Dux) y SUGIERE; Tati acepta, cambia o
    rechaza en la app. Nada se guarda sin su OK (ciclo de la VISION).
-- Ojo: 1, 4, 5 y 6 escriben la planilla. Tati decidio el 2026-07-22 que el sync quedaba en la
-  local: pedirle OK a ella. Backup antes de cada escritura. Corre de noche solo con la web subida
+- Ojo: 1, 4, 5 y 6 escriben la planilla. el 2026-07-22 se decidio que el sync quedaba en la
+  local: lo cambia Francisco cuando quiera. Backup antes de cada escritura. Corre de noche solo con la web subida
   a un servidor (o esta compu prendida).
 7. Productos con 2 o mas proveedores posibles: la app ya deja elegir a quien se le pide. Sumar
    que el asistente mire las webs de las distribuidoras y sugiera la mas barata (es C-017 del
@@ -68,10 +88,10 @@ no hace falta clonar el aspecto Tkinter.
 Tati usa la desktop v4.17 todo el tiempo. Regla:
 - Por defecto, si la web difiere de la desktop, se cambia la WEB para igualar. La
   desktop es la fuente de verdad (ej: bug round(,2) -> se arreglo en la web).
-- EXCEPCION (permiso de Tati): si aparece un BUG REAL (output equivocado, no "yo lo
+- EXCEPCION (Francisco decide): si aparece un BUG REAL (output equivocado, no "yo lo
   haria distinto"), se arregla en AMBOS lados. Antes de tocar `../app local/*.py`:
-  1) backup fechado del archivo, 2) cambio igual en los dos, 3) avisar a Tati
-  ("encontre X, lo arregle en los dos"). NUNCA tocar la local en silencio.
+  1) backup fechado del archivo, 2) cambio igual en los dos, 3) contarselo a
+  Francisco ("encontre X, lo arregle en los dos"). NUNCA tocar la local en silencio.
 - NO replicar en la web los bugs conocidos de la desktop sin avisar. Si sale uno,
   preguntar "es bug, lo arreglo en ambos?".
 - La web NO escribe la Sheet todavia: seria un segundo escritor sobre la planilla
@@ -380,7 +400,7 @@ anterior. Primero las de solo lectura, al final las que escriben la Sheet.
   del primer producto de la tarjeta (panes DESTACCADO de DARIDIET salian en el pedido de PEPINO);
   (2) proveedor escrito con otras mayusculas armaba otro Excel con el mismo nombre y en Windows
   uno pisaba al otro (urgentes CONSCIENCIA VEGANA perdia 100+ productos). Celda Stock!C2750
-  corregida a "CONSCIENCIA VEGANA" (backup en backups_sheet/). PENDIENTE: avisarle a Tati.
+  corregida a "CONSCIENCIA VEGANA" (backup en backups_sheet/).
   Planilla real despues del arreglo: 0 diferencias (2 sucursales x 4 semanas, urgentes, control).
   Faltan en la web: NOTA DE CONTROL en el zip y pedido puntual por proveedor.
 - 2026-12-05 (pt2): CODIGOS REPETIDOS en la hoja Stock (2, 4, 254, 365): eran filas viejas cuyo
