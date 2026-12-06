@@ -14,6 +14,11 @@ def es_frac(nombre) -> bool:
     return bool(re.search(r"x\s*100\s*g", str(nombre), re.IGNORECASE))
 
 
+def sem_actual(dia: int) -> int:
+    """Semana del mes como la compu (app_buena_vida_v4_17.sem_actual)."""
+    return min((dia - 1) // 7 + 1, 4)
+
+
 def limpiar(nombre) -> str:
     return re.sub(r"x\s*100\s*g", "", str(nombre), flags=re.IGNORECASE).strip()
 

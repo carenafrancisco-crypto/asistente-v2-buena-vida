@@ -144,3 +144,15 @@ def test_login_refused_without_session_secret(monkeypatch) -> None:
     assert r.status_code == 401
     forjada = auth.URLSafeTimedSerializer("", salt="bv-login").dumps({"u": "buenavida"})
     assert c.get("/sync", cookies={auth.COOKIE: forjada}, follow_redirects=False).status_code == 303
+
+
+def test_week_starts_on_today() -> None:
+    from datetime import datetime
+
+    from app.services.order_math import sem_actual
+
+    assert [sem_actual(d) for d in (1, 7, 8, 14, 15, 22, 28, 29, 31)] == [1, 1, 2, 2, 3, 4, 4, 4, 4]
+    w = sem_actual(datetime.now().day)
+    t = client.get("/orders?mode=weekly").text
+    assert f'<button data-val="{w}" class="on">' in t
+    assert f"hoy es la {w}" in t

@@ -138,6 +138,11 @@ def _cargar_df(localidad: str, semana: int, umbral: float):
     )
 
     alertas = _alertas_weekly(si, prov, col_ideal=col_ideal, col_prov=col_prov)
+    # Solo web (la compu no lo avisa): productos con stock ideal cuyo codigo no esta en la hoja
+    # de Dux. No entran al pedido (Tati, 2026-11-11) y antes desaparecian sin aviso.
+    con_ideal = _to_num(si[col_ideal]).fillna(0) > 0
+    fuera = si[con_ideal & ~si["CODIGO"].isin(set(sr["CODIGO"]))]
+    alertas["sin_dux"] = [f"{p} ({c})" for p, c in fuera[["Producto", "CODIGO"]].fillna("").values.tolist()]
 
     df["Proveedor2"] = df["Proveedor 2"].fillna("").astype(str) if "Proveedor 2" in df.columns else ""
     df["sem_p1"] = df["Proveedor"].apply(lambda p: mapa_sem.get(normalizar_proveedor(p), []))
@@ -344,7 +349,7 @@ def build_order_review(mode: str, location: str, week: int, threshold: float, su
     localidad = LOCATIONS[safe_location]
     supplier = supplier.strip()
 
-    alertas = {"sin_proveedor": [], "prov_no_reg": [], "sin_stock_ideal": [], "total": 0}
+    alertas = {"sin_proveedor": [], "prov_no_reg": [], "sin_stock_ideal": [], "total": 0, "sin_dux": []}
     if safe_mode == "weekly":
         df, alertas = _cargar_df(localidad, week, threshold)
         df = df[df["hab_p1"] | df["hab_p2"]].copy()

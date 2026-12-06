@@ -31,6 +31,7 @@
     const saved = savedSel();
     if (!saved) return;
     for (const [group, val] of Object.entries(saved)) {
+      if (group === "week") continue;  // la semana arranca siempre en la de hoy, como en la compu
       const seg = controls.querySelector(`.seg[data-group="${group}"]`);
       if (!seg || !val) continue;
       const btn = seg.querySelector(`button[data-val="${val}"]`);
@@ -39,12 +40,25 @@
       btn.classList.add("on");
     }
   }
+  // Lo que se uso para cargar la lista: Generar usa esto, nunca lo que este marcado despues.
+  let loaded = null;
+  function edited() {
+    return state.some((s) => !s.checked || s.qty !== s.origQty || s.supplier !== s.origSupplier);
+  }
+  // Con la lista cargada, cambiar algo arriba la vuelve a cargar (si no, saldria un pedido mezclado).
+  function changeOk() {
+    if (!loaded) return true;
+    if (edited() && !window.confirm("Si cambias esto, la lista se vuelve a cargar y se pierden los cambios que hiciste. Seguimos?")) return false;
+    return true;
+  }
   controls.querySelectorAll(".seg").forEach((seg) => {
     seg.querySelectorAll("button").forEach((b) => {
       b.addEventListener("click", () => {
+        if (b.classList.contains("on") || !changeOk()) return;
         seg.querySelectorAll("button").forEach((x) => x.classList.remove("on"));
         b.classList.add("on");
         saveSel();
+        if (loaded) load();
       });
     });
   });
@@ -69,7 +83,16 @@
       supSel.innerHTML = '<option value="">No se pudieron cargar los proveedores</option>';
     }
   }
-  if (supSel) { supSel.addEventListener("change", saveSel); loadSuppliers(); }
+  if (supSel) {
+    let prevSup = "";
+    supSel.addEventListener("focus", () => { prevSup = supSel.value; });
+    supSel.addEventListener("change", () => {
+      if (!changeOk()) { supSel.value = prevSup; return; }
+      saveSel();
+      if (loaded) load();
+    });
+    loadSuppliers();
+  }
 
   async function load() {
     const location = segVal("location");
@@ -80,6 +103,7 @@
       results.innerHTML = '<div class="empty">Elegi un proveedor de la lista.</div>';
       return;
     }
+    loaded = null; state = [];
     results.innerHTML = '<div class="hint-row"><span class="spin"></span> Cargando productos...</div>';
     $("status").textContent = "";
     $("btn-gen").disabled = true;
@@ -90,9 +114,10 @@
       const res = await fetch(url);
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
+      loaded = { location, week: week || "", supplier };
       render(data);
     } catch (e) {
-      results.innerHTML = `<div class="empty">No se pudieron cargar los productos.<br>${e.message}</div>`;
+      results.innerHTML = '<div class="empty">No se pudo leer la planilla. Proba de nuevo en un minuto.</div>';
     }
   }
 
@@ -110,10 +135,10 @@
 
     results.innerHTML = "";
     const a = data.alertas;
-    if (a && a.total > 0) results.appendChild(alertBar(a));
+    if (a && (a.total > 0 || (a.sin_dux || []).length)) results.appendChild(alertBar(a));
 
     if (state.length === 0) {
-      results.appendChild(el(`<div class="empty">No hay productos para pedir con estos parametros.</div>`));
+      results.appendChild(el(`<div class="empty">No hay nada para pedir en esta sucursal y semana.</div>`));
       $("status").textContent = "";
       return;
     }
@@ -167,18 +192,22 @@
 
   function alertBar(a) {
     const box = el(`<div class="alert-bar"></div>`);
-    box.appendChild(el(`<strong>${a.total} productos con datos incompletos</strong>`));
-    box.appendChild(el(`<span>no entran a ningun pedido.</span>`));
+    const sinDux = a.sin_dux || [];
+    box.appendChild(el(`<strong>Hay productos que no entran al pedido</strong>`));
+    box.appendChild(el(`<span>porque les falta algo en la planilla.</span>`));
     const chips = el(`<span class="chips"></span>`);
-    chips.appendChild(el(`<span class="chip">Sin proveedor: ${a.sin_proveedor.length}</span>`));
-    chips.appendChild(el(`<span class="chip">Prov. no registrado: ${a.prov_no_reg.length}</span>`));
-    chips.appendChild(el(`<span class="chip">Sin stock ideal: ${a.sin_stock_ideal.length}</span>`));
+    if (a.sin_proveedor.length) chips.appendChild(el(`<span class="chip">No tienen proveedor: ${a.sin_proveedor.length}</span>`));
+    if (a.prov_no_reg.length) chips.appendChild(el(`<span class="chip">Su proveedor no esta en la lista de proveedores: ${a.prov_no_reg.length}</span>`));
+    if (a.sin_stock_ideal.length) chips.appendChild(el(`<span class="chip">Falta cuanto tener: ${a.sin_stock_ideal.length}</span>`));
+    if (sinDux.length) chips.appendChild(el(`<span class="chip">Su codigo no esta en Dux: ${sinDux.length}</span>`));
     box.appendChild(chips);
-    const btn = el(`<button class="link-btn">ver detalle</button>`);
+    const btn = el(`<button class="link-btn">ver cuales</button>`);
     const detail = el(`<div class="alert-detail" hidden></div>`);
-    if (a.sin_proveedor.length) detail.appendChild(el(`<div><b>Sin proveedor</b><div class="box">${a.sin_proveedor.join(", ")}</div></div>`));
-    if (a.prov_no_reg.length) detail.appendChild(el(`<div><b>Proveedor no registrado</b><div class="box">${a.prov_no_reg.map((x) => x.join(" -> ")).join("; ")}</div></div>`));
-    if (a.sin_stock_ideal.length) detail.appendChild(el(`<div><b>Sin stock ideal</b><div class="box">${a.sin_stock_ideal.join(", ")}</div></div>`));
+    const lista = (titulo, cosas) => { const d = el(`<div><b></b><div class="box"></div></div>`); d.querySelector("b").textContent = titulo; d.querySelector(".box").textContent = cosas; return d; };
+    if (a.sin_proveedor.length) detail.appendChild(lista("No tienen proveedor", a.sin_proveedor.join(", ")));
+    if (a.prov_no_reg.length) detail.appendChild(lista("Su proveedor no esta en la lista de proveedores", a.prov_no_reg.map((x) => x.join(" -> ")).join("; ")));
+    if (a.sin_stock_ideal.length) detail.appendChild(lista("Falta cuanto tener", a.sin_stock_ideal.join(", ")));
+    if (sinDux.length) detail.appendChild(lista("Su codigo no esta en Dux (puede estar mal escrito o el producto se dio de baja)", sinDux.join(", ")));
     btn.addEventListener("click", () => { detail.hidden = !detail.hidden; });
     box.appendChild(btn); box.appendChild(detail);
     return box;
@@ -312,15 +341,17 @@
   }
 
   async function doGenerate() {
+    if (!loaded) return;
     const sel = selected();
     const payload = {
-      mode: MODE, location: segVal("location"), week: segVal("week") || "",
-      supplier: supSel ? supSel.value : "",
+      mode: MODE, location: loaded.location, week: loaded.week,
+      supplier: loaded.supplier,
       items: sel.map((s) => ({ supplier: s.supplier, product: s.product, stock_real: s.stockReal, es_frac: s.esFrac, qty: s.qty })),
     };
     const btn = $("modal-gen"); btn.disabled = true; btn.textContent = "Generando...";
     try {
       const res = await fetch("/orders/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (res.status === 401) { alert("Se cerro la sesion. Volve a entrar y genera de nuevo."); window.location.href = "/login?next=" + encodeURIComponent(window.location.pathname + window.location.search); return; }
       if (!res.ok) throw new Error("HTTP " + res.status);
       const cd = res.headers.get("Content-Disposition") || "";
       const m = cd.match(/filename="?([^"]+)"?/);
@@ -329,7 +360,7 @@
       const link = document.createElement("a"); link.href = url; link.download = m ? m[1] : "pedidos.zip";
       document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
       $("modal").hidden = true;
-    } catch (e) { alert("Error al generar: " + e.message); }
+    } catch (e) { alert("No se pudo armar el pedido. Proba de nuevo."); }
     finally { btn.disabled = false; btn.textContent = "Confirmar y generar"; }
   }
 

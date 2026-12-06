@@ -1,9 +1,12 @@
+from datetime import datetime
+
 from fastapi import APIRouter, Form, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
 from app.core.auth import COOKIE, MAX_AGE, anotar_falla, bloqueado, check_login, make_cookie, secret_ok
 from app.core.config import get_settings
+from app.services.order_math import sem_actual
 from app.core.db import get_platform_status
 from app.core.setup import build_setup_summary
 from app.services.dashboard_service import build_dashboard_context
@@ -235,6 +238,7 @@ def orders_page(
         "modes": modes,
         "selected_mode": selected_mode,
         "stock": stock_freshness(),
+        "current_week": sem_actual(datetime.now().day),
     }
     return templates.TemplateResponse("orders/index.html", context)
 

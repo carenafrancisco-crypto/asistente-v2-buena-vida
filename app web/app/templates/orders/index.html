@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-title">
   <h1>{{ mode_label }}</h1>
-  <span class="sub">{% if selected_mode == 'supplier' %}Elegi localidad, proveedor y umbral. Trae todo lo bajo de stock de ese proveedor, sin mirar la semana.{% else %}Elegi localidad, semana y umbral. Carga, tilda y genera.{% endif %}</span>
+  <span class="sub">{% if selected_mode == 'supplier' %}Elegi sucursal y proveedor. Trae todo lo bajo de stock de ese proveedor, sin mirar la semana.{% else %}Elegi sucursal y semana, apreta "Cargar productos", revisa y genera.{% endif %}</span>
 </div>
 
 {% if stock.enabled %}
@@ -21,7 +21,7 @@
 
 <div class="controls" id="controls" data-mode="{{ selected_mode }}">
   <div class="ctl">
-    <label>Localidad</label>
+    <label>Sucursal</label>
     <div class="seg" data-group="location">
       <button data-val="san-jorge" class="on">San Jorge</button>
       <button data-val="el-trebol">El Trebol</button>
@@ -34,12 +34,9 @@
   </div>
   {% else %}
   <div class="ctl">
-    <label>Semana</label>
+    <label>Semana (hoy es la {{ current_week }})</label>
     <div class="seg" data-group="week">
-      <button data-val="1" class="on">1</button>
-      <button data-val="2">2</button>
-      <button data-val="3">3</button>
-      <button data-val="4">4</button>
+      {% for w in [1, 2, 3, 4] %}<button data-val="{{ w }}" class="{{ 'on' if w == current_week else '' }}">{{ w }}</button>{% endfor %}
     </div>
   </div>
   {% endif %}
@@ -99,5 +96,5 @@
   </div>
 </div>
 
-<script src="{{ url_for('static', path='/js/orders.js') }}?v=20261206i"></script>
+<script src="{{ url_for('static', path='/js/orders.js') }}?v=20261206j"></script>
 {% endblock %}
