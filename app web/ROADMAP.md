@@ -25,7 +25,7 @@
 ## PENDIENTES (seguir 2026-12-06, en este orden)
 
 1. HECHO 2026-12-06: pestaña "Pedido a un proveedor" (port de `cargar_pedido_por_proveedor`).
-   Comparador: todos los proveedores de la planilla en las 2 sucursales + casos armados, 0
+   Comparador (598 corridas, 278 de este pedido): todos los proveedores x 2 sucursales + casos armados, 0
    diferencias (las unicas diferencias que aparecen son las de codigos repetidos, deuda 7).
 2. HECHO 2026-12-06 (celular, probado a 390px): controles a lo ancho, +/- grandes, barra de abajo
    compacta, tablas de control y productos sin datos en bloques. Diseño pulido tambien en compu.
@@ -33,7 +33,8 @@
    asi que va despues de la subida (punto 4). Hoy en el celular el zip se baja.
    OJO: "Productos sin datos" muestra productos de EJEMPLO (Mix semillas 250g, codigo 1003...),
    no los de la planilla. Hay que conectarla a la planilla real (la lista de incompletos ya existe
-   en el aviso amarillo del pedido semanal).
+   en el aviso amarillo del pedido semanal). No es peligrosa: con la planilla, "Corregir" ->
+   Guardar tira error y no escribe nada (`save_product_editor` exige Supabase).
 3. Boton de stock de Dux de la web = el de la local, probado sobre una copia de la planilla
    (nunca la real).
 4. Subida OCULTA en buenavidaonline.com, solo admin. Necesita el OK de Francisco en el momento.
