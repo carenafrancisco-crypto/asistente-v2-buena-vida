@@ -125,6 +125,10 @@
       groups[gi[s.origSupplier]].items.push(s);
     }
     for (const g of groups) results.appendChild(cardNode(g));
+    if (groups.length === 1) {  // un solo proveedor: abierto de entrada
+      results.querySelector(".ocard-body").removeAttribute("hidden");
+      results.querySelector(".caret").textContent = "-";
+    }
 
     $("search-row").hidden = false;
     $("search-input").value = "";

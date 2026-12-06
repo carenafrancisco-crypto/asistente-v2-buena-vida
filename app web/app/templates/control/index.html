@@ -42,7 +42,7 @@
   {% else %}
   <p class="muted">{{ location_label }} - {{ items | length }} productos. Prioriza Critico y Atencion.</p>
   <div class="table-wrap">
-    <table>
+    <table class="stack-table">
       <thead>
         <tr>
           <th>Prioridad</th>
@@ -56,12 +56,12 @@
       <tbody>
         {% for item in items %}
         <tr>
-          <td><span class="badge badge-{{ item.priority | lower }}">{{ item.priority }}</span></td>
-          <td>{{ item.sku }}</td>
-          <td>{{ item.product }}</td>
-          <td>{{ item.supplier }}</td>
-          <td>{{ item.stock_system }}</td>
-          <td>{{ item.stock_ideal }}</td>
+          <td data-label="Prioridad"><span class="badge badge-{{ item.priority | lower }}">{{ item.priority }}</span></td>
+          <td data-label="Codigo">{{ item.sku }}</td>
+          <td data-label="Producto" class="st-name">{{ item.product }}</td>
+          <td data-label="Proveedor">{{ item.supplier }}</td>
+          <td data-label="Stock sistema">{{ item.stock_system }}</td>
+          <td data-label="Stock ideal">{{ item.stock_ideal }}</td>
         </tr>
         {% endfor %}
       </tbody>

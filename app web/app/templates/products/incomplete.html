@@ -19,7 +19,7 @@
   {% endif %}
 
   <div class="table-wrap">
-    <table>
+    <table class="stack-table">
       <thead>
         <tr>
           <th>Codigo</th>
@@ -32,11 +32,11 @@
       <tbody>
         {% for item in products %}
         <tr>
-          <td>{{ item.sku }}</td>
-          <td>{{ item.name }}</td>
-          <td>{{ item.issue }}</td>
-          <td>{{ item.location }}</td>
-          <td><a class="button secondary" href="/products/{{ item.sku }}/edit">Corregir</a></td>
+          <td data-label="Codigo">{{ item.sku }}</td>
+          <td data-label="Producto" class="st-name">{{ item.name }}</td>
+          <td data-label="Problema">{{ item.issue }}</td>
+          <td data-label="Localidad">{{ item.location }}</td>
+          <td data-label=""><a class="button secondary" href="/products/{{ item.sku }}/edit">Corregir</a></td>
         </tr>
         {% endfor %}
       </tbody>
