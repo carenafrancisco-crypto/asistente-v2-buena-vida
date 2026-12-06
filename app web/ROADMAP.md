@@ -49,6 +49,11 @@
    asistente, el mas barato).
 6. HECHO 2026-12-06: test viejo del dashboard actualizado (3 tests pasan).
 7. Deuda: la local mezcla productos con el mismo codigo (`tasks/tech-debt.md`).
+8. DISENO CON LA MARCA BUENA VIDA (Francisco, 2026-12-06; despues de que la app funcione, no
+   antes). La app tiene que seguir la linea de Buena Vida: logo, colores y la letra que usa la
+   tienda (buenavidaonline.com, codigo en `../../pedidos online/buena-vida-online-storefront`).
+   Por que: si Buena Vida va a franquicia, el software se vende dentro del paquete, asi que tiene
+   que verse como producto de la marca. Hoy usa un verde generico y la letra Figtree (2026-12-06).
 
 ## HUECOS A TAPAR EN LA WEB (Francisco, 2026-12-05) - despues del comparador
 
