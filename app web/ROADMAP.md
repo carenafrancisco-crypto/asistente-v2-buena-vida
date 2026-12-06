@@ -28,6 +28,8 @@ avisa si el stock esta viejo. Todo esto va en la app web:
    comparacion con el sync anterior (caida grande = alarma), relectura de una muestra contra Dux
    despues de escribir. Si algo no cierra: ROJO y no se usa ese stock en silencio. "Ok" solo si
    todos los chequeos dan.
+   Sumar: CODIGOS REPETIDOS en la hoja Stock = alarma (la local mezcla esos productos, ver
+   tasks/tech-debt.md).
 3. Antes de generar: mostrar de cuando es el stock; si el sync fallo o esta viejo, cartel grande
    + "sincronizar ahora".
 4. Producto nuevo de Dux: proveedor precargado del de Dux (la local lo baja y lo tira).
@@ -381,3 +383,12 @@ anterior. Primero las de solo lectura, al final las que escriben la Sheet.
   corregida a "CONSCIENCIA VEGANA" (backup en backups_sheet/). PENDIENTE: avisarle a Tati.
   Planilla real despues del arreglo: 0 diferencias (2 sucursales x 4 semanas, urgentes, control).
   Faltan en la web: NOTA DE CONTROL en el zip y pedido puntual por proveedor.
+- 2026-12-05 (pt2): CODIGOS REPETIDOS en la hoja Stock (2, 4, 254, 365): eran filas viejas cuyo
+  codigo perdio los ceros de adelante (Dux: 000000002, 0000004, 0254, 0365); las filas buenas ya
+  existian. La vieja "NATURALMENTE TORTA FRUTOS ROJOS" (ideal SJ 2) se pedia mirando el stock del
+  chocolate LIBRE (codigo 365). Con OK de Francisco: ideal SJ 2 pasado a la fila buena (0365),
+  borradas las 3 filas viejas, codigo del peine SENTIDA corregido a 0254 (verificado en API Dux
+  v2 /v2/stock). Backup: backups_sheet/Stock_20261205_204753_antes_codigos_repetidos.json.
+  Planilla: 3746 -> 3743 filas, 0 codigos repetidos. Comparador con copia nueva: planilla real 0
+  diferencias; 300 casos armados sin codigos repetidos: 0 diferencias. Con codigos repetidos
+  inventados la local difiere (mezcla productos): deuda anotada, la web da bien.
