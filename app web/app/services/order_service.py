@@ -1,3 +1,4 @@
+import re
 from datetime import datetime
 
 from app.core.db import get_platform_status
@@ -5,6 +6,7 @@ from app.repositories.order_repository import (
     build_order_review as repo_build_order_review,
 )
 from app.repositories.order_repository import list_order_modes as repo_list_order_modes
+from app.repositories.order_repository import list_suppliers as repo_list_suppliers
 from app.services.order_export import build_orders_zip
 
 
@@ -12,8 +14,12 @@ def list_order_modes() -> list[dict]:
     return repo_list_order_modes()
 
 
-def build_order_review(mode: str, location: str, week: int, threshold: float) -> dict:
-    context = repo_build_order_review(mode=mode, location=location, week=week, threshold=threshold)
+def list_suppliers() -> list[str]:
+    return repo_list_suppliers()
+
+
+def build_order_review(mode: str, location: str, week: int, threshold: float, supplier: str = "") -> dict:
+    context = repo_build_order_review(mode=mode, location=location, week=week, threshold=threshold, supplier=supplier)
     context["page_title"] = context["mode_label"]
     context["platform"] = get_platform_status()
     return context
@@ -61,5 +67,9 @@ def build_orders_zip_from_selection(payload: dict) -> tuple[bytes, str]:
             mode="weekly", location=location, week=int(week), threshold=0.3
         )["alertas"]
     zip_bytes = build_orders_zip(review, datetime.now().strftime("%d/%m/%Y"))
-    filename = f"pedidos_{location}_sem{week}_{mode}_{datetime.now().strftime('%Y-%m-%d')}.zip"
+    if mode == "supplier":
+        proveedor = re.sub(r"[^A-Za-z0-9]+", "-", str(payload.get("supplier", ""))).strip("-")
+        filename = f"pedido_{location}_{proveedor}_{datetime.now().strftime('%Y-%m-%d')}.zip"
+    else:
+        filename = f"pedidos_{location}_sem{week}_{mode}_{datetime.now().strftime('%Y-%m-%d')}.zip"
     return zip_bytes, filename

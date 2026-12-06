@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-title">
   <h1>{{ mode_label }}</h1>
-  <span class="sub">Elegi localidad, semana y umbral. Carga, tilda y genera.</span>
+  <span class="sub">{% if selected_mode == 'supplier' %}Elegi localidad, proveedor y umbral. Trae todo lo bajo de stock de ese proveedor, sin mirar la semana.{% else %}Elegi localidad, semana y umbral. Carga, tilda y genera.{% endif %}</span>
 </div>
 
 <div class="controls" id="controls" data-mode="{{ selected_mode }}">
@@ -14,6 +14,12 @@
       <button data-val="el-trebol">El Trebol</button>
     </div>
   </div>
+  {% if selected_mode == 'supplier' %}
+  <div class="ctl">
+    <label>Proveedor</label>
+    <select id="supplier-select"><option value="">Cargando proveedores...</option></select>
+  </div>
+  {% else %}
   <div class="ctl">
     <label>Semana</label>
     <div class="seg" data-group="week">
@@ -23,6 +29,7 @@
       <button data-val="4">4</button>
     </div>
   </div>
+  {% endif %}
   <div class="ctl">
     <label>Pedir si stock &le;</label>
     <div class="seg" data-group="threshold">

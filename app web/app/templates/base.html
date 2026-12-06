@@ -22,6 +22,7 @@
         <a class="tab {{ 'active' if path == '/orders' and qmode == 'weekly' else '' }}" href="/orders?mode=weekly">Pedido semanal</a>
         <a class="tab {{ 'active' if path == '/control' else '' }}" href="/control">Control rapido stock</a>
         <a class="tab {{ 'active' if path == '/orders' and qmode == 'extraordinary' else '' }}" href="/orders?mode=extraordinary">Pedido extraordinario</a>
+        <a class="tab {{ 'active' if path == '/orders' and qmode == 'supplier' else '' }}" href="/orders?mode=supplier">Pedido a un proveedor</a>
         <a class="tab {{ 'active' if path == '/sync' else '' }}" href="/sync">Sincronizar con Dux</a>
         <a class="tab {{ 'active' if path.startswith('/products') else '' }}" href="/products/incomplete">Productos sin datos</a>
         <a class="tab soon" href="/historico">Base historica</a>

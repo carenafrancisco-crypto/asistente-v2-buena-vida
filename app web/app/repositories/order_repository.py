@@ -28,15 +28,27 @@ def list_order_modes() -> list[dict]:
             "label": "Pedido extraordinario",
             "description": "Urgencias fuera del flujo semanal.",
         },
+        {
+            "code": "supplier",
+            "label": "Pedido a un proveedor",
+            "description": "Todo lo bajo de stock de un proveedor, sin mirar la semana.",
+        },
     ]
 
 
-def build_order_review(mode: str, location: str, week: int, threshold: float) -> dict:
+def list_suppliers() -> list[str]:
+    from app.repositories import sheets_orders
+    return sheets_orders.list_suppliers()
+
+
+def build_order_review(mode: str, location: str, week: int, threshold: float, supplier: str = "") -> dict:
     if should_use_sheets():
         # Fuente real. NO caer a mock en silencio: un pedido con datos mock seria
         # un pedido equivocado. Si la lectura falla, que el error se vea.
         from app.repositories import sheets_orders
-        return sheets_orders.build_order_review(mode=mode, location=location, week=week, threshold=threshold)
+        return sheets_orders.build_order_review(
+            mode=mode, location=location, week=week, threshold=threshold, supplier=supplier
+        )
     if should_use_supabase():
         return with_fallback(
             lambda: _build_order_review_from_supabase(mode=mode, location=location, week=week, threshold=threshold),

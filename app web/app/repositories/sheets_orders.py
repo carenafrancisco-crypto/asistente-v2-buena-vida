@@ -239,15 +239,84 @@ def _cargar_extra_df(localidad: str, semana: int, umbral: float):
     return df
 
 
-def build_order_review(mode: str, location: str, week: int, threshold: float) -> dict:
-    safe_mode = mode if mode in {"weekly", "extraordinary"} else "weekly"
+def list_suppliers() -> list[str]:
+    """Replica listar_proveedores_registrados de la local."""
+    prov = _read(SHEET_PROVEEDORES)
+    col_prov = buscar_columna(prov, ["Proveedor"]) or "Proveedor"
+    return sorted(prov[col_prov].dropna().astype(str).str.strip().unique().tolist())
+
+
+def _cargar_puntual_df(localidad: str, proveedor: str, umbral: float):
+    """Replica cargar_pedido_por_proveedor: todo lo bajo de stock del proveedor
+    elegido (como proveedor 1 o 2), sin mirar la semana. Igual que la local, NO
+    unifica nombres de proveedores ni exige proveedor registrado."""
+    sr = asegurar_columna_codigo(_read(SHEET_STOCK_REAL))
+    si = asegurar_columna_codigo(_read(SHEET_STOCK))
+    sr["CODIGO"] = norm_cod(sr["CODIGO"])
+    si["CODIGO"] = norm_cod(si["CODIGO"])
+
+    col_sr = f"Stock Real {localidad}"
+    if col_sr not in sr.columns:
+        col_sr = "Stock Real" if "Stock Real" in sr.columns else (sr.columns[2] if len(sr.columns) > 2 else None)
+        if col_sr is None:
+            raise ValueError("No se encontro columna de Stock Real en la hoja.")
+    sr[col_sr] = _to_num(sr[col_sr]).fillna(0).clip(lower=0)
+    stock_real = sr[["CODIGO", col_sr]].rename(columns={col_sr: "Stock Real"}).copy()
+
+    mapa_costo = {}
+    if "Costo Dux" in sr.columns:
+        sr["Costo Dux"] = _to_num(sr["Costo Dux"]).fillna(0)
+        mapa_costo = dict(zip(sr["CODIGO"], sr["Costo Dux"]))
+
+    col_ideal = f"Stock Ideal {localidad}"
+    if col_ideal not in si.columns:
+        raise ValueError(f"No existe la columna '{col_ideal}' en la hoja Stock.")
+
+    cols = ["Producto", "CODIGO", "Proveedor"]
+    if "Proveedor 2" in si.columns:
+        cols.append("Proveedor 2")
+    cols.append(col_ideal)
+
+    df = si[cols].copy()
+    df.rename(columns={col_ideal: "Stock Ideal"}, inplace=True)
+    df["Stock Ideal"] = _to_num(df["Stock Ideal"]).fillna(0)
+    # Si el codigo no esta en Dux, el producto se borro: no se pide (Tati, 2026-11-11).
+    df = pd.merge(df, stock_real, on="CODIGO", how="inner")
+    df["Stock Real"] = df["Stock Real"].fillna(0)
+
+    df["Es_Frac"] = df["Producto"].apply(es_frac)
+    df["Stock Real"] = df["Stock Real"].astype(float)
+    df["Stock Ideal"] = df["Stock Ideal"].astype(float)
+    df.loc[df["Es_Frac"], "Stock Real"] = df.loc[df["Es_Frac"], "Stock Real"] / 10
+    df.loc[df["Es_Frac"], "Stock Ideal"] = df.loc[df["Es_Frac"], "Stock Ideal"] / 10
+
+    df = df[(df["Stock Ideal"] > 0)
+            & ((df["Stock Ideal"] == 1) | (df["Stock Real"] <= df["Stock Ideal"] * umbral))].copy()
+    df["Diferencia"] = df["Stock Ideal"] - df["Stock Real"]
+    df = df[df["Diferencia"] > 0].copy()
+    df["Costo"] = df["CODIGO"].map(mapa_costo).fillna(0)
+
+    df["Proveedor2"] = df["Proveedor 2"].fillna("").astype(str) if "Proveedor 2" in df.columns else ""
+    clave = normalizar_proveedor(proveedor)
+    es_p1 = df["Proveedor"].apply(lambda p: normalizar_proveedor(p) == clave)
+    es_p2 = df["Proveedor2"].apply(lambda p: normalizar_proveedor(p) == clave)
+    return df[es_p1 | es_p2].copy()
+
+
+def build_order_review(mode: str, location: str, week: int, threshold: float, supplier: str = "") -> dict:
+    safe_mode = mode if mode in {"weekly", "extraordinary", "supplier"} else "weekly"
     safe_location = location if location in LOCATIONS else "san-jorge"
     localidad = LOCATIONS[safe_location]
+    supplier = supplier.strip()
 
     alertas = {"sin_proveedor": [], "prov_no_reg": [], "sin_stock_ideal": [], "total": 0}
     if safe_mode == "weekly":
         df, alertas = _cargar_df(localidad, week, threshold)
         df = df[df["hab_p1"] | df["hab_p2"]].copy()
+    elif safe_mode == "supplier":
+        if not supplier:
+            raise ValueError("Elegi un proveedor.")
+        df = _cargar_puntual_df(localidad, supplier, threshold)
     else:
         df = _cargar_extra_df(localidad, week, threshold)
 
@@ -266,6 +335,9 @@ def build_order_review(mode: str, location: str, week: int, threshold: float) ->
             p2_str = str(row["Proveedor2"]).strip()
             both = bool(row["hab_p1"] and row["hab_p2"] and p2_str not in ("", "nan"))
             alt_supplier = p2_str if both else ""
+        elif safe_mode == "supplier":
+            # La local arma un solo Excel con el nombre elegido, sea proveedor 1 o 2.
+            supplier, metodo, both, alt_supplier = supplier, "", False, ""
         else:
             supplier = str(row["ProveedorExtra"]).strip()
             metodo = ""
@@ -296,11 +368,10 @@ def build_order_review(mode: str, location: str, week: int, threshold: float) ->
             "step": 0.5 if es_f else 1.0,
             "unit_cost": costo,
             "estimated_cost": int(qty_val * costo),
-            "reason": (
-                "Bajo umbral de reposicion"
-                if safe_mode == "weekly"
-                else "Urgencia fuera del flujo semanal"
-            ),
+            "reason": {
+                "weekly": "Bajo umbral de reposicion",
+                "supplier": "Pedido a un proveedor",
+            }.get(safe_mode, "Urgencia fuera del flujo semanal"),
             "es_frac": es_f,
             "diferencia": diferencia,
         })
@@ -310,7 +381,11 @@ def build_order_review(mode: str, location: str, week: int, threshold: float) ->
     total_estimated = sum(it["estimated_cost"] for it in items)
     return {
         "mode": safe_mode,
-        "mode_label": "Pedido extraordinario" if safe_mode == "extraordinary" else "Pedido semanal",
+        "mode_label": {
+            "extraordinary": "Pedido extraordinario",
+            "supplier": "Pedido a un proveedor",
+        }.get(safe_mode, "Pedido semanal"),
+        "supplier": supplier if safe_mode == "supplier" else "",
         "location": safe_location,
         "location_label": localidad,
         "week": week,

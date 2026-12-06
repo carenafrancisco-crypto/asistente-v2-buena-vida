@@ -4,6 +4,7 @@ Corre las DOS apps sobre la MISMA copia congelada de la planilla (ver
 copiar_planilla.py) y compara lo que generan:
   - pedido semanal: Excel por proveedor (contenido celda a celda) + alertas
   - pedido extraordinario (urgentes): Excel por proveedor
+  - pedido a un proveedor (puntual): su Excel
   - control rapido de stock: la lista
   - con y sin cambios de Tati (destildar, +/- cantidad, pasar a proveedor 2)
 
@@ -293,6 +294,50 @@ def correr_extra(ctx, loc, sem, umbral, rng, editar):
     return {"dif": dif, "cob": cob}
 
 
+def correr_puntual(ctx, loc, proveedor, umbral, rng, editar):
+    desk, app, errores, carpetas, so, sc, ox, osv = ctx
+    cob = Counter()
+    errores.clear()
+    app.loc_puntual_var.set(loc); app.proveedor_puntual_var.set(proveedor); app.umbral_puntual_var.set(umbral)
+    ediciones = {}
+    try:
+        app._cargar_puntual()
+        if editar:
+            ediciones = editar_local(app.puntual_checks, app.puntual_cantidades, {}, rng, app.puntual_df_global)
+        GENERADOS_LOCAL.clear()
+        si_no = desk.messagebox.askyesno
+        desk.messagebox.askyesno = lambda *a, **k: True  # el puntual pide confirmar antes de generar
+        try:
+            app._confirmar_y_generar_puntual()
+        finally:
+            desk.messagebox.askyesno = si_no
+        exc_loc = errores[0] if errores else None
+        archivos_loc = generados_local()
+    except Exception as e:  # noqa: BLE001
+        exc_loc, archivos_loc = f"{type(e).__name__}: {e}", {}
+
+    try:
+        review = so.build_order_review("supplier", SLUG[loc], 0, umbral, supplier=proveedor)
+        payload = payload_web(review, ediciones, "supplier", SLUG[loc], "")
+        payload["supplier"] = proveedor
+        data, _ = osv.build_orders_zip_from_selection(payload)
+        archivos_web = excels_de_zip(data)
+        exc_web = None
+    except Exception as e:  # noqa: BLE001
+        exc_web, archivos_web = f"{type(e).__name__}: {e}", {}
+
+    dif = []
+    if bool(exc_loc) != bool(exc_web):
+        dif.append(f"error solo en un lado: local={exc_loc} web={exc_web}")
+    elif exc_loc:
+        cob["ambos_error"] += 1
+    else:
+        dif += diff_excels(archivos_loc, archivos_web)
+        if archivos_loc:
+            cob["puntual_con_pedido"] += 1
+    return {"dif": dif, "cob": cob}
+
+
 def correr_control(ctx, loc, cantidad):
     desk, app, errores, carpetas, so, sc, ox, osv = ctx
     try:
@@ -483,6 +528,8 @@ def main():
         for sem in (1, 2, 3, 4):
             tareas.append(("planilla real", None, "semanal", loc, sem, 0.3, False))
             tareas.append(("planilla real", None, "extra", loc, sem, 0.3, False))
+        for prov in desk.listar_proveedores_registrados():
+            tareas.append(("planilla real", None, "puntual", loc, prov, 0.3, False))
         tareas.append(("planilla real", None, "control", loc, 8, None, False))
         tareas.append(("planilla real", None, "control", loc, 50, None, False))
     for n in range(args.casos):
@@ -493,6 +540,7 @@ def main():
         tareas.append((f"caso {n + 1}", semilla, "semanal", loc, sem, umbral, editar))
         tareas.append((f"caso {n + 1}", semilla, "extra", loc, sem, umbral, editar))
         tareas.append((f"caso {n + 1}", semilla, "control", loc, rng.choice([8, 20, 50]), None, False))
+        tareas.append((f"caso {n + 1}", semilla, "puntual", loc, "?", umbral, editar))
 
     total = Counter()
     fallas = []
@@ -509,6 +557,10 @@ def main():
                 r = correr_semanal(ctx, loc, sem, umbral, rng_ed, editar)
             elif tipo == "extra":
                 r = correr_extra(ctx, loc, sem, umbral, rng_ed, editar)
+            elif tipo == "puntual":
+                if sem == "?":  # proveedor al azar de la planilla del caso
+                    sem = random.Random(semilla).choice(desk.listar_proveedores_registrados())
+                r = correr_puntual(ctx, loc, sem, umbral, rng_ed, editar)
             else:
                 r = correr_control(ctx, loc, sem)
         except Exception:  # noqa: BLE001

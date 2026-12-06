@@ -10,6 +10,7 @@ from app.services.order_service import (
     build_order_review,
     build_orders_zip_from_selection,
     list_order_modes,
+    list_suppliers,
 )
 from app.services.product_service import (
     get_product_editor,
@@ -189,8 +190,9 @@ def api_order_review(
     location: str = Query(default="san-jorge"),
     week: int = Query(default=1),
     threshold: float = Query(default=0.3),
+    supplier: str = Query(default=""),
 ) -> JSONResponse:
-    review = build_order_review(mode=mode, location=location, week=week, threshold=threshold)
+    review = build_order_review(mode=mode, location=location, week=week, threshold=threshold, supplier=supplier)
     return JSONResponse({
         "mode": review["mode"],
         "location": review["location"],
@@ -199,6 +201,11 @@ def api_order_review(
         "alertas": review.get("alertas", {"sin_proveedor": [], "prov_no_reg": [], "sin_stock_ideal": [], "total": 0}),
         "totals": review["totals"],
     })
+
+
+@router.get("/api/orders/suppliers")
+def api_order_suppliers() -> JSONResponse:
+    return JSONResponse({"suppliers": list_suppliers()})
 
 
 @router.get("/orders/export")

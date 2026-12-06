@@ -3,6 +3,7 @@
   const MODE = controls.dataset.mode || "weekly";
   const $ = (id) => document.getElementById(id);
   const results = $("results");
+  const supSel = $("supplier-select"); // solo en el pedido a un proveedor
 
   let state = [];
 
@@ -19,12 +20,15 @@
     try {
       localStorage.setItem(SEL_KEY, JSON.stringify({
         location: segVal("location"), week: segVal("week"), threshold: segVal("threshold"),
+        supplier: supSel ? supSel.value : null,
       }));
     } catch (e) { /* localStorage bloqueado: seguimos sin recordar */ }
   }
+  function savedSel() {
+    try { return JSON.parse(localStorage.getItem(SEL_KEY)); } catch (e) { return null; }
+  }
   function restoreSel() {
-    let saved;
-    try { saved = JSON.parse(localStorage.getItem(SEL_KEY)); } catch (e) { return; }
+    const saved = savedSel();
     if (!saved) return;
     for (const [group, val] of Object.entries(saved)) {
       const seg = controls.querySelector(`.seg[data-group="${group}"]`);
@@ -50,16 +54,39 @@
   }
   restoreSel();
 
+  async function loadSuppliers() {
+    try {
+      const res = await fetch("/api/orders/suppliers");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      supSel.innerHTML = '<option value="">Elegi un proveedor</option>';
+      for (const p of data.suppliers) {
+        const o = document.createElement("option"); o.value = p; o.textContent = p; supSel.appendChild(o);
+      }
+      const saved = savedSel();
+      if (saved && saved.supplier && data.suppliers.includes(saved.supplier)) supSel.value = saved.supplier;
+    } catch (e) {
+      supSel.innerHTML = '<option value="">No se pudieron cargar los proveedores</option>';
+    }
+  }
+  if (supSel) { supSel.addEventListener("change", saveSel); loadSuppliers(); }
+
   async function load() {
     const location = segVal("location");
     const week = segVal("week");
     const threshold = segVal("threshold");
+    const supplier = supSel ? supSel.value : "";
+    if (supSel && !supplier) {
+      results.innerHTML = '<div class="empty">Elegi un proveedor de la lista.</div>';
+      return;
+    }
     results.innerHTML = '<div class="hint-row"><span class="spin"></span> Cargando productos...</div>';
     $("status").textContent = "";
     $("btn-gen").disabled = true;
     $("btn-top").disabled = true;
     try {
-      const url = `/api/orders/review?mode=${MODE}&location=${location}&week=${week}&threshold=${threshold}`;
+      let url = `/api/orders/review?mode=${MODE}&location=${location}&week=${week || 0}&threshold=${threshold}`;
+      if (supSel) url += `&supplier=${encodeURIComponent(supplier)}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
@@ -283,7 +310,8 @@
   async function doGenerate() {
     const sel = selected();
     const payload = {
-      mode: MODE, location: segVal("location"), week: segVal("week"),
+      mode: MODE, location: segVal("location"), week: segVal("week") || "",
+      supplier: supSel ? supSel.value : "",
       items: sel.map((s) => ({ supplier: s.supplier, product: s.product, stock_real: s.stockReal, es_frac: s.esFrac, qty: s.qty })),
     };
     const btn = $("modal-gen"); btn.disabled = true; btn.textContent = "Generando...";
