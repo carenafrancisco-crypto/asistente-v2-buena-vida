@@ -19,6 +19,24 @@ Francisco lo dijo muchas veces y estaba anotado solo para el piloto de carritos.
    solo admin). Antes de subirla: la base identica a la app local, probada con un comparador
    automatico (cientos de casos), no con semanas de uso a mano.
 
+## LOS LUNES EL PILOTO ARMA LA SEMANA (Francisco y Tati, 2026-12-06) - ES LA ETAPA 2, PANTALLA = APP WEB
+
+1. Lunes a la manana (solo lunes) se abre solo el piloto (tarea programada de Windows; si la compu
+   estaba apagada, al prenderla). Tiene que arrancar sin preguntar nada ni pedir permisos.
+2. Repasa las 2 sucursales con el metodo de L-044 (`piloto-pedido/memoria/lecciones.md`,
+   `piloto-pedido/prioridad/`): ventas de los ultimos 3 meses, ultima compra, pedidos que no llegaron,
+   stocks rotos de Dux.
+3. USA la app web publicada (erp.buenavidaonline.com, token X-BV-Token): deja los pedidos de cada
+   sucursal y distribuidora CARGADOS en la pantalla de pedidos (productos, cantidades, el porque),
+   marcados "preparado por el piloto". Tati revisa, cambia y toca Generar. No se arma otra pantalla.
+4. Segunda tarea del lunes: stock ideal sugerido segun consumo real (actual -> sugerido, el porque).
+   Tati acepta o no; con OK se cambia la planilla, con copia antes. Lo que no esta en Dux no se toca
+   (ya no se pide solo, regla de Tati 11/11).
+5. Nunca compra. Carritos solo cuando Tati dice "arranca con San Jorge". Lo que Tati acepta, cambia
+   o rechaza queda guardado y el piloto lo lee el lunes siguiente.
+6. Orden: (1) repaso a mano de las 2 sucursales, Tati lo compara con el del 01/12; (2) el piloto deja
+   pedidos cargados en la app; (3) arranque solo los lunes; (4) stock ideal sugerido, aprendizaje, botones.
+
 ## COMO SEGUIR (2026-11-01 en adelante) - LEER PRIMERO
 
 **2026-11-09 tarde - EN CURSO: LA PANTALLA (etapa 1b), construida de una vez.** Tati se enojo con razon:
