@@ -1,22 +1,15 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="panel narrow">
-  <div class="panel-header">
-    <h2>Ingreso</h2>
-    <p class="muted">Pantalla placeholder. El siguiente paso es conectarla con Supabase Auth.</p>
-  </div>
-
-  <form class="stack">
-    <label>
-      <span>Email</span>
-      <input type="email" placeholder="operaciones@buenavida.com">
-    </label>
-    <label>
-      <span>Contrasena</span>
-      <input type="password" placeholder="••••••••">
-    </label>
-    <button type="button" class="button primary">Ingresar</button>
-  </form>
-</section>
+<form class="login" method="post" action="/login">
+  <h1>Ingresar</h1>
+  <p class="muted">Con tu cuenta de administrador de buenavidaonline.com, o con el usuario de la tienda.</p>
+  <input type="hidden" name="next" value="{{ next }}">
+  <label for="login-user">Mail o usuario</label>
+  <input id="login-user" name="user" type="text" autocomplete="username" autocapitalize="none" value="{{ user or '' }}" required autofocus>
+  <label for="login-pass">Clave</label>
+  <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+  {% if error %}<p class="login-error" role="alert">{{ error }}</p>{% endif %}
+  <button type="submit" class="btn primary">Ingresar</button>
+</form>
 {% endblock %}

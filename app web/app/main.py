@@ -1,9 +1,13 @@
 from pathlib import Path
 
-from fastapi import FastAPI
+from urllib.parse import quote
+
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.web import router as web_router
+from app.core.auth import COOKIE, PUBLIC_PREFIXES, pilot_ok, session_user
 from app.core.config import get_settings
 
 
@@ -14,6 +18,22 @@ app = FastAPI(
     title=settings.app_name,
     debug=settings.app_debug,
 )
+
+
+
+@app.middleware("http")
+async def require_login(request: Request, call_next):
+    s = get_settings()
+    path = request.url.path
+    if (not s.auth_enabled or path.startswith(PUBLIC_PREFIXES)
+            or session_user(s, request.cookies.get(COOKIE))
+            or pilot_ok(s, request.headers.get("x-bv-token"))):
+        return await call_next(request)
+    if request.method == "GET" and not path.startswith("/api/"):
+        destino = path + (f"?{request.url.query}" if request.url.query else "")
+        return RedirectResponse(url=f"/login?next={quote(destino)}", status_code=303)
+    return JSONResponse({"detail": "Hay que ingresar"}, status_code=401)
+
 
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 app.include_router(web_router)

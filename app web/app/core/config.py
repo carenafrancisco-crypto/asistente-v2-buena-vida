@@ -27,6 +27,17 @@ class Settings(BaseSettings):
     # compu (decision 2026-07-22). Lo prende Francisco cuando quiera.
     sync_enabled: bool = True
 
+    # Ingreso (solo en el servidor; en la compu queda apagado). Entran los administradores de
+    # buenavidaonline.com (se valida la clave contra la tienda) y un usuario compartido.
+    auth_enabled: bool = False
+    auth_session_secret: str = ""
+    auth_shared_user: str = ""
+    auth_shared_password: str = ""
+    auth_admin_emails: str = ""
+    auth_store_url: str = "http://medusa:9000"
+    # Llave para el piloto / pantalla del asistente (header X-BV-Token).
+    auth_pilot_token: str = ""
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

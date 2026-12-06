@@ -318,3 +318,13 @@ input[type="text"], input[type="number"], input[type="password"], input[type="em
   #btn-top { justify-self: start; }
   #btn-gen { padding: 11px 16px; }
 }
+
+/* Ingreso */
+.login { max-width: 360px; margin: 40px auto; display: flex; flex-direction: column; gap: 8px; }
+.login h1 { margin: 0; }
+.login p { margin: 0 0 8px; }
+.login label { font-weight: 600; margin-top: 6px; }
+.login input { font-size: 16px; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 10px; }
+.login .btn { margin-top: 12px; min-height: 44px; }
+.login-error { color: #b42318; font-weight: 600; }
+.logout { color: inherit; font-size: 0.85rem; margin-left: 6px; opacity: 0.85; }

@@ -2,6 +2,7 @@ from fastapi import APIRouter, Form, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
+from app.core.auth import COOKIE, MAX_AGE, anotar_falla, bloqueado, check_login, make_cookie
 from app.core.config import get_settings
 from app.core.db import get_platform_status
 from app.core.setup import build_setup_summary
@@ -42,14 +43,45 @@ def dashboard_redirect() -> RedirectResponse:
     return RedirectResponse(url="/orders?mode=weekly", status_code=302)
 
 
+def _safe_next(value: str) -> str:
+    return value if value.startswith("/") and not value.startswith("//") else "/orders?mode=weekly"
+
+
 @router.get("/login", response_class=HTMLResponse)
-def login_page(request: Request) -> HTMLResponse:
-    context = {
-        "request": request,
-        "page_title": "Ingresar",
-        "platform": get_platform_status(),
-    }
+def login_page(request: Request, next: str = Query(default="/orders?mode=weekly")) -> HTMLResponse:
+    context = {"request": request, "page_title": "Ingresar", "next": _safe_next(next), "error": ""}
     return templates.TemplateResponse("auth/login.html", context)
+
+
+@router.post("/login", response_class=HTMLResponse)
+def login_submit(
+    request: Request,
+    user: str = Form(default=""),
+    password: str = Form(default=""),
+    next: str = Form(default="/orders?mode=weekly"),
+) -> Response:
+    s = get_settings()
+    ip = request.client.host if request.client else "?"
+    destino = _safe_next(next)
+    if bloqueado(ip):
+        error = "Demasiados intentos. Proba de nuevo en 15 minutos."
+    elif (ok := check_login(s, user, password)):
+        response = RedirectResponse(url=destino, status_code=303)
+        response.set_cookie(COOKIE, make_cookie(s, ok), max_age=MAX_AGE, httponly=True,
+                            secure=s.app_env == "production", samesite="lax")
+        return response
+    else:
+        anotar_falla(ip)
+        error = "Usuario o clave incorrectos."
+    context = {"request": request, "page_title": "Ingresar", "next": destino, "error": error, "user": user}
+    return templates.TemplateResponse("auth/login.html", context, status_code=401)
+
+
+@router.get("/logout", include_in_schema=False)
+def logout() -> RedirectResponse:
+    response = RedirectResponse(url="/login", status_code=303)
+    response.delete_cookie(COOKIE)
+    return response
 
 
 @router.get("/setup", response_class=HTMLResponse)

@@ -41,6 +41,8 @@ PILOTO = ASIST / "piloto-pedido"
 ESTADO = Path(os.environ.get("BV_ESTADO") or AQUI / "estado")
 ESCRITORIO = Path(os.environ.get("BV_ESCRITORIO") or Path(os.environ.get("USERPROFILE") or Path.home()) / "Desktop")
 APPWEB = os.environ.get("BV_APPWEB", "http://127.0.0.1:8000").rstrip("/")
+# Para usar la app del servidor (erp.buenavidaonline.com): la llave del piloto, nunca en git.
+APPWEB_TOKEN = os.environ.get("BV_APPWEB_TOKEN", "")
 BACKEND = os.environ.get("BV_BACKEND", "http://127.0.0.1:8765").rstrip("/")
 PUERTO = int(os.environ.get("BV_PUERTO_V2", "8770"))
 PY = sys.executable
@@ -98,6 +100,8 @@ def http(metodo, url, datos=None, timeout=60, crudo=False):
     if datos is not None:
         cuerpo = json.dumps(datos).encode("utf-8")
         headers["Content-Type"] = "application/json"
+    if APPWEB_TOKEN and url.startswith(APPWEB):
+        headers["X-BV-Token"] = APPWEB_TOKEN
     req = urllib.request.Request(url, data=cuerpo, method=metodo, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         contenido = r.read()
