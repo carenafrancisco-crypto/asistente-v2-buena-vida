@@ -31,10 +31,8 @@
    compacta, tablas de control y productos sin datos en bloques. Diseño pulido tambien en compu.
    Falta: boton "Compartir" (a WhatsApp) en el celular: el navegador solo lo permite con https,
    asi que va despues de la subida (punto 4). Hoy en el celular el zip se baja.
-   OJO: "Productos sin datos" muestra productos de EJEMPLO (Mix semillas 250g, codigo 1003...),
-   no los de la planilla. Hay que conectarla a la planilla real (la lista de incompletos ya existe
-   en el aviso amarillo del pedido semanal). No es peligrosa: con la planilla, "Corregir" ->
-   Guardar tira error y no escribe nada (`save_product_editor` exige Supabase).
+   HECHO 2026-12-06: "Productos sin datos" ya lee la planilla real por sucursal (solo ver; se
+   completan en la planilla o la app de la compu). Escondida la pestaña "Base historica".
 3. HECHO 2026-12-06: boton de stock de Dux de la web = el de la local. `scripts/comparador/
    congelar_dux.py` baja Dux una vez (solo lectura) y `comparar_sync.py` corre el codigo real de
    las dos apps contra esa bajada y la copia de la planilla, con un libro falso que anota lo que
@@ -44,6 +42,15 @@
    diferencia a favor de la web: hace backup de las dos hojas antes de escribir; la local no.
    Dato raro visto en Dux: "PAICO X100GR" tiene codigo ",1".
 4. Subida OCULTA en buenavidaonline.com, solo admin. Necesita el OK de Francisco en el momento.
+   Lista antes de subir (Francisco 2026-12-06: "subir algo que sabemos que esta al 95%"): HECHA
+   (productos sin datos reales, pestaña vacia escondida, interruptor SYNC_ENABLED).
+   Plan (leer `../../pedidos online/docs/DEPLOY_VPS_HANDOFF.md`): VPS DigitalOcean 2GB, docker
+   compose en /opt/stack + Caddy en /opt/caddy/Caddyfile. Contenedor nuevo con esta app
+   (python + uvicorn, ~150MB), SYNC_ENABLED=false, sin DUX_TOKEN en el servidor, llave de Google
+   copiada al servidor (no a git), usuario y clave en Caddy (basicauth). Backup del compose y del
+   Caddyfile antes de tocar. Direccion: erp.buenavidaonline.com ya apunta al servidor y tiene
+   https (hoy muestra un cartel); pedidos.buenavidaonline.com no existe (hay que crearla en
+   Donweb). Despues de subir: probar en el celular real y sumar "Compartir" a WhatsApp.
 5. Despues: los huecos 1-7 de abajo (sync sola de madrugada con salud, alarma de codigos
    repetidos, proveedor de Dux en productos nuevos, distribuidores nuevos, sugerencias del
    asistente, el mas barato).
