@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
-    <link rel="stylesheet" href="{{ url_for('static', path='/css/app.css') }}?v=20261206f">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/app.css') }}?v=20261206g">
   </head>
   <body>
     {% set path = request.url.path %}
@@ -29,7 +29,6 @@
         <a class="tab {{ 'active' if path == '/orders' and qmode == 'supplier' else '' }}" href="/orders?mode=supplier">Pedido a un proveedor</a>
         <a class="tab {{ 'active' if path == '/sync' else '' }}" href="/sync">Sincronizar con Dux</a>
         <a class="tab {{ 'active' if path.startswith('/products') else '' }}" href="/products/incomplete">Productos sin datos</a>
-        <a class="tab soon" href="/historico">Base historica</a>
       </nav>
 
       <main class="content">

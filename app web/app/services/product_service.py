@@ -11,8 +11,8 @@ def list_products() -> list[dict]:
     return repo_list_products()
 
 
-def list_incomplete_products() -> list[dict]:
-    return repo_list_incomplete_products()
+def list_incomplete_products(location: str = "san-jorge") -> list[dict]:
+    return repo_list_incomplete_products(location)
 
 
 def list_supplier_options() -> list[str]:

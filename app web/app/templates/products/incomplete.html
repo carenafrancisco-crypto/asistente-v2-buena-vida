@@ -1,46 +1,51 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="panel">
-  <div class="panel-header">
-    <div>
-      <p class="eyebrow">Calidad de datos</p>
-      <h2>Productos incompletos</h2>
+<div class="page-title">
+  <h1>Productos sin datos</h1>
+  <span class="sub">No entran a ningun pedido de esta sucursal hasta completarlos en la planilla o en la app de la compu.</span>
+</div>
+
+<div class="controls">
+  <div class="ctl">
+    <label>Localidad</label>
+    <div class="seg">
+      <a class="seg-link {{ 'on' if location == 'san-jorge' else '' }}" href="/products/incomplete?location=san-jorge">San Jorge</a>
+      <a class="seg-link {{ 'on' if location == 'el-trebol' else '' }}" href="/products/incomplete?location=el-trebol">El Trebol</a>
     </div>
-    <a class="button secondary" href="/products">Volver a productos</a>
   </div>
+  <div class="spacer"></div>
+  <span class="muted">{{ products | length }} productos</span>
+</div>
 
-  <p class="lead">Esta pantalla reemplaza una parte muy valiosa de la desktop: detectar rapido lo que falta completar antes de pedir.</p>
-
-  {% if notice %}
-  <div class="callout success">
-    <p>{{ notice }}</p>
-  </div>
-  {% endif %}
-
-  <div class="table-wrap">
-    <table class="stack-table">
-      <thead>
-        <tr>
-          <th>Codigo</th>
-          <th>Producto</th>
-          <th>Problema</th>
-          <th>Localidad</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for item in products %}
-        <tr>
-          <td data-label="Codigo">{{ item.sku }}</td>
-          <td data-label="Producto" class="st-name">{{ item.name }}</td>
-          <td data-label="Problema">{{ item.issue }}</td>
-          <td data-label="Localidad">{{ item.location }}</td>
-          <td data-label=""><a class="button secondary" href="/products/{{ item.sku }}/edit">Corregir</a></td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
+{% if products %}
+<div class="table-wrap" style="margin-top: 14px">
+  <table class="stack-table">
+    <thead>
+      <tr>
+        <th>Codigo</th>
+        <th>Producto</th>
+        <th>Falta</th>
+        <th>Proveedor</th>
+        <th>Proveedor 2</th>
+        <th>Stock ideal</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in products %}
+      <tr>
+        <td data-label="Codigo">{{ item.sku }}</td>
+        <td data-label="Producto" class="st-name">{{ item.name }}</td>
+        <td data-label="Falta"><span class="badge badge-atencion">{{ item.issue }}</span></td>
+        <td data-label="Proveedor">{{ item.supplier or "-" }}</td>
+        <td data-label="Proveedor 2">{{ item.supplier_2 or "-" }}</td>
+        <td data-label="Stock ideal">{{ item.ideal or "-" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty" style="margin-top: 14px">No hay productos con datos incompletos en esta sucursal.</div>
+{% endif %}
 {% endblock %}

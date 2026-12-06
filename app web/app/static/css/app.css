@@ -101,6 +101,9 @@ strong { font-weight: 700; }
 }
 .seg button:last-child { border-right: none; }
 .seg button.on { background: var(--green); color: #fff; }
+.seg-link { padding: 7px 12px; color: var(--muted); border-right: 1px solid var(--line); font-weight: 600; background: #fff; text-align: center; }
+.seg-link:last-child { border-right: none; }
+.seg-link.on { background: var(--green); color: #fff; }
 .controls .spacer { flex: 1; }
 
 .page-title { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; }
@@ -266,7 +269,7 @@ input[type="text"], input[type="number"], input[type="password"], input[type="em
   .controls { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 12px; padding: 12px; }
   .ctl { flex-direction: column; align-items: stretch; gap: 6px; }
   .seg { display: flex; width: 100%; }
-  .seg button { flex: 1; padding: 10px 0; }
+  .seg button, .seg-link { flex: 1; padding: 10px 0; }
   .controls .spacer { display: none; }
   #btn-load { padding: 12px; }
   select { padding: 10px 11px; }

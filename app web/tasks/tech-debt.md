@@ -11,3 +11,9 @@
   y el sync nunca crea repetidos; aparecieron por codigos que perdieron los ceros de adelante.
 - Mitigacion pendiente: el chequeo de salud de la web (ROADMAP, huecos punto 2) debe avisar si hay
   codigos repetidos. El comparador lo detecta (casos armados con codigos repetidos dan rojo).
+
+## 2026-12-06 - "Productos sin datos" de la local compara el proveedor sin normalizar
+`_cargar_sin_datos` (app local v4.17) arma `proveedores_lista` con los nombres crudos y
+`motivos_producto_incompleto` busca `normalizar_proveedor(proveedor)` en esa lista. Un proveedor
+escrito "X S.A." o con acentos sale "Proveedor no registrado" aunque exista. La web compara
+normalizado (igual que el aviso del pedido semanal). Arreglo en la local: normalizar la lista.

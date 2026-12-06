@@ -77,13 +77,16 @@ def products_page(request: Request) -> HTMLResponse:
 def incomplete_products_page(
     request: Request,
     notice: str = Query(default=""),
+    location: str = Query(default="san-jorge"),
 ) -> HTMLResponse:
+    location = location if location in ("san-jorge", "el-trebol") else "san-jorge"
     context = {
         "request": request,
         "page_title": "Productos incompletos",
         "platform": get_platform_status(),
-        "products": list_incomplete_products(),
+        "products": list_incomplete_products(location),
         "notice": notice,
+        "location": location,
     }
     return templates.TemplateResponse("products/incomplete.html", context)
 

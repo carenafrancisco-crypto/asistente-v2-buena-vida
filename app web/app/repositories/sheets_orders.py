@@ -239,6 +239,41 @@ def _cargar_extra_df(localidad: str, semana: int, umbral: float):
     return df
 
 
+def list_incomplete(localidad: str) -> list[dict]:
+    """Replica 'Productos sin datos' de la local (motivos_producto_incompleto) para
+    una sucursal. Solo lectura. A diferencia de la local, el proveedor se compara
+    normalizado (como el aviso del pedido semanal): 'X S.A.' cuenta como 'X'."""
+    si = asegurar_columna_codigo(_read(SHEET_STOCK))
+    prov = _read(SHEET_PROVEEDORES)
+    col_prov = buscar_columna(prov, ["Proveedor"]) or "Proveedor"
+    validos = set(prov[col_prov].dropna().astype(str).map(normalizar_proveedor)) - {""}
+    col_ideal = f"Stock Ideal {localidad}"
+    filas = []
+    for _, row in si.iterrows():
+        motivos = []
+        proveedor = str(row.get("Proveedor", "")).strip()
+        if proveedor == "":
+            motivos.append("Sin proveedor")
+        elif validos and normalizar_proveedor(proveedor) not in validos:
+            motivos.append("Proveedor no registrado")
+        if col_ideal in row.index:
+            raw = str(row.get(col_ideal, "")).strip()
+            if raw == "":
+                motivos.append("Sin stock ideal")
+            elif pd.isna(pd.to_numeric(raw.replace(",", "."), errors="coerce")):
+                motivos.append("Stock ideal invalido")
+        if motivos:
+            filas.append({
+                "sku": str(row.get("CODIGO", "")).strip(),
+                "name": str(row.get("Producto", "")).strip(),
+                "supplier": proveedor,
+                "supplier_2": str(row.get("Proveedor 2", "")).strip(),
+                "ideal": str(row.get(col_ideal, "")).strip(),
+                "issue": ", ".join(motivos),
+            })
+    return filas
+
+
 def list_suppliers() -> list[str]:
     """Replica listar_proveedores_registrados de la local."""
     prov = _read(SHEET_PROVEEDORES)

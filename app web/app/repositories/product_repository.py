@@ -3,7 +3,13 @@ import re
 import unicodedata
 
 from app.repositories.mock_data import load_catalog
-from app.repositories.supabase_support import fetch_all_rows, get_data_client, should_use_supabase, with_fallback
+from app.repositories.supabase_support import (
+    fetch_all_rows,
+    get_data_client,
+    should_use_sheets,
+    should_use_supabase,
+    with_fallback,
+)
 
 
 KNOWN_SUPPLIERS = {
@@ -18,7 +24,10 @@ def list_products() -> list[dict]:
     return _list_products_from_mock()
 
 
-def list_incomplete_products() -> list[dict]:
+def list_incomplete_products(location: str = "san-jorge") -> list[dict]:
+    if should_use_sheets():
+        from app.repositories import sheets_orders
+        return sheets_orders.list_incomplete(sheets_orders.LOCATIONS.get(location, "San Jorge"))
     if should_use_supabase():
         return with_fallback(_list_incomplete_products_from_supabase, _list_incomplete_products_from_mock)
     return _list_incomplete_products_from_mock()
