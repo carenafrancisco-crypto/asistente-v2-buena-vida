@@ -23,9 +23,10 @@ class Settings(BaseSettings):
 
     dux_base_url: str = "https://erp.duxsoftware.com.ar/WSERP/rest/services"
     dux_token: str = ""
-    # En el servidor arranca en false: el stock se sigue actualizando desde la app de la
-    # compu (decision 2026-07-22). Lo prende Francisco cuando quiera.
     sync_enabled: bool = True
+    # Carpeta para lo que tiene que sobrevivir un reinicio (ultima actualizacion, backups).
+    # Vacio = la carpeta de la app web.
+    data_dir: str = ""
 
     # Ingreso (solo en el servidor; en la compu queda apagado). Entran los administradores de
     # buenavidaonline.com (se valida la clave contra la tienda) y un usuario compartido.

@@ -26,6 +26,7 @@ from app.services.sync_runtime import (
     cancel_dux_sync,
     get_sync_runtime_status,
     start_dux_sync_in_background,
+    stock_freshness,
 )
 
 
@@ -174,10 +175,23 @@ def sync_page(
 @router.post("/sync/run", include_in_schema=False)
 def sync_run() -> RedirectResponse:
     if not get_settings().sync_enabled:
-        return RedirectResponse(url="/sync?notice=Desde aca no se actualiza el stock (esta apagado): se hace desde la app de la compu.", status_code=303)
+        return RedirectResponse(url="/sync?notice=En esta instalacion la actualizacion esta apagada.", status_code=303)
     started = start_dux_sync_in_background()
-    notice = "Sync Dux iniciada." if started else "Ya hay una sync en curso."
+    notice = "Empezo la actualizacion. Tarda unos minutos." if started else "Ya se esta actualizando."
     return RedirectResponse(url=f"/sync?notice={notice}", status_code=303)
+
+
+@router.post("/api/sync/run")
+def api_sync_run() -> JSONResponse:
+    """La usan el cartel del pedido y la corrida automatica de la noche."""
+    if not get_settings().sync_enabled:
+        return JSONResponse({"started": False, "detail": "apagado"}, status_code=409)
+    return JSONResponse({"started": start_dux_sync_in_background()})
+
+
+@router.get("/api/sync/freshness")
+def api_sync_freshness() -> dict:
+    return stock_freshness()
 
 
 @router.post("/sync/cancel", include_in_schema=False)
@@ -218,6 +232,7 @@ def orders_page(
         "platform": get_platform_status(),
         "modes": modes,
         "selected_mode": selected_mode,
+        "stock": stock_freshness(),
     }
     return templates.TemplateResponse("orders/index.html", context)
 

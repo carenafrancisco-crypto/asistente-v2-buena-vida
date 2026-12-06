@@ -328,3 +328,15 @@ input[type="text"], input[type="number"], input[type="password"], input[type="em
 .login .btn { margin-top: 12px; min-height: 44px; }
 .login-error { color: #b42318; font-weight: 600; }
 .logout { color: inherit; font-size: 0.85rem; margin-left: 6px; opacity: 0.85; }
+
+/* Cartel de stock en el pedido y pagina de actualizar */
+.stock-banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; }
+.stock-banner p { margin: 0; flex: 1 1 240px; }
+.stock-banner.ok { background: var(--green-soft); color: var(--ink); font-size: 0.92rem; }
+.stock-banner.old { background: #fff4d6; border: 1px solid #f0d58a; font-weight: 600; }
+.stock-banner .btn { min-height: 44px; }
+.stock-box { background: #fff; border: 1px solid var(--line-strong); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.stock-box p { margin: 0 0 8px; }
+.stock-when { font-size: 1.05rem; }
+.sync-detail { margin-top: 18px; }
+.sync-detail summary { cursor: pointer; color: var(--muted, #667); }

@@ -34,7 +34,7 @@ def test_sync_off_refuses_to_run(monkeypatch) -> None:
     monkeypatch.setattr(sync_runtime.threading, "Thread", lambda *a, **k: started.append(1))
     response = client.post("/sync/run", follow_redirects=False)
     assert response.status_code == 303
-    assert "apagado" in response.headers["location"]
+    assert "apagada" in response.headers["location"]
     assert 'action="/sync/run"' not in client.get("/sync").text
     assert started == []
 
@@ -84,3 +84,46 @@ def test_login_blocks_after_many_failures(monkeypatch) -> None:
         c.post("/login", data={"user": "buenavida", "password": "mala"})
     r = c.post("/login", data={"user": "buenavida", "password": "clave-de-prueba"}, follow_redirects=False)
     assert r.status_code == 401 and "Demasiados" in r.text
+
+
+def test_stock_banner_asks_to_update_when_old(monkeypatch, tmp_path) -> None:
+    import json
+    from datetime import datetime, timedelta
+
+    from app.core.config import get_settings
+
+    s = get_settings()
+    monkeypatch.setattr(s, "sync_enabled", True)
+    monkeypatch.setattr(s, "data_dir", str(tmp_path))
+
+    t = client.get("/orders?mode=weekly").text
+    assert 'id="stock-update"' in t and "No se sabe de cuando es el stock" in t
+
+    viejo = (datetime.now() - timedelta(days=2)).strftime("%Y-%m-%d %H:%M")
+    (tmp_path / "ultima_sync.json").write_text(json.dumps({"fin": viejo, "resumen": "x"}))
+    assert 'id="stock-update"' in client.get("/orders?mode=weekly").text
+
+    nuevo = datetime.now().strftime("%Y-%m-%d %H:%M")
+    (tmp_path / "ultima_sync.json").write_text(json.dumps({"fin": nuevo, "resumen": "x"}))
+    t = client.get("/orders?mode=weekly").text
+    assert 'id="stock-update"' not in t and "actualizado hoy a las" in t
+
+
+def test_sync_job_records_last_time(monkeypatch, tmp_path) -> None:
+    from app.core.config import get_settings
+    from app.services import sync_runtime
+
+    monkeypatch.setattr(get_settings(), "data_dir", str(tmp_path))
+    monkeypatch.setattr(sync_runtime, "run_dux_sync",
+                        lambda **k: {"productos": 10, "nuevos": 1, "eliminados": 0})
+    sync_runtime._run_sync_job()
+    assert sync_runtime.get_last_sync()["resumen"].startswith("10 productos")
+    assert sync_runtime.stock_freshness()["old"] is False
+
+
+def test_api_sync_run_refused_when_off(monkeypatch) -> None:
+    from app.core.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "sync_enabled", False)
+    assert client.post("/api/sync/run").status_code == 409
+    assert 'id="stock-banner"' not in client.get("/orders?mode=weekly").text

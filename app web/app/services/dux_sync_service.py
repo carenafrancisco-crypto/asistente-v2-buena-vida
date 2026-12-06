@@ -27,6 +27,11 @@ SHEET_STOCK_REAL = "Stock real y codigos de product"
 SHEET_STOCK = "Stock"
 
 BACKUP_ROOT = Path(__file__).resolve().parents[2] / "backups_sheet"
+BACKUPS_A_GUARDAR = 30
+
+
+def _backup_root(settings) -> Path:
+    return Path(settings.data_dir) / "backups_sheet" if settings.data_dir else BACKUP_ROOT
 
 
 class SyncCancelled(Exception):
@@ -186,7 +191,8 @@ def _backup_sheets(settings, log) -> None:
     """Backup fechado de las dos hojas ANTES de escribir. Falla = no se escribe."""
     invalidate_sheet_cache()  # el backup lee la Sheet fresca, nunca del cache
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M%S")
-    carpeta = BACKUP_ROOT / f"_backup_{stamp}"
+    raiz = _backup_root(settings)
+    carpeta = raiz / f"_backup_{stamp}"
     carpeta.mkdir(parents=True, exist_ok=True)
     for hoja in (SHEET_STOCK_REAL, SHEET_STOCK):
         df = _read(settings, hoja)
@@ -195,6 +201,11 @@ def _backup_sheets(settings, log) -> None:
         nombre = hoja.replace(" ", "_") + ".csv"
         df.to_csv(carpeta / nombre, index=False, encoding="utf-8-sig")
     log(f"Backup de la Sheet guardado en {carpeta}")
+    viejos = sorted(raiz.glob("_backup_*"))[:-BACKUPS_A_GUARDAR]
+    for vieja in viejos:
+        for f in vieja.glob("*"):
+            f.unlink()
+        vieja.rmdir()
 
 
 def _norm_cod(serie: pd.Series) -> pd.Series:

@@ -1,103 +1,69 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="panel">
-  <div class="panel-header">
-    <div>
-      <h2>Actualizar stock desde Dux</h2>
-    </div>
-    {% if not sync_enabled %}
-  </div>
-  <div class="callout">
-    <p>Desde aca no se actualiza el stock.</p>
-    <p>Para traer el stock nuevo de Dux, abri la app de la compu y apreta "Sincronizar con Dux". Los pedidos que armes aca usan ese mismo stock.</p>
-  </div>
-</section>
-    {% else %}
-    <div class="stack-inline">
-      <form method="post" action="/sync/run" id="sync-run-form">
-        <button class="button primary" type="submit" id="sync-run-btn" {% if runtime.running %}disabled{% endif %}>
-          {% if runtime.running %}Sync en curso...{% else %}Importar desde Dux{% endif %}
-        </button>
-      </form>
-      <form method="post" action="/sync/cancel" id="sync-cancel-form">
-        <button class="button" type="submit" id="sync-cancel-btn" {% if not runtime.running %}disabled{% endif %}>
-          Cancelar
-        </button>
-      </form>
-    </div>
-  </div>
+<div class="page-title">
+  <h1>Actualizar stock</h1>
+  <span class="sub">Trae de Dux el stock de las dos sucursales a la planilla. Se hace solo todas las noches; este boton es para cuando lo necesites al momento.</span>
+</div>
 
-  <div class="callout">
-    {% for item in summary %}
-    <p>{{ item }}</p>
-    {% endfor %}
-  </div>
+{% if not sync_enabled %}
+<div class="callout"><p>En esta compu la actualizacion esta apagada.</p></div>
+{% else %}
 
-  {% if notice %}
-  <div class="callout success">
-    <p>{{ notice }}</p>
+<div class="stock-box">
+  <p class="stock-when">
+    {% if last.fin %}Ultima actualizacion: <b>{{ stock.last_text }}</b>{% else %}Todavia no hay ninguna actualizacion registrada.{% endif %}
+  </p>
+  <p class="muted" id="sync-msg">{% if runtime.running %}Actualizando... tarda unos 8 minutos. Podes seguir usando la app.{% elif runtime.last_error %}La ultima vez no se pudo actualizar: {{ runtime.last_error }}{% elif last.resumen %}{{ last.resumen }}.{% endif %}</p>
+  <div class="stack-inline">
+    <form method="post" action="/sync/run" id="sync-run-form">
+      <button class="btn primary" type="submit" id="sync-run-btn" {% if runtime.running %}disabled{% endif %}>
+        {% if runtime.running %}Actualizando...{% else %}Actualizar ahora{% endif %}
+      </button>
+    </form>
+    <form method="post" action="/sync/cancel" id="sync-cancel-form" {% if not runtime.running %}hidden{% endif %}>
+      <button class="btn ghost" type="submit">Frenar</button>
+    </form>
   </div>
-  {% endif %}
+</div>
 
-  <div class="callout">
-    <p>Estado: <strong id="sync-estado">{% if runtime.running %}sincronizando{% else %}en espera{% endif %}</strong></p>
-    <p>Ultimo inicio: <span id="sync-inicio">{{ runtime.last_started_at or "-" }}</span></p>
-    <p>Ultimo fin: <span id="sync-fin">{{ runtime.last_finished_at or "-" }}</span></p>
-    <p>Error: <span id="sync-error">{{ runtime.last_error or "-" }}</span></p>
-    <p>Resumen: <span id="sync-resumen">{{ runtime.last_summary or "-" }}</span></p>
-  </div>
+{% if notice %}<div class="callout success"><p>{{ notice }}</p></div>{% endif %}
 
+<details class="sync-detail">
+  <summary>Ver detalle (para Francisco)</summary>
   <pre id="sync-log" class="sync-log">{% for linea in runtime.log %}{{ linea }}
 {% endfor %}</pre>
-</section>
-{% endif %}
+</details>
 
-{% if sync_enabled %}
 <script>
 (function () {
   var runForm = document.getElementById("sync-run-form");
   var runBtn = document.getElementById("sync-run-btn");
-  var cancelBtn = document.getElementById("sync-cancel-btn");
+  var cancelForm = document.getElementById("sync-cancel-form");
+  var msg = document.getElementById("sync-msg");
   var logBox = document.getElementById("sync-log");
+  var estabaCorriendo = {{ 'true' if runtime.running else 'false' }};
 
   runForm.addEventListener("submit", function (ev) {
-    var ok = window.confirm(
-      "Esto ESCRIBE la Google Sheet (la misma que usa la app de escritorio).\n\n" +
-      "- NO lo hagas si la desktop esta sincronizando en este mismo momento.\n" +
-      "- Antes de escribir se guarda un backup fechado de las dos hojas.\n\n" +
-      "Iniciar la sincronizacion?"
-    );
-    if (!ok) ev.preventDefault();
+    if (!window.confirm("Se va a actualizar el stock en la planilla. No lo hagas si en la app de la compu se esta actualizando al mismo tiempo.\n\nSeguimos?")) ev.preventDefault();
   });
-
-  function pintar(st) {
-    document.getElementById("sync-estado").textContent = st.running ? "sincronizando" : "en espera";
-    document.getElementById("sync-inicio").textContent = st.last_started_at || "-";
-    document.getElementById("sync-fin").textContent = st.last_finished_at || "-";
-    document.getElementById("sync-error").textContent = st.last_error || "-";
-    document.getElementById("sync-resumen").textContent = st.last_summary || "-";
-    runBtn.disabled = st.running;
-    runBtn.textContent = st.running ? "Sync en curso..." : "Importar desde Dux";
-    cancelBtn.disabled = !st.running;
-    var texto = (st.log || []).join("\n");
-    if (logBox.textContent !== texto) {
-      logBox.textContent = texto;
-      logBox.scrollTop = logBox.scrollHeight;
-    }
-  }
 
   function poll() {
     fetch("/api/sync/status")
       .then(function (r) { return r.json(); })
       .then(function (st) {
-        pintar(st);
-        if (st.running) setTimeout(poll, 2000);
-        else setTimeout(poll, 8000);
+        runBtn.disabled = st.running;
+        runBtn.textContent = st.running ? "Actualizando..." : "Actualizar ahora";
+        cancelForm.hidden = !st.running;
+        if (st.running) msg.textContent = "Actualizando... tarda unos 8 minutos. Podes seguir usando la app.";
+        var texto = (st.log || []).join("\n");
+        if (logBox.textContent !== texto) { logBox.textContent = texto; logBox.scrollTop = logBox.scrollHeight; }
+        if (estabaCorriendo && !st.running) { window.location.href = "/sync"; return; }
+        estabaCorriendo = st.running;
+        setTimeout(poll, st.running ? 3000 : 10000);
       })
       .catch(function () { setTimeout(poll, 5000); });
   }
-
   poll();
 })();
 </script>

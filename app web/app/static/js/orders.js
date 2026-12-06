@@ -346,4 +346,34 @@
     $("top-sum").innerHTML = h; $("top-modal").hidden = false;
   });
   $("top-close").addEventListener("click", () => { $("top-modal").hidden = true; });
+
+  // Cartel de stock: si esta viejo, se actualiza desde aca y despues se recarga el pedido.
+  var banner = document.getElementById("stock-banner");
+  if (banner) {
+    var stockText = document.getElementById("stock-text");
+    var stockBtn = document.getElementById("stock-update");
+    function esperarActualizacion() {
+      banner.className = "stock-banner old";
+      stockText.textContent = "Se esta actualizando el stock de Dux. Tarda unos 8 minutos: cuando termine, el pedido se recarga solo.";
+      if (stockBtn) stockBtn.hidden = true;
+      fetch("/api/sync/status").then(function (r) { return r.json(); }).then(function (st) {
+        if (st.running) { setTimeout(esperarActualizacion, 4000); return; }
+        fetch("/api/sync/freshness").then(function (r) { return r.json(); }).then(function (f) {
+          if (st.last_error || f.old) {
+            stockText.textContent = "No se pudo actualizar el stock" + (st.last_error ? ": " + st.last_error : ".") + " Proba de nuevo o avisale a Francisco.";
+            if (stockBtn) stockBtn.hidden = false;
+          } else {
+            banner.className = "stock-banner ok";
+            stockText.textContent = "Listo: stock de Dux actualizado " + f.last_text + ".";
+            load();
+          }
+        });
+      }).catch(function () { setTimeout(esperarActualizacion, 6000); });
+    }
+    if (stockBtn) stockBtn.addEventListener("click", function () {
+      stockBtn.disabled = true;
+      fetch("/api/sync/run", { method: "POST" }).then(function () { stockBtn.disabled = false; esperarActualizacion(); });
+    });
+    if (/actualizando/i.test(stockText.textContent)) esperarActualizacion();
+  }
 })();
