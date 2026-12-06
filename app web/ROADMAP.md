@@ -24,18 +24,23 @@
 
 ## PENDIENTES (seguir 2026-12-06, en este orden)
 
-1. Pedido PUNTUAL por proveedor en la web (la local lo tiene: `cargar_pedido_por_proveedor`).
-   Sumarlo al comparador.
-2. CELULAR: probar la web en tamaño de pantalla de celular (elegir sucursal y semana, revisar,
-   tildar, cambiar cantidades, generar, bajar o compartir a WhatsApp) y arreglar lo que no ande.
+1. HECHO 2026-12-06: pestaña "Pedido a un proveedor" (port de `cargar_pedido_por_proveedor`).
+   Comparador: todos los proveedores de la planilla en las 2 sucursales + casos armados, 0
+   diferencias (las unicas diferencias que aparecen son las de codigos repetidos, deuda 7).
+2. HECHO 2026-12-06 (celular, probado a 390px): controles a lo ancho, +/- grandes, barra de abajo
+   compacta, tablas de control y productos sin datos en bloques. Diseño pulido tambien en compu.
+   Falta: boton "Compartir" (a WhatsApp) en el celular: el navegador solo lo permite con https,
+   asi que va despues de la subida (punto 4). Hoy en el celular el zip se baja.
+   OJO: "Productos sin datos" muestra productos de EJEMPLO (Mix semillas 250g, codigo 1003...),
+   no los de la planilla. Hay que conectarla a la planilla real (la lista de incompletos ya existe
+   en el aviso amarillo del pedido semanal).
 3. Boton de stock de Dux de la web = el de la local, probado sobre una copia de la planilla
    (nunca la real).
 4. Subida OCULTA en buenavidaonline.com, solo admin. Necesita el OK de Francisco en el momento.
 5. Despues: los huecos 1-7 de abajo (sync sola de madrugada con salud, alarma de codigos
    repetidos, proveedor de Dux en productos nuevos, distribuidores nuevos, sugerencias del
    asistente, el mas barato).
-6. Test viejo roto (ya fallaba antes del 2026-12-05): `tests/test_smoke.py::test_dashboard_page`
-   busca "Buena Vida V5", que cambio con el rediseno. Actualizar el test.
+6. HECHO 2026-12-06: test viejo del dashboard actualizado (3 tests pasan).
 7. Deuda: la local mezcla productos con el mismo codigo (`tasks/tech-debt.md`).
 
 ## HUECOS A TAPAR EN LA WEB (Francisco, 2026-12-05) - despues del comparador
