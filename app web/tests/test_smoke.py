@@ -156,3 +156,14 @@ def test_week_starts_on_today() -> None:
     t = client.get("/orders?mode=weekly").text
     assert f'<button data-val="{w}" class="on">' in t
     assert f"hoy es la {w}" in t
+
+
+def test_x100g_packages_go_by_unit() -> None:
+    from app.services.order_math import es_frac
+
+    for n in ("LENNYS CRACKERS MULTICEREAL X100G", "ALMADRE CRACKERS GIRASOL X100GR",
+              "RISKY DIT GALLETAS DE ARROZ REDONDAS X100G", "SHIVA CRACKERS MEDITERRANEAS SIN GLUTEN X100G",
+              "MADOVIC GALLETAS DIANITAS SALADAS X100GR", "KONY STEVIA EN POLVO X100GR"):
+        assert not es_frac(n), n
+    assert es_frac("MURKE GALLETAS COCO X100G")
+    assert es_frac("MIJO PELADO X100G")

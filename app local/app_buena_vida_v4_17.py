@@ -524,7 +524,14 @@ F_MONO  = ("Consolas", 9)
 def norm_cod(s):
     return s.astype(str).str.strip()
 
+# Dicen "x100g" pero son paquetes: se piden por unidad, no por kilo (Francisco, 2026-12-06).
+PAQUETES_X100G = ("LENNYS CRACKERS", "ALMADRE CRACKERS", "RISKY DIT GALLETAS",
+                  "SHIVA CRACKERS", "MADOVIC GALLETAS", "KONY STEVIA")
+
+
 def es_frac(nombre):
+    if any(p in str(nombre).upper() for p in PAQUETES_X100G):
+        return False
     return bool(re.search(r"x\s*100\s*g", str(nombre), re.IGNORECASE))
 
 def limpiar(nombre):

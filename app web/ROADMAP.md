@@ -67,7 +67,10 @@
    Arreglos del ingeniero hechos 2026-12-06 (comparador 438 casos, 0 diferencias): H3 cambiar
    sucursal/semana recarga la lista y Generar usa lo cargado; H4 la semana arranca en la de hoy;
    H6 aviso "su codigo no esta en Dux" (168 en San Jorge); textos del aviso en criollo.
-   FALTA H2 (envasados x100g que nunca se piden): espera que Francisco confirme la lista.
+   H2 hecho 2026-12-06 (OK de Francisco): Lennys, Almadre y Shiva crackers, Risky Dit y Madovic
+   galletas, Kony stevia dicen "x100g" pero son paquetes -> PAQUETES_X100G en es_frac (web
+   order_math.py y compu v4_17): se piden por unidad. Producto nuevo envasado "x100g": sumarlo ahi
+   en las dos. Mijo pelado y bife de soja si son sueltos: subirles el ideal en la planilla.
    Evaluacion del ingeniero: ../../../ingeniero/evaluaciones/app-web-pedidos-2026-12-06.md
    ACTUALIZAR: `git archive HEAD . > pedidos.tar` desde app web/, scp a /opt/apps/pedidos, vaciar
    src y descomprimir, `cd /opt/stack && docker compose build pedidos && docker compose up -d
