@@ -35,8 +35,14 @@
    no los de la planilla. Hay que conectarla a la planilla real (la lista de incompletos ya existe
    en el aviso amarillo del pedido semanal). No es peligrosa: con la planilla, "Corregir" ->
    Guardar tira error y no escribe nada (`save_product_editor` exige Supabase).
-3. Boton de stock de Dux de la web = el de la local, probado sobre una copia de la planilla
-   (nunca la real).
+3. HECHO 2026-12-06: boton de stock de Dux de la web = el de la local. `scripts/comparador/
+   congelar_dux.py` baja Dux una vez (solo lectura) y `comparar_sync.py` corre el codigo real de
+   las dos apps contra esa bajada y la copia de la planilla, con un libro falso que anota lo que
+   cada una escribiria celda por celda. 203 casos (real, sin cambios, nuevos/borrados, codigos con
+   espacios, deshabilitados, costos y stocks raros, Dux que corta o no da el total): 0 diferencias.
+   El mutante (stock de la web corrido 0.5) da diferencias: el comparador ve los errores. Unica
+   diferencia a favor de la web: hace backup de las dos hojas antes de escribir; la local no.
+   Dato raro visto en Dux: "PAICO X100GR" tiene codigo ",1".
 4. Subida OCULTA en buenavidaonline.com, solo admin. Necesita el OK de Francisco en el momento.
 5. Despues: los huecos 1-7 de abajo (sync sola de madrugada con salud, alarma de codigos
    repetidos, proveedor de Dux en productos nuevos, distribuidores nuevos, sugerencias del
