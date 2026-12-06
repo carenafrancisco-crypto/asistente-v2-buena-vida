@@ -41,7 +41,22 @@
    El mutante (stock de la web corrido 0.5) da diferencias: el comparador ve los errores. Unica
    diferencia a favor de la web: hace backup de las dos hojas antes de escribir; la local no.
    Dato raro visto en Dux: "PAICO X100GR" tiene codigo ",1".
-4. Subida OCULTA en buenavidaonline.com, solo admin. Necesita el OK de Francisco en el momento.
+4. HECHO 2026-12-06 (OK de Francisco): publicada en https://erp.buenavidaonline.com con usuario y
+   clave (usuario `buenavida`; la clave la tiene Francisco, no va a git ni al tablero; hash en el
+   Caddyfile). Donweb (pedidos.) no se hizo: necesita entrar a la cuenta de Francisco. Si el ERP
+   necesita erp., se crea el registro A `pedidos` -> 165.22.11.66 en Donweb y se mueve.
+   Servidor: contenedor `buenavida-pedidos` (servicio `pedidos` en /opt/stack/docker-compose.yml,
+   solo red interna, mem_limit 350m, ~110MB), codigo en /opt/apps/pedidos/src, variables en
+   /opt/apps/pedidos/pedidos.env (SYNC_ENABLED=false, sin DUX_TOKEN), llave de Google en
+   /opt/apps/pedidos/secrets/google.json. Backups previos: *.bak-pedidos-20261206-1006 del compose
+   y del Caddyfile. Verificado: tienda y admin 200, sin clave 401, con clave lee la planilla real,
+   boton de Dux apagado, puerto 8000 cerrado desde afuera.
+   ACTUALIZAR: `git archive HEAD . > pedidos.tar` desde app web/, scp a /opt/apps/pedidos, vaciar
+   src y descomprimir, `cd /opt/stack && docker compose build pedidos && docker compose up -d
+   --no-deps pedidos` (nunca `up -d` solo: recrea la tienda).
+   Pantalla del asistente: para usar la del servidor, BV_APPWEB=https://erp.buenavidaonline.com y
+   falta que `http()` de servidor.py mande usuario y clave (hoy usa la local en 8000).
+   Lluvia de ideas generadora + piloto: https://claude.ai/artifact/PUybjvisCBaetNWHnGd5CF
    Lista antes de subir (Francisco 2026-12-06: "subir algo que sabemos que esta al 95%"): HECHA
    (productos sin datos reales, pestaña vacia escondida, interruptor SYNC_ENABLED).
    Plan (leer `../../pedidos online/docs/DEPLOY_VPS_HANDOFF.md`): VPS DigitalOcean 2GB, docker
