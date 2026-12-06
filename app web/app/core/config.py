@@ -23,6 +23,9 @@ class Settings(BaseSettings):
 
     dux_base_url: str = "https://erp.duxsoftware.com.ar/WSERP/rest/services"
     dux_token: str = ""
+    # En el servidor arranca en false: el stock se sigue actualizando desde la app de la
+    # compu (decision 2026-07-22). Lo prende Francisco cuando quiera.
+    sync_enabled: bool = True
 
     model_config = SettingsConfigDict(
         env_file=".env",

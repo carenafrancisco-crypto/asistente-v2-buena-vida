@@ -7,6 +7,9 @@
       <p class="eyebrow">Integracion</p>
       <h2>Sync con Dux</h2>
     </div>
+    {% if not sync_enabled %}
+    <p class="notice">Aca el boton esta apagado: el stock se actualiza desde la app de la compu ("Sincronizar con Dux"). La web lee esa misma planilla.</p>
+    {% else %}
     <div class="stack-inline">
       <form method="post" action="/sync/run" id="sync-run-form">
         <button class="button primary" type="submit" id="sync-run-btn" {% if runtime.running %}disabled{% endif %}>
@@ -19,6 +22,7 @@
         </button>
       </form>
     </div>
+    {% endif %}
   </div>
 
   <div class="callout">

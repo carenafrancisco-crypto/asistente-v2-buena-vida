@@ -1,6 +1,7 @@
 import threading
 from datetime import datetime
 
+from app.core.config import get_settings
 from app.services.dux_sync_service import SyncCancelled, run_dux_sync
 
 
@@ -38,6 +39,8 @@ def _append_log(text: str) -> None:
 
 
 def start_dux_sync_in_background() -> bool:
+    if not get_settings().sync_enabled:
+        raise RuntimeError("El sync con Dux esta apagado en esta instalacion (SYNC_ENABLED=false).")
     with _lock:
         if _state["running"]:
             return False

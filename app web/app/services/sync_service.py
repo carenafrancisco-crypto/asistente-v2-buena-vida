@@ -1,3 +1,4 @@
+from app.core.config import get_settings
 from app.core.db import get_platform_status
 from app.services.sync_runtime import get_sync_runtime_status
 
@@ -15,5 +16,6 @@ def build_sync_context(notice: str | None = None) -> dict:
             "Hace backup fechado de las dos hojas antes de escribir.",
         ],
         "runtime": runtime,
+        "sync_enabled": get_settings().sync_enabled,
         "notice": notice or "",
     }

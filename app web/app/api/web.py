@@ -2,6 +2,7 @@ from fastapi import APIRouter, Form, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
+from app.core.config import get_settings
 from app.core.db import get_platform_status
 from app.core.setup import build_setup_summary
 from app.services.dashboard_service import build_dashboard_context
@@ -140,6 +141,8 @@ def sync_page(
 
 @router.post("/sync/run", include_in_schema=False)
 def sync_run() -> RedirectResponse:
+    if not get_settings().sync_enabled:
+        return RedirectResponse(url="/sync?notice=El sync esta apagado aca: se hace desde la app de la compu.", status_code=303)
     started = start_dux_sync_in_background()
     notice = "Sync Dux iniciada." if started else "Ya hay una sync en curso."
     return RedirectResponse(url=f"/sync?notice={notice}", status_code=303)
