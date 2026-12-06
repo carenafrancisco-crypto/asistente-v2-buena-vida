@@ -4,11 +4,15 @@
 <section class="panel">
   <div class="panel-header">
     <div>
-      <p class="eyebrow">Integracion</p>
-      <h2>Sync con Dux</h2>
+      <h2>Actualizar stock desde Dux</h2>
     </div>
     {% if not sync_enabled %}
-    <p class="notice">Aca el boton esta apagado: el stock se actualiza desde la app de la compu ("Sincronizar con Dux"). La web lee esa misma planilla.</p>
+  </div>
+  <div class="callout">
+    <p>Desde aca no se actualiza el stock.</p>
+    <p>Para traer el stock nuevo de Dux, abri la app de la compu y apreta "Sincronizar con Dux". Los pedidos que armes aca usan ese mismo stock.</p>
+  </div>
+</section>
     {% else %}
     <div class="stack-inline">
       <form method="post" action="/sync/run" id="sync-run-form">
@@ -22,7 +26,6 @@
         </button>
       </form>
     </div>
-    {% endif %}
   </div>
 
   <div class="callout">
@@ -48,7 +51,9 @@
   <pre id="sync-log" class="sync-log">{% for linea in runtime.log %}{{ linea }}
 {% endfor %}</pre>
 </section>
+{% endif %}
 
+{% if sync_enabled %}
 <script>
 (function () {
   var runForm = document.getElementById("sync-run-form");
@@ -96,4 +101,5 @@
   poll();
 })();
 </script>
+{% endif %}
 {% endblock %}

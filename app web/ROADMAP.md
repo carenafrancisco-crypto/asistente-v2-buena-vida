@@ -41,9 +41,14 @@
    El mutante (stock de la web corrido 0.5) da diferencias: el comparador ve los errores. Unica
    diferencia a favor de la web: hace backup de las dos hojas antes de escribir; la local no.
    Dato raro visto en Dux: "PAICO X100GR" tiene codigo ",1".
-4. HECHO 2026-12-06 (OK de Francisco): publicada en https://erp.buenavidaonline.com con usuario y
-   clave (usuario `buenavida`; la clave la tiene Francisco, no va a git ni al tablero; hash en el
-   Caddyfile). Donweb (pedidos.) no se hizo: necesita entrar a la cuenta de Francisco. Si el ERP
+4. HECHO 2026-12-06 (OK de Francisco): publicada en https://erp.buenavidaonline.com.
+   INGRESO (pedido de Francisco): pantalla de la app (`app/core/auth.py`, AUTH_ENABLED solo en el
+   servidor). Entran: los administradores de la tienda con su mail y clave de buenavidaonline.com
+   (se valida contra medusa:9000/auth/customer/emailpass; lista AUTH_ADMIN_EMAILS copiada de
+   ADMIN_CUSTOMER_EMAILS del storefront + bv_site_admin_memberships: si se suma un admin a la
+   tienda hay que sumarlo en pedidos.env) y el usuario compartido buenavida / buenavida (lo eligio
+   Francisco). 10 fallas por IP -> 15 min bloqueado. El piloto entra con header X-BV-Token
+   (BV_APPWEB_TOKEN en el .env local de app web, no va a git). Ya no hay basic_auth en Caddy. Donweb (pedidos.) no se hizo: necesita entrar a la cuenta de Francisco. Si el ERP
    necesita erp., se crea el registro A `pedidos` -> 165.22.11.66 en Donweb y se mueve.
    Servidor: contenedor `buenavida-pedidos` (servicio `pedidos` en /opt/stack/docker-compose.yml,
    solo red interna, mem_limit 350m, ~110MB), codigo en /opt/apps/pedidos/src, variables en

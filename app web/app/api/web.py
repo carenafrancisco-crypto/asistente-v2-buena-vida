@@ -174,7 +174,7 @@ def sync_page(
 @router.post("/sync/run", include_in_schema=False)
 def sync_run() -> RedirectResponse:
     if not get_settings().sync_enabled:
-        return RedirectResponse(url="/sync?notice=El sync esta apagado aca: se hace desde la app de la compu.", status_code=303)
+        return RedirectResponse(url="/sync?notice=Desde aca no se actualiza el stock (esta apagado): se hace desde la app de la compu.", status_code=303)
     started = start_dux_sync_in_background()
     notice = "Sync Dux iniciada." if started else "Ya hay una sync en curso."
     return RedirectResponse(url=f"/sync?notice={notice}", status_code=303)
