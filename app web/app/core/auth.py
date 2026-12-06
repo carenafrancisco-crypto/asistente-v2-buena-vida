@@ -23,8 +23,13 @@ def make_cookie(s: Settings, user: str) -> str:
     return _serializer(s).dumps({"u": user})
 
 
+def secret_ok(s: Settings) -> bool:
+    # Sin una clave de sesion larga cualquiera podria fabricar la cookie: no se deja entrar a nadie.
+    return len(s.auth_session_secret) >= 32
+
+
 def session_user(s: Settings, cookie: str | None) -> str | None:
-    if not cookie:
+    if not cookie or not secret_ok(s):
         return None
     try:
         return _serializer(s).loads(cookie, max_age=MAX_AGE).get("u")

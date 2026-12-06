@@ -2,7 +2,7 @@ from fastapi import APIRouter, Form, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
-from app.core.auth import COOKIE, MAX_AGE, anotar_falla, bloqueado, check_login, make_cookie
+from app.core.auth import COOKIE, MAX_AGE, anotar_falla, bloqueado, check_login, make_cookie, secret_ok
 from app.core.config import get_settings
 from app.core.db import get_platform_status
 from app.core.setup import build_setup_summary
@@ -64,7 +64,9 @@ def login_submit(
     s = get_settings()
     ip = request.client.host if request.client else "?"
     destino = _safe_next(next)
-    if bloqueado(ip):
+    if not secret_ok(s):
+        error = "El ingreso no esta configurado en el servidor. Avisale a Francisco."
+    elif bloqueado(ip):
         error = "Demasiados intentos. Proba de nuevo en 15 minutos."
     elif (ok := check_login(s, user, password)):
         response = RedirectResponse(url=destino, status_code=303)

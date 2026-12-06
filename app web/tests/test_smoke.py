@@ -127,3 +127,20 @@ def test_api_sync_run_refused_when_off(monkeypatch) -> None:
     monkeypatch.setattr(get_settings(), "sync_enabled", False)
     assert client.post("/api/sync/run").status_code == 409
     assert 'id="stock-banner"' not in client.get("/orders?mode=weekly").text
+
+
+def test_login_refused_without_session_secret(monkeypatch) -> None:
+    from app.core import auth
+    from app.core.config import get_settings
+
+    s = get_settings()
+    monkeypatch.setattr(s, "auth_enabled", True)
+    monkeypatch.setattr(s, "auth_session_secret", "")
+    monkeypatch.setattr(s, "auth_shared_user", "buenavida")
+    monkeypatch.setattr(s, "auth_shared_password", "clave-de-prueba")
+    monkeypatch.setattr(auth, "_fallas", {})
+    c = TestClient(app)
+    r = c.post("/login", data={"user": "buenavida", "password": "clave-de-prueba"}, follow_redirects=False)
+    assert r.status_code == 401
+    forjada = auth.URLSafeTimedSerializer("", salt="bv-login").dumps({"u": "buenavida"})
+    assert c.get("/sync", cookies={auth.COOKIE: forjada}, follow_redirects=False).status_code == 303
