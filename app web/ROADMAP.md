@@ -46,8 +46,8 @@
    servidor). Entran: los administradores de la tienda con su mail y clave de buenavidaonline.com
    (se valida contra medusa:9000/auth/customer/emailpass; lista AUTH_ADMIN_EMAILS copiada de
    ADMIN_CUSTOMER_EMAILS del storefront + bv_site_admin_memberships: si se suma un admin a la
-   tienda hay que sumarlo en pedidos.env) y el usuario compartido buenavida / buenavida (lo eligio
-   Francisco). 10 fallas por IP -> 15 min bloqueado. El piloto entra con header X-BV-Token
+   tienda hay que sumarlo en pedidos.env) y el usuario compartido `buenavida` (clave elegida por
+   Francisco el 2026-12-06; no va a git ni al tablero, esta en pedidos.env). 10 fallas por IP -> 15 min bloqueado. El piloto entra con header X-BV-Token
    (BV_APPWEB_TOKEN en el .env local de app web, no va a git). Ya no hay basic_auth en Caddy. Donweb (pedidos.) no se hizo: necesita entrar a la cuenta de Francisco. Si el ERP
    necesita erp., se crea el registro A `pedidos` -> 165.22.11.66 en Donweb y se mueve.
    Servidor: contenedor `buenavida-pedidos` (servicio `pedidos` en /opt/stack/docker-compose.yml,
@@ -64,6 +64,10 @@
    el stock y, si tiene mas de 12 horas, pide actualizarlo con un boton ahi mismo. Las
    actualizaciones hechas desde la app de la compu NO se registran ahi (la web no se entera).
    Primera corrida en el servidor 2026-12-06 17:10: OK, 3340 productos, ~4 min, 127MB.
+   Arreglos del ingeniero hechos 2026-12-06 (comparador 438 casos, 0 diferencias): H3 cambiar
+   sucursal/semana recarga la lista y Generar usa lo cargado; H4 la semana arranca en la de hoy;
+   H6 aviso "su codigo no esta en Dux" (168 en San Jorge); textos del aviso en criollo.
+   FALTA H2 (envasados x100g que nunca se piden): espera que Francisco confirme la lista.
    Evaluacion del ingeniero: ../../../ingeniero/evaluaciones/app-web-pedidos-2026-12-06.md
    ACTUALIZAR: `git archive HEAD . > pedidos.tar` desde app web/, scp a /opt/apps/pedidos, vaciar
    src y descomprimir, `cd /opt/stack && docker compose build pedidos && docker compose up -d
