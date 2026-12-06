@@ -56,6 +56,15 @@
    /opt/apps/pedidos/secrets/google.json. Backups previos: *.bak-pedidos-20261206-1006 del compose
    y del Caddyfile. Verificado: tienda y admin 200, sin clave 401, con clave lee la planilla real,
    boton de Dux apagado, puerto 8000 cerrado desde afuera.
+   STOCK (Francisco 2026-12-06: "que se sincronice solo, pero el boton tambien tiene que andar"):
+   en el servidor SYNC_ENABLED=true con DUX_TOKEN. Corre solo a las 5:00 (crontab de deploy ->
+   /opt/apps/pedidos/actualizar-stock.sh, log en /opt/data/pedidos/cron.log). La ultima vez que
+   salio bien queda en /opt/data/pedidos/ultima_sync.json (DATA_DIR, volumen); backups de la
+   planilla en /opt/data/pedidos/backups_sheet (quedan 30). El pedido muestra arriba de cuando es
+   el stock y, si tiene mas de 12 horas, pide actualizarlo con un boton ahi mismo. Las
+   actualizaciones hechas desde la app de la compu NO se registran ahi (la web no se entera).
+   Primera corrida en el servidor 2026-12-06 17:10: OK, 3340 productos, ~4 min, 127MB.
+   Evaluacion del ingeniero: ../../../ingeniero/evaluaciones/app-web-pedidos-2026-12-06.md
    ACTUALIZAR: `git archive HEAD . > pedidos.tar` desde app web/, scp a /opt/apps/pedidos, vaciar
    src y descomprimir, `cd /opt/stack && docker compose build pedidos && docker compose up -d
    --no-deps pedidos` (nunca `up -d` solo: recrea la tienda).
