@@ -6,8 +6,9 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
+from app.api.pendientes import router as pendientes_router
 from app.api.web import router as web_router
-from app.core.auth import COOKIE, PUBLIC_PREFIXES, pilot_ok, session_user
+from app.core.auth import COOKIE, PUBLIC_PREFIXES, alexa_ok, pilot_ok, session_user
 from app.core.config import get_settings
 
 
@@ -27,7 +28,8 @@ async def require_login(request: Request, call_next):
     path = request.url.path
     if (not s.auth_enabled or path.startswith(PUBLIC_PREFIXES)
             or session_user(s, request.cookies.get(COOKIE))
-            or pilot_ok(s, request.headers.get("x-bv-token"))):
+            or pilot_ok(s, request.headers.get("x-bv-token"))
+            or (path.startswith("/api/pendientes") and alexa_ok(s, request.headers.get("x-alexa-token")))):
         return await call_next(request)
     if request.method == "GET" and not path.startswith("/api/"):
         destino = path + (f"?{request.url.query}" if request.url.query else "")
@@ -37,6 +39,7 @@ async def require_login(request: Request, call_next):
 
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 app.include_router(web_router)
+app.include_router(pendientes_router)
 
 
 @app.get("/health")

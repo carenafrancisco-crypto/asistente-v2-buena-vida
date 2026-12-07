@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     auth_store_url: str = "http://medusa:9000"
     # Llave para el piloto / pantalla del asistente (header X-BV-Token).
     auth_pilot_token: str = ""
+    # Llave de la habilidad de Alexa y del bot (header X-Alexa-Token): solo abre /api/pendientes.
+    alexa_token: str = ""
 
     model_config = SettingsConfigDict(
         env_file=".env",

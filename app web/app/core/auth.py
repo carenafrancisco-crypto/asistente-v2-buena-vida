@@ -41,6 +41,10 @@ def pilot_ok(s: Settings, token: str | None) -> bool:
     return bool(s.auth_pilot_token) and bool(token) and hmac.compare_digest(token, s.auth_pilot_token)
 
 
+def alexa_ok(s: Settings, token: str | None) -> bool:
+    return bool(s.alexa_token) and bool(token) and hmac.compare_digest(token, s.alexa_token)
+
+
 def bloqueado(ip: str) -> bool:
     ahora = time.time()
     _fallas[ip] = [t for t in _fallas.get(ip, []) if ahora - t < VENTANA]
