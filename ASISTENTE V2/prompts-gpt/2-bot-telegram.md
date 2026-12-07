@@ -4,8 +4,8 @@ Repo: github.com/carenafrancisco-crypto/asistente-v2-buena-vida. Rama base: `mai
 
 ## Reglas (leelas primero)
 1. Commit + push a `gpt/bot-telegram` despues de cada paso que funciona (no todo al final). Nunca a `main`.
-2. Todo va en la carpeta `ASISTENTE V2/bot-telegram/` (ya existe con un `.env` que NO se sube a git: agregalo al `.gitignore`
-   de esa carpeta). No toques nada fuera de esa carpeta.
+2. Todo va en la carpeta `ASISTENTE V2/bot-telegram/` (creala si no esta; el `.env` con claves nunca se sube: ya lo ignora el `.gitignore`
+   de la raiz). No toques nada fuera de esa carpeta.
 3. Solo ASCII en codigo y comentarios. Lo que el bot le escribe a la gente: castellano rioplatense simple, con voseo, sin palabras tecnicas.
 4. Terminado = `cd "ASISTENTE V2/bot-telegram" && python -m pytest -q` pasa, sin internet.
 
