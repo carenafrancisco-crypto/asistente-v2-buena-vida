@@ -148,3 +148,13 @@ def test_copias_quedan_las_ultimas_30():
         copia_bases.copiar(f"2026-01-{dia:02d}")
     dias = sorted(p.name for p in (store.db_path().parent / "copias_bases").iterdir())
     assert len(dias) == 30 and dias[0] == "2026-01-03"
+
+
+def test_codigos_de_planilla():
+    store.unir_planilla("TAHONA", "101", "0044", "Murke - Coco 250 g", "tati")
+    store.unir_planilla("TAHONA", "102", "", "", "tati")  # no lo tiene
+    store.unir_planilla("VITALIA", "101", "CH1139", "Chucrut", "tati")
+    assert {k: v["codigo"] for k, v in store.codigos_planilla("TAHONA").items()} == {"101": "0044", "102": ""}
+    store.unir_planilla("TAHONA", "101", "0043", "Murke - Coco 1000 g", "francisco")  # cambiar
+    store.olvidar_planilla("TAHONA", "102")
+    assert {k: v["codigo"] for k, v in store.codigos_planilla("TAHONA").items()} == {"101": "0043"}

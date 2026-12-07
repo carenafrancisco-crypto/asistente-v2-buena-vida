@@ -1,3 +1,12 @@
+# 2026-12-07 - Planillas de Tahona y Vitalia en la app (rama feat/planillas-app)
+
+Francisco dijo "si" a conectarlas. El Excel de siempre NO cambia: la planilla va como archivo EXTRA en el zip.
+- [ ] 1. Tabla planilla_codigos en pedidos.sqlite (sku nuestro -> codigo del distribuidor, solo lo que confirma una persona).
+- [ ] 2. Plantillas en DATA_DIR/planillas: Tahona se baja en la sync de las 5:00 y con un boton; Vitalia se sube.
+- [ ] 3. Pantalla "Planillas": productos sin unir con hasta 3 sugerencias, elegir / "no esta" / buscar. Marca solo con sesion.
+- [ ] 4. Export: suma "PLANILLA TAHONA - para mandar.xlsx" al zip; si falla, zip normal. Aviso de lo que no se cargo.
+- [ ] 5. Verificar: comparadores 0 diferencias, tests, 390px, planilla real celda por celda. No publicar sin OK.
+
 # Sesion 2026-07-22 - Confiabilidad (pendientes ROADMAP seccion 0 + 5)
 
 Objetivo: que la web sea mas confiable que la desktop. Sync web queda como esta

@@ -30,6 +30,10 @@ CREATE INDEX IF NOT EXISTS items_pedido ON pedido_items (pedido_id);
 CREATE TABLE IF NOT EXISTS stock_diario (
     fecha TEXT NOT NULL, sucursal TEXT NOT NULL, sku TEXT NOT NULL, stock REAL NOT NULL,
     PRIMARY KEY (fecha, sucursal, sku));
+CREATE TABLE IF NOT EXISTS planilla_codigos (
+    proveedor TEXT NOT NULL, sku TEXT NOT NULL, codigo TEXT NOT NULL, descripcion TEXT NOT NULL DEFAULT '',
+    confirmado_por TEXT NOT NULL DEFAULT '', confirmado TEXT NOT NULL,
+    PRIMARY KEY (proveedor, sku));
 """
 # Columnas que se suman despues de publicado: CREATE TABLE IF NOT EXISTS no las agrega a una base que ya existe.
 _COLUMNAS = [("pedidos", "reemplaza", "INTEGER")]  # id del borrador/generado que este pedido reemplazo
@@ -191,3 +195,20 @@ def guardar_stock_diario(filas: list[tuple[str, str, float]], fecha: str | None 
         c.executemany("INSERT OR REPLACE INTO stock_diario (fecha, sucursal, sku, stock) VALUES (?, ?, ?, ?)",
                       [(fecha, suc, str(sku).strip(), float(st)) for suc, sku, st in filas if str(sku).strip()])
     return len(filas)
+
+
+def codigos_planilla(proveedor: str) -> dict[str, dict]:
+    """Lo que una persona confirmo: {sku: {codigo, descripcion, ...}}. codigo '' = el distribuidor no lo tiene."""
+    with _db() as c:
+        return {f["sku"]: dict(f) for f in c.execute("SELECT * FROM planilla_codigos WHERE proveedor = ?", (proveedor,))}
+
+
+def unir_planilla(proveedor: str, sku: str, codigo: str, descripcion: str, quien: str) -> None:
+    with _db() as c:
+        c.execute("INSERT OR REPLACE INTO planilla_codigos (proveedor, sku, codigo, descripcion, confirmado_por, confirmado)"
+                  " VALUES (?, ?, ?, ?, ?, ?)", (proveedor, sku.strip(), codigo.strip(), descripcion, quien, _ahora()))
+
+
+def olvidar_planilla(proveedor: str, sku: str) -> None:
+    with _db() as c:
+        c.execute("DELETE FROM planilla_codigos WHERE proveedor = ? AND sku = ?", (proveedor, sku.strip()))
