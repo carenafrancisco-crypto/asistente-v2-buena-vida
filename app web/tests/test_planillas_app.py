@@ -11,6 +11,11 @@ from app.services.planillas import plantillas
 def base_temporal(monkeypatch, tmp_path):
     monkeypatch.setattr(get_settings(), "data_dir", str(tmp_path))
 
+    def sin_internet():
+        raise OSError("sin internet en las pruebas")
+
+    monkeypatch.setattr(plantillas, "actualizar_tahona", sin_internet)
+
 
 _CACHE: dict[int, bytes] = {}
 
@@ -203,3 +208,13 @@ def test_factor_kilos_a_bolsas():
     assert ws["E9"].value == 3
     store.unir_planilla("TAHONA", "S1", "0002", "otro", "tati")  # elige otro: factor 1
     assert store.codigos_planilla("TAHONA")["S1"]["factor"] == 1
+
+
+def test_cada_pedido_baja_la_planilla_de_tahona_del_dia(monkeypatch):
+    plantillas.guardar("TAHONA", tahona_xlsx(60))
+    store.unir_planilla("TAHONA", "S1", "0001", "Marca1 - Producto 1", "tati")
+    bajadas = []
+    monkeypatch.setattr(plantillas, "actualizar_tahona", lambda: bajadas.append(1) or plantillas.guardar("TAHONA", tahona_xlsx(61)))
+    nuevo, _ = pedido.sumar(_zip(**{"PEDIDO - TAHONA.xlsx": b"x"}), PAYLOAD)
+    assert bajadas == [1]
+    assert "PLANILLA TAHONA - para mandar.xlsx" in zipfile.ZipFile(io.BytesIO(nuevo)).namelist()
