@@ -14,6 +14,8 @@ from app.core.config import get_settings
 
 SUCURSALES = {"san-jorge": {1, 4}, "el-trebol": {2}}
 CACHE_SEG = 600
+DIAS_ATRAS = 30  # mas viejo que esto no se cruza: la descarga crece y el contenedor tiene 350 MB
+PAGINAS_MAX = 100  # 2000 compras
 _cache: dict[str, tuple[float, list[dict]]] = {}
 
 
@@ -43,7 +45,7 @@ def bajar_compras(desde: str, hasta: str) -> list[dict]:
     headers = {"Authorization": f"Bearer {s.dux_token}"}
     todas, offset = [], 0
     with httpx.Client(timeout=60) as cli:
-        for _ in range(100):  # tope: 2000 compras
+        for _ in range(PAGINAS_MAX):
             r = cli.get(url, headers=headers, params={"fecha_desde": desde, "fecha_hasta": hasta,
                                                       "incluir_detalle": "true", "offset": offset, "limit": 20})
             if r.status_code == 429:
@@ -57,7 +59,12 @@ def bajar_compras(desde: str, hasta: str) -> list[dict]:
                 break
             offset += len(datos)
             time.sleep(0.4)
-    _cache[clave] = (time.time(), todas)
+        else:  # a medias marcaria como faltante lo que si llego
+            raise RuntimeError("Demasiadas compras en Dux: no se cruza")
+    ahora = time.time()
+    for k in [k for k, (t, _) in _cache.items() if ahora - t >= CACHE_SEG]:
+        del _cache[k]
+    _cache[clave] = (ahora, todas)
     return todas
 
 
@@ -93,6 +100,8 @@ def cruzar(pedido: dict, compras: list[dict]) -> dict:
 
 def boletas_de(pedidos: list[dict]) -> dict:
     """Para la pantalla: {pedido_id: cruce}. Si no hay token de Dux, no hace nada."""
+    tope = (datetime.now() - timedelta(days=DIAS_ATRAS)).strftime("%Y-%m-%d")
+    pedidos = [p for p in pedidos if p["creado"][:10] >= tope]  # los mas viejos no se muestran con Dux
     if not get_settings().dux_token or not pedidos:
         return {"disponible": False, "pedidos": {}}
     desde = min(p["creado"][:10] for p in pedidos)

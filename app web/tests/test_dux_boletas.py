@@ -35,3 +35,43 @@ def test_ignora_otra_sucursal_anuladas_viejas_y_otro_proveedor():
 def test_tolerancia_kilos():
     r = cruzar(PEDIDO, [compra(items=(("100", 3.7), ("200", 2), ("300", 10)))])
     assert r["faltan"] == [] and r["menos"] == []
+
+
+def test_cache_borra_lo_vencido_y_corta_si_hay_demasiadas(monkeypatch):
+    import time as _t
+    from app.services import dux_boletas as db
+    monkeypatch.setattr(db.get_settings(), "dux_token", "x")
+    monkeypatch.setattr(db.time, "sleep", lambda s: None)
+    db._cache.clear()
+    db._cache["viejo"] = (_t.time() - db.CACHE_SEG - 1, [{}])
+
+    class Resp:
+        status_code = 200
+        def raise_for_status(self): pass
+        def json(self): return {"datos": [{"fecha": "2026-12-01"}], "paginacion": {"hay_mas": hay_mas}}
+
+    class Cli:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def get(self, *a, **k): return Resp()
+
+    monkeypatch.setattr(db.httpx, "Client", Cli)
+    hay_mas = False
+    assert len(db.bajar_compras("2026-12-01", "2026-12-07")) == 1
+    assert "viejo" not in db._cache
+    hay_mas = True
+    import pytest
+    with pytest.raises(RuntimeError):
+        db.bajar_compras("2026-11-01", "2026-12-07")
+
+
+def test_pedidos_viejos_no_se_cruzan(monkeypatch):
+    from datetime import datetime, timedelta
+    from app.services import dux_boletas as db
+    monkeypatch.setattr(db.get_settings(), "dux_token", "x")
+    pedidos_llamados = []
+    monkeypatch.setattr(db, "bajar_compras", lambda d, h: pedidos_llamados.append(d) or [])
+    viejo = (datetime.now() - timedelta(days=40)).strftime("%Y-%m-%d %H:%M:%S")
+    assert db.boletas_de([{"id": 1, "creado": viejo, "mandado": viejo}]) == {"disponible": False, "pedidos": {}}
+    assert pedidos_llamados == []
