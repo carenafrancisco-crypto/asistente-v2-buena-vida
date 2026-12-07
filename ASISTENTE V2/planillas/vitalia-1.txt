@@ -1,0 +1,93 @@
+# sku|codigo|factor|duda   (codigo vacio = Vitalia no lo trae; factor = por cuanto multiplicar nuestra cantidad)
+131313141414||1|
+4646454546||1|
+111111112||1|
+646644||1|
+2041||1|
+1553||1|
+21540002|PO3101|1|
+455|DI3271|4|Lo pedimos en kilos y Vitalia las vende en bolsas de 250 g: puse 4 bolsas por kilo.
+5118|DU3388|1|
+746|CH1139|1|
+747|KI1430|1|
+1609|VI0724|1|
+3620|BA3568|1|
+3618|BA3346|1|
+3621|BA3570|1|
+3682|BA3571|1|
+3619|BA3574|1|
+2546878|BA3569|1|
+1523|TE1878|1|
+1525|TE1880|1|
+920|GA0339|1|
+921|GA0340|1|
+922|GA0342|1|
+923|GA0341|1|
+847899789|MI3354|1|
+971|MI3114|1|
+3132313213|MI3116|1|La unica miel con propoleo de la planilla es "de monte chaqueno con propoleo 480 g".
+972|MI3116|1|La unica miel con propoleo de la planilla es "de monte chaqueno con propoleo 480 g" (no dice algarroba).
+973|MI3165|1|
+974|MI3166|1|
+975|MI3167|1|
+976|MI3168|1|
+977|MI0153|1|
+3964||1|Ormus solo esta en la planilla de 500 ml; el nuestro es de 125 ml.
+288|CA0095|1|
+289|CA0099|1|
+265687||1|
+1801||1|
+1279||1|
+1280||1|
+400119||1|
+1281||1|
+1282||1|
+1283||1|
+1284||1|
+400200||1|
+1285||1|
+3965||1|
+1286|BA3480|1|En la planilla viene en caja de 12: si nosotros contamos barritas sueltas, hay que dividir por 12.
+1287|BA3481|1|En la planilla viene en caja de 12: si nosotros contamos barritas sueltas, hay que dividir por 12.
+400117|ME3418|1|
+400112|ME3413|1|
+400113|ME3414|1|
+400118|ME3419|1|
+400114|ME3415|1|
+400115|ME3416|1|
+400116|ME3417|1|
+1705|AG3130|1|
+35|AG3131|1|
+1581|MA0101|1|
+5467468|TE0112|1|
+1660|YE0155|1|
+1661|YE0156|1|Hay organica de 500 g y convencional (etiqueta amarilla) de 500 g; puse la organica.
+1663|YE0155|1|Es la suelta que vendemos por 100 g: puse la de 1 kg.
+1611|5707257000054.0|1|
+1612|5707257011906.0|1|
+1613|5707257011500.0|1|
+0546849889|KO3436|1|
+5498789|KO3437|1|
+2156461231469||1|Kombucha Vitea original no esta; hay te verde, hibisco y lemon grass.
+0464984546|KO3435|1|
+3732||1|
+132132121||1|
+3734||1|
+1111112||1|
+777780|FI3317|1|
+777781|FI3439|1|
+777782|FI3318|1|
+777783|FI3319|1|
+6.9|MI3581|1|
+677|HA0092|2|Lo pedimos en kilos y Vitalia la vende en bolsas de 500 g: puse el doble.
+777781,1||1|
+6.6|MI3579|1|
+6.7|MI3579|1|Parece el mismo de oregano escrito con un error; lo uni a la milanesa de oregano.
+6.8|MI3578|1|
+125631|MI3582|1|
+256324|MI3580|1|
+53326|MI3584|1|
+5632454|MI3583|1|
+,45|IQ3592|1|
+,46|IQ3593|1|
+,47|IQ3594|1|
