@@ -30,6 +30,9 @@
 - Corrida ET 2026-12-04: 150 de 173 en ~2 min de carga, $1.297.190. 10 lineas de alfajores ($169.000) se
   cargaron igual (preparar-pedido.py no aplica todavia `alfajores_en_verano`): se le pregunto a Tati.
 - `/index.php?cod=<codigo>` NO abre la ficha: muestra la portada. La unica info es nombre y precio del buscador.
+- Corrida SJ 2026-12-07: 78 de 90 en ~1 min de carga, $573.230. carritoJson: `importe` es precio UNITARIO
+  (subtotal tambien); el total de linea es importe x cantidad.
+- No tiene: Sana Mundi (marca entera), Julicroc mandioca/batatitas, Trini cappuccino, Dona Rosa sicilianos (7/12).
 - El buscador no encuentra todo: 'lester' y 'cerveza' no devolvieron la Lester Free 1L (50131) que si se cargo.
 
 ## Como nombra las cosas
