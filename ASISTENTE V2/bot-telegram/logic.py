@@ -27,8 +27,8 @@ class PendientesAPI:
             cuerpo.update(lista=lista, sucursal=sucursal)
         return await self._pedir("POST", "/api/pendientes", json=cuerpo)
 
-    async def listar(self, sucursal: str = "") -> dict:
-        parametros = {"estado": "abierto", "limite": 50}
+    async def listar(self, sucursal: str = "", limite: int = 40) -> dict:
+        parametros = {"estado": "abierto", "limite": limite}
         if sucursal:
             parametros["sucursal"] = sucursal
         return await self._pedir("GET", "/api/pendientes", params=parametros)

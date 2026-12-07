@@ -55,7 +55,7 @@ def test_listar_y_hecho():
     listado, cerrado = asyncio.run(correr())
     assert listado == {"items": [], "total": 0}
     assert cerrado["item"]["estado"] == "hecho"
-    assert llamadas[0][2] == {"estado": "abierto", "limite": "50", "sucursal": "el-trebol"}
+    assert llamadas[0][2] == {"estado": "abierto", "limite": "40", "sucursal": "el-trebol"}
     assert llamadas[1][1] == "/api/pendientes/8/hecho"
     assert json.loads(llamadas[1][3]) == {"quien": "Francisco"}
 

@@ -109,3 +109,33 @@ def test_handler_error_de_api_no_expone_detalle():
 
     asyncio.run(correr())
     update.message.reply_text.assert_awaited_once_with(ERROR_API)
+
+
+def test_boton_ver_mas_pide_los_siguientes_sin_superar_40_por_pagina():
+    limites = []
+    items = [{"id": n, "texto": f"producto {n}", "lista": "faltantes",
+              "sucursal": "san-jorge", "estado": "abierto"} for n in range(90)]
+
+    def responder(request):
+        limite = int(request.url.params["limite"])
+        limites.append(limite)
+        return httpx.Response(200, json={"items": items[:limite], "total": 90})
+
+    cliente, context, update, query = escenario(responder)
+
+    async def correr():
+        update.callback_query = query
+        for dato in ("ver:ambas", "ver:ambas:1", "ver:ambas:2"):
+            query.data = dato
+            await bot.botones(update, context)
+        await cliente.aclose()
+
+    asyncio.run(correr())
+    assert limites == [40, 80, 120]
+    vistas = [llamada.args[0] for llamada in query.edit_message_text.await_args_list]
+    assert "producto 0" in vistas[0] and "producto 40" not in vistas[0]
+    assert "producto 40" in vistas[1] and "producto 80" not in vistas[1]
+    assert "producto 80" in vistas[2]
+    for llamada in query.edit_message_text.await_args_list:
+        botones = llamada.kwargs["reply_markup"].inline_keyboard
+        assert sum(map(len, botones)) <= 82

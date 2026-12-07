@@ -34,15 +34,22 @@ def test_pendientes_agrupados_y_boton_hecho_por_item():
     assert texto.index("Faltantes:") < texto.index("Pagos:")
     assert "avena (San Jorge)" in texto
     assert "pagar la luz (El Tr\u00e9bol)" in texto
-    assert ("Hecho: avena", "h:7:ambas") in botones[0]
+    assert ("Hecho: avena", "h:7:ambas:0") in botones[0]
     assert ("Corregir", "c:7") in botones[0]
-    assert ("Hecho: pagar la luz", "h:8:ambas") in botones[1]
+    assert ("Hecho: pagar la luz", "h:8:ambas:0") in botones[1]
     vacio, _ = pendientes({"items": [], "total": 0}, "san-jorge")
     assert vacio == "No hay pendientes en San Jorge."
 
 
-def test_lista_de_50_cabe_en_el_mensaje_y_botones():
-    items = [{**ITEM, "id": n, "texto": "avena " * 30} for n in range(50)]
-    texto, botones = pendientes({"items": items, "total": 50}, "san-jorge")
+def test_lista_grande_en_paginas_de_40():
+    items = [{**ITEM, "id": n, "texto": "avena " * 30} for n in range(90)]
+    texto, botones = pendientes({"items": items[:40], "total": 90}, "san-jorge")
     assert len(texto) <= 4096
-    assert sum(map(len, botones)) <= 100
+    assert sum(map(len, botones)) <= 82
+    assert ("Ver mas", "ver:san-jorge:1") in botones[-2]
+    texto2, botones2 = pendientes({"items": items[:80], "total": 90}, "san-jorge", pagina=1)
+    assert ("Hecho: avena avena avena avena avena", "h:40:san-jorge:1") in botones2[0]
+    assert ("Ver mas", "ver:san-jorge:2") in botones2[-2]
+    _, botones3 = pendientes({"items": items, "total": 90}, "san-jorge", pagina=2)
+    assert len(botones3) == 11
+    assert all(valor != "ver:san-jorge:3" for fila in botones3 for _, valor in fila)

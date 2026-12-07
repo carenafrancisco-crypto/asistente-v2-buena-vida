@@ -64,6 +64,12 @@ async def texto_libre(update, context):
     await update.message.reply_text(mensaje, reply_markup=teclado(filas))
 
 
+async def mostrar_pagina(api, context, sucursal, pagina):
+    datos = await api.listar("" if sucursal == "ambas" else sucursal, limite=min(200, (pagina + 1) * 40))
+    context.user_data.setdefault("items", {}).update({item["id"]: item for item in datos["items"]})
+    return pendientes(datos, sucursal, pagina)
+
+
 async def botones(update, context):
     if not await acceso(update, context):
         return
@@ -77,17 +83,17 @@ async def botones(update, context):
         if dato == "lista":
             mensaje, filas = elegir_sucursal()
         elif dato.startswith("ver:"):
-            sucursal = dato.split(":", 1)[1]
-            datos = await api.listar("" if sucursal == "ambas" else sucursal)
-            context.user_data.setdefault("items", {}).update({item["id"]: item for item in datos["items"]})
-            mensaje, filas = pendientes(datos, sucursal)
+            partes = dato.split(":")
+            sucursal = partes[1]
+            pagina = int(partes[2]) if len(partes) > 2 else 0
+            mensaje, filas = await mostrar_pagina(api, context, sucursal, pagina)
         elif dato.startswith("h:"):
-            _, item_id, sucursal = dato.split(":", 2)
+            partes = dato.split(":")
+            item_id, sucursal = partes[1:3]
+            pagina = int(partes[3]) if len(partes) > 3 else 0
             await api.hecho(int(item_id), quien)
             context.user_data.setdefault("items", {}).pop(int(item_id), None)
-            datos = await api.listar("" if sucursal == "ambas" else sucursal)
-            context.user_data["items"].update({item["id"]: item for item in datos["items"]})
-            mensaje, filas = pendientes(datos, sucursal)
+            mensaje, filas = await mostrar_pagina(api, context, sucursal, pagina)
         elif dato.startswith(("c:", "cl:", "cs:")):
             tipo, item_id = dato.split(":", 1)
             if int(item_id) not in context.user_data.get("items", {}):

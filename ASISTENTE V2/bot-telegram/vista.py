@@ -46,8 +46,9 @@ def elegir_correccion(item_id: int, tipo: str) -> tuple[str, list[list[tuple[str
     ]
 
 
-def pendientes(datos: dict, sucursal: str) -> tuple[str, list[list[tuple[str, str]]]]:
-    items = datos["items"]
+def pendientes(datos: dict, sucursal: str, pagina: int = 0) -> tuple[str, list[list[tuple[str, str]]]]:
+    inicio = pagina * 40
+    items = datos["items"][inicio:inicio + 40]
     filtro = "" if sucursal == "ambas" else sucursal
     nombre = SUCURSALES.get(filtro, "las dos sucursales")
     if not items:
@@ -61,15 +62,16 @@ def pendientes(datos: dict, sucursal: str) -> tuple[str, list[list[tuple[str, st
             continue
         lineas.extend(("", f"{titulo}:"))
         for item in grupo:
-            texto = item["texto"][:60]
+            texto = item["texto"][:60].rstrip()
             suc = f' ({SUCURSALES[item["sucursal"]]})' if not filtro else ""
             lineas.append(f"- {texto}{suc}")
             botones.append([
-                (f"Hecho: {texto[:30]}", f'h:{item["id"]}:{sucursal}'),
+                (f"Hecho: {texto[:30].rstrip()}", f'h:{item["id"]}:{sucursal}:{pagina}'),
                 ("Corregir", f'c:{item["id"]}'),
             ])
-    if datos["total"] > len(items):
-        lineas.extend(("", f'Mostrando {len(items)} de {datos["total"]}.'))
-    if len(items) < 50:
-        botones.append([("Ver pendientes", "lista")])
+    if datos["total"] > 40 or pagina:
+        lineas.extend(("", f'Mostrando {inicio + 1}-{inicio + len(items)} de {datos["total"]}.'))
+    if datos["total"] > inicio + len(items) and inicio + len(items) < 200:
+        botones.append([("Ver mas", f"ver:{sucursal}:{pagina + 1}")])
+    botones.append([("Ver pendientes", "lista")])
     return "\n".join(lineas), botones
