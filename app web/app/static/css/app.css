@@ -382,3 +382,5 @@ input[type="text"], input[type="number"], input[type="password"], input[type="em
 .ped-acc .btn.primary { min-height: 44px; min-width: 110px; }
 .falto-bar { padding: 10px 14px; border-radius: 10px; background: var(--warn-bg); border: 1px solid #ecdca6; margin-bottom: 12px; }
 .falto-bar small { display: block; color: var(--muted-2); }
+.ped-dux { font-size: 0.88rem; padding: 8px 10px; border-radius: 8px; background: var(--green-soft); }
+.ped-dux.ojo { background: var(--warn-bg); }

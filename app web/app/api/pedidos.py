@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from app.core.auth import COOKIE, session_user
 from app.core.config import get_settings
+from app.services import dux_boletas
 from app.services import pedidos_store as store
 
 router = APIRouter(prefix="/api/pedidos")
@@ -63,6 +64,15 @@ def leer(sucursal: Sucursal | None = None) -> dict:
 @router.get("/faltaron")
 def faltaron(sucursal: Sucursal) -> dict:
     return {"items": store.faltaron_hace_poco(sucursal)}
+
+
+@router.get("/boletas")
+def boletas(sucursal: Sucursal | None = None) -> dict:
+    """Lo que dice Dux de los pedidos en camino. Solo muestra; Tati confirma con Llego."""
+    try:
+        return dux_boletas.boletas_de(store.listar(sucursal)["mandados"])
+    except Exception:  # noqa: BLE001 - Dux caido o lento: la pantalla sigue a mano
+        return {"disponible": False, "pedidos": {}, "error": "No se pudo leer Dux"}
 
 
 def _existe(pedido: dict | None) -> dict:

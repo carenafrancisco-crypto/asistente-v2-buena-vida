@@ -46,6 +46,9 @@
     head.append(tit, el("small", "", `${p.items.length} productos - ${info}${faltaron ? ` - faltaron ${faltaron}` : ""}`));
     c.append(head);
 
+    const dux = el("div", "ped-dux"); dux.hidden = true;
+    c.append(dux);
+    c._p = p; c._dux = dux;
     const lista = el("div", "ped-items");
     lista.hidden = tipo !== "mandado";
     for (const i of p.items) {
@@ -86,6 +89,7 @@
       acc.append(b);
     }
     c.append(lista, acc);
+    c._lista = lista;
     return c;
   }
 
@@ -100,12 +104,49 @@
     return s;
   }
 
+  // Lo que dice Dux: si ya cargaron la boleta, se tildan solos los que no vinieron. Tati revisa y toca Llego.
+  async function boletas() {
+    const cards = [...document.querySelectorAll(".ped-card.mandado")];
+    if (!cards.length) return;
+    let d;
+    try {
+      const r = await fetch("/api/pedidos/boletas" + (sucursal ? "?sucursal=" + sucursal : ""));
+      if (!r.ok) return;
+      d = await r.json();
+    } catch (e) { return; }
+    if (!d.disponible) return;
+    for (const c of cards) {
+      const x = d.pedidos[c._p.id];
+      if (!x) continue;
+      const box = c._dux;
+      box.hidden = false;
+      if (!x.boletas.length) {
+        const dd = Math.floor((Date.now() - new Date(c._p.mandado.replace(" ", "T")).getTime()) / 86400000);
+        box.textContent = dd >= 3 ? `Hace ${dd} dias y no hay boleta en Dux. Llego? Si llego, tilda lo que no vino y toca Llego.` : "Todavia no hay boleta en Dux.";
+        box.className = "ped-dux" + (dd >= 3 ? " ojo" : "");
+        continue;
+      }
+      const nombre = (id) => (c._p.items.find((i) => i.id === id) || {}).producto || "";
+      const fechas = x.boletas.map((b) => fecha(b.fecha + " 00:00").slice(0, 5)).join(" y ");
+      let t = `Dux: boleta del ${fechas}. `;
+      t += x.faltan.length === 1 ? "No vino 1 producto (ya esta tildado). " : x.faltan.length ? `No vinieron ${x.faltan.length} productos (ya estan tildados). ` : "Vino todo lo pedido. ";
+      if (x.menos.length) t += `Vino menos: ${x.menos.map((m) => `${nombre(m.id)} (vino ${+m.vino.toFixed(2)})`).join(", ")}. `;
+      if (x.sin_codigo.length) t += `${x.sin_codigo.length} sin codigo de Dux: revisalos a mano. `;
+      box.textContent = t + "Revisa y toca Llego.";
+      box.className = "ped-dux ok";
+      for (const chk of c._lista.querySelectorAll(".no-vino")) {
+        if (x.faltan.includes(+chk.value)) chk.checked = true;
+      }
+    }
+  }
+
   function render(d) {
     $("ped-lista").replaceChildren(
       seccion("Generados, falta mandarlos", "Toca Lo mande cuando lo mandaste. Si no lo vas a mandar, No lo mande.", d.generados, "generado"),
       seccion("En camino", "", d.mandados, "mandado"),
       seccion("Llegaron (ultimas 2 semanas)", "", d.llegados, "llego"),
     );
+    boletas();
   }
 
   for (const b of document.querySelectorAll("#ped-suc button")) {
