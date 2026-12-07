@@ -21,7 +21,15 @@ Francisco lo dijo muchas veces y estaba anotado solo para el piloto de carritos.
 
 ## APP IDEAL - LLUVIA DE IDEAS EN CURSO (Francisco, 2026-12-07) - NO CONSTRUIR SIN DISENO APROBADO
 
-**SEGUIR ACA (07/12):** proximo paso = DISENO en una pagina (artifact, Francisco no lee .md), que
+**ALEXA HECHA (07/12, en el servidor):** habilidad "Buena Vida" en modo desarrollo en la cuenta de
+Tati + lista de pendientes en la app web (/api/pendientes, SQLite en /opt/data/pedidos, llave
+ALEXA_TOKEN en pedidos.env). Simulada OK (anota, Trebol, lee). FALTA: prueba en el Echo de San
+Jorge con Francisco, probar rutina "Alexa, pendiente", ajustar frases y reimprimir el cartel
+(ASISTENTE V2/alexa-prueba/cartel-comandos.html -> PDF) sin "version de prueba". Despues: diseno del
+bot de Telegram (mismas funciones + tachar + IA propia como el Turnero; usa la misma lista).
+Diseno y plan: docs/superpowers/specs/2026-12-07-alexa-buena-vida-design.md y plans/2026-12-07-alexa-pendientes.md.
+
+**SEGUIR ACA (07/12, app ideal):** proximo paso = DISENO en una pagina (artifact, Francisco no lee .md), que
 revise el ingeniero y apruebe Francisco. Orden propuesto (sin OK explicito todavia): (1) "nada se
 pierde" (pedido en camino hasta que llega; si no llega o no habia -> pendiente al proveedor de
 respaldo) + (2) semaforo del stock ideal, ambos dentro de la app web; (3) bot de empleados
