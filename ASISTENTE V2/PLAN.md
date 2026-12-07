@@ -87,7 +87,13 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
   A2 nombres de proveedor escapados; A3 "Llego" reintenta pasar faltantes a Pendientes: pedido_items.pendiente_id).
   QUEDAN para la semana: M1-M7 y B1-B4 de ese informe (M4 sucursal del Excel vs guardado, M7 doble "Llego" en 2 pestanas,
   M6 espera larga de Dux, B2 boton "Llego" trabado si se corta internet, B4 clave con n -> error 500).
-- PENDIENTES (en orden): 1) despues de publicar, subir propuestas de Tahona y mandarle a Tati el mensaje (link /planillas);
+- PUBLICADO 07/12 20:00 (main b8409ca, backups src.bak-20261207-1959 y *.sqlite.bak-20261207-1959). Verificado: /health 200,
+  token del piloto lee (review, planillas, sync/status 200) y no escribe (sync/cancel 401); sync/run sigue permitido (cron).
+  Comparador 50 casos: planilla real = todo igual; 30 diferencias en casos inventados, todas por codigo repetido (deuda ya
+  anotada en app web/tasks/tech-debt.md, la planilla real no tiene). Rerun --sin-codigos-repetidos lo corto la compu por memoria.
+  Las propuestas de Tahona NO se pudieron subir: "Primero hay que tener la planilla del distribuidor". Falta que alguien
+  toque "Bajar ahora" (Tahona) en /planillas (una vez); despues correr proponer_planilla.py TAHONA.
+- PENDIENTES (en orden): 1) cuando Tati (o Francisco) toque "Bajar ahora" en Tahona, subir propuestas de Tahona;
   2) cuando Tati suba la planilla de Vitalia, subir vitalia-1.txt; 3) 08/12 despues de 9:00 ver que aparecieron
   stock_diario y copias_bases y que se bajaron a app web/copias_servidor; 4) bot de Telegram: falta el id de Telegram
   de Francisco y Tati (cada uno le escribe a @BuenaVidaasistente_bot); 5) paso 2 piloto borradores; 6) paso 3 semaforo;
