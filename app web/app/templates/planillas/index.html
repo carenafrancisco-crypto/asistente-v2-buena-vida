@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-title">
+  <h1>Planillas de distribuidores</h1>
+  <span class="sub">Para que el pedido salga tambien en la planilla del distribuidor, decile a la app cual es cada producto. Se hace una sola vez por producto.</span>
+</div>
+
+<div class="controls">
+  <div class="ctl">
+    <label>Distribuidor</label>
+    <div class="seg" id="pl-prov">
+      <button data-val="TAHONA" class="on">Tahona</button>
+      <button data-val="VITALIA">Vitalia</button>
+    </div>
+  </div>
+  <span class="status" id="pl-status"></span>
+</div>
+
+<div class="pl-plantilla" id="pl-plantilla"></div>
+<div id="pl-lista"><div class="hint-row">Cargando...</div></div>
+
+<script src="{{ url_for('static', path='/js/planillas.js') }}?v=20261207a"></script>
+{% endblock %}

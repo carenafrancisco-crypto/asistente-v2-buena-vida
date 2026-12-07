@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.pedidos import router as pedidos_router
+from app.api.planillas import router as planillas_router
 from app.api.pendientes import router as pendientes_router
 from app.api.web import router as web_router
 from app.core.auth import COOKIE, PUBLIC_PREFIXES, alexa_ok, pilot_ok, session_user
@@ -42,6 +43,7 @@ app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 app.include_router(web_router)
 app.include_router(pendientes_router)
 app.include_router(pedidos_router)
+app.include_router(planillas_router)
 
 
 @app.get("/health")
