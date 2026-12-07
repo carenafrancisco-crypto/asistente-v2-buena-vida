@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App de pedidos ideal</title>
+<meta name="claude:search" content="Diseno de la app de pedidos ideal para una dietetica con dos sucursales. Muestra el recorrido de un pedido desde que se prepara hasta que llega, un semaforo del stock ideal por producto y el orden propuesto para construirlo. Plano de trabajo en verde y amarillo, en castellano simple.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE work: propuesta para el dueno, en criollo, conclusion primero, una sola pregunta al final
+   IDEA la hoja de ruta de un pedido: cada pedido es un paquete que viaja por estaciones y nunca se cae del camino
+   PICTURE el recorrido grande del pedido (prepara, revisa, en camino, llego / falto, vuelve como pendiente)
+   COLOUR blanco, verde hoja #1f5a40 dominante en bandas, amarillo grano #e8a317 para lo nuevo, rojo tomate solo en el semaforo
+   TYPE Figtree 800 titulos + Figtree texto
+   LAYOUT banda verde con la propuesta y el recorrido debajo a lo ancho; despues los tres dolores de Tati en bandas; orden y pregunta al final. En celu todo en una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14201a,#e8efe9);--mut:light-dark(#4b5f55,#a9bab0);--g:#1f5a40;--g2:light-dark(#e7f1ea,#17291f);--line:light-dark(#d3e0d7,#2a3d32);--acc:#e8a317;--acc2:light-dark(#fff4dc,#3a2c0c);--red:light-dark(#c8402e,#ff7a66);--card:light-dark(#fff,#13221a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Figtree",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.top{background:var(--g);color:#fff}
+.top h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:800;max-width:24ch}
+.top p{margin:0;max-width:68ch;font-size:17.5px;color:#dcebe2}
+.top b{color:#fff}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 22px;max-width:70ch}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:28px;position:relative}
+.st{position:relative;padding:0 14px 0 0}
+.dot{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center;font-weight:800;font-size:19px;position:relative;z-index:1;border:3px solid #fff}
+.st.new .dot{background:var(--acc);color:#1b1404;border-color:var(--acc)}
+.st::before{content:"";position:absolute;left:46px;right:0;top:21px;border-top:4px solid #ffffff99}
+.st.new::before,.st.nx::before{border-top:4px dashed var(--acc)}
+.st:last-child::before{display:none}
+.st b{display:block;font-size:17px;margin-top:12px;line-height:1.25;color:#fff}
+.st span{display:block;font-size:14.5px;line-height:1.45;color:#cfe3d7;margin-top:4px;max-width:24ch}
+.back{margin-top:22px;border:3px dashed var(--acc);border-top:0;border-radius:0 0 18px 18px;height:30px;margin-left:23px;margin-right:9%;position:relative}
+.back span{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--g);padding:0 12px;font-weight:700;font-size:15px;white-space:nowrap;color:#fff}
+.key{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:#cfe3d7}
+.key i{display:inline-block;width:28px;vertical-align:middle;margin-right:8px;border-top:4px solid #ffffff99}
+.key i.d{border-top:4px dashed var(--acc)}
+.done{background:var(--g2)}
+.done ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px 28px}
+.done li{padding-left:28px;position:relative}
+.done li::before{content:"";position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:3px solid var(--g);border-bottom:3px solid var(--g);transform:rotate(-45deg)}
+:root[data-theme=dark] .done li::before{border-color:#7fc9a2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .done li::before{border-color:#7fc9a2}}
+.pain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start;padding:28px 0;border-top:1px solid var(--line)}
+.pain:first-of-type{border-top:0;padding-top:6px}
+.q{font-size:15px;font-weight:700;color:var(--mut);margin:0 0 6px}
+.pain h3{font-size:22px;line-height:1.2;margin:0 0 10px}
+.pain p{margin:0 0 10px;max-width:62ch}
+.pain ul{margin:0;padding-left:20px}
+.pain li{margin-bottom:6px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h4{margin:0 0 10px;font-size:16px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-size:13.5px;color:var(--mut);text-align:left;font-weight:700;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sem{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:8px}
+.sem.v{background:#2f9e5b}.sem.a{background:var(--acc)}.sem.r{background:var(--red)}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--g2);white-space:nowrap}
+.chip.y{background:var(--acc2)}
+.tick{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15px}
+.tick i{width:20px;height:20px;border:2px solid var(--mut);border-radius:5px;flex:none}
+.small{font-size:13.5px;color:var(--mut);margin-top:10px}
+.order{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.step{border-top:5px solid var(--g);padding-top:12px}
+.step.f{border-top-color:var(--acc)}
+.step b{display:block;font-size:17px;line-height:1.25}
+.step span{display:block;color:var(--mut);font-size:15px;margin-top:4px}
+.step em{display:block;font-style:normal;font-size:13.5px;font-weight:700;margin-top:8px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.rules div{background:var(--g2);border-radius:14px;padding:14px 16px}
+.rules b{display:block;margin-bottom:4px}
+.ask{background:var(--g);color:#fff}
+.ask h2{color:#fff;max-width:30ch}
+.ask p{color:#dcebe2;margin:0;max-width:66ch}
+.note{font-size:13.5px;color:var(--mut);margin-top:22px}
+@media(max-width:900px){.order{grid-template-columns:repeat(2,minmax(0,1fr))}.rules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.route{grid-template-columns:minmax(0,1fr);gap:18px}
+.st{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;padding:0}
+.st b{margin-top:0}
+.st span{max-width:none}
+.st>div{grid-column:2;grid-row:1}
+.st::before{left:21px;right:auto;top:46px;bottom:-18px;border-top:0;border-left:4px solid #ffffff99}
+.st.new::before,.st.nx::before{border-top:0;border-left:4px dashed var(--acc)}
+.back{display:none}
+.pain{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){.order{grid-template-columns:minmax(0,1fr)}table{font-size:13.5px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+<h1>La app deja de solo calcular y empieza a acordarse.</h1>
+<p><b>Lo que propongo:</b> que la app web guarde cada pedido desde que se prepara hasta que llega. Con eso nada se pierde (lo que no llego vuelve solo como pendiente), el piloto tiene donde dejarle los pedidos listos a Tati los lunes, y la app puede avisar que stock ideal esta mal mirando lo que de verdad se vende. Comprar y cargar en Dux sigue siendo siempre el boton de una persona.</p>
+
+<div class="route" role="img" aria-label="Recorrido de un pedido: el piloto prepara, Tati revisa y genera, queda en camino, llega o falta, y lo que falta vuelve como pendiente">
+  <div class="st new"><span class="dot">1</span><div><b>El piloto lo prepara</b><span>El lunes a la manana deja el pedido de cada proveedor cargado, con el porque de cada cosa.</span></div></div>
+  <div class="st"><span class="dot">2</span><div><b>Tati revisa y genera</b><span>Cambia lo que quiera y toca Generar, como hoy.</span></div></div>
+  <div class="st new"><span class="dot">3</span><div><b>Queda "en camino"</b><span>La app lo guarda. Ya no se olvida que se pidio.</span></div></div>
+  <div class="st new"><span class="dot">4</span><div><b>Llego o falto</b><span>Cuando la boleta se carga en Dux, la app ve que llego y que no.</span></div></div>
+  <div class="st nx"><span class="dot">5</span><div><b>Lo que falto, a pendientes</b><span>Va a la lista de pendientes (la misma de Alexa) para pedirlo en otro proveedor.</span></div></div>
+</div>
+<div class="back"><span>y aparece en el proximo pedido: "falto la vez pasada"</span></div>
+<div class="key"><span><i></i>ya anda</span><span><i class="d"></i>nuevo</span></div>
+</div></header>
+
+<section class="band done"><div class="wrap">
+<h2>Ya hecho, no hay que tocarlo</h2>
+<ul>
+<li>App web publicada; Tati genera desde cualquier compu o el celu.</li>
+<li>El stock de Dux se baja solo todos los dias a las 5.</li>
+<li>Abre en la semana de hoy.</li>
+<li>El Excel sale sin "stock real" salvo que se tilde.</li>
+<li>Alexa anota pendientes y la app tiene la pestana Pendientes.</li>
+</ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Lo que le pesa a Tati, y que hace la app con cada cosa</h2>
+<p class="lead">Son las tres cosas que contaste. Cada una tiene su arreglo, y las tres se apoyan en lo mismo: que la app guarde los pedidos.</p>
+
+<div class="pain">
+<div>
+<p class="q">"Me olvido" y "el proveedor no tenia y me avisan despues"</p>
+<h3>Nada se pierde</h3>
+<p>Al generar, el pedido queda guardado "en camino". Cuando la boleta se carga en Dux, la app la compara con lo pedido. Lo que no vino pasa solo a pendientes, marcado para el proveedor de respaldo.</p>
+<ul>
+<li>Si a los 3 dias la boleta no aparece en Dux, la app pregunta: "llego el pedido de Tahona?".</li>
+<li>Si un proveedor falla seguido en un producto, la app sugiere pedirselo a otro.</li>
+</ul>
+</div>
+<div class="box">
+<h4>Pedidos en camino (ejemplo)</h4>
+<div class="tw"><table>
+<thead><tr><th>Proveedor</th><th>Sucursal</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>Tahona</td><td>San Jorge</td><td><span class="chip">llego todo</span></td></tr>
+<tr><td>Vitalia</td><td>El Trebol</td><td><span class="chip y">faltaron 3</span></td></tr>
+<tr><td>Pepino</td><td>San Jorge</td><td><span class="chip y">en camino, 2 dias</span></td></tr>
+</tbody></table></div>
+<p class="small">Los 3 de Vitalia ya estan en Pendientes con "pedir en otro proveedor".</p>
+</div>
+</div>
+
+<div class="pain">
+<div>
+<p class="q">"No se si los stock ideales estan bien"</p>
+<h3>Semaforo del ideal</h3>
+<p>El piloto mira las ventas de cada sucursal de los ultimos 3 meses y cuantos dias estuvo cada producto en 0. Marca los ideales que estan mal y propone el numero nuevo con el porque. Tati o vos aceptan; recien ahi se cambia la planilla, con copia antes.</p>
+<p>Y cuando Tati cambia una cantidad en el pedido, aparece una casilla "guardar como nuevo ideal", apagada de entrada.</p>
+</div>
+<div class="box">
+<h4>Stock ideal sugerido (ejemplo, San Jorge)</h4>
+<div class="tw"><table>
+<thead><tr><th>Producto</th><th class="n">Ideal</th><th class="n">Sugiere</th><th>Por que</th></tr></thead>
+<tbody>
+<tr><td><span class="sem r"></span>Almendras x kg</td><td class="n">3</td><td class="n">5</td><td>Estuvo en 0 nueve dias del mes</td></tr>
+<tr><td><span class="sem a"></span>Galletas de arroz</td><td class="n">12</td><td class="n">6</td><td>Se venden 4 por semana</td></tr>
+<tr><td><span class="sem v"></span>Chia x kg</td><td class="n">4</td><td class="n">4</td><td>Alcanza justo</td></tr>
+</tbody></table></div>
+<div class="tick"><i></i>Guardar como nuevo ideal</div>
+</div>
+</div>
+
+<div class="pain">
+<div>
+<p class="q">"Me doy cuenta tarde de que falta algo" (sobre todo El Trebol)</p>
+<h3>Lo avisa antes la app</h3>
+<p>Con los pedidos guardados, el proximo pedido arranca mostrando lo que falto la vez pasada. Y el control de stock deja de elegir al azar: primero cuenta los productos raros (se vendian y pararon, stock negativo, numeros que no cierran).</p>
+</div>
+<div class="box">
+<h4>Arriba del proximo pedido (ejemplo)</h4>
+<p style="margin:0">Falto la vez pasada: <b>tahini, mijo pelado, stevia</b>. Ya estan sumados a este pedido.</p>
+<p class="small">Tati los puede sacar si ya los consiguio por otro lado.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Tambien entra en el diseno</h2>
+<div class="rules">
+<div><b>Planillas de distribuidoras</b>Tahona: la app baja sola su planilla con precios y la llena igual que a mano. Vitalia: boton para subir su planilla. La primera vez Tati confirma que producto nuestro es cual de ellos y queda guardado.</div>
+<div><b>Bot de Telegram</b>El respaldo de Alexa, con botones: "llego un pedido" (con foto de la boleta), "se termino algo", y un test de stock de 5 a 10 productos para contar cuando puedan.</div>
+<div><b>El piloto de los lunes</b>Arranca solo, repasa las dos sucursales y deja los pedidos en la app marcados "preparado por el piloto". Lo que Tati cambia, el lunes siguiente lo lee y aprende.</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>En que orden lo armo</h2>
+<p class="lead">Primero lo que todo lo demas necesita. Cada paso se prueba y se publica antes del siguiente.</p>
+<div class="order">
+<div class="step f"><b>1. Nada se pierde</b><span>La app guarda los pedidos, ve en Dux lo que llego y manda lo que falto a pendientes.</span><em>Base de todo</em></div>
+<div class="step"><b>2. Semaforo del ideal</b><span>Ideal sugerido con su porque, y la casilla "guardar como nuevo ideal".</span></div>
+<div class="step"><b>3. Piloto de los lunes</b><span>Deja los pedidos preparados en la app. Usa lo del paso 1 para guardarlos.</span></div>
+<div class="step"><b>4. Planillas</b><span>Tahona primero, despues Vitalia.</span></div>
+<div class="step"><b>5. Bot de Telegram</b><span>Respaldo de Alexa y avisos de los empleados.</span></div>
+</div>
+<div class="rules" style="margin-top:26px">
+<div><b>No cambia</b>Comprar y cargar en Dux lo hace una persona. Nada se vuelve automatico sin que alguien lo haya aprobado varias veces.</div>
+<div><b>Cambia</b>La app web va a saber cosas que la de la compu no sabe (pedidos en camino, faltantes). La de la compu queda de respaldo con la cuenta de siempre.</div>
+<div><b>Lo decidis vos</b>Los ideales y las reglas los aprobas vos o Tati. Las cantidades de cada pedido, Tati.</div>
+</div>
+</div></section>
+
+<section class="band ask"><div class="wrap">
+<h2>Arranco por el paso 1, que la app guarde los pedidos y nada se pierda?</h2>
+<p>Es lo que necesitan todos los demas. Lo pruebo con pedidos de ejemplo antes de publicarlo.</p>
+</div></section>
+
+<section class="band" style="padding-top:20px"><div class="wrap">
+<p class="note" id="nota">Diseno del 07/12/2026. Los productos y numeros de las tablas son de ejemplo. Lo de Dux esta verificado en la cuenta real: se pueden leer las compras con lo recibido y las ventas por sucursal; el stock no se puede corregir desde afuera.</p>
+</div></section>
+
+</body>
+</html>
