@@ -105,12 +105,12 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 <div class="route" role="img" aria-label="Recorrido de un pedido: el piloto prepara, Tati revisa y genera, queda en camino, llega o falta, y lo que falta vuelve como pendiente">
   <div class="st new"><span class="dot">1</span><div><b>El piloto lo prepara</b><span>El lunes a la manana deja el pedido de cada proveedor cargado, con el porque de cada cosa.</span></div></div>
-  <div class="st"><span class="dot">2</span><div><b>Tati revisa y genera</b><span>Cambia lo que quiera y toca Generar, como hoy.</span></div></div>
-  <div class="st new"><span class="dot">3</span><div><b>Queda "en camino"</b><span>La app lo guarda. Ya no se olvida que se pidio.</span></div></div>
-  <div class="st new"><span class="dot">4</span><div><b>Llego o falto</b><span>Cuando la boleta se carga en Dux, la app ve que llego y que no.</span></div></div>
-  <div class="st nx"><span class="dot">5</span><div><b>Lo que falto, a pendientes</b><span>Va a la lista de pendientes (la misma de Alexa) para pedirlo en otro proveedor.</span></div></div>
+  <div class="st"><span class="dot">2</span><div><b>Tati revisa y lo manda</b><span>Cambia lo que quiera, genera como hoy y toca "lo mande".</span></div></div>
+  <div class="st new"><span class="dot">3</span><div><b>Queda "en camino"</b><span>Recien con "lo mande" la app lo guarda como pedido. Ya no se olvida que se pidio.</span></div></div>
+  <div class="st new"><span class="dot">4</span><div><b>Llego o falto</b><span>Al principio Tati toca "llego"; despues la app compara solo el pedido con la boleta cargada en Dux.</span></div></div>
+  <div class="st nx"><span class="dot">5</span><div><b>Lo que falto, a pendientes</b><span>Si tiene segundo proveedor, va a Pendientes (la misma lista de Alexa) para pedirselo a ese.</span></div></div>
 </div>
-<div class="back"><span>y aparece en el proximo pedido: "falto la vez pasada"</span></div>
+<div class="back"><span>y el proximo pedido muestra "falto la vez pasada"</span></div>
 <div class="key"><span><i></i>ya anda</span><span><i class="d"></i>nuevo</span></div>
 </div></header>
 
@@ -133,10 +133,10 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <div>
 <p class="q">"Me olvido" y "el proveedor no tenia y me avisan despues"</p>
 <h3>Nada se pierde</h3>
-<p>Al generar, el pedido queda guardado "en camino". Cuando la boleta se carga en Dux, la app la compara con lo pedido. Lo que no vino pasa solo a pendientes, marcado para el proveedor de respaldo.</p>
+<p>Cuando Tati toca "lo mande", el pedido queda guardado "en camino" (generar solo no alcanza: a veces se genera y no se manda). Al llegar, se compara el pedido con la boleta. Lo que no vino, si tiene segundo proveedor, pasa a Pendientes para pedirselo a ese.</p>
 <ul>
-<li>Si a los 3 dias la boleta no aparece en Dux, la app pregunta: "llego el pedido de Tahona?".</li>
-<li>Si un proveedor falla seguido en un producto, la app sugiere pedirselo a otro.</li>
+<li>Primero con un boton "llego" que toca Tati. Cuando eso ande, la app lo cruza sola con la boleta cargada en Dux.</li>
+<li>Si a los 3 dias no hay boleta, la app pregunta: "llego el pedido de Tahona?".</li>
 </ul>
 </div>
 <div class="box">
@@ -148,7 +148,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <tr><td>Vitalia</td><td>El Trebol</td><td><span class="chip y">faltaron 3</span></td></tr>
 <tr><td>Pepino</td><td>San Jorge</td><td><span class="chip y">en camino, 2 dias</span></td></tr>
 </tbody></table></div>
-<p class="small">Los 3 de Vitalia ya estan en Pendientes con "pedir en otro proveedor".</p>
+<p class="small">Los 3 de Vitalia ya estan en Pendientes para pedirselos al segundo proveedor.</p>
 </div>
 </div>
 
@@ -156,7 +156,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <div>
 <p class="q">"No se si los stock ideales estan bien"</p>
 <h3>Semaforo del ideal</h3>
-<p>El piloto mira las ventas de cada sucursal de los ultimos 3 meses y cuantos dias estuvo cada producto en 0. Marca los ideales que estan mal y propone el numero nuevo con el porque. Tati o vos aceptan; recien ahi se cambia la planilla, con copia antes.</p>
+<p>Hoy la app no sabe cuantos dias estuvo cada producto en 0. Desde el paso 1 lo anota todos los dias. Con uno o dos meses de datos, el piloto mira las ventas de cada sucursal y los dias en 0, marca los ideales que estan mal y propone el numero nuevo con el porque. Tati o vos aceptan; recien ahi se cambia la planilla, con copia antes.</p>
 <p>Y cuando Tati cambia una cantidad en el pedido, aparece una casilla "guardar como nuevo ideal", apagada de entrada.</p>
 </div>
 <div class="box">
@@ -176,12 +176,12 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <div>
 <p class="q">"Me doy cuenta tarde de que falta algo" (sobre todo El Trebol)</p>
 <h3>Lo avisa antes la app</h3>
-<p>Con los pedidos guardados, el proximo pedido arranca mostrando lo que falto la vez pasada. Y el control de stock deja de elegir al azar: primero cuenta los productos raros (se vendian y pararon, stock negativo, numeros que no cierran).</p>
+<p>Con los pedidos guardados, el proximo pedido arranca con un cartel de lo que falto la vez pasada. La cantidad la sigue decidiendo Tati: la cuenta de siempre ya lo vuelve a pedir si no esta. Y el control de stock deja de elegir al azar: primero cuenta los productos raros (se vendian y pararon, stock negativo, numeros que no cierran).</p>
 </div>
 <div class="box">
 <h4>Arriba del proximo pedido (ejemplo)</h4>
-<p style="margin:0">Falto la vez pasada: <b>tahini, mijo pelado, stevia</b>. Ya estan sumados a este pedido.</p>
-<p class="small">Tati los puede sacar si ya los consiguio por otro lado.</p>
+<p style="margin:0">Falto la vez pasada: <b>tahini, mijo pelado, stevia</b>.</p>
+<p class="small">Es un aviso: no suma cantidades, para no pedir de mas.</p>
 </div>
 </div>
 </div></section>
@@ -199,15 +199,15 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <h2>En que orden lo armo</h2>
 <p class="lead">Primero lo que todo lo demas necesita. Cada paso se prueba y se publica antes del siguiente.</p>
 <div class="order">
-<div class="step f"><b>1. Nada se pierde</b><span>La app guarda los pedidos, ve en Dux lo que llego y manda lo que falto a pendientes.</span><em>Base de todo</em></div>
-<div class="step"><b>2. Semaforo del ideal</b><span>Ideal sugerido con su porque, y la casilla "guardar como nuevo ideal".</span></div>
-<div class="step"><b>3. Piloto de los lunes</b><span>Deja los pedidos preparados en la app. Usa lo del paso 1 para guardarlos.</span></div>
+<div class="step f"><b>1. Nada se pierde</b><span>La app guarda los pedidos, botones "lo mande" y "llego", anota cada dia lo que esta en 0. Despues, el cruce solo con las boletas de Dux.</span><em>Base de todo</em></div>
+<div class="step"><b>2. Piloto de los lunes</b><span>Deja los pedidos preparados en la app, sin pisar lo que toque Tati. Usa lo del paso 1 para guardarlos.</span></div>
+<div class="step"><b>3. Semaforo del ideal</b><span>Cuando haya 1 o 2 meses de datos: ideal sugerido con su porque, y la casilla "guardar como nuevo ideal".</span></div>
 <div class="step"><b>4. Planillas</b><span>Tahona primero, despues Vitalia.</span></div>
 <div class="step"><b>5. Bot de Telegram</b><span>Respaldo de Alexa y avisos de los empleados.</span></div>
 </div>
 <div class="rules" style="margin-top:26px">
 <div><b>No cambia</b>Comprar y cargar en Dux lo hace una persona. Nada se vuelve automatico sin que alguien lo haya aprobado varias veces.</div>
-<div><b>Cambia</b>La app web va a saber cosas que la de la compu no sabe (pedidos en camino, faltantes). La de la compu queda de respaldo con la cuenta de siempre.</div>
+<div><b>Cambia</b>La app web va a saber cosas que la de la compu no sabe (pedidos en camino, faltantes). La de la compu queda de respaldo con la cuenta de siempre; lo que se genere ahi no queda guardado. La cuenta del pedido no cambia.</div>
 <div><b>Lo decidis vos</b>Los ideales y las reglas los aprobas vos o Tati. Las cantidades de cada pedido, Tati.</div>
 </div>
 </div></section>
@@ -218,7 +218,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </div></section>
 
 <section class="band" style="padding-top:20px"><div class="wrap">
-<p class="note" id="nota">Diseno del 07/12/2026. Los productos y numeros de las tablas son de ejemplo. Lo de Dux esta verificado en la cuenta real: se pueden leer las compras con lo recibido y las ventas por sucursal; el stock no se puede corregir desde afuera.</p>
+<p class="note" id="nota">Diseno del 07/12/2026. Los productos y numeros de las tablas son de ejemplo. Lo de Dux esta verificado en la cuenta real: se pueden leer las boletas de compra y las ventas por sucursal; el stock no se puede corregir desde afuera. Revisado por el ingeniero el 07/12.</p>
 </div></section>
 
 </body>

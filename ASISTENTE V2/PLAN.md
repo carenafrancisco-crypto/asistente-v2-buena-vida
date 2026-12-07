@@ -33,8 +33,26 @@ desde la app Alexa). Detalles chicos anotados para despues: dos envios iguales a
 pueden duplicar; si el servidor tarda >4 s Alexa dice "no pude" aunque guardo; sin limite de largo.
 Lo viejo de la lista propia de Alexa NO se pasa (Amazon no deja; Francisco: "ya fue").
 
-**PENDIENTES EN ORDEN (Francisco 07/12: "segui con los pendientes"):**
-1. Diseno de la app ideal (ver SEGUIR ACA abajo), con el ingeniero (opus) y aprobacion de Francisco.
+**DISENO APP IDEAL (07/12): https://claude.ai/artifact/SmbPbDKzaMQz1TuTKdoGuM** (archivo: diseno-app-ideal.html).
+Revisado por el ingeniero (opus): ingeniero/evaluaciones/app-web-pedidos-revision-2026-12-07.md. ESPERANDO OK de
+Francisco a la pregunta "arranco por el paso 1?". ESTE ES EL UNICO ORDEN (reemplaza la lista de abajo y el de SEGUIR ACA):
+1a. Guardar pedidos (SQLite en DATA_DIR, WAL + busy_timeout, conexion cerrada; no copiar pendientes_store.py:24),
+    botones "lo mande" (recien ahi queda "en camino"; generar no alcanza) y "llego" a mano, foto diaria de productos en 0.
+    Capa aparte: con la capa apagada el comparador sigue en 0. Copia de la base fuera del VPS cada noche + restauracion probada.
+    Plan mode, rama propia, Sonnet pantallas.
+1b. Cruce con boletas de Dux (antes, sesion corta solo lectura: Q1 cuantos renglones con ctd_recepcionada != ctd en 60 dias;
+    Q2 que id_sucursal traen las compras de cada local; San Jorge 1 y 4?). Mapa proveedor -> id_proveedor (LA FAYETTE x2),
+    fecha_desde+fecha_hasta juntas, 2 boletas por pedido, sacar ANULADAS, "no se controla" los sin codigo en Dux y codigos
+    repetidos, tolerancia en kilos. Opus revisa el cruce.
+    Lo que falta: si tiene 2do proveedor -> Pendientes; proximo pedido muestra cartel "falto la vez pasada" SIN sumar cantidad.
+2. Piloto de los lunes deja borradores en la app (no duplicar ni pisar lo de Tati; el token no puede marcar "mandado";
+   guardar diferencia borrador vs mandado para aprender; mostrar de cuando es el stock; http() de servidor.py con usuario y clave).
+3. Semaforo del ideal + casilla "guardar como nuevo ideal" (apagada), cuando haya 1-2 meses de dias en 0 (los backups de la
+   planilla son 30 por corrida, no por dia: no sirven). Ventas por dia CON stock; facturas bajadas de a un dia en el cron (350MB).
+4. Planillas Tahona (se baja sola) y Vitalia (boton subir).
+5. Bot de Telegram.
+Lista vieja (antes del diseno):
+1. Diseno de la app ideal - HECHO 07/12, ver arriba.
 2. Bot de Telegram (@BuenaVidaasistente_bot, token en ASISTENTE V2/bot-telegram/.env): mismas
    funciones que Alexa + tachar con botones + IA propia como el Turnero; usa /api/pendientes
    (manda lista y sucursal explicitas, origen "telegram"). Es el respaldo cuando Alexa falla.
