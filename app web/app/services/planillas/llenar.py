@@ -79,3 +79,48 @@ def sugerir(items: list[dict], productos: list[dict]) -> list[dict]:
             "candidatos": candidatos[:3],
         })
     return resultado
+
+
+def llenar(xlsx: bytes, proveedor: str, items: list[dict], mapa: dict[str, str],
+           cliente: str = "", fecha: str = "") -> dict:
+    _, _, _, _, cantidad_col = _columnas(proveedor)
+    libro = load_workbook(io.BytesIO(xlsx), data_only=False)
+    hoja = libro.active
+    filas = {producto["codigo"]: producto["fila"] for producto in _productos_hoja(hoja, proveedor)}
+    cantidades = {}
+    sin_mapa = []
+    no_esta = []
+    avisos = []
+
+    for item in items:
+        sku = item["sku"]
+        if sku not in mapa:
+            sin_mapa.append(item)
+            continue
+        codigo = str(mapa[sku])
+        if codigo not in filas:
+            no_esta.append(item)
+            continue
+        cantidad = item["cantidad"]
+        if cantidad % 1:
+            avisos.append(f"{sku}: va con decimales: revisar")
+        if codigo in cantidades:
+            avisos.append(f"{codigo}: dos items al mismo codigo; se suman cantidades")
+        cantidades[codigo] = cantidades.get(codigo, 0) + cantidad
+
+    cargados = []
+    for codigo, cantidad in cantidades.items():
+        fila = filas[codigo]
+        hoja.cell(fila, cantidad_col).value = cantidad
+        cargados.append({"codigo": codigo, "fila": fila, "cantidad": cantidad})
+
+    if proveedor == "VITALIA":
+        if cliente:
+            hoja["C1"] = cliente
+        if fecha:
+            hoja["E1"] = fecha
+
+    salida = io.BytesIO()
+    libro.save(salida)
+    return {"xlsx": salida.getvalue(), "cargados": cargados, "sin_mapa": sin_mapa,
+            "no_esta": no_esta, "avisos": avisos}

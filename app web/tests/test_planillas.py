@@ -1,8 +1,8 @@
 import io
 
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 
-from app.services.planillas.llenar import leer_productos, sugerir
+from app.services.planillas.llenar import leer_productos, llenar, sugerir
 
 
 def plantilla(proveedor):
@@ -79,3 +79,64 @@ def test_sugerir_compara_sin_acentos_y_premia_peso():
     assert len(resultado[0]["candidatos"]) == 3
     assert resultado[1]["candidatos"][0]["codigo"] == "0130"
     assert resultado[2]["candidatos"][0]["codigo"] == "0500"
+
+
+def verificar_solo_celdas(xlsx_original, xlsx_nuevo, cambios):
+    antes = load_workbook(io.BytesIO(xlsx_original), data_only=False).active
+    despues = load_workbook(io.BytesIO(xlsx_nuevo), data_only=False).active
+    assert antes.title == despues.title
+    for fila in antes:
+        for celda in fila:
+            nueva = despues[celda.coordinate]
+            if celda.coordinate not in cambios:
+                assert nueva.value == celda.value, celda.coordinate
+            assert nueva.style_id == celda.style_id, celda.coordinate
+    assert antes.column_dimensions["A"].width == despues.column_dimensions["A"].width
+    assert antes.column_dimensions["E"].width == despues.column_dimensions["E"].width
+    return despues
+
+
+def test_llenar_tahona_solo_toca_cantidad_y_preserva_formulas():
+    original = plantilla("TAHONA")
+    item = {"sku": "DUX-44", "producto": "Murke", "cantidad": 3}
+    resultado = llenar(original, "TAHONA", [item], {"DUX-44": "0044"})
+    hoja = verificar_solo_celdas(original, resultado["xlsx"], {"E8"})
+    assert hoja["E8"].value == 3
+    assert hoja["F8"].value == "=D8*E8"
+    assert hoja["H8"].value == "=SUM(F8:F9)"
+    assert resultado["cargados"] == [{"codigo": "0044", "fila": 8, "cantidad": 3}]
+    assert resultado["avisos"] == []
+
+
+def test_llenar_deja_sin_mapa_y_codigo_ausente():
+    original = plantilla("TAHONA")
+    sin = {"sku": "SIN", "producto": "Sin mapa", "cantidad": 1}
+    ausente = {"sku": "VIEJO", "producto": "Eliminado", "cantidad": 1}
+    resultado = llenar(original, "TAHONA", [sin, ausente], {"VIEJO": "0999"})
+    verificar_solo_celdas(original, resultado["xlsx"], set())
+    assert resultado["cargados"] == []
+    assert resultado["sin_mapa"] == [sin]
+    assert resultado["no_esta"] == [ausente]
+
+
+def test_llenar_suma_items_y_avisa_decimales():
+    original = plantilla("TAHONA")
+    items = [
+        {"sku": "UNO", "producto": "Murke 1", "cantidad": 0.5},
+        {"sku": "DOS", "producto": "Murke 2", "cantidad": 2},
+    ]
+    resultado = llenar(original, "TAHONA", items, {"UNO": "0044", "DOS": "0044"})
+    hoja = verificar_solo_celdas(original, resultado["xlsx"], {"E8"})
+    assert hoja["E8"].value == 2.5
+    assert resultado["cargados"] == [{"codigo": "0044", "fila": 8, "cantidad": 2.5}]
+    assert any("va con decimales: revisar" in aviso for aviso in resultado["avisos"])
+    assert any("se suman cantidades" in aviso for aviso in resultado["avisos"])
+
+
+def test_llenar_vitalia_cliente_fecha_y_cantidad():
+    original = plantilla("VITALIA")
+    items = [{"sku": "DUX-44", "producto": "Murke", "cantidad": 4}]
+    resultado = llenar(original, "VITALIA", items, {"DUX-44": "0044"}, "Buena Vida", "2026-12-07")
+    hoja = verificar_solo_celdas(original, resultado["xlsx"], {"A5", "C1", "E1"})
+    assert (hoja["A5"].value, hoja["C1"].value, hoja["E1"].value) == (4, "Buena Vida", "2026-12-07")
+    assert hoja["F5"].value == "=A5*E5"
