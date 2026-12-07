@@ -190,3 +190,16 @@ def test_ia_propone_tati_confirma_con_un_boton(servidor):
     assert client.post("/api/planillas/TAHONA/confirmar").json()["confirmados"] == 1
     d = client.get("/api/planillas/TAHONA").json()
     assert [u["sku"] for u in d["unidos"]] == ["S1"] and len(d["dudas"]) == 1
+
+
+def test_factor_kilos_a_bolsas():
+    plantillas.guardar("TAHONA", tahona_xlsx())
+    store.proponer_planilla("TAHONA", [{"sku": "S1", "codigo": "0001", "factor": 2, "duda": "bolsas de 500 g"}], "claude")
+    store.unir_planilla("TAHONA", "S1", "0001", "Marca1", "tati")  # elige lo mismo que la IA: queda el factor
+    assert store.codigos_planilla("TAHONA")["S1"]["factor"] == 2
+    nuevo, _ = pedido.sumar(_zip(**{"PEDIDO - TAHONA.xlsx": b"x"}),
+                            {"location": "san-jorge", "items": [{"supplier": "TAHONA", "product": "P1", "sku": "S1", "qty": 1.5}]})
+    ws = openpyxl.load_workbook(io.BytesIO(zipfile.ZipFile(io.BytesIO(nuevo)).read("PLANILLA TAHONA - para mandar.xlsx"))).active
+    assert ws["E9"].value == 3
+    store.unir_planilla("TAHONA", "S1", "0002", "otro", "tati")  # elige otro: factor 1
+    assert store.codigos_planilla("TAHONA")["S1"]["factor"] == 1

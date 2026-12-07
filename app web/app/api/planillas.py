@@ -59,6 +59,7 @@ class Propuesta(BaseModel):
     codigo: str = ""
     descripcion: str = ""
     duda: str = ""  # vacio = la IA esta segura
+    factor: float = 1  # nuestra cantidad x factor = cantidad en la planilla
 
 
 class Propuestas(BaseModel):

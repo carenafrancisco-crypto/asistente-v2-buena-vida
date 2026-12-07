@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS planilla_codigos (
     proveedor TEXT NOT NULL, sku TEXT NOT NULL, codigo TEXT NOT NULL, descripcion TEXT NOT NULL DEFAULT '',
     confirmado_por TEXT NOT NULL DEFAULT '', confirmado TEXT NOT NULL,
     estado TEXT NOT NULL DEFAULT 'confirmado', duda TEXT NOT NULL DEFAULT '',
+    factor REAL NOT NULL DEFAULT 1,  -- nuestra cantidad x factor = cantidad en la planilla (kilos -> bolsas)
     PRIMARY KEY (proveedor, sku));
 """
 # Columnas que se suman despues de publicado: CREATE TABLE IF NOT EXISTS no las agrega a una base que ya existe.
@@ -207,10 +208,14 @@ def codigos_planilla(proveedor: str, solo_confirmados: bool = False) -> dict[str
 
 
 def unir_planilla(proveedor: str, sku: str, codigo: str, descripcion: str, quien: str) -> None:
+    """Una persona eligio. Si eligio lo mismo que propuso la IA, queda la cuenta de bolsas que habia puesto."""
     with _db() as c:
+        antes = c.execute("SELECT codigo, factor FROM planilla_codigos WHERE proveedor = ? AND sku = ?",
+                          (proveedor, sku.strip())).fetchone()
+        factor = antes["factor"] if antes and antes["codigo"] == codigo.strip() else 1
         c.execute("INSERT OR REPLACE INTO planilla_codigos (proveedor, sku, codigo, descripcion, confirmado_por, confirmado,"
-                  " estado, duda) VALUES (?, ?, ?, ?, ?, ?, 'confirmado', '')",
-                  (proveedor, sku.strip(), codigo.strip(), descripcion, quien, _ahora()))
+                  " estado, duda, factor) VALUES (?, ?, ?, ?, ?, ?, 'confirmado', '', ?)",
+                  (proveedor, sku.strip(), codigo.strip(), descripcion, quien, _ahora(), factor))
 
 
 def proponer_planilla(proveedor: str, propuestas: list[dict], quien: str) -> int:
@@ -218,12 +223,12 @@ def proponer_planilla(proveedor: str, propuestas: list[dict], quien: str) -> int
     with _db() as c:
         antes = c.total_changes
         c.executemany(
-            "INSERT INTO planilla_codigos (proveedor, sku, codigo, descripcion, confirmado_por, confirmado, estado, duda)"
-            " VALUES (?, ?, ?, ?, ?, ?, 'propuesto', ?) ON CONFLICT (proveedor, sku) DO UPDATE SET codigo = excluded.codigo,"
+            "INSERT INTO planilla_codigos (proveedor, sku, codigo, descripcion, confirmado_por, confirmado, estado, duda, factor)"
+            " VALUES (?, ?, ?, ?, ?, ?, 'propuesto', ?, ?) ON CONFLICT (proveedor, sku) DO UPDATE SET codigo = excluded.codigo,"
             " descripcion = excluded.descripcion, confirmado_por = excluded.confirmado_por, confirmado = excluded.confirmado,"
-            " duda = excluded.duda WHERE planilla_codigos.estado = 'propuesto'",
+            " duda = excluded.duda, factor = excluded.factor WHERE planilla_codigos.estado = 'propuesto'",
             [(proveedor, str(p["sku"]).strip(), str(p.get("codigo") or "").strip(), p.get("descripcion", ""), quien, _ahora(),
-              str(p.get("duda") or "").strip()) for p in propuestas])
+              str(p.get("duda") or "").strip(), float(p.get("factor") or 1)) for p in propuestas])
         return c.total_changes - antes
 
 

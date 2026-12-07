@@ -33,7 +33,11 @@ def sumar(zip_bytes: bytes, payload: dict) -> tuple[bytes, str]:
             if not plantilla:
                 avisos.append(f"{nombre}: todavia no hay planilla en la app, va solo el Excel de siempre.")
                 continue
-            mapa = {sku: h["codigo"] for sku, h in store.codigos_planilla(prov, solo_confirmados=True).items() if h["codigo"]}
+            hechos = store.codigos_planilla(prov, solo_confirmados=True)
+            mapa = {sku: h["codigo"] for sku, h in hechos.items() if h["codigo"]}
+            # kilos -> bolsas del distribuidor (ej. bolsa de 500 g: factor 2)
+            items = [dict(i, cantidad=round(i["cantidad"] * hechos[i["sku"]]["factor"], 3)) if i["sku"] in mapa else i
+                     for i in items]
             r = llenar(plantilla, prov, items, mapa, cliente=f"Buena Vida {SUCURSAL.get(payload.get('location'), '')}".strip(),
                        fecha=datetime.now().strftime("%d/%m/%Y"))
             zf.writestr(f"PLANILLA {nombre.upper()} - para mandar.xlsx", r["xlsx"])

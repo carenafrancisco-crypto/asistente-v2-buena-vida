@@ -1,0 +1,128 @@
+# sku|codigo|factor|duda   (codigo vacio = Tahona no lo trae; factor = por cuanto multiplicar nuestra cantidad)
+45|447|1|
+46|0091|1|
+47|408|1|
+48|0093|1|
+49|0080|1|
+400232|0164|1|
+50|0094|1|
+4879797|409|1|
+51|0092|1|
+52||1|No encuentro Triangulitos en la planilla de Tahona (puede que ya no lo traigan).
+9456|581|1|
+238|846|1|
+239|401|1|
+240|0132|1|
+241|0258|1|
+242|0134|1|
+243|0135|1|
+244|813|1|
+514|0137|1|
+515|0138|1|
+516|0139|1|
+517|575|1|
+518|0140|1|
+1688|903|1|
+245|0141|1|
+1689|902|1|
+5496574987|763|1|Nosotros le decimos Praga; en la planilla figura como Premezcla universal salada.
+5484798798|764|1|Nosotros le decimos Praga; en la planilla figura como Premezcla universal dulce.
+53|917|1|
+45487|918|1|
+256|789|1|
+407|790|1|
+3638|969|1|
+990|792|1|
+991|793|1|
+443|785|1|
+444|784|1|
+445|786|1|
+2469||1|De Felicite la planilla solo trae tostadas de arroz, no el alfajor.
+2350|743|1|
+505|520|1|
+958|577|1|
+3501|944|1|
+959|523|1|
+960|521|1|
+961|524|1|
+962|534|1|
+475218|979|1|
+45215452|978|1|
+78963|980|1|
+775||1|
+5998|635|1|
+5999|0247|1|
+6000|0248|1|
+565612|968|1|
+1500|539|1|
+1501|0026|1|
+1502|323|1|
+1503|591|1|
+1504|900|1|
+838|405|1|Hay entera y descremada (las dos de 250 g); puse la entera.
+2679|901|1|
+1042|783|1|
+1043||1|Macritas multicereal no esta (hay queso, style, ketchup y ahumados).
+1044|733|1|
+1045|734|1|
+876|725|1|
+3610|727|1|
+877|728|1|
+3500|726|1|
+5520|0144|1|
+5521|0145|1|
+5226|0146|1|
+65|0012|1|En la planilla el de chocolate no dice 0% azucar; el que dice 0% es el otro.
+66|0011|1|
+227|0033|2|Lo pedimos en kilos y Tahona lo vende en bolsas de 500 g: puse el doble.
+257|623|1|En la planilla el budin con frutas no dice sin azucar.
+400204|0034|1|
+358|0039|1|
+359|0041|1|
+360|0040|1|
+1025|676|1|
+1026|713|1|
+607|0014|1|
+608|0043|1|
+609|0115|1|
+610|0129|1|
+611|0154|1|
+612|0156|1|
+613|0159|1|
+614|0166|1|
+1027|0153|1|
+2403|0089|1|
+2402|0087|1|
+400205|0161|1|
+1029|0163|1|
+1030|0162|1|
+3211|781|1|
+1031|0172|1|
+1032|0173|1|
+1515|0257|1|
+1569|483|1|
+504||1|
+955||1|
+1150|0054|1|
+1151|0055|1|
+1201|2084|1|Hay "Granola sin azucar 500 g" y "Granola con almendras 250 g"; puse la de 500 g.
+662|806|1|
+663|774|2|Lo pedimos en kilos y Tahona la vende en bolsas de 500 g: puse el doble.
+5313|0236|1|
+3212||1|Adelgazante no esta; hay Adelgafruta (frutos del bosque y lima-limon), que es otro.
+129||1|
+5225|0214|1|
+258|0036|1|La planilla tiene una sola Buena Linea, no distingue la roja de la verde.
+259|0036|1|La planilla tiene una sola Buena Linea, no distingue la roja de la verde.
+454|652|1|
+5845|0235|1|
+485|0237|1|
+512|0051|1|
+2303201|964|1|
+561852|967|1|
+28296|965|1|
+444555|966|1|
+772|495|1|
+3210||1|
+5555|0218|1|
+957|0219|1|
