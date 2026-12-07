@@ -1,4 +1,6 @@
 import io
+import re
+import unicodedata
 
 from openpyxl import load_workbook
 
@@ -33,3 +35,47 @@ def leer_productos(xlsx: bytes, proveedor: str) -> list[dict]:
     _columnas(proveedor)
     libro = load_workbook(io.BytesIO(xlsx), data_only=False)
     return _productos_hoja(libro.active, proveedor)
+
+
+def _normalizar(texto: str) -> str:
+    texto = unicodedata.normalize("NFKD", str(texto).lower())
+    return "".join(c for c in texto if not unicodedata.combining(c))
+
+
+def _medidas(texto: str) -> set[tuple[str, float]]:
+    medidas = set()
+    for numero, unidad in re.findall(r"\b(\d+(?:[.,]\d+)?)\s*(kg|gr|g|cc|ml|l)\b", texto):
+        valor = float(numero.replace(",", "."))
+        tipo = "peso" if unidad in ("kg", "gr", "g") else "volumen"
+        if unidad in ("kg", "l"):
+            valor *= 1000
+        medidas.add((tipo, valor))
+    return medidas
+
+
+def sugerir(items: list[dict], productos: list[dict]) -> list[dict]:
+    resultado = []
+    for item in items:
+        nombre = _normalizar(item["producto"])
+        palabras = set(re.findall(r"[a-z]+", nombre))
+        medidas = _medidas(nombre)
+        candidatos = []
+        for producto in productos:
+            descripcion = _normalizar(producto["descripcion"] + " " + producto["presentacion"])
+            comunes = palabras & set(re.findall(r"[a-z]+", descripcion))
+            if not comunes:
+                continue
+            puntaje = 10 * len(comunes) + 20 * bool(medidas & _medidas(descripcion))
+            candidatos.append({
+                "codigo": producto["codigo"],
+                "descripcion": producto["descripcion"],
+                "presentacion": producto["presentacion"],
+                "puntaje": puntaje,
+            })
+        candidatos.sort(key=lambda p: (-p["puntaje"], p["codigo"]))
+        resultado.append({
+            "sku": item["sku"],
+            "producto": item["producto"],
+            "candidatos": candidatos[:3],
+        })
+    return resultado

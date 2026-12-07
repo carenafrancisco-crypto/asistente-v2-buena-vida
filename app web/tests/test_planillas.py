@@ -2,7 +2,7 @@ import io
 
 from openpyxl import Workbook
 
-from app.services.planillas.llenar import leer_productos
+from app.services.planillas.llenar import leer_productos, sugerir
 
 
 def plantilla(proveedor):
@@ -59,3 +59,23 @@ def test_leer_productos_rechaza_proveedor_desconocido():
 
     with pytest.raises(ValueError):
         leer_productos(plantilla("TAHONA"), "OTRO")
+
+
+def test_sugerir_compara_sin_acentos_y_premia_peso():
+    productos = leer_productos(plantilla("TAHONA"), "TAHONA")
+    productos.extend([
+        {"codigo": "0200", "descripcion": "Murke coco", "presentacion": "500 g"},
+        {"codigo": "0300", "descripcion": "Murke coco", "presentacion": "1 kg"},
+        {"codigo": "0400", "descripcion": "Murke coco", "presentacion": "2 kg"},
+        {"codigo": "0500", "descripcion": "Aceite de coco", "presentacion": "360 cc"},
+    ])
+    resultado = sugerir([
+        {"sku": "M1", "producto": "MURKE COCO 250 GR", "cantidad": 2},
+        {"sku": "M2", "producto": "PAN INTEGRAL 1kg", "cantidad": 1},
+        {"sku": "M3", "producto": "Aceite de c\xf3co 360cc", "cantidad": 1},
+    ], productos)
+    assert resultado[0]["candidatos"][0]["codigo"] == "0044"
+    assert resultado[0]["candidatos"][0]["puntaje"] > resultado[0]["candidatos"][1]["puntaje"]
+    assert len(resultado[0]["candidatos"]) == 3
+    assert resultado[1]["candidatos"][0]["codigo"] == "0130"
+    assert resultado[2]["candidatos"][0]["codigo"] == "0500"
