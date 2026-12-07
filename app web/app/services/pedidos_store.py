@@ -38,7 +38,11 @@ CREATE TABLE IF NOT EXISTS planilla_codigos (
     PRIMARY KEY (proveedor, sku));
 """
 # Columnas que se suman despues de publicado: CREATE TABLE IF NOT EXISTS no las agrega a una base que ya existe.
-_COLUMNAS = [("pedidos", "reemplaza", "INTEGER")]  # id del borrador/generado que este pedido reemplazo
+# (tabla, columna, tipo, que poner en las filas que ya estaban)
+_COLUMNAS = [("pedidos", "reemplaza", "INTEGER", None),  # id del borrador/generado que este pedido reemplazo
+             # id en Pendientes del faltante que se mando al segundo proveedor (0 = no hacia falta o ya estaba hecho).
+             # Lo que ya habia llegado se marca 0 para no volver a mandarlo.
+             ("pedido_items", "pendiente_id", "INTEGER", "UPDATE pedido_items SET pendiente_id = 0 WHERE falto = 1")]
 
 
 def db_path() -> Path:
@@ -56,9 +60,12 @@ def _db():
         c.execute("PRAGMA journal_mode=WAL")
         c.execute("PRAGMA busy_timeout=10000")
         c.executescript(_ESQUEMA)
-        for tabla, col, tipo in _COLUMNAS:
+        for tabla, col, tipo, relleno in _COLUMNAS:
             if col not in {f[1] for f in c.execute(f"PRAGMA table_info({tabla})")}:
-                c.execute(f"ALTER TABLE {tabla} ADD COLUMN {col} {tipo}")
+                with c:
+                    c.execute(f"ALTER TABLE {tabla} ADD COLUMN {col} {tipo}")
+                    if relleno:
+                        c.execute(relleno)
         with c:  # commit al salir, rollback si hay error
             yield c
 
@@ -156,22 +163,36 @@ def marcar_llego(pedido_id: int, quien: str, faltaron: list[int]) -> tuple[dict 
     """Lo que no vino queda marcado. Si tiene segundo proveedor, va a Pendientes para pedirselo a ese."""
     with _db() as c:
         p = c.execute("SELECT * FROM pedidos WHERE id = ?", (pedido_id,)).fetchone()
-        if not p or p["estado"] != "mandado":
-            return (dict(p) if p else None), []
-        c.execute("UPDATE pedidos SET estado = 'llego', llego = ?, llego_por = ? WHERE id = ?", (_ahora(), quien, pedido_id))
-        ids = [int(i) for i in faltaron]
-        if ids:
-            c.execute(f"UPDATE pedido_items SET falto = 1 WHERE pedido_id = ? AND id IN ({','.join('?' * len(ids))})",
-                      [pedido_id, *ids])
-        faltan = [dict(i) for i in c.execute("SELECT * FROM pedido_items WHERE pedido_id = ? AND falto = 1", (pedido_id,))]
+        if p and p["estado"] == "mandado":
+            c.execute("UPDATE pedidos SET estado = 'llego', llego = ?, llego_por = ? WHERE id = ?", (_ahora(), quien, pedido_id))
+            ids = [int(i) for i in faltaron]
+            if ids:
+                c.execute(f"UPDATE pedido_items SET falto = 1 WHERE pedido_id = ? AND id IN ({','.join('?' * len(ids))})",
+                          [pedido_id, *ids])
+    return uno(pedido_id), (mandar_faltantes(pedido_id) if p else [])
+
+
+def mandar_faltantes(pedido_id: int | None = None) -> list[dict]:
+    """Pasa a Pendientes los faltantes que todavia no se pasaron. Se puede repetir: si la app se corto a mitad
+    (Pendientes es otra base), la proxima vez termina lo que falto sin duplicar."""
+    filtro, args = ("AND p.id = ?", [pedido_id]) if pedido_id else ("", [])
+    with _db() as c:
+        faltan = [dict(r) for r in c.execute(
+            "SELECT i.id, i.producto, i.proveedor_alt, p.proveedor, p.sucursal FROM pedido_items i"
+            f" JOIN pedidos p ON p.id = i.pedido_id WHERE p.estado = 'llego' AND i.falto = 1 AND i.pendiente_id IS NULL {filtro}",
+            args)]
     nuevos = []
     for it in faltan:
         alt = it["proveedor_alt"]
-        if alt and alt.upper() != p["proveedor"].upper():
-            item, _ = pendientes_store.crear(f"{it['producto']}: no vino de {p['proveedor']}, pedirselo a {alt}",
-                                             "faltantes", p["sucursal"], "pedidos")
+        pid = 0
+        if alt and alt.upper() != it["proveedor"].upper():
+            item, _ = pendientes_store.crear(f"{it['producto']}: no vino de {it['proveedor']}, pedirselo a {alt}",
+                                             "faltantes", it["sucursal"], "pedidos")
             nuevos.append(item)
-    return uno(pedido_id), nuevos
+            pid = item["id"]
+        with _db() as c:
+            c.execute("UPDATE pedido_items SET pendiente_id = ? WHERE id = ?", (pid, it["id"]))
+    return nuevos
 
 
 def faltaron_hace_poco(sucursal: str, dias: int = 21) -> list[dict]:

@@ -175,3 +175,25 @@ def test_ia_propone_y_persona_confirma():
     assert c["2"]["estado"] == "confirmado" and c["2"]["confirmado_por"] == "tati" and c["3"]["estado"] == "propuesto"
     store.proponer_planilla("TAHONA", [{"sku": "3", "codigo": "0004", "duda": "otra"}], "claude")  # re-propone lo dudoso
     assert store.codigos_planilla("TAHONA")["3"]["codigo"] == "0004"
+
+
+def test_llego_cortado_a_mitad_se_termina_despues(monkeypatch):
+    p = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:2])[0]
+    store.marcar_mandado(p["id"], "tati")
+    original = pendientes_store.crear
+    monkeypatch.setattr(pendientes_store, "crear", lambda *a, **k: (_ for _ in ()).throw(sqlite3.OperationalError("locked")))
+    with pytest.raises(sqlite3.OperationalError):
+        store.marcar_llego(p["id"], "tati", [i["id"] for i in p["items"]])
+    assert store.uno(p["id"])["estado"] == "llego" and pendientes_store.listar()[1] == 0
+    monkeypatch.setattr(pendientes_store, "crear", original)
+    assert len(store.mandar_faltantes()) == 1  # la proxima carga lo termina
+    assert store.mandar_faltantes() == [] and pendientes_store.listar()[1] == 1  # sin duplicar
+
+
+def test_columna_nueva_no_reenvia_lo_viejo(tmp_path):
+    p = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])[0]
+    store.marcar_mandado(p["id"], "tati")
+    store.marcar_llego(p["id"], "tati", [p["items"][0]["id"]])
+    with sqlite3.connect(tmp_path / "pedidos.sqlite") as c:  # base de antes del arreglo
+        c.execute("ALTER TABLE pedido_items DROP COLUMN pendiente_id")
+    assert store.mandar_faltantes() == [] and pendientes_store.listar()[1] == 1

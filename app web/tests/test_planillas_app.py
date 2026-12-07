@@ -107,8 +107,8 @@ def test_codigo_que_no_esta_en_la_planilla(servidor):
 def test_piloto_no_une_ni_sube(servidor):
     h = {"X-BV-Token": PILOTO}
     assert client.get("/api/planillas/TAHONA", headers=h).status_code == 200
-    assert client.post("/api/planillas/TAHONA/unir", json={"sku": "S1", "codigo": "0001"}, headers=h).status_code == 403
-    assert client.post("/api/planillas/VITALIA/plantilla", files={"archivo": ("v.xlsx", b"x")}, headers=h).status_code == 403
+    assert client.post("/api/planillas/TAHONA/unir", json={"sku": "S1", "codigo": "0001"}, headers=h).status_code in (401, 403)
+    assert client.post("/api/planillas/VITALIA/plantilla", files={"archivo": ("v.xlsx", b"x")}, headers=h).status_code in (401, 403)
     assert client.get("/api/planillas/OTRO").status_code in (401, 422)
 
 
@@ -181,7 +181,7 @@ def test_ia_propone_tati_confirma_con_un_boton(servidor):
     assert r.json()["guardadas"] == 2
     assert client.post("/api/planillas/TAHONA/propuestas", headers=h,
                        json={"propuestas": [{"sku": "S1", "codigo": "9999"}]}).status_code == 400
-    assert client.post("/api/planillas/TAHONA/confirmar", headers=h).status_code == 403  # el piloto no confirma
+    assert client.post("/api/planillas/TAHONA/confirmar", headers=h).status_code in (401, 403)  # el piloto no confirma
     sesion()
     d = client.get("/api/planillas/TAHONA").json()
     assert [p["sku"] for p in d["propuestos"]] == ["S1"] and [p["sku"] for p in d["dudas"]] == ["S2"]

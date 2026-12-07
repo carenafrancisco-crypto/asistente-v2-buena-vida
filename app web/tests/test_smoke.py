@@ -67,6 +67,15 @@ def test_login_required_when_enabled(monkeypatch) -> None:
     otro = TestClient(app)
     assert otro.get("/sync", headers={"x-bv-token": "token-piloto"}, follow_redirects=False).status_code == 200
     assert otro.get("/sync", headers={"x-bv-token": "otro"}, follow_redirects=False).status_code == 303
+    # el piloto solo escribe en lo suyo: cancelar la sincronizacion o editar productos no
+    h = {"x-bv-token": "token-piloto"}
+    assert otro.post("/sync/cancel", headers=h, follow_redirects=False).status_code == 401
+    assert otro.post("/products/1/edit", headers=h, follow_redirects=False).status_code == 401
+    assert otro.post("/api/pendientes", headers=h, json={}).status_code == 401
+    assert otro.post("/api/planillas/TAHONA/confirmar", headers=h, json={}).status_code == 401
+    from app.main import PILOTO_ESCRIBE  # lo que si necesita: cron de las 5, Excel de la pantalla, proponer uniones
+    assert all(PILOTO_ESCRIBE.match(x) for x in ("/api/sync/run", "/orders/export", "/api/planillas/TAHONA/propuestas"))
+    assert not any(PILOTO_ESCRIBE.match(x) for x in ("/sync/run", "/api/sync/run/x", "/api/planillas/TAHONA/confirmar"))
 
 
 def test_login_blocks_after_many_failures(monkeypatch) -> None:

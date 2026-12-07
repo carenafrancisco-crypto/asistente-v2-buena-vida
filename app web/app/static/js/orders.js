@@ -2,6 +2,7 @@
   const controls = document.getElementById("controls");
   const MODE = controls.dataset.mode || "weekly";
   const $ = (id) => document.getElementById(id);
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]);
   const results = $("results");
   const supSel = $("supplier-select"); // solo en el pedido a un proveedor
 
@@ -392,7 +393,7 @@
     let h = `<div class="r"><span>Proveedores</span><strong>${sup.size}</strong></div>`;
     h += `<div class="r"><span>Productos</span><strong>${sel.length}</strong></div>`;
     h += `<div class="r"><span>Costo estimado</span><strong>${cost > 0 ? money(cost) : "Sin datos"}</strong></div>`;
-    if (top.length) { h += `<div class="sub">Top proveedores</div>`; for (const [p, c] of top) h += `<div class="r small"><span>${p}</span><strong>${money(c)}</strong></div>`; }
+    if (top.length) { h += `<div class="sub">Top proveedores</div>`; for (const [p, c] of top) h += `<div class="r small"><span>${esc(p)}</span><strong>${money(c)}</strong></div>`; }
     $("modal-sum").innerHTML = h;
     $("modal").hidden = false;
   }
@@ -434,7 +435,7 @@
   $("btn-top").addEventListener("click", () => {
     const top = topSuppliers();
     let h = top.length ? "" : `<div class="r"><span>Nada tildado</span></div>`;
-    for (const [p, c] of top) h += `<div class="r"><span>${p}</span><strong>${money(c)}</strong></div>`;
+    for (const [p, c] of top) h += `<div class="r"><span>${esc(p)}</span><strong>${money(c)}</strong></div>`;
     $("top-sum").innerHTML = h; $("top-modal").hidden = false;
   });
   $("top-close").addEventListener("click", () => { $("top-modal").hidden = true; });

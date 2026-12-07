@@ -58,6 +58,10 @@ def generados(body: Generado, request: Request) -> dict:
 
 @router.get("")
 def leer(sucursal: Sucursal | None = None) -> dict:
+    try:
+        store.mandar_faltantes()  # termina lo que haya quedado a medias si la app se corto al tocar Llego
+    except Exception:  # noqa: BLE001 - Pendientes ocupado: se reintenta en la proxima carga
+        pass
     return store.listar(sucursal)
 
 

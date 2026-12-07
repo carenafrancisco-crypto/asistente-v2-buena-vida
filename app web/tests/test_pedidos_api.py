@@ -47,8 +47,8 @@ def test_piloto_puede_leer_pero_no_marcar():
     client.cookies.clear()
     h = {"X-BV-Token": PILOTO}
     assert client.get("/api/pedidos", headers=h).status_code == 200
-    assert client.post(f"/api/pedidos/{p['id']}/mandado", headers=h).status_code == 403
-    assert client.post("/api/pedidos/generados", json=BODY, headers=h).status_code == 403
+    assert client.post(f"/api/pedidos/{p['id']}/mandado", headers=h).status_code in (401, 403)
+    assert client.post("/api/pedidos/generados", json=BODY, headers=h).status_code in (401, 403)
 
 
 def test_alexa_no_entra():

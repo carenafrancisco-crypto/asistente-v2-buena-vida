@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from urllib.parse import quote
@@ -17,6 +18,14 @@ from app.core.config import get_settings
 BASE_DIR = Path(__file__).resolve().parent
 settings = get_settings()
 
+# El token del piloto lee todo, pero solo escribe en esto: la actualizacion de las 5 (cron),
+# armar el Excel (pantalla del asistente) y proponer uniones de planillas (nunca confirmarlas).
+PILOTO_ESCRIBE = re.compile(r"^(/api/sync/run|/orders/export|/api/planillas/[A-Za-z]+/propuestas)$")
+
+
+def piloto_puede(request: Request) -> bool:
+    return request.method in ("GET", "HEAD") or bool(PILOTO_ESCRIBE.match(request.url.path))
+
 app = FastAPI(
     title=settings.app_name,
     debug=settings.app_debug,
@@ -30,7 +39,7 @@ async def require_login(request: Request, call_next):
     path = request.url.path
     if (not s.auth_enabled or path.startswith(PUBLIC_PREFIXES)
             or session_user(s, request.cookies.get(COOKIE))
-            or pilot_ok(s, request.headers.get("x-bv-token"))
+            or (pilot_ok(s, request.headers.get("x-bv-token")) and piloto_puede(request))
             or ((path == "/api/pendientes" or path.startswith("/api/pendientes/")) and alexa_ok(s, request.headers.get("x-alexa-token")))):
         return await call_next(request)
     if request.method == "GET" and not path.startswith("/api/"):
