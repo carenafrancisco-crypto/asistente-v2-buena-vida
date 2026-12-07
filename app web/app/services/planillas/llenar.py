@@ -7,6 +7,11 @@ from openpyxl import load_workbook
 
 
 TAHONA_URL = "https://docs.google.com/spreadsheets/d/1iMgie9d-_IhnSMq6pz41KgzA7Udc5Vhl/export?format=xlsx"
+RELLENO = {
+    "de", "del", "la", "el", "los", "las", "con", "sin", "y", "en", "x",
+    "por", "para", "a", "al", "unid", "un", "una", "gr", "g", "kg",
+    "cc", "ml", "lt", "l",
+}
 
 
 def _columnas(proveedor: str) -> tuple[int, int, int, int, int]:
@@ -50,6 +55,10 @@ def _normalizar(texto: str) -> str:
     return "".join(c for c in texto if not unicodedata.combining(c))
 
 
+def _palabras(texto: str) -> set[str]:
+    return set(re.findall(r"[a-z]+", texto)) - RELLENO
+
+
 def _medidas(texto: str) -> set[tuple[str, float]]:
     medidas = set()
     for numero, unidad in re.findall(r"\b(\d+(?:[.,]\d+)?)\s*(kg|gr|g|cc|ml|l)\b", texto):
@@ -65,13 +74,13 @@ def sugerir(items: list[dict], productos: list[dict]) -> list[dict]:
     resultado = []
     for item in items:
         nombre = _normalizar(item["producto"])
-        palabras = set(re.findall(r"[a-z]+", nombre))
+        palabras = _palabras(nombre)
         medidas = _medidas(nombre)
         candidatos = []
         for producto in productos:
             descripcion = _normalizar(producto["descripcion"] + " " + producto["presentacion"])
-            comunes = palabras & set(re.findall(r"[a-z]+", descripcion))
-            if not comunes:
+            comunes = palabras & _palabras(descripcion)
+            if len(comunes) < (1 if len(palabras) == 1 else 2):
                 continue
             puntaje = 10 * len(comunes) + 20 * bool(medidas & _medidas(descripcion))
             candidatos.append({

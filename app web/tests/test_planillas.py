@@ -88,6 +88,29 @@ def test_sugerir_compara_sin_acentos_y_premia_peso():
     assert resultado[2]["candidatos"][0]["codigo"] == "0500"
 
 
+def test_sugerir_no_acepta_coincidencias_superficiales():
+    productos = [
+        {"codigo": "01", "descripcion": "Harina de Vino - suplementos antioxidantes", "presentacion": ""},
+        {"codigo": "02", "descripcion": "Aceite de oliva", "presentacion": "500cc"},
+        {"codigo": "03", "descripcion": "Patagonia - Copos de maiz con azucar", "presentacion": ""},
+        {"codigo": "04", "descripcion": "Aldana - Alfajor santafesino", "presentacion": ""},
+    ]
+    nombres = [
+        "AMOLA HARINA DE ARVEJA GERMINADA",
+        "ANAHATA TOMATE TRITURADO ORGANICO 500CC",
+        "BROCAL ARANDANOS CON AZUCAR",
+        "ALDANA TRIANGULITOS",
+    ]
+    items = [{"sku": str(i), "producto": nombre} for i, nombre in enumerate(nombres)]
+    assert all(not r["candidatos"] for r in sugerir(items, productos))
+
+
+def test_sugerir_admite_un_nombre_con_una_sola_palabra_util():
+    productos = [{"codigo": "05", "descripcion": "Avena fina", "presentacion": "500 g"}]
+    resultado = sugerir([{"sku": "A", "producto": "AVENA"}], productos)
+    assert resultado[0]["candidatos"][0]["codigo"] == "05"
+
+
 def verificar_solo_celdas(xlsx_original, xlsx_nuevo, cambios):
     antes = load_workbook(io.BytesIO(xlsx_original), data_only=False).active
     despues = load_workbook(io.BytesIO(xlsx_nuevo), data_only=False).active
