@@ -1,4 +1,4 @@
-"""Plantillas de los distribuidores guardadas en DATA_DIR/planillas (Tahona se baja sola, Vitalia la sube una persona).
+"""Plantillas de los distribuidores guardadas en DATA_DIR/planillas (Tahona se baja con un boton, Vitalia se sube).
 
 El pedido usa la ultima guardada: nunca baja nada mientras se genera.
 """

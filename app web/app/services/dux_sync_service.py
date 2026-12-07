@@ -50,7 +50,6 @@ def run_dux_sync(log=None, cancel_flag: threading.Event | None = None) -> dict:
 
     df_dux = _dux_importar_stock(settings, _log, cancel_flag)
     _foto_stock_diario(df_dux, _log)
-    _planilla_tahona(_log)
     return _sync_procesar(settings, df_dux, _log)
 
 
@@ -63,15 +62,6 @@ def _copia_bases(log) -> None:
             log(f"Copia de pedidos y pendientes en {carpeta}")
     except Exception as e:  # noqa: BLE001
         log(f"(No se pudo copiar pedidos y pendientes: {e})")
-
-
-def _planilla_tahona(log) -> None:
-    """Baja la planilla de Tahona del dia (precios nuevos). Si falla, queda la anterior y la actualizacion sigue."""
-    try:
-        from app.services.planillas.plantillas import actualizar_tahona
-        log(f"Planilla de Tahona actualizada ({actualizar_tahona()} productos)")
-    except Exception as e:  # noqa: BLE001
-        log(f"(No se pudo bajar la planilla de Tahona: {e})")
 
 
 def _foto_stock_diario(df_dux: pd.DataFrame, log) -> None:

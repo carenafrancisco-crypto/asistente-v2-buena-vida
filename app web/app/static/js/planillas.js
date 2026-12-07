@@ -41,7 +41,7 @@
     const p = datos.plantilla;
     const txt = el("span");
     if (prov === "TAHONA") {
-      txt.textContent = p.hay ? `Planilla de Tahona del ${p.fecha}. Se baja sola cada manana con los precios nuevos. ` : "Todavia no se bajo la planilla de Tahona. ";
+      txt.textContent = p.hay ? `Planilla de Tahona bajada el ${p.fecha}. Si cambiaron los precios, bajala de nuevo. ` : "Todavia no se bajo la planilla de Tahona. ";
       const b = el("button", "btn", "Bajar ahora");
       b.onclick = async () => { b.disabled = true; b.textContent = "Bajando..."; if (await post("/api/planillas/TAHONA/bajar", {})) load(); else { b.disabled = false; b.textContent = "Bajar ahora"; } };
       box.replaceChildren(txt, b);
