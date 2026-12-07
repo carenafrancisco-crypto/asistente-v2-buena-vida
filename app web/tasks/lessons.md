@@ -24,3 +24,6 @@
 - 2026-12-05: Francisco HIZO la app y es el que decide. No mandarle a "avisarle a Tati" ni
   pedirle el OK de Tati por cada arreglo: le molesta ("como si yo fuera un inutil"). Los OK se
   piden a Francisco; Tati es la usuaria.
+- 2026-12-07: dije "la web tiene las mismas funciones que la compu" mirando solo que la funcion
+  existiera. Tati busco "pedido a un proveedor puntual" donde lo tiene la compu (abajo del
+  extraordinario) y no estaba. Paridad = misma funcion EN EL MISMO LUGAR de la pantalla.
