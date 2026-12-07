@@ -74,3 +74,12 @@ def test_token_alexa_no_abre_otras_rutas():
 def test_token_vacio_no_abre(monkeypatch):
     monkeypatch.setattr(get_settings(), "alexa_token", "")
     assert post({"texto": "falta avena"}, token="").status_code == 401
+
+
+def test_token_alexa_no_abre_prefijo_parecido():
+    assert client.get("/api/pendientesX", headers={"X-Alexa-Token": TOKEN}).status_code == 401
+
+
+def test_guarda_frase_original():
+    item = post({"texto": "Pagar el gas del Trébol"}).json()["item"]
+    assert item["frase"] == "Pagar el gas del Trébol"

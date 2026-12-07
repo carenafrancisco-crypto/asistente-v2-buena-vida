@@ -70,5 +70,7 @@ def clasificar(frase: str) -> dict:
         break
 
     if not texto:
-        return {"texto": sin_sucursal or _normalizar(frase), "lista": "tareas", "sucursal": sucursal}
+        # Solo signos o emojis: se guarda tal cual, nunca un item vacio.
+        texto = sin_sucursal or _normalizar(frase) or " ".join((frase or "").split())
+        return {"texto": texto, "lista": "tareas", "sucursal": sucursal}
     return {"texto": texto, "lista": lista, "sucursal": sucursal}

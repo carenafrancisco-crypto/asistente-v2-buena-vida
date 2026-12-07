@@ -9,7 +9,7 @@ REPETIDO_SEG = 120  # mismo texto/lista/sucursal abierto hace menos de esto = re
 _FMT = "%Y-%m-%d %H:%M:%S"
 _ESQUEMA = """CREATE TABLE IF NOT EXISTS pendientes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    texto TEXT NOT NULL, lista TEXT NOT NULL, sucursal TEXT NOT NULL, origen TEXT NOT NULL,
+    texto TEXT NOT NULL, frase TEXT NOT NULL DEFAULT '', lista TEXT NOT NULL, sucursal TEXT NOT NULL, origen TEXT NOT NULL,
     creado TEXT NOT NULL, estado TEXT NOT NULL DEFAULT 'abierto',
     cerrado_por TEXT, cerrado TEXT)"""
 
@@ -32,7 +32,8 @@ def _uno(c: sqlite3.Connection, item_id: int) -> dict | None:
     return dict(fila) if fila else None
 
 
-def crear(texto: str, lista: str, sucursal: str, origen: str) -> tuple[dict, bool]:
+def crear(texto: str, lista: str, sucursal: str, origen: str, frase: str = "") -> tuple[dict, bool]:
+    """frase = lo que dijeron tal cual (texto es la version limpia)."""
     ahora = datetime.now()
     desde = (ahora - timedelta(seconds=REPETIDO_SEG)).strftime(_FMT)
     with _conectar() as c:
@@ -41,8 +42,8 @@ def crear(texto: str, lista: str, sucursal: str, origen: str) -> tuple[dict, boo
             " AND creado >= ? ORDER BY id DESC LIMIT 1", (texto, lista, sucursal, desde)).fetchone()
         if fila:
             return _uno(c, fila["id"]), False
-        cur = c.execute("INSERT INTO pendientes (texto, lista, sucursal, origen, creado) VALUES (?, ?, ?, ?, ?)",
-                        (texto, lista, sucursal, origen, ahora.strftime(_FMT)))
+        cur = c.execute("INSERT INTO pendientes (texto, frase, lista, sucursal, origen, creado) VALUES (?, ?, ?, ?, ?, ?)",
+                        (texto, frase, lista, sucursal, origen, ahora.strftime(_FMT)))
         return _uno(c, cur.lastrowid), True
 
 

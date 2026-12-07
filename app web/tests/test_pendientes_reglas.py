@@ -37,3 +37,7 @@ CASOS = [
 @pytest.mark.parametrize("frase,lista,sucursal,texto", CASOS)
 def test_clasificar(frase, lista, sucursal, texto):
     assert clasificar(frase) == {"texto": texto, "lista": lista, "sucursal": sucursal}
+
+
+def test_solo_signos_no_queda_vacio():
+    assert clasificar("!!!") == {"texto": "!!!", "lista": "tareas", "sucursal": "san-jorge"}

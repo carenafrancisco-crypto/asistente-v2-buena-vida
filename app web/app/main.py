@@ -29,7 +29,7 @@ async def require_login(request: Request, call_next):
     if (not s.auth_enabled or path.startswith(PUBLIC_PREFIXES)
             or session_user(s, request.cookies.get(COOKIE))
             or pilot_ok(s, request.headers.get("x-bv-token"))
-            or (path.startswith("/api/pendientes") and alexa_ok(s, request.headers.get("x-alexa-token")))):
+            or ((path == "/api/pendientes" or path.startswith("/api/pendientes/")) and alexa_ok(s, request.headers.get("x-alexa-token")))):
         return await call_next(request)
     if request.method == "GET" and not path.startswith("/api/"):
         destino = path + (f"?{request.url.query}" if request.url.query else "")

@@ -38,7 +38,7 @@ def anotar(body: Anotar) -> dict:
         datos = {"texto": body.texto, "lista": body.lista, "sucursal": body.sucursal}
     else:
         datos = clasificar(body.texto)
-    item, nuevo = store.crear(datos["texto"], datos["lista"], datos["sucursal"], body.origen)
+    item, nuevo = store.crear(datos["texto"], datos["lista"], datos["sucursal"], body.origen, frase=body.texto)
     return {"item": item, "nuevo": nuevo}
 
 
