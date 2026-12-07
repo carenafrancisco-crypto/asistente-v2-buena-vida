@@ -1,6 +1,6 @@
-"""Plantillas de los distribuidores guardadas en DATA_DIR/planillas (Tahona se baja con un boton, Vitalia se sube).
+"""Plantillas de los distribuidores guardadas en DATA_DIR/planillas.
 
-El pedido usa la ultima guardada: nunca baja nada mientras se genera.
+Tahona y Vitalia publican su planilla en Google: se baja sola en cada pedido (precios del dia), nunca a diario.
 """
 from datetime import datetime
 from pathlib import Path
@@ -11,6 +11,8 @@ from app.core.config import get_settings
 from app.services.planillas.llenar import TAHONA_URL, leer_productos
 
 PROVEEDORES = {"TAHONA": "Tahona", "VITALIA": "Vitalia"}
+URLS = {"TAHONA": TAHONA_URL,
+        "VITALIA": "https://docs.google.com/spreadsheets/d/1-onobWPHfZDs8jZGHz6SlyaLo0k3fB9W/export?format=xlsx"}
 MINIMO_RENGLONES = 50  # menos que esto no es la planilla del distribuidor
 
 
@@ -48,8 +50,8 @@ def guardar(proveedor: str, data: bytes) -> int:
     return n
 
 
-def actualizar_tahona() -> int:
+def actualizar(proveedor: str) -> int:
     # Google contesta con una redireccion a otro servidor: hay que seguirla.
-    r = httpx.get(TAHONA_URL, timeout=30, follow_redirects=True)
+    r = httpx.get(URLS[proveedor], timeout=30, follow_redirects=True)
     r.raise_for_status()
-    return guardar("TAHONA", r.content)
+    return guardar(proveedor, r.content)

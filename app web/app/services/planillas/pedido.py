@@ -29,9 +29,9 @@ def sumar(zip_bytes: bytes, payload: dict) -> tuple[bytes, str]:
     with zipfile.ZipFile(buf, "a", zipfile.ZIP_DEFLATED) as zf:
         for prov, items in por_prov.items():
             nombre = plantillas.PROVEEDORES[prov]
-            if prov == "TAHONA":  # precios del dia: se baja en cada pedido; si Google no contesta, va la ultima
+            if prov in plantillas.URLS:  # precios del dia: se baja en cada pedido; si Google no contesta, va la ultima
                 try:
-                    plantillas.actualizar_tahona()
+                    plantillas.actualizar(prov)
                 except Exception:  # noqa: BLE001
                     pass
             plantilla = plantillas.leer(prov)

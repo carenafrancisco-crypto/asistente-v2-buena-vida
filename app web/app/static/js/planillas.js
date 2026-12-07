@@ -40,24 +40,10 @@
     const box = $("pl-plantilla");
     const p = datos.plantilla;
     const txt = el("span");
-    if (prov === "TAHONA") {
-      txt.textContent = p.hay ? `La planilla de Tahona se baja sola en cada pedido (ultima: ${p.fecha}). ` : "La planilla de Tahona se baja sola en cada pedido. ";
-      const b = el("button", "btn", "Bajar ahora");
-      b.onclick = async () => { b.disabled = true; b.textContent = "Bajando..."; if (await post("/api/planillas/TAHONA/bajar", {})) load(); else { b.disabled = false; b.textContent = "Bajar ahora"; } };
-      box.replaceChildren(txt, b);
-      return;
-    }
-    txt.textContent = p.hay ? `Planilla de Vitalia subida el ${p.fecha}. Cuando te manden una nueva, subila aca. ` : "Subi la planilla que te mando Vitalia (el Excel). ";
-    const input = el("input"); input.type = "file"; input.accept = ".xlsx"; input.hidden = true;
-    const b = el("button", "btn primary", p.hay ? "Subir planilla nueva" : "Subir planilla");
-    b.onclick = () => input.click();
-    input.onchange = async () => {
-      if (!input.files.length) return;
-      const fd = new FormData(); fd.append("archivo", input.files[0]);
-      b.disabled = true; b.textContent = "Subiendo...";
-      if (await post("/api/planillas/VITALIA/plantilla", fd, true)) load(); else { b.disabled = false; b.textContent = "Subir planilla"; }
-    };
-    box.replaceChildren(txt, b, input);
+    txt.textContent = `La planilla de ${NOMBRE[prov]} se baja sola en cada pedido${p.hay ? ` (ultima: ${p.fecha})` : ""}. `;
+    const b = el("button", "btn", "Bajar ahora");
+    b.onclick = async () => { b.disabled = true; b.textContent = "Bajando..."; if (await post(`/api/planillas/${prov}/bajar`, {})) load(); else { b.disabled = false; b.textContent = "Bajar ahora"; } };
+    box.replaceChildren(txt, b);
   }
 
   function boton(texto, cls, fn) { const b = el("button", "btn " + (cls || ""), texto); b.onclick = fn; return b; }

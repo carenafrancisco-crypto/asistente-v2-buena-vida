@@ -80,9 +80,9 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
   `python -I "app web/scripts/proponer_planilla.py" TAHONA https://erp.buenavidaonline.com` (token del piloto, solo propone).
   Tati: boton "Estan bien: confirmar los N" + ve las dudas con la opcion de la IA. Al exportar el pedido se suma
   "PLANILLA <PROV> - para mandar.xlsx" SOLO con lo confirmado. factor = kilos -> bolsas (x100g en bolsa 500 g = 2,
-  bolsa 2,5 kg = 0,4; Murke 1 kg = 1; medido con precios de boletas Dux). Tahona se baja SOLA en cada descarga de pedido que tenga Tahona
+  bolsa 2,5 kg = 0,4; Murke 1 kg = 1; medido con precios de boletas Dux). Tahona y Vitalia se bajan SOLAS (link de Google) en cada descarga de pedido que las tenga
   (cambio pedido por Francisco 07/12: los precios cambian seguido); si Google no contesta, usa la ultima. Nunca a diario.
-  Vitalia: primero Tati sube la planilla que le manda Vitalia; despues subir vitalia-1.txt con el script.
+  Vitalia: link https://docs.google.com/spreadsheets/d/1-onobWPHfZDs8jZGHz6SlyaLo0k3fB9W (513 productos), igual que Tahona.
 - AUDITORIA DE GPT (rama gpt/auditoria, ASISTENTE V2/auditorias/gpt-app-web-2026-12.md): 3 altas ARREGLADAS y verificadas
   (A1 token del piloto solo escribe en /api/sync/run [cron 5:00], /orders/export y propuestas de planillas;
   A2 nombres de proveedor escapados; A3 "Llego" reintenta pasar faltantes a Pendientes: pedido_items.pendiente_id).
@@ -92,9 +92,9 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
   token del piloto lee (review, planillas, sync/status 200) y no escribe (sync/cancel 401); sync/run sigue permitido (cron).
   Comparador 50 casos: planilla real = todo igual; 30 diferencias en casos inventados, todas por codigo repetido (deuda ya
   anotada en app web/tasks/tech-debt.md, la planilla real no tiene). Rerun --sin-codigos-repetidos lo corto la compu por memoria.
-  Tahona: planilla bajada una vez y propuestas de la IA subidas el 07/12 a la noche. Tati solo confirma en /planillas.
+  Tahona y Vitalia: planillas bajadas y propuestas de la IA subidas el 07/12 a la noche. Tati solo confirma en /planillas.
 - PENDIENTES (en orden): 1) (hecho) propuestas de Tahona subidas; Tati confirma cuando quiera;
-  2) cuando Tati suba la planilla de Vitalia, subir vitalia-1.txt; 3) 08/12 despues de 9:00 ver que aparecieron
+  2) (hecho) propuestas de Vitalia subidas; 3) 08/12 despues de 9:00 ver que aparecieron
   stock_diario y copias_bases y que se bajaron a app web/copias_servidor; 4) bot de Telegram: falta el id de Telegram
   de Francisco y Tati (cada uno le escribe a @BuenaVidaasistente_bot); 5) paso 2 piloto borradores; 6) paso 3 semaforo;
   7) medias/bajas de la auditoria de GPT. Tarea 4 de GPT cancelada; GPT no tiene tareas pendientes.

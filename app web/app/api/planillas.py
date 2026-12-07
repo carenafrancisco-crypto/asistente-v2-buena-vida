@@ -123,11 +123,11 @@ def subir(proveedor: Proveedor, archivo: UploadFile, request: Request) -> dict:
     return {"productos": n, "plantilla": plantillas.info(proveedor)}
 
 
-@router.post("/TAHONA/bajar")
-def bajar(request: Request) -> dict:
+@router.post("/{proveedor}/bajar")
+def bajar(proveedor: Proveedor, request: Request) -> dict:
     persona(request)
     try:
-        n = plantillas.actualizar_tahona()
+        n = plantillas.actualizar(proveedor)
     except Exception as e:  # noqa: BLE001
-        raise HTTPException(502, "No se pudo bajar la planilla de Tahona. Proba en un rato.") from e
-    return {"productos": n, "plantilla": plantillas.info("TAHONA")}
+        raise HTTPException(502, f"No se pudo bajar la planilla de {plantillas.PROVEEDORES[proveedor]}. Proba en un rato.") from e
+    return {"productos": n, "plantilla": plantillas.info(proveedor)}
