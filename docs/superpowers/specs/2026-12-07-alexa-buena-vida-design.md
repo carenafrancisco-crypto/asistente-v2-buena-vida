@@ -91,6 +91,21 @@ Francisco: "mantenlo simple"; Claude evalua costo/beneficio.
 - Runtime: al construir se pasa al Node mas nuevo que ofrezca Alexa-hosted (16 esta viejo). Las
   habilidades Alexa-hosted pueden llamar a internet por HTTPS.
 
+## Lenguaje flexible (Francisco 07/12: "esta muy estricto")
+
+- Sin nombrar a Buena Vida no se puede: "Alexa, anota que falta avena" va a la lista propia de
+  Alexa. Atajo a probar en el Echo: rutina de la app de Alexa con frase corta ("Alexa, pendiente";
+  "anota" quizas choca con la lista de Alexa) que abre la habilidad; despues se dice lo que falta.
+- Muchas formas de arrancar (muestras del modelo): anota/anota que/anota para, apunta, agrega,
+  hay que, necesitamos, falta/faltan, se termino, se acabo, no hay, no queda, quedan pocas, comprar,
+  pagar, vence, acordate de, llamar a, pendiente.
+- Mas palabras por lista: Faltantes += "se acabo", "no queda", "quedan pocas", "necesitamos";
+  Pagos += "vence", "pagarle a". El texto se limpia ("anota para comprar yerba" -> "yerba", Compras).
+- Si no reconoce lista, va a Tareas. Nunca "no entendi" si hubo texto.
+- Prueba de unas 30 frases distintas (como las diria alguien apurado) antes del Echo.
+- Cartel para pegar al lado del Echo: ASISTENTE V2/alexa-prueba/cartel-comandos.html (version de
+  prueba; se reimprime despues de probar las frases en el Echo).
+
 ## Para el que lo construye
 
 - Modelo de interaccion (intents, muestras con palabra de arranque para AMAZON.SearchQuery).

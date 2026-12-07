@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartel Alexa Buena Vida</title>
+<meta name="claude:search" content="Cartel para imprimir y pegar al lado de un parlante Alexa. Muestra como empezar la frase, ejemplos para anotar faltantes, compras, pagos y tareas, como anotar para otra sucursal y como preguntar lo pendiente. Hoja A4 vertical, letra grande y colores por lista.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* VOICE: cartel de mostrador, directo, se lee a un metro.
+   IDEA: tarjeta plastificada pegada al lado del Echo.
+   PICTURE: la frase de arranque grande, como un globo de dialogo.
+   COLOUR and TYPE: verde dietetica + 4 colores de lista; Atkinson Hyperlegible.
+   LAYOUT: una hoja A4 vertical; arranque, 4 listas en 2x2, sucursal y preguntas, reglas. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10170f);--ink:light-dark(#14210f,#e9f0e4);--soft:light-dark(#4a5a44,#b4c2ac);
+--green:#2f6b2a;--line:light-dark(#cfd8c9,#33422f);
+--fal:light-dark(#c8102e,#ff6b7f);--com:light-dark(#1d5fa8,#7fb4ff);--pag:light-dark(#b25e00,#ffb661);--tar:light-dark(#5b4a8a,#c3b3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Atkinson Hyperlegible",Arial,sans-serif;overflow-x:clip}
+.sheet{max-width:820px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+header{background:var(--green);color:#fff;border-radius:14px;padding:18px 22px}
+h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;text-wrap:balance}
+header p{margin:6px 0 0;font-size:18px}
+h2{font-size:22px;margin:22px 0 10px}
+.say{border:3px solid var(--green);border-radius:16px;padding:14px 18px;margin:0 0 10px;position:relative}
+.say b{display:block;font-size:clamp(22px,3.4vw,28px);line-height:1.2}
+.say small{display:block;color:var(--soft);font-size:16px;margin-top:4px}
+.o{text-align:center;font-weight:700;color:var(--soft);margin:2px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.card h3{margin:0;padding:8px 14px;color:#fff;font-size:20px}
+.card ul{margin:0;padding:10px 14px 12px 30px}
+.card li{font-size:19px;margin:3px 0}
+.fal h3{background:var(--fal)}.com h3{background:var(--com)}.pag h3{background:var(--pag)}.tar h3{background:var(--tar)}
+:root[data-theme=dark] .card h3,.card h3{color:light-dark(#fff,#10170f)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.box{border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.box h3{margin:0 0 6px;font-size:20px}.box p{margin:4px 0;font-size:18px}
+.rules{margin:16px 0 0;padding:12px 16px 12px 34px;border-radius:12px;background:light-dark(#eef4ea,#1b2619)}
+.rules li{font-size:18px;margin:4px 0}
+.no{color:var(--fal);font-weight:700}
+.foot{color:var(--soft);font-size:13px;margin-top:10px}
+@media(max-width:600px){.grid,.two{grid-template-columns:minmax(0,1fr)}}
+@page{size:A4 portrait;margin:10mm}
+@media print{:root{color-scheme:light}body{font-size:15px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{max-width:none;padding:0}header{padding:14px 20px}h2{margin:10px 0 6px}.say{padding:8px 14px;margin-bottom:6px}.o{margin:0 0 6px}.two,.rules{margin-top:10px}.card li,.box p,.rules li{font-size:16px}}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header>
+<h1>Anotar con Alexa en Buena Vida</h1>
+<p>Lo que anot&aacute;s le llega a Tati por Telegram.</p>
+</header>
+
+<h2>1. Empez&aacute; as&iacute;</h2>
+<div class="say"><b>&laquo;Alexa, ped&iacute;le a Buena Vida que anote que falta avena&raquo;</b><small>Todo de una, en una sola frase.</small></div>
+<p class="o">o en dos pasos</p>
+<div class="say"><b>&laquo;Alexa, abr&iacute; Buena Vida&raquo; &rarr; &laquo;falta avena&raquo;</b><small>Esper&aacute; que te conteste antes de decir lo que hay que anotar.</small></div>
+
+<h2>2. Qu&eacute; decir (se ordena solo)</h2>
+<div class="grid">
+<div class="card fal"><h3>Faltantes</h3><ul><li>falta avena</li><li>se acab&oacute; la yerba</li><li>no queda miel</li><li>quedan pocas almendras</li></ul></div>
+<div class="card com"><h3>Compras</h3><ul><li>hay que comprar bolsas</li><li>anot&aacute; para comprar detergente</li><li>comprar papel de cocina</li></ul></div>
+<div class="card pag"><h3>Pagos</h3><ul><li>hay que pagar la luz</li><li>vence el alquiler el 10</li><li>pagarle al de las semillas</li></ul></div>
+<div class="card tar"><h3>Tareas</h3><ul><li>acordate de llamar al contador</li><li>anot&aacute; limpiar la heladera</li><li>hay que ordenar el dep&oacute;sito</li></ul></div>
+</div>
+
+<div class="two">
+<div class="box"><h3>Para El Tr&eacute;bol</h3><p>&laquo;...que anote <b>para el Tr&eacute;bol</b> que falta avena&raquo;</p><p>Si no lo dec&iacute;s, va a San Jorge.</p></div>
+<div class="box"><h3>Para saber qu&eacute; hay</h3><p>&laquo;Alexa, preguntale a Buena Vida <b>qu&eacute; falta</b>&raquo;</p><p>Tambi&eacute;n: &laquo;qu&eacute; hay que pagar&raquo;, &laquo;qu&eacute; hay pendiente&raquo;.</p></div>
+</div>
+
+<ul class="rules">
+<li><b>Una cosa por vez.</b> Si son dos, dec&iacute;las por separado.</li>
+<li>Esper&aacute; que diga <b>&laquo;Anot&eacute;...&raquo;</b>. Si no lo dice, no qued&oacute; guardado.</li>
+<li>Si dice <b>&laquo;No pude guardarlo&raquo;</b>: anotalo en el cuaderno.</li>
+<li class="no">No digas solo &laquo;Alexa, anot&aacute;...&raquo;: eso va a la lista de Alexa y Tati no lo ve.</li>
+</ul>
+<p class="foot">Versi&oacute;n de prueba, diciembre 2026. Se reimprime despu&eacute;s de probar las frases en el Echo.</p>
+</main>
+</body>
+</html>
