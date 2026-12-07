@@ -1,0 +1,106 @@
+import sqlite3
+
+import pytest
+
+from app.core.config import get_settings
+from app.services import pedidos_store as store
+from app.services import pendientes_store
+
+
+@pytest.fixture(autouse=True)
+def base_temporal(monkeypatch, tmp_path):
+    monkeypatch.setattr(get_settings(), "data_dir", str(tmp_path))
+
+
+ITEMS = [
+    {"supplier": "TAHONA", "product": "Pan integral", "sku": "101", "qty": 4, "original_qty": 5, "alt_supplier": "PEPINO"},
+    {"supplier": "TAHONA", "product": "Grisines", "sku": "102", "qty": 2, "original_qty": 2},
+    {"supplier": "VITALIA", "product": "Tahini", "sku": "201", "qty": 1, "original_qty": 1, "es_frac": False},
+    {"supplier": "VITALIA", "product": "Nada", "sku": "202", "qty": 0},
+]
+
+
+def test_un_pedido_por_proveedor():
+    pedidos = store.guardar_generado("san-jorge", "weekly", "2", ITEMS, quien="tati", stock_fecha="2026-12-07 05:04")
+    assert sorted(p["proveedor"] for p in pedidos) == ["TAHONA", "VITALIA"]
+    tahona = next(p for p in pedidos if p["proveedor"] == "TAHONA")
+    assert tahona["estado"] == "generado" and tahona["stock_fecha"] == "2026-12-07 05:04"
+    assert {i["sku"]: (i["cantidad"], i["sugerida"]) for i in tahona["items"]} == {"101": (4, 5), "102": (2, 2)}
+    vitalia = next(p for p in pedidos if p["proveedor"] == "VITALIA")
+    assert len(vitalia["items"]) == 1  # cantidad 0 no se guarda
+
+
+def test_generar_de_nuevo_reemplaza_el_no_mandado():
+    a = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:2])[0]
+    b = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])[0]
+    assert store.uno(a["id"])["estado"] == "reemplazado"
+    lista = store.listar()
+    assert [p["id"] for p in lista["generados"]] == [b["id"]]
+
+
+def test_otra_sucursal_no_reemplaza():
+    store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])
+    store.guardar_generado("el-trebol", "weekly", "2", ITEMS[:1])
+    assert len(store.listar()["generados"]) == 2
+
+
+def test_mandado_no_se_reemplaza():
+    a = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])[0]
+    store.marcar_mandado(a["id"], "tati")
+    store.guardar_generado("san-jorge", "weekly", "3", ITEMS[:1])
+    lista = store.listar()
+    assert [p["id"] for p in lista["mandados"]] == [a["id"]]
+    assert len(lista["generados"]) == 1
+
+
+def test_llego_con_faltantes_va_a_pendientes_solo_si_hay_segundo_proveedor():
+    p = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:2])[0]
+    store.marcar_mandado(p["id"], "tati")
+    ids = [i["id"] for i in p["items"]]  # Grisines (sin 2do) y Pan integral (con 2do)
+    pedido, nuevos = store.marcar_llego(p["id"], "tati", ids)
+    assert pedido["estado"] == "llego"
+    assert all(i["falto"] == 1 for i in pedido["items"])
+    assert len(nuevos) == 1 and "PEPINO" in nuevos[0]["texto"] and nuevos[0]["origen"] == "pedidos"
+    abiertos, total = pendientes_store.listar()
+    assert total == 1 and abiertos[0]["lista"] == "faltantes" and abiertos[0]["sucursal"] == "san-jorge"
+    falt = store.faltaron_hace_poco("san-jorge")
+    assert sorted(f["producto"] for f in falt) == ["Grisines", "Pan integral"]
+    assert store.faltaron_hace_poco("el-trebol") == []
+
+
+def test_llego_sin_mandar_no_hace_nada():
+    p = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])[0]
+    pedido, nuevos = store.marcar_llego(p["id"], "tati", [p["items"][0]["id"]])
+    assert pedido["estado"] == "generado" and nuevos == []
+
+
+def test_faltante_de_otro_pedido_no_se_marca():
+    a = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])[0]
+    b = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[2:3])[0]
+    store.marcar_mandado(a["id"], "tati")
+    pedido, _ = store.marcar_llego(a["id"], "tati", [b["items"][0]["id"]])
+    assert all(i["falto"] == 0 for i in pedido["items"])
+    assert store.uno(b["id"])["items"][0]["falto"] == 0
+
+
+def test_descartar():
+    p = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])[0]
+    assert store.descartar(p["id"], "tati")["estado"] == "descartado"
+    assert store.listar()["generados"] == []
+
+
+def test_llegados_viejos_no_se_listan():
+    p = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])[0]
+    store.marcar_mandado(p["id"], "tati")
+    store.marcar_llego(p["id"], "tati", [])
+    with sqlite3.connect(store.db_path()) as c:
+        c.execute("UPDATE pedidos SET llego = '2020-01-01 10:00:00' WHERE id = ?", (p["id"],))
+    assert store.listar()["llegados"] == []
+
+
+def test_stock_diario_una_foto_por_dia():
+    store.guardar_stock_diario([("san-jorge", "101", 0), ("el-trebol", "101", 3)], fecha="2026-12-07")
+    store.guardar_stock_diario([("san-jorge", "101", 2)], fecha="2026-12-07")
+    with sqlite3.connect(store.db_path()) as c:
+        filas = c.execute("SELECT sucursal, stock FROM stock_diario WHERE fecha = '2026-12-07' ORDER BY sucursal").fetchall()
+    assert filas == [("el-trebol", 3.0), ("san-jorge", 2.0)]

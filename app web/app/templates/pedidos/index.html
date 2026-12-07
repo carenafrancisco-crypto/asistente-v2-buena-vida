@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-title">
+  <h1>Pedidos en camino</h1>
+  <span class="sub">Cada pedido que se genera queda aca. Toca "Lo mande" cuando lo mandaste y "Llego" cuando llego, marcando lo que no vino.</span>
+</div>
+
+<div class="controls">
+  <div class="ctl">
+    <label>Sucursal</label>
+    <div class="seg" id="ped-suc">
+      <button data-val="" class="on">Todas</button>
+      <button data-val="san-jorge">San Jorge</button>
+      <button data-val="el-trebol">El Trebol</button>
+    </div>
+  </div>
+  <span class="status" id="ped-status"></span>
+</div>
+
+<div id="ped-lista"><div class="hint-row">Cargando...</div></div>
+
+<script src="{{ url_for('static', path='/js/pedidos.js') }}?v=20261207a"></script>
+{% endblock %}

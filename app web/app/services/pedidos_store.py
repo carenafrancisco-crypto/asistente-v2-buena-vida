@@ -1,0 +1,184 @@
+"""Pedidos guardados (generado -> mandado -> llego) y foto diaria del stock, en SQLite dentro de DATA_DIR.
+
+Capa aparte: no cambia la cuenta del pedido ni el Excel. Si esto falla, el pedido se genera igual.
+"""
+import sqlite3
+from contextlib import closing, contextmanager
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from app.core.config import get_settings
+from app.services import pendientes_store
+
+_FMT = "%Y-%m-%d %H:%M:%S"
+ABIERTOS = ("borrador", "generado", "mandado")
+_ESQUEMA = """
+CREATE TABLE IF NOT EXISTS pedidos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    sucursal TEXT NOT NULL, proveedor TEXT NOT NULL, modo TEXT NOT NULL DEFAULT '', semana TEXT NOT NULL DEFAULT '',
+    estado TEXT NOT NULL, origen TEXT NOT NULL DEFAULT 'web', stock_fecha TEXT NOT NULL DEFAULT '',
+    creado TEXT NOT NULL, creado_por TEXT NOT NULL DEFAULT '',
+    mandado TEXT, mandado_por TEXT, llego TEXT, llego_por TEXT, cerrado TEXT, nota TEXT NOT NULL DEFAULT '');
+CREATE INDEX IF NOT EXISTS pedidos_estado ON pedidos (estado, sucursal, proveedor);
+CREATE TABLE IF NOT EXISTS pedido_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+    sku TEXT NOT NULL DEFAULT '', producto TEXT NOT NULL, cantidad REAL NOT NULL, sugerida REAL,
+    es_frac INTEGER NOT NULL DEFAULT 0, proveedor_alt TEXT NOT NULL DEFAULT '',
+    stock_real REAL, stock_ideal REAL, motivo TEXT NOT NULL DEFAULT '', falto INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS items_pedido ON pedido_items (pedido_id);
+CREATE TABLE IF NOT EXISTS stock_diario (
+    fecha TEXT NOT NULL, sucursal TEXT NOT NULL, sku TEXT NOT NULL, stock REAL NOT NULL,
+    PRIMARY KEY (fecha, sucursal, sku));
+"""
+
+
+def db_path() -> Path:
+    s = get_settings()
+    base = Path(s.data_dir) if s.data_dir else Path(__file__).resolve().parents[2]
+    return base / "pedidos.sqlite"
+
+
+@contextmanager
+def _db():
+    with closing(sqlite3.connect(db_path(), timeout=10)) as c:
+        c.row_factory = sqlite3.Row
+        c.execute("PRAGMA journal_mode=WAL")
+        c.execute("PRAGMA busy_timeout=10000")
+        c.executescript(_ESQUEMA)
+        with c:  # commit al salir, rollback si hay error
+            yield c
+
+
+def _ahora() -> str:
+    return datetime.now().strftime(_FMT)
+
+
+def _num(v) -> float | None:
+    try:
+        return None if v is None or v == "" else float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _con_items(c: sqlite3.Connection, filas) -> list[dict]:
+    pedidos = [dict(f) for f in filas]
+    for p in pedidos:
+        p["items"] = [dict(i) for i in c.execute(
+            "SELECT * FROM pedido_items WHERE pedido_id = ? ORDER BY producto", (p["id"],))]
+    return pedidos
+
+
+def uno(pedido_id: int) -> dict | None:
+    with _db() as c:
+        fila = c.execute("SELECT * FROM pedidos WHERE id = ?", (pedido_id,)).fetchone()
+        return _con_items(c, [fila])[0] if fila else None
+
+
+def guardar_generado(sucursal: str, modo: str, semana: str, items: list[dict],
+                     quien: str = "", stock_fecha: str = "") -> list[dict]:
+    """Un pedido por proveedor. Si ya habia uno generado sin mandar de esa sucursal y proveedor, lo reemplaza."""
+    por_prov: dict[str, list[dict]] = {}
+    for it in items:
+        cant = _num(it.get("qty"))
+        if not it.get("product") or not it.get("supplier") or not cant or cant <= 0:
+            continue
+        por_prov.setdefault(str(it["supplier"]).strip(), []).append(it)
+    ahora, ids = _ahora(), []
+    with _db() as c:
+        for prov, lista in por_prov.items():
+            c.execute("UPDATE pedidos SET estado = 'reemplazado', cerrado = ? WHERE sucursal = ? AND proveedor = ?"
+                      " AND estado IN ('generado', 'borrador')", (ahora, sucursal, prov))
+            cur = c.execute(
+                "INSERT INTO pedidos (sucursal, proveedor, modo, semana, estado, origen, stock_fecha, creado, creado_por)"
+                " VALUES (?, ?, ?, ?, 'generado', 'web', ?, ?, ?)",
+                (sucursal, prov, modo, str(semana or ""), stock_fecha, ahora, quien))
+            pid = cur.lastrowid
+            c.executemany(
+                "INSERT INTO pedido_items (pedido_id, sku, producto, cantidad, sugerida, es_frac, proveedor_alt,"
+                " stock_real, stock_ideal) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [(pid, str(it.get("sku") or "").strip(), str(it["product"]).strip(), _num(it["qty"]),
+                  _num(it.get("original_qty")), 1 if it.get("es_frac") else 0,
+                  str(it.get("alt_supplier") or "").strip(), _num(it.get("stock_real")), _num(it.get("stock_ideal")))
+                 for it in lista])
+            ids.append(pid)
+        filas = c.execute(f"SELECT * FROM pedidos WHERE id IN ({','.join('?' * len(ids))})", ids) if ids else []
+        return _con_items(c, filas)
+
+
+def listar(sucursal: str | None = None, dias_cerrados: int = 14) -> dict:
+    """Abiertos (generado, mandado) y los que llegaron en los ultimos dias."""
+    desde = (datetime.now() - timedelta(days=dias_cerrados)).strftime(_FMT)
+    filtro, args = ("AND sucursal = ?", [sucursal]) if sucursal else ("", [])
+    with _db() as c:
+        abiertos = c.execute(f"SELECT * FROM pedidos WHERE estado IN ('generado', 'mandado') {filtro}"
+                             " ORDER BY creado DESC", args)
+        abiertos = _con_items(c, abiertos)
+        llegados = c.execute(f"SELECT * FROM pedidos WHERE estado = 'llego' AND llego >= ? {filtro}"
+                             " ORDER BY llego DESC LIMIT 50", [desde, *args])
+        llegados = _con_items(c, llegados)
+    return {"generados": [p for p in abiertos if p["estado"] == "generado"],
+            "mandados": [p for p in abiertos if p["estado"] == "mandado"],
+            "llegados": llegados}
+
+
+def marcar_mandado(pedido_id: int, quien: str) -> dict | None:
+    with _db() as c:
+        c.execute("UPDATE pedidos SET estado = 'mandado', mandado = ?, mandado_por = ? WHERE id = ? AND estado = 'generado'",
+                  (_ahora(), quien, pedido_id))
+    return uno(pedido_id)
+
+
+def descartar(pedido_id: int, quien: str) -> dict | None:
+    """'No lo mande': sale de la lista sin contar faltantes."""
+    with _db() as c:
+        c.execute("UPDATE pedidos SET estado = 'descartado', cerrado = ?, nota = ? WHERE id = ? AND estado IN ('generado', 'mandado')",
+                  (_ahora(), f"descartado por {quien}", pedido_id))
+    return uno(pedido_id)
+
+
+def marcar_llego(pedido_id: int, quien: str, faltaron: list[int]) -> tuple[dict | None, list[dict]]:
+    """Lo que no vino queda marcado. Si tiene segundo proveedor, va a Pendientes para pedirselo a ese."""
+    with _db() as c:
+        p = c.execute("SELECT * FROM pedidos WHERE id = ?", (pedido_id,)).fetchone()
+        if not p or p["estado"] != "mandado":
+            return (dict(p) if p else None), []
+        c.execute("UPDATE pedidos SET estado = 'llego', llego = ?, llego_por = ? WHERE id = ?", (_ahora(), quien, pedido_id))
+        ids = [int(i) for i in faltaron]
+        if ids:
+            c.execute(f"UPDATE pedido_items SET falto = 1 WHERE pedido_id = ? AND id IN ({','.join('?' * len(ids))})",
+                      [pedido_id, *ids])
+        faltan = [dict(i) for i in c.execute("SELECT * FROM pedido_items WHERE pedido_id = ? AND falto = 1", (pedido_id,))]
+    nuevos = []
+    for it in faltan:
+        alt = it["proveedor_alt"]
+        if alt and alt.upper() != p["proveedor"].upper():
+            item, _ = pendientes_store.crear(f"{it['producto']}: no vino de {p['proveedor']}, pedirselo a {alt}",
+                                             "faltantes", p["sucursal"], "pedidos")
+            nuevos.append(item)
+    return uno(pedido_id), nuevos
+
+
+def faltaron_hace_poco(sucursal: str, dias: int = 21) -> list[dict]:
+    """Para el cartel 'falto la vez pasada': solo aviso, no suma cantidades."""
+    desde = (datetime.now() - timedelta(days=dias)).strftime(_FMT)
+    with _db() as c:
+        filas = c.execute(
+            "SELECT i.producto, i.sku, p.proveedor, p.llego FROM pedido_items i JOIN pedidos p ON p.id = i.pedido_id"
+            " WHERE p.sucursal = ? AND p.estado = 'llego' AND p.llego >= ? AND i.falto = 1 ORDER BY p.llego DESC",
+            (sucursal, desde)).fetchall()
+    vistos, out = set(), []
+    for f in filas:
+        if f["producto"] not in vistos:
+            vistos.add(f["producto"])
+            out.append(dict(f))
+    return out
+
+
+def guardar_stock_diario(filas: list[tuple[str, str, float]], fecha: str | None = None) -> int:
+    """filas = (sucursal, sku, stock). Una foto por dia: si se actualiza dos veces, queda la ultima."""
+    fecha = fecha or datetime.now().strftime("%Y-%m-%d")
+    with _db() as c:
+        c.executemany("INSERT OR REPLACE INTO stock_diario (fecha, sucursal, sku, stock) VALUES (?, ?, ?, ?)",
+                      [(fecha, suc, str(sku).strip(), float(st)) for suc, sku, st in filas if str(sku).strip()])
+    return len(filas)

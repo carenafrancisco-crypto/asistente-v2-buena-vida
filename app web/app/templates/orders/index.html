@@ -19,7 +19,7 @@
 </div>
 {% endif %}
 
-<div class="controls" id="controls" data-mode="{{ selected_mode }}">
+<div class="controls" id="controls" data-mode="{{ selected_mode }}" data-stock="{{ stock.last }}">
   <div class="ctl">
     <label>Sucursal</label>
     <div class="seg" data-group="location">
@@ -110,5 +110,5 @@
   </div>
 </div>
 
-<script src="{{ url_for('static', path='/js/orders.js') }}?v=20261207b"></script>
+<script src="{{ url_for('static', path='/js/orders.js') }}?v=20261207c"></script>
 {% endblock %}

@@ -1,0 +1,87 @@
+"""Pedidos guardados: generado -> lo mande -> llego. Solo personas con sesion (el token del piloto no marca nada)."""
+from typing import Literal
+
+from fastapi import APIRouter, HTTPException, Request
+from pydantic import BaseModel
+
+from app.core.auth import COOKIE, session_user
+from app.core.config import get_settings
+from app.services import pedidos_store as store
+
+router = APIRouter(prefix="/api/pedidos")
+
+Sucursal = Literal["san-jorge", "el-trebol"]
+
+
+def persona(request: Request) -> str:
+    s = get_settings()
+    if not s.auth_enabled:
+        return "local"
+    quien = session_user(s, request.cookies.get(COOKIE))
+    if not quien:
+        raise HTTPException(403, "Esto lo marca una persona desde la app")
+    return quien
+
+
+class Item(BaseModel):
+    supplier: str
+    product: str
+    qty: float
+    sku: str = ""
+    original_qty: float | None = None
+    alt_supplier: str = ""
+    es_frac: bool = False
+    stock_real: float | None = None
+    stock_ideal: float | None = None
+
+
+class Generado(BaseModel):
+    mode: str = ""
+    location: Sucursal
+    week: str | int = ""
+    stock_fecha: str = ""
+    items: list[Item]
+
+
+class Llego(BaseModel):
+    faltaron: list[int] = []
+
+
+@router.post("/generados", status_code=201)
+def generados(body: Generado, request: Request) -> dict:
+    quien = persona(request)
+    pedidos = store.guardar_generado(body.location, body.mode, str(body.week), [i.model_dump() for i in body.items],
+                                     quien=quien, stock_fecha=body.stock_fecha)
+    return {"pedidos": pedidos}
+
+
+@router.get("")
+def leer(sucursal: Sucursal | None = None) -> dict:
+    return store.listar(sucursal)
+
+
+@router.get("/faltaron")
+def faltaron(sucursal: Sucursal) -> dict:
+    return {"items": store.faltaron_hace_poco(sucursal)}
+
+
+def _existe(pedido: dict | None) -> dict:
+    if not pedido:
+        raise HTTPException(404, "No existe")
+    return pedido
+
+
+@router.post("/{pedido_id}/mandado")
+def mandado(pedido_id: int, request: Request) -> dict:
+    return {"pedido": _existe(store.marcar_mandado(pedido_id, persona(request)))}
+
+
+@router.post("/{pedido_id}/descartar")
+def descartar(pedido_id: int, request: Request) -> dict:
+    return {"pedido": _existe(store.descartar(pedido_id, persona(request)))}
+
+
+@router.post("/{pedido_id}/llego")
+def llego(pedido_id: int, body: Llego, request: Request) -> dict:
+    pedido, pendientes = store.marcar_llego(pedido_id, persona(request), body.faltaron)
+    return {"pedido": _existe(pedido), "pendientes": pendientes}

@@ -10,3 +10,4 @@ dev-reminders.json
 scripts/comparador/_datos/
 ultima_sync.json
 pendientes.sqlite
+pedidos.sqlite*

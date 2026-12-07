@@ -96,8 +96,8 @@ def cargar_local():
     # solo difieren en mayusculas pisan el mismo archivo y se perderia uno.
     original = desk.generar_excel_pedido
 
-    def _generar_y_guardar(proveedor, productos_df, localidad, fecha, carpeta):
-        ruta = original(proveedor, productos_df, localidad, fecha, carpeta)
+    def _generar_y_guardar(proveedor, productos_df, localidad, fecha, carpeta, **kw):
+        ruta = original(proveedor, productos_df, localidad, fecha, carpeta, **kw)
         if ruta:
             GENERADOS_LOCAL.append((Path(ruta).name, leer_xlsx(ruta)))
         return ruta

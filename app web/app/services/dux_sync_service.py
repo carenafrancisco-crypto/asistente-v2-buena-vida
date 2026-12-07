@@ -48,7 +48,21 @@ def run_dux_sync(log=None, cancel_flag: threading.Event | None = None) -> dict:
         raise RuntimeError("Falta DUX_TOKEN en el .env.")
 
     df_dux = _dux_importar_stock(settings, _log, cancel_flag)
+    _foto_stock_diario(df_dux, _log)
     return _sync_procesar(settings, df_dux, _log)
+
+
+def _foto_stock_diario(df_dux: pd.DataFrame, log) -> None:
+    """Para el semaforo del ideal (dias en 0). Si falla, la actualizacion sigue igual."""
+    try:
+        from app.services.pedidos_store import guardar_stock_diario
+        filas = []
+        for _, r in df_dux.iterrows():
+            filas.append(("san-jorge", r["CODIGO"], r["Stock Real San Jorge"]))
+            filas.append(("el-trebol", r["CODIGO"], r["Stock Real El Trebol"]))
+        guardar_stock_diario(filas)
+    except Exception as e:  # noqa: BLE001
+        log(f"(No se pudo guardar la foto diaria del stock: {e})")
 
 
 def _check_cancel(cancel_flag: threading.Event | None) -> None:

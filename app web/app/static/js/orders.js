@@ -157,6 +157,7 @@
     results.innerHTML = "";
     const a = data.alertas;
     if (a && (a.total > 0 || (a.sin_dux || []).length)) results.appendChild(alertBar(a));
+    faltoBar(loaded.location);
 
     if (state.length === 0) {
       results.appendChild(el(`<div class="empty">No hay nada para pedir en esta sucursal y semana.</div>`));
@@ -208,6 +209,39 @@
     });
     $("search-count").textContent = q ? `${shown} coinciden` : "";
     $("search-clear").hidden = !q;
+  }
+
+  // Aviso "falto la vez pasada": solo informa, no suma cantidades (la cuenta ya lo vuelve a pedir si no esta).
+  async function faltoBar(location) {
+    try {
+      const r = await fetch("/api/pedidos/faltaron?sucursal=" + encodeURIComponent(location));
+      if (!r.ok) return;
+      const items = (await r.json()).items;
+      if (!items.length || !loaded || loaded.location !== location) return;
+      const bar = el(`<div class="falto-bar"><strong>Falto la vez pasada:</strong> <span></span><small>Es un aviso: la cantidad la decidis vos.</small></div>`);
+      bar.querySelector("span").textContent = items.map((i) => `${i.producto} (${i.proveedor})`).join(", ");
+      results.prepend(bar);
+    } catch (e) { /* sin aviso */ }
+  }
+
+  // Despues de generar: queda guardado para "Pedidos en camino". Si falla, el pedido ya se bajo igual.
+  async function guardarGenerado(sel) {
+    try {
+      const res = await fetch("/api/pedidos/generados", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: MODE, location: loaded.location, week: loaded.week, stock_fecha: controls.dataset.stock || "",
+          items: sel.map((s) => ({ supplier: s.supplier, product: s.product, sku: s.sku || "", qty: s.qty,
+            original_qty: s.origQty, alt_supplier: s.supplier === s.origSupplier ? s.altSupplier : s.origSupplier,
+            es_frac: s.esFrac, stock_real: s.stockReal, stock_ideal: s.stockIdeal })),
+        }),
+      });
+      $("status").textContent = res.ok
+        ? "Pedido guardado. Cuando lo mandes, toca \"Lo mande\" en Pedidos en camino."
+        : "El pedido se bajo, pero no quedo guardado en Pedidos en camino.";
+    } catch (e) {
+      $("status").textContent = "El pedido se bajo, pero no quedo guardado en Pedidos en camino.";
+    }
   }
 
   function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
@@ -384,6 +418,7 @@
       const link = document.createElement("a"); link.href = url; link.download = m ? m[1] : "pedidos.zip";
       document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
       $("modal").hidden = true;
+      guardarGenerado(sel);
     } catch (e) { alert("No se pudo armar el pedido. Proba de nuevo."); }
     finally { btn.disabled = false; btn.textContent = "Confirmar y generar"; }
   }

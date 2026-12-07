@@ -228,6 +228,12 @@ def pendientes_page(request: Request) -> HTMLResponse:
     return templates.TemplateResponse("pendientes/index.html", context)
 
 
+@router.get("/pedidos", response_class=HTMLResponse)
+def pedidos_page(request: Request) -> HTMLResponse:
+    context = {"request": request, "page_title": "Pedidos en camino", "platform": get_platform_status()}
+    return templates.TemplateResponse("pedidos/index.html", context)
+
+
 @router.get("/orders", response_class=HTMLResponse)
 def orders_page(
     request: Request,
