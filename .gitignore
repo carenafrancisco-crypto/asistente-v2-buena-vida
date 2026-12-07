@@ -99,3 +99,5 @@ logs/
 
 # Pantalla v2: estado de la charla y cambios de Tati (local de cada PC)
 ASISTENTE V2/pantalla/estado/
+
+ASISTENTE V2/alexa-prueba/skill/
