@@ -88,7 +88,7 @@
         if (k.motivo) b.title = k.motivo;
         opciones.appendChild(b);
       }
-    } else {
+    } else if (!item.duda) {
       c.appendChild(el("div", "pl-hint", "La app no encontro uno parecido. Buscalo o marca que no esta."));
     }
     c.appendChild(opciones);
