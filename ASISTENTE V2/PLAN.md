@@ -84,6 +84,10 @@ sin publicarla; el idioma del Echo tiene que coincidir con el de la habilidad. A
 prueba: frase de una sola vez ("Alexa, pedile a Buena Vida que anote ...") en espanol, texto libre
 (AMAZON.SearchQuery), y si una rutina de Alexa puede acortar la frase. La habilidad manda lo dicho
 al servidor de la app (https) y cae en la lista de pendientes del bot.
+Cuenta (07/12): el Echo esta en la cuenta de Amazon de TATI, en espanol. Beta test NO sirve (vence a
+los 90 dias). Camino: Tati crea cuenta de desarrollador de Amazon (gratis) con ese mismo mail e invita
+a Francisco como usuario (permisos de usuario); la habilidad se arma ahi en modo desarrollo, en los 3
+espanoles (es-US, es-MX, es-ES), y anda en su Echo sin publicarla.
 
 ## LOS LUNES EL PILOTO ARMA LA SEMANA (Francisco y Tati, 2026-12-06) - ES LA ETAPA 2, PANTALLA = APP WEB
 
