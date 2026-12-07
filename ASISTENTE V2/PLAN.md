@@ -67,7 +67,11 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
 - Revision del ingeniero HECHA (ingeniero/evaluaciones/app-web-pedidos-guardados-2026-12-07.md): B1 cache de Dux
   arreglado (se vacia, tope 30 dias, corta si son demasiadas). 'anulada' SI viene en la compra real (11 de 416): queda.
   Para la semana: reintentar el alta en Pendientes si falla en 'Llego'; ver hora del contenedor (UTC?).
-- FALTA ANTES DE PUBLICAR: OK de Francisco en el momento; despues de publicar, programar bajar_copias.sh en esta compu y ver que a las 5:00 aparezcan stock_diario y
+- PUBLICADO 07/12 17:09 (OK de Francisco; main = e60130e). Verificado en el servidor: tablas creadas, Dux lee compras,
+  copia en /opt/data/pedidos/copias_bases, 101 MB de 350, hora del contenedor -03 (no UTC). Backups previos:
+  /opt/apps/pedidos/src.bak-20261207-1708 y pendientes.sqlite.bak-20261207-1708. Tarea de Windows "BuenaVida bajar
+  copias" 9:00 -> app web/copias_servidor (probada). Prompts para GPT: ASISTENTE V2/prompts-gpt/.
+- Antes era: OK de Francisco en el momento; despues de publicar, programar bajar_copias.sh en esta compu y ver que a las 5:00 aparezcan stock_diario y
   copias_bases, y que /api/pedidos/boletas diga disponible true.
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
