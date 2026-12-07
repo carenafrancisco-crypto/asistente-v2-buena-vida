@@ -5,7 +5,10 @@ import unicodedata
 LISTAS = ("faltantes", "compras", "pagos", "tareas")
 SUCURSALES = ("san-jorge", "el-trebol")
 
-_TREBOL = (r"\b(?:para|en) el trebol\b", r"\bel trebol\b", r"\btrebol\b")
+_SUCURSAL = (
+    ("el-trebol", (r"\b(?:para|en|del) el trebol\b", r"\bel trebol\b", r"\btrebol\b")),
+    ("san-jorge", (r"\b(?:para|en|de) san jorge\b", r"\bsan jorge\b")),
+)
 _ARRANQUES = ("acordate de", "anotame", "anotar", "anota", "anote", "apunta", "apunte",
               "agrega", "agregue", "pendiente", "para", "que")
 # Prioridad: la primera lista con alguna palabra gana. Dentro de cada lista, las largas primero.
@@ -45,11 +48,12 @@ def _sacar_arranques(s: str) -> str:
 
 def clasificar(frase: str) -> dict:
     s = _normalizar(frase)
-    sucursal = "san-jorge"
-    for patron in _TREBOL:
-        if re.search(patron, s):
+    sucursal = "san-jorge"  # por defecto: el Echo esta en San Jorge
+    for nombre, patrones in _SUCURSAL:
+        patron = next((p for p in patrones if re.search(p, s)), None)
+        if patron:
             s = " ".join(re.sub(patron, " ", s, count=1).split())
-            sucursal = "el-trebol"
+            sucursal = nombre
             break
     sin_sucursal = s
     s = _sacar_arranques(s)

@@ -31,6 +31,9 @@ CASOS = [
     ("trebol hay que pagar el gas", "pagos", "el-trebol", "el gas"),
     ("falta", "tareas", "san-jorge", "falta"),
     ("anota", "tareas", "san-jorge", "anota"),
+    ("para san jorge falta avena", "faltantes", "san-jorge", "avena"),
+    ("en San Jorge no queda miel", "faltantes", "san-jorge", "miel"),
+    ("san jorge poroto aduki", "tareas", "san-jorge", "poroto aduki"),
 ]
 
 
