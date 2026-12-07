@@ -189,6 +189,21 @@ def test_llenar_suma_items_y_avisa_decimales():
     assert any("se suman cantidades" in aviso for aviso in resultado["avisos"])
 
 
+def test_llenar_omite_cantidades_invalidas_sin_perder_las_validas():
+    original = plantilla("TAHONA")
+    invalidos = [None, "", "dos", True, float("nan")]
+    items = [{"sku": f"MAL-{n}", "producto": "Murke", "cantidad": cantidad}
+             for n, cantidad in enumerate(invalidos)]
+    items.append({"sku": "BIEN", "producto": "Pan integral", "cantidad": 2})
+    mapa = {item["sku"]: "0044" for item in items}
+    mapa["BIEN"] = "0130"
+    resultado = llenar(original, "TAHONA", items, mapa)
+    hoja = verificar_solo_celdas(original, resultado["xlsx"], {"E10"})
+    assert hoja["E8"].value is None and hoja["E10"].value == 2
+    assert resultado["cargados"] == [{"codigo": "0130", "fila": 10, "cantidad": 2}]
+    assert len(resultado["avisos"]) == len(invalidos)
+
+
 def test_llenar_vitalia_cliente_fecha_y_cantidad():
     original = plantilla("VITALIA")
     items = [{"sku": "DUX-44", "producto": "Murke", "cantidad": 4}]

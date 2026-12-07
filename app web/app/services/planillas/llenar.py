@@ -1,6 +1,8 @@
 import io
+import math
 import re
 import unicodedata
+from decimal import Decimal
 
 import httpx
 from openpyxl import load_workbook
@@ -121,7 +123,12 @@ def llenar(xlsx: bytes, proveedor: str, items: list[dict], mapa: dict[str, str],
         if codigo not in filas:
             no_esta.append(item)
             continue
-        cantidad = item["cantidad"]
+        cantidad = item.get("cantidad")
+        if (isinstance(cantidad, bool) or not isinstance(cantidad, (int, float, Decimal))
+                or (isinstance(cantidad, float) and not math.isfinite(cantidad))
+                or (isinstance(cantidad, Decimal) and not cantidad.is_finite())):
+            avisos.append(f"{sku}: cantidad vacia o no numerica: revisar")
+            continue
         if cantidad % 1:
             avisos.append(f"{sku}: va con decimales: revisar")
         if codigo in cantidades:
