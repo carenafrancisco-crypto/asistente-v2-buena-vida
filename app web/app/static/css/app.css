@@ -391,7 +391,8 @@ input[type="text"], input[type="number"], input[type="password"], input[type="em
 .pl-nuestro { font-weight: 600; overflow-wrap: anywhere; }
 .pl-hint { font-size: 0.84rem; color: var(--muted-2); }
 .pl-ops { display: flex; flex-direction: column; gap: 6px; }
-.pl-cand { text-align: left; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+.pl-cand { text-align: left; justify-content: flex-start; min-height: 44px; white-space: normal; overflow-wrap: anywhere; border: 1px solid var(--line); background: var(--bg, #fff); }
+.pl-plantilla .btn, .pl-pie .btn, .pl-card + .pl-card .btn { border: 1px solid var(--line); }
 .pl-pie { display: flex; flex-wrap: wrap; gap: 8px; }
 .pl-buscar { flex: 1 1 180px; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
 .pl-pie .btn { min-height: 44px; }
