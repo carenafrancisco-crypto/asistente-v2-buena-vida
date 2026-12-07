@@ -78,6 +78,19 @@ Francisco: "mantenlo simple"; Claude evalua costo/beneficio.
   /api/pendientes/{id}/hecho (para el bot).
 - Si el servidor tarda mas de ~4 s, la habilidad responde el mensaje de falla (Alexa corta a los 8 s).
 
+## Decisiones de Claude tras el chequeo (Francisco puede corregirlas)
+
+- URL que llama la habilidad: https://erp.buenavidaonline.com (la app web, HTTPS publico, la misma que usa el piloto).
+- Token aparte: ALEXA_TOKEN solo abre /api/pendientes. No se reusa la llave del piloto, asi Alexa
+  no tiene acceso al resto de la app. El bot de Telegram (corre en el VPS) usa el mismo token.
+- "Quien lo cerro" lo manda el bot en el pedido (ej. "telegram:Tati").
+- Una frase = un item. Si hay varias palabras clave gana: Pagos > Compras > Faltantes > Tareas
+  ("falta pagar la luz" -> Pagos; "falta comprar leche" -> Compras).
+- Repetidos: si llega el mismo texto, lista y sucursal con un item abierto creado hace menos de 2
+  minutos, se devuelve ese y no se crea otro (cubre reintentos).
+- Runtime: al construir se pasa al Node mas nuevo que ofrezca Alexa-hosted (16 esta viejo). Las
+  habilidades Alexa-hosted pueden llamar a internet por HTTPS.
+
 ## Para el que lo construye
 
 - Modelo de interaccion (intents, muestras con palabra de arranque para AMAZON.SearchQuery).
