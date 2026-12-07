@@ -64,8 +64,10 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
   pedidos.reemplaza = id del borrador/generado que reemplazo (para el paso 2); columnas nuevas via _COLUMNAS.
 - LIMITE CONOCIDO: si hay dos pedidos mandados al mismo proveedor y sucursal con ventanas que se pisan, la misma boleta
   de Dux aparece en los dos. Es solo un aviso (Tati confirma con "Llego"); arreglarlo si pasa en la realidad.
-- FALTA ANTES DE PUBLICAR: revision del ingeniero (opus) sobre main..feat/pedidos-guardados; OK de Francisco en el
-  momento; despues de publicar, programar bajar_copias.sh en esta compu y ver que a las 5:00 aparezcan stock_diario y
+- Revision del ingeniero HECHA (ingeniero/evaluaciones/app-web-pedidos-guardados-2026-12-07.md): B1 cache de Dux
+  arreglado (se vacia, tope 30 dias, corta si son demasiadas). 'anulada' SI viene en la compra real (11 de 416): queda.
+  Para la semana: reintentar el alta en Pendientes si falla en 'Llego'; ver hora del contenedor (UTC?).
+- FALTA ANTES DE PUBLICAR: OK de Francisco en el momento; despues de publicar, programar bajar_copias.sh en esta compu y ver que a las 5:00 aparezcan stock_diario y
   copias_bases, y que /api/pedidos/boletas diga disponible true.
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
