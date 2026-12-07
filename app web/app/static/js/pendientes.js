@@ -1,0 +1,82 @@
+// Pantalla de pendientes: lee /api/pendientes, agrega a mano y tacha con "Hecho".
+(function () {
+  const LISTAS = [["faltantes", "Faltantes"], ["compras", "Compras"], ["pagos", "Pagos"], ["tareas", "Tareas"]];
+  const SUC = { "san-jorge": "San Jorge", "el-trebol": "El Trebol" };
+  const $ = (id) => document.getElementById(id);
+  let sucursal = "";
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function fecha(s) { // "AAAA-MM-DD HH:MM:SS" -> "DD/MM HH:MM"
+    return s ? `${s.slice(8, 10)}/${s.slice(5, 7)} ${s.slice(11, 16)}` : "";
+  }
+
+  async function load() {
+    const q = "/api/pendientes?limite=200" + (sucursal ? "&sucursal=" + sucursal : "");
+    const box = $("pend-lista");
+    try {
+      const r = await fetch(q);
+      if (!r.ok) throw new Error(r.status);
+      render((await r.json()).items);
+    } catch (e) {
+      box.replaceChildren(el("div", "hint-row", "No se pudo leer la lista. Recarga la pagina."));
+    }
+  }
+
+  function render(items) {
+    const cols = LISTAS.map(([key, nombre]) => {
+      const mios = items.filter((i) => i.lista === key);
+      const col = el("section", "pend-col " + key);
+      col.append(el("h3", "", `${nombre} (${mios.length})`));
+      if (!mios.length) col.append(el("div", "pend-vacio", "Nada pendiente."));
+      for (const i of mios) {
+        const row = el("div", "pend-item");
+        const txt = el("div", "txt", i.texto);
+        txt.append(el("small", "", `${SUC[i.sucursal] || i.sucursal} - ${fecha(i.creado)} - ${i.origen}`));
+        const b = el("button", "btn ghost sm", "Hecho");
+        b.type = "button";
+        b.onclick = () => hecho(i.id, b);
+        row.append(txt, b);
+        col.append(row);
+      }
+      return col;
+    });
+    $("pend-lista").replaceChildren(...cols);
+  }
+
+  async function hecho(id, b) {
+    b.disabled = true;
+    const r = await fetch(`/api/pendientes/${id}/hecho`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ quien: "web" })
+    });
+    if (!r.ok) { b.disabled = false; $("pend-status").textContent = "No se pudo marcar. Proba de nuevo."; return; }
+    load();
+  }
+
+  $("pend-form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const texto = $("pend-texto").value.trim();
+    if (!texto) return;
+    const r = await fetch("/api/pendientes", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ texto, lista: $("pend-tipo").value, sucursal: $("pend-donde").value, origen: "web" })
+    });
+    $("pend-status").textContent = r.ok ? "Anotado." : "No se pudo anotar.";
+    if (r.ok) { $("pend-texto").value = ""; load(); }
+  });
+
+  for (const b of document.querySelectorAll("#pend-suc button")) {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#pend-suc button").forEach((x) => x.classList.toggle("on", x === b));
+      sucursal = b.dataset.val;
+      load();
+    });
+  }
+
+  load();
+})();

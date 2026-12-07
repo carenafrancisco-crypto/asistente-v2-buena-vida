@@ -222,6 +222,12 @@ def control_page(
     return templates.TemplateResponse("control/index.html", context)
 
 
+@router.get("/pendientes", response_class=HTMLResponse)
+def pendientes_page(request: Request) -> HTMLResponse:
+    context = {"request": request, "page_title": "Pendientes", "platform": get_platform_status()}
+    return templates.TemplateResponse("pendientes/index.html", context)
+
+
 @router.get("/orders", response_class=HTMLResponse)
 def orders_page(
     request: Request,

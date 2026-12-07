@@ -83,3 +83,20 @@ def test_token_alexa_no_abre_prefijo_parecido():
 def test_guarda_frase_original():
     item = post({"texto": "Pagar el gas del Trébol"}).json()["item"]
     assert item["frase"] == "Pagar el gas del Trébol"
+
+
+def test_pagina_pendientes_con_sesion():
+    from app.core.auth import COOKIE, make_cookie
+    client.cookies.set(COOKIE, make_cookie(get_settings(), "buenavida"))
+    try:
+        r = client.get("/pendientes")
+    finally:
+        client.cookies.clear()
+    assert r.status_code == 200
+    assert 'id="pend-lista"' in r.text and 'id="pend-form"' in r.text
+    assert 'href="/pendientes"' in r.text
+
+
+def test_pagina_pendientes_no_abre_con_token_alexa():
+    r = client.get("/pendientes", headers={"X-Alexa-Token": TOKEN}, follow_redirects=False)
+    assert r.status_code == 303

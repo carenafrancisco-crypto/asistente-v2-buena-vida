@@ -343,3 +343,19 @@ input[type="text"], input[type="number"], input[type="password"], input[type="em
 .stock-when { font-size: 1.05rem; }
 .sync-detail { margin-top: 18px; }
 .sync-detail summary { cursor: pointer; color: var(--muted, #667); }
+
+/* Pendientes (lo anotado con Alexa / bot) */
+.pend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+.pend-col { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.pend-col h3 { margin: 0; padding: 8px 12px; font-size: 0.95rem; color: #fff; }
+.pend-col.faltantes h3 { background: #c8102e; } .pend-col.compras h3 { background: #1d5fa8; }
+.pend-col.pagos h3 { background: #b25e00; } .pend-col.tareas h3 { background: #5b4a8a; }
+.pend-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); }
+.pend-item:first-of-type { border-top: none; }
+.pend-item .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pend-item small { display: block; color: var(--muted-2); font-size: 0.78rem; }
+.pend-vacio { padding: 10px 12px; color: var(--muted-2); font-size: 0.86rem; }
+#pend-form input[type=text] { min-width: 220px; flex: 1; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; font-size: 16px; }
+#pend-form select { padding: 8px; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; }
+#pend-form { flex-direction: row; flex-wrap: wrap; align-items: center; }
+#pend-form input[type=text], #pend-form select { width: auto; }

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-title">
+  <h1>Pendientes</h1>
+  <span class="sub">Lo que se anota con Alexa ("Alexa, dile a Buena Vida que falta avena"). Toca "Hecho" cuando se resuelve.</span>
+</div>
+
+<div class="controls">
+  <div class="ctl">
+    <label>Sucursal</label>
+    <div class="seg" id="pend-suc">
+      <button data-val="" class="on">Todas</button>
+      <button data-val="san-jorge">San Jorge</button>
+      <button data-val="el-trebol">El Trebol</button>
+    </div>
+  </div>
+</div>
+
+<form class="controls" id="pend-form">
+  <input type="text" id="pend-texto" placeholder="Anotar a mano, ej: falta avena" autocomplete="off">
+  <select id="pend-tipo">
+    <option value="faltantes">Faltantes</option>
+    <option value="compras">Compras</option>
+    <option value="pagos">Pagos</option>
+    <option value="tareas">Tareas</option>
+  </select>
+  <select id="pend-donde">
+    <option value="san-jorge">San Jorge</option>
+    <option value="el-trebol">El Trebol</option>
+  </select>
+  <button class="btn primary" type="submit">Agregar</button>
+  <span class="status" id="pend-status"></span>
+</form>
+
+<div class="pend-grid" id="pend-lista"><div class="hint-row">Cargando...</div></div>
+
+<script src="{{ url_for('static', path='/js/pendientes.js') }}?v=20261207a"></script>
+{% endblock %}
