@@ -41,7 +41,9 @@ def db_path() -> Path:
 
 @contextmanager
 def _db():
-    with closing(sqlite3.connect(db_path(), timeout=10)) as c:
+    ruta = db_path()
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(ruta, timeout=10)) as c:
         c.row_factory = sqlite3.Row
         c.execute("PRAGMA journal_mode=WAL")
         c.execute("PRAGMA busy_timeout=10000")
