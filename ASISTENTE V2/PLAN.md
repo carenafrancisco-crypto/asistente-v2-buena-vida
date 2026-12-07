@@ -72,6 +72,19 @@ nota de salud del stock por sucursal (% de conteos que dieron bien) para que Tat
 confiar; agradecer y mostrar para que sirvio ("con esto el pedido del lunes sale mejor").
 Alexa: habilidad propia = "Alexa, abri Buena Vida" + "anota que faltan almendras" (incomodo).
 
+**Foto de boleta (Francisco 07/12):** el bot ensena a sacarla: que se lea la distribuidora (si no,
+que la escriban a mano en la boleta), que se vea la fecha, legible, correcciones visibles a simple
+vista (tachados, numeros nuevos). Puede sumar una observacion por Telegram si quiere explicar algo.
+Claude suma: el bot revisa la foto al toque y si no se lee pide otra en el momento (no dias despues).
+
+**Alexa (Francisco 07/12): ELIGE LA HABILIDAD PROPIA**, no el audio por Telegram (agarrar el
+telefono son mas pasos; no hay otro aparato con microfono). Lo que se sabe: una habilidad en modo
+desarrollo anda en un Echo registrado con la MISMA cuenta de Amazon que la cuenta de desarrollador,
+sin publicarla; el idioma del Echo tiene que coincidir con el de la habilidad. A verificar con una
+prueba: frase de una sola vez ("Alexa, pedile a Buena Vida que anote ...") en espanol, texto libre
+(AMAZON.SearchQuery), y si una rutina de Alexa puede acortar la frase. La habilidad manda lo dicho
+al servidor de la app (https) y cae en la lista de pendientes del bot.
+
 ## LOS LUNES EL PILOTO ARMA LA SEMANA (Francisco y Tati, 2026-12-06) - ES LA ETAPA 2, PANTALLA = APP WEB
 
 1. Lunes a la manana (solo lunes) se abre solo el piloto (tarea programada de Windows; si la compu
