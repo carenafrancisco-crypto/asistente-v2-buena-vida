@@ -66,7 +66,8 @@ def build_orders_zip_from_selection(payload: dict) -> tuple[bytes, str]:
         review["alertas"] = repo_build_order_review(
             mode="weekly", location=location, week=int(week), threshold=0.3
         )["alertas"]
-    zip_bytes = build_orders_zip(review, datetime.now().strftime("%d/%m/%Y"))
+    zip_bytes = build_orders_zip(review, datetime.now().strftime("%d/%m/%Y"),
+                                 con_stock=bool(payload.get("include_stock_real", False)))
     if mode == "supplier":
         proveedor = re.sub(r"[^A-Za-z0-9]+", "-", str(payload.get("supplier", ""))).strip("-")
         filename = f"pedido_{location}_{proveedor}_{datetime.now().strftime('%Y-%m-%d')}.zip"

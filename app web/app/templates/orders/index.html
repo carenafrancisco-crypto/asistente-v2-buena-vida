@@ -72,6 +72,8 @@
   <button class="clear-btn" id="search-clear" hidden>limpiar</button>
 </div>
 
+<p class="edit-note" id="edit-note" hidden>Podes quitar productos y cambiar cantidades antes de generar. Esto no cambia el stock ideal.</p>
+
 <div class="results" id="results">
   <div class="hint-row">Toca "Cargar productos" para traer las sugerencias.</div>
 </div>
@@ -92,6 +94,7 @@
   <div class="modal">
     <h3>Confirmar pedido</h3>
     <div class="msum" id="modal-sum"></div>
+    <label class="mopt"><input type="checkbox" id="opt-stock"> Incluir stock real en el Excel</label>
     <div class="modal-actions">
       <button class="btn ghost" id="modal-cancel">Cancelar</button>
       <button class="btn primary" id="modal-gen">Confirmar y generar</button>
@@ -107,5 +110,5 @@
   </div>
 </div>
 
-<script src="{{ url_for('static', path='/js/orders.js') }}?v=20261207a"></script>
+<script src="{{ url_for('static', path='/js/orders.js') }}?v=20261207b"></script>
 {% endblock %}

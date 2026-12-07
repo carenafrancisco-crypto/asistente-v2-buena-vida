@@ -32,6 +32,18 @@ Fotos diarias del stock: el sync de las 5:00 hace backup de la planilla antes de
 Reparto propuesto: programa sin IA (ventas, cobertura, subir pedidos) / piloto lunes en charla
 corta (sugerir pedidos) / piloto mensual (stock ideal) / ingeniero mensual (revisar la cadena).
 Alexa: esperando que Tati cree la cuenta de desarrolladora e invite a Francisco.
+07/12: Francisco entro a developer.amazon.com con la cuenta de Tati y esta registrando (nombre legal
+= el del DNI de Tati); falta invitarlo como Administrator.
+**Sumar al diseno (Francisco 07/12):**
+- Aprender: cada cambio de Tati en un pedido trae casilla "guardar como nuevo ideal", APAGADA de
+  entrada. Hoy ni la web ni la compu aprenden al generar (solo con los botones de sugerencias).
+- Planillas de distribuidora, identicas a llenadas a mano. Tahona: la app baja sola la planilla
+  actualizada (precios) de https://docs.google.com/spreadsheets/d/1iMgie9d-_IhnSMq6pz41KgzA7Udc5Vhl
+  y la llena. Vitalia (se pide por wsp; copia en https://docs.google.com/spreadsheets/d/1-onobWPHfZDs8jZGHz6SlyaLo0k3fB9W):
+  boton "subir planilla del distribuidor" antes de generar. Primera vez: unir nombres nuestros con
+  los del distribuidor, Tati confirma una vez y queda guardado. Empezar por Tahona.
+- Hecho 07/12: Excel sin "Stock real" salvo que se tilde "Incluir stock real en el Excel"
+  (web y compu); la web muestra "hay X de Y ideal" y el cartel "esto no cambia el stock ideal".
 
 **Lo que le pesa a Tati (dicho por Francisco):**
 - Dudar si los stock ideales estan bien (pide de mas o de menos).

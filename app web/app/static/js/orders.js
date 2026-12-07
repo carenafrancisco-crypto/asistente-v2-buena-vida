@@ -148,7 +148,7 @@
       origSupplier: it.supplier, supplier: it.supplier,
       altSupplier: it.alt_supplier || "", bothAvailable: !!it.both_available,
       product: it.product, sku: it.sku,
-      stockReal: it.stock_real, stockRealStr: it.stock_real_str,
+      stockReal: it.stock_real, stockRealStr: it.stock_real_str, stockIdeal: it.stock_ideal,
       esFrac: !!it.es_frac, step: it.step || (it.es_frac ? 0.5 : 1.0),
       qty: it.final_qty, origQty: it.original_qty, unitCost: it.unit_cost || 0,
       metodo: it.metodo || "", checked: true,
@@ -177,6 +177,7 @@
     }
 
     $("search-row").hidden = false;
+    $("edit-note").hidden = false;
     $("search-input").value = "";
     applyFilter();
 
@@ -244,7 +245,8 @@
 
     const name = el(`<div class="p-name"></div>`);
     name.textContent = s.esFrac ? s.product.replace(/x\s*100\s*g/i, "").trim() : s.product;
-    const real = el(`<div class="p-real"></div>`); real.textContent = s.stockRealStr;
+    const real = el(`<div class="p-real"></div>`);
+    real.textContent = s.stockIdeal != null ? `${s.stockRealStr} de ${fmtQty(s.stockIdeal, s.esFrac)}` : s.stockRealStr;
 
     const qty = el(`<div class="p-qty"></div>`);
     const minus = el(`<button class="qbtn minus">-</button>`);
@@ -291,7 +293,7 @@
     head.append(okwrap, caret, name); if (method) head.appendChild(method); head.appendChild(count);
 
     const body = el(`<div class="ocard-body" hidden></div>`);
-    body.appendChild(el(`<div class="prow head"><div class="p-ok">OK</div><div class="p-name">Producto</div><div class="p-real">Stock</div><div class="p-qty">A pedir</div><div class="p-prov">Proveedor</div></div>`));
+    body.appendChild(el(`<div class="prow head"><div class="p-ok">OK</div><div class="p-name">Producto</div><div class="p-real">Hay / ideal</div><div class="p-qty">A pedir</div><div class="p-prov">Proveedor</div></div>`));
     for (const s of g.items) body.appendChild(rowNode(s));
     const foot = el(`<div class="ocard-foot"></div>`);
     const bAll = el(`<button class="link-btn">Marcar todos</button>`);
@@ -367,6 +369,7 @@
     const payload = {
       mode: MODE, location: loaded.location, week: loaded.week,
       supplier: loaded.supplier,
+      include_stock_real: $("opt-stock").checked,
       items: sel.map((s) => ({ supplier: s.supplier, product: s.product, stock_real: s.stockReal, es_frac: s.esFrac, qty: s.qty })),
     };
     const btn = $("modal-gen"); btn.disabled = true; btn.textContent = "Generando...";

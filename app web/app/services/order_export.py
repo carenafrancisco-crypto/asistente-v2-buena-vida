@@ -13,7 +13,8 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from app.services.order_math import fmt_cant, limpiar
 
 
-def _excel_pedido_bytes(proveedor: str, items: list[dict], localidad: str, fecha: str) -> bytes | None:
+def _excel_pedido_bytes(proveedor: str, items: list[dict], localidad: str, fecha: str,
+                        con_stock: bool = False) -> bytes | None:
     wb = Workbook()
     ws = wb.active
     ws.title = "Pedido"
@@ -38,35 +39,36 @@ def _excel_pedido_bytes(proveedor: str, items: list[dict], localidad: str, fecha
         c.border = border
         return c
 
-    ws.merge_cells("A1:E1")
+    ult = "E" if con_stock else "D"  # sin stock real el Excel tiene 4 columnas
+    ws.merge_cells(f"A1:{ult}1")
     c = ws["A1"]
     c.value = f"ORDEN DE COMPRA - BUENA VIDA {localidad.upper()}"
     c.font = Font(name="Arial", bold=True, size=13, color="FFFFFF")
     c.fill = PatternFill("solid", fgColor=verde_osc)
     c.alignment = center
 
-    ws.merge_cells("A2:E2")
+    ws.merge_cells(f"A2:{ult}2")
     c = ws["A2"]
     c.value = f"Proveedor: {proveedor}     |     Fecha: {fecha}     |     Contacto Tati: 3406457748"
     c.font = Font(name="Arial", size=10, color="FFFFFF")
     c.fill = PatternFill("solid", fgColor=verde_med)
     c.alignment = center
 
-    ws.merge_cells("A3:E3")
+    ws.merge_cells(f"A3:{ult}3")
     c = ws["A3"]
     c.value = "Por favor confirmar recepcion. Enviar la menor cantidad de bultos posible."
     c.font = Font(name="Arial", italic=True, size=9, color="555555")
     c.fill = PatternFill("solid", fgColor="F0F4F0")
     c.alignment = center
 
-    for col, h in enumerate(["#", "Descripcion del producto", "Stock real", "Cantidad a pedir", "Observaciones"], 1):
+    titulos = ["#", "Descripcion del producto"] + (["Stock real"] if con_stock else []) + ["Cantidad a pedir", "Observaciones"]
+    for col, h in enumerate(titulos, 1):
         cel(4, col, h, font=hdr_font, fill=hdr_fill, align=center)
 
     ws.column_dimensions["A"].width = 5
     ws.column_dimensions["B"].width = 48
-    ws.column_dimensions["C"].width = 14
-    ws.column_dimensions["D"].width = 18
-    ws.column_dimensions["E"].width = 30
+    for letra, ancho in zip("CDE", [14, 18, 30] if con_stock else [18, 30]):
+        ws.column_dimensions[letra].width = ancho
     ws.row_dimensions[1].height = 22
     ws.row_dimensions[4].height = 18
 
@@ -83,9 +85,12 @@ def _excel_pedido_bytes(proveedor: str, items: list[dict], localidad: str, fecha
         bg = PatternFill("solid", fgColor="FFFFFF" if n % 2 == 0 else "F0F7F0")
         cel(fila, 1, n, font=body_font, fill=bg, align=center)
         cel(fila, 2, display, font=body_font, fill=bg, align=left)
-        cel(fila, 3, real_str, font=Font(name="Arial", size=10, color="888888"), fill=bg, align=center)
-        cel(fila, 4, cant_str, font=Font(name="Arial", size=10, bold=True, color=verde_osc), fill=bg, align=center)
-        cel(fila, 5, "", font=body_font, fill=PatternFill("solid", fgColor=amarillo), align=left)
+        c_cant = 3
+        if con_stock:
+            cel(fila, 3, real_str, font=Font(name="Arial", size=10, color="888888"), fill=bg, align=center)
+            c_cant = 4
+        cel(fila, c_cant, cant_str, font=Font(name="Arial", size=10, bold=True, color=verde_osc), fill=bg, align=center)
+        cel(fila, c_cant + 1, "", font=body_font, fill=PatternFill("solid", fgColor=amarillo), align=left)
         ws.row_dimensions[fila].height = 16
         fila += 1
 
@@ -93,11 +98,11 @@ def _excel_pedido_bytes(proveedor: str, items: list[dict], localidad: str, fecha
         return None
 
     fila += 1
-    ws.merge_cells(f"A{fila}:E{fila}")
+    ws.merge_cells(f"A{fila}:{ult}{fila}")
     c = ws.cell(row=fila, column=1,
                 value="NOTA: Las cantidades pueden variar segun disponibilidad. "
-                      "Avisar faltantes y fecha de entrega. "
-                      "La columna 'Stock real' es de uso interno - borrar antes de enviar.")
+                      "Avisar faltantes y fecha de entrega."
+                      + (" La columna 'Stock real' es de uso interno - borrar antes de enviar." if con_stock else ""))
     c.font = Font(name="Arial", italic=True, size=9, color="666666")
     c.alignment = Alignment(horizontal="left", wrap_text=True)
     ws.row_dimensions[fila].height = 28
@@ -149,7 +154,7 @@ def _safe_name(nombre: str) -> str:
     return re.sub(r'[\\/*?:"<>|]', "_", str(nombre))
 
 
-def build_orders_zip(review: dict, fecha: str) -> bytes:
+def build_orders_zip(review: dict, fecha: str, con_stock: bool = False) -> bytes:
     """Un Excel por proveedor, todo empaquetado en un zip (bytes)."""
     grupos: dict[str, list[dict]] = defaultdict(list)
     for item in review["items"]:
@@ -159,7 +164,7 @@ def build_orders_zip(review: dict, fecha: str) -> bytes:
     zip_buffer = io.BytesIO()
     with zipfile.ZipFile(zip_buffer, "w", zipfile.ZIP_DEFLATED) as zf:
         for proveedor, items in grupos.items():
-            data = _excel_pedido_bytes(proveedor, items, localidad, fecha)
+            data = _excel_pedido_bytes(proveedor, items, localidad, fecha, con_stock)
             if data is None:
                 continue
             zf.writestr(f"PEDIDO - {_safe_name(proveedor)}.xlsx", data)
