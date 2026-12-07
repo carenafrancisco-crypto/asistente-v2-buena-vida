@@ -21,13 +21,27 @@ Francisco lo dijo muchas veces y estaba anotado solo para el piloto de carritos.
 
 ## APP IDEAL - LLUVIA DE IDEAS EN CURSO (Francisco, 2026-12-07) - NO CONSTRUIR SIN DISENO APROBADO
 
-**ALEXA HECHA (07/12, en el servidor):** habilidad "Buena Vida" en modo desarrollo en la cuenta de
-Tati + lista de pendientes en la app web (/api/pendientes, SQLite en /opt/data/pedidos, llave
-ALEXA_TOKEN en pedidos.env). Simulada OK (anota, Trebol, lee). FALTA: prueba en el Echo de San
-Jorge con Francisco, probar rutina "Alexa, pendiente", ajustar frases y reimprimir el cartel
-(ASISTENTE V2/alexa-prueba/cartel-comandos.html -> PDF) sin "version de prueba". Despues: diseno del
-bot de Telegram (mismas funciones + tachar + IA propia como el Turnero; usa la misma lista).
-Diseno y plan: docs/superpowers/specs/2026-12-07-alexa-buena-vida-design.md y plans/2026-12-07-alexa-pendientes.md.
+**ALEXA HECHA Y PROBADA (07/12):** habilidad "Buena Vida" (modo desarrollo, cuenta de Tati) + lista de
+pendientes en la app web (/api/pendientes, SQLite en /opt/data/pedidos, llave ALEXA_TOKEN en
+pedidos.env) + pestana "Pendientes" en la app web (ver, filtrar por sucursal, anotar a mano, Hecho).
+Francisco la probo en el Echo: anda "Alexa, abri Buena Vida" y "Alexa, dile/pidele a Buena Vida
+que ..."; "decile"/"pedile" (voseo) Alexa NO los entiende (es de Amazon, no se arregla): el cartel
+ya dice "dile/pidele". Leer por sucursal ("que falta en el Trebol") y nombrar San Jorge: arreglado.
+Quedan de Alexa: probar rutina "Alexa, pendiente"; reimprimir cartel sin "version de prueba"
+(ASISTENTE V2/alexa-prueba/cartel-comandos.html -> PDF); llevar el Echo al negocio (cambiar Wi-Fi
+desde la app Alexa). Detalles chicos anotados para despues: dos envios iguales al mismo instante
+pueden duplicar; si el servidor tarda >4 s Alexa dice "no pude" aunque guardo; sin limite de largo.
+Lo viejo de la lista propia de Alexa NO se pasa (Amazon no deja; Francisco: "ya fue").
+
+**PENDIENTES EN ORDEN (Francisco 07/12: "segui con los pendientes"):**
+1. Diseno de la app ideal (ver SEGUIR ACA abajo), con el ingeniero (opus) y aprobacion de Francisco.
+2. Bot de Telegram (@BuenaVidaasistente_bot, token en ASISTENTE V2/bot-telegram/.env): mismas
+   funciones que Alexa + tachar con botones + IA propia como el Turnero; usa /api/pendientes
+   (manda lista y sucursal explicitas, origen "telegram"). Es el respaldo cuando Alexa falla.
+3. Plantillas de distribuidoras llenadas igual que a mano: Tahona primero (se baja sola de su
+   Google Sheet), Vitalia con boton para subir la plantilla.
+4. Casilla "guardar como nuevo ideal" al cambiar cantidades en el pedido (apagada por defecto).
+5. Piloto de los lunes (memoria plan-piloto-lunes): que deje pedidos cargados en la app web.
 
 **SEGUIR ACA (07/12, app ideal):** proximo paso = DISENO en una pagina (artifact, Francisco no lee .md), que
 revise el ingeniero y apruebe Francisco. Orden propuesto (sin OK explicito todavia): (1) "nada se
