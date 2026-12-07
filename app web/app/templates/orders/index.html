@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-title">
   <h1>{{ mode_label }}</h1>
-  <span class="sub">{% if selected_mode == 'supplier' %}Elegi sucursal y proveedor. Trae todo lo bajo de stock de ese proveedor, sin mirar la semana.{% else %}Elegi sucursal y semana, apreta "Cargar productos", revisa y genera.{% endif %}</span>
+  <span class="sub">{% if selected_mode == 'supplier' %}Elegi sucursal y proveedor. Trae todo lo bajo de stock de ese proveedor, sin mirar la semana.{% elif selected_mode == 'extraordinary' %}Faltantes urgentes fuera de semana: productos con stock bajo cuyo proveedor no entra en el pedido semanal de esta semana. Para pedirle a un proveedor puntual, usa el recuadro de abajo.{% else %}Elegi sucursal y semana, apreta "Cargar productos", revisa y genera.{% endif %}</span>
 </div>
 
 {% if stock.enabled %}
@@ -55,6 +55,17 @@
   <button class="btn primary" id="btn-load">Cargar productos</button>
 </div>
 
+{% if selected_mode == 'extraordinary' %}
+<div class="controls" id="puntual">
+  <div class="ctl">
+    <label>Pedido a un proveedor puntual (no mira la semana)</label>
+    <select id="puntual-select"><option value="">Cargando proveedores...</option></select>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn ghost" id="btn-puntual">Ver pedido de este proveedor</button>
+</div>
+{% endif %}
+
 <div class="search-row" id="search-row" hidden>
   <input type="text" id="search-input" placeholder="Buscar producto en el pedido...">
   <span class="match-count" id="search-count"></span>
@@ -96,5 +107,5 @@
   </div>
 </div>
 
-<script src="{{ url_for('static', path='/js/orders.js') }}?v=20261206j"></script>
+<script src="{{ url_for('static', path='/js/orders.js') }}?v=20261207a"></script>
 {% endblock %}

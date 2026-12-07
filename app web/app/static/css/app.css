@@ -93,6 +93,7 @@ strong { font-weight: 700; }
   border-radius: 10px; box-shadow: var(--shadow);
 }
 .ctl { display: flex; align-items: center; gap: 8px; }
+#puntual { margin-top: 12px; }
 .ctl > label { font-weight: 700; color: var(--ink); font-size: 0.85rem; }
 .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
 .seg button {

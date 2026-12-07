@@ -67,20 +67,27 @@
     return b ? b.dataset.val : null;
   }
   restoreSel();
+  // Viene del recuadro "proveedor puntual" del extraordinario: sucursal y proveedor por URL.
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlLoc = urlParams.get("location");
+  const urlLocBtn = urlLoc && controls.querySelector(`.seg[data-group="location"] button[data-val="${urlLoc}"]`);
+  if (urlLocBtn) {
+    controls.querySelectorAll('.seg[data-group="location"] button').forEach((x) => x.classList.remove("on"));
+    urlLocBtn.classList.add("on");
+  }
 
-  async function loadSuppliers() {
+  async function loadSuppliers(sel, preferred) {
     try {
       const res = await fetch("/api/orders/suppliers");
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      supSel.innerHTML = '<option value="">Elegi un proveedor</option>';
+      sel.innerHTML = '<option value="">Elegi un proveedor</option>';
       for (const p of data.suppliers) {
-        const o = document.createElement("option"); o.value = p; o.textContent = p; supSel.appendChild(o);
+        const o = document.createElement("option"); o.value = p; o.textContent = p; sel.appendChild(o);
       }
-      const saved = savedSel();
-      if (saved && saved.supplier && data.suppliers.includes(saved.supplier)) supSel.value = saved.supplier;
+      if (preferred && data.suppliers.includes(preferred)) sel.value = preferred;
     } catch (e) {
-      supSel.innerHTML = '<option value="">No se pudieron cargar los proveedores</option>';
+      sel.innerHTML = '<option value="">No se pudieron cargar los proveedores</option>';
     }
   }
   if (supSel) {
@@ -91,7 +98,21 @@
       saveSel();
       if (loaded) load();
     });
-    loadSuppliers();
+    const urlSup = urlParams.get("supplier");
+    const saved = savedSel();
+    loadSuppliers(supSel, urlSup || (saved && saved.supplier)).then(() => {
+      if (urlSup && supSel.value === urlSup) { saveSel(); load(); }
+    });
+  }
+
+  const puntSel = $("puntual-select"); // solo en el extraordinario
+  if (puntSel) {
+    loadSuppliers(puntSel, null);
+    $("btn-puntual").addEventListener("click", () => {
+      if (!puntSel.value) { puntSel.focus(); return; }
+      window.location.href = "/orders?mode=supplier&location=" + encodeURIComponent(segVal("location"))
+        + "&supplier=" + encodeURIComponent(puntSel.value);
+    });
   }
 
   async function load() {
