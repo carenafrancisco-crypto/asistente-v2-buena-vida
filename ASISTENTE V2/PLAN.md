@@ -19,6 +19,38 @@ Francisco lo dijo muchas veces y estaba anotado solo para el piloto de carritos.
    solo admin). Antes de subirla: la base identica a la app local, probada con un comparador
    automatico (cientos de casos), no con semanas de uso a mano.
 
+## APP IDEAL - LLUVIA DE IDEAS EN CURSO (Francisco, 2026-12-07) - NO CONSTRUIR SIN DISENO APROBADO
+
+**Lo que le pesa a Tati (dicho por Francisco):**
+- Dudar si los stock ideales estan bien (pide de mas o de menos).
+- Olvidarse de cosas: la distribuidora designada no tiene un producto, le avisan por WhatsApp
+  DESPUES del pedido (o no le avisan) y tiene que pedirlo en otra; a veces se olvida.
+- Darse cuenta tarde de que faltan cosas por pedidos mal hechos (San Jorge y SOBRE TODO El Trebol),
+  o comprar de mas. "Punto importante a estudiar solucion."
+
+**Pedidos de Francisco:**
+- Que la app le vaya ensenando a Tati a organizarse con el negocio y a anotar problemas.
+- Salud del stock de Dux: como confiar en el stock y como irlo testeando.
+- Bot tipo el de Telegram del turnero que habla con cada empleado (grupo con todos "suena a
+  quilombo"): "figuran X unidades de tal cosa, me resulta raro, podes chequear?", productos que se
+  venden con stock negativo, "llego el pedido de tal distribuidora?", foto de la boleta corregida
+  (lo que llego vs lo que dice la boleta). Con las fotos el sistema aprende que llego y controla
+  si la carga en Dux se hizo bien.
+- Alexa: los chicos la usan para anotar pendientes, faltantes, cosas a comprar y pagar, tareas.
+  El bot deberia tener esa info; si no se puede automatico, recordarle a alguien que la mande.
+  Verificado 07/12: Amazon corto el acceso de apps externas a las listas de Alexa el 01/07/2024
+  (List Management API). Automatico directo no se puede.
+
+**Propuesta de Claude (07/12, sin aprobar):**
+1. Bandeja del lunes: LISTOS (el piloto esta seguro) / PARA MIRAR (algo raro, con el motivo) /
+   DECIDIS VOS (reglas: ideal, temporada). Cada sugerencia con su porque en una linea.
+2. Hablarle a la app (texto o voz desde el celu): "subi las almendras a 10", "a Zucchi no le pido".
+3. Un boton por proveedor "Generar y mandar": WhatsApp armado, carrito cargado o Excel.
+4. Confianza que crece: si 3 semanas seguidas Tati acepta sin cambios a un proveedor, la app
+   pregunta "lo mando solo?". Meta: que cada mes revise MENOS, no que revise mejor.
+5. Foto de la boleta -> se compara con lo pedido; proveedor que falla seguido -> sugerir otro.
+6. Resumen del viernes: que falto, que sobro, plata parada -> community manager para promos.
+
 ## LOS LUNES EL PILOTO ARMA LA SEMANA (Francisco y Tati, 2026-12-06) - ES LA ETAPA 2, PANTALLA = APP WEB
 
 1. Lunes a la manana (solo lunes) se abre solo el piloto (tarea programada de Windows; si la compu
