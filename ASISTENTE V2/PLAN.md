@@ -21,6 +21,18 @@ Francisco lo dijo muchas veces y estaba anotado solo para el piloto de carritos.
 
 ## APP IDEAL - LLUVIA DE IDEAS EN CURSO (Francisco, 2026-12-07) - NO CONSTRUIR SIN DISENO APROBADO
 
+**SEGUIR ACA (07/12):** proximo paso = DISENO en una pagina (artifact, Francisco no lee .md), que
+revise el ingeniero y apruebe Francisco. Orden propuesto (sin OK explicito todavia): (1) "nada se
+pierde" (pedido en camino hasta que llega; si no llega o no habia -> pendiente al proveedor de
+respaldo) + (2) semaforo del stock ideal, ambos dentro de la app web; (3) bot de empleados
+(Telegram, chats privados, botones, microapps); (4) Alexa + que la app ensene a Tati. Incluye lo
+que falta en la app para que el piloto deje pedidos (no tiene donde guardarlos: calcula en vivo).
+Fotos diarias del stock: el sync de las 5:00 hace backup de la planilla antes de escribir (quedan
+30, /opt/data/pedidos/backups_sheet en el servidor); sirven para medir dias en 0, verificar.
+Reparto propuesto: programa sin IA (ventas, cobertura, subir pedidos) / piloto lunes en charla
+corta (sugerir pedidos) / piloto mensual (stock ideal) / ingeniero mensual (revisar la cadena).
+Alexa: esperando que Tati cree la cuenta de desarrolladora e invite a Francisco.
+
 **Lo que le pesa a Tati (dicho por Francisco):**
 - Dudar si los stock ideales estan bien (pide de mas o de menos).
 - Olvidarse de cosas: la distribuidora designada no tiene un producto, le avisan por WhatsApp
