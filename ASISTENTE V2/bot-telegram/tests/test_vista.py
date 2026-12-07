@@ -35,6 +35,14 @@ def test_pendientes_agrupados_y_boton_hecho_por_item():
     assert "avena (San Jorge)" in texto
     assert "pagar la luz (El Tr\u00e9bol)" in texto
     assert ("Hecho: avena", "h:7:ambas") in botones[0]
+    assert ("Corregir", "c:7") in botones[0]
     assert ("Hecho: pagar la luz", "h:8:ambas") in botones[1]
     vacio, _ = pendientes({"items": [], "total": 0}, "san-jorge")
     assert vacio == "No hay pendientes en San Jorge."
+
+
+def test_lista_de_50_cabe_en_el_mensaje_y_botones():
+    items = [{**ITEM, "id": n, "texto": "avena " * 30} for n in range(50)]
+    texto, botones = pendientes({"items": items, "total": 50}, "san-jorge")
+    assert len(texto) <= 4096
+    assert sum(map(len, botones)) <= 100

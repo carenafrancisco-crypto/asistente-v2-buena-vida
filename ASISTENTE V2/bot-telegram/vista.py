@@ -9,8 +9,8 @@ ERROR_API = "No pude conectarme con la app. Proba de nuevo en un rato."
 PRIVADO = "Este bot es privado."
 AYUDA = (
     "Mandame un mensaje y lo anoto.\n"
-    "Toca Ver pendientes para mirar las listas.\n"
-    "Toca Hecho cuando hayas resuelto algo."
+    "Toc\u00e1 Ver pendientes para mirar las listas.\n"
+    "Toc\u00e1 Hecho cuando hayas resuelto algo."
 )
 
 
@@ -32,7 +32,7 @@ def confirmado(resultado: dict) -> tuple[str, list[list[tuple[str, str]]]]:
 
 
 def elegir_sucursal() -> tuple[str, list[list[tuple[str, str]]]]:
-    return "De que sucursal queres ver los pendientes?", [
+    return "De qu\u00e9 sucursal quer\u00e9s ver los pendientes?", [
         [("San Jorge", "ver:san-jorge"), ("El Tr\u00e9bol", "ver:el-trebol")],
         [("Las dos", "ver:ambas")],
     ]
@@ -40,8 +40,8 @@ def elegir_sucursal() -> tuple[str, list[list[tuple[str, str]]]]:
 
 def elegir_correccion(item_id: int, tipo: str) -> tuple[str, list[list[tuple[str, str]]]]:
     if tipo == "lista":
-        return "En que lista va?", [[(nombre, f"l:{item_id}:{clave}")] for clave, nombre in LISTAS.items()]
-    return "En que sucursal va?", [
+        return "En qu\u00e9 lista va?", [[(nombre, f"l:{item_id}:{clave}")] for clave, nombre in LISTAS.items()]
+    return "En qu\u00e9 sucursal va?", [
         [(nombre, f"s:{item_id}:{clave}")] for clave, nombre in SUCURSALES.items()
     ]
 
@@ -64,8 +64,12 @@ def pendientes(datos: dict, sucursal: str) -> tuple[str, list[list[tuple[str, st
             texto = item["texto"][:60]
             suc = f' ({SUCURSALES[item["sucursal"]]})' if not filtro else ""
             lineas.append(f"- {texto}{suc}")
-            botones.append([(f"Hecho: {texto[:30]}", f'h:{item["id"]}:{sucursal}')])
+            botones.append([
+                (f"Hecho: {texto[:30]}", f'h:{item["id"]}:{sucursal}'),
+                ("Corregir", f'c:{item["id"]}'),
+            ])
     if datos["total"] > len(items):
         lineas.extend(("", f'Mostrando {len(items)} de {datos["total"]}.'))
-    botones.append([("Ver pendientes", "lista")])
+    if len(items) < 50:
+        botones.append([("Ver pendientes", "lista")])
     return "\n".join(lineas), botones
