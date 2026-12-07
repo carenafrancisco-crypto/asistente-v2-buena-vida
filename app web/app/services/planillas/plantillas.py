@@ -5,8 +5,10 @@ El pedido usa la ultima guardada: nunca baja nada mientras se genera.
 from datetime import datetime
 from pathlib import Path
 
+import httpx
+
 from app.core.config import get_settings
-from app.services.planillas.llenar import bajar_tahona, leer_productos
+from app.services.planillas.llenar import TAHONA_URL, leer_productos
 
 PROVEEDORES = {"TAHONA": "Tahona", "VITALIA": "Vitalia"}
 MINIMO_RENGLONES = 50  # menos que esto no es la planilla del distribuidor
@@ -47,4 +49,7 @@ def guardar(proveedor: str, data: bytes) -> int:
 
 
 def actualizar_tahona() -> int:
-    return guardar("TAHONA", bajar_tahona())
+    # Google contesta con una redireccion a otro servidor: hay que seguirla.
+    r = httpx.get(TAHONA_URL, timeout=30, follow_redirects=True)
+    r.raise_for_status()
+    return guardar("TAHONA", r.content)

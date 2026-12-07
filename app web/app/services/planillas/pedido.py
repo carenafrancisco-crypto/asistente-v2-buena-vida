@@ -41,6 +41,8 @@ def sumar(zip_bytes: bytes, payload: dict) -> tuple[bytes, str]:
             if afuera:
                 avisos.append(f"{nombre}: {len(afuera)} de {len(items)} productos no se cargaron en la planilla "
                               f"(estan en el Excel de siempre). Unilos en Planillas.")
+            if any("mismo codigo" in a for a in r["avisos"]):
+                avisos.append(f"{nombre}: dos productos nuestros van al mismo renglon de la planilla y se sumaron, revisalo.")
             if any("decimales" in a for a in r["avisos"]):
                 avisos.append(f"{nombre}: hay cantidades con decimales en la planilla, revisalas.")
     return buf.getvalue(), " ".join(avisos)
