@@ -26,6 +26,9 @@ def plantilla(proveedor):
         hoja["C10"] = "1kg"
         hoja["D10"] = 7
         hoja["F10"] = "=D10*E10"
+        hoja["A11"] = "PANIFICADOS"
+        hoja["A12"] = "0999"
+        hoja["B12"] = "Sin precio"
     else:
         hoja["C1"] = "INGRESE SU NOMBRE AQUI"
         hoja["D1"] = "Fecha Pedido"
@@ -42,6 +45,9 @@ def plantilla(proveedor):
         hoja["D6"] = "1kg"
         hoja["E6"] = 7
         hoja["F6"] = "=A6*E6"
+        hoja["B7"] = "IKEY - ..."
+        hoja["B8"] = "0999"
+        hoja["C8"] = "Sin precio"
     salida = io.BytesIO()
     libro.save(salida)
     return salida.getvalue()

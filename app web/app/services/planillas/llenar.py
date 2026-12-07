@@ -19,12 +19,16 @@ def _columnas(proveedor: str) -> tuple[int, int, int, int, int]:
 
 def _productos_hoja(hoja, proveedor: str) -> list[dict]:
     inicio, codigo_col, descripcion_col, presentacion_col, _ = _columnas(proveedor)
+    precio_col = 4 if proveedor == "TAHONA" else 5
     productos = []
     for fila in range(inicio, hoja.max_row + 1):
         codigo = hoja.cell(fila, codigo_col).value
-        if codigo is None or not str(codigo).strip():
-            continue
         descripcion = hoja.cell(fila, descripcion_col).value
+        precio = hoja.cell(fila, precio_col).value
+        if (codigo is None or not str(codigo).strip()
+                or descripcion is None or not str(descripcion).strip()
+                or isinstance(precio, bool) or not isinstance(precio, (int, float))):
+            continue
         presentacion = hoja.cell(fila, presentacion_col).value
         productos.append({
             "codigo": str(codigo).strip(),
