@@ -60,7 +60,7 @@ def test_listar_y_hecho():
     assert json.loads(llamadas[1][3]) == {"quien": "Francisco"}
 
 
-def test_corregir_cierra_y_reanota_explicitamente():
+def test_corregir_reanota_y_despues_cierra():
     llamadas = []
 
     def responder(request):
@@ -77,9 +77,47 @@ def test_corregir_cierra_y_reanota_explicitamente():
 
     assert asyncio.run(correr())["item"]["id"] == 9
     assert llamadas == [
-        ("/api/pendientes/8/hecho", {"quien": "Francisco"}),
         ("/api/pendientes", {"texto": "avena", "origen": "telegram", "lista": "compras", "sucursal": "el-trebol"}),
+        ("/api/pendientes/8/hecho", {"quien": "Francisco"}),
     ]
+
+
+def test_corregir_no_cierra_si_falla_el_alta():
+    llamadas = []
+
+    def responder(request):
+        llamadas.append(request.url.path)
+        return httpx.Response(503, text="fallo")
+
+    async def correr():
+        async with api_con(responder) as cliente:
+            try:
+                await PendientesAPI(cliente).corregir(
+                    {"id": 8, "texto": "avena"}, "compras", "el-trebol", "Francisco"
+                )
+            except ApiError:
+                return
+        assert False, "Esperaba un error de API"
+
+    asyncio.run(correr())
+    assert llamadas == ["/api/pendientes"]
+
+
+def test_corregir_misma_lista_no_cierra_el_unico_pendiente():
+    llamadas = []
+
+    def responder(request):
+        llamadas.append(request.url.path)
+        return httpx.Response(201, json={"item": {"id": 8, "texto": "avena"}, "nuevo": False})
+
+    async def correr():
+        async with api_con(responder) as cliente:
+            return await PendientesAPI(cliente).corregir(
+                {"id": 8, "texto": "avena"}, "faltantes", "san-jorge", "Francisco"
+            )
+
+    assert asyncio.run(correr())["item"]["id"] == 8
+    assert llamadas == ["/api/pendientes"]
 
 
 def test_error_de_api_y_timeout():

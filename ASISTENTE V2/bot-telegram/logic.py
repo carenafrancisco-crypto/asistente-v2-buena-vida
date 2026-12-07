@@ -37,5 +37,7 @@ class PendientesAPI:
         return await self._pedir("POST", f"/api/pendientes/{item_id}/hecho", json={"quien": quien})
 
     async def corregir(self, item: dict, lista: str, sucursal: str, quien: str) -> dict:
-        await self.hecho(item["id"], quien)
-        return await self.anotar(item["texto"], lista, sucursal)
+        resultado = await self.anotar(item["texto"], lista, sucursal)
+        if resultado["item"]["id"] != item["id"]:
+            await self.hecho(item["id"], quien)
+        return resultado
