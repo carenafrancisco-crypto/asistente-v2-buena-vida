@@ -51,6 +51,16 @@ Francisco a la pregunta "arranco por el paso 1?". ESTE ES EL UNICO ORDEN (reempl
    planilla son 30 por corrida, no por dia: no sirven). Ventas por dia CON stock; facturas bajadas de a un dia en el cron (350MB).
 4. Planillas Tahona (se baja sola) y Vitalia (boton subir).
 5. Bot de Telegram.
+AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada todavia):
+- 1a HECHO en la rama: app/services/pedidos_store.py (pedidos.sqlite en DATA_DIR), app/api/pedidos.py, pestana
+  "Pedidos en camino" (/pedidos), orders.js guarda despues de bajar el zip y muestra "falto la vez pasada" (solo aviso),
+  foto diaria del stock en run_dux_sync (tabla stock_diario). Comparadores 518+62 casos: 0 diferencias. Probado a 390px.
+- 1b HECHO en la rama: app/services/dux_boletas.py + GET /api/pedidos/boletas. Q1: ctd_recepcionada != ctd solo en
+  compras anuladas (70 de 3543 renglones en 60 dias) -> no sirve. Q2: San Jorge = sucursales 1 y 4 (personal Pablo/Tati/
+  admin), El Trebol = 2 (personal "BUENA VIDA, EL TREBOL"). v2 compras: respuesta {datos, paginacion{hay_mas}}, maximo 20
+  por pagina (param limit). Probado con boleta real de Tahona 03/12.
+- FALTA ANTES DE PUBLICAR: copia de pedidos.sqlite y pendientes.sqlite fuera del VPS cada noche + restauracion probada;
+  OK de Francisco en el momento.
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
 2. Bot de Telegram (@BuenaVidaasistente_bot, token en ASISTENTE V2/bot-telegram/.env): mismas
