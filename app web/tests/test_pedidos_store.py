@@ -104,3 +104,47 @@ def test_stock_diario_una_foto_por_dia():
     with sqlite3.connect(store.db_path()) as c:
         filas = c.execute("SELECT sucursal, stock FROM stock_diario WHERE fecha = '2026-12-07' ORDER BY sucursal").fetchall()
     assert filas == [("el-trebol", 3.0), ("san-jorge", 2.0)]
+
+
+def test_generado_recuerda_cual_reemplazo():
+    a = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])[0]
+    b = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])[0]
+    assert a["reemplaza"] is None and b["reemplaza"] == a["id"]
+
+
+def test_base_vieja_sin_columna_nueva_se_completa():
+    with sqlite3.connect(store.db_path()) as c:
+        c.execute("CREATE TABLE pedidos (id INTEGER PRIMARY KEY AUTOINCREMENT, sucursal TEXT NOT NULL,"
+                  " proveedor TEXT NOT NULL, modo TEXT NOT NULL DEFAULT '', semana TEXT NOT NULL DEFAULT '',"
+                  " estado TEXT NOT NULL, origen TEXT NOT NULL DEFAULT 'web', stock_fecha TEXT NOT NULL DEFAULT '',"
+                  " creado TEXT NOT NULL, creado_por TEXT NOT NULL DEFAULT '', mandado TEXT, mandado_por TEXT,"
+                  " llego TEXT, llego_por TEXT, cerrado TEXT, nota TEXT NOT NULL DEFAULT '')")
+    p = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])[0]
+    assert "reemplaza" in p
+
+
+def test_copia_diaria_y_restaurar(tmp_path):
+    from app.services import copia_bases
+    p = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:2])[0]
+    store.marcar_mandado(p["id"], "tati")
+    pendientes_store.crear("Comprar bolsas", "faltantes", "san-jorge", "alexa")
+    carpeta = copia_bases.copiar("2026-12-07")
+    assert sorted(f.name for f in carpeta.iterdir()) == ["pedidos.sqlite", "pendientes.sqlite"]
+    assert copia_bases.copiar("2026-12-07") is None  # la del dia no se pisa
+    # se rompe la base y se vuelve a la copia
+    store.descartar(p["id"], "alguien")
+    store.db_path().unlink()
+    for extra in store.db_path().parent.glob("pedidos.sqlite-*"):
+        extra.unlink()
+    (carpeta / "pedidos.sqlite").replace(store.db_path())
+    assert store.uno(p["id"])["estado"] == "mandado"
+    assert len(store.uno(p["id"])["items"]) == 2
+
+
+def test_copias_quedan_las_ultimas_30():
+    from app.services import copia_bases
+    store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])
+    for dia in range(1, 33):
+        copia_bases.copiar(f"2026-01-{dia:02d}")
+    dias = sorted(p.name for p in (store.db_path().parent / "copias_bases").iterdir())
+    assert len(dias) == 30 and dias[0] == "2026-01-03"

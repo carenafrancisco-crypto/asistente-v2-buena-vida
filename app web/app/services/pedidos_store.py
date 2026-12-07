@@ -31,6 +31,8 @@ CREATE TABLE IF NOT EXISTS stock_diario (
     fecha TEXT NOT NULL, sucursal TEXT NOT NULL, sku TEXT NOT NULL, stock REAL NOT NULL,
     PRIMARY KEY (fecha, sucursal, sku));
 """
+# Columnas que se suman despues de publicado: CREATE TABLE IF NOT EXISTS no las agrega a una base que ya existe.
+_COLUMNAS = [("pedidos", "reemplaza", "INTEGER")]  # id del borrador/generado que este pedido reemplazo
 
 
 def db_path() -> Path:
@@ -48,6 +50,9 @@ def _db():
         c.execute("PRAGMA journal_mode=WAL")
         c.execute("PRAGMA busy_timeout=10000")
         c.executescript(_ESQUEMA)
+        for tabla, col, tipo in _COLUMNAS:
+            if col not in {f[1] for f in c.execute(f"PRAGMA table_info({tabla})")}:
+                c.execute(f"ALTER TABLE {tabla} ADD COLUMN {col} {tipo}")
         with c:  # commit al salir, rollback si hay error
             yield c
 
@@ -89,12 +94,14 @@ def guardar_generado(sucursal: str, modo: str, semana: str, items: list[dict],
     ahora, ids = _ahora(), []
     with _db() as c:
         for prov, lista in por_prov.items():
+            previo = c.execute("SELECT id FROM pedidos WHERE sucursal = ? AND proveedor = ? AND estado IN ('generado', 'borrador')"
+                               " ORDER BY estado = 'borrador' DESC, id DESC LIMIT 1", (sucursal, prov)).fetchone()
             c.execute("UPDATE pedidos SET estado = 'reemplazado', cerrado = ? WHERE sucursal = ? AND proveedor = ?"
                       " AND estado IN ('generado', 'borrador')", (ahora, sucursal, prov))
             cur = c.execute(
-                "INSERT INTO pedidos (sucursal, proveedor, modo, semana, estado, origen, stock_fecha, creado, creado_por)"
-                " VALUES (?, ?, ?, ?, 'generado', 'web', ?, ?, ?)",
-                (sucursal, prov, modo, str(semana or ""), stock_fecha, ahora, quien))
+                "INSERT INTO pedidos (sucursal, proveedor, modo, semana, estado, origen, stock_fecha, creado, creado_por,"
+                " reemplaza) VALUES (?, ?, ?, ?, 'generado', 'web', ?, ?, ?, ?)",
+                (sucursal, prov, modo, str(semana or ""), stock_fecha, ahora, quien, previo["id"] if previo else None))
             pid = cur.lastrowid
             c.executemany(
                 "INSERT INTO pedido_items (pedido_id, sku, producto, cantidad, sugerida, es_frac, proveedor_alt,"

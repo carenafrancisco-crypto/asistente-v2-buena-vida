@@ -44,12 +44,24 @@ def run_dux_sync(log=None, cancel_flag: threading.Event | None = None) -> dict:
             log(text)
 
     settings = get_settings()
+    _copia_bases(_log)
     if not settings.dux_token:
         raise RuntimeError("Falta DUX_TOKEN en el .env.")
 
     df_dux = _dux_importar_stock(settings, _log, cancel_flag)
     _foto_stock_diario(df_dux, _log)
     return _sync_procesar(settings, df_dux, _log)
+
+
+def _copia_bases(log) -> None:
+    """Copia diaria de pedidos y pendientes. Si falla, la actualizacion sigue igual."""
+    try:
+        from app.services.copia_bases import copiar
+        carpeta = copiar()
+        if carpeta:
+            log(f"Copia de pedidos y pendientes en {carpeta}")
+    except Exception as e:  # noqa: BLE001
+        log(f"(No se pudo copiar pedidos y pendientes: {e})")
 
 
 def _foto_stock_diario(df_dux: pd.DataFrame, log) -> None:

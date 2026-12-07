@@ -12,3 +12,5 @@ ultima_sync.json
 pendientes.sqlite
 pedidos.sqlite*
 .playwright-mcp/
+copias_servidor/
+copias_bases/
