@@ -4,6 +4,8 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import httpx
+import pytest
+from telegram.error import BadRequest
 
 import bot
 from logic import PendientesAPI
@@ -139,3 +141,21 @@ def test_boton_ver_mas_pide_los_siguientes_sin_superar_40_por_pagina():
     for llamada in query.edit_message_text.await_args_list:
         botones = llamada.kwargs["reply_markup"].inline_keyboard
         assert sum(map(len, botones)) <= 82
+
+
+def test_telegram_ignora_solo_mensaje_sin_cambios():
+    cliente, context, update, query = escenario(lambda request: None)
+    update.callback_query = query
+    query.data = "lista"
+
+    async def correr():
+        query.edit_message_text.side_effect = BadRequest("Message is not modified")
+        await bot.botones(update, context)
+        query.edit_message_text.side_effect = BadRequest("Message to edit not found")
+        with pytest.raises(BadRequest, match="not found"):
+            await bot.botones(update, context)
+        await cliente.aclose()
+
+    asyncio.run(correr())
+    assert query.answer.await_count == 2
+    query.message.reply_text.assert_not_awaited()

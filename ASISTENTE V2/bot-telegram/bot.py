@@ -4,6 +4,7 @@ import os
 import httpx
 from dotenv import load_dotenv
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.error import BadRequest
 from telegram.ext import ApplicationBuilder, CallbackQueryHandler, CommandHandler, MessageHandler, filters
 
 from logic import ApiError, PendientesAPI, permitido
@@ -123,7 +124,11 @@ async def botones(update, context):
         await query.message.reply_text(ERROR_API)
         return
 
-    await query.edit_message_text(mensaje, reply_markup=teclado(filas))
+    try:
+        await query.edit_message_text(mensaje, reply_markup=teclado(filas))
+    except BadRequest as exc:
+        if "message is not modified" not in str(exc).lower():
+            raise
 
 
 async def iniciar_api(application):
