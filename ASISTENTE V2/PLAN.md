@@ -59,8 +59,14 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
   compras anuladas (70 de 3543 renglones en 60 dias) -> no sirve. Q2: San Jorge = sucursales 1 y 4 (personal Pablo/Tati/
   admin), El Trebol = 2 (personal "BUENA VIDA, EL TREBOL"). v2 compras: respuesta {datos, paginacion{hay_mas}}, maximo 20
   por pagina (param limit). Probado con boleta real de Tahona 03/12.
-- FALTA ANTES DE PUBLICAR: copia de pedidos.sqlite y pendientes.sqlite fuera del VPS cada noche + restauracion probada;
-  OK de Francisco en el momento.
+- HECHO: copia diaria (app/services/copia_bases.py, corre al empezar la actualizacion de las 5:00, DATA_DIR/copias_bases,
+  quedan 30) + scripts/bajar_copias.sh la baja a esta compu (copias_servidor/). Restauracion probada en test.
+  pedidos.reemplaza = id del borrador/generado que reemplazo (para el paso 2); columnas nuevas via _COLUMNAS.
+- LIMITE CONOCIDO: si hay dos pedidos mandados al mismo proveedor y sucursal con ventanas que se pisan, la misma boleta
+  de Dux aparece en los dos. Es solo un aviso (Tati confirma con "Llego"); arreglarlo si pasa en la realidad.
+- FALTA ANTES DE PUBLICAR: revision del ingeniero (opus) sobre main..feat/pedidos-guardados; OK de Francisco en el
+  momento; despues de publicar, programar bajar_copias.sh en esta compu y ver que a las 5:00 aparezcan stock_diario y
+  copias_bases, y que /api/pedidos/boletas diga disponible true.
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
 2. Bot de Telegram (@BuenaVidaasistente_bot, token en ASISTENTE V2/bot-telegram/.env): mismas
