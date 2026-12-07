@@ -73,6 +73,26 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
   copias" 9:00 -> app web/copias_servidor (probada). Prompts para GPT: ASISTENTE V2/prompts-gpt/.
 - Antes era: OK de Francisco en el momento; despues de publicar, programar bajar_copias.sh en esta compu y ver que a las 5:00 aparezcan stock_diario y
   copias_bases, y que /api/pedidos/boletas diga disponible true.
+**ESTADO 07/12 NOCHE - SEGUIR ACA (despues de /clear):**
+- PASO 4 PLANILLAS HECHO (rama feat/planillas-app): pestana "Planillas" (/planillas). La IA (Claude) unio los productos
+  leyendo las dos listas: ASISTENTE V2/planillas/tahona-*.txt (232: 184 seguros, 27 no los trae, 21 dudas) y vitalia-1.txt
+  (92: 56 seguros, 25 no los trae, 11 dudas). Formato sku|codigo|factor|duda. Se suben con
+  `python -I "app web/scripts/proponer_planilla.py" TAHONA https://erp.buenavidaonline.com` (token del piloto, solo propone).
+  Tati: boton "Estan bien: confirmar los N" + ve las dudas con la opcion de la IA. Al exportar el pedido se suma
+  "PLANILLA <PROV> - para mandar.xlsx" SOLO con lo confirmado. factor = kilos -> bolsas (x100g en bolsa 500 g = 2,
+  bolsa 2,5 kg = 0,4; Murke 1 kg = 1; medido con precios de boletas Dux). Tahona se baja SOLO con el boton (no a diario).
+  Vitalia: primero Tati sube la planilla que le manda Vitalia; despues subir vitalia-1.txt con el script.
+- AUDITORIA DE GPT (rama gpt/auditoria, ASISTENTE V2/auditorias/gpt-app-web-2026-12.md): 3 altas ARREGLADAS y verificadas
+  (A1 token del piloto solo escribe en /api/sync/run [cron 5:00], /orders/export y propuestas de planillas;
+  A2 nombres de proveedor escapados; A3 "Llego" reintenta pasar faltantes a Pendientes: pedido_items.pendiente_id).
+  QUEDAN para la semana: M1-M7 y B1-B4 de ese informe (M4 sucursal del Excel vs guardado, M7 doble "Llego" en 2 pestanas,
+  M6 espera larga de Dux, B2 boton "Llego" trabado si se corta internet, B4 clave con n -> error 500).
+- PENDIENTES (en orden): 1) despues de publicar, subir propuestas de Tahona y mandarle a Tati el mensaje (link /planillas);
+  2) cuando Tati suba la planilla de Vitalia, subir vitalia-1.txt; 3) 08/12 despues de 9:00 ver que aparecieron
+  stock_diario y copias_bases y que se bajaron a app web/copias_servidor; 4) bot de Telegram: falta el id de Telegram
+  de Francisco y Tati (cada uno le escribe a @BuenaVidaasistente_bot); 5) paso 2 piloto borradores; 6) paso 3 semaforo;
+  7) medias/bajas de la auditoria de GPT. Tarea 4 de GPT cancelada; GPT no tiene tareas pendientes.
+
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
 2. Bot de Telegram (@BuenaVidaasistente_bot, token en ASISTENTE V2/bot-telegram/.env): mismas
