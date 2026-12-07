@@ -31,18 +31,57 @@ def nuestros(proveedor: str) -> list[dict]:
 def estado(proveedor: Proveedor) -> dict:
     data = plantillas.leer(proveedor)
     productos = leer_productos(data, proveedor) if data else []
+    por_codigo = {p["codigo"]: p for p in productos}
     hechos = store.codigos_planilla(proveedor)
     mios = nuestros(proveedor)
-    faltan = [i for i in mios if i["sku"] not in hechos]
     nombres = {i["sku"]: i["producto"] for i in mios}
+    faltan = [i for i in mios if i["sku"] not in hechos]
+    con_nombre = [{**h, "producto": nombres[sku]} for sku, h in hechos.items() if sku in nombres]
+    dudas = sorted((h for h in con_nombre if h["estado"] == "propuesto" and h["duda"]), key=lambda h: h["producto"])
+    if productos:  # en las dudas: primero lo que eligio la IA, despues otras opciones
+        for h, sug in zip(dudas, sugerir([{"sku": h["sku"], "producto": h["producto"], "cantidad": 0} for h in dudas], productos)):
+            otros = [c for c in sug["candidatos"] if c["codigo"] != h["codigo"]]
+            ia = por_codigo.get(h["codigo"])
+            h["candidatos"] = ([{**{k: ia[k] for k in ("codigo", "descripcion", "presentacion")}, "ia": True}] if ia else []) + otros
     return {
         "plantilla": plantillas.info(proveedor),
         "total": len(mios),
         "faltan": sugerir(faltan, productos) if productos else [dict(i, candidatos=[]) for i in faltan],
-        "unidos": sorted(({**h, "producto": nombres.get(sku, sku)} for sku, h in hechos.items() if sku in nombres),
-                         key=lambda h: h["producto"]),
+        "propuestos": sorted((h for h in con_nombre if h["estado"] == "propuesto" and not h["duda"]), key=lambda h: h["producto"]),
+        "dudas": dudas,
+        "unidos": sorted((h for h in con_nombre if h["estado"] == "confirmado"), key=lambda h: h["producto"]),
         "productos": [{k: p[k] for k in ("codigo", "descripcion", "presentacion")} for p in productos],
     }
+
+
+class Propuesta(BaseModel):
+    sku: str
+    codigo: str = ""
+    descripcion: str = ""
+    duda: str = ""  # vacio = la IA esta segura
+
+
+class Propuestas(BaseModel):
+    propuestas: list[Propuesta]
+    quien: str = "IA"
+
+
+@router.post("/{proveedor}/propuestas")
+def propuestas(proveedor: Proveedor, body: Propuestas) -> dict:
+    """La IA (o el piloto, con su token) propone. No confirma nada: eso lo hace una persona con el boton."""
+    data = plantillas.leer(proveedor)
+    if not data:
+        raise HTTPException(400, "Primero hay que tener la planilla del distribuidor")
+    validos = {p["codigo"] for p in leer_productos(data, proveedor)}
+    malos = [p.sku for p in body.propuestas if p.codigo and p.codigo not in validos]
+    if malos:
+        raise HTTPException(400, f"Codigos que no estan en la planilla para: {', '.join(malos[:10])}")
+    return {"guardadas": store.proponer_planilla(proveedor, [p.model_dump() for p in body.propuestas], body.quien)}
+
+
+@router.post("/{proveedor}/confirmar")
+def confirmar(proveedor: Proveedor, request: Request) -> dict:
+    return {"confirmados": store.confirmar_seguros_planilla(proveedor, persona(request))}
 
 
 class Unir(BaseModel):

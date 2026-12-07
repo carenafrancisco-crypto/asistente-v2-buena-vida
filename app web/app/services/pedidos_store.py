@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS stock_diario (
 CREATE TABLE IF NOT EXISTS planilla_codigos (
     proveedor TEXT NOT NULL, sku TEXT NOT NULL, codigo TEXT NOT NULL, descripcion TEXT NOT NULL DEFAULT '',
     confirmado_por TEXT NOT NULL DEFAULT '', confirmado TEXT NOT NULL,
+    estado TEXT NOT NULL DEFAULT 'confirmado', duda TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (proveedor, sku));
 """
 # Columnas que se suman despues de publicado: CREATE TABLE IF NOT EXISTS no las agrega a una base que ya existe.
@@ -197,16 +198,40 @@ def guardar_stock_diario(filas: list[tuple[str, str, float]], fecha: str | None 
     return len(filas)
 
 
-def codigos_planilla(proveedor: str) -> dict[str, dict]:
-    """Lo que una persona confirmo: {sku: {codigo, descripcion, ...}}. codigo '' = el distribuidor no lo tiene."""
+def codigos_planilla(proveedor: str, solo_confirmados: bool = False) -> dict[str, dict]:
+    """{sku: {codigo, descripcion, estado, duda, ...}}. codigo '' = el distribuidor no lo tiene.
+    estado 'propuesto' = lo unio la IA y falta el OK de una persona; 'confirmado' = una persona dijo que si."""
+    filtro = " AND estado = 'confirmado'" if solo_confirmados else ""
     with _db() as c:
-        return {f["sku"]: dict(f) for f in c.execute("SELECT * FROM planilla_codigos WHERE proveedor = ?", (proveedor,))}
+        return {f["sku"]: dict(f) for f in c.execute(f"SELECT * FROM planilla_codigos WHERE proveedor = ?{filtro}", (proveedor,))}
 
 
 def unir_planilla(proveedor: str, sku: str, codigo: str, descripcion: str, quien: str) -> None:
     with _db() as c:
-        c.execute("INSERT OR REPLACE INTO planilla_codigos (proveedor, sku, codigo, descripcion, confirmado_por, confirmado)"
-                  " VALUES (?, ?, ?, ?, ?, ?)", (proveedor, sku.strip(), codigo.strip(), descripcion, quien, _ahora()))
+        c.execute("INSERT OR REPLACE INTO planilla_codigos (proveedor, sku, codigo, descripcion, confirmado_por, confirmado,"
+                  " estado, duda) VALUES (?, ?, ?, ?, ?, ?, 'confirmado', '')",
+                  (proveedor, sku.strip(), codigo.strip(), descripcion, quien, _ahora()))
+
+
+def proponer_planilla(proveedor: str, propuestas: list[dict], quien: str) -> int:
+    """La IA propone; nunca pisa lo que ya confirmo una persona."""
+    with _db() as c:
+        antes = c.total_changes
+        c.executemany(
+            "INSERT INTO planilla_codigos (proveedor, sku, codigo, descripcion, confirmado_por, confirmado, estado, duda)"
+            " VALUES (?, ?, ?, ?, ?, ?, 'propuesto', ?) ON CONFLICT (proveedor, sku) DO UPDATE SET codigo = excluded.codigo,"
+            " descripcion = excluded.descripcion, confirmado_por = excluded.confirmado_por, confirmado = excluded.confirmado,"
+            " duda = excluded.duda WHERE planilla_codigos.estado = 'propuesto'",
+            [(proveedor, str(p["sku"]).strip(), str(p.get("codigo") or "").strip(), p.get("descripcion", ""), quien, _ahora(),
+              str(p.get("duda") or "").strip()) for p in propuestas])
+        return c.total_changes - antes
+
+
+def confirmar_seguros_planilla(proveedor: str, quien: str) -> int:
+    """El boton 'Estan bien': confirma lo propuesto sin duda. Las dudas se eligen una por una."""
+    with _db() as c:
+        return c.execute("UPDATE planilla_codigos SET estado = 'confirmado', confirmado_por = ?, confirmado = ?"
+                         " WHERE proveedor = ? AND estado = 'propuesto' AND duda = ''", (quien, _ahora(), proveedor)).rowcount
 
 
 def olvidar_planilla(proveedor: str, sku: str) -> None:

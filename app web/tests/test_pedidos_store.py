@@ -158,3 +158,20 @@ def test_codigos_de_planilla():
     store.unir_planilla("TAHONA", "101", "0043", "Murke - Coco 1000 g", "francisco")  # cambiar
     store.olvidar_planilla("TAHONA", "102")
     assert {k: v["codigo"] for k, v in store.codigos_planilla("TAHONA").items()} == {"101": "0043"}
+
+
+def test_ia_propone_y_persona_confirma():
+    store.unir_planilla("TAHONA", "1", "0001", "ya confirmado", "tati")
+    n = store.proponer_planilla("TAHONA", [
+        {"sku": "1", "codigo": "0099", "descripcion": "la IA no pisa lo confirmado"},
+        {"sku": "2", "codigo": "0002", "descripcion": "seguro"},
+        {"sku": "3", "codigo": "0003", "descripcion": "dudoso", "duda": "puede ser el de 1 kg"}], "claude")
+    assert n == 2
+    c = store.codigos_planilla("TAHONA")
+    assert c["1"]["codigo"] == "0001" and c["2"]["estado"] == "propuesto"
+    assert set(store.codigos_planilla("TAHONA", solo_confirmados=True)) == {"1"}
+    assert store.confirmar_seguros_planilla("TAHONA", "tati") == 1
+    c = store.codigos_planilla("TAHONA")
+    assert c["2"]["estado"] == "confirmado" and c["2"]["confirmado_por"] == "tati" and c["3"]["estado"] == "propuesto"
+    store.proponer_planilla("TAHONA", [{"sku": "3", "codigo": "0004", "duda": "otra"}], "claude")  # re-propone lo dudoso
+    assert store.codigos_planilla("TAHONA")["3"]["codigo"] == "0004"

@@ -1,6 +1,6 @@
 """Suma al zip del pedido la planilla del distribuidor llena (Tahona, Vitalia). El Excel de siempre no se toca.
 
-Solo carga los productos que una persona ya unio en la pantalla Planillas; lo demas se avisa.
+Solo carga lo que una persona confirmo en la pantalla Planillas (lo propuesto por la IA sin OK no); lo demas se avisa.
 """
 import io
 import zipfile
@@ -33,7 +33,7 @@ def sumar(zip_bytes: bytes, payload: dict) -> tuple[bytes, str]:
             if not plantilla:
                 avisos.append(f"{nombre}: todavia no hay planilla en la app, va solo el Excel de siempre.")
                 continue
-            mapa = {sku: h["codigo"] for sku, h in store.codigos_planilla(prov).items() if h["codigo"]}
+            mapa = {sku: h["codigo"] for sku, h in store.codigos_planilla(prov, solo_confirmados=True).items() if h["codigo"]}
             r = llenar(plantilla, prov, items, mapa, cliente=f"Buena Vida {SUCURSAL.get(payload.get('location'), '')}".strip(),
                        fecha=datetime.now().strftime("%d/%m/%Y"))
             zf.writestr(f"PLANILLA {nombre.upper()} - para mandar.xlsx", r["xlsx"])

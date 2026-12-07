@@ -12,7 +12,17 @@ def base_temporal(monkeypatch, tmp_path):
     monkeypatch.setattr(get_settings(), "data_dir", str(tmp_path))
 
 
+_CACHE: dict[int, bytes] = {}
+
+
 def tahona_xlsx(n=60) -> bytes:
+    """Siempre los mismos bytes para el mismo n (el Excel guarda la hora: armarlo dos veces da archivos distintos)."""
+    if n not in _CACHE:
+        _CACHE[n] = _armar(n)
+    return _CACHE[n]
+
+
+def _armar(n: int) -> bytes:
     wb = openpyxl.Workbook()
     ws = wb.active
     ws["A1"] = "Tahona Distribuidora"
@@ -161,3 +171,22 @@ def test_si_la_planilla_falla_sale_el_zip_de_siempre(monkeypatch):
                                             "items": [{"supplier": "TAHONA", "product": "Pan", "sku": "S1", "qty": 2}]})
     assert r.status_code == 200 and "Excel de siempre" in r.headers["X-Planillas"]
     assert zipfile.ZipFile(io.BytesIO(r.content)).namelist() == ["PEDIDO - TAHONA.xlsx"]
+
+
+def test_ia_propone_tati_confirma_con_un_boton(servidor):
+    h = {"X-BV-Token": PILOTO}  # el piloto propone
+    r = client.post("/api/planillas/TAHONA/propuestas", headers=h, json={"quien": "claude", "propuestas": [
+        {"sku": "S1", "codigo": "0001", "descripcion": "Marca1 - Producto 1"},
+        {"sku": "S2", "codigo": "0002", "descripcion": "Marca2", "duda": "no se si es el mismo sabor"}]})
+    assert r.json()["guardadas"] == 2
+    assert client.post("/api/planillas/TAHONA/propuestas", headers=h,
+                       json={"propuestas": [{"sku": "S1", "codigo": "9999"}]}).status_code == 400
+    assert client.post("/api/planillas/TAHONA/confirmar", headers=h).status_code == 403  # el piloto no confirma
+    sesion()
+    d = client.get("/api/planillas/TAHONA").json()
+    assert [p["sku"] for p in d["propuestos"]] == ["S1"] and [p["sku"] for p in d["dudas"]] == ["S2"]
+    assert d["dudas"][0]["candidatos"][0] == {"codigo": "0002", "descripcion": "Marca2 - Producto 2", "presentacion": "250 g", "ia": True}
+    assert d["unidos"] == [] and d["faltan"] == []
+    assert client.post("/api/planillas/TAHONA/confirmar").json()["confirmados"] == 1
+    d = client.get("/api/planillas/TAHONA").json()
+    assert [u["sku"] for u in d["unidos"]] == ["S1"] and len(d["dudas"]) == 1

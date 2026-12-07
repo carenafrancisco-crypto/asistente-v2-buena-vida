@@ -69,6 +69,7 @@
       return;
     }
     datos.faltan = datos.faltan.filter((f) => f.sku !== item.sku);
+    datos.dudas = datos.dudas.filter((f) => f.sku !== item.sku);
     datos.unidos.push({ sku: item.sku, producto: item.producto, codigo, descripcion });
     card.remove();
     contador();
@@ -78,10 +79,12 @@
     const c = el("section", "pl-card");
     c.appendChild(el("div", "pl-nuestro", item.producto));
     const opciones = el("div", "pl-ops");
+    if (item.duda) c.appendChild(el("div", "pl-duda", "La IA duda: " + item.duda));
+    if (item.duda && !item.codigo) c.appendChild(el("div", "pl-hint", `La IA cree que ${NOMBRE[prov]} no lo trae. Si es asi, toca "No esta en la planilla".`));
     if (item.candidatos.length) {
       c.appendChild(el("div", "pl-hint", "Es alguno de estos?"));
       for (const k of item.candidatos) {
-        const b = boton(renglon(k), "pl-cand", () => elegir(item, c, k.codigo, renglon(k)));
+        const b = boton((k.ia ? "La IA cree que es este: " : "") + renglon(k), "pl-cand" + (k.ia ? " ia" : ""), () => elegir(item, c, k.codigo, renglon(k)));
         if (k.motivo) b.title = k.motivo;
         opciones.appendChild(b);
       }
@@ -106,8 +109,8 @@
   }
 
   function contador() {
-    const n = datos.total - datos.faltan.length;
-    $("pl-status").textContent = datos.faltan.length ? `Unidos ${n} de ${datos.total}. Faltan ${datos.faltan.length}.` : `Listo: los ${datos.total} productos estan unidos.`;
+    const n = datos.unidos.length;
+    $("pl-status").textContent = n >= datos.total ? `Listo: los ${datos.total} productos estan confirmados.` : `Confirmados ${n} de ${datos.total}.`;
   }
 
   function render() {
@@ -116,6 +119,35 @@
     const lista = $("pl-lista");
     lista.replaceChildren();
     if (!datos.plantilla.hay) return;
+    if (datos.propuestos.length) {
+      const sec = el("div", "ped-sec pl-ia");
+      sec.appendChild(el("h2", null, `La IA unio ${datos.propuestos.length} productos`));
+      sec.appendChild(el("p", "ped-ayuda", "Esta segura de estos. Mira la lista y, si estan bien, confirmalos con un toque. Si alguno esta mal, toca Cambiar."));
+      const ok = boton(`Estan bien: confirmar los ${datos.propuestos.length}`, "primary pl-ok", async () => {
+        ok.disabled = true;
+        if (await post(`/api/planillas/${prov}/confirmar`, {})) load(); else ok.disabled = false;
+      });
+      sec.appendChild(ok);
+      const det = el("details");
+      det.appendChild(el("summary", null, "Ver la lista"));
+      for (const u of datos.propuestos) {
+        const fila = el("div", "ped-item");
+        fila.appendChild(el("span", "n", `${u.producto} = ${u.codigo ? u.descripcion || u.codigo : "no esta en la planilla"}`));
+        fila.appendChild(boton("Cambiar", "", async () => { if (await post(`/api/planillas/${prov}/olvidar`, { sku: u.sku })) load(); }));
+        det.appendChild(fila);
+      }
+      sec.appendChild(det);
+      lista.appendChild(sec);
+    }
+    if (datos.dudas.length) {
+      const sec = el("div", "ped-sec");
+      sec.appendChild(el("h2", null, `La IA tiene dudas en ${datos.dudas.length}`));
+      sec.appendChild(el("p", "ped-ayuda", "Toca el correcto. Si no estas segura, dejalo para despues: ese producto va en el Excel de siempre."));
+      const grid = el("div", "ped-grid");
+      for (const f of datos.dudas) grid.appendChild(cardFalta(f));
+      sec.appendChild(grid);
+      lista.appendChild(sec);
+    }
     if (datos.faltan.length) {
       const sec = el("div", "ped-sec");
       sec.appendChild(el("h2", null, "Sin unir"));
@@ -127,7 +159,7 @@
     }
     if (datos.unidos.length) {
       const det = el("details", "ped-sec");
-      det.appendChild(el("summary", null, `Ya unidos (${datos.unidos.length})`));
+      det.appendChild(el("summary", null, `Ya confirmados (${datos.unidos.length})`));
       for (const u of datos.unidos) {
         const fila = el("div", "ped-item");
         fila.appendChild(el("span", "n", `${u.producto} = ${u.codigo ? u.descripcion || u.codigo : "no esta en la planilla"}`));
