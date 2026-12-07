@@ -22,7 +22,8 @@ Francisco: "mantenlo simple"; Claude evalua costo/beneficio.
    almendras". Para San Jorge no se dice la sucursal (es lo normal).
 4. Preguntar lo pendiente: "que falta", "que hay pendiente" -> lee hasta 5 items abiertos de la
    lista pedida (o de todas), mas nuevos primero, y dice cuantos quedan.
-5. Si el servidor no responde o falla: "No pude guardarlo, anotalo en el cuaderno". Nunca decir
+5. Si el servidor no responde o falla: "No pude guardarlo, mandaselo al asistente de Telegram"
+   (Francisco 07/12: el respaldo es el bot, no el cuaderno). Nunca decir
    "anote" si no se guardo.
 6. Lo anotado lo usan: el bot de Telegram (avisa a Tati, tacha con botones) y el piloto del lunes
    (lee Faltantes para sugerir el pedido). Esas dos partes se construyen con el bot y el piloto;
@@ -71,7 +72,7 @@ Francisco: "mantenlo simple"; Claude evalua costo/beneficio.
   "Alexa, abri Buena Vida" -> "faltan almendras". Nombre de invocacion: "buena vida".
 - Clasificacion por palabras en el servidor (un solo lugar para ajustar reglas). Las palabras de
   sucursal ("para el Trebol") se sacan del texto guardado.
-- Cada item guarda: id, texto, lista, sucursal, origen ("alexa"), fecha/hora, estado (abierto/hecho),
+- Cada item guarda: id, texto, lista, sucursal, origen ("alexa" o "telegram"), fecha/hora, estado (abierto/hecho),
   quien lo cerro y cuando.
 - Endpoints (con token): POST /api/pendientes (crea, devuelve lista y sucursal para la
   confirmacion), GET /api/pendientes?lista=&sucursal=&estado=abierto (leer), POST
@@ -105,6 +106,14 @@ Francisco: "mantenlo simple"; Claude evalua costo/beneficio.
 - Prueba de unas 30 frases distintas (como las diria alguien apurado) antes del Echo.
 - Cartel para pegar al lado del Echo: ASISTENTE V2/alexa-prueba/cartel-comandos.html (version de
   prueba; se reimprime despues de probar las frases en el Echo).
+
+## El bot de Telegram (Francisco 07/12)
+
+- El bot tiene las mismas funciones que la habilidad (anotar, preguntar lo pendiente) y mas:
+  tachar con botones y IA propia (como el Turnero) para entender frases libres. Es el respaldo
+  cuando Alexa falla. Se disena aparte, despues de esta entrega.
+- Para que el bot use la misma lista: POST /api/pendientes acepta "lista" y "sucursal" opcionales
+  (si vienen, no se clasifica por palabras; la IA del bot ya decidio) y "origen".
 
 ## Para el que lo construye
 
