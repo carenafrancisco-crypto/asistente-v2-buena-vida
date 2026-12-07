@@ -61,12 +61,15 @@ def _palabras(texto: str) -> set[str]:
 
 def _medidas(texto: str) -> set[tuple[str, float]]:
     medidas = set()
-    for numero, unidad in re.findall(r"\b(\d+(?:[.,]\d+)?)\s*(kg|gr|g|cc|ml|l)\b", texto):
+    patron = r"(?<![a-z0-9])(?:x\s*)?(\d+(?:[.,]\d+)?)\s*(kg|grs?|g|cc|ml|lts?|l)\b"
+    for numero, unidad in re.findall(patron, texto):
         valor = float(numero.replace(",", "."))
-        tipo = "peso" if unidad in ("kg", "gr", "g") else "volumen"
-        if unidad in ("kg", "l"):
+        tipo = "peso" if unidad in ("kg", "gr", "grs", "g") else "volumen"
+        if unidad in ("kg", "l", "lt", "lts"):
             valor *= 1000
         medidas.add((tipo, valor))
+    for numero in re.findall(r"(?<![a-z0-9])x\s*(\d+(?:[.,]\d+)?)\b", texto):
+        medidas.add(("sin_unidad", float(numero.replace(",", "."))))
     return medidas
 
 

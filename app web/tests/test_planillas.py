@@ -3,7 +3,7 @@ import io
 import httpx
 from openpyxl import Workbook, load_workbook
 
-from app.services.planillas.llenar import TAHONA_URL, bajar_tahona, leer_productos, llenar, sugerir
+from app.services.planillas.llenar import TAHONA_URL, _medidas, bajar_tahona, leer_productos, llenar, sugerir
 
 
 def plantilla(proveedor):
@@ -109,6 +109,32 @@ def test_sugerir_admite_un_nombre_con_una_sola_palabra_util():
     productos = [{"codigo": "05", "descripcion": "Avena fina", "presentacion": "500 g"}]
     resultado = sugerir([{"sku": "A", "producto": "AVENA"}], productos)
     assert resultado[0]["candidatos"][0]["codigo"] == "05"
+
+
+def test_sugerir_reconoce_medidas_pegadas_a_x():
+    productos = [
+        {"codigo": "A", "descripcion": "Aldana - Bizcochitos dulces", "presentacion": "160 g"},
+        {"codigo": "B", "descripcion": "Aldana - Alfajor santafesino", "presentacion": "6 x 50 g"},
+        {"codigo": "C", "descripcion": "Aldana - Pan rallado", "presentacion": "380 g"},
+        {"codigo": "D", "descripcion": "Aldana - Bizcochitos dulces", "presentacion": "500 g"},
+        {"codigo": "E", "descripcion": "Aldana - Pan rallado", "presentacion": "500 g"},
+    ]
+    items = [
+        {"sku": "1", "producto": "ALDANA BIZCOCHITOS DULCES X160GR"},
+        {"sku": "2", "producto": "ALDANA PAN RALLADO X 380GR"},
+    ]
+    sugerencias = sugerir(items, productos)
+    assert sugerencias[0]["candidatos"][0]["codigo"] == "A"
+    assert sugerencias[1]["candidatos"][0]["codigo"] == "C"
+
+
+def test_medidas_con_y_sin_unidad():
+    assert ("peso", 160) in _medidas("x160grs")
+    assert ("peso", 1500) in _medidas("1,5 kg")
+    assert ("volumen", 500) in _medidas("500cc")
+    assert ("volumen", 1000) in _medidas("1 lt")
+    assert ("sin_unidad", 100) in _medidas("x100")
+    assert not (_medidas("x100") & _medidas("100 g"))
 
 
 def verificar_solo_celdas(xlsx_original, xlsx_nuevo, cambios):
