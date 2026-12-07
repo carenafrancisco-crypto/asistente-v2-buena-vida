@@ -385,6 +385,11 @@ def build_order_review(mode: str, location: str, week: int, threshold: float, su
             both = alt not in ("", "nan")
             alt_supplier = alt if both else ""
 
+        # Segundo proveedor de la planilla, este habilitado o no esta semana (para "pedirselo a otro" si no llega).
+        p1, p2 = str(row.get("Proveedor", "")).strip(), str(row.get("Proveedor2", "")).strip()
+        otro = p2 if p1.upper() == supplier.upper() else p1
+        second_supplier = "" if otro.upper() in ("", "NAN", supplier.upper()) else otro
+
         producto = str(row["Producto"])
         # Floats crudos, sin redondear: la desktop no redondea y el string
         # "Stock real" del Excel (f"{x:.1f}") depende del valor exacto.
@@ -396,6 +401,7 @@ def build_order_review(mode: str, location: str, week: int, threshold: float, su
             "supplier": supplier,
             "alt_supplier": alt_supplier,
             "both_available": both,
+            "second_supplier": second_supplier,
             "metodo": metodo,
             "sku": str(row["CODIGO"]),
             "product": producto,

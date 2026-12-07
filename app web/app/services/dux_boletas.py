@@ -22,9 +22,14 @@ def _norm(s: str) -> str:
     return " ".join(s.upper().replace(",", " ").split())
 
 
+# Nombre en la planilla -> nombre en Dux, cuando no son iguales (medido 07/12 con 60 dias de compras).
+ALIAS = {"LOW CARB": "LOW CARB PANIFICACIONES", "PISTACHO": "PISTACHO DANIELA NOVERO"}
+
+
 def mismo_proveedor(nuestro: str, dux: str) -> bool:
+    """Igualdad exacta (sin acentos ni comas) o alias. Nada de "contiene": REAL esta dentro de CEREAL."""
     a, b = _norm(nuestro), _norm(dux)
-    return bool(a and b) and (a == b or (len(a) >= 4 and a in b) or (len(b) >= 4 and b in a))
+    return bool(a) and (a == b or _norm(ALIAS.get(a, "")) == b)
 
 
 def bajar_compras(desde: str, hasta: str) -> list[dict]:
@@ -57,9 +62,9 @@ def bajar_compras(desde: str, hasta: str) -> list[dict]:
 
 
 def cruzar(pedido: dict, compras: list[dict]) -> dict:
-    """Boletas del mismo proveedor y sucursal, del dia antes de mandarlo a 10 dias despues. Varias boletas se suman."""
+    """Boletas del mismo proveedor y sucursal, desde que se genero hasta 10 dias despues de mandarlo. Varias se suman."""
     mandado = datetime.strptime(pedido["mandado"][:10], "%Y-%m-%d")
-    desde = (mandado - timedelta(days=1)).strftime("%Y-%m-%d")
+    desde = pedido["creado"][:10]  # una boleta de antes de generar el pedido es de la entrega anterior
     hasta = (mandado + timedelta(days=10)).strftime("%Y-%m-%d")  # que no se mezcle con el pedido de la semana siguiente
     sucs = SUCURSALES.get(pedido["sucursal"], set())
     boletas = [c for c in compras
@@ -90,7 +95,6 @@ def boletas_de(pedidos: list[dict]) -> dict:
     """Para la pantalla: {pedido_id: cruce}. Si no hay token de Dux, no hace nada."""
     if not get_settings().dux_token or not pedidos:
         return {"disponible": False, "pedidos": {}}
-    desde = min(p["mandado"][:10] for p in pedidos)
-    desde = (datetime.strptime(desde, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
+    desde = min(p["creado"][:10] for p in pedidos)
     compras = bajar_compras(desde, datetime.now().strftime("%Y-%m-%d"))
     return {"disponible": True, "pedidos": {p["id"]: cruzar(p, compras) for p in pedidos}}

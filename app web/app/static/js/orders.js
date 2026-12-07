@@ -146,7 +146,7 @@
     state = data.items.map((it, i) => ({
       id: i,
       origSupplier: it.supplier, supplier: it.supplier,
-      altSupplier: it.alt_supplier || "", bothAvailable: !!it.both_available,
+      altSupplier: it.alt_supplier || "", bothAvailable: !!it.both_available, secondSupplier: it.second_supplier || "",
       product: it.product, sku: it.sku,
       stockReal: it.stock_real, stockRealStr: it.stock_real_str, stockIdeal: it.stock_ideal,
       esFrac: !!it.es_frac, step: it.step || (it.es_frac ? 0.5 : 1.0),
@@ -232,7 +232,7 @@
         body: JSON.stringify({
           mode: MODE, location: loaded.location, week: loaded.week, stock_fecha: controls.dataset.stock || "",
           items: sel.map((s) => ({ supplier: s.supplier, product: s.product, sku: s.sku || "", qty: s.qty,
-            original_qty: s.origQty, alt_supplier: s.supplier === s.origSupplier ? s.altSupplier : s.origSupplier,
+            original_qty: s.origQty, alt_supplier: s.supplier === s.origSupplier ? (s.altSupplier || s.secondSupplier) : s.origSupplier,
             es_frac: s.esFrac, stock_real: s.stockReal, stock_ideal: s.stockIdeal })),
         }),
       });
