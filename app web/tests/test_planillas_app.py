@@ -108,3 +108,56 @@ def test_subir_archivo_malo_no_pisa(servidor):
     assert r.status_code == 400 and "Excel" in r.json()["detail"]
     assert plantillas.leer("TAHONA") == tahona_xlsx()
     assert client.get("/planillas").status_code == 200
+
+
+# ---- planilla en el zip del pedido ----
+import zipfile  # noqa: E402
+
+from app.services.planillas import pedido  # noqa: E402
+
+
+def _zip(**archivos) -> bytes:
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        for n, d in archivos.items():
+            z.writestr(n, d)
+    return b.getvalue()
+
+
+PAYLOAD = {"location": "san-jorge", "items": [
+    {"supplier": "TAHONA", "product": "Producto 1", "sku": "S1", "qty": 3},
+    {"supplier": "TAHONA", "product": "Producto 2", "sku": "S2", "qty": 1},
+    {"supplier": "OTRO", "product": "Nada", "sku": "S9", "qty": 5}]}
+
+
+def test_suma_planilla_sin_tocar_el_excel_de_siempre():
+    plantillas.guardar("TAHONA", tahona_xlsx())
+    store.unir_planilla("TAHONA", "S1", "0001", "Marca1 - Producto 1", "tati")
+    original = _zip(**{"PEDIDO - TAHONA.xlsx": b"excel de siempre"})
+    nuevo, aviso = pedido.sumar(original, PAYLOAD)
+    z = zipfile.ZipFile(io.BytesIO(nuevo))
+    assert z.read("PEDIDO - TAHONA.xlsx") == b"excel de siempre"
+    ws = openpyxl.load_workbook(io.BytesIO(z.read("PLANILLA TAHONA - para mandar.xlsx"))).active
+    assert ws["E9"].value == 3 and ws["F9"].value == "=D9*E9"
+    assert "1 de 2 productos no se cargaron" in aviso
+
+
+def test_sin_planilla_avisa_y_no_cambia_nada():
+    original = _zip(**{"PEDIDO - TAHONA.xlsx": b"x"})
+    nuevo, aviso = pedido.sumar(original, PAYLOAD)
+    assert nuevo == original and "todavia no hay planilla" in aviso
+    assert pedido.sumar(original, {"items": [{"supplier": "OTRO", "product": "x", "qty": 1}]}) == (original, "")
+
+
+def test_si_la_planilla_falla_sale_el_zip_de_siempre(monkeypatch):
+    s = get_settings()
+    monkeypatch.setattr(s, "auth_enabled", False)
+
+    def explota(*a, **k):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(pedido, "sumar", explota)
+    r = client.post("/orders/export", json={"mode": "extraordinary", "location": "san-jorge", "week": 1,
+                                            "items": [{"supplier": "TAHONA", "product": "Pan", "sku": "S1", "qty": 2}]})
+    assert r.status_code == 200 and "Excel de siempre" in r.headers["X-Planillas"]
+    assert zipfile.ZipFile(io.BytesIO(r.content)).namelist() == ["PEDIDO - TAHONA.xlsx"]

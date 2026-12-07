@@ -309,8 +309,13 @@ def order_export(
 async def order_export_selection(request: Request) -> Response:
     payload = await request.json()
     zip_bytes, filename = build_orders_zip_from_selection(payload)
+    try:  # planilla del distribuidor como archivo extra; si falla, va el zip de siempre
+        from app.services.planillas.pedido import sumar
+        zip_bytes, aviso = sumar(zip_bytes, payload)
+    except Exception:  # noqa: BLE001
+        aviso = "No se pudo armar la planilla del distribuidor: usa el Excel de siempre."
     return Response(
         content=zip_bytes,
         media_type="application/zip",
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={"Content-Disposition": f'attachment; filename="{filename}"', "X-Planillas": aviso},
     )

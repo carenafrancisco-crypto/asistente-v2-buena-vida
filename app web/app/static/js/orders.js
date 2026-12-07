@@ -404,7 +404,7 @@
       mode: MODE, location: loaded.location, week: loaded.week,
       supplier: loaded.supplier,
       include_stock_real: $("opt-stock").checked,
-      items: sel.map((s) => ({ supplier: s.supplier, product: s.product, stock_real: s.stockReal, es_frac: s.esFrac, qty: s.qty })),
+      items: sel.map((s) => ({ supplier: s.supplier, product: s.product, sku: s.sku || "", stock_real: s.stockReal, es_frac: s.esFrac, qty: s.qty })),
     };
     const btn = $("modal-gen"); btn.disabled = true; btn.textContent = "Generando...";
     try {
@@ -418,7 +418,9 @@
       const link = document.createElement("a"); link.href = url; link.download = m ? m[1] : "pedidos.zip";
       document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
       $("modal").hidden = true;
-      guardarGenerado(sel);
+      await guardarGenerado(sel);
+      const aviso = res.headers.get("X-Planillas");
+      if (aviso) $("status").textContent += " " + aviso;
     } catch (e) { alert("No se pudo armar el pedido. Proba de nuevo."); }
     finally { btn.disabled = false; btn.textContent = "Confirmar y generar"; }
   }
