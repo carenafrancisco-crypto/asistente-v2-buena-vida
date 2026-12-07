@@ -1,8 +1,9 @@
 import io
 
+import httpx
 from openpyxl import Workbook, load_workbook
 
-from app.services.planillas.llenar import leer_productos, llenar, sugerir
+from app.services.planillas.llenar import TAHONA_URL, bajar_tahona, leer_productos, llenar, sugerir
 
 
 def plantilla(proveedor):
@@ -140,3 +141,15 @@ def test_llenar_vitalia_cliente_fecha_y_cantidad():
     hoja = verificar_solo_celdas(original, resultado["xlsx"], {"A5", "C1", "E1"})
     assert (hoja["A5"].value, hoja["C1"].value, hoja["E1"].value) == (4, "Buena Vida", "2026-12-07")
     assert hoja["F5"].value == "=A5*E5"
+
+
+def test_bajar_tahona_sin_internet(monkeypatch):
+    llamadas = []
+
+    def fake_get(url, timeout):
+        llamadas.append((url, timeout))
+        return httpx.Response(200, content=b"xlsx", request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(httpx, "get", fake_get)
+    assert bajar_tahona() == b"xlsx"
+    assert llamadas == [(TAHONA_URL, 30)]

@@ -2,7 +2,11 @@ import io
 import re
 import unicodedata
 
+import httpx
 from openpyxl import load_workbook
+
+
+TAHONA_URL = "https://docs.google.com/spreadsheets/d/1iMgie9d-_IhnSMq6pz41KgzA7Udc5Vhl/export?format=xlsx"
 
 
 def _columnas(proveedor: str) -> tuple[int, int, int, int, int]:
@@ -124,3 +128,9 @@ def llenar(xlsx: bytes, proveedor: str, items: list[dict], mapa: dict[str, str],
     libro.save(salida)
     return {"xlsx": salida.getvalue(), "cargados": cargados, "sin_mapa": sin_mapa,
             "no_esta": no_esta, "avisos": avisos}
+
+
+def bajar_tahona() -> bytes:
+    respuesta = httpx.get(TAHONA_URL, timeout=30)
+    respuesta.raise_for_status()
+    return respuesta.content
