@@ -51,6 +51,27 @@ Francisco lo dijo muchas veces y estaba anotado solo para el piloto de carritos.
 5. Foto de la boleta -> se compara con lo pedido; proveedor que falla seguido -> sugerir otro.
 6. Resumen del viernes: que falto, que sobro, plata parada -> community manager para promos.
 
+**Mas pedidos de Francisco para el bot (07/12):**
+- Corregir stock desde el bot ("hay 900 huevos, no 9000"). Si no se puede, que pregunte "lo cambio
+  o no". Dux NO deja escribir la cantidad de stock por API (medido 19/10, ver `API DE DUX - la v2,
+  medido...md`); si deja escribir minimo e ideal. => la correccion queda anotada, la app la usa
+  para el pedido al toque, y va a una lista "corregir en Dux" con boton "ya lo corregi"; al otro
+  dia se verifica contra Dux.
+- Botoneras bien pensadas (nada de charla que meta dudas o controversia).
+- El empleado no esta al pedo: no atosigarlo, tono amigable, guiarlo, "cuando puedas".
+  Prioridades: urgente / en el dia / en la semana.
+- Microapps dentro del bot. Ej: test de salud de stock: "podes hacer un test?" -> si dice que si,
+  le manda 5 a 10 productos para contar; de paso se corrige el stock, sobre todo lo importante.
+
+**Ideas de Claude para el bot (07/12, sin aprobar):** juntar pedidos en 1 mensaje a la manana y
+1 a la tarde (no de a uno), boton "mas tarde"; test de stock elige mezcla de los que mas se venden
++ sospechosos (negativos, se vendian y pararon, numeros raros) + algunos al azar; microapps
+"llego un pedido" (checklist con botones + foto boleta), "se termino algo" (-> pendiente del
+proximo pedido), "audio al bot" (lo transcribe y lo anota: reemplaza a la lista de Alexa);
+nota de salud del stock por sucursal (% de conteos que dieron bien) para que Tati vea si puede
+confiar; agradecer y mostrar para que sirvio ("con esto el pedido del lunes sale mejor").
+Alexa: habilidad propia = "Alexa, abri Buena Vida" + "anota que faltan almendras" (incomodo).
+
 ## LOS LUNES EL PILOTO ARMA LA SEMANA (Francisco y Tati, 2026-12-06) - ES LA ETAPA 2, PANTALLA = APP WEB
 
 1. Lunes a la manana (solo lunes) se abre solo el piloto (tarea programada de Windows; si la compu
