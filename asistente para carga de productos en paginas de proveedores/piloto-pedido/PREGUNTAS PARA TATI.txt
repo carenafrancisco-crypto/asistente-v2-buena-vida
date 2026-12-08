@@ -12,6 +12,47 @@ Cuando contestes, cambia `[ ] PENDIENTE` por `[x] CONTESTADA`.
 
 ---
 
+## 2026-12-07 - CONSCIENCIA VEGANA EL TREBOL - PREGUNTAR AL ABRIR EL PILOTO
+
+El carrito quedo armado el 7/12 ($547.920, 55 productos) y Tati no lo compro todavia.
+Al abrir el piloto, hacerle estas 3 preguntas ANTES que nada, y aplicar lo que conteste en
+el carrito de CV El Trebol (puerto 9222).
+
+### [ ] PENDIENTE - P-031 - VENTO ALFAJORES (chocolate blanco con DDL y pistacho)
+
+Vos pedis: 5 del de chocolate blanco con DDL y 6 del de pistacho.
+No los cargue por el calor (lo que dijiste el 1/12).
+En la web: "Caja x6u - Alfajor KETO DDL y CHOCOLATE BLANCO - Vento" a $13.750 la caja.
+El de pistacho hoy no tiene stock.
+
+Pregunta: cargo 1 caja de 6 del de chocolate blanco con DDL, o no?
+
+RESPUESTA:
+
+---
+
+### [ ] PENDIENTE - P-032 - SRI SRI PASTA DENTAL AYURVEDICA 200G
+
+Cargue "Pasta dental cuidado total x200g - Sri Sri" ($10.067). El 14/09 dijiste que
+Consciencia solo trae la pasta clasica verde, y supongo que es esta, pero no lo comprobe.
+
+Pregunta: la "cuidado total" es la misma que vos pedis como "ayurvedica"? Si no, la saco.
+
+RESPUESTA:
+
+---
+
+### [ ] PENDIENTE - P-033 - FELICES LAS VACAS KARNEVIL PARTY X4U
+
+Vos pedis 1. Ya no esta en la web. Esta la "Hamburguesas KARNEVIL x2u - Felices" ($2.786),
+que ya esta cargada x2 por su propia linea del pedido.
+
+Pregunta: sumo 2 paquetes mas de la x2 para reemplazar la Party x4? O la dejo afuera?
+
+RESPUESTA:
+
+---
+
 ## PEPINO - cambio el tamaño del producto
 
 ### [X] PENDIENTE - P-001 - SRI SRI PASTA DENTAL ULTRA BLANQUEADORA
