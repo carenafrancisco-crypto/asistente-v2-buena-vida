@@ -64,3 +64,14 @@ def test_pagina():
     sesion()
     r = client.get("/pedidos")
     assert r.status_code == 200 and "Pedidos en camino" in r.text
+
+
+def test_doble_llego_devuelve_conflicto():
+    sesion()
+    p = client.post("/api/pedidos/generados", json=BODY).json()["pedidos"][0]
+    client.post(f"/api/pedidos/{p['id']}/mandado")
+    assert client.post(f"/api/pedidos/{p['id']}/llego", json={"faltaron": []}).status_code == 200
+    r = client.post(f"/api/pedidos/{p['id']}/llego", json={"faltaron": [p["items"][0]["id"]]})
+    assert r.status_code == 409
+    assert client.post(f"/api/pedidos/{p['id']}/mandado").status_code == 409
+    assert client.post("/api/pedidos/999/llego", json={"faltaron": []}).status_code == 404

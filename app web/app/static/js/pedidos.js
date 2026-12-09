@@ -28,8 +28,15 @@
   }
 
   async function post(url, body) {
-    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+    let r;
+    try {
+      r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+    } catch (e) { // sin internet: puede que se haya guardado igual; al recargar se ve como quedo
+      $("ped-status").textContent = "Sin conexion. Cuando vuelva internet, toca de nuevo.";
+      return null;
+    }
     if (r.status === 401) { window.location.href = "/login?next=/pedidos"; return null; }
+    if (r.status === 409) { $("ped-status").textContent = "Otra persona ya lo marco. Asi quedo."; load(); return null; }
     if (!r.ok) { $("ped-status").textContent = "No se pudo guardar. Proba de nuevo."; return null; }
     return r.json();
   }

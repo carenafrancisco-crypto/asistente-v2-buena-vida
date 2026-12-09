@@ -144,32 +144,44 @@ def listar(sucursal: str | None = None, dias_cerrados: int = 14) -> dict:
             "llegados": llegados}
 
 
+class YaCambio(Exception):
+    """Otra persona ya lo marco (otra pestana u otro celular): no se pisa lo que eligio."""
+
+
+def _cambiar(c: sqlite3.Connection, sql: str, args: tuple, pedido_id: int) -> bool:
+    """False si el pedido no existe; YaCambio si existe pero ya no estaba en el estado esperado."""
+    if c.execute(sql, args).rowcount:
+        return True
+    if c.execute("SELECT 1 FROM pedidos WHERE id = ?", (pedido_id,)).fetchone():
+        raise YaCambio
+    return False
+
+
 def marcar_mandado(pedido_id: int, quien: str) -> dict | None:
     with _db() as c:
-        c.execute("UPDATE pedidos SET estado = 'mandado', mandado = ?, mandado_por = ? WHERE id = ? AND estado = 'generado'",
-                  (_ahora(), quien, pedido_id))
+        _cambiar(c, "UPDATE pedidos SET estado = 'mandado', mandado = ?, mandado_por = ? WHERE id = ? AND estado = 'generado'",
+                 (_ahora(), quien, pedido_id), pedido_id)
     return uno(pedido_id)
 
 
 def descartar(pedido_id: int, quien: str) -> dict | None:
     """'No lo mande': sale de la lista sin contar faltantes."""
     with _db() as c:
-        c.execute("UPDATE pedidos SET estado = 'descartado', cerrado = ?, nota = ? WHERE id = ? AND estado IN ('generado', 'mandado')",
-                  (_ahora(), f"descartado por {quien}", pedido_id))
+        _cambiar(c, "UPDATE pedidos SET estado = 'descartado', cerrado = ?, nota = ? WHERE id = ? AND estado IN ('generado', 'mandado')",
+                 (_ahora(), f"descartado por {quien}", pedido_id), pedido_id)
     return uno(pedido_id)
 
 
 def marcar_llego(pedido_id: int, quien: str, faltaron: list[int]) -> tuple[dict | None, list[dict]]:
     """Lo que no vino queda marcado. Si tiene segundo proveedor, va a Pendientes para pedirselo a ese."""
     with _db() as c:
-        p = c.execute("SELECT * FROM pedidos WHERE id = ?", (pedido_id,)).fetchone()
-        if p and p["estado"] == "mandado":
-            c.execute("UPDATE pedidos SET estado = 'llego', llego = ?, llego_por = ? WHERE id = ?", (_ahora(), quien, pedido_id))
-            ids = [int(i) for i in faltaron]
-            if ids:
-                c.execute(f"UPDATE pedido_items SET falto = 1 WHERE pedido_id = ? AND id IN ({','.join('?' * len(ids))})",
-                          [pedido_id, *ids])
-    return uno(pedido_id), (mandar_faltantes(pedido_id) if p else [])
+        existe = _cambiar(c, "UPDATE pedidos SET estado = 'llego', llego = ?, llego_por = ? WHERE id = ? AND estado = 'mandado'",
+                          (_ahora(), quien, pedido_id), pedido_id)
+        ids = [int(i) for i in faltaron]
+        if existe and ids:
+            c.execute(f"UPDATE pedido_items SET falto = 1 WHERE pedido_id = ? AND id IN ({','.join('?' * len(ids))})",
+                      [pedido_id, *ids])
+    return uno(pedido_id), (mandar_faltantes(pedido_id) if existe else [])
 
 
 def mandar_faltantes(pedido_id: int | None = None) -> list[dict]:

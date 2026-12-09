@@ -70,8 +70,29 @@ def test_llego_con_faltantes_va_a_pendientes_solo_si_hay_segundo_proveedor():
 
 def test_llego_sin_mandar_no_hace_nada():
     p = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])[0]
-    pedido, nuevos = store.marcar_llego(p["id"], "tati", [p["items"][0]["id"]])
-    assert pedido["estado"] == "generado" and nuevos == []
+    with pytest.raises(store.YaCambio):
+        store.marcar_llego(p["id"], "tati", [p["items"][0]["id"]])
+    pedido = store.uno(p["id"])
+    assert pedido["estado"] == "generado" and not any(i["falto"] for i in pedido["items"])
+
+
+def test_segundo_llego_no_pisa_lo_que_eligio_el_primero():
+    p = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:2])[0]
+    store.marcar_mandado(p["id"], "tati")
+    store.marcar_llego(p["id"], "tati", [p["items"][0]["id"]])
+    with pytest.raises(store.YaCambio):
+        store.marcar_llego(p["id"], "otra", [p["items"][1]["id"]])
+    assert [i["falto"] for i in store.uno(p["id"])["items"]] == [1, 0]
+
+
+def test_mandar_o_descartar_algo_ya_cerrado_avisa():
+    p = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1])[0]
+    store.descartar(p["id"], "tati")
+    with pytest.raises(store.YaCambio):
+        store.marcar_mandado(p["id"], "otra")
+    with pytest.raises(store.YaCambio):
+        store.descartar(p["id"], "otra")
+    assert store.marcar_mandado(999, "tati") is None
 
 
 def test_faltante_de_otro_pedido_no_se_marca():

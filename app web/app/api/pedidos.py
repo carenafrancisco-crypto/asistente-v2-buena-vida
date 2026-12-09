@@ -85,17 +85,29 @@ def _existe(pedido: dict | None) -> dict:
     return pedido
 
 
+YA_CAMBIO = "Otra persona ya lo marco. Mira como quedo."
+
+
 @router.post("/{pedido_id}/mandado")
 def mandado(pedido_id: int, request: Request) -> dict:
-    return {"pedido": _existe(store.marcar_mandado(pedido_id, persona(request)))}
+    try:
+        return {"pedido": _existe(store.marcar_mandado(pedido_id, persona(request)))}
+    except store.YaCambio:
+        raise HTTPException(409, YA_CAMBIO)
 
 
 @router.post("/{pedido_id}/descartar")
 def descartar(pedido_id: int, request: Request) -> dict:
-    return {"pedido": _existe(store.descartar(pedido_id, persona(request)))}
+    try:
+        return {"pedido": _existe(store.descartar(pedido_id, persona(request)))}
+    except store.YaCambio:
+        raise HTTPException(409, YA_CAMBIO)
 
 
 @router.post("/{pedido_id}/llego")
 def llego(pedido_id: int, body: Llego, request: Request) -> dict:
-    pedido, pendientes = store.marcar_llego(pedido_id, persona(request), body.faltaron)
+    try:
+        pedido, pendientes = store.marcar_llego(pedido_id, persona(request), body.faltaron)
+    except store.YaCambio:
+        raise HTTPException(409, YA_CAMBIO)
     return {"pedido": _existe(pedido), "pendientes": pendientes}
