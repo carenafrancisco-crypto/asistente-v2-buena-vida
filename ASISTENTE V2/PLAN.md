@@ -141,6 +141,8 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
    la revision propia de Tati manda; boton "No usarlo". Script app web/scripts/subir_borrador.py + leccion L-048 del piloto.
    Probado: pytest 131, jsdom, 390px, generar real local (reemplaza = id del borrador). Falta: publicar; despues, el primer
    lunes real (14/12) el piloto repasa San Jorge y deja el borrador; arranque solo los lunes = tarea de Windows (aparte).
+   ORDEN FRANCISCO 09/12: NO esperar al lunes. Apenas este publicado, prueba HOY como si fuera lunes: el piloto repasa
+   San Jorge (L-044) y deja el borrador real (L-048) en la app; Francisco lo mira. Si esta bien, desde el lunes 14/12 va solo.
 4. Bot de Telegram + mejora 3 (Lo hago yo / Asignado a... / Necesito a Tati). Bloqueado hasta tener el id de Telegram
    de Francisco y Tati (cada uno le escribe una vez a @BuenaVidaasistente_bot).
 5. Semaforo del ideal (paso 3): necesita 1-2 meses de stock_diario, asi que llega solo despues.
