@@ -129,7 +129,9 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
    el cartel "datos cambiaron" y se llenaba el navegador; ahora solo guarda con cambios y borra al generar).
    pytest 123 ok, test jsdom ok, comparador 598 casos en 0 (--sin-codigos-repetidos), navegador a 390px ok.
    Tambien resuelve M4 (el Excel y el guardado usan la misma sucursal/semana capturada al confirmar).
-   FALTA: pasar a main y publicar (el permiso automatico lo freno: necesita OK de Francisco).
+   PUBLICADO 09/12 11:28 (OK de Francisco; main c549b83; backups src.bak-20261209-1128 y *.sqlite.bak-20261209-1128).
+   Verificado: contenedor arriba, /health 200, /orders sin sesion -> login, orders.js nuevo en el contenedor.
+   PASO 2 TERMINADO. SIGUIENTE: paso 3 (piloto de los lunes deja borradores en la app). M4 ya no queda pendiente.
    09/12 servidor: foto del 09/12 OK (3336 x 2 sucursales, sync 05:07). Identica a la del 08/12 (0 productos cambiaron):
    el 08/12 fue feriado. VERIFICAR el 10/12 que la foto del 10 SI difiera de la del 09; si es igual, el sync no trae stock nuevo.
 3. Paso 2 del diseno + mejora 2 de GPT juntos: el piloto de los lunes deja borradores en la app (en el servidor) con las
