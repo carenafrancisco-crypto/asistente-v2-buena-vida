@@ -69,7 +69,7 @@
     tit.append(el("b", "", p.proveedor));
     const pide = p.items.filter((i) => i.cantidad > 0).length;
     const cero = p.items.length - pide;
-    head.append(tit, el("small", "", `${pide} productos para pedir${cero ? `, ${cero} que no pediria` : ""}`
+    head.append(tit, el("small", "", `${pide} ${pide === 1 ? "producto" : "productos"} para pedir${cero ? `, ${cero} que no pediria` : ""}`
       + ` - preparado ${fecha(p.creado)}${p.stock_fecha ? ` con el stock del ${fecha(p.stock_fecha).slice(0, 5)}` : ""}`));
     c.append(head);
     c.append(el("div", "as-estado" + (hecho ? " ok" : ""), hecho ? "Ya lo generaste." : "Sin revisar todavia."));

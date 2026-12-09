@@ -699,3 +699,7 @@ EXTRAORDINARIOS del escritorio (ultimos 8 dias) y saltear esos proveedores. Las 
 Si el script dice SALTEADO: Tati ya genero o mando ese proveedor; no insistir, contarlo en el resumen.
 Tati lo ve en /orders con las cantidades puestas, cambia y genera; al generar queda el id del borrador en
 pedidos.reemplaza: la diferencia borrador vs generado es lo que hay que leer el lunes siguiente para aprender.
+PAGINA /asistente (09/12): Tati entra ahi primero. En el MISMO json mandar "resumen" (texto corto en criollo:
+que repaso y con que ventas, cuantos prepare; "salteados" con el porque de cada uno; "preguntas" para Tati).
+ANTES de armar el lunes: `python -I scripts/subir_borrador.py notas https://erp.buenavidaonline.com` = lo que
+Tati le escribio al asistente por proveedor (y en general). Obedecerlo y contarlo en el resumen.
