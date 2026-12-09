@@ -7,6 +7,76 @@
   const supSel = $("supplier-select"); // solo en el pedido a un proveedor
 
   let state = [];
+  let loadVersion = 0;
+  let baseline = null;
+  let draftWritable = true;
+  let draftDirty = false;
+  let draftWarning = "";
+  const draftStatus = $("draft-status");
+  function draftKey(context) {
+    return "buenaVida.draft.v1." + JSON.stringify([
+      controls.dataset.draftUser, controls.dataset.draftPeriod, MODE,
+      context.location, context.week, context.supplier, context.threshold,
+    ]);
+  }
+  function saveDraft() {
+    if (!loaded || !baseline || !draftWritable) return false;
+    try {
+      localStorage.setItem(draftKey(loaded), JSON.stringify({ baseline, state, stock: $("opt-stock").checked }));
+      draftDirty = false;
+      draftStatus.textContent = draftWarning + "Revision guardada en este navegador.";
+      $("draft-reset").hidden = false;
+      return true;
+    } catch (e) {
+      draftDirty = true;
+      draftStatus.textContent = "No se pudo guardar la revision en este navegador. Mantenela abierta y proba de nuevo al editar.";
+      return false;
+    }
+  }
+  function restoreDraft() {
+    draftWritable = true;
+    draftWarning = "";
+    try {
+      const raw = localStorage.getItem(draftKey(loaded));
+      if (!raw) return;
+      const draft = JSON.parse(raw);
+      if (!Array.isArray(draft.state) || !Array.isArray(draft.baseline)
+          || draft.state.some(s => !Number.isFinite(s.qty) || s.qty < 0 || typeof s.checked !== "boolean")) throw new Error("Invalid draft");
+      const identity = s => JSON.stringify([s.sku, s.product, s.origSupplier]);
+      const saved = new Map();
+      for (const row of draft.state) {
+        const key = identity(row);
+        if (!saved.has(key)) saved.set(key, []);
+        saved.get(key).push(row);
+      }
+      if (JSON.stringify(draft.baseline) !== JSON.stringify(baseline)) {
+        draftWarning = "Los datos cambiaron. Revisa cantidades, productos y proveedores antes de generar. ";
+        window.alert("La planilla o el stock cambiaron desde tu revision. Recuperamos las decisiones de los productos que siguen disponibles. Los nuevos usan la sugerencia actual. Revisa el pedido antes de generar.");
+      }
+      for (const row of state) {
+        const previous = saved.get(identity(row))?.shift();
+        if (!previous) continue;
+        row.qty = previous.qty;
+        row.checked = previous.checked;
+        if (previous.supplier === row.origSupplier || (row.bothAvailable && previous.supplier === row.altSupplier)) row.supplier = previous.supplier;
+      }
+      $("opt-stock").checked = !!draft.stock;
+    } catch (e) {
+      draftWritable = false;
+      draftStatus.textContent = "No se pudo recuperar la revision guardada. Se conserva intacta. Para descartarla, usa Empezar de nuevo.";
+      $("draft-reset").hidden = false;
+    }
+  }
+  window.addEventListener("beforeunload", e => {
+    if (draftDirty) { e.preventDefault(); e.returnValue = ""; }
+  });
+  window.addEventListener("storage", e => {
+    if (loaded && (e.key === draftKey(loaded) || e.key === null)) {
+      draftWritable = false;
+      draftDirty = true;
+      draftStatus.textContent = "Otra pestana cambio esta revision. Recarga para recuperar esa version antes de seguir editando.";
+    }
+  });
 
   const money = (n) => "$" + Math.round(n).toLocaleString("es-AR");
   function fmtQty(v, frac) {
@@ -43,14 +113,9 @@
   }
   // Lo que se uso para cargar la lista: Generar usa esto, nunca lo que este marcado despues.
   let loaded = null;
-  function edited() {
-    return state.some((s) => !s.checked || s.qty !== s.origQty || s.supplier !== s.origSupplier);
-  }
-  // Con la lista cargada, cambiar algo arriba la vuelve a cargar (si no, saldria un pedido mezclado).
   function changeOk() {
-    if (!loaded) return true;
-    if (edited() && !window.confirm("Si cambias esto, la lista se vuelve a cargar y se pierden los cambios que hiciste. Seguimos?")) return false;
-    return true;
+    if (!loaded || !draftDirty) return true;
+    return window.confirm("La revision tiene cambios sin guardar. Cambiar la lista puede perderlos. Continuar?");
   }
   controls.querySelectorAll(".seg").forEach((seg) => {
     seg.querySelectorAll("button").forEach((b) => {
@@ -117,15 +182,22 @@
   }
 
   async function load() {
+    const requestVersion = ++loadVersion;
     const location = segVal("location");
     const week = segVal("week");
     const threshold = segVal("threshold");
     const supplier = supSel ? supSel.value : "";
     if (supSel && !supplier) {
+      loaded = null; state = []; baseline = null;
+      $("btn-gen").disabled = true;
+      $("btn-top").disabled = true;
       results.innerHTML = '<div class="empty">Elegi un proveedor de la lista.</div>';
       return;
     }
-    loaded = null; state = [];
+    const version = requestVersion;
+    loaded = null; state = []; baseline = null;
+    draftStatus.textContent = "";
+    $("draft-reset").hidden = true;
     results.innerHTML = '<div class="hint-row"><span class="spin"></span> Cargando productos...</div>';
     $("status").textContent = "";
     $("btn-gen").disabled = true;
@@ -136,9 +208,12 @@
       const res = await fetch(url);
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      loaded = { location, week: week || "", supplier };
+      if (version !== loadVersion) return;
+      loaded = { location, week: week || "", supplier, threshold };
+      draftDirty = false;
       render(data);
     } catch (e) {
+      if (version !== loadVersion) return;
       results.innerHTML = '<div class="empty">No se pudo leer la planilla. Proba de nuevo en un minuto.</div>';
     }
   }
@@ -155,6 +230,8 @@
       metodo: it.metodo || "", checked: true,
     }));
 
+    baseline = JSON.parse(JSON.stringify(state));
+    restoreDraft();
     results.innerHTML = "";
     const a = data.alertas;
     if (a && (a.total > 0 || (a.sin_dux || []).length)) results.appendChild(alertBar(a));
@@ -163,6 +240,7 @@
     if (state.length === 0) {
       results.appendChild(el(`<div class="empty">No hay nada para pedir en esta sucursal y semana.</div>`));
       $("status").textContent = "";
+      saveDraft();
       return;
     }
 
@@ -226,12 +304,12 @@
   }
 
   // Despues de generar: queda guardado para "Pedidos en camino". Si falla, el pedido ya se bajo igual.
-  async function guardarGenerado(sel) {
+  async function guardarGenerado(sel, context) {
     try {
       const res = await fetch("/api/pedidos/generados", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          mode: MODE, location: loaded.location, week: loaded.week, stock_fecha: controls.dataset.stock || "",
+          mode: MODE, location: context.location, week: context.week, stock_fecha: controls.dataset.stock || "",
           items: sel.map((s) => ({ supplier: s.supplier, product: s.product, sku: s.sku || "", qty: s.qty,
             original_qty: s.origQty, alt_supplier: s.supplier === s.origSupplier ? (s.altSupplier || s.secondSupplier) : s.origSupplier,
             es_frac: s.esFrac, stock_real: s.stockReal, stock_ideal: s.stockIdeal })),
@@ -292,9 +370,13 @@
     plus.addEventListener("click", () => { s.qty = Math.round((s.qty + s.step) * 100) / 100; paint(); refresh(); });
     qin.addEventListener("focus", () => { qin.value = String(s.qty); qin.select(); });
     qin.addEventListener("keydown", (e) => { if (e.key === "Enter") qin.blur(); });
+    qin.addEventListener("input", () => {
+      const value = Number(qin.value.replace(",", "."));
+      if (qin.value.trim() && Number.isFinite(value) && value >= 0) { s.qty = Math.round(value * 100) / 100; refresh(); }
+    });
     qin.addEventListener("blur", () => {
       const v = parseFloat(qin.value.replace(",", "."));
-      if (!isNaN(v) && v >= 0) s.qty = Math.round(v * 100) / 100;
+      if (Number.isFinite(v) && v >= 0) s.qty = Math.round(v * 100) / 100;
       paint(); refresh();
     });
     paint(); qty.append(minus, qin, plus);
@@ -319,7 +401,7 @@
     const card = el(`<section class="ocard"></section>`);
     const head = el(`<div class="ocard-head"></div>`);
     const okwrap = el(`<div class="p-ok"></div>`);
-    const provChk = el(`<input type="checkbox" class="prov-check">`); provChk.checked = true;
+    const provChk = el(`<input type="checkbox" class="prov-check">`); provChk.checked = g.items.some(s => s.checked);
     okwrap.appendChild(provChk);
     const caret = el(`<span class="caret">+</span>`);
     const name = el(`<span class="name"></span>`); name.textContent = g.key;
@@ -374,6 +456,8 @@
 
   function selected() { return state.filter((s) => s.checked && s.qty > 0); }
   function refresh() {
+    draftDirty = true;
+    saveDraft();
     const sel = selected();
     $("m-prod").textContent = sel.length;
     $("m-sup").textContent = new Set(sel.map((s) => s.supplier)).size;
@@ -400,7 +484,8 @@
 
   async function doGenerate() {
     if (!loaded) return;
-    const sel = selected();
+    const context = { ...loaded };
+    const sel = selected().map(row => ({ ...row }));
     const payload = {
       mode: MODE, location: loaded.location, week: loaded.week,
       supplier: loaded.supplier,
@@ -419,7 +504,7 @@
       const link = document.createElement("a"); link.href = url; link.download = m ? m[1] : "pedidos.zip";
       document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
       $("modal").hidden = true;
-      await guardarGenerado(sel);
+      await guardarGenerado(sel, context);
       const aviso = res.headers.get("X-Planillas");
       if (aviso) $("status").textContent += " " + aviso;
     } catch (e) { alert("No se pudo armar el pedido. Proba de nuevo."); }
@@ -428,7 +513,16 @@
 
   $("search-input").addEventListener("input", applyFilter);
   $("search-clear").addEventListener("click", () => { $("search-input").value = ""; applyFilter(); });
-  $("btn-load").addEventListener("click", load);
+  $("btn-load").addEventListener("click", () => { if (changeOk()) load(); });
+  $("opt-stock").addEventListener("change", () => { draftDirty = true; saveDraft(); });
+  $("draft-reset").addEventListener("click", () => {
+    if (!loaded || !window.confirm("Descartar esta revision y volver a las sugerencias actuales?")) return;
+    try {
+      localStorage.removeItem(draftKey(loaded));
+      draftDirty = false;
+      load();
+    } catch (e) { draftStatus.textContent = "No se pudo descartar la revision guardada."; }
+  });
   $("btn-gen").addEventListener("click", openConfirm);
   $("modal-cancel").addEventListener("click", () => { $("modal").hidden = true; });
   $("modal-gen").addEventListener("click", doGenerate);

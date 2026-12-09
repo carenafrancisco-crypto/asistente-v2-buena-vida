@@ -1,0 +1,42 @@
+const {JSDOM} = require('jsdom');
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const root = require('node:path').resolve(__dirname, '..') + '/';
+let html = fs.readFileSync(root+'app/templates/orders/index.html','utf8');
+html = html.slice(html.indexOf('<div class="controls" id="controls"'));
+html = html.replace(/{% for w[\s\S]*?{% endfor %}/, '<button data-val="1" class="on">1</button><button data-val="2">2</button>');
+html = html.replace(/<select id="supplier-select">[\s\S]*?<\/select>/,'').replace(/<div class="controls" id="puntual">[\s\S]*?{% endif %}/,'').replace(/<div class="stock-banner[\s\S]*?{% endif %}/,'');
+html = html.replace(/{{ selected_mode }}/g,'weekly').replace(/{{ draft_user }}/g,'tati').replace(/{{ draft_period }}/g,'2026-12').replace(/{%[\s\S]*?%}/g,'').replace(/{{[\s\S]*?}}/g,'');
+const source = fs.readFileSync(root+'app/static/js/orders.js','utf8');
+const data = {items:[{supplier:'A',alt_supplier:'B',both_available:true,product:'Harina',sku:'0044',stock_real:1,stock_ideal:5,stock_real_str:'1',final_qty:4,original_qty:4},{supplier:'A',product:'Arroz',sku:'2',stock_real:0,final_qty:3,original_qty:3}]};
+const tick = () => new Promise(r=>setTimeout(r,0));
+function page(saved={}, items=data) {
+ const dom = new JSDOM(html,{url:'https://test/orders',runScripts:'outside-only'});
+ const w=dom.window; w.alert=()=>{}; w.confirm=()=>true;
+ Object.entries(saved).forEach(([k,v])=>w.localStorage.setItem(k,v));
+ w.fetch=async url=>({ok:true,json:async()=>url.includes('/faltaron')?{items:[]}:items});
+ w.eval(source);
+ return {w,click:sel=>w.document.querySelector(sel).click(), text:()=>w.document.getElementById('draft-status').textContent, saved:()=>Object.fromEntries(Object.keys(w.localStorage).map(k=>[k,w.localStorage.getItem(k)]))};
+}
+(async()=>{
+ const p=page();p.click('#btn-load');await tick();
+ p.click('.plus');p.click('.p-check');p.click('.prov-toggle');
+ const q=p.w.document.querySelectorAll('.qin')[1];q.value='8,5';q.dispatchEvent(new p.w.Event('input'));
+ const saved=p.saved(); const r=page(saved); r.click('#btn-load');await tick();
+ assert.equal(r.w.document.querySelector('.qin').value,'5');
+ assert.equal(r.w.document.querySelector('.p-check').checked,false);
+ assert.equal(r.w.document.querySelector('.prov-lbl').textContent,'B');
+ assert.equal(r.w.document.querySelectorAll('.qin')[1].value,'8.5');
+ r.click('[data-val="el-trebol"]');await tick();assert.equal(r.w.document.querySelector('.qin').value,'4');
+ r.click('[data-val="san-jorge"]');await tick();assert.equal(r.w.document.querySelector('.qin').value,'5');
+ const changed=structuredClone(data);changed.items[0].stock_real=2;
+ const c=page(saved,changed);let alerts=0;c.w.alert=()=>alerts++;c.click('#btn-load');await tick();assert.equal(alerts,1);assert.match(c.text(),/datos cambiaron/);
+ Object.defineProperty(c.w.Storage.prototype,'setItem',{value(){throw Error('quota')}});c.click('.plus');assert.match(c.text(),/No se pudo guardar/);
+ const corrupt={...saved};const key=Object.keys(saved).find(k=>k.startsWith('buenaVida.draft'));corrupt[key]='bad';
+ const b=page(corrupt);b.click('#btn-load');await tick();assert.match(b.text(),/No se pudo recuperar/);assert.equal(b.w.localStorage.getItem(key),'bad');
+ const race=page();let resolves=[];race.w.fetch=url=> url.includes('/faltaron')?Promise.resolve({ok:true,json:async()=>({items:[]})}):new Promise(resolve=>resolves.push(resolve));
+ race.click('#btn-load');race.click('#btn-load');resolves[1]({ok:true,json:async()=>data});await tick();
+ const stale=structuredClone(data);stale.items[0].final_qty=99;resolves[0]({ok:true,json:async()=>stale});await tick();assert.equal(race.w.document.querySelector('.qin').value,'4');
+ r.w.dispatchEvent(new r.w.StorageEvent('storage',{key,newValue:'{}'}));assert.match(r.text(),/Otra pestana/);r.click('.plus');assert.match(r.text(),/Otra pestana/);
+ console.log('PASS: edits, reload, SKU zeros, supplier, typed input, branches, changed data, quota, corrupt draft, stale response, cross-tab conflict');
+})();

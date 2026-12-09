@@ -17,3 +17,10 @@ ni las carpetas PEDIDOS del escritorio real. Probar con escritorio falso y copia
 - [ ] Verificar: Excel de la pantalla = Excel de app web/desktop (2 sucursales x 4 semanas);
       armar.js encuentra el Excel en escritorio falso; capturas de cada pantalla; git diff vacio en
       desktop, HACER PEDIDO.bat y app web
+
+## Autoguardado aprobado por Francisco (2026-12-08)
+
+- [x] Conservar revision en el navegador por contexto del pedido y periodo.
+- [x] Recuperar cantidades, tildes y proveedor; avisar cambios de datos y errores de guardado.
+- [x] Verificar recarga, sucursales, fallos de almacenamiento y respuestas fuera de orden.
+- [x] Commit/push en gpt/autoguardado-pedidos y entrega escrita para Claude.

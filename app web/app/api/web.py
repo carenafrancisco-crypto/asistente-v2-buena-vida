@@ -5,7 +5,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 
-from app.core.auth import COOKIE, MAX_AGE, anotar_falla, bloqueado, check_login, make_cookie, secret_ok
+from app.core.auth import COOKIE, MAX_AGE, anotar_falla, bloqueado, check_login, make_cookie, secret_ok, session_user
 from app.core.config import get_settings
 from app.services.order_math import sem_actual
 from app.core.db import get_platform_status
@@ -258,6 +258,8 @@ def orders_page(
         "selected_mode": selected_mode,
         "stock": stock_freshness(),
         "current_week": sem_actual(datetime.now().day),
+        "draft_user": session_user(get_settings(), request.cookies.get(COOKIE)) or "local",
+        "draft_period": datetime.now().strftime("%Y-%m"),
     }
     return templates.TemplateResponse("orders/index.html", context)
 
