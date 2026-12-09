@@ -216,12 +216,13 @@
     $("status").textContent = "";
     $("btn-gen").disabled = true;
     $("btn-top").disabled = true;
-    // Lo que preparo el piloto el lunes: solo en el pedido semanal, de esta sucursal y semana. Si falla, sin borrador.
-    const borrP = MODE === "weekly" && !supSel
-      ? fetch("/api/pedidos/borradores?sucursal=" + encodeURIComponent(location))
-        .then((r) => (r.ok ? r.json() : {})).then((d) => (d.pedidos || []).filter((p) => p.semana === String(week || "")))
-        .catch(() => [])
-      : Promise.resolve([]);
+    // Lo que preparo el piloto el lunes, de esta sucursal: en el semanal el de esta semana, por proveedor el de
+    // ese proveedor (Tati arma de a un proveedor). Si falla, sin borrador.
+    const up = (t) => String(t || "").trim().toUpperCase();
+    const borrP = fetch("/api/pedidos/borradores?sucursal=" + encodeURIComponent(location))
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d) => (d.pedidos || []).filter((p) => (supSel ? up(p.proveedor) === up(supplier) : p.semana === String(week || ""))))
+      .catch(() => []);
     try {
       let url = `/api/orders/review?mode=${MODE}&location=${location}&week=${week || 0}&threshold=${threshold}`;
       if (supSel) url += `&supplier=${encodeURIComponent(supplier)}`;
@@ -358,7 +359,7 @@
     const f = (t) => (t ? `${t.slice(8, 10)}/${t.slice(5, 7)} ${t.slice(11, 16)}` : "");
     const bar = el(`<div class="piloto-bar"><strong></strong><span></span><ul></ul><div class="piloto-acc"></div></div>`);
     bar.querySelector("strong").textContent = `El asistente preparo este pedido el ${f(borr[0].creado)}`
-      + (borr[0].stock_fecha ? ` (stock del ${f(borr[0].stock_fecha)})` : "") + ` - ${borr.length} proveedores.`;
+      + (borr[0].stock_fecha ? ` (stock del ${f(borr[0].stock_fecha)})` : "") + (borr.length > 1 ? ` - ${borr.length} proveedores.` : ".");
     bar.querySelector("span").textContent = aplicar
       ? " Las cantidades ya estan puestas y abajo de cada producto dice por que. Cambia lo que quieras y genera."
       : no ? " No lo estas usando: ves la cuenta de la app."

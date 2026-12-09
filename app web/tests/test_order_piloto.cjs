@@ -56,5 +56,20 @@ function page(saved={}, b=borr()) {
  // Sin borrador o si falla: igual que siempre
  const f=page();f.w.fetch=async url=>url.includes('/borradores')?{ok:false,json:async()=>({})}:({ok:true,json:async()=>url.includes('/faltaron')?{items:[]}:data});
  f.click('#btn-load');await tick();await tick();assert.equal(f.bar(),'');assert.deepEqual(f.qty(),['4','3','2']);
- console.log('PASS: applies pilot qty, reasons, extras, keeps Tati edits, opt-out/in, reset, own draft wins, other week, fetch fail');
+ // Pedido a un proveedor (como arma Tati): se ve el borrador de ESE proveedor, sin importar la semana
+ let hs = fs.readFileSync(root+'app/templates/orders/index.html','utf8');
+ hs = hs.slice(hs.indexOf('<div class="controls" id="controls"')).replace(/<div class="seg" data-group="week">[\s\S]*?{% endfor %}\s*<\/div>/,'');
+ hs = hs.replace(/<div class="controls" id="puntual">[\s\S]*?{% endif %}/,'').replace(/<div class="stock-banner[\s\S]*?{% endif %}/,'');
+ hs = hs.replace(/{{ selected_mode }}/g,'supplier').replace(/{{ draft_user }}/g,'tati').replace(/{{ draft_period }}/g,'2026-12').replace(/{%[\s\S]*?%}/g,'').replace(/{{[\s\S]*?}}/g,'');
+ const sup = async (prov) => {
+  const dom=new JSDOM(hs,{url:'https://test/orders?mode=supplier&supplier='+prov,runScripts:'outside-only'});const w=dom.window;w.alert=()=>{};w.confirm=()=>true;
+  const dA={items:data.items.slice(0,2)};
+  w.fetch=async url=>({ok:true,json:async()=>url.includes('/suppliers')?{suppliers:['A','C']}:url.includes('/faltaron')?{items:[]}:url.includes('/borradores')?borr('3'):dA});
+  w.eval(source);await tick();await tick();
+  await tick();await tick();await tick();
+  return {qty:[...w.document.querySelectorAll('.qin')].map(q=>q.value),bar:w.document.querySelector('.piloto-bar')?.textContent||''};
+ };
+ const sa=await sup('A');assert.deepEqual(sa.qty,['7','0']);assert.match(sa.bar,/preparo este pedido el 14\/12 08:10 \(stock del 14\/12 05:04\)\./);
+ const sc=await sup('C');assert.equal(sc.bar,'');assert.deepEqual(sc.qty,['4','3']);
+ console.log('PASS: applies pilot qty, reasons, extras, keeps Tati edits, opt-out/in, reset, own draft wins, other week, fetch fail, supplier mode');
 })();
