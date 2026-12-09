@@ -44,6 +44,19 @@ class Generado(BaseModel):
     items: list[Item]
 
 
+class ItemBorrador(Item):
+    motivo: str = ""
+    duda: str = ""
+
+
+class Borrador(BaseModel):
+    location: Sucursal
+    week: str | int = ""
+    stock_fecha: str = ""
+    notas: dict[str, str] = {}
+    items: list[ItemBorrador]
+
+
 class Llego(BaseModel):
     faltaron: list[int] = []
 
@@ -54,6 +67,18 @@ def generados(body: Generado, request: Request) -> dict:
     pedidos = store.guardar_generado(body.location, body.mode, str(body.week), [i.model_dump() for i in body.items],
                                      quien=quien, stock_fecha=body.stock_fecha)
     return {"pedidos": pedidos}
+
+
+@router.post("/borradores", status_code=201)
+def subir_borrador(body: Borrador) -> dict:
+    """El piloto deja el pedido preparado. No pisa lo que Tati ya genero o mando (vuelve en 'salteados')."""
+    return store.guardar_borrador(body.location, str(body.week), [i.model_dump() for i in body.items],
+                                  stock_fecha=body.stock_fecha, notas=body.notas)
+
+
+@router.get("/borradores")
+def ver_borradores(sucursal: Sucursal) -> dict:
+    return {"pedidos": store.borradores(sucursal)}
 
 
 @router.get("")

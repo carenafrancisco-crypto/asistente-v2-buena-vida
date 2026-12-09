@@ -19,8 +19,9 @@ BASE_DIR = Path(__file__).resolve().parent
 settings = get_settings()
 
 # El token del piloto lee todo, pero solo escribe en esto: la actualizacion de las 5 (cron),
-# armar el Excel (pantalla del asistente) y proponer uniones de planillas (nunca confirmarlas).
-PILOTO_ESCRIBE = re.compile(r"^(/api/sync/run|/orders/export|/api/planillas/[A-Za-z]+/propuestas)$")
+# armar el Excel (pantalla del asistente), proponer uniones de planillas (nunca confirmarlas)
+# y dejar pedidos preparados (borradores: Tati decide y genera).
+PILOTO_ESCRIBE = re.compile(r"^(/api/sync/run|/orders/export|/api/planillas/[A-Za-z]+/propuestas|/api/pedidos/borradores)$")
 
 
 def piloto_puede(request: Request) -> bool:
