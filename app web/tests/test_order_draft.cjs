@@ -34,7 +34,7 @@ function page(saved={}, items=data) {
  Object.defineProperty(c.w.Storage.prototype,'setItem',{value(){throw Error('quota')}});c.click('.plus');assert.match(c.text(),/No se pudo guardar/);
  const corrupt={...saved};const key=Object.keys(saved).find(k=>k.startsWith('buenaVida.draft'));corrupt[key]='bad';
  const b=page(corrupt);b.click('#btn-load');await tick();assert.match(b.text(),/No se pudo recuperar/);assert.equal(b.w.localStorage.getItem(key),'bad');
- const race=page();let resolves=[];race.w.fetch=url=> url.includes('/faltaron')?Promise.resolve({ok:true,json:async()=>({items:[]})}):new Promise(resolve=>resolves.push(resolve));
+ const race=page();let resolves=[];race.w.fetch=url=> url.includes('/faltaron')||url.includes('/borradores')?Promise.resolve({ok:true,json:async()=>({items:[],pedidos:[]})}):new Promise(resolve=>resolves.push(resolve));
  race.click('#btn-load');race.click('#btn-load');resolves[1]({ok:true,json:async()=>data});await tick();
  const stale=structuredClone(data);stale.items[0].final_qty=99;resolves[0]({ok:true,json:async()=>stale});await tick();assert.equal(race.w.document.querySelector('.qin').value,'4');
  r.w.dispatchEvent(new r.w.StorageEvent('storage',{key,newValue:'{}'}));assert.match(r.text(),/Otra pestana/);r.click('.plus');assert.match(r.text(),/Otra pestana/);

@@ -12,6 +12,7 @@
   let draftWritable = true;
   let draftDirty = false;
   let draftWarning = "";
+  let pilotoIds = "";  // ids del borrador del piloto que esta puesto en la revision ("" = no esta)
   const draftStatus = $("draft-status");
   function draftKey(context) {
     return "buenaVida.draft.v1." + JSON.stringify([
@@ -32,7 +33,7 @@
         $("draft-reset").hidden = true;
         return true;
       }
-      localStorage.setItem(draftKey(loaded), JSON.stringify({ baseline, state, stock: $("opt-stock").checked }));
+      localStorage.setItem(draftKey(loaded), JSON.stringify({ baseline, state, stock: $("opt-stock").checked, piloto: pilotoIds }));
       draftDirty = false;
       draftStatus.textContent = draftWarning + "Revision guardada en este navegador.";
       $("draft-reset").hidden = false;
@@ -43,12 +44,13 @@
       return false;
     }
   }
+  // Devuelve null si no habia revision guardada; si habia, de que borrador del piloto salio ("" = de ninguno).
   function restoreDraft() {
     draftWritable = true;
     draftWarning = "";
     try {
       const raw = localStorage.getItem(draftKey(loaded));
-      if (!raw) return;
+      if (!raw) return null;
       const draft = JSON.parse(raw);
       if (!Array.isArray(draft.state) || !Array.isArray(draft.baseline)
           || draft.state.some(s => !Number.isFinite(s.qty) || s.qty < 0 || typeof s.checked !== "boolean")) throw new Error("Invalid draft");
@@ -71,10 +73,12 @@
         if (previous.supplier === row.origSupplier || (row.bothAvailable && previous.supplier === row.altSupplier)) row.supplier = previous.supplier;
       }
       $("opt-stock").checked = !!draft.stock;
+      return draft.piloto || "";
     } catch (e) {
       draftWritable = false;
       draftStatus.textContent = "No se pudo recuperar la revision guardada. Se conserva intacta. Para descartarla, usa Empezar de nuevo.";
       $("draft-reset").hidden = false;
+      return "";
     }
   }
   window.addEventListener("beforeunload", e => {
@@ -212,23 +216,30 @@
     $("status").textContent = "";
     $("btn-gen").disabled = true;
     $("btn-top").disabled = true;
+    // Lo que preparo el piloto el lunes: solo en el pedido semanal, de esta sucursal y semana. Si falla, sin borrador.
+    const borrP = MODE === "weekly" && !supSel
+      ? fetch("/api/pedidos/borradores?sucursal=" + encodeURIComponent(location))
+        .then((r) => (r.ok ? r.json() : {})).then((d) => (d.pedidos || []).filter((p) => p.semana === String(week || "")))
+        .catch(() => [])
+      : Promise.resolve([]);
     try {
       let url = `/api/orders/review?mode=${MODE}&location=${location}&week=${week || 0}&threshold=${threshold}`;
       if (supSel) url += `&supplier=${encodeURIComponent(supplier)}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
+      const borr = await borrP;
       if (version !== loadVersion) return;
       loaded = { location, week: week || "", supplier, threshold };
       draftDirty = false;
-      render(data);
+      render(data, borr);
     } catch (e) {
       if (version !== loadVersion) return;
       results.innerHTML = '<div class="empty">No se pudo leer la planilla. Proba de nuevo en un minuto.</div>';
     }
   }
 
-  function render(data) {
+  function render(data, borr = []) {
     state = data.items.map((it, i) => ({
       id: i,
       origSupplier: it.supplier, supplier: it.supplier,
@@ -241,8 +252,10 @@
     }));
 
     baseline = JSON.parse(JSON.stringify(state));
-    restoreDraft();
+    pilotoIds = "";
+    const guardada = restoreDraft();
     results.innerHTML = "";
+    if (borr.length) results.appendChild(pilotoBar(borr, guardada));
     const a = data.alertas;
     if (a && (a.total > 0 || (a.sin_dux || []).length)) results.appendChild(alertBar(a));
     faltoBar(loaded.location);
@@ -313,6 +326,63 @@
     } catch (e) { /* sin aviso */ }
   }
 
+  // El piloto dejo el pedido preparado: cantidades y el porque de cada cosa. Tati cambia lo que quiera y genera.
+  // Lo que el piloto no nombra queda como lo calcula la app. Si Tati ya tenia su revision guardada, manda la de ella.
+  function pilotoBar(borr, guardada) {
+    const ids = borr.map((p) => p.id).join(",");
+    const noKey = "buenaVida.pilotoNo." + ids;
+    let no = false;
+    try { no = !!localStorage.getItem(noKey); } catch (e) {}
+    const aplicar = !no && (guardada === null || guardada === ids);  // esta puesto lo del piloto
+    const poner = !no && guardada === null;  // si la revision guardada ya salio del piloto, trae los cambios de Tati
+    const up = (t) => String(t || "").trim().toUpperCase();
+    const dudas = [];
+    for (const p of borr) {
+      if (p.nota) dudas.push(`${p.proveedor}: ${p.nota}`);
+      for (const it of p.items) {
+        const filas = state.filter((s) => (it.sku ? s.sku === it.sku : s.product === it.producto));
+        const row = filas.find((s) => up(s.origSupplier) === up(p.proveedor)) || filas[0];
+        if (!row) {
+          dudas.push(`${it.producto} (${p.proveedor}) no esta en la lista de la app`
+            + (it.cantidad > 0 ? `: el asistente pediria ${fmtQty(it.cantidad, !!it.es_frac)}` : "")
+            + (it.motivo ? `. ${it.motivo}` : "") + (it.duda ? `. ${it.duda}` : ""));
+          continue;
+        }
+        row.motivo = it.motivo || "";
+        row.duda = it.duda || "";
+        if (it.duda) dudas.push(`${row.product} (${p.proveedor}): ${it.duda}`);
+        if (poner) { row.qty = it.cantidad; row.checked = it.cantidad > 0; }
+      }
+    }
+    if (aplicar) pilotoIds = ids;
+    const f = (t) => (t ? `${t.slice(8, 10)}/${t.slice(5, 7)} ${t.slice(11, 16)}` : "");
+    const bar = el(`<div class="piloto-bar"><strong></strong><span></span><ul></ul><div class="piloto-acc"></div></div>`);
+    bar.querySelector("strong").textContent = `El asistente preparo este pedido el ${f(borr[0].creado)}`
+      + (borr[0].stock_fecha ? ` (stock del ${f(borr[0].stock_fecha)})` : "") + ` - ${borr.length} proveedores.`;
+    bar.querySelector("span").textContent = aplicar
+      ? " Las cantidades ya estan puestas y abajo de cada producto dice por que. Cambia lo que quieras y genera."
+      : no ? " No lo estas usando: ves la cuenta de la app."
+        : " Tenes tu propia revision guardada: abajo de cada producto dice que penso el asistente.";
+    const ul = bar.querySelector("ul");
+    if (dudas.length) {
+      const li = el(`<li class="tit">Para que decidas vos:</li>`); ul.appendChild(li);
+      for (const d of dudas) { const x = document.createElement("li"); x.textContent = d; ul.appendChild(x); }
+    } else ul.remove();
+    const btn = el(`<button class="link-btn"></button>`);
+    btn.textContent = aplicar ? "No usarlo (volver a la cuenta de la app)" : "Usar lo que preparo el asistente";
+    btn.addEventListener("click", () => {
+      if (!window.confirm(aplicar ? "Volver a la cuenta de la app, sin lo del asistente?" : "Poner las cantidades del asistente? Se pierde tu revision guardada.")) return;
+      try {
+        if (aplicar) localStorage.setItem(noKey, "1"); else localStorage.removeItem(noKey);
+        localStorage.removeItem(draftKey(loaded));
+      } catch (e) {}
+      draftDirty = false;
+      load();
+    });
+    bar.querySelector(".piloto-acc").appendChild(btn);
+    return bar;
+  }
+
   // Despues de generar: queda guardado para "Pedidos en camino". Si falla, el pedido ya se bajo igual.
   async function guardarGenerado(sel, context) {
     try {
@@ -368,6 +438,11 @@
 
     const name = el(`<div class="p-name"></div>`);
     name.textContent = s.esFrac ? s.product.replace(/x\s*100\s*g/i, "").trim() : s.product;
+    if (s.motivo || s.duda) {
+      const why = el(`<small class="p-why"></small>`);
+      why.textContent = "Asistente: " + [s.motivo, s.duda].filter(Boolean).join(". ");
+      name.appendChild(why);
+    }
     const real = el(`<div class="p-real"></div>`);
     real.textContent = s.stockIdeal != null ? `${s.stockRealStr} de ${fmtQty(s.stockIdeal, s.esFrac)}` : s.stockRealStr;
 
