@@ -174,6 +174,29 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
 6. Mejora 1 de GPT (faltante por Alexa/Telegram responde si ya esta pedido): ultimo, depende de 3 y 4.
 Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que esta hecho y solo falta probar, despues lo nuevo.
 
+**ARTESANALES + CALIBRADOR (Francisco 09/12, a partir de notas de Tati en /asistente) - IDEA, NO CONSTRUIR SIN DISENO APROBADO:**
+- Notas de Tati (San Jorge): ALVARO ARTESANAL se pide dom-jue antes de las 12, dura 3-4 dias, elabora a diario
+  (Tati: "primero actualizo bien el stock y luego lo vemos"). BUVAS se pide lun y mie a la tarde, entrega mar y jue
+  a la tarde, ensaladas frescas. NATURALMENTE se puede pedir todos los dias. "Hay que hacer algo con todos los artesanales".
+- Hoy: la "calibracion" es la planilla Google "proveedores datos" (semana del mes + metodo) + hoja Stock (ideal por
+  sucursal). La app solo la lee, no hay pantalla para cambiarla. El piloto corre solo lunes y piensa en semanas.
+- Pedido de Francisco: que el sistema "respire": perillas que Tati cambia sola cuando un proveedor cambia de dia.
+  Calibrador universal (lo de siempre) + EXCEPCIONES para alta rotacion / se echa a perder.
+  Propuesta Claude (4 capas, cada una hereda de la anterior y solo se toca si es distinta):
+  1) General del proveedor (lo de hoy). 2) Llave "fresco": dias que se pide, hora limite, dias que entrega,
+  cuantos dias dura. 3) Excepcion por sucursal (El Trebol puede ser 1 vez por semana). 4) Excepcion por tipo de
+  mercaderia dentro del proveedor (ej. ensaladas 3 dias, salsas 15). Pantalla "Calibrar" en la app, con historial
+  (quien cambio, desde cuando). Tambien por Telegram/Alexa: "Buvas ahora entrega los viernes" -> el asistente
+  propone el cambio y Tati lo confirma con un boton. Pedido de frescos = venta diaria reciente x dias hasta la
+  proxima entrega - stock; "Frescos de hoy" cada manana, sin IA; el piloto del lunes los saltea.
+- Telegram (anotado aparte por Francisco 09/12), entra con el bot (paso 4 del ORDEN 09/12):
+  a) VENCIDOS: mandar foto, lista, texto o audio de lo que se vencio -> el asistente lo suma a la app y el piloto
+     aprende (hoy no se anota: se lo llevan a casa). Baja el pedido siguiente de ese producto.
+  b) RETIROS INTERNOS: anotacion rapida de lo que se saca (Tati tiene cuenta cliente en Dux y se lleva al costo;
+     Francisco se lleva cosas a casa; a veces no se anota en Dux). Hay que ESTUDIAR primero como se maneja hoy en
+     Dux (ventas a cliente Tati, a costo, que falta) antes de proponer: si no se anota, el stock de Dux miente y el
+     pedido sale mal.
+
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
 2. Bot de Telegram (@BuenaVidaasistente_bot, token en ASISTENTE V2/bot-telegram/.env): mismas
