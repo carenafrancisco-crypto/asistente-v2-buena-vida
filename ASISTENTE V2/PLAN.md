@@ -115,6 +115,11 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
    (M1-M7, B1-B4; primero M4 sucursal Excel vs guardado, M7 doble "Llego", B2 "Llego" trabado sin internet, B4 clave con n).
    Verificar cada una contra el codigo antes de arreglar (puede haber alguna ya resuelta). Rama propia, comparador en 0.
    Coordinar con GPT: NO tocar la rama gpt/autoguardado-pedidos; si un arreglo toca orders.js, hacerlo despues del paso 2.
+   09/12 (rama fix/auditoria-medias, SIN publicar): HECHOS M7 (doble Llego/Lo mande -> 409 y recarga), B2, B4, B1,
+   M6 (Dux: tope 90 s y 6 esperas, una sola descarga para las 2 sucursales), B3 (aviso "se ven 200 de N"),
+   M5 (exportar fuera del hilo principal). QUEDAN: M4 (esta en orders.js: hacerlo DESPUES del paso 2),
+   M3 (ya aceptado como limite conocido, arriba), M1/M2 (reescriben la planilla de Google a las 5:00: paso aparte,
+   con revision y en Opus).
 2. Integrar el autoguardado de GPT (rama gpt/autoguardado-pedidos): revisar, probar en Chrome y a 390px, comparador, publicar con OK.
 3. Paso 2 del diseno + mejora 2 de GPT juntos: el piloto de los lunes deja borradores en la app (en el servidor) con las
    dudas juntas (tamano distinto, regla de verano, no lo trae el proveedor) para que Tati decida.

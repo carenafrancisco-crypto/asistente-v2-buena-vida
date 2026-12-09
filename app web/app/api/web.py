@@ -3,6 +3,7 @@ from datetime import datetime
 from fastapi import APIRouter, Form, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
+from starlette.concurrency import run_in_threadpool
 
 from app.core.auth import COOKIE, MAX_AGE, anotar_falla, bloqueado, check_login, make_cookie, secret_ok
 from app.core.config import get_settings
@@ -308,10 +309,11 @@ def order_export(
 @router.post("/orders/export")
 async def order_export_selection(request: Request) -> Response:
     payload = await request.json()
-    zip_bytes, filename = build_orders_zip_from_selection(payload)
+    # Excel + bajar planillas de Google tarda: fuera del hilo principal, asi la otra sucursal no queda esperando
+    zip_bytes, filename = await run_in_threadpool(build_orders_zip_from_selection, payload)
     try:  # planilla del distribuidor como archivo extra; si falla, va el zip de siempre
         from app.services.planillas.pedido import sumar
-        zip_bytes, aviso = sumar(zip_bytes, payload)
+        zip_bytes, aviso = await run_in_threadpool(sumar, zip_bytes, payload)
     except Exception:  # noqa: BLE001
         aviso = "No se pudo armar la planilla del distribuidor: usa el Excel de siempre."
     return Response(
