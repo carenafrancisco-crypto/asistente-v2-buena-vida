@@ -42,5 +42,11 @@
   "Arbajor Relleno de dulce de leche x 6" (equivalencia de Tati). Bensor no tiene banado.
   Tati 2026-12-01: es el MISMO producto, va 1 caja. Grabado en memoria/duplicados.json (L-042).
 - Pan Rustico Calabaza ya no esta; hay "Rustico Seleccion Calabaza y Mascabo" (otra linea).
+- Cubanito pistacho Arbanit (5023): solo display x12 ($9.145 el 9/12). Aplicar C-013 (6 de 12 = no).
+- Boccone cookies (6450/6452/6454) pasaron a "... Boccone 130gr" el 9/12: mismo id, $1.805 suelta.
+- Nuestros Sabores Papas Thai x 80 grs (6848) = "PAPAS CON PICANTE THAI" (grabada 9/12, unica Thai).
+- Carrito muestra "Caja por 12/16 Unidades -5%" (aceites de coco, pasta de mani): es oferta, no caja.
+- Agotados el 9/12 (no es para siempre, C-015): pita chips Almadre (las 3), snack Almadre tomate,
+  pasta de mani con semillas.
 - Pampa Vida vainilla: no la tiene. La sugerencia apuntaba a la sin azucar: mal.
 - Levex viene en blister x 25 pares.

@@ -351,3 +351,17 @@ no van. Las 72 preguntas de producto las contesto todas y estan aplicadas.
 6. **P-010 sigue siendo lo que mas destraba**: las ventas de Dux ya se bajan con
    `scripts/bajar_ventas_dux.py` (14.286 facturas, 4 minutos). Falta usarlas para decidir
    tamaño de pack con C-014, en vez de la regla floja "va el mas chico".
+
+## P-020 - Bensor SJ 09/12: cuatro fallas del armado que se arreglaron a mano
+
+1. **`armar.js` no encuentra un Excel suelto en el escritorio.** Tati dejo `PEDIDO - BENSOR.xlsx`
+   en el escritorio; armar.js solo busca en `PEDIDOS GENERADOS/EXTRAORDINARIOS <SUC>\<carpeta fechada>`.
+   Se copio a `PEDIDOS EXTRAORDINARIOS SAN JORGE\Pedido extraordinario - Semana Puntual-BENSOR - 2026-12-09 19.16`.
+2. **`preparar-pedido.py` no aplica C-013 en cajas:** 6 cubanitos con display de 12 (50%) dio "1 cajas".
+   C-013 dice que con 5 o 6 faltantes de 12 no se pide. Tampoco aplica la regla de alfajores en verano.
+   Se sacaron a mano de la carga (5023, 8720).
+3. **`carrito-woo.js` marca "entro OTRO producto" por cambio de nombre** (Boccone agrego "130gr", mismo id
+   y precio). Y `resumen-carrito.js` lo pasa al recuadro como "La web metio otro producto y lo saque":
+   falso (L-043). Se corrigio `listas/bensor-sj-resultado.json` a mano. Arreglo: si el id coincide, es ok.
+4. **`resumen-carrito.js` -> `otrasDistribuidoras()` lista al mismo proveedor**: "Tambien lo tiene: BENSOR
+   DISTRIBUIDORA" en el recuadro de Bensor (`normProv("BENSOR (SAN JORGE)")` no coincide con "BENSOR DISTRIBUIDORA").
