@@ -130,6 +130,8 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
    pytest 123 ok, test jsdom ok, comparador 598 casos en 0 (--sin-codigos-repetidos), navegador a 390px ok.
    Tambien resuelve M4 (el Excel y el guardado usan la misma sucursal/semana capturada al confirmar).
    FALTA: pasar a main y publicar (el permiso automatico lo freno: necesita OK de Francisco).
+   09/12 servidor: foto del 09/12 OK (3336 x 2 sucursales, sync 05:07). Identica a la del 08/12 (0 productos cambiaron):
+   el 08/12 fue feriado. VERIFICAR el 10/12 que la foto del 10 SI difiera de la del 09; si es igual, el sync no trae stock nuevo.
 3. Paso 2 del diseno + mejora 2 de GPT juntos: el piloto de los lunes deja borradores en la app (en el servidor) con las
    dudas juntas (tamano distinto, regla de verano, no lo trae el proveedor) para que Tati decida.
 4. Bot de Telegram + mejora 3 (Lo hago yo / Asignado a... / Necesito a Tati). Bloqueado hasta tener el id de Telegram
