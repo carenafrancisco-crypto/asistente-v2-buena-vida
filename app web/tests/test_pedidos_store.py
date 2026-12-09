@@ -218,3 +218,59 @@ def test_columna_nueva_no_reenvia_lo_viejo(tmp_path):
     with sqlite3.connect(tmp_path / "pedidos.sqlite") as c:  # base de antes del arreglo
         c.execute("ALTER TABLE pedido_items DROP COLUMN pendiente_id")
     assert store.mandar_faltantes() == [] and pendientes_store.listar()[1] == 1
+
+
+BORRADOR = [
+    {"supplier": "TAHONA", "product": "Pan integral", "sku": "101", "qty": 6, "motivo": "se vendieron 9 en 3 semanas"},
+    {"supplier": "TAHONA", "product": "Grisines", "sku": "102", "qty": 0, "motivo": "no se vende desde octubre"},
+    {"supplier": "VITALIA", "product": "Tahini", "sku": "201", "qty": 1, "duda": "viene en 250 g o 500 g?"},
+]
+
+
+def test_borrador_del_piloto():
+    r = store.guardar_borrador("san-jorge", "2", BORRADOR, stock_fecha="2026-12-14 05:04", notas={"tahona": "pedir martes"})
+    assert r["salteados"] == []
+    tahona = next(p for p in r["pedidos"] if p["proveedor"] == "TAHONA")
+    assert (tahona["estado"], tahona["origen"], tahona["nota"]) == ("borrador", "piloto", "pedir martes")
+    assert {i["sku"]: (i["cantidad"], i["motivo"]) for i in tahona["items"]}["102"] == (0, "no se vende desde octubre")
+    vitalia = next(p for p in r["pedidos"] if p["proveedor"] == "VITALIA")
+    assert vitalia["items"][0]["duda"] == "viene en 250 g o 500 g?"
+    assert [p["proveedor"] for p in store.borradores("san-jorge")] == ["TAHONA", "VITALIA"]
+    assert store.borradores("el-trebol") == []
+    assert store.listar()["generados"] == []  # el borrador no aparece en Pedidos en camino
+
+
+def test_borrador_nuevo_reemplaza_solo_al_borrador():
+    a = store.guardar_borrador("san-jorge", "2", BORRADOR[:1])["pedidos"][0]
+    b = store.guardar_borrador("san-jorge", "2", BORRADOR[:2])["pedidos"][0]
+    assert store.uno(a["id"])["estado"] == "reemplazado"
+    assert [p["id"] for p in store.borradores("san-jorge")] == [b["id"]]
+
+
+def test_borrador_no_pisa_lo_de_tati():
+    gen = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1], quien="tati")[0]
+    r = store.guardar_borrador("san-jorge", "2", BORRADOR)
+    assert r["salteados"] == [{"proveedor": "TAHONA", "estado": "generado"}]
+    assert [p["proveedor"] for p in r["pedidos"]] == ["VITALIA"]
+    assert store.uno(gen["id"])["estado"] == "generado"
+    store.marcar_mandado(gen["id"], "tati")
+    assert store.guardar_borrador("san-jorge", "2", BORRADOR[:1])["salteados"][0]["estado"] == "mandado"
+
+
+def test_tati_genera_y_queda_de_que_borrador_salio():
+    b = store.guardar_borrador("san-jorge", "2", BORRADOR[:1])["pedidos"][0]
+    gen = store.guardar_generado("san-jorge", "weekly", "2", ITEMS[:1], quien="tati")[0]
+    assert gen["reemplaza"] == b["id"]
+    assert store.uno(b["id"])["estado"] == "reemplazado"
+    assert store.borradores("san-jorge") == []
+
+
+def test_columna_duda_en_base_vieja(tmp_path):
+    ruta = store.db_path()
+    with sqlite3.connect(ruta) as c:
+        c.execute("CREATE TABLE pedido_items (id INTEGER PRIMARY KEY AUTOINCREMENT, pedido_id INTEGER NOT NULL,"
+                  " sku TEXT NOT NULL DEFAULT '', producto TEXT NOT NULL, cantidad REAL NOT NULL, sugerida REAL,"
+                  " es_frac INTEGER NOT NULL DEFAULT 0, proveedor_alt TEXT NOT NULL DEFAULT '', stock_real REAL,"
+                  " stock_ideal REAL, motivo TEXT NOT NULL DEFAULT '', falto INTEGER NOT NULL DEFAULT 0)")
+    store.guardar_borrador("san-jorge", "2", BORRADOR[2:])
+    assert store.borradores("san-jorge")[0]["items"][0]["duda"] == "viene en 250 g o 500 g?"

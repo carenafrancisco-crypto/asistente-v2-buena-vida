@@ -42,7 +42,8 @@ CREATE TABLE IF NOT EXISTS planilla_codigos (
 _COLUMNAS = [("pedidos", "reemplaza", "INTEGER", None),  # id del borrador/generado que este pedido reemplazo
              # id en Pendientes del faltante que se mando al segundo proveedor (0 = no hacia falta o ya estaba hecho).
              # Lo que ya habia llegado se marca 0 para no volver a mandarlo.
-             ("pedido_items", "pendiente_id", "INTEGER", "UPDATE pedido_items SET pendiente_id = 0 WHERE falto = 1")]
+             ("pedido_items", "pendiente_id", "INTEGER", "UPDATE pedido_items SET pendiente_id = 0 WHERE falto = 1"),
+             ("pedido_items", "duda", "TEXT NOT NULL DEFAULT ''", None)]  # pregunta del piloto para Tati
 
 
 def db_path() -> Path:
@@ -125,6 +126,54 @@ def guardar_generado(sucursal: str, modo: str, semana: str, items: list[dict],
                  for it in lista])
             ids.append(pid)
         filas = c.execute(f"SELECT * FROM pedidos WHERE id IN ({','.join('?' * len(ids))})", ids) if ids else []
+        return _con_items(c, filas)
+
+
+def guardar_borrador(sucursal: str, semana: str, items: list[dict], stock_fecha: str = "",
+                     notas: dict[str, str] | None = None, quien: str = "piloto") -> dict:
+    """El piloto deja el pedido preparado, uno por proveedor. Solo reemplaza borradores anteriores:
+    si Tati ya genero o mando a ese proveedor en esa sucursal, no se toca y vuelve en 'salteados'.
+    Cantidad 0 se guarda: es "no lo pediria", con el porque."""
+    notas = {str(k).strip().upper(): str(v).strip() for k, v in (notas or {}).items()}
+    por_prov: dict[str, list[dict]] = {}
+    for it in items:
+        cant = _num(it.get("qty"))
+        if not it.get("product") or not it.get("supplier") or cant is None or cant < 0:
+            continue
+        por_prov.setdefault(str(it["supplier"]).strip(), []).append(it)
+    ahora, ids, salteados = _ahora(), [], []
+    with _db() as c:
+        for prov, lista in por_prov.items():
+            abierto = c.execute("SELECT estado FROM pedidos WHERE sucursal = ? AND proveedor = ? AND estado IN ('generado', 'mandado')"
+                                " ORDER BY id DESC LIMIT 1", (sucursal, prov)).fetchone()
+            if abierto:
+                salteados.append({"proveedor": prov, "estado": abierto["estado"]})
+                continue
+            c.execute("UPDATE pedidos SET estado = 'reemplazado', cerrado = ? WHERE sucursal = ? AND proveedor = ?"
+                      " AND estado = 'borrador'", (ahora, sucursal, prov))
+            cur = c.execute(
+                "INSERT INTO pedidos (sucursal, proveedor, modo, semana, estado, origen, stock_fecha, creado, creado_por, nota)"
+                " VALUES (?, ?, 'weekly', ?, 'borrador', 'piloto', ?, ?, ?, ?)",
+                (sucursal, prov, str(semana or ""), stock_fecha, ahora, quien, notas.get(prov.upper(), "")))
+            pid = cur.lastrowid
+            c.executemany(
+                "INSERT INTO pedido_items (pedido_id, sku, producto, cantidad, sugerida, es_frac, stock_real, stock_ideal,"
+                " motivo, duda) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [(pid, str(it.get("sku") or "").strip(), str(it["product"]).strip(), _num(it["qty"]),
+                  _num(it.get("original_qty")), 1 if it.get("es_frac") else 0, _num(it.get("stock_real")),
+                  _num(it.get("stock_ideal")), str(it.get("motivo") or "").strip(), str(it.get("duda") or "").strip())
+                 for it in lista])
+            ids.append(pid)
+        filas = c.execute(f"SELECT * FROM pedidos WHERE id IN ({','.join('?' * len(ids))})", ids) if ids else []
+        return {"pedidos": _con_items(c, filas), "salteados": salteados}
+
+
+def borradores(sucursal: str, dias: int = 7) -> list[dict]:
+    """Lo que preparo el piloto y Tati todavia no genero (los de mas de una semana ya no sirven)."""
+    desde = (datetime.now() - timedelta(days=dias)).strftime(_FMT)
+    with _db() as c:
+        filas = c.execute("SELECT * FROM pedidos WHERE estado = 'borrador' AND sucursal = ? AND creado >= ? ORDER BY proveedor",
+                          (sucursal, desde))
         return _con_items(c, filas)
 
 
