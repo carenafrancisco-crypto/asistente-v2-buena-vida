@@ -9,6 +9,29 @@ Formato por entrada: que paso, que intente, que hace falta.
 
 ## Abierto
 
+### P-013 - CV Natural: armar.js/carrito-woo.js cargan ids viejos sin mirar la web (2026-12-09)
+
+1. Ni el ensayo ni `carrito-woo.js cargar` comparan el id con el nombre ACTUAL de la web antes de
+   cargar: muestran el nombre guardado. El id 1625 hoy es un balsamo labial (L-047). Falta un paso
+   previo que consulte /wp-json/wc/store/v1/products/<id> y frene si el nombre no coincide.
+2. `preparar-pedido.py` divide las barras Integra 1636-1640 por 10: ahora son cajas de 15.
+3. Las planillas otra vez sueltas en el escritorio con la sucursal en el nombre
+   ("PEDIDO - CV NATURAL EL TREBOL.xlsx"): se copiaron a mano a una carpeta con fecha (ver P-012.1).
+
+### P-012 - Consciencia: recuadro y armar.js, cuatro fallas (2026-12-08, CV San Jorge)
+
+1. `armar.js` solo busca el Excel en `PEDIDOS ... <SUCURSAL>\<carpeta con fecha>`. Tati dejo el
+   pedido suelto en el escritorio: se copio a mano a una carpeta nueva.
+2. `resumen-carrito.js` reusa `listas/<clave>-notas.json` viejo: el del 9/11 mostraba "lo busque
+   hoy" de cosas que nadie busco. Deberia ignorar notas mas viejas que el pedido.
+3. `resumen-carrito.js` compara por NOMBRE: si la web renombra (QU S.A. -> Coco Iogo) dice
+   "No esta en el carrito" aunque este. Deberia comparar por product_id como reconciliar.js.
+   Se arreglo a mano el nombre en `listas/cv-sj.json`.
+4. "Tambien lo tiene: CONSCIENCIA V" sale en productos de Consciencia: no normaliza las
+   variantes del nombre del proveedor (CONSCIENCIA V / CONSCIENCIAV).
+5. La busqueda de `buscar-odoo.js` corta en 40 resultados: con "Vento" o "Ceral" faltaban
+   productos que si estaban (fideos proteicos Ceral). Buscar con una palabra mas rara.
+
 ### P-011 - Bensor (WooCommerce): dos falsos avisos (2026-12-01)
 
 1. `foto-carrito.js` saca la foto de la url de Odoo: en Bensor da "Oops, no se encontro la

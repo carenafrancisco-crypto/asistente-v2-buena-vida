@@ -676,3 +676,11 @@ Pepino, Consciencia, Tahona, Daridiet, Almacen, Bensor, CV Natural, Raiz.
 Tati compro el Bensor ET despues de sacar ella todos los alfajores. El piloto vio el total bajar y
 salio a investigar; Tati corto la herramienta. Regla: una vez avisado "listo, compralo", si el carrito
 cambia es porque ella lo esta tocando. No leerlo ni tocarlo sin que lo pida. Preguntar, no investigar.
+
+## L-047 (2026-12-09) En WooCommerce el id guardado puede ser hoy OTRO producto: mirar antes de cargar
+CV Natural: "INTEGRA BARRA BANANA Y NUEZ" (confirmado_por_usuario) apuntaba al id 1625, que hoy es un
+BALSAMO LABIAL. El ensayo de armar.js lo mostraba con el nombre viejo guardado y lo hubiera cargado en
+las dos sucursales. Se vio pidiendo cada id a /wp-json/wc/store/v1/products/<id> y comparando nombre.
+Regla: antes de cargar un Woo, pasar TODOS los ids de la lista por la Store API y comparar con el nombre
+guardado. Si no coincide, no se carga y va a Tati. Mismo dia: AFA SELECCION = mismas barras comunes,
+discontinuadas (Tati): anotadas en duplicados.json.

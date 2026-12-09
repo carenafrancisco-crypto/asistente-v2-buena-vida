@@ -53,6 +53,33 @@ RESPUESTA:
 
 ---
 
+## 2026-12-08 - CONSCIENCIA VEGANA SAN JORGE
+
+Carrito armado el 8/12: 78 productos, $1.000.105. Los alfajores no los cargue por el calor
+(la lista con precios esta en el recuadro del carrito).
+
+### [ ] PENDIENTE - P-034 - VENTO OREO, dos renglones
+
+El pedido trae "VENTO OREO" (1) y "VENTO POSTRE OREO KETO X200GR" (1).
+En la web hay uno solo: "Postre OREO KETO x200g - Vento" a $5.775. Cargue 1.
+
+Pregunta: son el mismo producto anotado dos veces (queda en 1), o queres 2?
+
+RESPUESTA:
+
+---
+
+### [ ] PENDIENTE - P-035 - SRI SRI PASTA EN GEL DE MENTA (50g y 100g negra)
+
+Pedis 2 de cada una. En la web no hay ninguna "en gel de menta". Hay:
+"Pasta dental EXTRA FRESH x100g - Sri Sri" a $5.620.
+
+Pregunta: la Extra fresh es la de menta en gel? Si es, cuantas cargo?
+
+RESPUESTA:
+
+---
+
 ## PEPINO - cambio el tamaño del producto
 
 ### [X] PENDIENTE - P-001 - SRI SRI PASTA DENTAL ULTRA BLANQUEADORA
@@ -996,4 +1023,15 @@ TU RESPUESTA:
 ### [ ] P-044 - Cargados POR PARECIDO hoy, confirmar si estan bien
 Chocolart gotitas, Shiva tostis, caju partidas SP3, quinoa boliviana.
 Si alguno esta mal, decime cual y el bueno.
+TU RESPUESTA:
+
+---
+
+## 2026-12-09 - CV NATURAL (las dos sucursales)
+
+### [ ] PENDIENTE - P-036 - INTEGRA BARRA BANANA Y NUEZ
+Pedis 9 en El Trebol y 7 en San Jorge. No la cargue: el producto que teniamos anotado ahora en la
+web de CV es un balsamo labial. En la web hay:
+  1) BARRAS DE BANANA - caja de 15 - INTEGRA  ($18.930)
+  2) BARRAS PROTEICAS PASTA DE MANI Y BANANA - caja de 10 - SOMOS INTEGRA  ($22.544)
 TU RESPUESTA:

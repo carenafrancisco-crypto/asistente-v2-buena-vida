@@ -34,6 +34,14 @@ sin login son minoristas; los del carrito logueado son los mayoristas.
 
 ## Productos trampa
 
+- 2026-12-09: el id 1625 (barra AFA proteica banana, equivalencia de "INTEGRA BARRA BANANA Y NUEZ",
+  confirmado_por_usuario) ahora es BALSAMO LABIAL NUEZ Y COCO. No se cargo; pregunta a Tati entre
+  1637 BARRAS DE BANANA 15U y 4164 PROTEICAS MANI Y BANANA 10U. Barras cacao 1638 confirmadas en 15U.
+- Antes de cargar, SIEMPRE pasar cada id por /wp-json/wc/store/v1/products/<id> y comparar nombre:
+  carrito-woo.js no lo hace y hubiera cargado el balsamo.
+- Pagina de carrito: `MSYS_NO_PATHCONV=1` delante de foto-pagina-tmp.js en Git Bash, si no "/carrito/"
+  se convierte en ruta de Windows.
+
 - 2026-11-12: el id 4526 (era Magda Fit) ahora es ACEITE COCO 220ML y el 1491 (granola proteica
   pasta de mani 250g) ahora es ACEITE DE JOJOBA. La web reusa numeros: ids viejos pueden meter
   otra cosa. Regrabados: Magda Fit 1811, granola p. mani 250g 1889.
