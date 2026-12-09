@@ -107,6 +107,22 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
      1 faltante (Alexa/Telegram) responde si ya esta pedido/en camino; 2 dudas del piloto juntas antes de comprar;
      3 Telegram "Lo hago yo" / "Asignado a..." / "Necesito a Tati"; 4 = el autoguardado (a). Quien las hace: sin decidir.
   - Cambios sin guardar en piloto-pedido (CV San Jorge 08/12, listas/datos) NO son de GPT: de la sesion del piloto.
+**ORDEN 09/12 - SEGUIR ACA (lo eligio Claude, Francisco: "eso lo elegis vos"). Reemplaza la lista PENDIENTES de arriba:**
+0. Despues de las 9:00: ver que app web/copias_servidor/2026-12-09/pedidos.sqlite tenga filas en stock_diario
+   (la copia del 08/12 tenia la tabla vacia: normal, la copia se hace ANTES de la foto de las 5:00). Si sigue vacia: arreglar.
+1. Arreglos de lo que ya esta publicado y Tati usa: medias/bajas de ASISTENTE V2/auditorias/gpt-app-web-2026-12.md
+   (ese archivo esta SOLO en la rama gpt/auditoria: leer con git show "origin/gpt/auditoria:ASISTENTE V2/auditorias/gpt-app-web-2026-12.md")
+   (M1-M7, B1-B4; primero M4 sucursal Excel vs guardado, M7 doble "Llego", B2 "Llego" trabado sin internet, B4 clave con n).
+   Verificar cada una contra el codigo antes de arreglar (puede haber alguna ya resuelta). Rama propia, comparador en 0.
+   Coordinar con GPT: NO tocar la rama gpt/autoguardado-pedidos; si un arreglo toca orders.js, hacerlo despues del paso 2.
+2. Integrar el autoguardado de GPT (rama gpt/autoguardado-pedidos): revisar, probar en Chrome y a 390px, comparador, publicar con OK.
+3. Paso 2 del diseno + mejora 2 de GPT juntos: el piloto de los lunes deja borradores en la app (en el servidor) con las
+   dudas juntas (tamano distinto, regla de verano, no lo trae el proveedor) para que Tati decida.
+4. Bot de Telegram + mejora 3 (Lo hago yo / Asignado a... / Necesito a Tati). Bloqueado hasta tener el id de Telegram
+   de Francisco y Tati (cada uno le escribe una vez a @BuenaVidaasistente_bot).
+5. Semaforo del ideal (paso 3): necesita 1-2 meses de stock_diario, asi que llega solo despues.
+6. Mejora 1 de GPT (faltante por Alexa/Telegram responde si ya esta pedido): ultimo, depende de 3 y 4.
+Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que esta hecho y solo falta probar, despues lo nuevo.
 
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
