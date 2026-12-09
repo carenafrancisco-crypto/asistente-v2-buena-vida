@@ -75,3 +75,55 @@ def test_pedidos_viejos_no_se_cruzan(monkeypatch):
     viejo = (datetime.now() - timedelta(days=40)).strftime("%Y-%m-%d %H:%M:%S")
     assert db.boletas_de([{"id": 1, "creado": viejo, "mandado": viejo}]) == {"disponible": False, "pedidos": {}}
     assert pedidos_llamados == []
+
+
+def test_dux_que_siempre_pide_esperar_corta_rapido(monkeypatch):
+    import pytest
+    from app.services import dux_boletas as db
+    monkeypatch.setattr(db.get_settings(), "dux_token", "x")
+    monkeypatch.setattr(db.time, "sleep", lambda s: None)
+    db._cache.clear()
+    pedidos = []
+
+    class Resp:
+        status_code = 429
+
+    class Cli:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def get(self, *a, **k):
+            pedidos.append(1)
+            return Resp()
+
+    monkeypatch.setattr(db.httpx, "Client", Cli)
+    with pytest.raises(RuntimeError):
+        db.bajar_compras("2026-12-01", "2026-12-07")
+    assert len(pedidos) == db.MAX_429 + 1
+
+
+def test_dos_a_la_vez_bajan_una_sola_vez(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from app.services import dux_boletas as db
+    monkeypatch.setattr(db.get_settings(), "dux_token", "x")
+    db._cache.clear()
+    pedidos = []
+
+    class Resp:
+        status_code = 200
+        def raise_for_status(self): pass
+        def json(self): return {"datos": [{"fecha": "2026-12-01"}], "paginacion": {"hay_mas": False}}
+
+    class Cli:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def get(self, *a, **k):
+            pedidos.append(1)
+            db.time.sleep(0.2)
+            return Resp()
+
+    monkeypatch.setattr(db.httpx, "Client", Cli)
+    with ThreadPoolExecutor(2) as ex:
+        list(ex.map(lambda _: db.bajar_compras("2026-12-01", "2026-12-07"), range(2)))
+    assert len(pedidos) == 1

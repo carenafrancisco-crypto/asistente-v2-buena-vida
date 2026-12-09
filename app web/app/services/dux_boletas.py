@@ -4,6 +4,7 @@ Medido 07/12 contra la cuenta real: San Jorge son las sucursales 1 y 4, El Trebo
 no sirve (solo difiere en compras anuladas): lo que falto sale de comparar lo pedido con la boleta.
 La app no cierra nada sola: muestra lo que encontro y Tati confirma con "Llego".
 """
+import threading
 import time
 import unicodedata
 from datetime import datetime, timedelta
@@ -16,7 +17,10 @@ SUCURSALES = {"san-jorge": {1, 4}, "el-trebol": {2}}
 CACHE_SEG = 600
 DIAS_ATRAS = 30  # mas viejo que esto no se cruza: la descarga crece y el contenedor tiene 350 MB
 PAGINAS_MAX = 100  # 2000 compras
+PLAZO_SEG = 90  # mas que esto y la pantalla sigue a mano: no se deja a Tati esperando minutos
+MAX_429 = 6  # Dux pide esperar: 6 veces x 5 s y se corta
 _cache: dict[str, tuple[float, list[dict]]] = {}
+_bajando = threading.Lock()  # las dos sucursales a la vez: la segunda espera y usa lo que bajo la primera
 
 
 def _norm(s: str) -> str:
@@ -37,18 +41,29 @@ def mismo_proveedor(nuestro: str, dux: str) -> bool:
 def bajar_compras(desde: str, hasta: str) -> list[dict]:
     """Compras de Dux entre dos fechas (AAAA-MM-DD), con renglones. Cache de 10 minutos."""
     clave = f"{desde}|{hasta}"
-    hit = _cache.get(clave)
-    if hit and time.time() - hit[0] < CACHE_SEG:
-        return hit[1]
+    with _bajando:
+        hit = _cache.get(clave)
+        if hit and time.time() - hit[0] < CACHE_SEG:
+            return hit[1]
+        return _bajar(clave, desde, hasta)
+
+
+def _bajar(clave: str, desde: str, hasta: str) -> list[dict]:
     s = get_settings()
     url = f"{s.dux_base_url}/v2/compras"
     headers = {"Authorization": f"Bearer {s.dux_token}"}
-    todas, offset = [], 0
-    with httpx.Client(timeout=60) as cli:
+    todas, offset, esperas = [], 0, 0
+    fin = time.monotonic() + PLAZO_SEG
+    with httpx.Client(timeout=30) as cli:
         for _ in range(PAGINAS_MAX):
+            if time.monotonic() > fin:
+                raise RuntimeError("Dux tarda demasiado: no se cruza")
             r = cli.get(url, headers=headers, params={"fecha_desde": desde, "fecha_hasta": hasta,
                                                       "incluir_detalle": "true", "offset": offset, "limit": 20})
             if r.status_code == 429:
+                esperas += 1
+                if esperas > MAX_429:
+                    raise RuntimeError("Dux pide esperar: no se cruza")
                 time.sleep(5)
                 continue
             r.raise_for_status()
