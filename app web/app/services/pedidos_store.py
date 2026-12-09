@@ -31,6 +31,9 @@ CREATE INDEX IF NOT EXISTS items_pedido ON pedido_items (pedido_id);
 CREATE TABLE IF NOT EXISTS stock_diario (
     fecha TEXT NOT NULL, sucursal TEXT NOT NULL, sku TEXT NOT NULL, stock REAL NOT NULL,
     PRIMARY KEY (fecha, sucursal, sku));
+CREATE TABLE IF NOT EXISTS ventas_diarias (  -- unidades de Dux tal cual: los X100G en paquetes de 100 g
+    fecha TEXT NOT NULL, sucursal TEXT NOT NULL, sku TEXT NOT NULL, cantidad REAL NOT NULL,
+    PRIMARY KEY (fecha, sucursal, sku));
 CREATE TABLE IF NOT EXISTS planilla_codigos (
     proveedor TEXT NOT NULL, sku TEXT NOT NULL, codigo TEXT NOT NULL, descripcion TEXT NOT NULL DEFAULT '',
     confirmado_por TEXT NOT NULL DEFAULT '', confirmado TEXT NOT NULL,
@@ -343,6 +346,30 @@ def guardar_stock_diario(filas: list[tuple[str, str, float]], fecha: str | None 
         c.executemany("INSERT OR REPLACE INTO stock_diario (fecha, sucursal, sku, stock) VALUES (?, ?, ?, ?)",
                       [(fecha, suc, str(sku).strip(), float(st)) for suc, sku, st in filas if str(sku).strip()])
     return len(filas)
+
+
+def ultima_venta_diaria() -> str:
+    """Ultimo dia con ventas guardadas (AAAA-MM-DD) o '' si todavia no hay."""
+    with _db() as c:
+        return c.execute("SELECT MAX(fecha) FROM ventas_diarias").fetchone()[0] or ""
+
+
+def guardar_ventas_diarias(desde: str, hasta: str, ventas: dict[tuple[str, str, str], float]) -> int:
+    """ventas = {(fecha, sucursal, sku): cantidad} de una descarga COMPLETA entre desde y hasta.
+    Se borran esos dias y se ponen los nuevos: Dux a veces carga una venta con fecha de dias anteriores."""
+    with _db() as c:
+        c.execute("DELETE FROM ventas_diarias WHERE fecha BETWEEN ? AND ?", (desde, hasta))
+        c.executemany("INSERT INTO ventas_diarias (fecha, sucursal, sku, cantidad) VALUES (?, ?, ?, ?)",
+                      [(f, suc, sku, ctd) for (f, suc, sku), ctd in ventas.items()])
+    return len(ventas)
+
+
+def limpiar_viejos(dias: int) -> int:
+    """Borra ventas y fotos de stock de mas de `dias` dias, para que la base no crezca sin fin."""
+    tope = (datetime.now() - timedelta(days=dias)).strftime("%Y-%m-%d")
+    with _db() as c:
+        return (c.execute("DELETE FROM ventas_diarias WHERE fecha < ?", (tope,)).rowcount
+                + c.execute("DELETE FROM stock_diario WHERE fecha < ?", (tope,)).rowcount)
 
 
 def codigos_planilla(proveedor: str, solo_confirmados: bool = False) -> dict[str, dict]:

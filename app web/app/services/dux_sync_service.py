@@ -50,7 +50,82 @@ def run_dux_sync(log=None, cancel_flag: threading.Event | None = None) -> dict:
 
     df_dux = _dux_importar_stock(settings, _log, cancel_flag)
     _foto_stock_diario(df_dux, _log)
-    return _sync_procesar(settings, df_dux, _log)
+    resumen = _sync_procesar(settings, df_dux, _log)
+    _ventas_diarias(settings, _log, cancel_flag)
+    return resumen
+
+
+# Ventas por dia, para los frescos (venta diaria reciente). Sucursales de Dux: San Jorge 1 y 4, El Trebol 2.
+VENTAS_SUCURSALES = {1: "san-jorge", 4: "san-jorge", 2: "el-trebol"}
+VENTAS_DIAS_GUARDADOS = 180  # mas viejo se borra (ventas y fotos de stock): la base no crece sin fin
+VENTAS_DIAS_REPASO = 3  # cada noche se vuelven a bajar los ultimos dias por si Dux cargo algo tarde
+
+
+def _ventas_diarias(settings, log, cancel_flag) -> None:
+    """Si falla, quedan las ventas que ya estaban y la noche siguiente repasa desde la ultima que guardo."""
+    from datetime import date, timedelta
+
+    from app.services.pedidos_store import guardar_ventas_diarias, limpiar_viejos, ultima_venta_diaria
+    try:
+        hoy = date.today()
+        tope = hoy - timedelta(days=VENTAS_DIAS_GUARDADOS)
+        ultima = ultima_venta_diaria()
+        desde = max(tope, date.fromisoformat(ultima) - timedelta(days=VENTAS_DIAS_REPASO)) if ultima else tope
+        log(f"\nBajando ventas de Dux desde {desde:%d/%m}...")
+        ventas = _bajar_ventas(settings, desde.isoformat(), hoy.isoformat(), cancel_flag)
+        guardar_ventas_diarias(desde.isoformat(), hoy.isoformat(), ventas)
+        borrados = limpiar_viejos(VENTAS_DIAS_GUARDADOS)
+        log(f"  OK  {len(ventas)} renglones de venta guardados" + (f", {borrados} viejos borrados." if borrados else "."))
+    except SyncCancelled:
+        raise
+    except Exception as e:  # noqa: BLE001
+        log(f"(No se pudieron bajar las ventas: {e}. Se reintenta en la proxima actualizacion.)")
+
+
+def _bajar_ventas(settings, desde: str, hasta: str, cancel_flag) -> dict[tuple[str, str, str], float]:
+    """{(fecha, sucursal, sku): unidades}. Solo lee GET /v2/facturas. Si una pagina no sale, corta todo:
+    guardar a medias borraria ventas que si estaban."""
+    headers = {"Authorization": f"Bearer {settings.dux_token}"}
+    ventas: dict[tuple[str, str, str], float] = {}
+    with httpx.Client(headers=headers, timeout=60) as cli:
+        for id_suc, sucursal in VENTAS_SUCURSALES.items():
+            offset, total = 0, None
+            while total is None or offset < total:
+                _check_cancel(cancel_flag)
+                params = {"id_empresa": 5462, "id_sucursal": id_suc, "fecha_desde": desde, "fecha_hasta": hasta,
+                          "trae_detalles": "true", "limit": 50, "offset": offset}
+                for intento in range(6):
+                    time.sleep(0.25)  # Dux deja 5 llamadas por segundo
+                    try:
+                        r = cli.get(f"{settings.dux_base_url}/v2/facturas", params=params)
+                    except httpx.HTTPError:
+                        time.sleep(3 * (intento + 1))
+                        continue
+                    if r.status_code == 200:
+                        break
+                    if r.status_code in (400, 429) or r.status_code >= 500:  # Dux tira 400 sueltos que al repetir salen
+                        time.sleep(3 * (intento + 1))
+                        continue
+                    r.raise_for_status()
+                else:
+                    raise RuntimeError(f"Dux no devolvio las ventas de la sucursal {id_suc} (offset {offset})")
+                d = r.json()
+                total = int((d.get("paginacion") or {}).get("total") or 0)
+                filas = d.get("datos") or []
+                if not filas and offset < total:
+                    raise RuntimeError(f"Dux corto las ventas de la sucursal {id_suc} en el offset {offset}")
+                for f in filas:
+                    if f.get("anulada"):
+                        continue
+                    fecha = str(f.get("fecha") or "")[:10]
+                    for det in f.get("detalles") or []:
+                        sku = str(det.get("cod_item") or "").strip()
+                        if not sku:
+                            continue
+                        clave = (fecha, sucursal, sku)
+                        ventas[clave] = round(ventas.get(clave, 0.0) + float(det.get("ctd") or 0), 3)
+                offset += 50
+    return ventas
 
 
 def _copia_bases(log) -> None:
