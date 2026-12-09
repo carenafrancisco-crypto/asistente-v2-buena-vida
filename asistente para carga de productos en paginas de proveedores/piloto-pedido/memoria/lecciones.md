@@ -684,3 +684,14 @@ las dos sucursales. Se vio pidiendo cada id a /wp-json/wc/store/v1/products/<id>
 Regla: antes de cargar un Woo, pasar TODOS los ids de la lista por la Store API y comparar con el nombre
 guardado. Si no coincide, no se carga y va a Tati. Mismo dia: AFA SELECCION = mismas barras comunes,
 discontinuadas (Tati): anotadas en duplicados.json.
+
+## L-048 (2026-12-09) Dejarle el pedido preparado a Tati en la app web (borrador)
+Despues de repasar una sucursal (L-044), el pedido se deja EN LA APP WEB, no en un txt:
+armar un JSON y correr (cwd "app web") `python -I scripts/subir_borrador.py borrador.json https://erp.buenavidaonline.com`.
+Formato y reglas en el encabezado del script. Por cada producto: qty + motivo corto en criollo (que vio:
+ventas recientes, ultima compra, stock). qty 0 = "no lo pediria" con el porque. Lo que hay que preguntarle
+a Tati va en "duda" (tamano distinto, regla de verano, no lo trae el proveedor); notas por proveedor en "notas".
+week = la semana que va a ver Tati en /orders (misma sucursal y semana; el borrador vale 7 dias).
+Si el script dice SALTEADO: Tati ya genero o mando ese proveedor; no insistir, contarlo en el resumen.
+Tati lo ve en /orders con las cantidades puestas, cambia y genera; al generar queda el id del borrador en
+pedidos.reemplaza: la diferencia borrador vs generado es lo que hay que leer el lunes siguiente para aprender.

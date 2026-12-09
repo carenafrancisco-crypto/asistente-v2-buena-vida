@@ -1,15 +1,18 @@
 # 2026-12-09 - Paso 3: el piloto de los lunes deja borradores en la app (rama feat/borradores-piloto)
 
 Orden ya aprobado (PLAN.md "ORDEN 09/12"). El piloto propone; Tati decide y genera. Comparador intacto (no se toca build_order_review).
-- [ ] 1. Store: guardar_borrador() (reemplaza solo borradores previos; si hay generado/mandado abierto -> lo saltea y avisa).
+- [x] 1. Store: guardar_borrador() (reemplaza solo borradores previos; si hay generado/mandado abierto -> lo saltea y avisa).
       origen piloto, stock_fecha, motivo por item, columna nueva pedido_items.duda (via _COLUMNAS) + dudas generales.
-- [ ] 2. API: POST /api/pedidos/borradores (token del piloto, ruta exacta en PILOTO_ESCRIBE) y GET por sucursal.
+- [x] 2. API: POST /api/pedidos/borradores (token del piloto, ruta exacta en PILOTO_ESCRIBE) y GET por sucursal.
       Tests: token sube borrador y sigue con 401 en generados/mandado/llego/descartar.
-- [ ] 3. /orders: si hay borrador de esa sucursal y semana (<= 7 dias) y Tati no tiene revision guardada, se aplica:
+- [x] 3. /orders: si hay borrador de esa sucursal y semana (<= 7 dias) y Tati no tiene revision guardada, se aplica:
       cantidades del piloto, porque en cada fila, cartel "preparado por el asistente el dd/mm, stock del dd/mm" + dudas.
       Lo que el piloto no nombra queda como lo calcula la app. Test jsdom.
-- [ ] 4. Script del piloto subir_borrador.py (como proponer_planilla.py) + probado contra la app local.
-- [ ] 5. Verificar: pytest, jsdom, comparador 0, navegador 390px. Publicar con backups.
+- [x] 4. Script del piloto subir_borrador.py (como proponer_planilla.py) + probado contra la app local.
+- [x] 5. Verificado 09/12: pytest 131 ok, jsdom ok (2 tests), navegador 390px + generar real local (reemplaza = id del
+      borrador), script con token: sube, re-sube reemplaza, SALTEADO si Tati ya genero, sin token 401. Comparador: no aplica
+      (build_order_review y el export no se tocaron). Falta: publicar con backups.
+      Limite: si Tati genera y nunca toca "Lo mande", ese proveedor queda salteado para el piloto hasta que lo descarte.
 
 # 2026-12-07 - Planillas de Tahona y Vitalia en la app (rama feat/planillas-app)
 
