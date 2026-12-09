@@ -79,7 +79,7 @@ Respetar los mecanismos de proteccion y backup de equivalencias descritos en PLA
 
 ## 3. Dar un responsable a los pendientes desde Telegram
 
-Agregar las acciones "Lo tomo" y "Necesito a Tati" al flujo de pendientes. Mostrar quien se hace cargo y cuales necesitan decision de la duena.
+Agregar las acciones "Lo hago yo" y "Necesito a Tati" al flujo de pendientes. Mostrar quien se hace cargo y cuales necesitan decision de la duena.
 
 Ejemplo: una empleada toma "revisar faltante de harina"; el resto puede ver que esta en curso. Si encuentra una diferencia que no puede resolver, solicita a Tati una decision con una breve explicacion.
 
@@ -138,3 +138,39 @@ Revisar la persistencia ya implementada en pedidos guardados y reutilizarla cuan
 ## Proximo paso acordado
 
 Francisco decidira si implementa GPT o Claude. Estas propuestas quedan vistas y aprobadas para implementar; los criterios tecnicos detallan la sugerencia para que el responsable pueda verificarla contra el estado actual del repositorio.
+
+## Ajuste de lenguaje y estudio del flujo de faltantes (2026-12-09)
+
+Francisco pide expresiones naturales para el personal. La accion sera "Lo hago yo"; el estado mostrara "Asignado a [nombre]". Para asignar a otra persona, "Asignar a..." con seleccion de usuario autorizado. Los ejemplos anteriores de toma de tareas se entienden con estos textos.
+
+Francisco tambien pide incluir la skill de Alexa en el estudio de faltantes y definir donde se anotan y consultan. El siguiente flujo es una propuesta para revisar antes de implementarlo.
+
+### Base existente verificada en main
+
+- POST y GET /api/pendientes centralizan la captura y lectura en la app web.
+- pendientes_store.py guarda los avisos en pendientes.sqlite dentro de DATA_DIR, con texto, sucursal, lista, origen y estado.
+- Telegram usa esa API y la pantalla de pendientes tambien permite agregar y marcar Hecho.
+- El diseno de Alexa indica que la skill usa esta misma API. Su codigo hospedado en Amazon queda fuera del repositorio. Revisar esa version antes de cambiar las respuestas de voz.
+- Actualmente la deduplicacion contempla el mismo texto, lista y sucursal dentro de dos minutos. La vinculacion con producto y pedido requiere trabajo adicional.
+- El autoguardado de /orders que GPT agrego en gpt/autoguardado-pedidos es local al navegador. Consultar esos borradores desde Alexa/Telegram requiere persistencia accesible al servidor.
+
+### Flujo propuesto para estudiar
+
+1. Anotar desde Alexa, Telegram o web crea o actualiza un faltante compartido en el servidor, identificado por sucursal. Registrar la entrada original y el canal.
+2. Guardar el aviso primero. La confirmacion de guardado depende del resultado real de esa operacion.
+3. Intentar vincularlo con el producto correcto. Si es ambiguo, conservarlo pendiente de identificar. Una pregunta corta por voz puede resolver una ambiguedad sencilla; cuando requiera comparar varias opciones, mostrarla en Telegram/web.
+4. Consultar los pedidos de esa sucursal. Responder brevemente con el estado comprobado, por ejemplo "Anotado. Ese producto ya esta pedido" o "Anotado. Todavia esta pendiente de pedir".
+5. En la web, mostrar el faltante, producto vinculado, pedido y responsable. En Telegram permitir consultar y resolver el mismo registro. La consulta posterior debe reflejar los cambios hechos desde cualquier canal.
+6. Mantener la necesidad de reposicion abierta mientras siga faltando mercaderia. Confirmar envio y confirmar recepcion son eventos distintos. Una recepcion parcial o incompleta conserva lo que falto.
+7. Si la consulta del pedido falla despues de guardar el aviso, confirmar que se guardo y aclarar que no se pudo consultar el pedido. Revisar reintentos para evitar avisos duplicados.
+8. Definir una politica de avisos para Tati que reduzca interrupciones. La frecuencia de mensajes y los destinatarios quedan por decidir.
+
+### Decisiones y verificaciones pendientes
+
+- Probar frases y respuestas cortas en el Echo real, conservando la invocacion que hoy funciona.
+- Verificar la configuracion vigente de sucursal del Echo. El diseno revisado contempla un Echo en San Jorge y cambio a El Trebol cuando se menciona.
+- Definir como se identifica el producto ante marca o presentacion incompleta y como se agrupan avisos repetidos de distintos empleados.
+- Definir el criterio para cerrar un faltante, incluidas recepciones parciales y faltantes de gondola aunque el sistema diga que hay stock.
+- Resolver el acceso del servidor a borradores antes de prometer respuestas sobre revisiones guardadas solo en el navegador.
+- Verificar con el mismo faltante que anotar por Alexa, consultar por Telegram y resolver desde web refleja el mismo registro.
+- Validar errores de red, respuestas ambiguas, dos sucursales y el mismo producto con distintos tamanos.
