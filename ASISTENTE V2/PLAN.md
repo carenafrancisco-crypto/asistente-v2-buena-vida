@@ -189,6 +189,13 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
   (quien cambio, desde cuando). Tambien por Telegram/Alexa: "Buvas ahora entrega los viernes" -> el asistente
   propone el cambio y Tati lo confirma con un boton. Pedido de frescos = venta diaria reciente x dias hasta la
   proxima entrega - stock; "Frescos de hoy" cada manana, sin IA; el piloto del lunes los saltea.
+- DISENO 09/12 (esperando OK de Francisco): https://claude.ai/artifact/DxnaU3Hpx2p4GUWNPdRyqZ (archivo ASISTENTE V2/diseno-frescos.html).
+  Recortado a capas 1+2: ficha por proveedor fresco (dias que se pide, hora limite, dias que llega, cuantos dias dura),
+  pantalla Calibrar con historial, "Frescos de hoy" en /asistente. Cuenta: venta diaria reciente x dias hasta la proxima
+  entrega CON TOPE en lo que dura - lo que queda al llegar. Salen del semanal y del piloto; "por proveedor" igual.
+  Antes: ventas diarias de Dux en la app (hoy solo las baja el piloto), stock diario que cambie (verificar 10/12),
+  Alvaro despues de que Tati ajuste su stock; preguntar a Tati entregas de Alvaro/Naturalmente, duraciones, hora Buvas.
+  Sucursal y tipo de mercaderia: "despues, si hace falta".
 - Telegram (anotado aparte por Francisco 09/12), entra con el bot (paso 4 del ORDEN 09/12):
   a) VENCIDOS: mandar foto, lista, texto o audio de lo que se vencio -> el asistente lo suma a la app y el piloto
      aprende (hoy no se anota: se lo llevan a casa). Baja el pedido siguiente de ese producto.
