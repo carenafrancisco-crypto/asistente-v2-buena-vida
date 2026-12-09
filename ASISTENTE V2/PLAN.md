@@ -196,6 +196,14 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
   Antes: ventas diarias de Dux en la app (hoy solo las baja el piloto), stock diario que cambie (verificar 10/12),
   Alvaro despues de que Tati ajuste su stock; preguntar a Tati entregas de Alvaro/Naturalmente, duraciones, hora Buvas.
   Sucursal y tipo de mercaderia: "despues, si hace falta".
+- APROBADO por Francisco 09/12 ("Si. Apruebo"). Pidio: que las ventas de Dux se bajen solas cada madrugada y la
+  base se limpie sola. HECHO en rama feat/ventas-diarias (NO publicado): la actualizacion de las 5 baja
+  /v2/facturas por dia a la tabla ventas_diarias (sucursales 1+4 SJ, 2 ET; unidades de Dux, X100G en paquetes de 100 g),
+  repasa los ultimos 3 dias cada noche, borra ventas y fotos de stock de mas de 180 dias. Si falla, quedan las que habia.
+  Prueba real 09/12 (base aparte): primera vez 180 dias en 345 s (37.828 renglones), noches siguientes 5 s.
+  pytest 141 ok. Falta: OK para publicar. SIGUIENTE: ficha de frescos + pantalla Calibrar (Buvas, Naturalmente).
+- Foto de Francisco 09/12 (posible retiro interno, sin confirmar): medallones Mundo Vegetal quinoa-espinaca-zucchini x4
+  y una tarta "Organic productos artesanales". Ninguno figura en la hoja Stock del 05/12 con ese nombre.
 - Telegram (anotado aparte por Francisco 09/12), entra con el bot (paso 4 del ORDEN 09/12):
   a) VENCIDOS: mandar foto, lista, texto o audio de lo que se vencio -> el asistente lo suma a la app y el piloto
      aprende (hoy no se anota: se lo llevan a casa). Baja el pedido siguiente de ese producto.
