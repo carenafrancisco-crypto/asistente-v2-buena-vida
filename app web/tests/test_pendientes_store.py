@@ -59,3 +59,11 @@ def test_cerrar():
 def test_sin_data_dir(monkeypatch):
     monkeypatch.setattr(get_settings(), "data_dir", "")
     assert store.db_path().parent == Path(store.__file__).resolve().parents[2]
+
+
+def test_dos_a_la_vez_no_duplican():
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(8) as ex:
+        nuevos = list(ex.map(lambda _: store.crear("comprar yerba", "compras", "san-jorge", "alexa")[1], range(8)))
+    assert nuevos.count(True) == 1
+    assert store.listar("compras", "san-jorge")[1] == 1

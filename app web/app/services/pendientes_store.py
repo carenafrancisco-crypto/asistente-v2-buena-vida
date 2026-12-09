@@ -37,6 +37,7 @@ def crear(texto: str, lista: str, sucursal: str, origen: str, frase: str = "") -
     ahora = datetime.now()
     desde = (ahora - timedelta(seconds=REPETIDO_SEG)).strftime(_FMT)
     with _conectar() as c:
+        c.execute("BEGIN IMMEDIATE")  # Alexa y el bot a la vez: el segundo espera y ve el primero, no lo duplica
         fila = c.execute(
             "SELECT id FROM pendientes WHERE texto = ? AND lista = ? AND sucursal = ? AND estado = 'abierto'"
             " AND creado >= ? ORDER BY id DESC LIMIT 1", (texto, lista, sucursal, desde)).fetchone()
