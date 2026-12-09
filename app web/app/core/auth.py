@@ -37,12 +37,17 @@ def session_user(s: Settings, cookie: str | None) -> str | None:
         return None
 
 
+def _igual(a: str, b: str) -> bool:
+    # compare_digest con texto solo acepta ASCII: una clave con enie daba error 500
+    return hmac.compare_digest(a.encode("utf-8"), b.encode("utf-8"))
+
+
 def pilot_ok(s: Settings, token: str | None) -> bool:
-    return bool(s.auth_pilot_token) and bool(token) and hmac.compare_digest(token, s.auth_pilot_token)
+    return bool(s.auth_pilot_token) and bool(token) and _igual(token, s.auth_pilot_token)
 
 
 def alexa_ok(s: Settings, token: str | None) -> bool:
-    return bool(s.alexa_token) and bool(token) and hmac.compare_digest(token, s.alexa_token)
+    return bool(s.alexa_token) and bool(token) and _igual(token, s.alexa_token)
 
 
 def bloqueado(ip: str) -> bool:
@@ -60,8 +65,8 @@ def check_login(s: Settings, user: str, password: str) -> str | None:
     user = (user or "").strip().lower()
     if not user or not password:
         return None
-    if s.auth_shared_user and s.auth_shared_password and hmac.compare_digest(user, s.auth_shared_user.lower()):
-        return user if hmac.compare_digest(password, s.auth_shared_password) else None
+    if s.auth_shared_user and s.auth_shared_password and _igual(user, s.auth_shared_user.lower()):
+        return user if _igual(password, s.auth_shared_password) else None
     admins = {e.strip().lower() for e in s.auth_admin_emails.split(",") if e.strip()}
     if user not in admins:
         return None

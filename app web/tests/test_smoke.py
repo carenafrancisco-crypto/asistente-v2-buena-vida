@@ -95,6 +95,23 @@ def test_login_blocks_after_many_failures(monkeypatch) -> None:
     assert r.status_code == 401 and "Demasiados" in r.text
 
 
+def test_login_with_enie_does_not_crash(monkeypatch) -> None:
+    from app.core import auth
+    from app.core.config import get_settings
+
+    s = get_settings()
+    monkeypatch.setattr(s, "auth_enabled", True)
+    monkeypatch.setattr(s, "auth_session_secret", "x" * 32)
+    monkeypatch.setattr(s, "auth_shared_user", "buenavida")
+    monkeypatch.setattr(s, "auth_shared_password", "contraseña")
+    monkeypatch.setattr(auth, "_fallas", {})
+    c = TestClient(app)
+    r = c.post("/login", data={"user": "buña", "password": "ñandú"}, follow_redirects=False)
+    assert r.status_code == 401
+    r = c.post("/login", data={"user": "buenavida", "password": "contraseña"}, follow_redirects=False)
+    assert r.status_code in (302, 303)
+
+
 def test_stock_banner_asks_to_update_when_old(monkeypatch, tmp_path) -> None:
     import json
     from datetime import datetime, timedelta
