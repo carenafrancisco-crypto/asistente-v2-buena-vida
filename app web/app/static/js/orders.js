@@ -22,6 +22,16 @@
   function saveDraft() {
     if (!loaded || !baseline || !draftWritable) return false;
     try {
+      // Sin cambios no se guarda nada: si no, cada carga guarda y al otro dia (stock nuevo) salta el aviso.
+      const edited = $("opt-stock").checked
+        || state.some((s) => !s.checked || s.qty !== s.origQty || s.supplier !== s.origSupplier);
+      if (!edited) {
+        localStorage.removeItem(draftKey(loaded));
+        draftDirty = false;
+        draftStatus.textContent = "";
+        $("draft-reset").hidden = true;
+        return true;
+      }
       localStorage.setItem(draftKey(loaded), JSON.stringify({ baseline, state, stock: $("opt-stock").checked }));
       draftDirty = false;
       draftStatus.textContent = draftWarning + "Revision guardada en este navegador.";
@@ -504,6 +514,11 @@
       const link = document.createElement("a"); link.href = url; link.download = m ? m[1] : "pedidos.zip";
       document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
       $("modal").hidden = true;
+      // Ya generado: la revision no se recupera mas (y no se acumulan borradores viejos).
+      try { localStorage.removeItem(draftKey(context)); } catch (e) {}
+      if (loaded && draftKey(loaded) === draftKey(context)) {
+        draftDirty = false; draftStatus.textContent = ""; $("draft-reset").hidden = true;
+      }
       await guardarGenerado(sel, context);
       const aviso = res.headers.get("X-Planillas");
       if (aviso) $("status").textContent += " " + aviso;

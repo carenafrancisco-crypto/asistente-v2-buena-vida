@@ -38,5 +38,16 @@ function page(saved={}, items=data) {
  race.click('#btn-load');race.click('#btn-load');resolves[1]({ok:true,json:async()=>data});await tick();
  const stale=structuredClone(data);stale.items[0].final_qty=99;resolves[0]({ok:true,json:async()=>stale});await tick();assert.equal(race.w.document.querySelector('.qin').value,'4');
  r.w.dispatchEvent(new r.w.StorageEvent('storage',{key,newValue:'{}'}));assert.match(r.text(),/Otra pestana/);r.click('.plus');assert.match(r.text(),/Otra pestana/);
- console.log('PASS: edits, reload, SKU zeros, supplier, typed input, branches, changed data, quota, corrupt draft, stale response, cross-tab conflict');
+ const n=page();n.click('#btn-load');await tick();
+ assert.equal(Object.keys(n.saved()).filter(k=>k.startsWith('buenaVida.draft')).length,0,'sin cambios no guarda');
+ const n2=page(n.saved(),changed);let alerts2=0;n2.w.alert=()=>alerts2++;n2.click('#btn-load');await tick();assert.equal(alerts2,0,'sin cambios no avisa');
+ n2.click('.plus');assert.equal(Object.keys(n2.saved()).filter(k=>k.startsWith('buenaVida.draft')).length,1);
+ n2.click('.minus');assert.equal(Object.keys(n2.saved()).filter(k=>k.startsWith('buenaVida.draft')).length,0,'volver al original borra');
+ const g=page();g.click('#btn-load');await tick();g.click('.plus');
+ assert.equal(Object.keys(g.saved()).filter(k=>k.startsWith('buenaVida.draft')).length,1);
+ g.w.URL.createObjectURL=()=>'blob:x';g.w.URL.revokeObjectURL=()=>{};
+ g.w.fetch=async url=>({ok:true,status:200,headers:{get:()=>''},blob:async()=>new g.w.Blob(['x']),json:async()=>({})});
+ g.click('#modal-gen');await tick();await tick();
+ assert.equal(Object.keys(g.saved()).filter(k=>k.startsWith('buenaVida.draft')).length,0,'generar borra la revision');
+ console.log('PASS: edits, reload, SKU zeros, supplier, typed input, branches, changed data, quota, corrupt draft, stale response, cross-tab conflict, no-edit no draft, generate clears');
 })();
