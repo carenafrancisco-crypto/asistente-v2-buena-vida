@@ -124,6 +124,12 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
    M3 (ya aceptado como limite conocido, arriba), M1/M2 (reescriben la planilla de Google a las 5:00: paso aparte,
    con revision y en Opus).
 2. Integrar el autoguardado de GPT (rama gpt/autoguardado-pedidos): revisar, probar en Chrome y a 390px, comparador, publicar con OK.
+   09/12: paso 0 OK (copia del 09/12 con 6672 filas del 08/12; la foto del dia entra en la copia del dia siguiente).
+   09/12: rama feat/autoguardado-integrar = GPT + arreglo (guardaba aunque no se tocara nada -> al otro dia saltaba
+   el cartel "datos cambiaron" y se llenaba el navegador; ahora solo guarda con cambios y borra al generar).
+   pytest 123 ok, test jsdom ok, comparador 598 casos en 0 (--sin-codigos-repetidos), navegador a 390px ok.
+   Tambien resuelve M4 (el Excel y el guardado usan la misma sucursal/semana capturada al confirmar).
+   FALTA: pasar a main y publicar (el permiso automatico lo freno: necesita OK de Francisco).
 3. Paso 2 del diseno + mejora 2 de GPT juntos: el piloto de los lunes deja borradores en la app (en el servidor) con las
    dudas juntas (tamano distinto, regla de verano, no lo trae el proveedor) para que Tati decida.
 4. Bot de Telegram + mejora 3 (Lo hago yo / Asignado a... / Necesito a Tati). Bloqueado hasta tener el id de Telegram
