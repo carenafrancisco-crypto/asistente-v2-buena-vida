@@ -159,6 +159,15 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
    con su token: agregar el GET al PILOTO_ESCRIBE/permiso de lectura); (d) el piloto sube ahi su resumen
    (subir_borrador.py manda "resumen"). Link en el menu. Recien con esto listo: mandar el wsp a Tati (borrador del
    mensaje en la charla 09/12: entrar a Pedidos > Lo que preparo el asistente).
+   PUBLICADO 09/12 16:53 (main 6a0c59b; backups src.bak-20261209-1653 y *.sqlite.bak-20261209-1653). Pestana
+   "Asistente" (primera del menu, /asistente): resumen, preguntas (dudas de los items + preguntas del resumen),
+   un renglon por proveedor ("Sin revisar" / "Ya lo generaste") con "Abrir y revisar" -> /orders por proveedor
+   ya cargado, "No los preparo" con el porque, caja de nota por proveedor y general (tabla notas_tati, no se
+   borra con el borrador nuevo; solo persona con sesion escribe). Piloto: "resumen" en el mismo json de
+   subir_borrador.py; `subir_borrador.py notas URL` lee las notas (L-048 actualizada). Verificado: /health 200,
+   /asistente sin sesion -> login, POST notas con token 401. Resumen de la prueba SJ de hoy subido (5 + 6 salteados).
+   SIGUIENTE: Francisco mira /asistente (San Jorge); si le gusta, manda el wsp a Tati; desde el lunes 14/12 va solo
+   (falta la tarea de Windows que arranca el piloto los lunes).
 4. Bot de Telegram + mejora 3 (Lo hago yo / Asignado a... / Necesito a Tati). Bloqueado hasta tener el id de Telegram
    de Francisco y Tati (cada uno le escribe una vez a @BuenaVidaasistente_bot).
 5. Semaforo del ideal (paso 3): necesita 1-2 meses de stock_diario, asi que llega solo despues.
