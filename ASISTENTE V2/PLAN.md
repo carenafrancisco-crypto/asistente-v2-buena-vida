@@ -152,6 +152,13 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
    sin venta 3 meses = 0). FALTA: que Francisco lo mire en /orders > San Jorge > por proveedor (o semanal semana 2).
    Limite visto: lo que el piloto pide y no esta en la lista de la app (stock > 30% del ideal) le llega a Tati solo como
    duda, no como renglon (ej. 4 de Alvaro Artesanal).
+   SIGUIENTE (orden Francisco 09/12, ANTES de avisarle a Tati): pagina en la app "Lo que preparo el asistente"
+   (/asistente). (a) resumen del lunes: proveedores preparados, salteados y por que, preguntas para Tati;
+   (b) un renglon por proveedor con boton que abre /orders?mode=supplier&location=..&supplier=.. ya cargado;
+   (c) caja de texto por proveedor donde Tati escribe sugerencias (se guarda en la base; el piloto la lee el lunes
+   con su token: agregar el GET al PILOTO_ESCRIBE/permiso de lectura); (d) el piloto sube ahi su resumen
+   (subir_borrador.py manda "resumen"). Link en el menu. Recien con esto listo: mandar el wsp a Tati (borrador del
+   mensaje en la charla 09/12: entrar a Pedidos > Lo que preparo el asistente).
 4. Bot de Telegram + mejora 3 (Lo hago yo / Asignado a... / Necesito a Tati). Bloqueado hasta tener el id de Telegram
    de Francisco y Tati (cada uno le escribe una vez a @BuenaVidaasistente_bot).
 5. Semaforo del ideal (paso 3): necesita 1-2 meses de stock_diario, asi que llega solo despues.
