@@ -98,6 +98,15 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
   stock_diario y copias_bases y que se bajaron a app web/copias_servidor; 4) bot de Telegram: falta el id de Telegram
   de Francisco y Tati (cada uno le escribe a @BuenaVidaasistente_bot); 5) paso 2 piloto borradores; 6) paso 3 semaforo;
   7) medias/bajas de la auditoria de GPT. Tarea 4 de GPT cancelada; GPT no tiene tareas pendientes.
+- GPT 08-09/12 (visto por Claude 09/12, NADA integrado ni publicado; GPT vuelve 13:00):
+  a) rama gpt/autoguardado-pedidos (3be8790): /orders guarda sola la revision en el navegador (localStorage, por
+     usuario/mes/sucursal/semana/proveedor), boton "Empezar de nuevo", aviso si cambio el stock. Toca web.py, orders.js,
+     orders/index.html + test jsdom. Falta: revision de Claude, prueba en Chrome y celular, comparador, publicar.
+     Limite: solo en esa compu/navegador; borradores en el servidor = paso 5 (piloto borradores).
+  b) rama gpt/mejoras-aprobadas (313da74): ASISTENTE V2/MEJORAS-APROBADAS.md, 4 mejoras aprobadas por Francisco:
+     1 faltante (Alexa/Telegram) responde si ya esta pedido/en camino; 2 dudas del piloto juntas antes de comprar;
+     3 Telegram "Lo hago yo" / "Asignado a..." / "Necesito a Tati"; 4 = el autoguardado (a). Quien las hace: sin decidir.
+  - Cambios sin guardar en piloto-pedido (CV San Jorge 08/12, listas/datos) NO son de GPT: de la sesion del piloto.
 
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
