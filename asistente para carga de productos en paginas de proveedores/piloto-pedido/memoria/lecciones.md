@@ -692,6 +692,10 @@ Formato y reglas en el encabezado del script. Por cada producto: qty + motivo co
 ventas recientes, ultima compra, stock). qty 0 = "no lo pediria" con el porque. Lo que hay que preguntarle
 a Tati va en "duda" (tamano distinto, regla de verano, no lo trae el proveedor); notas por proveedor en "notas".
 week = la semana que va a ver Tati en /orders (misma sucursal y semana; el borrador vale 7 dias).
+Tati arma de a UN proveedor (modo por proveedor): ahi ve el borrador de ese proveedor sin importar la semana.
+Antes de armar: mirar en el servidor que ya genero ella (pedidos estado generado/mandado) y las carpetas PEDIDOS
+EXTRAORDINARIOS del escritorio (ultimos 8 dias) y saltear esos proveedores. Las cantidades fraccionadas van en kg
+(como la app), las ventas de Dux de los X100G vienen en paquetes de 100 g: /10.
 Si el script dice SALTEADO: Tati ya genero o mando ese proveedor; no insistir, contarlo en el resumen.
 Tati lo ve en /orders con las cantidades puestas, cambia y genera; al generar queda el id del borrador en
 pedidos.reemplaza: la diferencia borrador vs generado es lo que hay que leer el lunes siguiente para aprender.

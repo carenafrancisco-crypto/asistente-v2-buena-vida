@@ -143,6 +143,15 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
    lunes real (14/12) el piloto repasa San Jorge y deja el borrador; arranque solo los lunes = tarea de Windows (aparte).
    ORDEN FRANCISCO 09/12: NO esperar al lunes. Apenas este publicado, prueba HOY como si fuera lunes: el piloto repasa
    San Jorge (L-044) y deja el borrador real (L-048) en la app; Francisco lo mira. Si esta bien, desde el lunes 14/12 va solo.
+   PUBLICADO 09/12 13:00 (main 5080315; backups src.bak-20261209-1300 y *.sqlite.bak-20261209-1300). /health 200,
+   POST borradores sin token 401. ARREGLO 13:0x (main d4e053d): Tati arma POR PROVEEDOR (sus 3 pedidos de hoy son modo
+   supplier) y el borrador solo se veia en el semanal: ahora se ve tambien al abrir ese proveedor. Test jsdom ok.
+   PRUEBA HECHA 09/12 13:20: ventas Dux bajadas (backup _backup_20261209/), ranking SJ con sep-nov. Salteados por pedido
+   reciente: Pepino y Zucchi 01/12, Almacen 07/12, Consciencia 08/12, CV Natural y Raiz hoy. Borradores 4-8 en el servidor:
+   ALVARO ARTESANAL 6, DARIDIET 44, BENSOR 55, BUVAS 2, NATURALMENTE 8 (meta 3 semanas de venta; alfajores 0 por calor;
+   sin venta 3 meses = 0). FALTA: que Francisco lo mire en /orders > San Jorge > por proveedor (o semanal semana 2).
+   Limite visto: lo que el piloto pide y no esta en la lista de la app (stock > 30% del ideal) le llega a Tati solo como
+   duda, no como renglon (ej. 4 de Alvaro Artesanal).
 4. Bot de Telegram + mejora 3 (Lo hago yo / Asignado a... / Necesito a Tati). Bloqueado hasta tener el id de Telegram
    de Francisco y Tati (cada uno le escribe una vez a @BuenaVidaasistente_bot).
 5. Semaforo del ideal (paso 3): necesita 1-2 meses de stock_diario, asi que llega solo despues.
