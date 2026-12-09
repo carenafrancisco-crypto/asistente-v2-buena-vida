@@ -2,6 +2,7 @@
 
 Capa aparte: no cambia la cuenta del pedido ni el Excel. Si esto falla, el pedido se genera igual.
 """
+import json
 import sqlite3
 from contextlib import closing, contextmanager
 from datetime import datetime, timedelta
@@ -36,6 +37,13 @@ CREATE TABLE IF NOT EXISTS planilla_codigos (
     estado TEXT NOT NULL DEFAULT 'confirmado', duda TEXT NOT NULL DEFAULT '',
     factor REAL NOT NULL DEFAULT 1,  -- nuestra cantidad x factor = cantidad en la planilla (kilos -> bolsas)
     PRIMARY KEY (proveedor, sku));
+CREATE TABLE IF NOT EXISTS resumen_piloto (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, sucursal TEXT NOT NULL, creado TEXT NOT NULL,
+    texto TEXT NOT NULL DEFAULT '', salteados TEXT NOT NULL DEFAULT '[]', preguntas TEXT NOT NULL DEFAULT '[]');
+CREATE TABLE IF NOT EXISTS notas_tati (
+    sucursal TEXT NOT NULL, proveedor TEXT NOT NULL,  -- proveedor '' = para el asistente en general
+    texto TEXT NOT NULL, actualizado TEXT NOT NULL, por TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (sucursal, proveedor));
 """
 # Columnas que se suman despues de publicado: CREATE TABLE IF NOT EXISTS no las agrega a una base que ya existe.
 # (tabla, columna, tipo, que poner en las filas que ya estaban)
@@ -175,6 +183,62 @@ def borradores(sucursal: str, dias: int = 7) -> list[dict]:
         filas = c.execute("SELECT * FROM pedidos WHERE estado = 'borrador' AND sucursal = ? AND creado >= ? ORDER BY proveedor",
                           (sucursal, desde))
         return _con_items(c, filas)
+
+
+def guardar_resumen(sucursal: str, texto: str, salteados: list[dict], preguntas: list[str]) -> None:
+    """Lo que el piloto le cuenta a Tati de su repaso: que preparo, que salteo y por que, que le pregunta."""
+    sal = [{"proveedor": str(s.get("proveedor") or "").strip(), "porque": str(s.get("porque") or "").strip()}
+           for s in salteados if str(s.get("proveedor") or "").strip()]
+    pre = [str(p).strip() for p in preguntas if str(p).strip()]
+    with _db() as c:
+        c.execute("INSERT INTO resumen_piloto (sucursal, creado, texto, salteados, preguntas) VALUES (?, ?, ?, ?, ?)",
+                  (sucursal, _ahora(), texto.strip(), json.dumps(sal, ensure_ascii=False), json.dumps(pre, ensure_ascii=False)))
+
+
+def asistente(sucursal: str, dias: int = 7) -> dict:
+    """La pagina 'Lo que preparo el asistente': ultimo resumen, lo que preparo (y si Tati ya lo genero) y sus notas."""
+    desde = (datetime.now() - timedelta(days=dias)).strftime(_FMT)
+    with _db() as c:
+        r = c.execute("SELECT * FROM resumen_piloto WHERE sucursal = ? AND creado >= ? ORDER BY id DESC LIMIT 1",
+                      (sucursal, desde)).fetchone()
+        resumen = None
+        if r:
+            resumen = dict(r)
+            resumen["salteados"] = json.loads(r["salteados"])
+            resumen["preguntas"] = json.loads(r["preguntas"])
+        # Borradores sin tocar y los que Tati ya genero (quedan 'reemplazado' y el generado apunta con reemplaza).
+        # Si hay varios del mismo proveedor (el piloto subio dos veces), queda el ultimo.
+        filas = c.execute(
+            "SELECT p.*, (SELECT g.estado FROM pedidos g WHERE g.reemplaza = p.id AND g.origen = 'web' ORDER BY g.id DESC LIMIT 1)"
+            " AS generado_estado FROM pedidos p WHERE p.origen = 'piloto' AND p.sucursal = ? AND p.creado >= ?"
+            " AND (p.estado = 'borrador' OR (p.estado = 'reemplazado' AND EXISTS"
+            " (SELECT 1 FROM pedidos g WHERE g.reemplaza = p.id AND g.origen = 'web'))) ORDER BY p.proveedor, p.id DESC",
+            (sucursal, desde))
+        preparados, vistos = [], set()
+        for p in _con_items(c, filas):
+            if p["proveedor"].upper() not in vistos:
+                vistos.add(p["proveedor"].upper())
+                preparados.append(p)
+        notas = [dict(n) for n in c.execute("SELECT * FROM notas_tati WHERE sucursal = ? ORDER BY proveedor", (sucursal,))]
+    return {"resumen": resumen, "preparados": preparados, "notas": notas}
+
+
+def guardar_nota(sucursal: str, proveedor: str, texto: str, quien: str) -> dict:
+    """Lo que Tati le dice al asistente de un proveedor. Queda la ultima; vacia = la borra. El piloto la lee el lunes."""
+    proveedor, texto = proveedor.strip().upper(), texto.strip()
+    with _db() as c:
+        if not texto:
+            c.execute("DELETE FROM notas_tati WHERE sucursal = ? AND proveedor = ?", (sucursal, proveedor))
+            return {"sucursal": sucursal, "proveedor": proveedor, "texto": "", "actualizado": _ahora(), "por": quien}
+        c.execute("INSERT OR REPLACE INTO notas_tati (sucursal, proveedor, texto, actualizado, por) VALUES (?, ?, ?, ?, ?)",
+                  (sucursal, proveedor, texto, _ahora(), quien))
+        return dict(c.execute("SELECT * FROM notas_tati WHERE sucursal = ? AND proveedor = ?", (sucursal, proveedor)).fetchone())
+
+
+def notas(sucursal: str | None = None) -> list[dict]:
+    filtro, args = ("WHERE sucursal = ?", (sucursal,)) if sucursal else ("", ())
+    with _db() as c:
+        return [dict(n) for n in c.execute(f"SELECT * FROM notas_tati {filtro} ORDER BY sucursal, proveedor", args)]
 
 
 def listar(sucursal: str | None = None, dias_cerrados: int = 14) -> dict:

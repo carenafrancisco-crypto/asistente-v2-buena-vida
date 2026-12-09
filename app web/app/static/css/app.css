@@ -389,6 +389,18 @@ input[type="text"], input[type="number"], input[type="password"], input[type="em
 .p-why { display: block; font-weight: 400; font-size: .82em; color: var(--muted-2); }
 .ped-dux { font-size: 0.88rem; padding: 8px 10px; border-radius: 8px; background: var(--green-soft); }
 .ped-dux.ojo { background: var(--warn-bg); }
+.as-estado { font-size: 0.88rem; padding: 6px 10px; border-radius: 8px; background: var(--warn-bg); }
+.as-estado.ok { background: var(--green-soft); }
+.as-motivo, .as-duda { display: block; font-size: 0.8rem; color: var(--muted-2); }
+.as-duda { color: var(--warn); }
+.as-p { margin: 6px 0 0; }
+.as-preg { margin: 0; padding-left: 20px; }
+.as-preg li { margin: 4px 0; }
+.as-nota textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 0.9rem; padding: 8px; border: 1px solid var(--line-strong); border-radius: 8px; resize: vertical; }
+.as-nota-pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.as-nota-pie small { color: var(--muted-2); }
+.as-nota-pie .btn { min-height: 40px; }
+.as-otra { display: block; margin-top: 12px; }
 
 /* Planillas de distribuidores */
 .pl-plantilla { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 0.92rem; }

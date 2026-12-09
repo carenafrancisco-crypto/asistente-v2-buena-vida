@@ -107,3 +107,77 @@ def test_borrador_no_pisa_lo_generado_por_tati():
 def test_sin_token_ni_sesion_no_sube():
     assert client.post("/api/pedidos/borradores", json=BORRADOR).status_code == 401
     assert client.post("/api/pedidos/borradores", json=BORRADOR, headers={"X-Alexa-Token": "a" * 32}).status_code == 401
+
+
+BORR = {"location": "san-jorge", "week": 2, "stock_fecha": "2026-12-14 05:04", "notas": {"TAHONA": "pan para 3 semanas"},
+        "items": [{"supplier": "TAHONA", "product": "Pan", "sku": "1", "qty": 4, "motivo": "vende 2 por semana", "duda": "tamano?"}],
+        "resumen": {"texto": "Repase San Jorge.", "salteados": [{"proveedor": "PEPINO", "porque": "pedido el 01/12"}],
+                    "preguntas": ["Seguimos sin alfajores?"]}}
+
+
+def test_asistente_resumen_y_preparados():
+    h = {"X-BV-Token": PILOTO}
+    assert client.post("/api/pedidos/borradores", json=BORR, headers=h).status_code == 201
+    d = client.get("/api/pedidos/asistente?sucursal=san-jorge", headers=h).json()
+    assert d["resumen"]["texto"] == "Repase San Jorge."
+    assert d["resumen"]["salteados"] == [{"proveedor": "PEPINO", "porque": "pedido el 01/12"}]
+    assert d["resumen"]["preguntas"] == ["Seguimos sin alfajores?"]
+    assert [p["proveedor"] for p in d["preparados"]] == ["TAHONA"]
+    assert d["preparados"][0]["items"][0]["duda"] == "tamano?"
+    # Tati genera: sigue en la lista como "ya generado", no desaparece
+    sesion()
+    client.post("/api/pedidos/generados", json=BODY)
+    d = client.get("/api/pedidos/asistente?sucursal=san-jorge").json()
+    assert d["preparados"][0]["estado"] == "reemplazado" and d["preparados"][0]["generado_estado"] == "generado"
+    assert client.get("/api/pedidos/asistente?sucursal=el-trebol").json() == {"resumen": None, "preparados": [], "notas": []}
+
+
+def test_solo_resumen_y_salteado_por_tati():
+    sesion()
+    client.post("/api/pedidos/generados", json=BODY)
+    client.cookies.clear()
+    h = {"X-BV-Token": PILOTO}
+    r = client.post("/api/pedidos/borradores", json={**BORR, "resumen": {"texto": "x", "salteados": []}}, headers=h)
+    assert r.json()["salteados"][0]["proveedor"] == "TAHONA"
+    sal = client.get("/api/pedidos/asistente?sucursal=san-jorge", headers=h).json()["resumen"]["salteados"]
+    assert sal == [{"proveedor": "TAHONA", "porque": "ya lo generaste vos"}]
+    r = client.post("/api/pedidos/borradores", json={"location": "el-trebol", "resumen": {"texto": "nada esta semana"}}, headers=h)
+    assert r.status_code == 201
+    assert client.get("/api/pedidos/asistente?sucursal=el-trebol", headers=h).json()["resumen"]["texto"] == "nada esta semana"
+
+
+def test_notas_de_tati_sobreviven_borrador_nuevo():
+    sesion()
+    r = client.post("/api/pedidos/notas", json={"sucursal": "san-jorge", "proveedor": "tahona ", "texto": "el pan integral no"})
+    assert r.status_code == 200 and r.json()["nota"]["proveedor"] == "TAHONA" and r.json()["nota"]["por"] == "tati"
+    client.cookies.clear()
+    h = {"X-BV-Token": PILOTO}
+    client.post("/api/pedidos/borradores", json=BORR, headers=h)
+    client.post("/api/pedidos/borradores", json=BORR, headers=h)
+    notas = client.get("/api/pedidos/notas?sucursal=san-jorge", headers=h).json()["notas"]
+    assert [(n["proveedor"], n["texto"]) for n in notas] == [("TAHONA", "el pan integral no")]
+    assert len(client.get("/api/pedidos/asistente?sucursal=san-jorge", headers=h).json()["preparados"]) == 1
+    sesion()
+    client.post("/api/pedidos/notas", json={"sucursal": "san-jorge", "proveedor": "TAHONA", "texto": "  "})
+    assert client.get("/api/pedidos/notas").json()["notas"] == []
+
+
+def test_piloto_no_escribe_notas():
+    h = {"X-BV-Token": PILOTO}
+    r = client.post("/api/pedidos/notas", json={"sucursal": "san-jorge", "proveedor": "X", "texto": "y"}, headers=h)
+    assert r.status_code in (401, 403)
+    assert client.get("/api/pedidos/notas").status_code == 401  # sin sesion ni token
+
+
+def test_nota_muy_larga_rechazada():
+    sesion()
+    r = client.post("/api/pedidos/notas", json={"sucursal": "san-jorge", "proveedor": "X", "texto": "a" * 1001})
+    assert r.status_code == 422
+
+
+def test_pagina_asistente():
+    sesion()
+    r = client.get("/asistente")
+    assert r.status_code == 200 and "asistente.js" in r.text
+    client.cookies.clear()
+    assert client.get("/asistente", follow_redirects=False).status_code == 303

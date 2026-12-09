@@ -2,7 +2,7 @@
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.core.auth import COOKIE, session_user
 from app.core.config import get_settings
@@ -49,12 +49,30 @@ class ItemBorrador(Item):
     duda: str = ""
 
 
+class Salteado(BaseModel):
+    proveedor: str
+    porque: str = ""
+
+
+class Resumen(BaseModel):
+    texto: str = Field("", max_length=4000)
+    salteados: list[Salteado] = []
+    preguntas: list[str] = []
+
+
 class Borrador(BaseModel):
     location: Sucursal
     week: str | int = ""
     stock_fecha: str = ""
     notas: dict[str, str] = {}
-    items: list[ItemBorrador]
+    items: list[ItemBorrador] = []
+    resumen: Resumen | None = None
+
+
+class Nota(BaseModel):
+    sucursal: Sucursal
+    proveedor: str = Field("", max_length=80)
+    texto: str = Field("", max_length=1000)
 
 
 class Llego(BaseModel):
@@ -71,14 +89,38 @@ def generados(body: Generado, request: Request) -> dict:
 
 @router.post("/borradores", status_code=201)
 def subir_borrador(body: Borrador) -> dict:
-    """El piloto deja el pedido preparado. No pisa lo que Tati ya genero o mando (vuelve en 'salteados')."""
-    return store.guardar_borrador(body.location, str(body.week), [i.model_dump() for i in body.items],
-                                  stock_fecha=body.stock_fecha, notas=body.notas)
+    """El piloto deja el pedido preparado. No pisa lo que Tati ya genero o mando (vuelve en 'salteados').
+    Con 'resumen' deja tambien lo que le cuenta a Tati (se puede mandar solo el resumen, sin items)."""
+    res = store.guardar_borrador(body.location, str(body.week), [i.model_dump() for i in body.items],
+                                 stock_fecha=body.stock_fecha, notas=body.notas)
+    if body.resumen:
+        ya = {s.proveedor.strip().upper() for s in body.resumen.salteados}
+        salteados = [s.model_dump() for s in body.resumen.salteados] + [
+            {"proveedor": s["proveedor"], "porque": "ya lo generaste vos"} for s in res["salteados"]
+            if s["proveedor"].strip().upper() not in ya]
+        store.guardar_resumen(body.location, body.resumen.texto, salteados, body.resumen.preguntas)
+    return res
 
 
 @router.get("/borradores")
 def ver_borradores(sucursal: Sucursal) -> dict:
     return {"pedidos": store.borradores(sucursal)}
+
+
+@router.get("/asistente")
+def ver_asistente(sucursal: Sucursal) -> dict:
+    return store.asistente(sucursal)
+
+
+@router.get("/notas")
+def ver_notas(sucursal: Sucursal | None = None) -> dict:
+    """Lo que Tati le escribio al asistente. El piloto lo lee el lunes antes de armar."""
+    return {"notas": store.notas(sucursal)}
+
+
+@router.post("/notas")
+def guardar_nota(body: Nota, request: Request) -> dict:
+    return {"nota": store.guardar_nota(body.sucursal, body.proveedor, body.texto, persona(request))}
 
 
 @router.get("")

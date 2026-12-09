@@ -235,6 +235,12 @@ def pedidos_page(request: Request) -> HTMLResponse:
     return templates.TemplateResponse("pedidos/index.html", context)
 
 
+@router.get("/asistente", response_class=HTMLResponse)
+def asistente_page(request: Request) -> HTMLResponse:
+    context = {"request": request, "page_title": "Lo que preparo el asistente", "platform": get_platform_status()}
+    return templates.TemplateResponse("asistente/index.html", context)
+
+
 @router.get("/planillas", response_class=HTMLResponse)
 def planillas_page(request: Request) -> HTMLResponse:
     context = {"request": request, "page_title": "Planillas de distribuidores", "platform": get_platform_status()}
