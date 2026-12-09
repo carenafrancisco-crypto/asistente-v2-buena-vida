@@ -115,7 +115,10 @@ AVANCE (07/12, Francisco: "hace todo"; rama feat/pedidos-guardados, NO publicada
    (M1-M7, B1-B4; primero M4 sucursal Excel vs guardado, M7 doble "Llego", B2 "Llego" trabado sin internet, B4 clave con n).
    Verificar cada una contra el codigo antes de arreglar (puede haber alguna ya resuelta). Rama propia, comparador en 0.
    Coordinar con GPT: NO tocar la rama gpt/autoguardado-pedidos; si un arreglo toca orders.js, hacerlo despues del paso 2.
-   09/12 (rama fix/auditoria-medias, SIN publicar): HECHOS M7 (doble Llego/Lo mande -> 409 y recarga), B2, B4, B1,
+   PUBLICADO 09/12 08:47 (OK de Francisco; main 3e9ba8d; backups src.bak-20261209-0847 y *.sqlite.bak-20261209-0847).
+   Verificado: /health 200, login con enie -> 401 (antes 500), codigo nuevo en el contenedor. PASO 1 TERMINADO salvo M4/M1/M2.
+   SIGUIENTE: paso 0 (si no se hizo) y despues paso 2.
+   09/12 (rama fix/auditoria-medias): HECHOS M7 (doble Llego/Lo mande -> 409 y recarga), B2, B4, B1,
    M6 (Dux: tope 90 s y 6 esperas, una sola descarga para las 2 sucursales), B3 (aviso "se ven 200 de N"),
    M5 (exportar fuera del hilo principal). QUEDAN: M4 (esta en orders.js: hacerlo DESPUES del paso 2),
    M3 (ya aceptado como limite conocido, arriba), M1/M2 (reescriben la planilla de Google a las 5:00: paso aparte,
