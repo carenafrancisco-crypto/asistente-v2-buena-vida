@@ -22,7 +22,11 @@
     try {
       const r = await fetch(q);
       if (!r.ok) throw new Error(r.status);
-      render((await r.json()).items);
+      const d = await r.json();
+      render(d.items);
+      if (d.total > d.items.length) { // hay mas de los que entran: que no parezca que no hay
+        $("pend-status").textContent = `Se ven los ultimos ${d.items.length} de ${d.total} pendientes. Tacha los que ya estan hechos para ver los mas viejos.`;
+      }
     } catch (e) {
       box.replaceChildren(el("div", "hint-row", "No se pudo leer la lista. Recarga la pagina."));
     }
