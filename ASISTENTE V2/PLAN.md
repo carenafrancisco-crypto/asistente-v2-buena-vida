@@ -229,6 +229,8 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
      una vez por semana le muestra a Tati la lista para cargarla en Dux a su cuenta (el stock de Dux queda bien; la app
      no escribe en Dux). Bot existente: ASISTENTE V2/bot-telegram (pendientes, long polling, CHATS_PERMITIDOS).
      BLOQUEO: getUpdates 09/12 = 0 mensajes: Francisco y Tati tienen que escribirle "hola" a @BuenaVidaasistente_bot.
+     09/12 23:1x: Francisco escribio -> id 1330068833 (puesto en bot-telegram/.env CHATS_PERMITIDOS, backup
+     _backup_20261209/). FALTA el id de Tati (que le escriba "hola" al bot). Con eso: construir "me lleve..." en el bot.
 
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
