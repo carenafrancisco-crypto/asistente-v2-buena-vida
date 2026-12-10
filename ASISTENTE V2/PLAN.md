@@ -201,7 +201,13 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
   /v2/facturas por dia a la tabla ventas_diarias (sucursales 1+4 SJ, 2 ET; unidades de Dux, X100G en paquetes de 100 g),
   repasa los ultimos 3 dias cada noche, borra ventas y fotos de stock de mas de 180 dias. Si falla, quedan las que habia.
   Prueba real 09/12 (base aparte): primera vez 180 dias en 345 s (37.828 renglones), noches siguientes 5 s.
-  pytest 141 ok. Falta: OK para publicar. SIGUIENTE: ficha de frescos + pantalla Calibrar (Buvas, Naturalmente).
+  pytest 141 ok. PUBLICADO 09/12 20:30 (OK de Francisco; main ae66e86; backups src.bak-20261209-2030 y
+  *.sqlite.bak-20261209-2030). /health 200, /orders sin sesion 303, tabla creada (vacia: se llena a las 5:00 del 10/12,
+  ~6 min la primera vez). VERIFICAR 10/12: cron.log dice "renglones de venta guardados".
+  SIGUIENTE: ficha de frescos + pantalla Calibrar (Buvas, Naturalmente).
+- OJO ventas (visto 09/12, 2 meses de facturas): San Jorge le "vende" a la cuenta BUENA VIDA EL TREBOL (13 comprobantes,
+  $1,9 M) = pasajes de mercaderia entre sucursales. Hoy cuentan como venta de San Jorge en ventas_diarias. Decidir si
+  se excluyen al calcular frescos.
 - Foto de Francisco 09/12 (posible retiro interno, sin confirmar): medallones Mundo Vegetal quinoa-espinaca-zucchini x4
   y una tarta "Organic productos artesanales". Ninguno figura en la hoja Stock del 05/12 con ese nombre.
 - Telegram (anotado aparte por Francisco 09/12), entra con el bot (paso 4 del ORDEN 09/12):
@@ -211,6 +217,13 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
      Francisco se lleva cosas a casa; a veces no se anota en Dux). Hay que ESTUDIAR primero como se maneja hoy en
      Dux (ventas a cliente Tati, a costo, que falta) antes de proponer: si no se anota, el stock de Dux miente y el
      pedido sale mal.
+     ESTUDIADO 09/12 (facturas Dux 10/10-09/12): Tati SI anota parte en Dux como venta a su cuenta "TATIANA CANETI"
+     (27 comprobantes en San Jorge, $575 mil, a precio cargado). Francisco no tiene cuenta: lo suyo no queda en Dux.
+     Francisco 09/12: quiere EMPEZAR YA con Telegram para anotar lo que se llevan con Tati para la familia.
+     Propuesta Claude: el bot anota (texto o foto -> producto y cantidad, confirma con botones), la app lo guarda y
+     una vez por semana le muestra a Tati la lista para cargarla en Dux a su cuenta (el stock de Dux queda bien; la app
+     no escribe en Dux). Bot existente: ASISTENTE V2/bot-telegram (pendientes, long polling, CHATS_PERMITIDOS).
+     BLOQUEO: getUpdates 09/12 = 0 mensajes: Francisco y Tati tienen que escribirle "hola" a @BuenaVidaasistente_bot.
 
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
