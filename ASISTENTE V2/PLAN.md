@@ -209,7 +209,7 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
   $1,9 M) = pasajes de mercaderia entre sucursales. Hoy cuentan como venta de San Jorge en ventas_diarias. Decidir si
   se excluyen al calcular frescos. RESUELTO 09/12 con lo aprendido en gestor finanzas/tasks/negocio.md (2.1 y 2.2):
   "BUENA VIDA EL TREBOL" = pasamanos (mercaderia del Trebol que entra por San Jorge, al costo) -> se saltea al bajar
-  ventas (rama fix/ventas-sin-pasamanos, NO publicada). La cuenta de Tati SI cuenta: es stock que sale.
+  ventas. PUBLICADO 09/12 23:02 (OK de Francisco; main 6d30581; backups *.bak-20261209-2302), antes de la 1ra bajada. La cuenta de Tati SI cuenta: es stock que sale.
 - Foto de Francisco 09/12 (posible retiro interno, sin confirmar): medallones Mundo Vegetal quinoa-espinaca-zucchini x4
   y una tarta "Organic productos artesanales". Ninguno figura en la hoja Stock del 05/12 con ese nombre.
 - Telegram (anotado aparte por Francisco 09/12), entra con el bot (paso 4 del ORDEN 09/12):
