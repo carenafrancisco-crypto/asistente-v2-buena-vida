@@ -207,7 +207,9 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
   SIGUIENTE: ficha de frescos + pantalla Calibrar (Buvas, Naturalmente).
 - OJO ventas (visto 09/12, 2 meses de facturas): San Jorge le "vende" a la cuenta BUENA VIDA EL TREBOL (13 comprobantes,
   $1,9 M) = pasajes de mercaderia entre sucursales. Hoy cuentan como venta de San Jorge en ventas_diarias. Decidir si
-  se excluyen al calcular frescos.
+  se excluyen al calcular frescos. RESUELTO 09/12 con lo aprendido en gestor finanzas/tasks/negocio.md (2.1 y 2.2):
+  "BUENA VIDA EL TREBOL" = pasamanos (mercaderia del Trebol que entra por San Jorge, al costo) -> se saltea al bajar
+  ventas (rama fix/ventas-sin-pasamanos, NO publicada). La cuenta de Tati SI cuenta: es stock que sale.
 - Foto de Francisco 09/12 (posible retiro interno, sin confirmar): medallones Mundo Vegetal quinoa-espinaca-zucchini x4
   y una tarta "Organic productos artesanales". Ninguno figura en la hoja Stock del 05/12 con ese nombre.
 - Telegram (anotado aparte por Francisco 09/12), entra con el bot (paso 4 del ORDEN 09/12):
@@ -220,7 +222,10 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
      ESTUDIADO 09/12 (facturas Dux 10/10-09/12): Tati SI anota parte en Dux como venta a su cuenta "TATIANA CANETI"
      (27 comprobantes en San Jorge, $575 mil, a precio cargado). Francisco no tiene cuenta: lo suyo no queda en Dux.
      Francisco 09/12: quiere EMPEZAR YA con Telegram para anotar lo que se llevan con Tati para la familia.
-     Propuesta Claude: el bot anota (texto o foto -> producto y cantidad, confirma con botones), la app lo guarda y
+     YA APRENDIDO (gestor finanzas/tasks/negocio.md 2.1 y 9.4): la cuenta TATIANA CANETI es A PROPOSITO el registro de lo
+     que saca la familia y ajusta el stock (~27 por mes, $430 mil/mes). Los otros CANETI son clientes reales: nunca una
+     regla por apellido solo. O sea: lo de Francisco tiene que terminar en esa misma cuenta.
+     OK de Francisco 09/12 ("por ahora que vaya asi"). Propuesta Claude: el bot anota (texto o foto -> producto y cantidad, confirma con botones), la app lo guarda y
      una vez por semana le muestra a Tati la lista para cargarla en Dux a su cuenta (el stock de Dux queda bien; la app
      no escribe en Dux). Bot existente: ASISTENTE V2/bot-telegram (pendientes, long polling, CHATS_PERMITIDOS).
      BLOQUEO: getUpdates 09/12 = 0 mensajes: Francisco y Tati tienen que escribirle "hola" a @BuenaVidaasistente_bot.

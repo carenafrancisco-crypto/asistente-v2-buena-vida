@@ -62,8 +62,10 @@ class _Cliente:
 
 
 def test_bajar_ventas_suma_por_dia_y_saltea_anuladas(monkeypatch):
-    paginas = {(1, 0): ([_factura("2026-12-07", ("A", 1), ("B", 2.5)), _factura("2026-12-07", ("A", 2)),
-                         _factura("2026-12-07", ("A", 9), anulada=True)], 51),
+    pase = {**_factura("2026-12-07", ("A", 40)), "apellido_razon_soc": "BUENA VIDA EL TREBOL"}
+    tati = {**_factura("2026-12-07", ("B", 1)), "apellido_razon_soc": "TATIANA CANETI"}
+    paginas = {(1, 0): ([_factura("2026-12-07", ("A", 1), ("B", 1.5)), _factura("2026-12-07", ("A", 2)),
+                         _factura("2026-12-07", ("A", 9), anulada=True), pase, tati], 51),
                (1, 50): ([_factura("2026-12-08", ("A", 1), ("", 4))], 51)}
     monkeypatch.setattr(sync.httpx, "Client", lambda **kw: _Cliente(paginas, **kw))
     ventas = sync._bajar_ventas(get_settings(), "2026-12-07", "2026-12-08", None)

@@ -115,7 +115,10 @@ def _bajar_ventas(settings, desde: str, hasta: str, cancel_flag) -> dict[tuple[s
                 if not filas and offset < total:
                     raise RuntimeError(f"Dux corto las ventas de la sucursal {id_suc} en el offset {offset}")
                 for f in filas:
-                    if f.get("anulada"):
+                    # "BUENA VIDA EL TREBOL" = pasamanos: mercaderia del Trebol que entra por San Jorge y se le pasa
+                    # al costo (gestor finanzas/tasks/negocio.md 2.2). No es venta del local. La cuenta de Tati
+                    # (retiros de la casa) SI queda: es stock que sale.
+                    if f.get("anulada") or str(f.get("apellido_razon_soc") or "").strip().upper().startswith("BUENA VIDA"):
                         continue
                     fecha = str(f.get("fecha") or "")[:10]
                     for det in f.get("detalles") or []:
