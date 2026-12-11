@@ -266,8 +266,7 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
      como Tareas (cerrados). Arreglado y publicado: "me lleve/me llevo/nos llevamos ..." escrito arranca el retiro
      (si dice que, pide solo la sucursal y guarda; si es vago, pide sucursal y despues que); "hola" muestra los botones.
 
-(11/12 tarde: bot fase 1 pasos 1-7 HECHOS en la rama feat/bot-fase1, copia de trabajo sandbox/_wt-bot-fase1;
-el avance esta en el PLAN.md de esa rama. Falta OK de Francisco para publicar.)
+(11/12: bot fase 1 PUBLICADO; ver AVANCE abajo.)
 
 ## BOT FASE 1 - SEGUIR ACA (diseno 11/12, Francisco: "disena y ponete a laborar" = no pedir OK del diseno)
 Diseno: ASISTENTE V2/bot-telegram/DISENO.html, publicado https://claude.ai/artifact/MWZvwDUNrt5MAhuyxP7Tjs
@@ -317,6 +316,11 @@ Empleado: sucursal fija, ve pendientes de su sucursal. Socia: anota y ve todo, s
 app; retiros/vencidos sin producto exacto de la planilla). pytest app 158, bot 40.
 TATI = ACCESO TOTAL 11/12 (Francisco: "Tati y yo somos los manda mas"): Francisco y Tati aprueban gente (a los dos
 les llega el pedido; el primero que toca decide), /equipo, Cargado. El aviso del lunes les llega a los dos (Francisco lo pidio). pytest bot 41.
+PUBLICADO 11/12 18:36 (OK de Francisco "publica todo"; main 56a0fdf): app con backups src.bak-20261211-1836 y
+*.sqlite.bak-20261211-1836; /health 200, /api/productos/buscar?q=avena trae productos, columnas quien/fecha/revisar
+creadas. Bot: bot.env + DEEP_SEEK_KEY, GROQ_API_KEY, BOT_DATOS=/datos (backup bot.env.bak-*); src.bak-*; contenedor
+con -v /opt/data/bot-telegram:/datos y 150 MB. equipo.json: Francisco admin, Tati carga. IA y busqueda probadas desde
+el contenedor; Groq 200. FALTA: UNA prueba de Francisco desde el celu (un audio + que alguien toque Iniciar).
 AL PUBLICAR: la primera vez equipo.json se arma con ADMINS o, si no esta, CHATS_PERMITIDOS menos Tati = admins. Mirar
 el bot.env del servidor: si CHATS_PERMITIDOS tiene a alguien que no es Francisco ni Tati, poner ADMINS=<id Francisco>.
 FALTA paso 8 (con OK de Francisco): merge a main; backup y publicar app; en el servidor ver que
