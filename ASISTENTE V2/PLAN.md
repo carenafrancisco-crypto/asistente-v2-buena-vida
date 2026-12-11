@@ -247,6 +247,14 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
      BLOQUEO: getUpdates 09/12 = 0 mensajes: Francisco y Tati tienen que escribirle "hola" a @BuenaVidaasistente_bot.
      09/12 23:1x: Francisco escribio -> id 1330068833 (puesto en bot-telegram/.env CHATS_PERMITIDOS, backup
      _backup_20261209/). FALTA el id de Tati (que le escriba "hola" al bot). Con eso: construir "me lleve..." en el bot.
+     11/12: Tati escribio -> id 8389927915 sumado a CHATS_PERMITIDOS (backup bot-telegram/_backup_20261211/).
+     El bot NUNCA estuvo prendido: .env decia TELEGRAM_BOT_TOKEN (bot.py lee TELEGRAM_TOKEN, ya corregido) y falta
+     ALEXA_TOKEN (esta en pedidos.env del servidor). HECHO en rama feat/bot-retiros (NO publicado): boton "Me lleve algo"
+     -> sucursal -> texto libre -> /api/pendientes lista "retiros" (origen "telegram (nombre)"). Los retiros no salen en
+     la lista general ni en Alexa; en la pestana Pendientes hay seccion "Se llevaron" con "Ya lo cargue en Dux".
+     pytest app 146, bot 18. FALTA: OK de Francisco para publicar la app y prender el bot en el servidor (contenedor
+     aparte, siempre prendido). Al prenderlo, borrar antes el "Hola" de Tati de la cola (si no, queda como tarea).
+     Despues: foto de lo que se llevan, unir con productos de Dux, vencidos.
 
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
