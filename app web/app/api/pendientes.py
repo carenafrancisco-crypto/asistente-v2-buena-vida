@@ -26,6 +26,7 @@ class Anotar(BaseModel):
     origen: str = "alexa"
     quien: str = ""
     fecha: date | None = None  # dia en que paso, si no es hoy ("ayer me lleve...")
+    revisar: bool = False  # el bot no encontro el producto exacto en la planilla
 
     @field_validator("texto")
     @classmethod
@@ -45,6 +46,7 @@ class Editar(BaseModel):
     lista: Lista | None = None
     sucursal: Sucursal | None = None
     fecha: date | None = None
+    revisar: bool | None = None
 
     @field_validator("texto")
     @classmethod
@@ -64,7 +66,7 @@ def anotar(body: Anotar) -> dict:
     else:
         datos = clasificar(body.texto)
     item, nuevo = store.crear(datos["texto"], datos["lista"], datos["sucursal"], body.origen, frase=body.texto,
-                              quien=body.quien, fecha=body.fecha.isoformat() if body.fecha else "")
+                              quien=body.quien, fecha=body.fecha.isoformat() if body.fecha else "", revisar=body.revisar)
     return {"item": item, "nuevo": nuevo}
 
 
@@ -96,6 +98,8 @@ def editar(item_id: int, body: Editar) -> dict:
     cambios = body.model_dump(exclude_none=True)
     if "fecha" in cambios:
         cambios["fecha"] = cambios["fecha"].isoformat()
+    if "revisar" in cambios:
+        cambios["revisar"] = int(cambios["revisar"])
     item = store.editar(item_id, **cambios)
     if not item:
         raise HTTPException(404, "No existe")

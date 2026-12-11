@@ -71,6 +71,7 @@
         for (const i of d.items) {
           const row = el("div", "pend-item");
           const txt = el("div", "txt", i.texto);
+          if (i.revisar) txt.append(el("span", "pend-revisar", " revisar: elegi el producto en Dux"));
           const dia = i.fecha ? ` (paso el ${i.fecha.slice(8, 10)}/${i.fecha.slice(5, 7)})` : "";
           txt.append(el("small", "", `${SUC[i.sucursal] || i.sucursal} - ${fecha(i.creado)}${dia} - ${quien(i)}`));
           const b = el("button", "btn ghost sm", "Cargado");

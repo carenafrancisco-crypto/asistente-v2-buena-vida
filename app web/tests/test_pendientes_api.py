@@ -178,3 +178,12 @@ def test_buscar_devuelve_puntos(monkeypatch):
     monkeypatch.setattr(sheets_orders, "list_product_names", lambda: PRODUCTOS)
     items = client.get("/api/productos/buscar", params={"q": "poroto a duki"}, headers={"X-Alexa-Token": TOKEN}).json()["items"]
     assert items[0]["puntos"] >= 1 and all(i["puntos"] < 1 for i in items[1:])
+
+
+def test_revisar_producto():
+    item = post({"texto": "2 Yogures", "lista": "retiros", "sucursal": "san-jorge", "origen": "telegram",
+                 "revisar": True}).json()["item"]
+    assert item["revisar"] == 1
+    assert post({"texto": "a", "lista": "faltantes", "sucursal": "san-jorge"}).json()["item"]["revisar"] == 0
+    r = post({"texto": "2 CHOPPED YOGUR GRIEGO 250G", "revisar": False}, ruta=f"/api/pendientes/{item['id']}/editar")
+    assert r.json()["item"]["revisar"] == 0
