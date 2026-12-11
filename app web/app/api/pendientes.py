@@ -9,7 +9,7 @@ from app.services.pendientes_reglas import clasificar
 
 router = APIRouter(prefix="/api/pendientes")
 
-Lista = Literal["faltantes", "compras", "pagos", "tareas"]
+Lista = Literal["faltantes", "compras", "pagos", "tareas", "retiros"]  # retiros = lo que se lleva la familia (bot)
 Sucursal = Literal["san-jorge", "el-trebol"]
 
 

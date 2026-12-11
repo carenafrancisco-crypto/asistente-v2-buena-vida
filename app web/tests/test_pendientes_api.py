@@ -100,3 +100,11 @@ def test_pagina_pendientes_con_sesion():
 def test_pagina_pendientes_no_abre_con_token_alexa():
     r = client.get("/pendientes", headers={"X-Alexa-Token": TOKEN}, follow_redirects=False)
     assert r.status_code == 303
+
+
+def test_retiro_por_bot_queda_aparte():
+    r = post({"texto": "2 yogures griegos", "lista": "retiros", "sucursal": "san-jorge", "origen": "telegram"})
+    assert r.status_code == 201 and r.json()["item"]["lista"] == "retiros"
+    h = {"X-Alexa-Token": TOKEN}
+    assert client.get("/api/pendientes", headers=h).json()["total"] == 0
+    assert client.get("/api/pendientes?lista=retiros", headers=h).json()["total"] == 1

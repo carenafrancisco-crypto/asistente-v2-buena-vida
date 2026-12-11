@@ -24,6 +24,7 @@
       if (!r.ok) throw new Error(r.status);
       const d = await r.json();
       render(d.items);
+      loadRetiros();
       if (d.total > d.items.length) { // hay mas de los que entran: que no parezca que no hay
         $("pend-status").textContent = `Se ven los ultimos ${d.items.length} de ${d.total} pendientes. Tacha los que ya estan hechos para ver los mas viejos.`;
       }
@@ -51,6 +52,31 @@
       return col;
     });
     $("pend-lista").replaceChildren(...cols);
+  }
+
+  async function loadRetiros() {
+    const box = $("pend-retiros");
+    try {
+      const r = await fetch("/api/pendientes?lista=retiros&limite=200" + (sucursal ? "&sucursal=" + sucursal : ""));
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      const col = el("section", "pend-col retiros");
+      col.append(el("h3", "", `Para cargar en Dux (${d.items.length})`));
+      if (!d.items.length) col.append(el("div", "pend-vacio", "Nada para cargar."));
+      for (const i of d.items) {
+        const row = el("div", "pend-item");
+        const txt = el("div", "txt", i.texto);
+        txt.append(el("small", "", `${SUC[i.sucursal] || i.sucursal} - ${fecha(i.creado)} - ${i.origen}`));
+        const b = el("button", "btn ghost sm", "Ya lo cargue en Dux");
+        b.type = "button";
+        b.onclick = () => hecho(i.id, b);
+        row.append(txt, b);
+        col.append(row);
+      }
+      box.replaceChildren(col);
+    } catch (e) {
+      box.replaceChildren(el("div", "hint-row", "No se pudo leer lo que se llevaron. Recarga la pagina."));
+    }
   }
 
   async function hecho(id, b) {

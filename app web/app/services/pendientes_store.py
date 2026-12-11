@@ -53,6 +53,8 @@ def listar(lista: str | None = None, sucursal: str | None = None, estado: str = 
     donde, args = ["estado = ?"], [estado]
     if lista:
         donde.append("lista = ?"); args.append(lista)
+    else:  # los retiros solo se ven pidiendolos: Alexa y la lista general no los leen
+        donde.append("lista != 'retiros'")
     if sucursal:
         donde.append("sucursal = ?"); args.append(sucursal)
     filtro = " AND ".join(donde)

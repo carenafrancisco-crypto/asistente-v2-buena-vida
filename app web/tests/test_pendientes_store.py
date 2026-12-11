@@ -67,3 +67,12 @@ def test_dos_a_la_vez_no_duplican():
         nuevos = list(ex.map(lambda _: store.crear("comprar yerba", "compras", "san-jorge", "alexa")[1], range(8)))
     assert nuevos.count(True) == 1
     assert store.listar("compras", "san-jorge")[1] == 1
+
+
+def test_retiros_no_se_mezclan_con_pendientes():
+    store.crear("avena", "faltantes", "san-jorge", "alexa")
+    store.crear("2 yogures", "retiros", "san-jorge", "telegram")
+    items, total = store.listar()
+    assert total == 1 and items[0]["texto"] == "avena"
+    retiros, total_r = store.listar("retiros")
+    assert total_r == 1 and retiros[0]["texto"] == "2 yogures"
