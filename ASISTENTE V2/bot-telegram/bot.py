@@ -172,6 +172,7 @@ def main():
         raise RuntimeError("Faltan TELEGRAM_TOKEN, ALEXA_TOKEN o CHATS_PERMITIDOS")
 
     logging.basicConfig(level=logging.INFO)
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # sus lineas INFO llevan el token del bot en la URL
     application = ApplicationBuilder().token(token).post_init(iniciar_api).post_shutdown(cerrar_api).build()
     application.bot_data.update({
         "permitidos": {int(valor.strip()) for valor in ids.split(",") if valor.strip()},
