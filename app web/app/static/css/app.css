@@ -350,6 +350,7 @@ input[type="text"], input[type="number"], input[type="password"], input[type="em
 .pend-col h3 { margin: 0; padding: 8px 12px; font-size: 0.95rem; color: #fff; }
 .pend-col.faltantes h3 { background: #c8102e; } .pend-col.compras h3 { background: #1d5fa8; }
 .pend-col.pagos h3 { background: #b25e00; } .pend-col.tareas h3 { background: #5b4a8a; }
+.pend-col.retiros h3 { background: #2f6b4f; } .pend-col.vencidos h3 { background: #7a5a2e; }
 .pend-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); }
 .pend-item:first-of-type { border-top: none; }
 .pend-item .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }

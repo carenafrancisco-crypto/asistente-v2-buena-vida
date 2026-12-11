@@ -42,7 +42,7 @@
       for (const i of mios) {
         const row = el("div", "pend-item");
         const txt = el("div", "txt", i.texto);
-        txt.append(el("small", "", `${SUC[i.sucursal] || i.sucursal} - ${fecha(i.creado)} - ${i.origen}`));
+        txt.append(el("small", "", `${SUC[i.sucursal] || i.sucursal} - ${fecha(i.creado)} - ${quien(i)}`));
         const b = el("button", "btn ghost sm", "Hecho");
         b.type = "button";
         b.onclick = () => hecho(i.id, b);
@@ -54,28 +54,36 @@
     $("pend-lista").replaceChildren(...cols);
   }
 
-  async function loadRetiros() {
+  const INTERNAS = [["retiros", "Se llevaron"], ["vencidos", "Vencidos"]];
+
+  function quien(i) { return i.quien || i.origen; }
+
+  async function loadRetiros() { // Se llevaron y Vencidos: lo que Tati carga en Dux
     const box = $("pend-retiros");
     try {
-      const r = await fetch("/api/pendientes?lista=retiros&limite=200" + (sucursal ? "&sucursal=" + sucursal : ""));
-      if (!r.ok) throw new Error(r.status);
-      const d = await r.json();
-      const col = el("section", "pend-col retiros");
-      col.append(el("h3", "", `Para cargar en Dux (${d.items.length})`));
-      if (!d.items.length) col.append(el("div", "pend-vacio", "Nada para cargar."));
-      for (const i of d.items) {
-        const row = el("div", "pend-item");
-        const txt = el("div", "txt", i.texto);
-        txt.append(el("small", "", `${SUC[i.sucursal] || i.sucursal} - ${fecha(i.creado)} - ${i.origen}`));
-        const b = el("button", "btn ghost sm", "Ya lo cargue en Dux");
-        b.type = "button";
-        b.onclick = () => hecho(i.id, b);
-        row.append(txt, b);
-        col.append(row);
-      }
-      box.replaceChildren(col);
+      const cols = await Promise.all(INTERNAS.map(async ([key, nombre]) => {
+        const r = await fetch(`/api/pendientes?lista=${key}&limite=200` + (sucursal ? "&sucursal=" + sucursal : ""));
+        if (!r.ok) throw new Error(r.status);
+        const d = await r.json();
+        const col = el("section", "pend-col " + key);
+        col.append(el("h3", "", `${nombre} (${d.items.length})`));
+        if (!d.items.length) col.append(el("div", "pend-vacio", "Nada para cargar."));
+        for (const i of d.items) {
+          const row = el("div", "pend-item");
+          const txt = el("div", "txt", i.texto);
+          const dia = i.fecha ? ` (paso el ${i.fecha.slice(8, 10)}/${i.fecha.slice(5, 7)})` : "";
+          txt.append(el("small", "", `${SUC[i.sucursal] || i.sucursal} - ${fecha(i.creado)}${dia} - ${quien(i)}`));
+          const b = el("button", "btn ghost sm", "Cargado");
+          b.type = "button";
+          b.onclick = () => hecho(i.id, b);
+          row.append(txt, b);
+          col.append(row);
+        }
+        return col;
+      }));
+      box.replaceChildren(...cols);
     } catch (e) {
-      box.replaceChildren(el("div", "hint-row", "No se pudo leer lo que se llevaron. Recarga la pagina."));
+      box.replaceChildren(el("div", "hint-row", "No se pudo leer lo que hay para cargar en Dux. Recarga la pagina."));
     }
   }
 
