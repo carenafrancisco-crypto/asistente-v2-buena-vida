@@ -211,7 +211,9 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
   ficha_fresco + ficha_historial en pedidos.sqlite, /api/frescos (GET abierto al piloto, cambiar solo con sesion).
   Carga inicial solo con lo de Tati: Buvas pide lun+mie, llega mar+jue; Naturalmente se pide lun a sab. Lo demas "falta"
   (hora, dura, que dia llega Naturalmente) y lo completa Tati en la pantalla. No cambia ningun pedido.
-  pytest 144, navegador 390px. FALTA: publicar (OK de Francisco).
+  pytest 144, navegador 390px. PUBLICADO 11/12 08:33 (OK de Francisco; main 3ab5d24; backups src.bak-20261211-0832 y
+  *.sqlite.bak-20261211-0832). Verificado: contenedor arriba, fichas cargadas en la base real, /health 200,
+  /calibrar sin sesion 303, POST /api/frescos sin sesion 401. FALTA: Tati completa las fichas.
   PARTE 2 "Frescos de hoy" - antes de escribir la cuenta, resolver: (a) codigos de Buvas sin foto de stock
   (281, 283, 1749, 282,1, 6.4): ver si estan muertos en Dux o con otro formato; (b) las ventas esconden faltantes
   (yogur griego, ensalada palta, bombones con stock 0 y pocas ventas): si no hubo ventas y stock 0, sugerir
