@@ -8,7 +8,8 @@ from telegram.error import BadRequest
 from telegram.ext import ApplicationBuilder, CallbackQueryHandler, CommandHandler, MessageHandler, filters
 
 from logic import ApiError, PendientesAPI, permitido
-from vista import ERROR_API, PRIVADO, confirmado, elegir_correccion, elegir_sucursal, inicio, pendientes
+from vista import (ERROR_API, PRIVADO, confirmado, elegir_correccion, elegir_sucursal, inicio, pendientes,
+                   retiro_anotado, retiro_pedir_texto, retiro_sucursal)
 
 
 log = logging.getLogger(__name__)
@@ -54,8 +55,21 @@ async def lista(update, context):
 async def texto_libre(update, context):
     if not await acceso(update, context):
         return
+    api = context.application.bot_data["api"]
+    sucursal = context.user_data.pop("retiro_sucursal", None)
+    if sucursal:  # vino de "Me lleve algo": esto es lo que se llevo
+        try:
+            resultado = await api.anotar(update.message.text, "retiros", sucursal,
+                                         f"telegram ({update.effective_user.full_name})")
+        except ApiError:
+            context.user_data["retiro_sucursal"] = sucursal
+            await update.message.reply_text(ERROR_API)
+            return
+        mensaje, filas = retiro_anotado(resultado["item"])
+        await update.message.reply_text(mensaje, reply_markup=teclado(filas))
+        return
     try:
-        resultado = await context.application.bot_data["api"].anotar(update.message.text)
+        resultado = await api.anotar(update.message.text)
     except ApiError:
         await update.message.reply_text(ERROR_API)
         return
@@ -83,6 +97,11 @@ async def botones(update, context):
     try:
         if dato == "lista":
             mensaje, filas = elegir_sucursal()
+        elif dato == "rt":
+            mensaje, filas = retiro_sucursal()
+        elif dato.startswith("rs:"):
+            context.user_data["retiro_sucursal"] = dato[3:]
+            mensaje, filas = retiro_pedir_texto(dato[3:])
         elif dato.startswith("ver:"):
             partes = dato.split(":")
             sucursal = partes[1]

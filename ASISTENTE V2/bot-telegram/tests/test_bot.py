@@ -159,3 +159,36 @@ def test_telegram_ignora_solo_mensaje_sin_cambios():
     asyncio.run(correr())
     assert query.answer.await_count == 2
     query.message.reply_text.assert_not_awaited()
+
+
+def test_me_lleve_algo_anota_en_retiros_con_sucursal():
+    llamadas = []
+
+    def responder(request):
+        cuerpo = json.loads(request.content)
+        llamadas.append(cuerpo)
+        item = {"id": 9, "texto": cuerpo["texto"], "lista": cuerpo.get("lista", "tareas"),
+                "sucursal": cuerpo.get("sucursal", "san-jorge"), "estado": "abierto"}
+        return httpx.Response(201, json={"item": item, "nuevo": True})
+
+    cliente, context, update, query = escenario(responder)
+    update.message.text = "2 yogures griegos"
+
+    async def correr():
+        update.callback_query = query
+        query.data = "rt"
+        await bot.botones(update, context)
+        query.data = "rs:el-trebol"
+        await bot.botones(update, context)
+        update.callback_query = None
+        await bot.texto_libre(update, context)
+        await bot.texto_libre(update, context)  # el segundo mensaje ya es un pendiente comun
+        await cliente.aclose()
+
+    asyncio.run(correr())
+    assert "sucursal" in query.edit_message_text.await_args_list[0].args[0]
+    assert "Escrib" in query.edit_message_text.await_args_list[1].args[0]
+    assert llamadas[0] == {"texto": "2 yogures griegos", "origen": "telegram (Francisco)",
+                           "lista": "retiros", "sucursal": "el-trebol"}
+    assert "El Tr\u00e9bol" in update.message.reply_text.await_args_list[0].args[0]
+    assert "lista" not in llamadas[1]

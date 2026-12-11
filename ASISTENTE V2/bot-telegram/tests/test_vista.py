@@ -7,7 +7,7 @@ ITEM = {"id": 7, "texto": "avena", "lista": "faltantes", "sucursal": "san-jorge"
 def test_ayuda_tres_lineas_y_boton():
     texto, botones = inicio()
     assert texto == AYUDA and len(texto.splitlines()) == 3
-    assert botones == [[("Ver pendientes", "lista")]]
+    assert botones == [[("Ver pendientes", "lista")], [("Me llev\u00e9 algo", "rt")]]
     assert PRIVADO == "Este bot es privado."
     assert "Proba de nuevo" in ERROR_API
 

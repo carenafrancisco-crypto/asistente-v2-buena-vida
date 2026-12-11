@@ -21,8 +21,8 @@ class PendientesAPI:
         except (httpx.HTTPError, ValueError) as exc:
             raise ApiError("La app no respondio") from exc
 
-    async def anotar(self, texto: str, lista: str = "", sucursal: str = "") -> dict:
-        cuerpo = {"texto": texto, "origen": "telegram"}
+    async def anotar(self, texto: str, lista: str = "", sucursal: str = "", origen: str = "telegram") -> dict:
+        cuerpo = {"texto": texto, "origen": origen}
         if lista and sucursal:
             cuerpo.update(lista=lista, sucursal=sucursal)
         return await self._pedir("POST", "/api/pendientes", json=cuerpo)

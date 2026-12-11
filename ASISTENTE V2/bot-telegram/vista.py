@@ -15,7 +15,23 @@ AYUDA = (
 
 
 def inicio() -> tuple[str, list[list[tuple[str, str]]]]:
-    return AYUDA, [[("Ver pendientes", "lista")]]
+    return AYUDA, [[("Ver pendientes", "lista")], [("Me llev\u00e9 algo", "rt")]]
+
+
+def retiro_sucursal() -> tuple[str, list[list[tuple[str, str]]]]:
+    return "De qu\u00e9 sucursal te lo llevaste?", [
+        [(nombre, f"rs:{clave}") for clave, nombre in SUCURSALES.items()]
+    ]
+
+
+def retiro_pedir_texto(sucursal: str) -> tuple[str, list[list[tuple[str, str]]]]:
+    return (f"Escrib\u00ed qu\u00e9 te llevaste de {SUCURSALES[sucursal]} y cu\u00e1nto.\n"
+            "Ej: 2 yogures griegos, 1 pan integral"), []
+
+
+def retiro_anotado(item: dict) -> tuple[str, list[list[tuple[str, str]]]]:
+    return (f'Anotado lo que te llevaste de {SUCURSALES[item["sucursal"]]}: {item["texto"]}\n'
+            "Tati lo carga en Dux."), [[("Me llev\u00e9 otra cosa", "rt")], [("Ver pendientes", "lista")]]
 
 
 def confirmado(resultado: dict) -> tuple[str, list[list[tuple[str, str]]]]:
