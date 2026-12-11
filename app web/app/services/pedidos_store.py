@@ -54,15 +54,6 @@ CREATE TABLE IF NOT EXISTS ficha_fresco (  -- proveedores frescos: dias 0 = lune
 CREATE TABLE IF NOT EXISTS ficha_historial (
     id INTEGER PRIMARY KEY AUTOINCREMENT, proveedor TEXT NOT NULL, cuando TEXT NOT NULL, por TEXT NOT NULL DEFAULT '',
     antes TEXT, despues TEXT);  -- json de la ficha; NULL = no habia / se saco
--- Carga inicial, una sola vez (con historial ya no se repite aunque se saquen todas): solo lo que dijo Tati
--- en /asistente el 09/12. Buvas: pide lun y mie, llega mar y jue. Naturalmente: se pide todos los dias (lun a sab).
-INSERT INTO ficha_fresco (proveedor, dias_pide, dias_llega, actualizado, por)
-    SELECT 'BUVAS', '0,2', '1,3', '2026-12-09 00:00:00', 'notas de Tati' WHERE NOT EXISTS (SELECT 1 FROM ficha_historial)
-    UNION ALL
-    SELECT 'NATURALMENTE', '0,1,2,3,4,5', '', '2026-12-09 00:00:00', 'notas de Tati' WHERE NOT EXISTS (SELECT 1 FROM ficha_historial);
-INSERT INTO ficha_historial (proveedor, cuando, por, despues)
-    SELECT proveedor, actualizado, por, json_object('dias_pide', dias_pide, 'hora_limite', hora_limite,
-        'dias_llega', dias_llega, 'dura_dias', dura_dias) FROM ficha_fresco WHERE NOT EXISTS (SELECT 1 FROM ficha_historial);
 """
 # Columnas que se suman despues de publicado: CREATE TABLE IF NOT EXISTS no las agrega a una base que ya existe.
 # (tabla, columna, tipo, que poner en las filas que ya estaban)
@@ -94,9 +85,22 @@ def _db():
                     c.execute(f"ALTER TABLE {tabla} ADD COLUMN {col} {tipo}")
                     if relleno:
                         c.execute(relleno)
+        if not c.execute("SELECT 1 FROM ficha_historial LIMIT 1").fetchone():
+            _cargar_fichas_iniciales(c)
         with c:  # commit al salir, rollback si hay error
             yield c
 
+
+def _cargar_fichas_iniciales(c: sqlite3.Connection) -> None:
+    """Una sola vez (con historial ya no se repite, aunque se saquen todas): solo lo que dijo Tati en /asistente
+    el 09/12. Buvas: pide lun y mie, llega mar y jue. Naturalmente: se pide todos los dias (lun a sab)."""
+    cuando, por = "2026-12-09 00:00:00", "notas de Tati"
+    with c:
+        for prov, pide, llega in (("BUVAS", "0,2", "1,3"), ("NATURALMENTE", "0,1,2,3,4,5", "")):
+            c.execute("INSERT OR IGNORE INTO ficha_fresco (proveedor, dias_pide, dias_llega, actualizado, por) VALUES (?, ?, ?, ?, ?)",
+                      (prov, pide, llega, cuando, por))
+            c.execute("INSERT INTO ficha_historial (proveedor, cuando, por, despues) VALUES (?, ?, ?, ?)",
+                      (prov, cuando, por, json.dumps({"dias_pide": pide, "hora_limite": "", "dias_llega": llega, "dura_dias": None})))
 
 def _ahora() -> str:
     return datetime.now().strftime(_FMT)

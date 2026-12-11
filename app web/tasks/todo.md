@@ -9,7 +9,7 @@ Diseno aprobado 09/12 (ASISTENTE V2/diseno-frescos.html). Esta parte SOLO guarda
       sumar otro proveedor de la lista, sacar. 390px.
 - [x] 4. Verificar: pytest, navegador 390px. Comparador: no aplica (build_order_review no se toca).
       HECHO 11/12: pytest 144 ok; navegador 390px: guardar (hora, dura, dia), sumar Alvaro, sacar con confirmacion,
-      historial ok, sin desborde. jsdom: no corre en esta compu (falta la libreria) y no se toco orders.js. Falta: publicar.
+      historial ok, sin desborde. Copia real del servidor 11/12: carga una vez, pedidos y asistente se leen igual. jsdom: no corre en esta compu (falta la libreria) y no se toco orders.js. Falta: publicar.
 Despues (parte 2, aparte): "Frescos de hoy". Ojo: codigos de Buvas sin foto de stock (281, 283, 1749, 282,1, 6.4),
 ventas que esconden faltantes (stock 0 y pocas ventas), El Trebol con ideal 0. Parte 3: sacarlos del semanal (comparador).
 
