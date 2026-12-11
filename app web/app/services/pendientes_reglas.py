@@ -1,6 +1,7 @@
 """Ordena una frase dicha a Alexa en una de las 4 listas y una sucursal, por palabras (sin IA)."""
 import re
 import unicodedata
+from difflib import SequenceMatcher
 
 LISTAS = ("faltantes", "compras", "pagos", "tareas")
 SUCURSALES = ("san-jorge", "el-trebol")
@@ -78,3 +79,24 @@ def clasificar(frase: str) -> dict:
         texto = sin_sucursal or _normalizar(frase) or " ".join((frase or "").split())
         return {"texto": texto, "lista": "tareas", "sucursal": sucursal}
     return {"texto": texto, "lista": lista, "sucursal": sucursal}
+
+
+def _parecido(q: str, nombre: str) -> float:
+    """1+ si la frase esta dentro del nombre sin espacios ("poroto a duki" -> "Poroto aduki"); si no, 0-1."""
+    qn, nn = _normalizar(q), _normalizar(nombre)
+    qs, ns = qn.replace(" ", ""), nn.replace(" ", "")
+    if not qs or not ns:
+        return 0.0
+    if qs in ns:
+        return 1 + len(qs) / len(ns)  # entre dos que lo contienen, gana el nombre mas corto
+    palabras, k = nn.split(), len(qn.split())
+    tramos = [" ".join(palabras[i:i + k]) for i in range(max(1, len(palabras) - k + 1))]
+    return max(SequenceMatcher(None, qn, t).ratio() for t in [*tramos, nn])
+
+
+def buscar_productos(q: str, productos: list[dict], limite: int = 8, minimo: float = 0.6) -> list[dict]:
+    """productos = [{sku, nombre}]. Devuelve los mas parecidos a q, el mejor primero."""
+    puntos = [(_parecido(q, p["nombre"]), p) for p in productos]
+    puntos = [x for x in puntos if x[0] >= minimo]
+    puntos.sort(key=lambda x: -x[0])
+    return [p for _, p in puntos[:limite]]

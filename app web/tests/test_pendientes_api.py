@@ -129,3 +129,35 @@ def test_editar():
     assert (r.json()["item"]["lista"], r.json()["item"]["fecha"]) == ("vencidos", "2026-12-10")
     assert post({"texto": "  "}, ruta=f"/api/pendientes/{item['id']}/editar").status_code == 422
     assert post({"texto": "x"}, ruta="/api/pendientes/999/editar").status_code == 404
+
+
+PRODUCTOS = [{"sku": "1", "nombre": "Poroto aduki x 500 g"}, {"sku": "2", "nombre": "Yogur griego natural"},
+             {"sku": "3", "nombre": "Tarta de verdura"}, {"sku": "4", "nombre": "Avena arrollada"},
+             {"sku": "5", "nombre": "Poroto negro x 500 g"}]
+
+
+def test_buscar_productos_con_faltas(monkeypatch):
+    from app.repositories import sheets_orders
+    monkeypatch.setattr(sheets_orders, "list_product_names", lambda: PRODUCTOS)
+    h = {"X-Alexa-Token": TOKEN}
+    buscar = lambda q: client.get("/api/productos/buscar", params={"q": q}, headers=h).json()["items"]
+    assert buscar("poroto a duki")[0]["nombre"] == "Poroto aduki x 500 g"
+    assert buscar("yogures griegos")[0]["sku"] == "2"
+    assert buscar("tarta de verduras")[0]["sku"] == "3"
+    assert buscar("zzzz") == [] and buscar("") == []
+
+
+def test_buscar_productos_si_la_planilla_falla(monkeypatch):
+    from app.repositories import sheets_orders
+    def falla():
+        raise RuntimeError("sin credenciales")
+    monkeypatch.setattr(sheets_orders, "list_product_names", falla)
+    r = client.get("/api/productos/buscar", params={"q": "avena"}, headers={"X-Alexa-Token": TOKEN})
+    assert r.status_code == 200 and r.json()["items"] == []
+
+
+def test_token_alexa_solo_abre_el_buscador():
+    h = {"X-Alexa-Token": TOKEN}
+    assert client.get("/api/productos/buscarX", headers=h).status_code == 401
+    assert client.get("/api/productos", headers=h).status_code == 401
+    assert client.get("/api/productos/buscar", params={"q": "a"}).status_code == 401

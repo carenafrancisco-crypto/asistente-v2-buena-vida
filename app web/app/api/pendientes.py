@@ -1,4 +1,5 @@
 """Lista de pendientes para la habilidad de Alexa y el bot de Telegram."""
+import logging
 from datetime import date
 from typing import Literal
 
@@ -6,9 +7,12 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, field_validator
 
 from app.services import pendientes_store as store
-from app.services.pendientes_reglas import clasificar
+from app.repositories import sheets_orders
+from app.services.pendientes_reglas import buscar_productos, clasificar
 
 router = APIRouter(prefix="/api/pendientes")
+productos_router = APIRouter(prefix="/api/productos")
+log = logging.getLogger(__name__)
 
 # retiros = lo que se lleva la familia, vencidos = lo que se vencio (bot). Son internas: ver store.INTERNAS
 Lista = Literal["faltantes", "compras", "pagos", "tareas", "retiros", "vencidos"]
@@ -88,3 +92,16 @@ def editar(item_id: int, body: Editar) -> dict:
     if not item:
         raise HTTPException(404, "No existe")
     return {"item": item}
+
+
+@productos_router.get("/buscar")
+def buscar(q: str = "", limite: int = 8) -> dict:
+    """Nombres reales de la planilla parecidos a q. Si la planilla no se lee, lista vacia (el bot sigue igual)."""
+    if not q.strip():
+        return {"items": []}
+    try:
+        productos = sheets_orders.list_product_names()
+    except Exception:
+        log.exception("No se pudo leer la planilla de productos")
+        return {"items": []}
+    return {"items": buscar_productos(q, productos, max(1, min(limite, 20)))}

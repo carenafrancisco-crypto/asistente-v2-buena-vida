@@ -279,6 +279,14 @@ def list_incomplete(localidad: str) -> list[dict]:
     return filas
 
 
+def list_product_names() -> list[dict]:
+    """Codigo y nombre de cada producto de la hoja Stock (para el buscador del bot)."""
+    si = asegurar_columna_codigo(_read(SHEET_STOCK))
+    filas = ({"sku": str(r.get("CODIGO", "")).strip(), "nombre": str(r.get("Producto", "")).strip()}
+             for _, r in si.iterrows())
+    return [f for f in filas if f["nombre"] and f["nombre"].lower() != "nan"]
+
+
 def list_suppliers() -> list[str]:
     """Replica listar_proveedores_registrados de la local."""
     prov = _read(SHEET_PROVEEDORES)
