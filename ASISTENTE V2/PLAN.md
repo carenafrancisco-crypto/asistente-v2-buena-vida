@@ -205,6 +205,20 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
   *.sqlite.bak-20261209-2030). /health 200, /orders sin sesion 303, tabla creada (vacia: se llena a las 5:00 del 10/12,
   ~6 min la primera vez). VERIFICAR 10/12: cron.log dice "renglones de venta guardados".
   SIGUIENTE: ficha de frescos + pantalla Calibrar (Buvas, Naturalmente).
+  11/12 VERIFICADO en la copia del servidor: ventas_diarias 37.615 renglones (13/06 a 10/12, sin pasamanos); la foto de
+  stock SI cambia (337 productos del 09 al 10/12). Bot: 0 mensajes, Tati todavia no le escribio.
+  11/12 PARTE 1 HECHA en rama feat/frescos-calibrar (NO publicada): pestana "Calibrar frescos" (/calibrar), tablas
+  ficha_fresco + ficha_historial en pedidos.sqlite, /api/frescos (GET abierto al piloto, cambiar solo con sesion).
+  Carga inicial solo con lo de Tati: Buvas pide lun+mie, llega mar+jue; Naturalmente se pide lun a sab. Lo demas "falta"
+  (hora, dura, que dia llega Naturalmente) y lo completa Tati en la pantalla. No cambia ningun pedido.
+  pytest 144, navegador 390px. FALTA: publicar (OK de Francisco).
+  PARTE 2 "Frescos de hoy" - antes de escribir la cuenta, resolver: (a) codigos de Buvas sin foto de stock
+  (281, 283, 1749, 282,1, 6.4): ver si estan muertos en Dux o con otro formato; (b) las ventas esconden faltantes
+  (yogur griego, ensalada palta, bombones con stock 0 y pocas ventas): si no hubo ventas y stock 0, sugerir
+  ideal - stock con el cartel "sin ventas recientes, puede que no hubo"; (c) El Trebol tiene ideal 0 en casi todos los
+  frescos pero vende (yogur griego 9): se respeta ideal 0 = no se pide, salvo OK de Tati. Ventas son bajas
+  (ej. 6 ensaladas palta en 3 semanas): redondear para arriba. PARTE 3 (sacarlos del semanal): toca
+  build_order_review -> comparador, solo deben cambiar las filas de los frescos.
 - OJO ventas (visto 09/12, 2 meses de facturas): San Jorge le "vende" a la cuenta BUENA VIDA EL TREBOL (13 comprobantes,
   $1,9 M) = pasajes de mercaderia entre sucursales. Hoy cuentan como venta de San Jorge en ventas_diarias. Decidir si
   se excluyen al calcular frescos. RESUELTO 09/12 con lo aprendido en gestor finanzas/tasks/negocio.md (2.1 y 2.2):
