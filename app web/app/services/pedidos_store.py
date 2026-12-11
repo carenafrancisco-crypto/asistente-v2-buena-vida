@@ -3,6 +3,7 @@
 Capa aparte: no cambia la cuenta del pedido ni el Excel. Si esto falla, el pedido se genera igual.
 """
 import json
+import re
 import sqlite3
 from contextlib import closing, contextmanager
 from datetime import datetime, timedelta
@@ -47,6 +48,21 @@ CREATE TABLE IF NOT EXISTS notas_tati (
     sucursal TEXT NOT NULL, proveedor TEXT NOT NULL,  -- proveedor '' = para el asistente en general
     texto TEXT NOT NULL, actualizado TEXT NOT NULL, por TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (sucursal, proveedor));
+CREATE TABLE IF NOT EXISTS ficha_fresco (  -- proveedores frescos: dias 0 = lunes ... 6 = domingo, '' / NULL = falta saberlo
+    proveedor TEXT PRIMARY KEY, dias_pide TEXT NOT NULL DEFAULT '', hora_limite TEXT NOT NULL DEFAULT '',
+    dias_llega TEXT NOT NULL DEFAULT '', dura_dias INTEGER, actualizado TEXT NOT NULL, por TEXT NOT NULL DEFAULT '');
+CREATE TABLE IF NOT EXISTS ficha_historial (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, proveedor TEXT NOT NULL, cuando TEXT NOT NULL, por TEXT NOT NULL DEFAULT '',
+    antes TEXT, despues TEXT);  -- json de la ficha; NULL = no habia / se saco
+-- Carga inicial, una sola vez (con historial ya no se repite aunque se saquen todas): solo lo que dijo Tati
+-- en /asistente el 09/12. Buvas: pide lun y mie, llega mar y jue. Naturalmente: se pide todos los dias (lun a sab).
+INSERT INTO ficha_fresco (proveedor, dias_pide, dias_llega, actualizado, por)
+    SELECT 'BUVAS', '0,2', '1,3', '2026-12-09 00:00:00', 'notas de Tati' WHERE NOT EXISTS (SELECT 1 FROM ficha_historial)
+    UNION ALL
+    SELECT 'NATURALMENTE', '0,1,2,3,4,5', '', '2026-12-09 00:00:00', 'notas de Tati' WHERE NOT EXISTS (SELECT 1 FROM ficha_historial);
+INSERT INTO ficha_historial (proveedor, cuando, por, despues)
+    SELECT proveedor, actualizado, por, json_object('dias_pide', dias_pide, 'hora_limite', hora_limite,
+        'dias_llega', dias_llega, 'dura_dias', dura_dias) FROM ficha_fresco WHERE NOT EXISTS (SELECT 1 FROM ficha_historial);
 """
 # Columnas que se suman despues de publicado: CREATE TABLE IF NOT EXISTS no las agrega a una base que ya existe.
 # (tabla, columna, tipo, que poner en las filas que ya estaban)
@@ -415,3 +431,64 @@ def confirmar_seguros_planilla(proveedor: str, quien: str) -> int:
 def olvidar_planilla(proveedor: str, sku: str) -> None:
     with _db() as c:
         c.execute("DELETE FROM planilla_codigos WHERE proveedor = ? AND sku = ?", (proveedor, sku.strip()))
+
+
+# --- Ficha de proveedores frescos (pantalla Calibrar). Solo se guarda: todavia no cambia ningun pedido. ---
+
+_HORA = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+
+
+def _ficha_json(f) -> str | None:
+    return json.dumps({k: f[k] for k in ("dias_pide", "hora_limite", "dias_llega", "dura_dias")}, ensure_ascii=False) if f else None
+
+
+def _dias(dias) -> str:
+    return ",".join(str(d) for d in sorted({int(d) for d in dias if 0 <= int(d) <= 6}))
+
+
+def fichas() -> list[dict]:
+    with _db() as c:
+        return [dict(f) for f in c.execute("SELECT * FROM ficha_fresco ORDER BY proveedor")]
+
+
+def guardar_ficha(proveedor: str, dias_pide: list[int], hora_limite: str, dias_llega: list[int],
+                  dura_dias: int | None, quien: str) -> dict:
+    """Crea o cambia la ficha. Cada cambio queda en el historial (quien, cuando, como estaba y como quedo)."""
+    proveedor, hora_limite = proveedor.strip().upper(), hora_limite.strip()
+    if not proveedor:
+        raise ValueError("Falta el proveedor")
+    if hora_limite and not _HORA.match(hora_limite):
+        raise ValueError("La hora va como 12:00")
+    if dura_dias is not None and not 1 <= dura_dias <= 90:
+        raise ValueError("Cuantos dias dura: entre 1 y 90")
+    nueva = {"dias_pide": _dias(dias_pide), "hora_limite": hora_limite, "dias_llega": _dias(dias_llega), "dura_dias": dura_dias}
+    with _db() as c:
+        antes = c.execute("SELECT * FROM ficha_fresco WHERE proveedor = ?", (proveedor,)).fetchone()
+        if antes and _ficha_json(antes) == _ficha_json(nueva):
+            return dict(antes)  # sin cambios: no se ensucia el historial
+        ahora = _ahora()
+        c.execute("INSERT OR REPLACE INTO ficha_fresco (proveedor, dias_pide, hora_limite, dias_llega, dura_dias, actualizado, por)"
+                  " VALUES (?, ?, ?, ?, ?, ?, ?)", (proveedor, *nueva.values(), ahora, quien))
+        c.execute("INSERT INTO ficha_historial (proveedor, cuando, por, antes, despues) VALUES (?, ?, ?, ?, ?)",
+                  (proveedor, ahora, quien, _ficha_json(antes), _ficha_json(nueva)))
+        return dict(c.execute("SELECT * FROM ficha_fresco WHERE proveedor = ?", (proveedor,)).fetchone())
+
+
+def sacar_ficha(proveedor: str, quien: str) -> bool:
+    """Deja de ser fresco: vuelve a pedirse como siempre. Queda anotado en el historial."""
+    proveedor = proveedor.strip().upper()
+    with _db() as c:
+        antes = c.execute("SELECT * FROM ficha_fresco WHERE proveedor = ?", (proveedor,)).fetchone()
+        if not antes:
+            return False
+        c.execute("DELETE FROM ficha_fresco WHERE proveedor = ?", (proveedor,))
+        c.execute("INSERT INTO ficha_historial (proveedor, cuando, por, antes, despues) VALUES (?, ?, ?, ?, NULL)",
+                  (proveedor, _ahora(), quien, _ficha_json(antes)))
+        return True
+
+
+def historial_fichas(limite: int = 30) -> list[dict]:
+    with _db() as c:
+        filas = c.execute("SELECT * FROM ficha_historial ORDER BY id DESC LIMIT ?", (limite,))
+        return [{**dict(f), "antes": json.loads(f["antes"]) if f["antes"] else None,
+                 "despues": json.loads(f["despues"]) if f["despues"] else None} for f in filas]

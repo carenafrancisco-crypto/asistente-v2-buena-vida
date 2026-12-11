@@ -274,3 +274,29 @@ def test_columna_duda_en_base_vieja(tmp_path):
                   " stock_ideal REAL, motivo TEXT NOT NULL DEFAULT '', falto INTEGER NOT NULL DEFAULT 0)")
     store.guardar_borrador("san-jorge", "2", BORRADOR[2:])
     assert store.borradores("san-jorge")[0]["items"][0]["duda"] == "viene en 250 g o 500 g?"
+
+
+def test_fichas_arrancan_con_lo_que_dijo_tati_una_sola_vez():
+    f = {x["proveedor"]: x for x in store.fichas()}
+    assert set(f) == {"BUVAS", "NATURALMENTE"}
+    assert (f["BUVAS"]["dias_pide"], f["BUVAS"]["dias_llega"], f["BUVAS"]["hora_limite"], f["BUVAS"]["dura_dias"]) == ("0,2", "1,3", "", None)
+    assert f["NATURALMENTE"]["dias_pide"] == "0,1,2,3,4,5"
+    assert len(store.historial_fichas()) == 2
+    store.sacar_ficha("buvas", "tati")
+    store.sacar_ficha("NATURALMENTE", "tati")
+    assert store.fichas() == []  # no vuelve la carga inicial
+
+
+def test_guardar_ficha_anota_historial_y_valida():
+    f = store.guardar_ficha(" buvas ", [3, 1, 1, 9], "17:30", [2, 4], 3, "tati")
+    assert (f["proveedor"], f["dias_pide"], f["hora_limite"], f["dias_llega"], f["dura_dias"], f["por"]) == \
+        ("BUVAS", "1,3", "17:30", "2,4", 3, "tati")
+    h = store.historial_fichas()[0]
+    assert h["antes"]["dias_pide"] == "0,2" and h["despues"]["dias_pide"] == "1,3" and h["por"] == "tati"
+    store.guardar_ficha("BUVAS", [1, 3], "17:30", [2, 4], 3, "francisco")  # igual: no se anota
+    assert len(store.historial_fichas()) == 3
+    for mal in ({"hora_limite": "5pm"}, {"dura_dias": 0}, {"proveedor": " "}):
+        args = {"proveedor": "X", "dias_pide": [], "hora_limite": "", "dias_llega": [], "dura_dias": None, "quien": "t"} | mal
+        with pytest.raises(ValueError):
+            store.guardar_ficha(**args)
+    assert store.sacar_ficha("NO EXISTE", "tati") is False
