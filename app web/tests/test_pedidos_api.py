@@ -181,3 +181,21 @@ def test_pagina_asistente():
     assert r.status_code == 200 and "asistente.js" in r.text
     client.cookies.clear()
     assert client.get("/asistente", follow_redirects=False).status_code == 303
+
+
+def test_frescos_leer_con_token_cambiar_solo_con_sesion():
+    h = {"x-bv-token": PILOTO}
+    fichas = client.get("/api/frescos", headers=h).json()["fichas"]
+    assert {f["proveedor"] for f in fichas} == {"BUVAS", "NATURALMENTE"}
+    nueva = {"proveedor": "ALVARO ARTESANAL", "dias_pide": [0, 1, 2, 3, 6], "hora_limite": "12:00", "dias_llega": [], "dura_dias": 4}
+    assert client.post("/api/frescos", json=nueva, headers=h).status_code == 401
+    assert client.post("/api/frescos/sacar", json={"proveedor": "BUVAS"}, headers=h).status_code == 401
+    assert client.post("/api/frescos", json=nueva).status_code == 401
+    sesion()
+    f = client.post("/api/frescos", json=nueva).json()["ficha"]
+    assert (f["dias_pide"], f["hora_limite"], f["dura_dias"], f["por"]) == ("0,1,2,3,6", "12:00", 4, "tati")
+    assert client.post("/api/frescos", json=nueva | {"hora_limite": "a la tarde"}).status_code == 422
+    assert client.post("/api/frescos/sacar", json={"proveedor": "buvas"}).json() == {"sacado": True}
+    d = client.get("/api/frescos").json()
+    assert {f["proveedor"] for f in d["fichas"]} == {"ALVARO ARTESANAL", "NATURALMENTE"}
+    assert d["historial"][0]["proveedor"] == "BUVAS" and d["historial"][0]["despues"] is None

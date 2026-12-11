@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
+from app.api.frescos import router as frescos_router
 from app.api.pedidos import router as pedidos_router
 from app.api.planillas import router as planillas_router
 from app.api.pendientes import router as pendientes_router
@@ -54,6 +55,7 @@ app.include_router(web_router)
 app.include_router(pendientes_router)
 app.include_router(pedidos_router)
 app.include_router(planillas_router)
+app.include_router(frescos_router)
 
 
 @app.get("/health")
