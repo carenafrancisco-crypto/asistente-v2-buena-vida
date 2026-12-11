@@ -133,3 +133,14 @@ def test_error_de_api_y_timeout():
         return False
 
     assert asyncio.run(correr())
+
+
+def test_leer_frase_retiro_y_saludo():
+    from logic import es_saludo, leer_retiro
+    assert leer_retiro("Hola me llevé algo") == ""
+    assert leer_retiro("Me lleve mercaderia") == ""
+    assert leer_retiro("me llevo 2 yogures griegos") == "2 yogures griegos"
+    assert leer_retiro("Nos llevamos: 1 pan integral") == "1 pan integral"
+    assert leer_retiro("falta avena") is None
+    assert leer_retiro("se llevaron la heladera") is None
+    assert es_saludo("Hola!") and es_saludo("buen día") and not es_saludo("hola falta avena")

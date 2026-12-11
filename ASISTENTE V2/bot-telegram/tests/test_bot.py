@@ -192,3 +192,45 @@ def test_me_lleve_algo_anota_en_retiros_con_sucursal():
                            "lista": "retiros", "sucursal": "el-trebol"}
     assert "El Tr\u00e9bol" in update.message.reply_text.await_args_list[0].args[0]
     assert "lista" not in llamadas[1]
+
+
+def test_escribir_me_lleve_sin_boton_pide_sucursal_y_guarda():
+    llamadas = []
+
+    def responder(request):
+        cuerpo = json.loads(request.content)
+        llamadas.append(cuerpo)
+        item = {"id": 9, "texto": cuerpo["texto"], "lista": cuerpo.get("lista", "tareas"),
+                "sucursal": cuerpo.get("sucursal", "san-jorge"), "estado": "abierto"}
+        return httpx.Response(201, json={"item": item, "nuevo": True})
+
+    cliente, context, update, query = escenario(responder)
+
+    async def correr():
+        update.message.text = "Hola"
+        await bot.texto_libre(update, context)
+        update.message.text = "me lleve 2 yogures"
+        await bot.texto_libre(update, context)
+        update.callback_query = query
+        query.data = "rs:san-jorge"
+        await bot.botones(update, context)
+        update.callback_query = None
+        update.message.text = "Me lleve mercaderia"
+        await bot.texto_libre(update, context)
+        update.callback_query = query
+        query.data = "rs:el-trebol"
+        await bot.botones(update, context)
+        update.callback_query = None
+        update.message.text = "1 pan integral"
+        await bot.texto_libre(update, context)
+        await cliente.aclose()
+
+    asyncio.run(correr())
+    respuestas = [c.args[0] for c in update.message.reply_text.await_args_list]
+    assert "Me llev" in str(update.message.reply_text.await_args_list[0].kwargs["reply_markup"])  # hola -> botones
+    assert "sucursal" in respuestas[1] and "sucursal" in respuestas[2]
+    assert llamadas[0] == {"texto": "2 yogures", "origen": "telegram (Francisco)", "lista": "retiros", "sucursal": "san-jorge"}
+    assert "Anotado lo que te llevaste de San Jorge" in query.edit_message_text.await_args_list[0].args[0]
+    assert "Escrib" in query.edit_message_text.await_args_list[1].args[0]
+    assert llamadas[1]["texto"] == "1 pan integral" and llamadas[1]["sucursal"] == "el-trebol"
+    assert len(llamadas) == 2  # ni "Hola" ni "Me lleve mercaderia" quedaron como tarea

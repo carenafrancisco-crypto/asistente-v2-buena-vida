@@ -7,7 +7,7 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.error import BadRequest
 from telegram.ext import ApplicationBuilder, CallbackQueryHandler, CommandHandler, MessageHandler, filters
 
-from logic import ApiError, PendientesAPI, permitido
+from logic import ApiError, PendientesAPI, es_saludo, leer_retiro, permitido
 from vista import (ERROR_API, PRIVADO, confirmado, elegir_correccion, elegir_sucursal, inicio, pendientes,
                    retiro_anotado, retiro_pedir_texto, retiro_sucursal)
 
@@ -68,6 +68,16 @@ async def texto_libre(update, context):
         mensaje, filas = retiro_anotado(resultado["item"])
         await update.message.reply_text(mensaje, reply_markup=teclado(filas))
         return
+    if es_saludo(update.message.text):
+        mensaje, filas = inicio()
+        await update.message.reply_text(mensaje, reply_markup=teclado(filas))
+        return
+    retiro = leer_retiro(update.message.text)
+    if retiro is not None:  # escribio "me lleve ..." sin tocar el boton
+        context.user_data["retiro_texto"] = retiro
+        mensaje, filas = retiro_sucursal()
+        await update.message.reply_text(mensaje, reply_markup=teclado(filas))
+        return
     try:
         resultado = await api.anotar(update.message.text)
     except ApiError:
@@ -98,10 +108,16 @@ async def botones(update, context):
         if dato == "lista":
             mensaje, filas = elegir_sucursal()
         elif dato == "rt":
+            context.user_data.pop("retiro_texto", None)
             mensaje, filas = retiro_sucursal()
         elif dato.startswith("rs:"):
-            context.user_data["retiro_sucursal"] = dato[3:]
-            mensaje, filas = retiro_pedir_texto(dato[3:])
+            texto = context.user_data.pop("retiro_texto", "")
+            if texto:
+                resultado = await api.anotar(texto, "retiros", dato[3:], f"telegram ({quien})")
+                mensaje, filas = retiro_anotado(resultado["item"])
+            else:
+                context.user_data["retiro_sucursal"] = dato[3:]
+                mensaje, filas = retiro_pedir_texto(dato[3:])
         elif dato.startswith("ver:"):
             partes = dato.split(":")
             sucursal = partes[1]

@@ -1,4 +1,29 @@
+import re
+import unicodedata
+
 import httpx
+
+SALUDOS = {"hola", "buenas", "buen dia", "buenos dias", "buenas tardes", "buenas noches", "hey", "holis"}
+VAGOS = {"", "algo", "algunas cosas", "unas cosas", "cosas", "mercaderia", "mercaderia del local", "productos"}
+_RETIRO = re.compile(r"^(?:(?:hola|buenas|buen dia)\W+)?(?:me lleve|me llevo|nos llevamos|nos llevemos)\b\W*(.*)$")
+
+
+def _limpio(texto: str) -> str:
+    sin_tildes = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
+    return " ".join(sin_tildes.lower().split())
+
+
+def es_saludo(texto: str) -> bool:
+    return _limpio(texto).strip("!.,?") in SALUDOS
+
+
+def leer_retiro(texto: str) -> str | None:
+    """None si no es "me lleve ..."; "" si no dice que; si no, lo que se llevo (sin tildes, en minuscula)."""
+    m = _RETIRO.match(_limpio(texto))
+    if not m:
+        return None
+    resto = m.group(1).strip()
+    return "" if resto.strip("!.,?") in VAGOS else resto
 
 
 class ApiError(Exception):
