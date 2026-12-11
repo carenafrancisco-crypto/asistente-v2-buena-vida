@@ -1,13 +1,15 @@
 # 2026-12-11 - Frescos parte 1: pantalla Calibrar (rama feat/frescos-calibrar)
 
 Diseno aprobado 09/12 (ASISTENTE V2/diseno-frescos.html). Esta parte SOLO guarda la ficha; no cambia ningun pedido.
-- [ ] 1. Base: tablas ficha_fresco (proveedor, dias_pide, hora_limite, dias_llega, dura_dias) + ficha_historial
+- [x] 1. Base: tablas ficha_fresco (proveedor, dias_pide, hora_limite, dias_llega, dura_dias) + ficha_historial
       (quien, cuando, antes/despues). Carga inicial solo con lo que dijo Tati: Buvas pide lun+mie, llega mar+jue;
       Naturalmente se pide lun a sab. Lo que no se sabe queda vacio ("falta"). Tests de store.
-- [ ] 2. API /api/frescos: GET abierto (el piloto lee), POST/DELETE solo persona con sesion (token piloto -> 401). Tests.
-- [ ] 3. Pantalla /calibrar + pestana: dias como botones, hora, cuantos dias dura, Guardar, ultimo cambio,
+- [x] 2. API /api/frescos: GET abierto (el piloto lee), POST/DELETE solo persona con sesion (token piloto -> 401). Tests.
+- [x] 3. Pantalla /calibrar + pestana: dias como botones, hora, cuantos dias dura, Guardar, ultimo cambio,
       sumar otro proveedor de la lista, sacar. 390px.
-- [ ] 4. Verificar: pytest, navegador 390px. Comparador: no aplica (build_order_review no se toca).
+- [x] 4. Verificar: pytest, navegador 390px. Comparador: no aplica (build_order_review no se toca).
+      HECHO 11/12: pytest 144 ok; navegador 390px: guardar (hora, dura, dia), sumar Alvaro, sacar con confirmacion,
+      historial ok, sin desborde. jsdom: no corre en esta compu (falta la libreria) y no se toco orders.js. Falta: publicar.
 Despues (parte 2, aparte): "Frescos de hoy". Ojo: codigos de Buvas sin foto de stock (281, 283, 1749, 282,1, 6.4),
 ventas que esconden faltantes (stock 0 y pocas ventas), El Trebol con ideal 0. Parte 3: sacarlos del semanal (comparador).
 

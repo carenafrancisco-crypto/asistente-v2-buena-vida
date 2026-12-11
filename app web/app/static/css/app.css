@@ -417,3 +417,15 @@ input[type="text"], input[type="number"], input[type="password"], input[type="em
 .pl-ok { min-height: 48px; width: 100%; margin: 4px 0 8px; }
 .pl-duda { font-size: 0.88rem; padding: 6px 8px; border-radius: 6px; background: var(--warn-bg); }
 .pl-cand.ia { border: 2px solid var(--green); }
+
+/* Calibrar frescos */
+.cal-campo { display: flex; flex-direction: column; gap: 4px; }
+.cal-campo label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.cal-campo input { font: inherit; padding: 8px; border: 1px solid var(--line-strong); border-radius: 8px; width: 130px; min-height: 40px; box-sizing: border-box; }
+.cal-dias { display: flex; flex-wrap: wrap; gap: 5px; }
+.cal-dias button { min-width: 40px; padding: 0 4px; min-height: 40px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; }
+.cal-dias button.on { background: var(--green); border-color: var(--green); color: #fff; }
+.cal-falta { color: var(--warn) !important; }
+.cal-sumar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cal-sumar select { font: inherit; padding: 8px; border: 1px solid var(--line-strong); border-radius: 8px; min-height: 44px; max-width: 100%; }
+.cal-hist summary { cursor: pointer; font-weight: 600; }

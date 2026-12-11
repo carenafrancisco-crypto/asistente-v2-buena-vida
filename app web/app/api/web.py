@@ -241,6 +241,12 @@ def asistente_page(request: Request) -> HTMLResponse:
     return templates.TemplateResponse("asistente/index.html", context)
 
 
+@router.get("/calibrar", response_class=HTMLResponse)
+def calibrar_page(request: Request) -> HTMLResponse:
+    context = {"request": request, "page_title": "Calibrar frescos", "platform": get_platform_status()}
+    return templates.TemplateResponse("calibrar/index.html", context)
+
+
 @router.get("/planillas", response_class=HTMLResponse)
 def planillas_page(request: Request) -> HTMLResponse:
     context = {"request": request, "page_title": "Planillas de distribuidores", "platform": get_platform_status()}

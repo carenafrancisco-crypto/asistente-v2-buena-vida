@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-title">
+  <h1>Calibrar frescos</h1>
+  <span class="sub">Los frescos se piden seguido y se echan a perder. Anota que dias se piden, hasta que hora, que dias llegan y cuantos dias duran. Vale para las dos sucursales. Si un proveedor cambia de dia, lo cambias aca.</span>
+</div>
+
+<div class="piloto-bar">Por ahora esto solo se guarda: los pedidos siguen igual que siempre. Con estos datos la app va a armar sola "Frescos de hoy" cada manana.</div>
+
+<div id="cal-lista"><div class="hint-row">Cargando...</div></div>
+
+<script src="{{ url_for('static', path='/js/calibrar.js') }}?v=20261211a"></script>
+{% endblock %}
