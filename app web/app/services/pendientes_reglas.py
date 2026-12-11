@@ -95,8 +95,9 @@ def _parecido(q: str, nombre: str) -> float:
 
 
 def buscar_productos(q: str, productos: list[dict], limite: int = 8, minimo: float = 0.6) -> list[dict]:
-    """productos = [{sku, nombre}]. Devuelve los mas parecidos a q, el mejor primero."""
+    """productos = [{sku, nombre}]. Devuelve los mas parecidos a q, el mejor primero, con sus puntos
+    (1 o mas = la frase esta dentro del nombre)."""
     puntos = [(_parecido(q, p["nombre"]), p) for p in productos]
     puntos = [x for x in puntos if x[0] >= minimo]
     puntos.sort(key=lambda x: -x[0])
-    return [p for _, p in puntos[:limite]]
+    return [{**p, "puntos": round(n, 3)} for n, p in puntos[:limite]]

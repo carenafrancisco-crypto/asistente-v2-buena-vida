@@ -88,3 +88,10 @@ def editar(item_id: int, **cambios: str) -> dict | None:
             c.execute(f"UPDATE pendientes SET {', '.join(f'{k} = ?' for k in cambios)} WHERE id = ?",
                       [*cambios.values(), item_id])
         return _uno(c, item_id)
+
+
+def anular(item_id: int) -> dict | None:
+    """Deshacer del bot: queda 'anulado', distinto de hecho/cargado (el piloto no lo cuenta)."""
+    with _conectar() as c:
+        cur = c.execute("UPDATE pendientes SET estado = 'anulado' WHERE id = ?", (item_id,))
+        return _uno(c, item_id) if cur.rowcount else None

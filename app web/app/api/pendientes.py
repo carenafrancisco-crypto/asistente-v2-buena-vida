@@ -83,6 +83,14 @@ def hecho(item_id: int, body: Cerrar) -> dict:
     return {"item": item}
 
 
+@router.post("/{item_id}/deshacer")
+def deshacer(item_id: int) -> dict:
+    item = store.anular(item_id)
+    if not item:
+        raise HTTPException(404, "No existe")
+    return {"item": item}
+
+
 @router.post("/{item_id}/editar")
 def editar(item_id: int, body: Editar) -> dict:
     cambios = body.model_dump(exclude_none=True)

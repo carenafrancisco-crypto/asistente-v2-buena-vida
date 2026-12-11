@@ -161,3 +161,20 @@ def test_token_alexa_solo_abre_el_buscador():
     assert client.get("/api/productos/buscarX", headers=h).status_code == 401
     assert client.get("/api/productos", headers=h).status_code == 401
     assert client.get("/api/productos/buscar", params={"q": "a"}).status_code == 401
+
+
+def test_deshacer_no_cuenta_como_hecho():
+    item = post({"texto": "1 budin", "lista": "vencidos", "sucursal": "san-jorge", "origen": "telegram"}).json()["item"]
+    r = post({}, ruta=f"/api/pendientes/{item['id']}/deshacer")
+    assert r.status_code == 200 and r.json()["item"]["estado"] == "anulado"
+    h = {"X-Alexa-Token": TOKEN}
+    for estado in ("abierto", "hecho"):
+        assert client.get(f"/api/pendientes?lista=vencidos&estado={estado}", headers=h).json()["total"] == 0
+    assert post({}, ruta="/api/pendientes/999/deshacer").status_code == 404
+
+
+def test_buscar_devuelve_puntos(monkeypatch):
+    from app.repositories import sheets_orders
+    monkeypatch.setattr(sheets_orders, "list_product_names", lambda: PRODUCTOS)
+    items = client.get("/api/productos/buscar", params={"q": "poroto a duki"}, headers={"X-Alexa-Token": TOKEN}).json()["items"]
+    assert items[0]["puntos"] >= 1 and all(i["puntos"] < 1 for i in items[1:])
