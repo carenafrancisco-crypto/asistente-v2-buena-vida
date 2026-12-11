@@ -312,6 +312,8 @@ Alguien nuevo toca Iniciar -> a Francisco (admin) le llegan botones Empleado San
 Empleado: sucursal fija, ve pendientes de su sucursal. Socia: anota y ve todo, sin Cargado ni aviso. Carga en Dux
 (Tati, CARGA_DUX): aviso del lunes y Cargado. /equipo (Francisco) lista y saca. Hecho tambien "revisar" (columna en la
 app; retiros/vencidos sin producto exacto de la planilla). pytest app 158, bot 40.
+TATI = ACCESO TOTAL 11/12 (Francisco: "Tati y yo somos los manda mas"): Francisco y Tati aprueban gente (a los dos
+les llega el pedido; el primero que toca decide), /equipo, Cargado. Tati ademas recibe el aviso del lunes. pytest bot 41.
 AL PUBLICAR: la primera vez equipo.json se arma con ADMINS o, si no esta, CHATS_PERMITIDOS menos Tati = admins. Mirar
 el bot.env del servidor: si CHATS_PERMITIDOS tiene a alguien que no es Francisco ni Tati, poner ADMINS=<id Francisco>.
 FALTA paso 8 (con OK de Francisco): merge a main; backup y publicar app; en el servidor ver que

@@ -1,13 +1,13 @@
 """Quien puede usar el bot y con que rol. Vive en BOT_DATOS/equipo.json (Francisco suma gente desde el bot).
 
-Roles: admin (Francisco: aprueba gente, ve todo), carga (Tati: carga en Dux, aviso del lunes, boton Cargado),
+Roles: admin (Francisco) y carga (Tati) mandan: aprueban gente, /equipo, Cargado; Tati ademas recibe el aviso del lunes.
 socia (anota y ve todo, no carga en Dux), empleado (anota y ve su sucursal; la sucursal es fija).
 """
 import json
 from pathlib import Path
 
 NOMBRE_ROL = {"admin": "Administra", "carga": "Carga en Dux", "socia": "Socia", "empleado": "Empleado"}
-CARGAN = ("admin", "carga")  # pueden tocar Cargado
+MANDAN = ("admin", "carga")  # Francisco y Tati: acceso total
 
 
 def nuevo(admins: set[int], carga: int | None) -> dict:

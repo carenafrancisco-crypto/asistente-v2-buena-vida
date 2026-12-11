@@ -162,9 +162,9 @@ def pendientes(datos: dict, sucursal: str, pagina: int = 0) -> tuple[str, list[l
     return "\n".join(lineas), botones
 
 
-ESPERANDO = "Hola! Le avis\u00e9 a Francisco para que te deje usar el bot. Te escribo cuando est\u00e9."
-YA_AVISE = "Ya le avis\u00e9 a Francisco. Te escribo apenas te deje entrar."
-SIN_PERMISO = "Eso lo hace Tati."
+ESPERANDO = "Hola! Le avis\u00e9 a Francisco y a Tati para que te dejen usar el bot. Te escribo cuando est\u00e9."
+YA_AVISE = "Ya les avis\u00e9 a Francisco y a Tati. Te escribo apenas te dejen entrar."
+SOLO_JEFES = "Eso lo hacen Francisco y Tati."
 
 
 def rol_texto(m: dict) -> str:

@@ -14,7 +14,7 @@ import bot
 import equipo as eq
 import ia
 from logic import PendientesAPI
-from vista import BORRADO, CORREGIR, ERROR_API, ESPERANDO, FOTOS, PREGUNTA, PRIVADO, SIN_PERMISO, YA_AVISE
+from vista import BORRADO, CORREGIR, ERROR_API, ESPERANDO, FOTOS, PREGUNTA, PRIVADO, SOLO_JEFES, YA_AVISE
 
 
 def R(tipo, producto, cantidad=None, sucursal=None, fecha=""):
@@ -153,12 +153,13 @@ def test_alguien_nuevo_pide_entrar_y_francisco_lo_deja_como_empleado():
     async def pasos():
         await escribir(e, "hola")
         e.update.message.reply_text.assert_awaited_with(ESPERANDO)
-        aviso = e.context.bot.send_message.await_args
-        assert aviso.args[0] == 42 and "Juan quiere usar el bot" in aviso.args[1]
-        assert "eq:99:empleado:el-trebol" in botones_de(aviso.kwargs["reply_markup"])
+        avisos = e.context.bot.send_message.await_args_list
+        assert sorted(a.args[0] for a in avisos) == [42, 777]  # a Francisco y a Tati
+        assert all("Juan quiere usar el bot" in a.args[1] for a in avisos)
+        assert "eq:99:empleado:el-trebol" in botones_de(avisos[0].kwargs["reply_markup"])
         await escribir(e, "hola?")  # no lo vuelve a avisar
         e.update.message.reply_text.assert_awaited_with(YA_AVISE)
-        assert e.context.bot.send_message.await_count == 1
+        assert e.context.bot.send_message.await_count == 2
         # Francisco (42) toca "Empleado El Trebol"
         e.update.effective_user.id = 42
         texto, _ = await tocar(e, "eq:99:empleado:el-trebol")
@@ -170,10 +171,10 @@ def test_alguien_nuevo_pide_entrar_y_francisco_lo_deja_como_empleado():
         e.context.user_data = e.context.application.user_data[99]
         texto, _ = await escribir(e, "me lleve 2 alfajores")
         assert "Se llevaron (El Tr\u00e9bol): 2 Alfajores" in texto
-        texto, botones = await tocar(e, "eq:99:socia:")  # solo Francisco decide
-        assert texto == "Eso lo hace Francisco."
+        texto, botones = await tocar(e, "eq:99:socia:")  # solo Francisco y Tati deciden
+        assert texto == SOLO_JEFES
         texto, _ = await tocar(e, "cg:1")  # los empleados no cargan en Dux
-        assert texto == SIN_PERMISO
+        assert texto == SOLO_JEFES
 
     correr(e, pasos)
     assert app.items[1]["estado"] == "abierto"
@@ -218,6 +219,21 @@ def test_equipo_lista_y_sacar():
     correr(e, pasos)
 
 
+def test_tati_tiene_acceso_total():
+    e = escenario(AppFalsa(), user_id=777)
+    e.context.application.bot_data["equipo"]["pedidos"]["99"] = {"nombre": "Juan"}
+
+    async def pasos():
+        texto, _ = await tocar(e, "eq:99:socia:")
+        assert texto == "Listo, Juan entr\u00f3 como Socia."
+        await bot.ver_equipo(e.update, e.context)
+        assert "Juan: Socia" in e.update.message.reply_text.await_args.args[0]
+        texto, _ = await tocar(e, "eqx:99")
+        assert "Juan" not in texto
+
+    correr(e, pasos)
+
+
 def test_socia_ve_todo_pero_no_carga():
     e = escenario(AppFalsa(), user_id=98)
     e.context.application.bot_data["equipo"]["miembros"]["98"] = {"nombre": "Socia", "rol": "socia", "sucursal": ""}
@@ -226,7 +242,7 @@ def test_socia_ve_todo_pero_no_carga():
         texto, botones = await tocar(e, "lista")
         assert botones[:2] == ["ver:san-jorge", "ver:el-trebol"]
         texto, _ = await tocar(e, "cg:1")
-        assert texto == SIN_PERMISO
+        assert texto == SOLO_JEFES
 
     correr(e, pasos)
 

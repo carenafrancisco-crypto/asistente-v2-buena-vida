@@ -14,7 +14,7 @@ from telegram.ext import (ApplicationBuilder, CallbackQueryHandler, CommandHandl
 import equipo as eq
 import ia
 from logic import TIPO_LISTA, ApiError, PendientesAPI, _limpio, armar_texto, elegir_producto, reglas
-from vista import (BORRADO, CORREGIR, ERROR_API, ESPERANDO, FOTOS, NO_OI, PREGUNTA, PRIVADO, SIN_PERMISO, YA_AVISE,
+from vista import (BORRADO, CORREGIR, ERROR_API, ESPERANDO, FOTOS, NO_OI, PREGUNTA, PRIVADO, SOLO_JEFES, YA_AVISE,
                    anotado, bienvenida, cambiar_sucursal, lista_equipo, pedido_entrada, rol_texto,
                    confirmado, elegir_correccion, elegir_sucursal, en_cola, inicio, para_cargar, pedir_sucursal,
                    pendientes, que_es)
@@ -61,7 +61,7 @@ async def acceso(update, context):
 
 
 async def pedir_entrada(update, context):
-    """Alguien nuevo: le avisa una sola vez a Francisco con botones para dejarlo entrar."""
+    """Alguien nuevo: le avisa una sola vez a Francisco y Tati con botones para dejarlo entrar."""
     datos = context.application.bot_data
     equipo, uid = datos["equipo"], str(update.effective_user.id)
     if uid in equipo["rechazados"]:
@@ -75,8 +75,8 @@ async def pedir_entrada(update, context):
     eq.guardar(datos["datos"], equipo)
     log.info("Pide entrar: %s", uid)
     mensaje, filas = pedido_entrada(int(uid), nombre)
-    for admin in eq.ids_con_rol(equipo, "admin"):
-        await context.bot.send_message(admin, mensaje, reply_markup=teclado(filas))
+    for jefe in eq.ids_con_rol(equipo, *eq.MANDAN):
+        await context.bot.send_message(jefe, mensaje, reply_markup=teclado(filas))
     await update.message.reply_text(ESPERANDO)
 
 
@@ -388,8 +388,8 @@ async def ayuda(update, context):
 async def ver_equipo(update, context):
     if not await acceso(update, context):
         return
-    if yo(update, context)["rol"] != "admin":
-        await update.message.reply_text("Eso lo hace Francisco.")
+    if yo(update, context)["rol"] not in eq.MANDAN:
+        await update.message.reply_text(SOLO_JEFES)
         return
     mensaje, filas = lista_equipo(context.application.bot_data["equipo"]["miembros"])
     await update.message.reply_text(mensaje, reply_markup=teclado(filas) if filas else None)
@@ -416,14 +416,14 @@ async def boton(update, context, dato):
         return await mostrar_pagina(api, context, fija, 0) if fija else elegir_sucursal()
     if dato.startswith(("eq:", "eqx:")) or dato.startswith("cg:"):
         rol = yo(update, context)["rol"]
-        if dato.startswith("eq") and rol != "admin" or dato.startswith("cg:") and rol not in eq.CARGAN:
-            return SIN_PERMISO if dato.startswith("cg:") else "Eso lo hace Francisco.", []
+        if rol not in eq.MANDAN:
+            return SOLO_JEFES, []
     if dato.startswith("eq:"):
         return await decidir_entrada(update, context, dato)
     if dato.startswith("eqx:"):
         datos = context.application.bot_data
         m = datos["equipo"]["miembros"]
-        if m.get(dato[4:], {}).get("rol") not in (None, "admin", "carga"):
+        if m.get(dato[4:], {}).get("rol") not in (None, *eq.MANDAN):
             m.pop(dato[4:])
             eq.guardar(datos["datos"], datos["equipo"])
         return lista_equipo(m)
