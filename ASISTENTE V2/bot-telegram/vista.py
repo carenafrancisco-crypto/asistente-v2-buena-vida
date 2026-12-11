@@ -7,31 +7,66 @@ LISTAS = {
 SUCURSALES = {"san-jorge": "San Jorge", "el-trebol": "El Tr\u00e9bol"}
 ERROR_API = "No pude conectarme con la app. Proba de nuevo en un rato."
 PRIVADO = "Este bot es privado."
+NOMBRE_LISTA = {"retiros": "Se llevaron", "vencidos": "Vencidos", "faltantes": "Falta", "compras": "Comprar",
+                "pagos": "Pagar", "tareas": "Tarea"}
 AYUDA = (
-    "Mandame un mensaje y lo anoto.\n"
-    "Toc\u00e1 Ver pendientes para mirar las listas.\n"
-    "Toc\u00e1 Hecho cuando hayas resuelto algo."
+    "Escribime o mandame un audio como le hablarias a alguien, y lo anoto.\n"
+    "Ej: me lleve 2 yogures y falta avena en el Tr\u00e9bol."
 )
+FOTOS = "Por ahora entiendo texto y audios. Escribime o mandame un audio con lo que es."
+NO_OI = "No te pude escuchar bien. Mandalo de nuevo o escribilo."
+PREGUNTA = {"retiro": "Qu\u00e9 te llevaste? Ej: 2 yogures griegos, 1 pan integral",
+            "vencido": "Qu\u00e9 se venci\u00f3? Ej: 3 yogures, 1 bud\u00edn de banana",
+            "faltante": "Qu\u00e9 falta? Ej: avena, miel en el Tr\u00e9bol"}
+Filas = list[list[tuple[str, str]]]
 
 
-def inicio() -> tuple[str, list[list[tuple[str, str]]]]:
-    return AYUDA, [[("Ver pendientes", "lista")], [("Me llev\u00e9 algo", "rt")]]
+def inicio() -> tuple[str, Filas]:
+    return AYUDA, [[("Me llev\u00e9 algo", "m:retiro"), ("Se venci\u00f3 algo", "m:vencido")],
+                   [("Falta algo", "m:faltante"), ("Ver pendientes", "lista")]]
 
 
-def retiro_sucursal() -> tuple[str, list[list[tuple[str, str]]]]:
-    return "De qu\u00e9 sucursal te lo llevaste?", [
-        [(nombre, f"rs:{clave}") for clave, nombre in SUCURSALES.items()]
-    ]
+def renglones_texto(items: list[dict]) -> list[str]:
+    lineas = []
+    for i in items:
+        dia = f' (del {i["fecha"][8:10]}/{i["fecha"][5:7]})' if i.get("fecha") else ""
+        lineas.append(f'- {NOMBRE_LISTA[i["lista"]]} ({SUCURSALES[i["sucursal"]]}): {i["texto"]}{dia}')
+    return lineas
 
 
-def retiro_pedir_texto(sucursal: str) -> tuple[str, list[list[tuple[str, str]]]]:
-    return (f"Escrib\u00ed qu\u00e9 te llevaste de {SUCURSALES[sucursal]} y cu\u00e1nto.\n"
-            "Ej: 2 yogures griegos, 1 pan integral"), []
+def anotado(clave: str, items: list[dict], escuche: str = "", titulo: str = "Anot\u00e9:") -> tuple[str, Filas]:
+    cabeza = [f'Escuch\u00e9: "{escuche}"', ""] if escuche else []
+    pie = []
+    if any(i["lista"] in ("retiros", "vencidos") for i in items):
+        pie = ["", "Tati lo carga en Dux."]
+    return "\n".join([*cabeza, titulo, *renglones_texto(items), *pie]), [
+        [("Deshacer", f"d:{clave}"), ("Corregir", f"k:{clave}"), ("Cambiar sucursal", f"z:{clave}")]]
 
 
-def retiro_anotado(item: dict) -> tuple[str, list[list[tuple[str, str]]]]:
-    return (f'Anotado lo que te llevaste de {SUCURSALES[item["sucursal"]]}: {item["texto"]}\n'
-            "Tati lo carga en Dux."), [[("Me llev\u00e9 otra cosa", "rt")], [("Ver pendientes", "lista")]]
+def en_cola(renglones: list[dict], escuche: str = "") -> tuple[str, Filas]:
+    cabeza = [f'Escuch\u00e9: "{escuche}"', ""] if escuche else []
+    lineas = [f'- {NOMBRE_LISTA[r["lista"]]} ({SUCURSALES[r["sucursal"]]}): {r["texto"]}' for r in renglones]
+    return "\n".join([*cabeza, "La app no responde. Lo guard\u00e9 y lo subo apenas vuelva:", *lineas]), []
+
+
+def pedir_sucursal(escuche: str = "") -> tuple[str, Filas]:
+    cabeza = f'Escuch\u00e9: "{escuche}"\n\n' if escuche else ""
+    return cabeza + "De qu\u00e9 sucursal?", [[(nombre, f"su:{clave}") for clave, nombre in SUCURSALES.items()]]
+
+
+def cambiar_sucursal(clave: str) -> tuple[str, Filas]:
+    return "A qu\u00e9 sucursal lo paso?", [[(nombre, f"zs:{clave}:{suc}") for suc, nombre in SUCURSALES.items()]]
+
+
+def que_es(escuche: str = "") -> tuple[str, Filas]:
+    cabeza = f'Escuch\u00e9: "{escuche}"\n\n' if escuche else ""
+    return cabeza + "No entend\u00ed bien. Qu\u00e9 es esto?", [
+        [("Me lo llev\u00e9", "q:retiro"), ("Se venci\u00f3", "q:vencido")],
+        [("Falta", "q:faltante"), ("Otra cosa", "q:otro")]]
+
+
+CORREGIR = ("Escribime qu\u00e9 cambio. Ej: eran 3 / era del Tr\u00e9bol / no era yogur, era kefir.")
+BORRADO = "Listo, lo borr\u00e9."
 
 
 def confirmado(resultado: dict) -> tuple[str, list[list[tuple[str, str]]]]:

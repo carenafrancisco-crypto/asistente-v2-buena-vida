@@ -3,7 +3,7 @@ import json
 
 import httpx
 
-from logic import ApiError, PendientesAPI, permitido
+from logic import ApiError, PendientesAPI, armar_texto, elegir_producto, permitido, reglas
 
 
 def api_con(responder):
@@ -35,7 +35,7 @@ def test_anotar_nuevo_y_repetido():
 
     primero, segundo = asyncio.run(correr())
     assert primero["nuevo"] is True and segundo["nuevo"] is False
-    assert llamadas == [("clave-prueba", {"texto": "falta avena", "origen": "telegram"})] * 2
+    assert llamadas == [("clave-prueba", {"texto": "falta avena", "origen": "telegram", "quien": ""})] * 2
 
 
 def test_listar_y_hecho():
@@ -60,64 +60,54 @@ def test_listar_y_hecho():
     assert json.loads(llamadas[1][3]) == {"quien": "Francisco"}
 
 
-def test_corregir_reanota_y_despues_cierra():
-    llamadas = []
+def test_corregir_edita_en_el_lugar():
+    pedidos = []
 
     def responder(request):
-        llamadas.append((request.url.path, json.loads(request.content)))
-        if request.url.path.endswith("/hecho"):
-            return httpx.Response(200, json={"item": {"id": 8, "estado": "hecho"}})
-        return httpx.Response(201, json={"item": {"id": 9, "texto": "avena"}, "nuevo": True})
+        pedidos.append((request.url.path, json.loads(request.content)))
+        return httpx.Response(200, json={"item": {"id": 7, "texto": "avena", "lista": "compras", "sucursal": "el-trebol"}})
 
     async def correr():
         async with api_con(responder) as cliente:
-            return await PendientesAPI(cliente).corregir(
-                {"id": 8, "texto": "avena"}, "compras", "el-trebol", "Francisco"
-            )
+            return await PendientesAPI(cliente).corregir({"id": 7}, "compras", "el-trebol")
 
-    assert asyncio.run(correr())["item"]["id"] == 9
-    assert llamadas == [
-        ("/api/pendientes", {"texto": "avena", "origen": "telegram", "lista": "compras", "sucursal": "el-trebol"}),
-        ("/api/pendientes/8/hecho", {"quien": "Francisco"}),
-    ]
+    r = asyncio.run(correr())
+    assert pedidos == [("/api/pendientes/7/editar", {"lista": "compras", "sucursal": "el-trebol"})]
+    assert r["item"]["lista"] == "compras" and r["nuevo"] is True
 
 
-def test_corregir_no_cierra_si_falla_el_alta():
-    llamadas = []
-
-    def responder(request):
-        llamadas.append(request.url.path)
-        return httpx.Response(503, text="fallo")
-
+def test_buscar_si_falla_devuelve_vacio():
     async def correr():
-        async with api_con(responder) as cliente:
-            try:
-                await PendientesAPI(cliente).corregir(
-                    {"id": 8, "texto": "avena"}, "compras", "el-trebol", "Francisco"
-                )
-            except ApiError:
-                return
-        assert False, "Esperaba un error de API"
+        async with api_con(lambda request: httpx.Response(500)) as cliente:
+            return await PendientesAPI(cliente).buscar("avena")
 
-    asyncio.run(correr())
-    assert llamadas == ["/api/pendientes"]
+    assert asyncio.run(correr()) == []
 
 
-def test_corregir_misma_lista_no_cierra_el_unico_pendiente():
-    llamadas = []
+def test_reglas_de_respaldo():
+    assert reglas("hola")["accion"] == "saludo"
+    assert reglas("me lleve algo") == {"accion": "incompleto", "renglones": [], "cambio": None, "tipo": "retiro"}
+    r = reglas("Se vencieron 3 yogures")["renglones"][0]
+    assert (r["tipo"], r["producto"], r["cantidad"]) == ("vencido", "yogures", "3")
+    r = reglas("me llevé 500 g de nueces")["renglones"][0]
+    assert (r["tipo"], r["producto"], r["cantidad"]) == ("retiro", "nueces", "500 g")
+    assert reglas("hay que pagar la luz")["accion"] == "alexa"
+    assert reglas("asdf qwer") is None
 
-    def responder(request):
-        llamadas.append(request.url.path)
-        return httpx.Response(201, json={"item": {"id": 8, "texto": "avena"}, "nuevo": False})
 
-    async def correr():
-        async with api_con(responder) as cliente:
-            return await PendientesAPI(cliente).corregir(
-                {"id": 8, "texto": "avena"}, "faltantes", "san-jorge", "Francisco"
-            )
+def test_elegir_producto_solo_sin_dudas():
+    assert elegir_producto([{"nombre": "POROTO ADUKI X100G", "puntos": 1.7}, {"nombre": "WAKAS", "puntos": 0.6}]) == "POROTO ADUKI X100G"
+    assert elegir_producto([{"nombre": "HELENA TARTA", "puntos": 1.7}, {"nombre": "FAYETTE TARTA", "puntos": 1.6}]) is None
+    assert elegir_producto([{"nombre": "A", "puntos": 0.95}, {"nombre": "B", "puntos": 0.7}]) == "A"
+    assert elegir_producto([{"nombre": "A", "puntos": 0.89}, {"nombre": "B", "puntos": 0.89}]) is None
+    assert elegir_producto([]) is None
 
-    assert asyncio.run(correr())["item"]["id"] == 8
-    assert llamadas == ["/api/pendientes"]
+
+def test_armar_texto():
+    assert armar_texto("retiro", "yogur griego", None) == "1 Yogur griego"
+    assert armar_texto("vencido", "BUDIN", "2") == "2 BUDIN"
+    assert armar_texto("faltante", "avena", "2 kg") == "Avena (2 kg)"
+    assert armar_texto("pago", "la luz", None) == "La luz"
 
 
 def test_error_de_api_y_timeout():

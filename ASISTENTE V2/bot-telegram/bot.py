@@ -1,5 +1,6 @@
 import logging
 import os
+from datetime import datetime, timedelta, timezone
 
 import httpx
 from dotenv import load_dotenv
@@ -7,12 +8,21 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.error import BadRequest
 from telegram.ext import ApplicationBuilder, CallbackQueryHandler, CommandHandler, MessageHandler, filters
 
-from logic import ApiError, PendientesAPI, es_saludo, leer_retiro, permitido
-from vista import (ERROR_API, PRIVADO, confirmado, elegir_correccion, elegir_sucursal, inicio, pendientes,
-                   retiro_anotado, retiro_pedir_texto, retiro_sucursal)
-
+import ia
+from logic import (LISTA_TIPO, TIPO_LISTA, ApiError, PendientesAPI, armar_texto, elegir_producto, permitido,
+                   reglas)
+from vista import (BORRADO, CORREGIR, ERROR_API, FOTOS, NO_OI, PREGUNTA, PRIVADO, anotado, cambiar_sucursal,
+                   confirmado, elegir_correccion, elegir_sucursal, en_cola, inicio, pedir_sucursal, pendientes, que_es)
 
 log = logging.getLogger(__name__)
+ARGENTINA = timezone(timedelta(hours=-3))  # sin horario de verano; el servidor corre en UTC
+MAX_LOTES = 30
+PREFIJO = {"retiro": "me lleve ", "vencido": "se vencio ", "faltante": "falta "}
+NO_ENCUENTRO = "No encuentro eso. Escribilo de nuevo y lo anoto."
+
+
+def hoy():
+    return datetime.now(ARGENTINA).date()
 
 
 def teclado(filas):
@@ -38,9 +48,178 @@ async def acceso(update, context):
     return True
 
 
+# --- lo anotado por cada persona: lotes en user_data (solo dicts y textos, para guardarlos en disco) ---
+
+def guardar_lote(ud, items):
+    ud["n"] = ud.get("n", 0) + 1
+    clave = str(ud["n"])
+    lotes = ud.setdefault("lotes", {})
+    lotes[clave] = items
+    for vieja in list(lotes)[:-MAX_LOTES]:
+        lotes.pop(vieja)
+    ud["ultimo"] = clave
+    return clave
+
+
+def item_de_lote(item, renglon):
+    """Lo que el bot recuerda de cada renglon anotado (para corregirlo despues)."""
+    return {"id": item["id"], "texto": item["texto"], "lista": item["lista"], "sucursal": item["sucursal"],
+            "fecha": item.get("fecha", ""), "tipo": renglon["tipo"], "nombre": renglon["nombre"],
+            "cantidad": renglon["cantidad"]}
+
+
+async def resolver_nombre(api, renglon):
+    if renglon["tipo"] in ("retiro", "vencido", "faltante"):
+        return elegir_producto(await api.buscar(renglon["producto"])) or renglon["producto"]
+    return renglon["producto"]
+
+
+async def anotar_renglones(update, context, renglones, escuche=""):
+    """Completa sucursal (la del mensaje, si no la ultima de la persona, si no pregunta) y guarda."""
+    ud = context.user_data
+    api = context.application.bot_data["api"]
+    for r in renglones:  # donde esta la persona: lo que dijo de lo que se llevo o se vencio
+        if r["sucursal"] and r["tipo"] in ("retiro", "vencido"):
+            ud["sucursal"] = r["sucursal"]
+    if any(not r["sucursal"] for r in renglones) and not ud.get("sucursal"):
+        ud["espera"] = {"tipo": "sucursal", "renglones": renglones, "escuche": escuche}
+        return pedir_sucursal(escuche)
+    for r in renglones:
+        r["sucursal"] = r["sucursal"] or ud["sucursal"]
+        if "nombre" not in r:
+            r["nombre"] = await resolver_nombre(api, r)
+        r["texto"] = armar_texto(r["tipo"], r["nombre"], r["cantidad"])
+        r["lista"] = TIPO_LISTA[r["tipo"]]
+    quien = update.effective_user.full_name
+    items = []
+    try:
+        for r in renglones:
+            if r.get("id"):  # ya subido en un intento anterior
+                items.append(r["item"])
+                continue
+            resultado = await api.anotar(r["texto"], r["lista"], r["sucursal"], f"telegram ({quien})", quien, r["fecha"])
+            r["id"], r["item"] = resultado["item"]["id"], item_de_lote(resultado["item"], r)
+            items.append(r["item"])
+    except ApiError:
+        faltan = [r for r in renglones if not r.get("id")]
+        context.application.bot_data["cola"].append({"chat": update.effective_chat.id, "quien": quien,
+                                                     "renglones": faltan, "escuche": escuche})
+        if items:
+            guardar_lote(ud, items)
+        return en_cola(faltan, escuche)
+    return anotado(guardar_lote(ud, items), items, escuche)
+
+
+async def corregir(context, cambio):
+    ud = context.user_data
+    api = context.application.bot_data["api"]
+    clave = ud["ultimo"]
+    lote = ud["lotes"][clave]
+    item = lote[cambio["renglon"] - 1]
+    tipo = cambio["tipo"] or item["tipo"]
+    nombre = item["nombre"]
+    if cambio["producto"]:
+        nombre = await resolver_nombre(api, {"tipo": tipo, "producto": cambio["producto"]})
+    cantidad = cambio["cantidad"] or item["cantidad"]
+    texto = armar_texto(tipo, nombre, cantidad)
+    sucursal = cambio["sucursal"] or item["sucursal"]
+    resultado = await api.editar(item["id"], texto=texto, lista=TIPO_LISTA[tipo], sucursal=sucursal)
+    lote[cambio["renglon"] - 1] = item_de_lote(resultado["item"], {"tipo": tipo, "nombre": nombre, "cantidad": cantidad})
+    if cambio["sucursal"] and tipo in ("retiro", "vencido"):
+        ud["sucursal"] = cambio["sucursal"]
+    return anotado(clave, lote, titulo="Listo, quedó así:")
+
+
+async def borrar(context, clave, renglon=None):
+    ud = context.user_data
+    api = context.application.bot_data["api"]
+    lote = ud.get("lotes", {}).get(clave)
+    if not lote:
+        return NO_ENCUENTRO, []
+    elegidos = [lote[renglon - 1]] if renglon else list(lote)
+    for item in elegidos:
+        await api.deshacer(item["id"])
+        lote.remove(item)
+    if not lote:
+        ud["lotes"].pop(clave)
+        return BORRADO, []
+    return anotado(clave, lote, titulo="Listo, lo borré. Quedó:")
+
+
+async def procesar(update, context, texto, escuche=""):
+    ud = context.user_data
+    api = context.application.bot_data["api"]
+    datos = context.application.bot_data
+    espera = ud.pop("espera", None)
+    if espera and espera["tipo"] == "incompleto":
+        texto = PREFIJO[espera["que"]] + texto
+    lote = ud.get("lotes", {}).get(ud.get("ultimo"))
+    try:
+        r = await datos["entender"](texto, hoy(), lote)
+    except ia.IAError as exc:
+        log.warning("IA: %s. Uso las reglas.", exc)
+        r = reglas(texto)
+    if r is None or r["accion"] == "no_entiendo":
+        ud["espera"] = {"tipo": "que_es", "texto": texto, "escuche": escuche}
+        return que_es(escuche)
+    accion = r["accion"]
+    if accion == "saludo":
+        return inicio()
+    if accion == "incompleto":
+        ud["espera"] = {"tipo": "incompleto", "que": r["tipo"]}
+        return PREGUNTA[r["tipo"]], []
+    if accion == "corregir":
+        return await corregir(context, r["cambio"])
+    if accion == "borrar":
+        return await borrar(context, ud["ultimo"], r["cambio"]["renglon"] if r["cambio"] else None)
+    if accion == "alexa":  # sin IA: que la app lo ordene como hace con Alexa
+        resultado = await api.anotar(texto, origen=f"telegram ({update.effective_user.full_name})",
+                                     quien=update.effective_user.full_name)
+        context.user_data.setdefault("items", {})[resultado["item"]["id"]] = resultado["item"]
+        return confirmado(resultado)
+    return await anotar_renglones(update, context, r["renglones"], escuche)
+
+
+async def responder(update, context, armar):
+    try:
+        mensaje, filas = await armar
+    except ApiError:
+        mensaje, filas = ERROR_API, []
+    await update.message.reply_text(mensaje, reply_markup=teclado(filas) if filas else None)
+
+
+async def texto_libre(update, context):
+    if not await acceso(update, context):
+        return
+    await responder(update, context, procesar(update, context, update.message.text))
+
+
+async def audio(update, context):
+    if not await acceso(update, context):
+        return
+    datos = context.application.bot_data
+    nota = update.message.voice or update.message.audio
+    try:
+        archivo = await nota.get_file()
+        contenido = bytes(await archivo.download_as_bytearray())
+        texto = await datos["transcribir"](contenido, "audio.ogg")
+    except ia.IAError as exc:
+        log.warning("Audio: %s", exc)
+        await update.message.reply_text(NO_OI)
+        return
+    await responder(update, context, procesar(update, context, texto, escuche=texto))
+
+
+async def otra_cosa(update, context):
+    if not await acceso(update, context):
+        return
+    await update.message.reply_text(FOTOS)
+
+
 async def ayuda(update, context):
     if not await acceso(update, context):
         return
+    context.user_data.pop("espera", None)
     mensaje, filas = inicio()
     await update.message.reply_text(mensaje, reply_markup=teclado(filas))
 
@@ -52,47 +231,84 @@ async def lista(update, context):
     await update.message.reply_text(mensaje, reply_markup=teclado(filas))
 
 
-async def texto_libre(update, context):
-    if not await acceso(update, context):
-        return
-    api = context.application.bot_data["api"]
-    sucursal = context.user_data.pop("retiro_sucursal", None)
-    if sucursal:  # vino de "Me lleve algo": esto es lo que se llevo
-        try:
-            resultado = await api.anotar(update.message.text, "retiros", sucursal,
-                                         f"telegram ({update.effective_user.full_name})")
-        except ApiError:
-            context.user_data["retiro_sucursal"] = sucursal
-            await update.message.reply_text(ERROR_API)
-            return
-        mensaje, filas = retiro_anotado(resultado["item"])
-        await update.message.reply_text(mensaje, reply_markup=teclado(filas))
-        return
-    if es_saludo(update.message.text):
-        mensaje, filas = inicio()
-        await update.message.reply_text(mensaje, reply_markup=teclado(filas))
-        return
-    retiro = leer_retiro(update.message.text)
-    if retiro is not None:  # escribio "me lleve ..." sin tocar el boton
-        context.user_data["retiro_texto"] = retiro
-        mensaje, filas = retiro_sucursal()
-        await update.message.reply_text(mensaje, reply_markup=teclado(filas))
-        return
-    try:
-        resultado = await api.anotar(update.message.text)
-    except ApiError:
-        await update.message.reply_text(ERROR_API)
-        return
-    item = resultado["item"]
-    context.user_data.setdefault("items", {})[item["id"]] = item
-    mensaje, filas = confirmado(resultado)
-    await update.message.reply_text(mensaje, reply_markup=teclado(filas))
-
-
 async def mostrar_pagina(api, context, sucursal, pagina):
     datos = await api.listar("" if sucursal == "ambas" else sucursal, limite=min(200, (pagina + 1) * 40))
     context.user_data.setdefault("items", {}).update({item["id"]: item for item in datos["items"]})
     return pendientes(datos, sucursal, pagina)
+
+
+async def boton(update, context, dato):
+    ud = context.user_data
+    api = context.application.bot_data["api"]
+    if dato == "lista":
+        return elegir_sucursal()
+    if dato.startswith("m:") or dato == "rt":  # menu (rt: boton viejo "Me lleve algo")
+        que = "retiro" if dato == "rt" else dato[2:]
+        ud["espera"] = {"tipo": "incompleto", "que": que}
+        return PREGUNTA[que], []
+    if dato.startswith("su:"):
+        espera = ud.pop("espera", None)
+        if not espera or espera["tipo"] != "sucursal":
+            return NO_ENCUENTRO, []
+        ud["sucursal"] = dato[3:]
+        return await anotar_renglones(update, context, espera["renglones"], espera["escuche"])
+    if dato.startswith("q:"):
+        espera = ud.pop("espera", None)
+        if not espera or espera["tipo"] != "que_es":
+            return NO_ENCUENTRO, []
+        if dato == "q:otro":
+            quien = update.effective_user.full_name
+            resultado = await api.anotar(espera["texto"], origen=f"telegram ({quien})", quien=quien)
+            ud.setdefault("items", {})[resultado["item"]["id"]] = resultado["item"]
+            return confirmado(resultado)
+        renglon = {"tipo": dato[2:], "producto": espera["texto"], "cantidad": None, "sucursal": None, "fecha": ""}
+        return await anotar_renglones(update, context, [renglon], espera["escuche"])
+    if dato.startswith("d:"):
+        return await borrar(context, dato[2:])
+    if dato.startswith("k:"):
+        if dato[2:] not in ud.get("lotes", {}):
+            return NO_ENCUENTRO, []
+        ud["ultimo"] = dato[2:]
+        return CORREGIR, []
+    if dato.startswith("z:"):
+        return cambiar_sucursal(dato[2:])
+    if dato.startswith("zs:"):
+        _, clave, sucursal = dato.split(":")
+        lote = ud.get("lotes", {}).get(clave)
+        if not lote:
+            return NO_ENCUENTRO, []
+        for n, item in enumerate(lote):
+            resultado = await api.editar(item["id"], sucursal=sucursal)
+            lote[n] = item_de_lote(resultado["item"], item)
+        if any(i["tipo"] in ("retiro", "vencido") for i in lote):
+            ud["sucursal"] = sucursal
+        return anotado(clave, lote, titulo="Listo, quedó así:")
+    if dato.startswith("ver:"):
+        partes = dato.split(":")
+        return await mostrar_pagina(api, context, partes[1], int(partes[2]) if len(partes) > 2 else 0)
+    if dato.startswith("h:"):
+        partes = dato.split(":")
+        item_id, sucursal = partes[1:3]
+        await api.hecho(int(item_id), update.effective_user.full_name)
+        ud.setdefault("items", {}).pop(int(item_id), None)
+        return await mostrar_pagina(api, context, sucursal, int(partes[3]) if len(partes) > 3 else 0)
+    if dato.startswith(("c:", "cl:", "cs:")):
+        tipo, item_id = dato.split(":", 1)
+        if int(item_id) not in ud.get("items", {}):
+            return "No encuentro ese pendiente. Abrí Ver pendientes y probá de nuevo.", [[("Ver pendientes", "lista")]]
+        if tipo == "c":
+            return "Qué querés corregir?", [[("La lista", f"cl:{item_id}"), ("La sucursal", f"cs:{item_id}")]]
+        return elegir_correccion(int(item_id), "lista" if tipo == "cl" else "sucursal")
+    if dato.startswith(("l:", "s:")):
+        tipo, item_id, valor = dato.split(":", 2)
+        item = ud.get("items", {}).get(int(item_id))
+        if not item:
+            return "No encuentro ese pendiente. Abrí Ver pendientes y probá de nuevo.", [[("Ver pendientes", "lista")]]
+        resultado = await api.corregir(item, valor if tipo == "l" else item["lista"],
+                                       valor if tipo == "s" else item["sucursal"])
+        ud["items"][int(item_id)] = resultado["item"]
+        return confirmado(resultado)
+    return inicio()  # botones viejos que ya no existen
 
 
 async def botones(update, context):
@@ -100,83 +316,32 @@ async def botones(update, context):
         return
     query = update.callback_query
     await query.answer()
-    dato = query.data
-    api = context.application.bot_data["api"]
-    quien = update.effective_user.full_name
-
     try:
-        if dato == "lista":
-            mensaje, filas = elegir_sucursal()
-        elif dato == "rt":
-            context.user_data.pop("retiro_texto", None)
-            mensaje, filas = retiro_sucursal()
-        elif dato.startswith("rs:"):
-            texto = context.user_data.pop("retiro_texto", "")
-            if texto:
-                resultado = await api.anotar(texto, "retiros", dato[3:], f"telegram ({quien})")
-                mensaje, filas = retiro_anotado(resultado["item"])
-            else:
-                context.user_data["retiro_sucursal"] = dato[3:]
-                mensaje, filas = retiro_pedir_texto(dato[3:])
-        elif dato.startswith("ver:"):
-            partes = dato.split(":")
-            sucursal = partes[1]
-            pagina = int(partes[2]) if len(partes) > 2 else 0
-            mensaje, filas = await mostrar_pagina(api, context, sucursal, pagina)
-        elif dato.startswith("h:"):
-            partes = dato.split(":")
-            item_id, sucursal = partes[1:3]
-            pagina = int(partes[3]) if len(partes) > 3 else 0
-            await api.hecho(int(item_id), quien)
-            context.user_data.setdefault("items", {}).pop(int(item_id), None)
-            mensaje, filas = await mostrar_pagina(api, context, sucursal, pagina)
-        elif dato.startswith(("c:", "cl:", "cs:")):
-            tipo, item_id = dato.split(":", 1)
-            if int(item_id) not in context.user_data.get("items", {}):
-                mensaje, filas = "No encuentro ese pendiente. Abr\u00ed Ver pendientes y prob\u00e1 de nuevo.", [[("Ver pendientes", "lista")]]
-            elif tipo == "c":
-                mensaje, filas = "Qu\u00e9 quer\u00e9s corregir?", [[
-                    ("La lista", f"cl:{item_id}"), ("La sucursal", f"cs:{item_id}")
-                ]]
-            else:
-                mensaje, filas = elegir_correccion(int(item_id), "lista" if tipo == "cl" else "sucursal")
-        elif dato.startswith(("l:", "s:")):
-            tipo, item_id, valor = dato.split(":", 2)
-            item = context.user_data.get("items", {}).get(int(item_id))
-            if not item:
-                mensaje, filas = "No encuentro ese pendiente. Abr\u00ed Ver pendientes y prob\u00e1 de nuevo.", [[("Ver pendientes", "lista")]]
-            else:
-                lista_nueva = valor if tipo == "l" else item["lista"]
-                sucursal_nueva = valor if tipo == "s" else item["sucursal"]
-                resultado = await api.corregir(item, lista_nueva, sucursal_nueva, quien)
-                context.user_data["items"].pop(int(item_id), None)
-                nuevo = resultado["item"]
-                context.user_data["items"][nuevo["id"]] = nuevo
-                mensaje, filas = confirmado(resultado)
-        else:
-            return
+        mensaje, filas = await boton(update, context, query.data)
     except ApiError:
         await query.message.reply_text(ERROR_API)
         return
-
     try:
-        await query.edit_message_text(mensaje, reply_markup=teclado(filas))
+        await query.edit_message_text(mensaje, reply_markup=teclado(filas) if filas else None)
     except BadRequest as exc:
         if "message is not modified" not in str(exc).lower():
             raise
 
 
 async def iniciar_api(application):
-    cliente = httpx.AsyncClient(
-        base_url=application.bot_data["url"],
-        headers={"X-Alexa-Token": application.bot_data["alexa_token"]},
-        timeout=8,
-    )
-    application.bot_data["api"] = PendientesAPI(cliente)
+    datos = application.bot_data
+    cliente = httpx.AsyncClient(base_url=datos["url"], headers={"X-Alexa-Token": datos["alexa_token"]}, timeout=8)
+    datos["api"] = PendientesAPI(cliente)
+    ia_cliente = httpx.AsyncClient()
+    datos["ia_cliente"] = ia_cliente
+    datos["entender"] = lambda texto, dia, lote: ia.entender(texto, dia, lote, ia_cliente, datos["deepseek"])
+    datos["transcribir"] = lambda audio, nombre: ia.transcribir(audio, nombre, ia_cliente, datos["groq"])
+    datos.setdefault("cola", [])
 
 
 async def cerrar_api(application):
     await application.bot_data["api"].cliente.aclose()
+    await application.bot_data["ia_cliente"].aclose()
 
 
 def main():
@@ -194,11 +359,16 @@ def main():
         "permitidos": {int(valor.strip()) for valor in ids.split(",") if valor.strip()},
         "url": (os.getenv("BV_APPWEB") or "https://erp.buenavidaonline.com").rstrip("/"),
         "alexa_token": alexa_token,
+        "deepseek": os.getenv("DEEP_SEEK_KEY", ""),
+        "groq": os.getenv("GROQ_API_KEY", ""),
     })
     application.add_handler(CommandHandler(["start", "ayuda"], ayuda))
     application.add_handler(CommandHandler("lista", lista))
     application.add_handler(CallbackQueryHandler(botones))
     application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, texto_libre))
+    application.add_handler(MessageHandler(filters.VOICE | filters.AUDIO, audio))
+    application.add_handler(MessageHandler(filters.PHOTO | filters.Sticker.ALL | filters.Document.ALL | filters.VIDEO,
+                                           otra_cosa))
     application.run_polling()
 
 

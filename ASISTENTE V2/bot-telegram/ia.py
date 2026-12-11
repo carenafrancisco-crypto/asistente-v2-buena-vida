@@ -145,3 +145,21 @@ async def entender(texto: str, hoy: date, ultimo: list[dict] | None, cliente: ht
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
         raise IAError(f"DeepSeek fallo: {type(exc).__name__}") from exc
     return validar(datos, hoy, ultimo)
+
+
+async def transcribir(audio: bytes, nombre: str, cliente: httpx.AsyncClient, clave: str) -> str:
+    """Audio a texto con Groq whisper. Lanza IAError si falla o no se entiende nada."""
+    if not clave:
+        raise IAError("Falta GROQ_API_KEY")
+    try:
+        r = await cliente.post("https://api.groq.com/openai/v1/audio/transcriptions",
+                               headers={"Authorization": f"Bearer {clave}"}, timeout=30,
+                               data={"model": "whisper-large-v3-turbo", "language": "es", "response_format": "json"},
+                               files={"file": (nombre, audio)})
+        r.raise_for_status()
+        texto = " ".join(str(r.json().get("text", "")).split())
+    except (httpx.HTTPError, ValueError) as exc:
+        raise IAError(f"Groq fallo: {type(exc).__name__}") from exc
+    if not texto:
+        raise IAError("audio vacio")
+    return texto
