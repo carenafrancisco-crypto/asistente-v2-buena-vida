@@ -255,6 +255,13 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
      pytest app 146, bot 18. FALTA: OK de Francisco para publicar la app y prender el bot en el servidor (contenedor
      aparte, siempre prendido). Al prenderlo, borrar antes el "Hola" de Tati de la cola (si no, queda como tarea).
      Despues: foto de lo que se llevan, unir con productos de Dux, vencidos.
+     PUBLICADO 11/12 10:54 (OK de Francisco; main; backups src.bak-20261211-1054 y *.sqlite.bak-20261211-1054).
+     /health 200, /api/pendientes?lista=retiros responde. BOT PRENDIDO 11/12 en el servidor: contenedor
+     buenavida-bot (docker run, --restart unless-stopped, 120 MB, fuera del compose), codigo en
+     /opt/apps/bot-telegram/src, claves en /opt/apps/bot-telegram/bot.env (600). Actualizar: git archive
+     HEAD:"ASISTENTE V2/bot-telegram" -> bot.tar, scp, vaciar src, tar, docker build -t buenavida-bot, docker rm -f
+     buenavida-bot y docker run de nuevo con el mismo --env-file. "Hola" de Tati borrado de la cola antes de prender.
+     FALTA: que Francisco y Tati prueben "Me lleve algo" desde el celu.
 
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
