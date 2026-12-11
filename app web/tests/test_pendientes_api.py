@@ -108,3 +108,82 @@ def test_retiro_por_bot_queda_aparte():
     h = {"X-Alexa-Token": TOKEN}
     assert client.get("/api/pendientes", headers=h).json()["total"] == 0
     assert client.get("/api/pendientes?lista=retiros", headers=h).json()["total"] == 1
+
+
+def test_vencido_con_quien_y_fecha():
+    r = post({"texto": "2 budines de banana", "lista": "vencidos", "sucursal": "san-jorge", "origen": "telegram",
+              "quien": "Tati", "fecha": "2026-12-10"})
+    item = r.json()["item"]
+    assert r.status_code == 201 and (item["lista"], item["quien"], item["fecha"]) == ("vencidos", "Tati", "2026-12-10")
+    h = {"X-Alexa-Token": TOKEN}
+    assert client.get("/api/pendientes", headers=h).json()["total"] == 0
+    assert client.get("/api/pendientes?lista=vencidos", headers=h).json()["total"] == 1
+    assert post({"texto": "x", "lista": "vencidos", "sucursal": "san-jorge", "fecha": "ayer"}).status_code == 422
+
+
+def test_editar():
+    item = post({"texto": "2 yogures", "lista": "retiros", "sucursal": "san-jorge", "origen": "telegram"}).json()["item"]
+    r = post({"texto": "3 yogures"}, ruta=f"/api/pendientes/{item['id']}/editar")
+    assert r.status_code == 200 and r.json()["item"]["texto"] == "3 yogures" and r.json()["item"]["lista"] == "retiros"
+    r = post({"lista": "vencidos", "fecha": "2026-12-10"}, ruta=f"/api/pendientes/{item['id']}/editar")
+    assert (r.json()["item"]["lista"], r.json()["item"]["fecha"]) == ("vencidos", "2026-12-10")
+    assert post({"texto": "  "}, ruta=f"/api/pendientes/{item['id']}/editar").status_code == 422
+    assert post({"texto": "x"}, ruta="/api/pendientes/999/editar").status_code == 404
+
+
+PRODUCTOS = [{"sku": "1", "nombre": "Poroto aduki x 500 g"}, {"sku": "2", "nombre": "Yogur griego natural"},
+             {"sku": "3", "nombre": "Tarta de verdura"}, {"sku": "4", "nombre": "Avena arrollada"},
+             {"sku": "5", "nombre": "Poroto negro x 500 g"}]
+
+
+def test_buscar_productos_con_faltas(monkeypatch):
+    from app.repositories import sheets_orders
+    monkeypatch.setattr(sheets_orders, "list_product_names", lambda: PRODUCTOS)
+    h = {"X-Alexa-Token": TOKEN}
+    buscar = lambda q: client.get("/api/productos/buscar", params={"q": q}, headers=h).json()["items"]
+    assert buscar("poroto a duki")[0]["nombre"] == "Poroto aduki x 500 g"
+    assert buscar("yogures griegos")[0]["sku"] == "2"
+    assert buscar("tarta de verduras")[0]["sku"] == "3"
+    assert buscar("zzzz") == [] and buscar("") == []
+
+
+def test_buscar_productos_si_la_planilla_falla(monkeypatch):
+    from app.repositories import sheets_orders
+    def falla():
+        raise RuntimeError("sin credenciales")
+    monkeypatch.setattr(sheets_orders, "list_product_names", falla)
+    r = client.get("/api/productos/buscar", params={"q": "avena"}, headers={"X-Alexa-Token": TOKEN})
+    assert r.status_code == 200 and r.json()["items"] == []
+
+
+def test_token_alexa_solo_abre_el_buscador():
+    h = {"X-Alexa-Token": TOKEN}
+    assert client.get("/api/productos/buscarX", headers=h).status_code == 401
+    assert client.get("/api/productos", headers=h).status_code == 401
+    assert client.get("/api/productos/buscar", params={"q": "a"}).status_code == 401
+
+
+def test_deshacer_no_cuenta_como_hecho():
+    item = post({"texto": "1 budin", "lista": "vencidos", "sucursal": "san-jorge", "origen": "telegram"}).json()["item"]
+    r = post({}, ruta=f"/api/pendientes/{item['id']}/deshacer")
+    assert r.status_code == 200 and r.json()["item"]["estado"] == "anulado"
+    h = {"X-Alexa-Token": TOKEN}
+    for estado in ("abierto", "hecho"):
+        assert client.get(f"/api/pendientes?lista=vencidos&estado={estado}", headers=h).json()["total"] == 0
+    assert post({}, ruta="/api/pendientes/999/deshacer").status_code == 404
+
+
+def test_buscar_devuelve_puntos(monkeypatch):
+    from app.repositories import sheets_orders
+    monkeypatch.setattr(sheets_orders, "list_product_names", lambda: PRODUCTOS)
+    items = client.get("/api/productos/buscar", params={"q": "poroto a duki"}, headers={"X-Alexa-Token": TOKEN}).json()["items"]
+    assert items[0]["puntos"] >= 1 and all(i["puntos"] < 1 for i in items[1:])
+
+
+def test_revisar_producto():
+    item = post({"texto": "2 Yogures", "lista": "retiros", "sucursal": "san-jorge", "origen": "telegram",
+                 "revisar": True}).json()["item"]
+    assert item["revisar"] == 1
+    assert post({"texto": "a", "lista": "faltantes", "sucursal": "san-jorge"}).json()["item"]["revisar"] == 0
+    r = post({"texto": "2 CHOPPED YOGUR GRIEGO 250G", "revisar": False}, ruta=f"/api/pendientes/{item['id']}/editar")
+    assert r.json()["item"]["revisar"] == 0

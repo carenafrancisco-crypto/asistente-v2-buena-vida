@@ -4,10 +4,10 @@ from vista import AYUDA, ERROR_API, PRIVADO, confirmado, elegir_correccion, eleg
 ITEM = {"id": 7, "texto": "avena", "lista": "faltantes", "sucursal": "san-jorge", "estado": "abierto"}
 
 
-def test_ayuda_tres_lineas_y_boton():
+def test_ayuda_y_cuatro_botones():
     texto, botones = inicio()
-    assert texto == AYUDA and len(texto.splitlines()) == 3
-    assert botones == [[("Ver pendientes", "lista")], [("Me llev\u00e9 algo", "rt")]]
+    assert texto == AYUDA and len(texto.splitlines()) == 2
+    assert [b for fila in botones for _, b in fila] == ["m:retiro", "m:vencido", "m:faltante", "lista"]
     assert PRIVADO == "Este bot es privado."
     assert "Proba de nuevo" in ERROR_API
 
