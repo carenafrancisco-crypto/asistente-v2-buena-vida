@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot de Buena Vida: diseño</title>
+<meta name="claude:search" content="Diseño del bot de Telegram de una dietética: qué hace con cada mensaje que le mandan, en una tabla de escenarios, con un ejemplo de chat arriba y las fases de trabajo. Es un documento de diseño de producto, tipo especificación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--slate:light-dark(#55606b,#a9b3bd);--line:light-dark(#e3e7eb,#2a3038);--yel:#ffd84a;--soft:light-dark(#f4f6f8,#171c22);--me:light-dark(#dff3d4,#24452a);--bot:light-dark(#fff,#1d232b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+main{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h2{font-size:26px;line-height:1.15;margin:44px 0 12px;font-weight:800}
+p{max-width:70ch;margin:0 0 12px}
+.lead{font-size:18px;color:var(--slate)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.slab{background:var(--yel);color:#101418;padding:18px 20px;margin:18px 0;max-width:70ch}
+.slab b{font-size:20px;display:block;margin-bottom:4px}
+.phone{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:10px}
+.phone .hd{font-weight:700;font-size:14px;color:var(--slate);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:15px;line-height:1.4}
+.me{background:var(--me);justify-self:end;border-bottom-right-radius:4px}
+.bt{background:var(--bot);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bt ul{margin:6px 0 0;padding-left:18px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.btns span{border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600;background:var(--soft)}
+.note{font-size:13px;color:var(--slate)}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:8px}
+.goals div{border-top:3px solid var(--ink);padding-top:10px}
+.goals b{display:block;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--slate);font-weight:700}
+td:first-child{font-weight:600;width:32%}
+.f{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.f1{background:var(--yel);color:#101418}.f2{background:var(--soft);border:1px solid var(--line)}.f3{border:1px dashed var(--line);color:var(--slate)}
+.steps{display:grid;gap:12px;margin-top:8px}
+.steps div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps b{font-size:18px}
+.never li{margin-bottom:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--slate);font-weight:600}.stack td:empty{display:none}.steps div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<section class="top">
+  <div>
+    <h1>Bot de Buena Vida: se le escribe como se habla, entiende, muestra lo que anotó y no pierde nada</h1>
+    <p class="lead">Hoy el bot solo entendía el botón. Escribiste "me llevé algo" y lo anotó como tarea. El diseño nuevo arranca de lo que la gente escribe o dice en un audio, no de los botones.</p>
+    <div class="slab"><b>Fase 1 se construye ahora.</b>Que entienda texto y audios con IA (la misma del Turnero), separe varias cosas en un mensaje, anote lo que se llevan y lo que se vence, recuerde la sucursal, se pueda deshacer, y que nada se pierda si la app o el bot se caen. Lo pruebo yo con 40 frases reales antes de subirlo; vos hacés una sola prueba final.</div>
+    <p class="note">Diseño del 11/12. Lo que dijiste vos sale de lo hablado entre el 07/12 y hoy; lo que agregué yo está marcado "propuesta".</p>
+  </div>
+  <div class="phone" aria-label="Ejemplo de chat con el bot">
+    <div class="hd">@BuenaVidaasistente_bot (ejemplo)</div>
+    <div class="msg me">me llevé 2 yogures griegos y una tarta de verdura, ah y en el trebol falta avena</div>
+    <div class="msg bt">Anoté:
+      <ul><li><b>Se llevaron</b> (San Jorge): 2 Yogur griego natural, 1 Tarta de verdura</li><li><b>Falta</b> (El Trébol): Avena</li></ul>
+      <div class="btns"><span>Deshacer</span><span>Corregir</span><span>Cambiar sucursal</span></div>
+    </div>
+    <div class="msg me">no, eran 3 yogures</div>
+    <div class="msg bt">Listo, cambié a 3 Yogur griego natural.</div>
+    <div class="msg me">🎤 audio 0:06</div>
+    <div class="msg bt">Escuché: "se vencieron dos budines de banana en san jorge".<br>Anoté en <b>Vencidos</b> (San Jorge): 2 Budín de banana
+      <div class="btns"><span>Deshacer</span><span>Corregir</span></div>
+    </div>
+  </div>
+</section>
+
+<h2>Para qué es</h2>
+<div class="goals">
+  <div><b>Anotar sin pensar</b>Lo que se llevan para la casa, lo que se vence, lo que falta, compras, pagos y tareas. Es el respaldo de Alexa cuando falla.</div>
+  <div><b>Que el stock de Dux no mienta</b>Lo que se llevan y lo que se vence termina cargado en Dux por Tati (a la cuenta TATIANA CANETI). Si no se carga, el pedido sale mal.</div>
+  <div><b>Que Tati no se olvide</b>Los faltantes quedan para el próximo pedido. Fase 2: si ya está pedido o en camino, el bot lo dice.</div>
+  <div><b>Que el piloto aprenda</b>El piloto lee vencidos y faltantes el lunes y razona el pedido. El bot solo anota: no decide pedidos.</div>
+  <div><b>No atosigar (propuesta)</b>Tono amable, pocas palabras, botones. Un solo recordatorio por semana a Tati, no mensajes sueltos todo el día.</div>
+  <div><b>Nada se pierde (propuesta)</b>Si la app no responde, el bot guarda el mensaje y lo sube después. Si el bot se reinicia, se acuerda de lo que estaba preguntando.</div>
+</div>
+
+<h2>Cómo entiende: la IA lee, el bot confirma</h2>
+<p>Cada mensaje pasa por la IA del Turnero (DeepSeek; los audios los pasa a texto Groq). Devuelve los renglones: qué es (se llevó, se venció, falta, compra, pago, tarea), producto, cantidad, sucursal y fecha. La IA busca el nombre en la planilla de productos, así "poroto a duki" queda "Poroto aduki". El bot guarda y muestra lo que entendió con Deshacer y Corregir. Si la IA duda de algo, pregunta con botones en vez de adivinar.</p>
+<p>Si la IA falla o se queda sin saldo, entran las reglas simples de Alexa. Si con eso no alcanza, el bot pregunta "¿Qué es esto?" con 4 botones. Nunca queda mal anotado en silencio.</p>
+<p class="note">Descartados: solo reglas de palabras (es lo que falló hoy) y solo botones (lento: los chicos no lo van a usar). Probado hoy: las dos claves andan; DeepSeek tiene US$1,55 de saldo, compartido con el Turnero, y cada mensaje cuesta menos de un centavo de dólar.</p>
+
+<h2>Qué hace con cada mensaje</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Si mandás</th><th>El bot hace</th><th>Fase</th></tr></thead>
+<tbody id="esc"></tbody>
+</table>
+</div>
+
+<h2>En qué orden</h2>
+<div class="steps">
+  <div><b>Fase 1</b><span>La IA para texto y audios, con las reglas de Alexa de respaldo. Varias cosas en un mensaje. Se llevaron y Vencidos (en la app, al lado de Se llevaron). Sucursal recordada por persona. Deshacer y corregir. Estado y cola guardados en disco. Menú de 4 botones. Recordatorio del lunes a Tati con la lista y "Cargado". Vencidos y Se llevaron fuera de Alexa y de la lista común. Pruebas con 40 frases reales contra la IA real.</span></div>
+  <div><b>Fase 2</b><span>Fotos (de lo que se llevan, de lo vencido). Un faltante responde si ya está pedido o en camino. Preguntas de stock ("¿cuánto hay de almendras?"). Corregir stock ("hay 900 huevos, no 9000") en una lista "Corregir en Dux". Cambios de frescos ("Buvas entrega los viernes") que Tati confirma. Sumar empleados con un botón tuyo.</span></div>
+  <div><b>Fase 3</b><span>"Llegó el pedido" con checklist y foto de la boleta. Test de stock (contar 5 a 10 productos). Lo hago yo, Asignado a..., Necesito a Tati. Resumen de mañana y tarde.</span></div>
+</div>
+
+<h2>Lo que el bot nunca hace</h2>
+<ul class="never">
+  <li>Escribir en Dux ni comprar: cargar en Dux es siempre el botón de una persona.</li>
+  <li>Decidir pedidos: eso lo razona el piloto los lunes.</li>
+  <li>Guardar algo sin mostrar qué entendió.</li>
+  <li>Charlar de más o mandar mensajes sueltos todo el día.</li>
+  <li>Contestar en grupos o a gente que no está habilitada.</li>
+</ul>
+
+<h2>Cómo lo pruebo antes de molestarte</h2>
+<p>Armo una lista de 40 frases y la paso entera por la IA real: las 18 que se le dijeron a Alexa (tal cual quedaron, con errores como "poroto a duki" o "mantequilla de totora"), tus 2 de hoy, y variantes con faltas, abreviaturas, audios y mezclas. Cada una tiene que salir como dice la tabla. Recién ahí lo subo y te pido una sola prueba final desde el celu.</p>
+</main>
+<script>
+{
+const E=[
+["\"me llevé 2 yogures\" (sin decir sucursal)","Usa la última sucursal de esa persona; la primera vez pregunta con botones. Va a Se llevaron. Responde con Deshacer y Cambiar sucursal.","1"],
+["\"me llevé algo\" / \"me llevé mercadería\"","Pregunta \"¿Qué te llevaste?\" y anota la respuesta. No crea nada vacío.","1"],
+["Varias cosas juntas: \"me llevé 2 yogures y falta avena\"","Separa en renglones (cada uno en su lista) y contesta una sola vez con todo.","1"],
+["Sin cantidad: \"me llevé yogur\"","Anota 1 y lo muestra (\"1 Yogur\") para que se vea y se corrija.","1"],
+["\"ayer me llevé 2 budines\"","Lo guarda con la fecha de ayer.","1"],
+["\"se vencieron 3 yogures en San Jorge\"","Va a Vencidos. Tati lo da de baja en Dux; el piloto lo lee el lunes para pedir menos.","1"],
+["\"falta avena\", \"pagar la luz\", \"comprar bolsas\"","Como Alexa: Faltantes, Pagos, Compras o Tareas.","1"],
+["Un audio","Lo pasa a texto, muestra \"Escuché: ...\" y sigue igual que un mensaje escrito.","1"],
+["Nombre raro o mal dicho: \"poroto a duki\"","Lo une con el producto de la planilla y muestra el nombre real. Si duda, lo guarda tal cual y lo marca para revisar.","1"],
+["\"no, eran 3\" / \"borrá lo último\"","Corrige o borra lo último que anotó esa persona. También con los botones.","1"],
+["\"hola\", /start o algo que no entiende","Muestra 4 botones: Me llevé algo, Se venció algo, Falta algo, Ver pendientes.","1"],
+["La IA no responde o se quedó sin saldo","Usa las reglas de Alexa; si no alcanza, pregunta \"¿Qué es esto?\" con botones.","1"],
+["La app no responde","\"Lo guardé, lo subo apenas vuelva la app\". Reintenta solo y avisa cuando subió.","1"],
+["El bot se reinicia a mitad de una pregunta","Se acuerda de lo que estaba preguntando (queda guardado en disco).","1"],
+["El mismo mensaje mandado dos veces","No lo duplica. Si lo anotan dos personas distintas, quedan las dos con su nombre y Tati tacha uno.","1"],
+["Lunes 9:00","A Tati: \"Hay 6 cosas que se llevaron y 2 vencidas para cargar en Dux\", con la lista y un botón Cargado en cada una.","1"],
+["Tati ya lo había cargado en Dux ella misma","Toca Cargado igual (en el bot o en la app) y sale de la lista.","1"],
+["Una foto o un sticker","Fase 1: \"Por ahora entiendo texto y audios\". Fase 2: lee la foto y propone los renglones.","1-2"],
+["\"¿cuánto hay de almendras en San Jorge?\"","Contesta con el stock de Dux de esa mañana y dice de cuándo es el dato.","2"],
+["\"falta avena\" y la avena ya está pedida","\"Ya está pedida a X el lunes, llega el martes.\"","2"],
+["\"hay 900 huevos, no 9000\"","Lo anota en Corregir en Dux, el pedido usa el número bueno y al otro día controla Dux.","2"],
+["\"Buvas ahora entrega los viernes\"","Propone el cambio en la ficha de frescos y Tati lo confirma con un botón.","2"],
+["Le escribe alguien nuevo (un empleado)","Le dice \"Le aviso a Francisco\" y a vos te llega Dejar entrar / No.","2"],
+["Le escriben desde un grupo","No contesta.","1"],
+["Foto de la boleta de un pedido","Revisa que se lea la distribuidora y la fecha (si no, pide otra en el momento) y la compara con lo pedido.","3"]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('esc').innerHTML=E.map(([a,b,f])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td><span class="f ${f==='1'?'f1':f==='2'||f==='1-2'?'f2':'f3'}">Fase ${esc(f)}</span></td></tr>`).join('');
+}
+</script>
+</body>
+</html>

@@ -266,6 +266,32 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
      como Tareas (cerrados). Arreglado y publicado: "me lleve/me llevo/nos llevamos ..." escrito arranca el retiro
      (si dice que, pide solo la sucursal y guarda; si es vago, pide sucursal y despues que); "hola" muestra los botones.
 
+## BOT FASE 1 - SEGUIR ACA (diseno 11/12, Francisco: "disena y ponete a laborar" = no pedir OK del diseno)
+Diseno: ASISTENTE V2/bot-telegram/DISENO.html, publicado https://claude.ai/artifact/MWZvwDUNrt5MAhuyxP7Tjs
+(tabla "si mandas X -> el bot hace Y" = lista de tests). Francisco 11/12: "antes de hacerme hacer 300 mil pruebas
+usa la cabeza": Claude prueba todo con la IA real; Francisco hace UNA prueba final.
+Claves (probadas 11/12, vivas): turnero/telegram/.env GROQ_API_KEY (whisper-large-v3-turbo, qwen/qwen3.8-27b) y
+DEEP_SEEK_KEY (deepseek-flash, https://api.deepseek.com/chat/completions, saldo US$1,55 compartido con el Turnero).
+Copiarlas al bot.env del servidor (no a git). Patron: turnero/docs/RELEVO-TELEGRAM-CHAT.md.
+Pasos (commit+push despues de cada uno, rama feat/bot-fase1):
+1. App: listas internas {"retiros","vencidos"} fuera de Alexa y de la lista general (pendientes_store.listar hoy
+   excluye solo retiros); Lista Literal + "vencidos"; seccion Vencidos en /pendientes junto a Se llevaron;
+   columna quien; boton "Cargado" (= hecho); GET /api/productos/buscar?q= (nombres de la planilla que ya lee la
+   app; ver sheets_stock_control / order_service) con X-Alexa-Token. Corregir: POST /api/pendientes/{id}/editar.
+2. Bot: ia.py -> DeepSeek devuelve JSON {renglones:[{tipo,producto,sku,cantidad,sucursal,fecha}], duda}. Contexto: ultimo
+   renglon anotado por esa persona (para "no, eran 3"). Candidatos de producto via /api/productos/buscar. Respaldo:
+   reglas (logic.leer_retiro + clasificar de Alexa) y si no, 4 botones "Que es esto?".
+3. Audios: getFile -> Groq whisper (es) -> mismo camino, "Escuche: ...". Fotos/stickers: "por ahora texto y audios".
+4. Guardar sin preguntar si no hay duda; respuesta con Deshacer / Corregir / Cambiar sucursal. Sucursal: la ultima
+   de esa persona; la primera vez pregunta. Sin cantidad = 1.
+5. Persistencia: PicklePersistence en volumen (/opt/data/bot-telegram) + cola en disco si la app no responde
+   (reintenta cada minuto, avisa cuando subio). docker run con -v.
+6. Lunes 9:00 (JobQueue): a Tati (id 8389927915) la lista de Se llevaron + Vencidos abiertos con boton Cargado.
+7. Tests: tabla del diseno + 40 frases (18 frases reales de Alexa en pendientes.sqlite columna frase, las 2 de
+   Francisco 11/12, variantes con faltas/mezclas) corridas contra DeepSeek real; todas como dice la tabla.
+8. Publicar app (backups) + bot (bot.env con claves IA, -v volumen). Avisar a Francisco para la prueba final.
+Piloto (aparte, leccion): leer Vencidos el lunes para pedir menos.
+
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
 2. Bot de Telegram (@BuenaVidaasistente_bot, token en ASISTENTE V2/bot-telegram/.env): mismas
