@@ -307,6 +307,13 @@ al piloto). Pasos 1-7 HECHOS, NO publicado:
 Revision final 11/12: si escriben la sucursal o la respuesta a "Que es esto?" en vez de tocar, ya no se pierde el
 mensaje; aviso del lunes tope 25 renglones ("y N mas en la app"). pytest bot 35. NO HECHO del diseno: "lo marca para
 revisar" cuando el producto no se encuentra en la planilla (queda como lo dijeron, sin marca).
+EQUIPO Y ROLES 11/12 (Francisco: "la socia no tiene las mismas funciones que Tati"): equipo.json en BOT_DATOS.
+Alguien nuevo toca Iniciar -> a Francisco (admin) le llegan botones Empleado San Jorge / Empleado El Trebol / Socia / No.
+Empleado: sucursal fija, ve pendientes de su sucursal. Socia: anota y ve todo, sin Cargado ni aviso. Carga en Dux
+(Tati, CARGA_DUX): aviso del lunes y Cargado. /equipo (Francisco) lista y saca. Hecho tambien "revisar" (columna en la
+app; retiros/vencidos sin producto exacto de la planilla). pytest app 158, bot 40.
+AL PUBLICAR: la primera vez equipo.json se arma con ADMINS o, si no esta, CHATS_PERMITIDOS menos Tati = admins. Mirar
+el bot.env del servidor: si CHATS_PERMITIDOS tiene a alguien que no es Francisco ni Tati, poner ADMINS=<id Francisco>.
 FALTA paso 8 (con OK de Francisco): merge a main; backup y publicar app; en el servidor ver que
 /api/productos/buscar?q=avena traiga productos (credenciales de la planilla); bot.env + DEEP_SEEK_KEY y GROQ_API_KEY;
 mkdir /opt/data/bot-telegram; rebuild y docker run con -e BOT_DATOS=/datos -v /opt/data/bot-telegram:/datos; ver que
