@@ -266,6 +266,9 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
      como Tareas (cerrados). Arreglado y publicado: "me lleve/me llevo/nos llevamos ..." escrito arranca el retiro
      (si dice que, pide solo la sucursal y guarda; si es vago, pide sucursal y despues que); "hola" muestra los botones.
 
+(11/12 tarde: bot fase 1 pasos 1-7 HECHOS en la rama feat/bot-fase1, copia de trabajo sandbox/_wt-bot-fase1;
+el avance esta en el PLAN.md de esa rama. Falta OK de Francisco para publicar.)
+
 ## BOT FASE 1 - SEGUIR ACA (diseno 11/12, Francisco: "disena y ponete a laborar" = no pedir OK del diseno)
 Diseno: ASISTENTE V2/bot-telegram/DISENO.html, publicado https://claude.ai/artifact/MWZvwDUNrt5MAhuyxP7Tjs
 (tabla "si mandas X -> el bot hace Y" = lista de tests). Francisco 11/12: "antes de hacerme hacer 300 mil pruebas
