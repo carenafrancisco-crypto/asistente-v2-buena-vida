@@ -1,3 +1,5 @@
+from equipo import NOMBRE_ROL
+
 LISTAS = {
     "faltantes": "Faltantes",
     "compras": "Compras",
@@ -87,7 +89,8 @@ def para_cargar(retiros: list[dict], vencidos: list[dict]) -> tuple[str, Filas]:
         for i in items[:lugar]:
             dia = i.get("fecha") or i["creado"][:10]
             quien = f' - {i["quien"]}' if i.get("quien") else ""
-            lineas.append(f'- {i["texto"][:80]} ({SUCURSALES[i["sucursal"]]}, {dia[8:10]}/{dia[5:7]}{quien})')
+            revisar = " - revisar producto" if i.get("revisar") else ""
+            lineas.append(f'- {i["texto"][:80]} ({SUCURSALES[i["sucursal"]]}, {dia[8:10]}/{dia[5:7]}{quien}){revisar}')
             botones.append([(f'Cargado: {i["texto"][:40]}', f'cg:{i["id"]}')])
         if len(items) > lugar:
             lineas.append(f"- y {len(items) - lugar} m\u00e1s en la app, en Pendientes")
@@ -156,4 +159,40 @@ def pendientes(datos: dict, sucursal: str, pagina: int = 0) -> tuple[str, list[l
     if datos["total"] > inicio + len(items) and inicio + len(items) < 200:
         botones.append([("Ver mas", f"ver:{sucursal}:{pagina + 1}")])
     botones.append([("Ver pendientes", "lista")])
+    return "\n".join(lineas), botones
+
+
+ESPERANDO = "Hola! Le avis\u00e9 a Francisco para que te deje usar el bot. Te escribo cuando est\u00e9."
+YA_AVISE = "Ya le avis\u00e9 a Francisco. Te escribo apenas te deje entrar."
+SIN_PERMISO = "Eso lo hace Tati."
+
+
+def rol_texto(m: dict) -> str:
+    suc = f' {SUCURSALES[m["sucursal"]]}' if m.get("sucursal") else ""
+    return NOMBRE_ROL[m["rol"]] + suc
+
+
+def pedido_entrada(user_id: int, nombre: str) -> tuple[str, Filas]:
+    return f"{nombre} quiere usar el bot. Lo dejo entrar?", [
+        [(f"Empleado {SUCURSALES['san-jorge']}", f"eq:{user_id}:empleado:san-jorge"),
+         (f"Empleado {SUCURSALES['el-trebol']}", f"eq:{user_id}:empleado:el-trebol")],
+        [("Socia", f"eq:{user_id}:socia:"), ("No", f"eq:{user_id}:no:")]]
+
+
+def bienvenida(m: dict) -> str:
+    if m["rol"] == "empleado":
+        extra = f'Todo lo que anotes va a {SUCURSALES[m["sucursal"]]}, salvo que digas otra sucursal.'
+    else:
+        extra = "La primera vez te pregunto la sucursal; despu\u00e9s me acuerdo."
+    return f"Listo, ya pod\u00e9s usar el bot.\n{extra}\n\n{AYUDA}"
+
+
+def lista_equipo(miembros: dict) -> tuple[str, Filas]:
+    lineas, botones = ["Qui\u00e9nes usan el bot:"], []
+    for uid, m in miembros.items():
+        nombre = m["nombre"] or uid
+        lineas.append(f"- {nombre}: {rol_texto(m)}")
+        if m["rol"] not in ("admin", "carga"):
+            botones.append([(f"Sacar: {nombre[:40]}", f"eqx:{uid}")])
+    lineas.extend(("", "Para sumar a alguien: pasale el link del bot y que toque Iniciar. Te llega el aviso ac\u00e1."))
     return "\n".join(lineas), botones

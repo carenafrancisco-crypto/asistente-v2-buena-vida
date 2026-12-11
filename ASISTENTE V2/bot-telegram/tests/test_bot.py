@@ -11,9 +11,10 @@ import pytest
 from telegram.error import BadRequest
 
 import bot
+import equipo as eq
 import ia
 from logic import PendientesAPI
-from vista import BORRADO, CORREGIR, ERROR_API, FOTOS, PREGUNTA, PRIVADO
+from vista import BORRADO, CORREGIR, ERROR_API, ESPERANDO, FOTOS, PREGUNTA, PRIVADO, SIN_PERMISO, YA_AVISE
 
 
 def R(tipo, producto, cantidad=None, sucursal=None, fecha=""):
@@ -88,9 +89,9 @@ def escenario(responder, respuestas=None, user_id=42, chat_type="private"):
         return "se vencieron 2 budines"
 
     usuarios = defaultdict(dict)
-    application = SimpleNamespace(bot_data={"api": PendientesAPI(cliente), "permitidos": {42}, "cola": [],
+    application = SimpleNamespace(bot_data={"api": PendientesAPI(cliente), "equipo": eq.nuevo({42}, 777), "cola": [],
                                             "entender": entender, "transcribir": transcribir,
-                                            "datos": tempfile.mkdtemp(), "aviso_lunes": 777},
+                                            "datos": tempfile.mkdtemp()},
                                   user_data=usuarios, mark_data_for_update_persistence=lambda **k: None)
     context = SimpleNamespace(application=application, user_data=usuarios[user_id],
                               bot=SimpleNamespace(send_message=AsyncMock()),
@@ -138,17 +139,105 @@ IA_MEZCLA = A("anotar", [R("retiro", "yogures", "2"), R("retiro", "tarta", "1"),
                          R("faltante", "poroto a duki", sucursal="el-trebol")])
 
 
-def test_solo_privado_y_usuario_permitido(caplog):
-    e = escenario(lambda request: None, user_id=99)
+def test_grupos_no_contesta():
+    e = escenario(lambda request: None, chat_type="group")
+    correr(e, lambda: bot.texto_libre(e.update, e.context))
+    e.update.message.reply_text.assert_not_awaited()
+
+
+def test_alguien_nuevo_pide_entrar_y_francisco_lo_deja_como_empleado():
+    app = AppFalsa()
+    e = escenario(app, {"me lleve 2 alfajores": A("anotar", [R("retiro", "alfajores", "2")])}, user_id=99)
+    e.update.effective_user.full_name = "Juan"
 
     async def pasos():
-        await bot.texto_libre(e.update, e.context)
-        e.update.effective_chat.type = "group"
-        await bot.texto_libre(e.update, e.context)
+        await escribir(e, "hola")
+        e.update.message.reply_text.assert_awaited_with(ESPERANDO)
+        aviso = e.context.bot.send_message.await_args
+        assert aviso.args[0] == 42 and "Juan quiere usar el bot" in aviso.args[1]
+        assert "eq:99:empleado:el-trebol" in botones_de(aviso.kwargs["reply_markup"])
+        await escribir(e, "hola?")  # no lo vuelve a avisar
+        e.update.message.reply_text.assert_awaited_with(YA_AVISE)
+        assert e.context.bot.send_message.await_count == 1
+        # Francisco (42) toca "Empleado El Trebol"
+        e.update.effective_user.id = 42
+        texto, _ = await tocar(e, "eq:99:empleado:el-trebol")
+        assert texto == "Listo, Juan entr\u00f3 como Empleado El Tr\u00e9bol."
+        bienvenida = e.context.bot.send_message.await_args
+        assert bienvenida.args[0] == 99 and "El Tr\u00e9bol" in bienvenida.args[1]
+        # Juan anota sin que le pregunten la sucursal
+        e.update.effective_user.id = 99
+        e.context.user_data = e.context.application.user_data[99]
+        texto, _ = await escribir(e, "me lleve 2 alfajores")
+        assert "Se llevaron (El Tr\u00e9bol): 2 Alfajores" in texto
+        texto, botones = await tocar(e, "eq:99:socia:")  # solo Francisco decide
+        assert texto == "Eso lo hace Francisco."
+        texto, _ = await tocar(e, "cg:1")  # los empleados no cargan en Dux
+        assert texto == SIN_PERMISO
 
     correr(e, pasos)
-    e.update.message.reply_text.assert_awaited_once_with(PRIVADO)
-    assert "99" in caplog.text
+    assert app.items[1]["estado"] == "abierto"
+    guardado = eq.leer(e.context.application.bot_data["datos"], set(), None)
+    assert guardado["miembros"]["99"] == {"nombre": "Juan", "rol": "empleado", "sucursal": "el-trebol"}
+
+
+def test_rechazado_no_vuelve_a_molestar():
+    e = escenario(AppFalsa(), user_id=99)
+
+    async def pasos():
+        await escribir(e, "hola")
+        e.update.effective_user.id = 42
+        texto, _ = await tocar(e, "eq:99:no:")  # "No"
+        assert "no entra" in texto
+        texto, _ = await tocar(e, "eq:99:no:")
+        assert texto == "Eso ya estaba resuelto."
+        e.update.effective_user.id = 99
+        await escribir(e, "hola de nuevo")
+        e.update.message.reply_text.assert_awaited_with(PRIVADO)
+
+    e.context.application.bot_data["equipo"]["pedidos"]["99"] = {"nombre": "X"}
+    correr(e, pasos)
+
+
+def test_equipo_lista_y_sacar():
+    e = escenario(AppFalsa())
+    miembros = e.context.application.bot_data["equipo"]["miembros"]
+    miembros["99"] = {"nombre": "Juan", "rol": "empleado", "sucursal": "san-jorge"}
+    miembros["98"] = {"nombre": "Socia", "rol": "socia", "sucursal": ""}
+
+    async def pasos():
+        await bot.ver_equipo(e.update, e.context)
+        llamada = e.update.message.reply_text.await_args
+        assert "Juan: Empleado San Jorge" in llamada.args[0] and "Socia: Socia" in llamada.args[0]
+        assert botones_de(llamada.kwargs["reply_markup"]) == ["eqx:99", "eqx:98"]  # a Tati y a Francisco no se los saca
+        texto, botones = await tocar(e, "eqx:99")
+        assert "Juan" not in texto and botones == ["eqx:98"]
+        texto, _ = await tocar(e, "eqx:777")
+        assert "777" in miembros
+
+    correr(e, pasos)
+
+
+def test_socia_ve_todo_pero_no_carga():
+    e = escenario(AppFalsa(), user_id=98)
+    e.context.application.bot_data["equipo"]["miembros"]["98"] = {"nombre": "Socia", "rol": "socia", "sucursal": ""}
+
+    async def pasos():
+        texto, botones = await tocar(e, "lista")
+        assert botones[:2] == ["ver:san-jorge", "ver:el-trebol"]
+        texto, _ = await tocar(e, "cg:1")
+        assert texto == SIN_PERMISO
+
+    correr(e, pasos)
+
+
+def test_producto_dudoso_va_marcado_para_revisar():
+    app = AppFalsa()
+    e = escenario(app, {MEZCLA: IA_MEZCLA})
+    e.context.user_data["sucursal"] = "san-jorge"
+    correr(e, lambda: escribir(e, MEZCLA))
+    revisar = [p[2].get("revisar", False) for p in app.pedidos if p[1] == "/api/pendientes"]
+    assert revisar == [True, True, False]  # yogures y tarta sin producto exacto; el faltante no hace falta
 
 
 def test_varias_cosas_primera_vez_pregunta_sucursal_y_despues_la_recuerda():

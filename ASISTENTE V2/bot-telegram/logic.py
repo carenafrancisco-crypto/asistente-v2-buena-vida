@@ -95,8 +95,10 @@ class PendientesAPI:
             raise ApiError("La app no respondio") from exc
 
     async def anotar(self, texto: str, lista: str = "", sucursal: str = "", origen: str = "telegram",
-                     quien: str = "", fecha: str = "") -> dict:
+                     quien: str = "", fecha: str = "", revisar: bool = False) -> dict:
         cuerpo = {"texto": texto, "origen": origen, "quien": quien}
+        if revisar:
+            cuerpo["revisar"] = True
         if lista and sucursal:
             cuerpo.update(lista=lista, sucursal=sucursal)
         if fecha:

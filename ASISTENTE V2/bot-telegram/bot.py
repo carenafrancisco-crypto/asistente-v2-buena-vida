@@ -11,9 +11,11 @@ from telegram.error import BadRequest
 from telegram.ext import (ApplicationBuilder, CallbackQueryHandler, CommandHandler, MessageHandler, PersistenceInput,
                           PicklePersistence, filters)
 
+import equipo as eq
 import ia
-from logic import TIPO_LISTA, ApiError, PendientesAPI, _limpio, armar_texto, elegir_producto, permitido, reglas
-from vista import (BORRADO, CORREGIR, ERROR_API, FOTOS, NO_OI, PREGUNTA, PRIVADO, anotado, cambiar_sucursal,
+from logic import TIPO_LISTA, ApiError, PendientesAPI, _limpio, armar_texto, elegir_producto, reglas
+from vista import (BORRADO, CORREGIR, ERROR_API, ESPERANDO, FOTOS, NO_OI, PREGUNTA, PRIVADO, SIN_PERMISO, YA_AVISE,
+                   anotado, bienvenida, cambiar_sucursal, lista_equipo, pedido_entrada, rol_texto,
                    confirmado, elegir_correccion, elegir_sucursal, en_cola, inicio, para_cargar, pedir_sucursal,
                    pendientes, que_es)
 
@@ -22,7 +24,7 @@ ARGENTINA = timezone(timedelta(hours=-3))  # sin horario de verano; el servidor 
 MAX_LOTES = 30
 PREFIJO = {"retiro": "me lleve ", "vencido": "se vencio ", "faltante": "falta "}
 NO_ENCUENTRO = "No encuentro eso. Escribilo de nuevo y lo anoto."
-TATI = 8389927915  # recibe el aviso de los lunes (AVISO_LUNES_CHAT lo cambia)
+TATI = 8389927915  # rol "carga" la primera vez que se arma el equipo (CARGA_DUX lo cambia)
 
 
 def hoy():
@@ -36,20 +38,65 @@ def teclado(filas):
     ])
 
 
+def yo(update, context):
+    return eq.miembro(context.application.bot_data["equipo"], update.effective_user.id)
+
+
 async def acceso(update, context):
     chat = update.effective_chat
     usuario = update.effective_user
-    if not chat or not usuario or chat.type != "private":
+    if not chat or not usuario or chat.type != "private":  # grupos: no contesta
         return False
-    if not permitido(usuario.id, chat.type, context.application.bot_data["permitidos"]):
-        log.warning("Usuario no permitido: %s", usuario.id)
-        if update.callback_query:
-            await update.callback_query.answer()
-            await update.callback_query.message.reply_text(PRIVADO)
-        else:
-            await update.message.reply_text(PRIVADO)
+    m = yo(update, context)
+    if m:
+        if not m["nombre"]:  # los de la configuracion inicial: para que /equipo muestre nombres
+            m["nombre"] = usuario.full_name
+            eq.guardar(context.application.bot_data["datos"], context.application.bot_data["equipo"])
+        return True
+    if update.callback_query:
+        await update.callback_query.answer()
         return False
-    return True
+    await pedir_entrada(update, context)
+    return False
+
+
+async def pedir_entrada(update, context):
+    """Alguien nuevo: le avisa una sola vez a Francisco con botones para dejarlo entrar."""
+    datos = context.application.bot_data
+    equipo, uid = datos["equipo"], str(update.effective_user.id)
+    if uid in equipo["rechazados"]:
+        await update.message.reply_text(PRIVADO)
+        return
+    if uid in equipo["pedidos"]:
+        await update.message.reply_text(YA_AVISE)
+        return
+    nombre = update.effective_user.full_name
+    equipo["pedidos"][uid] = {"nombre": nombre}
+    eq.guardar(datos["datos"], equipo)
+    log.info("Pide entrar: %s", uid)
+    mensaje, filas = pedido_entrada(int(uid), nombre)
+    for admin in eq.ids_con_rol(equipo, "admin"):
+        await context.bot.send_message(admin, mensaje, reply_markup=teclado(filas))
+    await update.message.reply_text(ESPERANDO)
+
+
+async def decidir_entrada(update, context, dato):
+    datos = context.application.bot_data
+    equipo = datos["equipo"]
+    _, uid, rol, sucursal = dato.split(":")
+    pedido = equipo["pedidos"].pop(uid, None)
+    if not pedido:
+        return "Eso ya estaba resuelto.", []
+    if rol == "no":
+        equipo["rechazados"].append(uid)
+        eq.guardar(datos["datos"], equipo)
+        return f'Listo, {pedido["nombre"]} no entra.', []
+    m = {"nombre": pedido["nombre"], "rol": rol, "sucursal": sucursal}
+    equipo["miembros"][uid] = m
+    eq.guardar(datos["datos"], equipo)
+    mensaje, filas = inicio()
+    await context.bot.send_message(int(uid), bienvenida(m), reply_markup=teclado(filas))
+    return f'Listo, {m["nombre"]} entr\u00f3 como {rol_texto(m)}.', []
 
 
 # --- lo anotado por cada persona: lotes en user_data (solo dicts y textos, para guardarlos en disco) ---
@@ -73,9 +120,11 @@ def item_de_lote(item, renglon):
 
 
 async def resolver_nombre(api, renglon):
+    """Nombre de la planilla si no hay dudas. Si no, el de la persona y revisar=True (Tati elige en Dux)."""
     if renglon["tipo"] in ("retiro", "vencido", "faltante"):
-        return elegir_producto(await api.buscar(renglon["producto"])) or renglon["producto"]
-    return renglon["producto"]
+        nombre = elegir_producto(await api.buscar(renglon["producto"]))
+        return nombre or renglon["producto"], nombre is None and renglon["tipo"] != "faltante"
+    return renglon["producto"], False
 
 
 async def anotar_renglones(update, context, renglones, escuche=""):
@@ -85,13 +134,16 @@ async def anotar_renglones(update, context, renglones, escuche=""):
     for r in renglones:  # donde esta la persona: lo que dijo de lo que se llevo o se vencio
         if r["sucursal"] and r["tipo"] in ("retiro", "vencido"):
             ud["sucursal"] = r["sucursal"]
+    fija = (yo(update, context) or {}).get("sucursal")
+    if fija:  # empleados: su sucursal, nunca pregunta
+        ud["sucursal"] = fija
     if any(not r["sucursal"] for r in renglones) and not ud.get("sucursal"):
         ud["espera"] = {"tipo": "sucursal", "renglones": renglones, "escuche": escuche}
         return pedir_sucursal(escuche)
     for r in renglones:
         r["sucursal"] = r["sucursal"] or ud["sucursal"]
         if "nombre" not in r:
-            r["nombre"] = await resolver_nombre(api, r)
+            r["nombre"], r["revisar"] = await resolver_nombre(api, r)
         r["texto"] = armar_texto(r["tipo"], r["nombre"], r["cantidad"])
         r["lista"] = TIPO_LISTA[r["tipo"]]
     quien = update.effective_user.full_name
@@ -101,7 +153,8 @@ async def anotar_renglones(update, context, renglones, escuche=""):
             if r.get("id"):  # ya subido en un intento anterior
                 items.append(r["item"])
                 continue
-            resultado = await api.anotar(r["texto"], r["lista"], r["sucursal"], f"telegram ({quien})", quien, r["fecha"])
+            resultado = await api.anotar(r["texto"], r["lista"], r["sucursal"], f"telegram ({quien})", quien, r["fecha"],
+                                         r.get("revisar", False))
             r["id"], r["item"] = resultado["item"]["id"], item_de_lote(resultado["item"], r)
             items.append(r["item"])
     except ApiError:
@@ -137,7 +190,7 @@ async def subir_cola(context):
             for r in entrada["renglones"]:
                 if not r.get("id"):
                     resultado = await api.anotar(r["texto"], r["lista"], r["sucursal"], f'telegram ({entrada["quien"]})',
-                                                 entrada["quien"], r["fecha"])
+                                                 entrada["quien"], r["fecha"], r.get("revisar", False))
                     r["id"], r["item"] = resultado["item"]["id"], item_de_lote(resultado["item"], r)
         except ApiError:
             guardar_cola(application)  # lo que si subio no se repite
@@ -166,7 +219,8 @@ async def aviso_lunes(context):
         context.job_queue.run_once(aviso_lunes, 1800)
         return
     if filas:  # si no hay nada para cargar, no molesta
-        await context.bot.send_message(datos["aviso_lunes"], mensaje, reply_markup=teclado(filas))
+        for carga in eq.ids_con_rol(datos["equipo"], "carga"):
+            await context.bot.send_message(carga, mensaje, reply_markup=teclado(filas))
 
 
 async def corregir(context, cambio):
@@ -177,12 +231,13 @@ async def corregir(context, cambio):
     item = lote[cambio["renglon"] - 1]
     tipo = cambio["tipo"] or item["tipo"]
     nombre = item["nombre"]
+    cambios = {}
     if cambio["producto"]:
-        nombre = await resolver_nombre(api, {"tipo": tipo, "producto": cambio["producto"]})
+        nombre, cambios["revisar"] = await resolver_nombre(api, {"tipo": tipo, "producto": cambio["producto"]})
     cantidad = cambio["cantidad"] or item["cantidad"]
     texto = armar_texto(tipo, nombre, cantidad)
     sucursal = cambio["sucursal"] or item["sucursal"]
-    resultado = await api.editar(item["id"], texto=texto, lista=TIPO_LISTA[tipo], sucursal=sucursal)
+    resultado = await api.editar(item["id"], texto=texto, lista=TIPO_LISTA[tipo], sucursal=sucursal, **cambios)
     lote[cambio["renglon"] - 1] = item_de_lote(resultado["item"], {"tipo": tipo, "nombre": nombre, "cantidad": cantidad})
     if cambio["sucursal"] and tipo in ("retiro", "vencido"):
         ud["sucursal"] = cambio["sucursal"]
@@ -330,6 +385,16 @@ async def ayuda(update, context):
     await update.message.reply_text(mensaje, reply_markup=teclado(filas))
 
 
+async def ver_equipo(update, context):
+    if not await acceso(update, context):
+        return
+    if yo(update, context)["rol"] != "admin":
+        await update.message.reply_text("Eso lo hace Francisco.")
+        return
+    mensaje, filas = lista_equipo(context.application.bot_data["equipo"]["miembros"])
+    await update.message.reply_text(mensaje, reply_markup=teclado(filas) if filas else None)
+
+
 async def lista(update, context):
     if not await acceso(update, context):
         return
@@ -347,7 +412,21 @@ async def boton(update, context, dato):
     ud = context.user_data
     api = context.application.bot_data["api"]
     if dato == "lista":
-        return elegir_sucursal()
+        fija = (yo(update, context) or {}).get("sucursal")
+        return await mostrar_pagina(api, context, fija, 0) if fija else elegir_sucursal()
+    if dato.startswith(("eq:", "eqx:")) or dato.startswith("cg:"):
+        rol = yo(update, context)["rol"]
+        if dato.startswith("eq") and rol != "admin" or dato.startswith("cg:") and rol not in eq.CARGAN:
+            return SIN_PERMISO if dato.startswith("cg:") else "Eso lo hace Francisco.", []
+    if dato.startswith("eq:"):
+        return await decidir_entrada(update, context, dato)
+    if dato.startswith("eqx:"):
+        datos = context.application.bot_data
+        m = datos["equipo"]["miembros"]
+        if m.get(dato[4:], {}).get("rol") not in (None, "admin", "carga"):
+            m.pop(dato[4:])
+            eq.guardar(datos["datos"], datos["equipo"])
+        return lista_equipo(m)
     if dato.startswith("m:") or dato == "rt":  # menu (rt: boton viejo "Me lleve algo")
         que = "retiro" if dato == "rt" else dato[2:]
         ud["espera"] = {"tipo": "incompleto", "que": que}
@@ -450,9 +529,9 @@ def main():
     load_dotenv()
     token = os.getenv("TELEGRAM_TOKEN", "")
     alexa_token = os.getenv("ALEXA_TOKEN", "")
-    ids = os.getenv("CHATS_PERMITIDOS", "")
+    ids = os.getenv("ADMINS") or os.getenv("CHATS_PERMITIDOS", "")  # solo la primera vez: despues manda equipo.json
     if not token or not alexa_token or not ids.strip():
-        raise RuntimeError("Faltan TELEGRAM_TOKEN, ALEXA_TOKEN o CHATS_PERMITIDOS")
+        raise RuntimeError("Faltan TELEGRAM_TOKEN, ALEXA_TOKEN o ADMINS")
 
     logging.basicConfig(level=logging.INFO)
     logging.getLogger("httpx").setLevel(logging.WARNING)  # sus lineas INFO llevan el token del bot en la URL
@@ -464,18 +543,20 @@ def main():
     application = (ApplicationBuilder().token(token).persistence(memoria)
                    .post_init(iniciar_api).post_shutdown(cerrar_api).build())
     application.bot_data.update({
-        "permitidos": {int(valor.strip()) for valor in ids.split(",") if valor.strip()},
         "url": (os.getenv("BV_APPWEB") or "https://erp.buenavidaonline.com").rstrip("/"),
         "alexa_token": alexa_token,
         "deepseek": os.getenv("DEEP_SEEK_KEY", ""),
         "groq": os.getenv("GROQ_API_KEY", ""),
         "datos": str(datos),
-        "aviso_lunes": int(os.getenv("AVISO_LUNES_CHAT") or TATI),
     })
+    carga = int(os.getenv("CARGA_DUX") or TATI)
+    admins = {int(v.strip()) for v in ids.split(",") if v.strip()} - {carga}
+    application.bot_data["equipo"] = eq.leer(str(datos), admins, carga)
     application.job_queue.run_repeating(subir_cola, interval=60, first=60)
     application.job_queue.run_daily(aviso_lunes, time(9, 0, tzinfo=ARGENTINA), days=(1,))  # 1 = lunes (0 es domingo)
     application.add_handler(CommandHandler(["start", "ayuda"], ayuda))
     application.add_handler(CommandHandler("lista", lista))
+    application.add_handler(CommandHandler("equipo", ver_equipo))
     application.add_handler(CallbackQueryHandler(botones))
     application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, texto_libre))
     application.add_handler(MessageHandler(filters.VOICE | filters.AUDIO, audio))
