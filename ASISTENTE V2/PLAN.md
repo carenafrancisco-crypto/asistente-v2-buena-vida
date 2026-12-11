@@ -304,6 +304,9 @@ al piloto). Pasos 1-7 HECHOS, NO publicado:
   Lunes 9:00 a Tati (AVISO_LUNES_CHAT) con boton Cargado. requirements: python-telegram-bot[job-queue]. pytest 32.
 - Probado con IA real: probar_ia.py 44/44 (16 frases de Alexa del servidor, las 2 de Francisco, tabla del diseno,
   variantes). Audio real (voz de Windows) -> Groq -> DeepSeek OK. Buscador contra la planilla real (3757 productos).
+Revision final 11/12: si escriben la sucursal o la respuesta a "Que es esto?" en vez de tocar, ya no se pierde el
+mensaje; aviso del lunes tope 25 renglones ("y N mas en la app"). pytest bot 35. NO HECHO del diseno: "lo marca para
+revisar" cuando el producto no se encuentra en la planilla (queda como lo dijeron, sin marca).
 FALTA paso 8 (con OK de Francisco): merge a main; backup y publicar app; en el servidor ver que
 /api/productos/buscar?q=avena traiga productos (credenciales de la planilla); bot.env + DEEP_SEEK_KEY y GROQ_API_KEY;
 mkdir /opt/data/bot-telegram; rebuild y docker run con -e BOT_DATOS=/datos -v /opt/data/bot-telegram:/datos; ver que
