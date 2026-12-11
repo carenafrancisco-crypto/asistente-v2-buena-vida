@@ -262,6 +262,9 @@ Por que este orden: primero lo que ya usa Tati (que no falle), despues lo que es
      HEAD:"ASISTENTE V2/bot-telegram" -> bot.tar, scp, vaciar src, tar, docker build -t buenavida-bot, docker rm -f
      buenavida-bot y docker run de nuevo con el mismo --env-file. "Hola" de Tati borrado de la cola antes de prender.
      FALTA: que Francisco y Tati prueben "Me lleve algo" desde el celu.
+     11/12 12:15 prueba de Francisco: escribio "Hola me lleve algo" y "Me lleve mercaderia" sin tocar el boton -> quedaron
+     como Tareas (cerrados). Arreglado y publicado: "me lleve/me llevo/nos llevamos ..." escrito arranca el retiro
+     (si dice que, pide solo la sucursal y guarda; si es vago, pide sucursal y despues que); "hola" muestra los botones.
 
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
