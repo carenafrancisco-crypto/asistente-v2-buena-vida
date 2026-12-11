@@ -411,8 +411,9 @@ def test_aviso_del_lunes_y_boton_cargado():
         await escribir(e, "se vencieron 3 yogures")
         await escribir(e, "falta avena")
         await bot.aviso_lunes(e.context)
-        llamada = e.context.bot.send_message.await_args
-        assert llamada.args[0] == 777
+        avisos = e.context.bot.send_message.await_args_list
+        assert sorted(a.args[0] for a in avisos) == [42, 777]  # a Tati y a Francisco
+        llamada = avisos[-1]
         assert "1 cosa que se llevaron y 1 vencida" in llamada.args[1]
         assert botones_de(llamada.kwargs["reply_markup"]) == ["cg:1", "cg:2"]
         texto, botones = await tocar(e, "cg:1")

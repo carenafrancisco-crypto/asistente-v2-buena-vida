@@ -1,6 +1,6 @@
 """Quien puede usar el bot y con que rol. Vive en BOT_DATOS/equipo.json (Francisco suma gente desde el bot).
 
-Roles: admin (Francisco) y carga (Tati) mandan: aprueban gente, /equipo, Cargado; Tati ademas recibe el aviso del lunes.
+Roles: admin (Francisco) y carga (Tati) mandan: aprueban gente, /equipo, Cargado; Los dos reciben el aviso del lunes.
 socia (anota y ve todo, no carga en Dux), empleado (anota y ve su sucursal; la sucursal es fija).
 """
 import json

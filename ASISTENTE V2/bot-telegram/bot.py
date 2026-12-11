@@ -219,8 +219,8 @@ async def aviso_lunes(context):
         context.job_queue.run_once(aviso_lunes, 1800)
         return
     if filas:  # si no hay nada para cargar, no molesta
-        for carga in eq.ids_con_rol(datos["equipo"], "carga"):
-            await context.bot.send_message(carga, mensaje, reply_markup=teclado(filas))
+        for jefe in eq.ids_con_rol(datos["equipo"], *eq.MANDAN):  # a Tati y a Francisco
+            await context.bot.send_message(jefe, mensaje, reply_markup=teclado(filas))
 
 
 async def corregir(context, cambio):
