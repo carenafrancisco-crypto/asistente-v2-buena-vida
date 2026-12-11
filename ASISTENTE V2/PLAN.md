@@ -291,6 +291,23 @@ Pasos (commit+push despues de cada uno, rama feat/bot-fase1):
    Francisco 11/12, variantes con faltas/mezclas) corridas contra DeepSeek real; todas como dice la tabla.
 8. Publicar app (backups) + bot (bot.env con claves IA, -v volumen). Avisar a Francisco para la prueba final.
 Piloto (aparte, leccion): leer Vencidos el lunes para pedir menos.
+AVANCE 11/12 tarde (rama feat/bot-fase1, en GitHub; copia de trabajo aparte en sandbox/_wt-bot-fase1 para no pisar
+al piloto). Pasos 1-7 HECHOS, NO publicado:
+- App: listas vencidos (internas con retiros, fuera de Alexa), columnas quien y fecha (se agregan solas a la base del
+  servidor al conectar), POST /{id}/editar, POST /{id}/deshacer (estado 'anulado', distinto de hecho: el piloto no lo
+  cuenta), GET /api/productos/buscar?q= (X-Alexa-Token solo esa ruta exacta; tolera faltas; devuelve puntos; si la
+  planilla no se lee, lista vacia). /pendientes: Se llevaron y Vencidos con boton Cargado y quien. pytest 157.
+- Bot: ia.py (DeepSeek JSON, validacion estricta, fechas calculadas en codigo; audios con Groq whisper). El producto
+  de la planilla se usa solo si no hay dudas (una sola coincidencia); si no, queda como lo dijeron. Respaldo: reglas y
+  botones "Que es esto?". Guarda sin preguntar; sucursal recordada por persona; Deshacer/Corregir/Cambiar sucursal
+  editan en el lugar. Cola en disco (BOT_DATOS/cola.json) reintenta cada minuto y avisa; memoria en bot.pickle.
+  Lunes 9:00 a Tati (AVISO_LUNES_CHAT) con boton Cargado. requirements: python-telegram-bot[job-queue]. pytest 32.
+- Probado con IA real: probar_ia.py 44/44 (16 frases de Alexa del servidor, las 2 de Francisco, tabla del diseno,
+  variantes). Audio real (voz de Windows) -> Groq -> DeepSeek OK. Buscador contra la planilla real (3757 productos).
+FALTA paso 8 (con OK de Francisco): merge a main; backup y publicar app; en el servidor ver que
+/api/productos/buscar?q=avena traiga productos (credenciales de la planilla); bot.env + DEEP_SEEK_KEY y GROQ_API_KEY;
+mkdir /opt/data/bot-telegram; rebuild y docker run con -e BOT_DATOS=/datos -v /opt/data/bot-telegram:/datos; ver que
+Tati este en CHATS_PERMITIDOS (para el boton Cargado). Despues: UNA prueba de Francisco desde el celu.
 
 Lista vieja (antes del diseno):
 1. Diseno de la app ideal - HECHO 07/12, ver arriba.
