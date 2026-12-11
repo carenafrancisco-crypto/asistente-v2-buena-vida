@@ -76,3 +76,38 @@ def test_retiros_no_se_mezclan_con_pendientes():
     assert total == 1 and items[0]["texto"] == "avena"
     retiros, total_r = store.listar("retiros")
     assert total_r == 1 and retiros[0]["texto"] == "2 yogures"
+
+
+def test_base_vieja_sin_columnas_nuevas():
+    with sqlite3.connect(store.db_path()) as c:  # esquema como esta hoy en el servidor
+        c.execute("""CREATE TABLE pendientes (id INTEGER PRIMARY KEY AUTOINCREMENT, texto TEXT NOT NULL,
+            frase TEXT NOT NULL DEFAULT '', lista TEXT NOT NULL, sucursal TEXT NOT NULL, origen TEXT NOT NULL,
+            creado TEXT NOT NULL, estado TEXT NOT NULL DEFAULT 'abierto', cerrado_por TEXT, cerrado TEXT)""")
+        c.execute("INSERT INTO pendientes (texto, lista, sucursal, origen, creado) VALUES ('miel', 'faltantes', 'san-jorge', 'alexa', '2026-12-01 10:00:00')")
+    item, _ = store.crear("2 budines", "vencidos", "san-jorge", "telegram", quien="Tati", fecha="2026-12-10")
+    assert (item["quien"], item["fecha"]) == ("Tati", "2026-12-10")
+    items, total = store.listar()
+    assert total == 1 and items[0]["texto"] == "miel" and items[0]["quien"] == ""
+
+
+def test_internas_fuera_de_la_lista_general():
+    store.crear("avena", "faltantes", "san-jorge", "alexa")
+    store.crear("2 yogures", "retiros", "san-jorge", "telegram")
+    store.crear("1 budin", "vencidos", "san-jorge", "telegram")
+    assert store.listar()[1] == 1
+    assert store.listar("vencidos")[1] == 1 and store.listar("retiros")[1] == 1
+
+
+def test_dos_personas_mismo_texto_quedan_las_dos():
+    a, _ = store.crear("2 yogures", "retiros", "san-jorge", "telegram", quien="Tati")
+    b, nuevo = store.crear("2 yogures", "retiros", "san-jorge", "telegram", quien="Fran")
+    c, otra = store.crear("2 yogures", "retiros", "san-jorge", "telegram", quien="Fran")
+    assert nuevo is True and a["id"] != b["id"]
+    assert otra is False and c["id"] == b["id"]
+
+
+def test_editar_en_el_lugar():
+    a, _ = store.crear("2 yogures", "retiros", "san-jorge", "telegram")
+    b = store.editar(a["id"], texto="3 yogures", sucursal="el-trebol", lista=None)
+    assert (b["id"], b["texto"], b["sucursal"], b["lista"]) == (a["id"], "3 yogures", "el-trebol", "retiros")
+    assert store.editar(999, texto="x") is None

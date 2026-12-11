@@ -108,3 +108,24 @@ def test_retiro_por_bot_queda_aparte():
     h = {"X-Alexa-Token": TOKEN}
     assert client.get("/api/pendientes", headers=h).json()["total"] == 0
     assert client.get("/api/pendientes?lista=retiros", headers=h).json()["total"] == 1
+
+
+def test_vencido_con_quien_y_fecha():
+    r = post({"texto": "2 budines de banana", "lista": "vencidos", "sucursal": "san-jorge", "origen": "telegram",
+              "quien": "Tati", "fecha": "2026-12-10"})
+    item = r.json()["item"]
+    assert r.status_code == 201 and (item["lista"], item["quien"], item["fecha"]) == ("vencidos", "Tati", "2026-12-10")
+    h = {"X-Alexa-Token": TOKEN}
+    assert client.get("/api/pendientes", headers=h).json()["total"] == 0
+    assert client.get("/api/pendientes?lista=vencidos", headers=h).json()["total"] == 1
+    assert post({"texto": "x", "lista": "vencidos", "sucursal": "san-jorge", "fecha": "ayer"}).status_code == 422
+
+
+def test_editar():
+    item = post({"texto": "2 yogures", "lista": "retiros", "sucursal": "san-jorge", "origen": "telegram"}).json()["item"]
+    r = post({"texto": "3 yogures"}, ruta=f"/api/pendientes/{item['id']}/editar")
+    assert r.status_code == 200 and r.json()["item"]["texto"] == "3 yogures" and r.json()["item"]["lista"] == "retiros"
+    r = post({"lista": "vencidos", "fecha": "2026-12-10"}, ruta=f"/api/pendientes/{item['id']}/editar")
+    assert (r.json()["item"]["lista"], r.json()["item"]["fecha"]) == ("vencidos", "2026-12-10")
+    assert post({"texto": "  "}, ruta=f"/api/pendientes/{item['id']}/editar").status_code == 422
+    assert post({"texto": "x"}, ruta="/api/pendientes/999/editar").status_code == 404
