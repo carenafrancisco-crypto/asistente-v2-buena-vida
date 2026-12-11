@@ -326,6 +326,32 @@ cargar directo en Dux?". MEDIDO (solo GET): los retiros de Tati en Dux son COMPR
 a cliente "TATIANA CANETI" (con enie) id_cliente 6344589, pto vta 1 (SJ) y 4; 23 en nov-dic. => crear ese mismo comprobante
 por API (POST /v2/facturas) parece posible SIN facturar en AFIP; falta leer el esquema y probar con 1 renglon real (no
 hay DELETE: un error se arregla a mano). Vencidos: la API no tiene ajuste de stock (solo compras suman) -> manual.
+
+## BOT FASE 2 - CARGAR EN DUX CON UN BOTON (SEGUIR ACA; plan 11/12, OK de Francisco)
+DECISION Francisco 11/12: Tati revisa y aprueba; nada entra a Dux sin su boton. Retiros Y VENCIDOS se cargan en Dux igual:
+comprobante X a la cuenta de Tati ("terminan en casa", asi el stock baja). En la app el vencido sigue anotado como
+vencido (lista aparte) para contar lo que se compro de mas.
+PRUEBA HECHA 11/12 20:58 (OK de Francisco): POST /v2/facturas -> 201, X-00004-00002636, $631, SIN CAE (no AFIP), item
+1651 AJEDREZ YERBA ANTIACIDA SIN PALO X100G ctd 1; stock San Jorge 7987 -> 7986. Cuerpo que anda:
+{"id_empresa":5462,"id_sucursal":1,"id_personal":6341352,"id_cliente":6344589,"tipo_comp":"COMPROBANTE_VENTA",
+"nro_pto_vta":"4","tipo_entrega":"ENTREGA_INMEDIATA","id_deposito":10752,"fecha_comprobante":"AAAA-MM-DD",
+"observaciones":"...","productos":[{"cod_item":"1651","ctd":1,"precio_uni":631,"porc_desc":0,"porc_iva":0}]}
+Sin precio_uni -> 400 generico "No se pudo generar la factura". Falta id_vendedor (los de Tati traen 6341352; el de
+prueba salio sin vendedor). Precio: lista "SOBRE COSTO SAN JORGE" de GET /v2/items (Tati usa ese precio con 10-20% desc).
+El de prueba queda en Dux: si Francisco no se llevo la yerba, Tati lo anula a mano.
+Pasos (rama nueva feat/dux-retiros, commit+push por paso):
+1. App: guardar sku (cod_item) en cada renglon de retiros/vencidos (columna nueva; el bot ya lo encuentra al buscar;
+   en "revisar" Tati elige el producto de la lista de parecidos -> sku). Columna dux (comprobante) para no cargar 2 veces.
+2. App: servicio dux_retiros.py: arma 1 comprobante por sucursal con los renglones aprobados; precio de GET /v2/items;
+   id_vendedor 6341352. Freno de duplicados: marca "cargando" antes del POST; con 503/timeout NO reintenta: busca con
+   GET /v2/facturas del dia (cliente 6344589, observaciones) si ya entro. Sin DELETE: un error lo anula Tati a mano.
+3. App: en "Para cargar en Dux" cada renglon editable (producto, cantidad) + boton "Aprobar y cargar en Dux"
+   (solo Tati/Francisco). Muestra el comprobante X que quedo. Vencidos igual, pero siguen contando como vencidos.
+4. Bot: en el aviso del lunes, boton "Aprobar todo y cargar en Dux" (si no hay renglones "revisar"); los dudosos -> app.
+5. Tests con Dux falso; prueba real con 1 renglon que Tati mire en Dux.
+PREGUNTAS ABIERTAS (antes del paso 2): descuento (Tati pone 10% o 20%: cual por defecto?); El Trebol: id_sucursal 2,
+deposito 10754, punto de venta X? (no hay retiros de Tati ahi en sep-dic: mirar un comprobante X de suc 2);
+pesables: 1651 a veces se vendio con ctd 100 (gramos) y a veces 1 (= 100 g): confirmar con Tati la unidad.
 AL PUBLICAR: la primera vez equipo.json se arma con ADMINS o, si no esta, CHATS_PERMITIDOS menos Tati = admins. Mirar
 el bot.env del servidor: si CHATS_PERMITIDOS tiene a alguien que no es Francisco ni Tati, poner ADMINS=<id Francisco>.
 FALTA paso 8 (con OK de Francisco): merge a main; backup y publicar app; en el servidor ver que
