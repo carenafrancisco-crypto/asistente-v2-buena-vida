@@ -12,8 +12,7 @@ from telegram.ext import (ApplicationBuilder, CallbackQueryHandler, CommandHandl
                           PicklePersistence, filters)
 
 import ia
-from logic import (LISTA_TIPO, TIPO_LISTA, ApiError, PendientesAPI, armar_texto, elegir_producto, permitido,
-                   reglas)
+from logic import TIPO_LISTA, ApiError, PendientesAPI, _limpio, armar_texto, elegir_producto, permitido, reglas
 from vista import (BORRADO, CORREGIR, ERROR_API, FOTOS, NO_OI, PREGUNTA, PRIVADO, anotado, cambiar_sucursal,
                    confirmado, elegir_correccion, elegir_sucursal, en_cola, inicio, para_cargar, pedir_sucursal,
                    pendientes, que_es)
@@ -145,6 +144,7 @@ async def subir_cola(context):
             return
         items = [r["item"] for r in entrada["renglones"]]
         clave = guardar_lote(application.user_data[entrada["usuario"]], items)
+        application.mark_data_for_update_persistence(user_ids=entrada["usuario"])  # sin esto no llega al disco
         cola.remove(entrada)
         guardar_cola(application)
         mensaje, filas = anotado(clave, items, titulo="Ya volvi\u00f3 la app. Sub\u00ed lo que hab\u00eda guardado:")
@@ -205,6 +205,45 @@ async def borrar(context, clave, renglon=None):
     return anotado(clave, lote, titulo="Listo, lo borré. Quedó:")
 
 
+def sucursal_escrita(texto):
+    limpio = _limpio(texto)
+    if len(limpio.split()) > 4:
+        return None
+    if "jorge" in limpio:
+        return "san-jorge"
+    if "trebol" in limpio:
+        return "el-trebol"
+    return None
+
+
+def respuesta_que_es(texto):
+    """Si contesto "Que es esto?" escribiendo en vez de tocar: retiro, vencido, faltante u otro."""
+    limpio = _limpio(texto).strip(" .!")
+    if len(limpio.split()) > 4:
+        return None
+    for clave, palabras in (("vencido", ("venc",)), ("retiro", ("lleve", "llevo")), ("faltante", ("falta",)),
+                            ("otro", ("otra cosa", "otro"))):
+        if any(p in limpio for p in palabras):
+            return clave
+    return None
+
+
+async def con_sucursal(update, context, espera, sucursal):
+    context.user_data["sucursal"] = sucursal
+    return await anotar_renglones(update, context, espera["renglones"], espera["escuche"])
+
+
+async def es_esto(update, context, espera, tipo):
+    if tipo == "otro":  # que la app lo ordene como hace con Alexa
+        quien = update.effective_user.full_name
+        resultado = await context.application.bot_data["api"].anotar(espera["texto"], origen=f"telegram ({quien})",
+                                                                      quien=quien)
+        context.user_data.setdefault("items", {})[resultado["item"]["id"]] = resultado["item"]
+        return confirmado(resultado)
+    renglon = {"tipo": tipo, "producto": espera["texto"], "cantidad": None, "sucursal": None, "fecha": ""}
+    return await anotar_renglones(update, context, [renglon], espera["escuche"])
+
+
 async def procesar(update, context, texto, escuche=""):
     ud = context.user_data
     api = context.application.bot_data["api"]
@@ -212,6 +251,14 @@ async def procesar(update, context, texto, escuche=""):
     espera = ud.pop("espera", None)
     if espera and espera["tipo"] == "incompleto":
         texto = PREFIJO[espera["que"]] + texto
+    if espera and espera["tipo"] == "sucursal":  # escribio la sucursal en vez de tocar el boton
+        sucursal = sucursal_escrita(texto)
+        if not sucursal:
+            ud["espera"] = espera  # no se pierde lo que estaba esperando
+            return pedir_sucursal()
+        return await con_sucursal(update, context, espera, sucursal)
+    if espera and espera["tipo"] == "que_es" and respuesta_que_es(texto):
+        return await es_esto(update, context, espera, respuesta_que_es(texto))
     lote = ud.get("lotes", {}).get(ud.get("ultimo"))
     try:
         r = await datos["entender"](texto, hoy(), lote)
@@ -309,19 +356,12 @@ async def boton(update, context, dato):
         espera = ud.pop("espera", None)
         if not espera or espera["tipo"] != "sucursal":
             return NO_ENCUENTRO, []
-        ud["sucursal"] = dato[3:]
-        return await anotar_renglones(update, context, espera["renglones"], espera["escuche"])
+        return await con_sucursal(update, context, espera, dato[3:])
     if dato.startswith("q:"):
         espera = ud.pop("espera", None)
         if not espera or espera["tipo"] != "que_es":
             return NO_ENCUENTRO, []
-        if dato == "q:otro":
-            quien = update.effective_user.full_name
-            resultado = await api.anotar(espera["texto"], origen=f"telegram ({quien})", quien=quien)
-            ud.setdefault("items", {})[resultado["item"]["id"]] = resultado["item"]
-            return confirmado(resultado)
-        renglon = {"tipo": dato[2:], "producto": espera["texto"], "cantidad": None, "sucursal": None, "fecha": ""}
-        return await anotar_renglones(update, context, [renglon], espera["escuche"])
+        return await es_esto(update, context, espera, dato[2:])
     if dato.startswith("d:"):
         return await borrar(context, dato[2:])
     if dato.startswith("k:"):

@@ -91,7 +91,7 @@ def escenario(responder, respuestas=None, user_id=42, chat_type="private"):
     application = SimpleNamespace(bot_data={"api": PendientesAPI(cliente), "permitidos": {42}, "cola": [],
                                             "entender": entender, "transcribir": transcribir,
                                             "datos": tempfile.mkdtemp(), "aviso_lunes": 777},
-                                  user_data=usuarios)
+                                  user_data=usuarios, mark_data_for_update_persistence=lambda **k: None)
     context = SimpleNamespace(application=application, user_data=usuarios[user_id],
                               bot=SimpleNamespace(send_message=AsyncMock()),
                               job_queue=SimpleNamespace(run_once=lambda *a, **k: None))
@@ -412,3 +412,41 @@ def test_callback_data_entra_en_64_bytes():
         return botones + mas
 
     assert all(len(b.encode()) <= 64 for b in correr(e, pasos))
+
+
+def test_escribir_la_sucursal_en_vez_de_tocar_el_boton():
+    app = AppFalsa()
+    e = escenario(app, {MEZCLA: IA_MEZCLA})
+
+    async def pasos():
+        await escribir(e, MEZCLA)
+        texto, botones = await escribir(e, "no se")  # no es una sucursal: vuelve a preguntar, no pierde nada
+        assert "sucursal" in texto and botones == ["su:san-jorge", "su:el-trebol"] and app.items == {}
+        texto, _ = await escribir(e, "San Jorge")
+        assert "Se llevaron (San Jorge): 2 Yogures" in texto
+
+    correr(e, pasos)
+    assert len(app.anotados()) == 3 and e.context.user_data["sucursal"] == "san-jorge"
+
+
+def test_contestar_que_es_escribiendo():
+    app = AppFalsa()
+    e = escenario(app)
+    e.context.user_data["sucursal"] = "el-trebol"
+
+    async def pasos():
+        await escribir(e, "asdf qwer")
+        texto, _ = await escribir(e, "se vencio")
+        assert "Vencidos (El Tr\u00e9bol): 1 Asdf qwer" in texto
+
+    correr(e, pasos)
+
+
+def test_aviso_del_lunes_con_mucho_atrasado_entra_en_telegram():
+    from vista import para_cargar
+    largo = "x" * 200
+    items = [{"id": n, "texto": f"{n} {largo}", "sucursal": "san-jorge", "fecha": "", "creado": "2026-12-01 10:00:00",
+              "quien": "Francisco Carena"} for n in range(60)]
+    texto, botones = para_cargar(items, items)
+    assert len(texto) <= 4096 and len(botones) <= 25
+    assert "y 35 m\u00e1s en la app" in texto and "y 60 m\u00e1s en la app" in texto

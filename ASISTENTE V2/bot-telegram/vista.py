@@ -69,6 +69,9 @@ def _cuantas(n: int, una: str, varias: str) -> str:
     return f"{n} {una if n == 1 else varias}"
 
 
+MAX_PARA_CARGAR = 25
+
+
 def para_cargar(retiros: list[dict], vencidos: list[dict]) -> tuple[str, Filas]:
     """Aviso del lunes a Tati: lo que hay que cargar en Dux, con un boton Cargado por renglon."""
     if not retiros and not vencidos:
@@ -76,15 +79,19 @@ def para_cargar(retiros: list[dict], vencidos: list[dict]) -> tuple[str, Filas]:
     lineas = [f'Hay {_cuantas(len(retiros), "cosa que se llevaron", "cosas que se llevaron")} y '
               f'{_cuantas(len(vencidos), "vencida", "vencidas")} para cargar en Dux.']
     botones = []
-    for titulo, items, extra in (("Se llevaron (cuenta TATIANA CANETI):", retiros, ""), ("Vencidos (dar de baja):", vencidos, "")):
+    lugar = MAX_PARA_CARGAR  # Telegram: hasta 4096 letras y unos 100 botones por mensaje
+    for titulo, items in (("Se llevaron (cuenta TATIANA CANETI):", retiros), ("Vencidos (dar de baja):", vencidos)):
         if not items:
             continue
         lineas.extend(("", titulo))
-        for i in items[:40]:
+        for i in items[:lugar]:
             dia = i.get("fecha") or i["creado"][:10]
             quien = f' - {i["quien"]}' if i.get("quien") else ""
-            lineas.append(f'- {i["texto"]} ({SUCURSALES[i["sucursal"]]}, {dia[8:10]}/{dia[5:7]}{quien})')
+            lineas.append(f'- {i["texto"][:80]} ({SUCURSALES[i["sucursal"]]}, {dia[8:10]}/{dia[5:7]}{quien})')
             botones.append([(f'Cargado: {i["texto"][:40]}', f'cg:{i["id"]}')])
+        if len(items) > lugar:
+            lineas.append(f"- y {len(items) - lugar} m\u00e1s en la app, en Pendientes")
+        lugar = max(0, lugar - len(items))
     lineas.extend(("", "Toc\u00e1 Cargado en cada uno cuando lo pases a Dux (o en la app, en Pendientes)."))
     return "\n".join(lineas), botones
 
