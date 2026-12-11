@@ -1,5 +1,8 @@
 import asyncio
 import json
+import pickle
+import tempfile
+from collections import defaultdict
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -42,7 +45,7 @@ class AppFalsa:
             item_id = len(self.items) + 1
             item = {"id": item_id, "texto": cuerpo["texto"], "lista": cuerpo.get("lista", "faltantes"),
                     "sucursal": cuerpo.get("sucursal", "san-jorge"), "fecha": cuerpo.get("fecha", ""),
-                    "quien": cuerpo.get("quien", ""), "estado": "abierto"}
+                    "quien": cuerpo.get("quien", ""), "estado": "abierto", "creado": "2026-12-11 10:00:00"}
             self.items[item_id] = item
             return httpx.Response(201, json={"item": item, "nuevo": True})
         if ruta.endswith("/editar"):
@@ -58,7 +61,9 @@ class AppFalsa:
             item["estado"] = "hecho"
             return httpx.Response(200, json={"item": item})
         if metodo == "GET":
-            abiertos = [i for i in self.items.values() if i["estado"] == "abierto"]
+            lista = request.url.params.get("lista")
+            abiertos = [i for i in self.items.values() if i["estado"] == "abierto"
+                        and (i["lista"] == lista if lista else i["lista"] not in ("retiros", "vencidos"))]
             return httpx.Response(200, json={"items": abiertos, "total": len(abiertos)})
         raise AssertionError(ruta)
 
@@ -82,11 +87,14 @@ def escenario(responder, respuestas=None, user_id=42, chat_type="private"):
     async def transcribir(audio, nombre):
         return "se vencieron 2 budines"
 
-    context = SimpleNamespace(
-        application=SimpleNamespace(bot_data={"api": PendientesAPI(cliente), "permitidos": {42}, "cola": [],
-                                              "entender": entender, "transcribir": transcribir}),
-        user_data={},
-    )
+    usuarios = defaultdict(dict)
+    application = SimpleNamespace(bot_data={"api": PendientesAPI(cliente), "permitidos": {42}, "cola": [],
+                                            "entender": entender, "transcribir": transcribir,
+                                            "datos": tempfile.mkdtemp(), "aviso_lunes": 777},
+                                  user_data=usuarios)
+    context = SimpleNamespace(application=application, user_data=usuarios[user_id],
+                              bot=SimpleNamespace(send_message=AsyncMock()),
+                              job_queue=SimpleNamespace(run_once=lambda *a, **k: None))
     mensaje = SimpleNamespace(text="", reply_text=AsyncMock(), voice=None, audio=None)
     query = SimpleNamespace(data="", answer=AsyncMock(), edit_message_text=AsyncMock(),
                             message=SimpleNamespace(reply_text=AsyncMock()))
@@ -238,6 +246,77 @@ def test_app_caida_guarda_en_la_cola():
     assert "Lo guardé" in texto
     cola = e.context.application.bot_data["cola"]
     assert len(cola) == 1 and len(cola[0]["renglones"]) == 3 and cola[0]["chat"] == 500
+
+
+def test_cola_queda_en_disco_y_sube_cuando_vuelve_la_app():
+    app = AppFalsa()
+    app.caida = True
+    e = escenario(app, {MEZCLA: IA_MEZCLA})
+    e.context.user_data["sucursal"] = "san-jorge"
+
+    async def pasos():
+        await escribir(e, MEZCLA)
+        await bot.subir_cola(e.context)  # sigue caida: no pasa nada
+        assert e.context.bot.send_message.await_count == 0
+        app.caida = False
+        await bot.subir_cola(e.context)
+
+    correr(e, pasos)
+    datos = e.context.application.bot_data
+    assert bot.leer_cola(datos["datos"]) == [] and datos["cola"] == []
+    assert len(app.anotados()) == 3
+    llamada = e.context.bot.send_message.await_args
+    assert llamada.args[0] == 500 and "Ya volvió la app" in llamada.args[1] and "2 Yogures" in llamada.args[1]
+    assert botones_de(llamada.kwargs["reply_markup"]) == ["d:1", "k:1", "z:1"]  # Deshacer anda igual
+
+
+def test_cola_sobrevive_reinicio():
+    app = AppFalsa()
+    app.caida = True
+    e = escenario(app, {MEZCLA: IA_MEZCLA})
+    e.context.user_data["sucursal"] = "san-jorge"
+    correr(e, lambda: escribir(e, MEZCLA))
+    assert len(bot.leer_cola(e.context.application.bot_data["datos"])[0]["renglones"]) == 3
+
+
+def test_memoria_de_cada_persona_se_puede_guardar_en_disco():
+    app = AppFalsa()
+    e = escenario(app, {MEZCLA: IA_MEZCLA, "asdf": ia.IAError("x")})
+
+    async def pasos():
+        await escribir(e, MEZCLA)  # queda esperando la sucursal
+        copia = pickle.loads(pickle.dumps(e.context.user_data))
+        assert copia["espera"]["tipo"] == "sucursal"
+        await tocar(e, "su:el-trebol")
+        await escribir(e, "asdf")
+        pickle.dumps(e.context.user_data)
+
+    correr(e, pasos)
+
+
+def test_aviso_del_lunes_y_boton_cargado():
+    app = AppFalsa()
+    e = escenario(app)
+    e.context.user_data["sucursal"] = "san-jorge"
+
+    async def pasos():
+        await bot.aviso_lunes(e.context)  # nada para cargar: no manda nada
+        assert e.context.bot.send_message.await_count == 0
+        await escribir(e, "me lleve 2 budines")
+        await escribir(e, "se vencieron 3 yogures")
+        await escribir(e, "falta avena")
+        await bot.aviso_lunes(e.context)
+        llamada = e.context.bot.send_message.await_args
+        assert llamada.args[0] == 777
+        assert "1 cosa que se llevaron y 1 vencida" in llamada.args[1]
+        assert botones_de(llamada.kwargs["reply_markup"]) == ["cg:1", "cg:2"]
+        texto, botones = await tocar(e, "cg:1")
+        assert botones == ["cg:2"] and "0 cosas que se llevaron y 1 vencida" in texto
+        texto, botones = await tocar(e, "cg:2")
+        assert botones == [] and "No queda nada" in texto
+
+    correr(e, pasos)
+    assert [i["estado"] for i in app.items.values()][:2] == ["hecho", "hecho"]
 
 
 def test_audio_muestra_lo_que_escucho():

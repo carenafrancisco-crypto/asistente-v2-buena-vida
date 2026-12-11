@@ -1,24 +1,29 @@
+import json
 import logging
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
+from pathlib import Path
 
 import httpx
 from dotenv import load_dotenv
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.error import BadRequest
-from telegram.ext import ApplicationBuilder, CallbackQueryHandler, CommandHandler, MessageHandler, filters
+from telegram.ext import (ApplicationBuilder, CallbackQueryHandler, CommandHandler, MessageHandler, PersistenceInput,
+                          PicklePersistence, filters)
 
 import ia
 from logic import (LISTA_TIPO, TIPO_LISTA, ApiError, PendientesAPI, armar_texto, elegir_producto, permitido,
                    reglas)
 from vista import (BORRADO, CORREGIR, ERROR_API, FOTOS, NO_OI, PREGUNTA, PRIVADO, anotado, cambiar_sucursal,
-                   confirmado, elegir_correccion, elegir_sucursal, en_cola, inicio, pedir_sucursal, pendientes, que_es)
+                   confirmado, elegir_correccion, elegir_sucursal, en_cola, inicio, para_cargar, pedir_sucursal,
+                   pendientes, que_es)
 
 log = logging.getLogger(__name__)
 ARGENTINA = timezone(timedelta(hours=-3))  # sin horario de verano; el servidor corre en UTC
 MAX_LOTES = 30
 PREFIJO = {"retiro": "me lleve ", "vencido": "se vencio ", "faltante": "falta "}
 NO_ENCUENTRO = "No encuentro eso. Escribilo de nuevo y lo anoto."
+TATI = 8389927915  # recibe el aviso de los lunes (AVISO_LUNES_CHAT lo cambia)
 
 
 def hoy():
@@ -102,12 +107,66 @@ async def anotar_renglones(update, context, renglones, escuche=""):
             items.append(r["item"])
     except ApiError:
         faltan = [r for r in renglones if not r.get("id")]
-        context.application.bot_data["cola"].append({"chat": update.effective_chat.id, "quien": quien,
-                                                     "renglones": faltan, "escuche": escuche})
+        context.application.bot_data["cola"].append({"chat": update.effective_chat.id, "usuario": update.effective_user.id,
+                                                     "quien": quien, "renglones": faltan})
+        guardar_cola(context.application)
         if items:
             guardar_lote(ud, items)
         return en_cola(faltan, escuche)
     return anotado(guardar_lote(ud, items), items, escuche)
+
+
+# --- si la app no responde: cola en disco, se reintenta cada minuto ---
+
+def guardar_cola(application):
+    ruta = Path(application.bot_data["datos"]) / "cola.json"
+    temporal = ruta.with_suffix(".tmp")
+    temporal.write_text(json.dumps(application.bot_data["cola"], ensure_ascii=False), encoding="utf-8")
+    temporal.replace(ruta)
+
+
+def leer_cola(datos):
+    ruta = Path(datos) / "cola.json"
+    return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else []
+
+
+async def subir_cola(context):
+    application = context.application
+    api, cola = application.bot_data["api"], application.bot_data["cola"]
+    for entrada in list(cola):
+        try:
+            for r in entrada["renglones"]:
+                if not r.get("id"):
+                    resultado = await api.anotar(r["texto"], r["lista"], r["sucursal"], f'telegram ({entrada["quien"]})',
+                                                 entrada["quien"], r["fecha"])
+                    r["id"], r["item"] = resultado["item"]["id"], item_de_lote(resultado["item"], r)
+        except ApiError:
+            guardar_cola(application)  # lo que si subio no se repite
+            return
+        items = [r["item"] for r in entrada["renglones"]]
+        clave = guardar_lote(application.user_data[entrada["usuario"]], items)
+        cola.remove(entrada)
+        guardar_cola(application)
+        mensaje, filas = anotado(clave, items, titulo="Ya volvi\u00f3 la app. Sub\u00ed lo que hab\u00eda guardado:")
+        await context.bot.send_message(entrada["chat"], mensaje, reply_markup=teclado(filas))
+
+
+async def armar_para_cargar(api):
+    retiros = (await api.listar(limite=200, lista="retiros"))["items"]
+    vencidos = (await api.listar(limite=200, lista="vencidos"))["items"]
+    return para_cargar(retiros, vencidos)
+
+
+async def aviso_lunes(context):
+    datos = context.application.bot_data
+    try:
+        mensaje, filas = await armar_para_cargar(datos["api"])
+    except ApiError:
+        log.warning("Aviso del lunes: la app no responde, reintento en 30 minutos")
+        context.job_queue.run_once(aviso_lunes, 1800)
+        return
+    if filas:  # si no hay nada para cargar, no molesta
+        await context.bot.send_message(datos["aviso_lunes"], mensaje, reply_markup=teclado(filas))
 
 
 async def corregir(context, cambio):
@@ -283,6 +342,9 @@ async def boton(update, context, dato):
         if any(i["tipo"] in ("retiro", "vencido") for i in lote):
             ud["sucursal"] = sucursal
         return anotado(clave, lote, titulo="Listo, quedó así:")
+    if dato.startswith("cg:"):  # Cargado, desde el aviso del lunes
+        await api.hecho(int(dato[3:]), update.effective_user.full_name)
+        return await armar_para_cargar(api)
     if dato.startswith("ver:"):
         partes = dato.split(":")
         return await mostrar_pagina(api, context, partes[1], int(partes[2]) if len(partes) > 2 else 0)
@@ -336,7 +398,7 @@ async def iniciar_api(application):
     datos["ia_cliente"] = ia_cliente
     datos["entender"] = lambda texto, dia, lote: ia.entender(texto, dia, lote, ia_cliente, datos["deepseek"])
     datos["transcribir"] = lambda audio, nombre: ia.transcribir(audio, nombre, ia_cliente, datos["groq"])
-    datos.setdefault("cola", [])
+    datos["cola"] = leer_cola(datos["datos"])
 
 
 async def cerrar_api(application):
@@ -354,14 +416,24 @@ def main():
 
     logging.basicConfig(level=logging.INFO)
     logging.getLogger("httpx").setLevel(logging.WARNING)  # sus lineas INFO llevan el token del bot en la URL
-    application = ApplicationBuilder().token(token).post_init(iniciar_api).post_shutdown(cerrar_api).build()
+    datos = Path(os.getenv("BOT_DATOS") or "datos")
+    datos.mkdir(parents=True, exist_ok=True)
+    # lo que cada persona estaba haciendo (preguntas a medias, ultima sucursal, lo ultimo anotado) sobrevive reinicios
+    memoria = PicklePersistence(datos / "bot.pickle", update_interval=10,
+                                store_data=PersistenceInput(bot_data=False, chat_data=False, callback_data=False))
+    application = (ApplicationBuilder().token(token).persistence(memoria)
+                   .post_init(iniciar_api).post_shutdown(cerrar_api).build())
     application.bot_data.update({
         "permitidos": {int(valor.strip()) for valor in ids.split(",") if valor.strip()},
         "url": (os.getenv("BV_APPWEB") or "https://erp.buenavidaonline.com").rstrip("/"),
         "alexa_token": alexa_token,
         "deepseek": os.getenv("DEEP_SEEK_KEY", ""),
         "groq": os.getenv("GROQ_API_KEY", ""),
+        "datos": str(datos),
+        "aviso_lunes": int(os.getenv("AVISO_LUNES_CHAT") or TATI),
     })
+    application.job_queue.run_repeating(subir_cola, interval=60, first=60)
+    application.job_queue.run_daily(aviso_lunes, time(9, 0, tzinfo=ARGENTINA), days=(1,))  # 1 = lunes (0 es domingo)
     application.add_handler(CommandHandler(["start", "ayuda"], ayuda))
     application.add_handler(CommandHandler("lista", lista))
     application.add_handler(CallbackQueryHandler(botones))

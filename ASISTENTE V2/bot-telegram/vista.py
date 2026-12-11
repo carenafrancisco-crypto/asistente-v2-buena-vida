@@ -65,6 +65,30 @@ def que_es(escuche: str = "") -> tuple[str, Filas]:
         [("Falta", "q:faltante"), ("Otra cosa", "q:otro")]]
 
 
+def _cuantas(n: int, una: str, varias: str) -> str:
+    return f"{n} {una if n == 1 else varias}"
+
+
+def para_cargar(retiros: list[dict], vencidos: list[dict]) -> tuple[str, Filas]:
+    """Aviso del lunes a Tati: lo que hay que cargar en Dux, con un boton Cargado por renglon."""
+    if not retiros and not vencidos:
+        return "No queda nada para cargar en Dux. Gracias!", []
+    lineas = [f'Hay {_cuantas(len(retiros), "cosa que se llevaron", "cosas que se llevaron")} y '
+              f'{_cuantas(len(vencidos), "vencida", "vencidas")} para cargar en Dux.']
+    botones = []
+    for titulo, items, extra in (("Se llevaron (cuenta TATIANA CANETI):", retiros, ""), ("Vencidos (dar de baja):", vencidos, "")):
+        if not items:
+            continue
+        lineas.extend(("", titulo))
+        for i in items[:40]:
+            dia = i.get("fecha") or i["creado"][:10]
+            quien = f' - {i["quien"]}' if i.get("quien") else ""
+            lineas.append(f'- {i["texto"]} ({SUCURSALES[i["sucursal"]]}, {dia[8:10]}/{dia[5:7]}{quien})')
+            botones.append([(f'Cargado: {i["texto"][:40]}', f'cg:{i["id"]}')])
+    lineas.extend(("", "Toc\u00e1 Cargado en cada uno cuando lo pases a Dux (o en la app, en Pendientes)."))
+    return "\n".join(lineas), botones
+
+
 CORREGIR = ("Escribime qu\u00e9 cambio. Ej: eran 3 / era del Tr\u00e9bol / no era yogur, era kefir.")
 BORRADO = "Listo, lo borr\u00e9."
 

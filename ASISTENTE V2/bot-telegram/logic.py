@@ -116,8 +116,10 @@ class PendientesAPI:
         except ApiError:
             return []
 
-    async def listar(self, sucursal: str = "", limite: int = 40) -> dict:
+    async def listar(self, sucursal: str = "", limite: int = 40, lista: str = "") -> dict:
         parametros = {"estado": "abierto", "limite": limite}
+        if lista:
+            parametros["lista"] = lista
         if sucursal:
             parametros["sucursal"] = sucursal
         return await self._pedir("GET", "/api/pendientes", params=parametros)
