@@ -321,6 +321,11 @@ PUBLICADO 11/12 18:36 (OK de Francisco "publica todo"; main 56a0fdf): app con ba
 creadas. Bot: bot.env + DEEP_SEEK_KEY, GROQ_API_KEY, BOT_DATOS=/datos (backup bot.env.bak-*); src.bak-*; contenedor
 con -v /opt/data/bot-telegram:/datos y 150 MB. equipo.json: Francisco admin, Tati carga. IA y busqueda probadas desde
 el contenedor; Groq 200. FALTA: UNA prueba de Francisco desde el celu (un audio + que alguien toque Iniciar).
+11/12 PRUEBA Francisco: texto y audio OK (ids 20-25 en pendientes; alguno puede ser prueba). Pregunta: "no se puede
+cargar directo en Dux?". MEDIDO (solo GET): los retiros de Tati en Dux son COMPROBANTE_VENTA letra X (sin CAE, sin AFIP)
+a cliente "TATIANA CANETI" (con enie) id_cliente 6344589, pto vta 1 (SJ) y 4; 23 en nov-dic. => crear ese mismo comprobante
+por API (POST /v2/facturas) parece posible SIN facturar en AFIP; falta leer el esquema y probar con 1 renglon real (no
+hay DELETE: un error se arregla a mano). Vencidos: la API no tiene ajuste de stock (solo compras suman) -> manual.
 AL PUBLICAR: la primera vez equipo.json se arma con ADMINS o, si no esta, CHATS_PERMITIDOS menos Tati = admins. Mirar
 el bot.env del servidor: si CHATS_PERMITIDOS tiene a alguien que no es Francisco ni Tati, poner ADMINS=<id Francisco>.
 FALTA paso 8 (con OK de Francisco): merge a main; backup y publicar app; en el servidor ver que
