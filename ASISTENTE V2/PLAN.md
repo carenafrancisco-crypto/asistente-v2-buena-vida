@@ -354,6 +354,9 @@ RESPUESTAS Francisco 12/12 (B-001/2/3): (1) descuento 20% por defecto sobre "SOB
 SU cuenta (buscar con GET su id_cliente en Dux y un comprobante X de suc 2: pto vta, deposito 10754, vendedor).
 (3) Cantidad = unidades de la presentacion del producto en Dux: AJEDREZ X100G y se llevan 500 g -> ctd 5. Depende del
 producto: el bot/app convierte gramos a unidades segun el tamano del nombre (X100G, X500G, X1KG...).
+MEJORA A FUTURO (Francisco 12/12, para vender la app): en "Llevado por duenos" elegir de la lista de clientes de Dux
+a quien se le carga cada cosa (hoy fijo: Tati -> TATIANA CANETI id 6344589; Melani -> su cuenta). Que cada negocio
+configure sus duenos y sus cuentas de Dux, sin tocar codigo.
 AL PUBLICAR: la primera vez equipo.json se arma con ADMINS o, si no esta, CHATS_PERMITIDOS menos Tati = admins. Mirar
 el bot.env del servidor: si CHATS_PERMITIDOS tiene a alguien que no es Francisco ni Tati, poner ADMINS=<id Francisco>.
 FALTA paso 8 (con OK de Francisco): merge a main; backup y publicar app; en el servidor ver que
