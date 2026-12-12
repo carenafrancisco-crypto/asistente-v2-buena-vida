@@ -40,7 +40,8 @@ Cada renglon: {"tipo", "producto", "cantidad", "sucursal", "dias_atras"}
   principio. No inventes marcas ni corrijas el nombre: "poroto a duki" queda "poroto a duki". En pago/compra/tarea,
   lo que hay que hacer en pocas palabras ("la luz", "bolsas", "llamar al plomero").
 - cantidad: texto corto con la unidad si la dijo ("2", "500 g", "2 kg", "una docena" -> "12", "un"/"una" -> "1").
-  null si no la dijo.
+  null si no la dijo. Un numero que es el tamano del envase va en el producto, no en la cantidad: "miel nogal 250",
+  "tomate cherry x500", "leche 1 litro" son 1 unidad (cantidad null y el numero queda en producto).
 - sucursal: "san-jorge" o "el-trebol" si se dijo para ese renglon o para todo el mensaje ("en el trebol",
   "para san jorge", "trebol"). null si no se dijo. Si dice "en el trebol falta avena" solo ese renglon va al trebol.
 - dias_atras: 0 hoy, 1 ayer, 2 anteayer; si nombra un dia de la semana, cuantos dias atras fue segun HOY. null si
@@ -145,6 +146,49 @@ async def entender(texto: str, hoy: date, ultimo: list[dict] | None, cliente: ht
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
         raise IAError(f"DeepSeek fallo: {type(exc).__name__}") from exc
     return validar(datos, hoy, ultimo)
+
+
+ELEGIR = """En una dietetica una persona anoto un producto con sus palabras (con faltas o abreviado). Abajo van
+productos de la lista del local que se le parecen, con su codigo. Devolve SOLO un JSON: {"codigo": "<codigo>"} o
+{"codigo": null}.
+Elegi una opcion SOLO si estas seguro de que es ese producto:
+- La marca coincide aunque este abreviada o mal escrita ("laddu" = "LADDUBAR") y el sabor o la variedad tambien.
+- Si no nombro la marca, elegi solo si una sola opcion encaja con todo lo que dijo.
+- Nunca elijas por coincidir solo en el sabor o en una palabra suelta: "laddu frutos rojos" no es un alfajor ni una
+  mermelada de frutos rojos.
+- Otra presentacion no es el mismo producto: "maple de huevos" no es "huevo x 1".
+- Si dos opciones encajan igual de bien, o ninguna encaja del todo: null. Ante la duda, null (despues lo elige una
+  persona).
+"""
+
+
+async def elegir(dicho: str, candidatos: list[dict], cliente: httpx.AsyncClient, clave: str) -> dict | None:
+    """El producto de candidatos que es lo dicho, o None si no hay seguridad. Lanza IAError si falla."""
+    opciones = [c for c in candidatos if str(c.get("sku") or "").strip() and c.get("nombre")]
+    if not opciones:
+        return None
+    if not clave:
+        raise IAError("Falta DEEP_SEEK_KEY")
+    lista = "\n".join(f"{c['sku']} | {c['nombre']}" for c in opciones)
+    cuerpo = {
+        "model": MODELO, "thinking": {"type": "disabled"}, "response_format": {"type": "json_object"},
+        "max_tokens": 60, "temperature": 0,
+        "messages": [{"role": "system", "content": ELEGIR},
+                     {"role": "user", "content": f"LO QUE ANOTO: {dicho}\n\nOPCIONES (codigo | nombre):\n{lista}"}],
+    }
+    try:
+        r = await cliente.post(URL, json=cuerpo, headers={"Authorization": f"Bearer {clave}"}, timeout=6)
+        r.raise_for_status()
+        datos = json.loads(r.json()["choices"][0]["message"]["content"])
+        codigo = datos.get("codigo")
+    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+        raise IAError(f"DeepSeek fallo al elegir: {type(exc).__name__}") from exc
+    if codigo in (None, ""):
+        return None
+    for c in opciones:
+        if str(c["sku"]).strip() == str(codigo).strip():
+            return c
+    raise IAError(f"codigo que no estaba en las opciones: {codigo!r}"[:200])
 
 
 async def transcribir(audio: bytes, nombre: str, cliente: httpx.AsyncClient, clave: str) -> str:

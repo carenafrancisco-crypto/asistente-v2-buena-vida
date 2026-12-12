@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 import os
@@ -13,7 +14,7 @@ from telegram.ext import (ApplicationBuilder, CallbackQueryHandler, CommandHandl
 
 import equipo as eq
 import ia
-from logic import TIPO_LISTA, ApiError, PendientesAPI, _limpio, armar_texto, elegir_producto, reglas
+from logic import TIPO_LISTA, ApiError, PendientesAPI, _limpio, armar_texto, cantidad_real, elegir_producto, reglas
 from vista import (BORRADO, CORREGIR, ERROR_API, ESPERANDO, FOTOS, NO_OI, PREGUNTA, PRIVADO, SOLO_JEFES, YA_AVISE,
                    anotado, bienvenida, cambiar_sucursal, lista_equipo, pedido_entrada, rol_texto,
                    confirmado, elegir_correccion, elegir_sucursal, en_cola, inicio, para_cargar, pedir_sucursal,
@@ -119,16 +120,28 @@ def item_de_lote(item, renglon):
             "cantidad": renglon["cantidad"]}
 
 
-async def resolver_nombre(api, renglon):
-    """(nombre, sku, revisar). Producto de la planilla si no hay dudas; si no, lo que dijo la persona y
-    revisar=True (Tati elige el producto en la app)."""
-    if renglon["tipo"] in ("retiro", "vencido", "faltante"):
-        producto = elegir_producto(await api.buscar(renglon["producto"]))
+async def resolver_nombre(datos, renglon):
+    """(nombre, sku, producto de Dux, revisar). Producto de la planilla si no hay dudas. Si la busqueda duda, la IA
+    elige entre los parecidos: el texto queda con lo que dijo la persona (si Tati lo cambia, la app aprende esas
+    palabras). Si nadie esta seguro, lo que dijo y revisar=True (Tati elige el producto en la app)."""
+    tipo = renglon["tipo"]
+    if tipo not in ("retiro", "vencido", "faltante"):
+        return renglon["producto"], "", "", False
+    candidatos = await datos["api"].buscar(renglon["producto"])
+    producto = elegir_producto(candidatos)
+    if producto:
+        sku = str(producto.get("sku") or "") if tipo != "faltante" else ""
+        return producto["nombre"], sku, producto["nombre"], False
+    if tipo != "faltante" and candidatos and datos.get("elegir"):
+        dicho = " ".join(filter(None, [renglon.get("cantidad"), renglon["producto"]]))
+        try:
+            producto = await datos["elegir"](dicho, candidatos[:8])
+        except ia.IAError as exc:
+            log.warning("IA al elegir producto: %s", exc)
+            producto = None
         if producto:
-            sku = str(producto.get("sku") or "") if renglon["tipo"] != "faltante" else ""
-            return producto["nombre"], sku, False
-        return renglon["producto"], "", renglon["tipo"] != "faltante"
-    return renglon["producto"], "", False
+            return renglon["producto"], str(producto["sku"]), producto["nombre"], False
+    return renglon["producto"], "", "", tipo != "faltante"
 
 
 async def anotar_renglones(update, context, renglones, escuche=""):
@@ -145,10 +158,13 @@ async def anotar_renglones(update, context, renglones, escuche=""):
         ud["espera"] = {"tipo": "sucursal", "renglones": renglones, "escuche": escuche}
         return pedir_sucursal(escuche)
     dueno = (yo(update, context) or {}).get("rol") in eq.DUENOS
+    datos = context.application.bot_data
+    faltan = [r for r in renglones if "nombre" not in r]
+    for r, (nombre, sku, dux, revisar) in zip(faltan, await asyncio.gather(*(resolver_nombre(datos, r) for r in faltan))):
+        r["nombre"], r["sku"], r["dux"], r["revisar"] = nombre, sku, dux, revisar
+        r["cantidad"] = cantidad_real(r["cantidad"], dux)
     for r in renglones:
         r["sucursal"] = r["sucursal"] or ud["sucursal"]
-        if "nombre" not in r:
-            r["nombre"], r["sku"], r["revisar"] = await resolver_nombre(api, r)
         r["llevo"] = None if dueno else ""  # dueno: la app pone cual por el nombre; empleado: nadie
         r["texto"] = armar_texto(r["tipo"], r["nombre"], r["cantidad"])
         r["lista"] = TIPO_LISTA[r["tipo"]]
@@ -160,7 +176,7 @@ async def anotar_renglones(update, context, renglones, escuche=""):
                 items.append(r["item"])
                 continue
             resultado = await api.anotar(r["texto"], r["lista"], r["sucursal"], f"telegram ({quien})", quien, r["fecha"],
-                                         r.get("revisar", False), r.get("sku", ""), r["nombre"], r.get("llevo"))
+                                         r.get("revisar", False), r.get("sku", ""), r.get("dux", r["nombre"]), r.get("llevo"))
             r["id"], r["item"] = resultado["item"]["id"], item_de_lote(resultado["item"], r)
             items.append(r["item"])
     except ApiError:
@@ -197,7 +213,7 @@ async def subir_cola(context):
                 if not r.get("id"):
                     resultado = await api.anotar(r["texto"], r["lista"], r["sucursal"], f'telegram ({entrada["quien"]})',
                                                  entrada["quien"], r["fecha"], r.get("revisar", False),
-                                                 r.get("sku", ""), r.get("nombre", ""), r.get("llevo"))
+                                                 r.get("sku", ""), r.get("dux", r.get("nombre", "")), r.get("llevo"))
                     r["id"], r["item"] = resultado["item"]["id"], item_de_lote(resultado["item"], r)
         except ApiError:
             guardar_cola(application)  # lo que si subio no se repite
@@ -240,9 +256,12 @@ async def corregir(context, cambio):
     nombre = item["nombre"]
     cambios = {}
     if cambio["producto"]:  # otro producto: el codigo viejo no sirve mas ("" si no se encontro)
-        nombre, sku, cambios["revisar"] = await resolver_nombre(api, {"tipo": tipo, "producto": cambio["producto"]})
-        cambios.update(sku=sku, producto=nombre if sku else "")
+        nombre, sku, dux, cambios["revisar"] = await resolver_nombre(
+            context.application.bot_data, {"tipo": tipo, "producto": cambio["producto"], "cantidad": cambio["cantidad"]})
+        cambios.update(sku=sku, producto=dux if sku else "")
     cantidad = cambio["cantidad"] or item["cantidad"]
+    if cambio["producto"]:
+        cantidad = cantidad_real(cantidad, dux)
     texto = armar_texto(tipo, nombre, cantidad)
     sucursal = cambio["sucursal"] or item["sucursal"]
     resultado = await api.editar(item["id"], texto=texto, lista=TIPO_LISTA[tipo], sucursal=sucursal, **cambios)
@@ -525,6 +544,7 @@ async def iniciar_api(application):
     datos["ia_cliente"] = ia_cliente
     datos["entender"] = lambda texto, dia, lote: ia.entender(texto, dia, lote, ia_cliente, datos["deepseek"])
     datos["transcribir"] = lambda audio, nombre: ia.transcribir(audio, nombre, ia_cliente, datos["groq"])
+    datos["elegir"] = lambda dicho, candidatos: ia.elegir(dicho, candidatos, ia_cliente, datos["deepseek"])
     datos["cola"] = leer_cola(datos["datos"])
 
 

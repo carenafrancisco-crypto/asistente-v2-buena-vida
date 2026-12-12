@@ -67,6 +67,14 @@ def elegir_producto(candidatos: list[dict]) -> dict | None:
     return candidatos[0] if primero >= 0.9 and segundo < primero - 0.1 else None
 
 
+def cantidad_real(cantidad: str | None, nombre: str) -> str | None:
+    """"250" + "EL NOGAL MIEL 250G": el 250 era el tamano del envase, no 250 unidades -> "1"."""
+    if not cantidad or not cantidad.strip().isdigit():
+        return cantidad
+    tamano = re.compile(rf"(?:\bx\s*{cantidad.strip()}\b|\b{cantidad.strip()}\s*(?:g|gr|grs|cc|ml|kg|l|lt)\b)")
+    return "1" if tamano.search(_limpio(nombre)) else cantidad
+
+
 def armar_texto(tipo: str, nombre: str, cantidad: str | None) -> str:
     nombre = nombre[:1].upper() + nombre[1:]
     if tipo in ("retiro", "vencido"):
