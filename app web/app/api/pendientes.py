@@ -27,6 +27,9 @@ class Anotar(BaseModel):
     quien: str = ""
     fecha: date | None = None  # dia en que paso, si no es hoy ("ayer me lleve...")
     revisar: bool = False  # el bot no encontro el producto exacto en la planilla
+    sku: str = ""  # producto de la planilla que encontro el bot (sin dudas)
+    producto: str = ""
+    llevo: str | None = None  # None = por el nombre de quien anoto; "" = no es dueno (lo sabe el bot por el rol)
 
     @field_validator("texto")
     @classmethod
@@ -48,6 +51,8 @@ class Editar(BaseModel):
     sucursal: Sucursal | None = None
     fecha: date | None = None
     revisar: bool | None = None
+    sku: str | None = None  # el bot corrigio el producto ("" = ya no se sabe cual es)
+    producto: str | None = None
 
     @field_validator("texto")
     @classmethod
@@ -67,7 +72,8 @@ def anotar(body: Anotar) -> dict:
     else:
         datos = clasificar(body.texto)
     item, nuevo = store.crear(datos["texto"], datos["lista"], datos["sucursal"], body.origen, frase=body.texto,
-                              quien=body.quien, fecha=body.fecha.isoformat() if body.fecha else "", revisar=body.revisar)
+                              quien=body.quien, fecha=body.fecha.isoformat() if body.fecha else "", revisar=body.revisar,
+                              sku=body.sku.strip(), producto=body.producto.strip(), llevo=body.llevo)
     return {"item": item, "nuevo": nuevo}
 
 

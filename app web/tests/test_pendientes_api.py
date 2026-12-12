@@ -231,3 +231,14 @@ def test_elegir_producto_y_el_bot_lo_reconoce(monkeypatch, sesion):
     todos = client.get("/api/productos/buscar", params={"q": "poroto", "todos": True}, headers=h).json()["items"]
     assert "1" in [p["sku"] for p in todos] and "5" in [p["sku"] for p in todos]
     assert post({"llevo": "Tati"}, ruta=f"/api/pendientes/{item['id']}/editar").json()["item"]["llevo"] == "Tati"
+
+
+def test_el_bot_manda_sku_y_corrige():
+    item = post({"texto": "1 YERBA AJEDREZ X100G", "lista": "retiros", "sucursal": "san-jorge", "origen": "telegram",
+                 "quien": "Franco Perez", "llevo": "", "sku": "1651", "producto": "YERBA AJEDREZ X100G"}).json()["item"]
+    assert (item["sku"], item["revisar"], item["llevo"]) == ("1651", 0, "")
+    r = post({"texto": "1 Mate cocido", "sku": "", "producto": "", "revisar": True},
+             ruta=f"/api/pendientes/{item['id']}/editar").json()["item"]
+    assert (r["sku"], r["producto"], r["revisar"]) == ("", "", 1)
+    viejo = post({"texto": "1 Yogur", "lista": "retiros", "sucursal": "san-jorge", "quien": "Francisco"}).json()["item"]
+    assert viejo["llevo"] == "Fran"  # sin llevo (Alexa, bot viejo): como antes

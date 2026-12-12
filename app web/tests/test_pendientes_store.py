@@ -181,3 +181,31 @@ def test_dos_conexiones_a_una_base_vieja_no_chocan(tmp_path):
     for h in hilos: h.start()
     for h in hilos: h.join()
     assert errores == [] and len(store.duenos()) == 3
+
+
+def test_el_bot_manda_el_producto_y_si_es_dueno():
+    # el bot encontro el producto sin dudas: queda con su codigo, sin aprenderlo (aprender es solo de una persona)
+    a, _ = store.crear("1 YERBA AJEDREZ X100G", "retiros", "san-jorge", "telegram", quien="Francisco Carena",
+                       revisar=True, sku="1651", producto="YERBA AJEDREZ X100G")
+    assert (a["sku"], a["producto"], a["revisar"], a["llevo"]) == ("1651", "YERBA AJEDREZ X100G", 0, "Fran")
+    assert store.aprendido("yerba ajedrez x100g") is None
+    # lo elegido por una persona manda sobre lo que encontro el bot
+    b, _ = store.crear("1 Pan murke", "retiros", "san-jorge", "telegram", revisar=True)
+    store.elegir_producto(b["id"], "772", "PAN MURKE LINO X500G")
+    c, _ = store.crear("2 Pan murke", "vencidos", "san-jorge", "telegram", sku="9", producto="OTRO")
+    assert c["sku"] == "772"
+    # empleado que se llama parecido a un dueno: el bot dice que no es dueno
+    d, _ = store.crear("1 Yogur", "retiros", "san-jorge", "telegram", quien="Franco Perez", llevo="")
+    assert d["llevo"] == ""
+    # faltantes no guardan producto aunque lo manden
+    e, _ = store.crear("Avena", "faltantes", "san-jorge", "telegram", sku="1", producto="AVENA")
+    assert (e["sku"], e["producto"]) == ("", "")
+
+
+def test_corregir_cambia_o_borra_el_producto():
+    a, _ = store.crear("1 YERBA AJEDREZ X100G", "retiros", "san-jorge", "telegram", sku="1651",
+                       producto="YERBA AJEDREZ X100G")
+    b = store.editar(a["id"], texto="1 Mate cocido", sku="", producto="", revisar=1)
+    assert (b["sku"], b["producto"], b["revisar"]) == ("", "", 1)
+    c = store.editar(a["id"], texto="1 YOGUR X190G", sku="55", producto="YOGUR X190G", revisar=0)
+    assert (c["sku"], c["producto"], c["revisar"]) == ("55", "YOGUR X190G", 0)

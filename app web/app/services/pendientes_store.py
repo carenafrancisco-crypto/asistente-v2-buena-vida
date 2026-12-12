@@ -89,8 +89,11 @@ def _uno(c: sqlite3.Connection, item_id: int) -> dict | None:
 
 
 def crear(texto: str, lista: str, sucursal: str, origen: str, frase: str = "", quien: str = "",
-          fecha: str = "", revisar: bool = False) -> tuple[dict, bool]:
-    """frase = lo que dijeron tal cual (texto es la version limpia). Dos personas distintas no se pisan."""
+          fecha: str = "", revisar: bool = False, sku: str = "", producto: str = "",
+          llevo: str | None = None) -> tuple[dict, bool]:
+    """frase = lo que dijeron tal cual (texto es la version limpia). Dos personas distintas no se pisan.
+    sku/producto = lo que el bot encontro en la planilla. llevo None = se deduce del nombre de quien anoto;
+    "" = no es dueno (el bot sabe el rol: un empleado "Franco" no es "Fran")."""
     ahora = datetime.now()
     desde = (ahora - timedelta(seconds=REPETIDO_SEG)).strftime(_FMT)
     with _conectar() as c:
@@ -100,12 +103,18 @@ def crear(texto: str, lista: str, sucursal: str, origen: str, frase: str = "", q
             " AND creado >= ? ORDER BY id DESC LIMIT 1", (texto, lista, sucursal, quien, desde)).fetchone()
         if fila:
             return _uno(c, fila["id"]), False
-        llevo = _dueno_de(c, quien, sucursal) if lista == "retiros" else ""
-        sku = producto = ""
-        if lista in INTERNAS:  # producto ya elegido antes (lo dicho o el nombre de la planilla): queda con su codigo
+        if lista != "retiros":
+            llevo = ""
+        elif llevo is None:
+            llevo = _dueno_de(c, quien, sucursal)
+        if lista not in INTERNAS or not (sku and producto):
+            sku = producto = ""
+        if lista in INTERNAS:  # elegido antes por una persona (lo dicho o el nombre de la planilla): manda eso
             fila = c.execute("SELECT sku, nombre FROM aprendidos WHERE dicho = ?", (dicho(texto),)).fetchone()
             if fila:
-                sku, producto, revisar = fila["sku"], fila["nombre"], False
+                sku, producto = fila["sku"], fila["nombre"]
+        if sku:
+            revisar = False
         cur = c.execute("INSERT INTO pendientes (texto, frase, lista, sucursal, origen, creado, quien, fecha, revisar, llevo,"
                         " sku, producto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                         (texto, frase, lista, sucursal, origen, ahora.strftime(_FMT), quien, fecha, int(revisar), llevo,
@@ -138,9 +147,9 @@ def cerrar(item_id: int, quien: str) -> dict | None:
 
 
 def editar(item_id: int, **cambios: str) -> dict | None:
-    """Corrige en el lugar (texto, lista, sucursal, fecha, revisar, llevo). None si no existe."""
+    """Corrige en el lugar (texto, lista, sucursal, fecha, revisar, llevo, sku, producto). None si no existe."""
     cambios = {k: v for k, v in cambios.items()
-               if k in ("texto", "lista", "sucursal", "fecha", "revisar", "llevo") and v is not None}
+               if k in ("texto", "lista", "sucursal", "fecha", "revisar", "llevo", "sku", "producto") and v is not None}
     with _conectar() as c:
         if cambios:
             c.execute(f"UPDATE pendientes SET {', '.join(f'{k} = ?' for k in cambios)} WHERE id = ?",
