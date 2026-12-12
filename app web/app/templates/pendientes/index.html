@@ -41,5 +41,19 @@
 </div>
 <div class="pend-grid" id="pend-retiros"><div class="hint-row">Cargando...</div></div>
 
-<script src="{{ url_for('static', path='/js/pendientes.js') }}?v=20261212a"></script>
+<div class="page-title">
+  <h2>Duenos</h2>
+  <span class="sub">Los que pueden llevarse cosas para consumo propio, por sucursal. Aparecen en "Se lo llevo".</span>
+</div>
+<div id="pend-duenos"></div>
+<form class="controls" id="dueno-form">
+  <input type="text" id="dueno-nombre" placeholder="Nombre, ej: Tati" autocomplete="off">
+  <select id="dueno-suc">
+    <option value="san-jorge">San Jorge</option>
+    <option value="el-trebol">El Trebol</option>
+  </select>
+  <button class="btn ghost" type="submit">Agregar dueno</button>
+</form>
+
+<script src="{{ url_for('static', path='/js/pendientes.js') }}?v=20261212b"></script>
 {% endblock %}
