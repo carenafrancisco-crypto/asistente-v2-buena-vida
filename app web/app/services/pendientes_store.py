@@ -37,17 +37,27 @@ def db_path() -> Path:
 def _conectar() -> sqlite3.Connection:
     c = sqlite3.connect(db_path())
     c.row_factory = sqlite3.Row
-    c.execute(_ESQUEMA)
-    hay = {f["name"] for f in c.execute("PRAGMA table_info(pendientes)")}
-    for col, tipo in _COLUMNAS_NUEVAS.items():  # bases viejas del servidor
-        if col not in hay:
-            c.execute(f"ALTER TABLE pendientes ADD COLUMN {col} {tipo}")
-    if not c.execute("SELECT 1 FROM sqlite_master WHERE name = 'duenos'").fetchone():  # solo al crearla: borrar todos vale
-        c.execute(_DUENOS)
-        c.executemany("INSERT INTO duenos (nombre, sucursal) VALUES (?, ?)", _DUENOS_INICIALES)
-    c.execute(_APRENDIDOS)
-    c.commit()  # que crear() pueda abrir su BEGIN IMMEDIATE
+    if _falta_preparar(c):  # bases viejas del servidor: una sola conexion prepara, las demas esperan y ven lo hecho
+        c.execute("BEGIN IMMEDIATE")
+        c.execute(_ESQUEMA)
+        hay = {f["name"] for f in c.execute("PRAGMA table_info(pendientes)")}
+        for col, tipo in _COLUMNAS_NUEVAS.items():
+            if col not in hay:
+                c.execute(f"ALTER TABLE pendientes ADD COLUMN {col} {tipo}")
+        if not c.execute("SELECT 1 FROM sqlite_master WHERE name = 'duenos'").fetchone():  # solo al crearla: borrar todos vale
+            c.execute(_DUENOS)
+            c.executemany("INSERT INTO duenos (nombre, sucursal) VALUES (?, ?)", _DUENOS_INICIALES)
+        c.execute(_APRENDIDOS)
+        c.commit()  # que crear() pueda abrir su BEGIN IMMEDIATE
     return c
+
+
+def _falta_preparar(c: sqlite3.Connection) -> bool:
+    tablas = {f["name"] for f in c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+    if not {"pendientes", "duenos", "aprendidos"} <= tablas:
+        return True
+    hay = {f["name"] for f in c.execute("PRAGMA table_info(pendientes)")}
+    return not set(_COLUMNAS_NUEVAS) <= hay
 
 
 def normalizar(frase: str) -> str:
@@ -68,7 +78,7 @@ def _dueno_de(c: sqlite3.Connection, quien: str, sucursal: str) -> str:
         return ""
     for d in c.execute("SELECT nombre FROM duenos WHERE sucursal = ? ORDER BY id", (sucursal,)):
         n = normalizar(d["nombre"])
-        if n and (primero.startswith(n) or n.startswith(primero)):
+        if n and primero.startswith(n):  # "francisco" ~ "fran"; un nombre corto ("t") no alcanza
             return d["nombre"]
     return ""
 
@@ -152,8 +162,12 @@ def elegir_producto(item_id: int, sku: str, nombre: str) -> dict | None:
         if not item:
             return None
         c.execute("UPDATE pendientes SET sku = ?, producto = ?, revisar = 0 WHERE id = ?", (sku, nombre, item_id))
-        # lo que dijeron y el nombre de la planilla: asi el bot lo reconoce y el renglon nuevo ya trae el codigo
-        for clave in {dicho(item["texto"]), normalizar(nombre)} - {""}:
+        # lo que dijeron y el nombre de la planilla: asi el bot lo reconoce y el renglon nuevo ya trae el codigo.
+        # Si el texto ya era un nombre de la planilla (el bot lo reconocio solo), no se pisa ese nombre con otro codigo.
+        claves = {normalizar(nombre)}
+        if item["revisar"] or item["sku"]:
+            claves.add(dicho(item["texto"]))
+        for clave in claves - {""}:
             c.execute("INSERT INTO aprendidos (dicho, sku, nombre, creado) VALUES (?, ?, ?, ?) ON CONFLICT(dicho) DO UPDATE"
                       " SET sku = excluded.sku, nombre = excluded.nombre, creado = excluded.creado",
                       (clave, sku, nombre, datetime.now().strftime(_FMT)))

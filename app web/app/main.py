@@ -29,6 +29,11 @@ PILOTO_ESCRIBE = re.compile(r"^(/api/sync/run|/orders/export|/api/planillas/[A-Z
 def piloto_puede(request: Request) -> bool:
     return request.method in ("GET", "HEAD") or bool(PILOTO_ESCRIBE.match(request.url.path))
 
+def alexa_puede(request: Request) -> bool:
+    """Alexa y el bot anotan y corrigen; duenos y productos aprendidos se cambian solo con sesion (pantalla)."""
+    path = request.url.path
+    return request.method in ("GET", "HEAD") or not (path.startswith("/api/pendientes/duenos") or path.endswith("/producto"))
+
 app = FastAPI(
     title=settings.app_name,
     debug=settings.app_debug,
@@ -44,7 +49,7 @@ async def require_login(request: Request, call_next):
             or session_user(s, request.cookies.get(COOKIE))
             or (pilot_ok(s, request.headers.get("x-bv-token")) and piloto_puede(request))
             or ((path in ("/api/pendientes", "/api/productos/buscar") or path.startswith("/api/pendientes/"))
-                and alexa_ok(s, request.headers.get("x-alexa-token")))):
+                and alexa_puede(request) and alexa_ok(s, request.headers.get("x-alexa-token")))):
         return await call_next(request)
     if request.method == "GET" and not path.startswith("/api/"):
         destino = path + (f"?{request.url.query}" if request.url.query else "")

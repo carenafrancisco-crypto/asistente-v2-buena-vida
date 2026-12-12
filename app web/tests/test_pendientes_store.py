@@ -149,3 +149,35 @@ def test_elegir_producto_aprende():
 def test_dicho_saca_la_cantidad():
     assert [store.dicho(t) for t in ("500 G Yerba", "1 Lentejas", "2 kg Avena", "Karnevil")] == [
         "yerba", "lentejas", "avena", "karnevil"]
+
+
+def test_nombre_corto_o_parecido_no_es_dueno():
+    a, _ = store.crear("1 Yogur", "retiros", "san-jorge", "telegram", quien="T")
+    b, _ = store.crear("1 Queso", "retiros", "el-trebol", "telegram", quien="Me")
+    assert (a["llevo"], b["llevo"]) == ("", "")
+
+
+def test_corregir_un_nombre_de_planilla_no_lo_pisa():
+    # el bot reconocio solo "YOGUR FRUTILLA X190G"; elegir otro no cambia el codigo de ese nombre
+    item, _ = store.crear("1 YOGUR FRUTILLA X190G", "retiros", "san-jorge", "telegram")
+    store.elegir_producto(item["id"], "55", "YOGUR DURAZNO X190G")
+    assert store.aprendido("yogur frutilla x190g") is None
+    assert store.aprendido("yogur durazno x190g")["sku"] == "55"
+
+
+def test_dos_conexiones_a_una_base_vieja_no_chocan(tmp_path):
+    with sqlite3.connect(store.db_path()) as c:  # base vieja: sin columnas ni tablas nuevas
+        c.execute("CREATE TABLE pendientes (id INTEGER PRIMARY KEY AUTOINCREMENT, texto TEXT NOT NULL, frase TEXT NOT NULL"
+                  " DEFAULT '', lista TEXT NOT NULL, sucursal TEXT NOT NULL, origen TEXT NOT NULL, creado TEXT NOT NULL,"
+                  " estado TEXT NOT NULL DEFAULT 'abierto', cerrado_por TEXT, cerrado TEXT)")
+    import threading
+    errores = []
+    def uno():
+        try:
+            store.listar()
+        except Exception as e:
+            errores.append(e)
+    hilos = [threading.Thread(target=uno) for _ in range(6)]
+    for h in hilos: h.start()
+    for h in hilos: h.join()
+    assert errores == [] and len(store.duenos()) == 3

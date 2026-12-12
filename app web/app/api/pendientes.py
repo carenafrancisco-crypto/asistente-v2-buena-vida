@@ -98,6 +98,14 @@ class Producto(BaseModel):
     sku: str
     nombre: str
 
+    @field_validator("sku", "nombre")
+    @classmethod
+    def no_vacio(cls, v: str) -> str:
+        v = " ".join(v.split())
+        if not v:
+            raise ValueError("vacio")
+        return v
+
 
 class Dueno(BaseModel):
     nombre: str
@@ -132,7 +140,7 @@ def sacar_dueno(dueno_id: int) -> dict:
 @router.post("/{item_id}/producto")
 def elegir_producto(item_id: int, body: Producto) -> dict:
     """Que producto de la planilla es; la app lo aprende para la proxima vez."""
-    item = store.elegir_producto(item_id, body.sku.strip(), body.nombre.strip())
+    item = store.elegir_producto(item_id, body.sku, body.nombre)
     if not item:
         raise HTTPException(404, "No existe")
     return {"item": item}
@@ -158,7 +166,11 @@ def buscar(q: str = "", limite: int = 8, todos: bool = False) -> dict:
     if not q.strip():
         return {"items": []}
     limite = max(1, min(limite, 20))
-    aprendido = store.aprendido(q)
+    try:
+        aprendido = store.aprendido(q)
+    except Exception:  # la base no deja a la busqueda sin respuesta
+        log.exception("No se pudo leer lo aprendido")
+        aprendido = None
     primero = [{**aprendido, "puntos": 9, "aprendido": True}] if aprendido else []
     if primero and not todos:  # ya lo eligieron a mano: va solo, asi el bot lo toma sin dudar
         return {"items": primero}
