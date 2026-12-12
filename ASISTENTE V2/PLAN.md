@@ -363,6 +363,12 @@ nombre; (b) el bot manda el sku que ya encontro (hoy lo pierde: renglones recono
 (c) textos del bot todavia dicen "Se llevaron (cuenta TATIANA CANETI)" y "Vencidos" -> pasar a los nombres nuevos.
 PENDIENTE (Francisco 12/12): usar el sku de los vencidos para calibrar el stock ideal (hoy solo se guarda; el piloto y
 el ideal no lo leen todavia).
+MEJORA A FUTURO BOT (Francisco 12/12): TAREAS PARA EMPLEADOS. Tati o Francisco (y Mela solo si ellos se lo habilitan)
+le arman a un empleado una lista de tareas. El empleado escribe "que tengo que hacer hoy?" / "mis pendientes" y el bot le
+despliega su lista; las tacha de a una a medida que las hace (ej: "pasar la bolsa de tutuca de X a Y", "hacer el control
+de stock aleatorio"). Algunas tareas abren una micro app desde el mismo chat (ej: control aleatorio de stock, ya charlado)
+y al terminar vuelve a la lista. A pensar: tareas de una vez vs repetidas (todos los dias/lunes), quien ve si se hizo,
+aviso si queda sin hacer. Va despues de cargar en Dux.
 MEJORA A FUTURO (Francisco 12/12, para vender la app): en "Llevado por duenos" elegir de la lista de clientes de Dux
 a quien se le carga cada cosa (hoy fijo: Tati -> TATIANA CANETI id 6344589; Melani -> su cuenta). Que cada negocio
 configure sus duenos y sus cuentas de Dux, sin tocar codigo.
