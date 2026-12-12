@@ -363,6 +363,10 @@ columna llevo (se llena sola si anota un dueno: primer nombre empieza con el del
 ANTES DEL PASO 2 (cargar en Dux): (a) llevo por ROL desde el bot (equipo.py sabe quien es Tati/Francisco/socia), no por
 nombre; (b) el bot manda el sku que ya encontro (hoy lo pierde: renglones reconocidos quedan "falta elegir producto");
 (c) textos del bot todavia dicen "Se llevaron (cuenta TATIANA CANETI)" y "Vencidos" -> pasar a los nombres nuevos.
+12/12 HECHOS a, b, c en rama feat/bot-sku-rol (NO publicado): la app acepta sku/producto/llevo al anotar y sku/producto
+al corregir; lo elegido por una persona (aprendidos) manda sobre lo del bot; el bot nunca ensena. Empleado -> llevo "" (un
+"Franco" no queda como Fran). Corregir el producto cambia o borra el codigo (no queda un sku viejo para Dux). Cola vieja sin
+sku sube igual. pytest app 171, bot 44. PUBLICAR: primero la app, despues el bot (con OK de Francisco). Despues: paso 2.
 PENDIENTE (Francisco 12/12): usar el sku de los vencidos para calibrar el stock ideal (hoy solo se guarda; el piloto y
 el ideal no lo leen todavia).
 MEJORA A FUTURO BOT (Francisco 12/12): TAREAS PARA EMPLEADOS. Tati o Francisco (y Mela solo si ellos se lo habilitan)
