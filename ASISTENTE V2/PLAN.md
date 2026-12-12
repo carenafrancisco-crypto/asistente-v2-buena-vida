@@ -354,9 +354,11 @@ RESPUESTAS Francisco 12/12 (B-001/2/3): (1) descuento 20% por defecto sobre "SOB
 SU cuenta (buscar con GET su id_cliente en Dux y un comprobante X de suc 2: pto vta, deposito 10754, vendedor).
 (3) Cantidad = unidades de la presentacion del producto en Dux: AJEDREZ X100G y se llevan 500 g -> ctd 5. Depende del
 producto: el bot/app convierte gramos a unidades segun el tamano del nombre (X100G, X500G, X1KG...).
-HECHO 12/12 rama feat/llevado-duenos (sin publicar): pantalla Pendientes con "Llevado por duenos (consumo propio)" y
+HECHO 12/12 rama feat/llevado-duenos, PUBLICADO 12/12 10:25 (OK Francisco; main 7a51f37; auditoria Opus 0 graves,
+6 riesgos chicos arreglados; backups src.bak-20261212-1024 y *.sqlite.bak-20261212-1024; verificado: 5 retiros + 1 vencido
++ 2 pendientes intactos, duenos creados, /health 200, POST duenos sin sesion 401, el bot busca y lee). Detalle: pantalla Pendientes con "Llevado por duenos (consumo propio)" y
 "Productos que vencieron", etiqueta de origen (Alexa/Telegram/A mano), tabla duenos editable (Tati, Fran SJ; Mela ET),
-columna llevo (se llena sola si anota un dueno, por PRIMER NOMBRE: "Franco" tambien daria Fran), columnas sku/producto
+columna llevo (se llena sola si anota un dueno: primer nombre empieza con el del dueno; "Franco" tambien daria Fran), columnas sku/producto
 + buscador que aprende (tabla aprendidos; /api/productos/buscar devuelve lo aprendido solo -> el bot lo toma).
 ANTES DEL PASO 2 (cargar en Dux): (a) llevo por ROL desde el bot (equipo.py sabe quien es Tati/Francisco/socia), no por
 nombre; (b) el bot manda el sku que ya encontro (hoy lo pierde: renglones reconocidos quedan "falta elegir producto");
