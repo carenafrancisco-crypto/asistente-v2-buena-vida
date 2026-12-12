@@ -8,6 +8,7 @@ from pathlib import Path
 
 NOMBRE_ROL = {"admin": "Administra", "carga": "Carga en Dux", "socia": "Socia", "empleado": "Empleado"}
 MANDAN = ("admin", "carga")  # Francisco y Tati: acceso total
+DUENOS = ("admin", "carga", "socia")  # lo que se llevan va a su cuenta; los empleados no
 
 
 def nuevo(admins: set[int], carga: int | None) -> dict:

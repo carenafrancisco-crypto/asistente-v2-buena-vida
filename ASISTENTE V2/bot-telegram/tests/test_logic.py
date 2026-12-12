@@ -96,9 +96,9 @@ def test_reglas_de_respaldo():
 
 
 def test_elegir_producto_solo_sin_dudas():
-    assert elegir_producto([{"nombre": "POROTO ADUKI X100G", "puntos": 1.7}, {"nombre": "WAKAS", "puntos": 0.6}]) == "POROTO ADUKI X100G"
+    assert elegir_producto([{"nombre": "POROTO ADUKI X100G", "puntos": 1.7}, {"nombre": "WAKAS", "puntos": 0.6}])["nombre"] == "POROTO ADUKI X100G"
     assert elegir_producto([{"nombre": "HELENA TARTA", "puntos": 1.7}, {"nombre": "FAYETTE TARTA", "puntos": 1.6}]) is None
-    assert elegir_producto([{"nombre": "A", "puntos": 0.95}, {"nombre": "B", "puntos": 0.7}]) == "A"
+    assert elegir_producto([{"nombre": "A", "puntos": 0.95}, {"nombre": "B", "puntos": 0.7}])["nombre"] == "A"
     assert elegir_producto([{"nombre": "A", "puntos": 0.89}, {"nombre": "B", "puntos": 0.89}]) is None
     assert elegir_producto([]) is None
 

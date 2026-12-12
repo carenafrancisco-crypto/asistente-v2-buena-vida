@@ -170,7 +170,7 @@ def test_alguien_nuevo_pide_entrar_y_francisco_lo_deja_como_empleado():
         e.update.effective_user.id = 99
         e.context.user_data = e.context.application.user_data[99]
         texto, _ = await escribir(e, "me lleve 2 alfajores")
-        assert "Se llevaron (El Tr\u00e9bol): 2 Alfajores" in texto
+        assert "Llevado por due\u00f1os (El Tr\u00e9bol): 2 Alfajores" in texto
         texto, botones = await tocar(e, "eq:99:socia:")  # solo Francisco y Tati deciden
         assert texto == SOLO_JEFES
         texto, _ = await tocar(e, "cg:1")  # los empleados no cargan en Dux
@@ -266,9 +266,9 @@ def test_varias_cosas_primera_vez_pregunta_sucursal_y_despues_la_recuerda():
         assert app.items == {}
         texto, botones = await tocar(e, "su:san-jorge")
         assert botones == ["d:1", "k:1", "z:1"]
-        assert "Se llevaron (San Jorge): 2 Yogures" in texto and "Falta (El Trébol): POROTO ADUKI X100G" in texto
+        assert "Llevado por due\u00f1os (San Jorge): 2 Yogures" in texto and "Falta (El Trébol): POROTO ADUKI X100G" in texto
         texto, _ = await escribir(e, "se vencio 1 budin")  # ya sabe la sucursal: no pregunta
-        assert "Vencidos (San Jorge): 1 Budin (del 10/12)" in texto
+        assert "Venci\u00f3 (San Jorge): 1 Budin (del 10/12)" in texto
         return texto
 
     correr(e, pasos)
@@ -293,7 +293,7 @@ def test_corregir_borrar_y_cambiar_sucursal_en_el_lugar():
         assert "Tarta" not in texto
         texto, _ = await tocar(e, "z:1")
         texto, _ = await tocar(e, "zs:1:el-trebol")
-        assert "Se llevaron (El Trébol): 3 Yogures" in texto
+        assert "Llevado por due\u00f1os (El Trébol): 3 Yogures" in texto
         texto, _ = await tocar(e, "k:1")
         assert texto == CORREGIR
         texto, _ = await tocar(e, "d:1")
@@ -312,11 +312,11 @@ def test_si_la_ia_falla_usa_reglas_y_si_no_pregunta_que_es():
 
     async def pasos():
         texto, _ = await escribir(e, "me lleve 2 budines")
-        assert "Se llevaron (El Trébol): 2 Budines" in texto
+        assert "Llevado por due\u00f1os (El Trébol): 2 Budines" in texto
         texto, botones = await escribir(e, "asdf qwer")
         assert "Qué es esto" in texto and botones == ["q:retiro", "q:vencido", "q:faltante", "q:otro"]
         texto, _ = await tocar(e, "q:vencido")
-        assert "Vencidos (El Trébol): 1 Asdf qwer" in texto
+        assert "Venci\u00f3 (El Trébol): 1 Asdf qwer" in texto
 
     correr(e, pasos)
 
@@ -437,7 +437,7 @@ def test_audio_muestra_lo_que_escucho():
         return e.update.message.reply_text.await_args.args[0]
 
     texto = correr(e, pasos)
-    assert texto.startswith('Escuché: "se vencieron 2 budines"') and "Vencidos (San Jorge): 2 Budines" in texto
+    assert texto.startswith('Escuché: "se vencieron 2 budines"') and "Venci\u00f3 (San Jorge): 2 Budines" in texto
 
 
 def test_foto_dice_que_por_ahora_texto_y_audios():
@@ -529,7 +529,7 @@ def test_escribir_la_sucursal_en_vez_de_tocar_el_boton():
         texto, botones = await escribir(e, "no se")  # no es una sucursal: vuelve a preguntar, no pierde nada
         assert "sucursal" in texto and botones == ["su:san-jorge", "su:el-trebol"] and app.items == {}
         texto, _ = await escribir(e, "San Jorge")
-        assert "Se llevaron (San Jorge): 2 Yogures" in texto
+        assert "Llevado por due\u00f1os (San Jorge): 2 Yogures" in texto
 
     correr(e, pasos)
     assert len(app.anotados()) == 3 and e.context.user_data["sucursal"] == "san-jorge"
@@ -543,7 +543,7 @@ def test_contestar_que_es_escribiendo():
     async def pasos():
         await escribir(e, "asdf qwer")
         texto, _ = await escribir(e, "se vencio")
-        assert "Vencidos (El Tr\u00e9bol): 1 Asdf qwer" in texto
+        assert "Venci\u00f3 (El Tr\u00e9bol): 1 Asdf qwer" in texto
 
     correr(e, pasos)
 
@@ -556,3 +556,53 @@ def test_aviso_del_lunes_con_mucho_atrasado_entra_en_telegram():
     texto, botones = para_cargar(items, items)
     assert len(texto) <= 4096 and len(botones) <= 25
     assert "y 35 m\u00e1s en la app" in texto and "y 60 m\u00e1s en la app" in texto
+
+
+def C(renglon=1, producto=None, cantidad=None):
+    return {"renglon": renglon, "tipo": None, "producto": producto, "cantidad": cantidad, "sucursal": None}
+
+
+def cuerpos(app, ruta="/api/pendientes"):
+    return [p[2] for p in app.pedidos if p[1] == ruta and p[0] == "POST"]
+
+
+def test_manda_el_producto_que_encontro_y_si_es_dueno():
+    app = AppFalsa()
+    frases = {"me lleve poroto aduki": A("anotar", [R("retiro", "poroto aduki", "1", "san-jorge")])}
+    jefe = escenario(app, frases)  # Francisco (admin)
+    correr(jefe, lambda: escribir(jefe, "me lleve poroto aduki"))
+    empleado = escenario(app, frases, user_id=99)
+    empleado.context.application.bot_data["equipo"]["miembros"]["99"] = {"nombre": "Franco", "rol": "empleado",
+                                                                         "sucursal": "san-jorge"}
+    correr(empleado, lambda: escribir(empleado, "me lleve poroto aduki"))
+    a, b = cuerpos(app)
+    assert (a["sku"], a["producto"], a.get("revisar", False)) == ("1", "POROTO ADUKI X100G", False)
+    assert "llevo" not in a and b["llevo"] == ""  # dueno: la app pone cual; empleado: nadie
+
+
+def test_corregir_el_producto_cambia_o_borra_el_codigo():
+    app = AppFalsa()
+    e = escenario(app, {"me lleve poroto aduki": A("anotar", [R("retiro", "poroto aduki", "1", "san-jorge")]),
+                        "no, era mate cocido": A("corregir", cambio=C(producto="mate cocido")),
+                        "no, era aduki": A("corregir", cambio=C(producto="aduki"))})
+
+    async def pasos():
+        await escribir(e, "me lleve poroto aduki")
+        await escribir(e, "no, era mate cocido")
+        await escribir(e, "no, era aduki")
+
+    correr(e, pasos)
+    otro, vuelve = cuerpos(app, "/api/pendientes/1/editar")
+    assert (otro["sku"], otro["producto"], otro["revisar"]) == ("", "", True)
+    assert (vuelve["sku"], vuelve["producto"], vuelve["revisar"]) == ("1", "POROTO ADUKI X100G", False)
+
+
+def test_cola_vieja_sin_codigo_sube_igual():
+    app = AppFalsa()
+    e = escenario(app)
+    e.context.application.bot_data["cola"] = [{"chat": 500, "usuario": 42, "quien": "Fran", "renglones": [
+        {"tipo": "retiro", "producto": "yogur", "cantidad": "2", "sucursal": "san-jorge", "fecha": "", "nombre": "yogur",
+         "revisar": True, "texto": "2 Yogur", "lista": "retiros"}]}]
+    correr(e, lambda: bot.subir_cola(e.context))
+    (cuerpo,) = cuerpos(app)
+    assert cuerpo["texto"] == "2 Yogur" and "sku" not in cuerpo and "llevo" not in cuerpo

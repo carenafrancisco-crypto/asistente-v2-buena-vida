@@ -120,11 +120,15 @@ def item_de_lote(item, renglon):
 
 
 async def resolver_nombre(api, renglon):
-    """Nombre de la planilla si no hay dudas. Si no, el de la persona y revisar=True (Tati elige en Dux)."""
+    """(nombre, sku, revisar). Producto de la planilla si no hay dudas; si no, lo que dijo la persona y
+    revisar=True (Tati elige el producto en la app)."""
     if renglon["tipo"] in ("retiro", "vencido", "faltante"):
-        nombre = elegir_producto(await api.buscar(renglon["producto"]))
-        return nombre or renglon["producto"], nombre is None and renglon["tipo"] != "faltante"
-    return renglon["producto"], False
+        producto = elegir_producto(await api.buscar(renglon["producto"]))
+        if producto:
+            sku = str(producto.get("sku") or "") if renglon["tipo"] != "faltante" else ""
+            return producto["nombre"], sku, False
+        return renglon["producto"], "", renglon["tipo"] != "faltante"
+    return renglon["producto"], "", False
 
 
 async def anotar_renglones(update, context, renglones, escuche=""):
@@ -140,10 +144,12 @@ async def anotar_renglones(update, context, renglones, escuche=""):
     if any(not r["sucursal"] for r in renglones) and not ud.get("sucursal"):
         ud["espera"] = {"tipo": "sucursal", "renglones": renglones, "escuche": escuche}
         return pedir_sucursal(escuche)
+    dueno = (yo(update, context) or {}).get("rol") in eq.DUENOS
     for r in renglones:
         r["sucursal"] = r["sucursal"] or ud["sucursal"]
         if "nombre" not in r:
-            r["nombre"], r["revisar"] = await resolver_nombre(api, r)
+            r["nombre"], r["sku"], r["revisar"] = await resolver_nombre(api, r)
+        r["llevo"] = None if dueno else ""  # dueno: la app pone cual por el nombre; empleado: nadie
         r["texto"] = armar_texto(r["tipo"], r["nombre"], r["cantidad"])
         r["lista"] = TIPO_LISTA[r["tipo"]]
     quien = update.effective_user.full_name
@@ -154,7 +160,7 @@ async def anotar_renglones(update, context, renglones, escuche=""):
                 items.append(r["item"])
                 continue
             resultado = await api.anotar(r["texto"], r["lista"], r["sucursal"], f"telegram ({quien})", quien, r["fecha"],
-                                         r.get("revisar", False))
+                                         r.get("revisar", False), r.get("sku", ""), r["nombre"], r.get("llevo"))
             r["id"], r["item"] = resultado["item"]["id"], item_de_lote(resultado["item"], r)
             items.append(r["item"])
     except ApiError:
@@ -190,7 +196,8 @@ async def subir_cola(context):
             for r in entrada["renglones"]:
                 if not r.get("id"):
                     resultado = await api.anotar(r["texto"], r["lista"], r["sucursal"], f'telegram ({entrada["quien"]})',
-                                                 entrada["quien"], r["fecha"], r.get("revisar", False))
+                                                 entrada["quien"], r["fecha"], r.get("revisar", False),
+                                                 r.get("sku", ""), r.get("nombre", ""), r.get("llevo"))
                     r["id"], r["item"] = resultado["item"]["id"], item_de_lote(resultado["item"], r)
         except ApiError:
             guardar_cola(application)  # lo que si subio no se repite
@@ -232,8 +239,9 @@ async def corregir(context, cambio):
     tipo = cambio["tipo"] or item["tipo"]
     nombre = item["nombre"]
     cambios = {}
-    if cambio["producto"]:
-        nombre, cambios["revisar"] = await resolver_nombre(api, {"tipo": tipo, "producto": cambio["producto"]})
+    if cambio["producto"]:  # otro producto: el codigo viejo no sirve mas ("" si no se encontro)
+        nombre, sku, cambios["revisar"] = await resolver_nombre(api, {"tipo": tipo, "producto": cambio["producto"]})
+        cambios.update(sku=sku, producto=nombre if sku else "")
     cantidad = cambio["cantidad"] or item["cantidad"]
     texto = armar_texto(tipo, nombre, cantidad)
     sucursal = cambio["sucursal"] or item["sucursal"]

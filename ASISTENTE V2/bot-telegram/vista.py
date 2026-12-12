@@ -9,7 +9,7 @@ LISTAS = {
 SUCURSALES = {"san-jorge": "San Jorge", "el-trebol": "El Tr\u00e9bol"}
 ERROR_API = "No pude conectarme con la app. Proba de nuevo en un rato."
 PRIVADO = "Este bot es privado."
-NOMBRE_LISTA = {"retiros": "Se llevaron", "vencidos": "Vencidos", "faltantes": "Falta", "compras": "Comprar",
+NOMBRE_LISTA = {"retiros": "Llevado por due\u00f1os", "vencidos": "Venci\u00f3", "faltantes": "Falta", "compras": "Comprar",
                 "pagos": "Pagar", "tareas": "Tarea"}
 AYUDA = (
     "Escribime o mandame un audio como le hablarias a alguien, y lo anoto.\n"
@@ -82,7 +82,7 @@ def para_cargar(retiros: list[dict], vencidos: list[dict]) -> tuple[str, Filas]:
               f'{_cuantas(len(vencidos), "vencida", "vencidas")} para cargar en Dux.']
     botones = []
     lugar = MAX_PARA_CARGAR  # Telegram: hasta 4096 letras y unos 100 botones por mensaje
-    for titulo, items in (("Se llevaron (cuenta TATIANA CANETI):", retiros), ("Vencidos (dar de baja):", vencidos)):
+    for titulo, items in (("Llevado por due\u00f1os (consumo propio):", retiros), ("Productos que vencieron:", vencidos)):
         if not items:
             continue
         lineas.extend(("", titulo))

@@ -56,15 +56,15 @@ def reglas(texto: str) -> dict | None:
     return None
 
 
-def elegir_producto(candidatos: list[dict]) -> str | None:
-    """Nombre de la planilla solo si no hay dudas; si no, None (queda como lo dijeron)."""
+def elegir_producto(candidatos: list[dict]) -> dict | None:
+    """Producto de la planilla ({sku, nombre}) solo si no hay dudas; si no, None (queda como lo dijeron)."""
     dentro = [c for c in candidatos if c.get("puntos", 0) >= 1]
     if len(dentro) == 1:
-        return dentro[0]["nombre"]
+        return dentro[0]
     if dentro or not candidatos:
         return None
     primero, segundo = candidatos[0]["puntos"], candidatos[1]["puntos"] if len(candidatos) > 1 else 0
-    return candidatos[0]["nombre"] if primero >= 0.9 and segundo < primero - 0.1 else None
+    return candidatos[0] if primero >= 0.9 and segundo < primero - 0.1 else None
 
 
 def armar_texto(tipo: str, nombre: str, cantidad: str | None) -> str:
@@ -95,10 +95,16 @@ class PendientesAPI:
             raise ApiError("La app no respondio") from exc
 
     async def anotar(self, texto: str, lista: str = "", sucursal: str = "", origen: str = "telegram",
-                     quien: str = "", fecha: str = "", revisar: bool = False) -> dict:
+                     quien: str = "", fecha: str = "", revisar: bool = False, sku: str = "", producto: str = "",
+                     llevo: str | None = None) -> dict:
+        """sku/producto: el de la planilla, si se encontro sin dudas. llevo "" = no es dueno; None = que decida la app."""
         cuerpo = {"texto": texto, "origen": origen, "quien": quien}
         if revisar:
             cuerpo["revisar"] = True
+        if sku and producto:
+            cuerpo.update(sku=sku, producto=producto)
+        if llevo is not None:
+            cuerpo["llevo"] = llevo
         if lista and sucursal:
             cuerpo.update(lista=lista, sucursal=sucursal)
         if fecha:
