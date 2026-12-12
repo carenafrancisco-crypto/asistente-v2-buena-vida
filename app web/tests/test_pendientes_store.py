@@ -209,3 +209,21 @@ def test_corregir_cambia_o_borra_el_producto():
     assert (b["sku"], b["producto"], b["revisar"]) == ("", "", 1)
     c = store.editar(a["id"], texto="1 YOGUR X190G", sku="55", producto="YOGUR X190G", revisar=0)
     assert (c["sku"], c["producto"], c["revisar"]) == ("55", "YOGUR X190G", 0)
+
+
+def test_cambiar_lo_que_encontro_el_bot_no_ensena_mal():
+    a, _ = store.crear("1 YOGUR FRUTILLA X190G", "retiros", "san-jorge", "telegram", sku="54",
+                       producto="YOGUR FRUTILLA X190G")
+    store.elegir_producto(a["id"], "55", "YOGUR DURAZNO X190G")
+    assert store.aprendido("yogur frutilla x190g") is None
+    b, nuevo = store.crear("1 YOGUR FRUTILLA X190G", "retiros", "san-jorge", "telegram", quien="Otro", sku="54",
+                           producto="YOGUR FRUTILLA X190G")
+    assert nuevo and b["sku"] == "54"
+
+
+def test_corregir_desde_el_bot_respeta_lo_aprendido():
+    a, _ = store.crear("1 Pan murke lino", "retiros", "san-jorge", "telegram", revisar=True)
+    store.elegir_producto(a["id"], "B", "PAN MURKE LINO X500G")
+    b, _ = store.crear("1 Yogur", "retiros", "san-jorge", "telegram", revisar=True)
+    c = store.editar(b["id"], texto="1 Pan murke lino", sku="A", producto="PAN LINO MURKE", revisar=0)
+    assert (c["sku"], c["producto"]) == ("B", "PAN MURKE LINO X500G")

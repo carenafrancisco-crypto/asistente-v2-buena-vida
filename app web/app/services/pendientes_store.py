@@ -151,6 +151,10 @@ def editar(item_id: int, **cambios: str) -> dict | None:
     cambios = {k: v for k, v in cambios.items()
                if k in ("texto", "lista", "sucursal", "fecha", "revisar", "llevo", "sku", "producto") and v is not None}
     with _conectar() as c:
+        if cambios.get("sku") and cambios.get("texto"):  # el bot corrigio el producto: lo elegido por una persona manda
+            fila = c.execute("SELECT sku, nombre FROM aprendidos WHERE dicho = ?", (dicho(cambios["texto"]),)).fetchone()
+            if fila:
+                cambios.update(sku=fila["sku"], producto=fila["nombre"], revisar=0)
         if cambios:
             c.execute(f"UPDATE pendientes SET {', '.join(f'{k} = ?' for k in cambios)} WHERE id = ?",
                       [*cambios.values(), item_id])
@@ -173,8 +177,9 @@ def elegir_producto(item_id: int, sku: str, nombre: str) -> dict | None:
         c.execute("UPDATE pendientes SET sku = ?, producto = ?, revisar = 0 WHERE id = ?", (sku, nombre, item_id))
         # lo que dijeron y el nombre de la planilla: asi el bot lo reconoce y el renglon nuevo ya trae el codigo.
         # Si el texto ya era un nombre de la planilla (el bot lo reconocio solo), no se pisa ese nombre con otro codigo.
+        # Si el texto ya es el nombre de la planilla que habia (lo encontro el bot), ese nombre no se aprende con otro codigo.
         claves = {normalizar(nombre)}
-        if item["revisar"] or item["sku"]:
+        if (item["revisar"] or item["sku"]) and dicho(item["texto"]) != normalizar(item["producto"]):
             claves.add(dicho(item["texto"]))
         for clave in claves - {""}:
             c.execute("INSERT INTO aprendidos (dicho, sku, nombre, creado) VALUES (?, ?, ?, ?) ON CONFLICT(dicho) DO UPDATE"
