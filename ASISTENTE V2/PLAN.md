@@ -354,6 +354,15 @@ RESPUESTAS Francisco 12/12 (B-001/2/3): (1) descuento 20% por defecto sobre "SOB
 SU cuenta (buscar con GET su id_cliente en Dux y un comprobante X de suc 2: pto vta, deposito 10754, vendedor).
 (3) Cantidad = unidades de la presentacion del producto en Dux: AJEDREZ X100G y se llevan 500 g -> ctd 5. Depende del
 producto: el bot/app convierte gramos a unidades segun el tamano del nombre (X100G, X500G, X1KG...).
+HECHO 12/12 rama feat/llevado-duenos (sin publicar): pantalla Pendientes con "Llevado por duenos (consumo propio)" y
+"Productos que vencieron", etiqueta de origen (Alexa/Telegram/A mano), tabla duenos editable (Tati, Fran SJ; Mela ET),
+columna llevo (se llena sola si anota un dueno, por PRIMER NOMBRE: "Franco" tambien daria Fran), columnas sku/producto
++ buscador que aprende (tabla aprendidos; /api/productos/buscar devuelve lo aprendido solo -> el bot lo toma).
+ANTES DEL PASO 2 (cargar en Dux): (a) llevo por ROL desde el bot (equipo.py sabe quien es Tati/Francisco/socia), no por
+nombre; (b) el bot manda el sku que ya encontro (hoy lo pierde: renglones reconocidos quedan "falta elegir producto");
+(c) textos del bot todavia dicen "Se llevaron (cuenta TATIANA CANETI)" y "Vencidos" -> pasar a los nombres nuevos.
+PENDIENTE (Francisco 12/12): usar el sku de los vencidos para calibrar el stock ideal (hoy solo se guarda; el piloto y
+el ideal no lo leen todavia).
 MEJORA A FUTURO (Francisco 12/12, para vender la app): en "Llevado por duenos" elegir de la lista de clientes de Dux
 a quien se le carga cada cosa (hoy fijo: Tati -> TATIANA CANETI id 6344589; Melani -> su cuenta). Que cada negocio
 configure sus duenos y sus cuentas de Dux, sin tocar codigo.
