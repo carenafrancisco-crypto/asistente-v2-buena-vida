@@ -12,7 +12,7 @@ el sku del vencido sirve despues para calibrar el stock ideal). No carga nada en
       sku + nombre en el renglon (columnas sku, producto) y lo aprende (tabla aprendidos: lo que dijeron -> producto).
       La proxima vez el bot ya lo reconoce solo (el buscador devuelve primero lo aprendido).
 - [x] 5. Tests (store, API) + probar en navegador compu y 390px. Commit + push por paso. Publicar: con OK de Francisco.
-      HECHO 12/12: pytest 166 ok (app) + 41 (bot). Navegador compu y 390px sobre base de prueba: dueno sale solo
+      HECHO 12/12: pytest 164 ok (app) + 41 (bot). Navegador compu y 390px sobre base de prueba: dueno sale solo
       (Francisco -> Fran), buscador encuentra en la planilla real, elegir guarda y el buscador del bot devuelve lo
       aprendido; sin desborde. Falta: publicar (OK de Francisco).
 
