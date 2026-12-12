@@ -1,8 +1,9 @@
 # 2026-12-12 - Pendientes: "Llevado por duenos" claro (rama feat/llevado-duenos)
 
-Pedido Francisco 12/12. Solo la parte "Llevado por duenos" (Vencidos queda como esta). No carga nada en Dux todavia.
+Pedido Francisco 12/12. "Llevado por duenos" + "Productos que vencieron" (este con el mismo buscador y aprendizaje:
+el sku del vencido sirve despues para calibrar el stock ideal). No carga nada en Dux todavia.
 - [ ] 1. Nombres y origen: "Se llevaron" -> "Llevado por duenos (consumo propio)". Cada bloque dice de donde viene:
-      Faltantes/Compras/Pagos/Tareas = Alexa y anotado a mano; Llevado por duenos/Vencidos = bot de Telegram.
+      Faltantes/Compras/Pagos/Tareas = Alexa, Telegram o a mano; Llevado por duenos/Productos que vencieron = Telegram.
       Cada renglon con etiqueta chica "Alexa" / "Telegram" / "A mano".
 - [ ] 2. Duenos: tabla duenos (nombre, sucursal) editable en la pantalla. Arranca: Tati y Fran (San Jorge), Mela (El Trebol).
 - [ ] 3. Cada renglon: "Se lo llevo: [Tati v]" (lista de duenos de esa sucursal). Columna nueva llevo. Si lo anoto un

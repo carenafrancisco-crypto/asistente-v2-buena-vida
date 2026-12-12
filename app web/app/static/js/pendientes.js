@@ -42,7 +42,9 @@
       for (const i of mios) {
         const row = el("div", "pend-item");
         const txt = el("div", "txt", i.texto);
-        txt.append(el("small", "", `${SUC[i.sucursal] || i.sucursal} - ${fecha(i.creado)} - ${quien(i)}`));
+        const pie = el("small", "", `${SUC[i.sucursal] || i.sucursal} - ${fecha(i.creado)} - ${quien(i)} `);
+        pie.append(deDonde(i.origen));
+        txt.append(pie);
         const b = el("button", "btn ghost sm", "Hecho");
         b.type = "button";
         b.onclick = () => hecho(i.id, b);
@@ -54,11 +56,17 @@
     $("pend-lista").replaceChildren(...cols);
   }
 
-  const INTERNAS = [["retiros", "Se llevaron"], ["vencidos", "Vencidos"]];
+  const INTERNAS = [["retiros", "Llevado por duenos (consumo propio)"], ["vencidos", "Productos que vencieron"]];
 
   function quien(i) { return i.quien || i.origen; }
 
-  async function loadRetiros() { // Se llevaron y Vencidos: lo que Tati carga en Dux
+  function deDonde(origen) { // etiqueta chica: de donde vino el renglon
+    const o = (origen || "").toLowerCase();
+    const [txt, cls] = o.startsWith("telegram") ? ["Telegram", "tg"] : o === "web" ? ["A mano", "mano"] : o === "alexa" ? ["Alexa", "alexa"] : [origen, "mano"];
+    return el("span", "pend-origen " + cls, txt);
+  }
+
+  async function loadRetiros() { // Llevado por duenos y Productos que vencieron: lo que se carga en Dux
     const box = $("pend-retiros");
     try {
       const cols = await Promise.all(INTERNAS.map(async ([key, nombre]) => {
@@ -73,7 +81,9 @@
           const txt = el("div", "txt", i.texto);
           if (i.revisar) txt.append(el("span", "pend-revisar", " revisar: elegi el producto en Dux"));
           const dia = i.fecha ? ` (paso el ${i.fecha.slice(8, 10)}/${i.fecha.slice(5, 7)})` : "";
-          txt.append(el("small", "", `${SUC[i.sucursal] || i.sucursal} - ${fecha(i.creado)}${dia} - ${quien(i)}`));
+          const pie = el("small", "", `${SUC[i.sucursal] || i.sucursal} - ${fecha(i.creado)}${dia} - anoto ${quien(i)} `);
+          pie.append(deDonde(i.origen));
+          txt.append(pie);
           const b = el("button", "btn ghost sm", "Cargado");
           b.type = "button";
           b.onclick = () => hecho(i.id, b);

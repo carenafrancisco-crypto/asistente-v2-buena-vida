@@ -352,6 +352,8 @@ input[type="text"], input[type="number"], input[type="password"], input[type="em
 .pend-col.pagos h3 { background: #b25e00; } .pend-col.tareas h3 { background: #5b4a8a; }
 .pend-col.retiros h3 { background: #2f6b4f; } .pend-col.vencidos h3 { background: #7a5a2e; }
 .pend-revisar { color: #b25e00; font-size: 0.8rem; font-weight: 700; }
+.pend-origen { display: inline-block; padding: 0 6px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; background: #e7ebe9; color: #3c4a44; }
+.pend-origen.alexa { background: #dcecf9; color: #1d5fa8; } .pend-origen.tg { background: #e1f1fa; color: #1f7fb5; }
 .pend-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); }
 .pend-item:first-of-type { border-top: none; }
 .pend-item .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
