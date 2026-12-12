@@ -2,8 +2,9 @@ import asyncio
 import json
 
 import httpx
+import pytest
 
-from logic import ApiError, PendientesAPI, armar_texto, elegir_producto, permitido, reglas
+from logic import ApiError, PendientesAPI, armar_texto, cantidad_real, elegir_producto, permitido, reglas
 
 
 def api_con(responder):
@@ -134,3 +135,32 @@ def test_leer_frase_retiro_y_saludo():
     assert leer_retiro("falta avena") is None
     assert leer_retiro("se llevaron la heladera") is None
     assert es_saludo("Hola!") and es_saludo("buen día") and not es_saludo("hola falta avena")
+
+
+def test_cantidad_real():
+    assert cantidad_real("250", "EL NOGAL MIEL 250G") == "1"
+    assert cantidad_real("500", "TOMATE CHERRY COSMOPONIA X500") == "1"
+    assert cantidad_real("2", "EL NOGAL MIEL 250G") == "2"
+    assert cantidad_real("25", "EL NOGAL MIEL 250G") == "25"
+    assert cantidad_real("500 g", "ALMENDRAS X KG") == "500 g"
+    assert cantidad_real("100", "AVENA X1000G") == "100"
+    assert cantidad_real(None, "X") is None
+
+
+def test_ia_elegir_solo_acepta_un_codigo_de_las_opciones():
+    import ia
+    opciones = [{"sku": "824", "nombre": "LADDUBAR BARRA BROWNIE"}, {"sku": "7", "nombre": "ALDMOND BROWNIE"}]
+
+    def con(respuesta):
+        contenido = json.dumps(respuesta)
+        return httpx.AsyncClient(transport=httpx.MockTransport(
+            lambda r: httpx.Response(200, json={"choices": [{"message": {"content": contenido}}]})))
+
+    async def correr():
+        assert (await ia.elegir("laddu brownie", opciones, con({"codigo": "824"}), "k"))["nombre"] == "LADDUBAR BARRA BROWNIE"
+        assert await ia.elegir("brownie", opciones, con({"codigo": None}), "k") is None
+        with pytest.raises(ia.IAError):
+            await ia.elegir("brownie", opciones, con({"codigo": "999"}), "k")
+        assert await ia.elegir("x", [], con({"codigo": "1"}), "k") is None
+
+    asyncio.run(correr())

@@ -26,6 +26,8 @@ def A(accion, renglones=(), cambio=None, tipo=None):
 
 
 CATALOGO = [{"sku": "1", "nombre": "POROTO ADUKI X100G", "puntos": 1.6}, {"sku": "2", "nombre": "WAKAS", "puntos": 0.6}]
+DUDOSOS = [{"sku": "824", "nombre": "LADDUBAR BARRA BROWNIE", "puntos": 0.74},
+           {"sku": "7", "nombre": "ALDMOND BROWNIE", "puntos": 0.79}]
 
 
 class AppFalsa:
@@ -41,7 +43,8 @@ class AppFalsa:
         cuerpo = json.loads(request.content) if request.content else {}
         self.pedidos.append((metodo, ruta, cuerpo))
         if ruta == "/api/productos/buscar":
-            return httpx.Response(200, json={"items": CATALOGO if "duki" in request.url.params["q"] else []})
+            q = request.url.params["q"]
+            return httpx.Response(200, json={"items": CATALOGO if "duki" in q else DUDOSOS if "brownie" in q else []})
         if ruta == "/api/pendientes" and metodo == "POST":
             item_id = len(self.items) + 1
             item = {"id": item_id, "texto": cuerpo["texto"], "lista": cuerpo.get("lista", "faltantes"),
@@ -606,3 +609,46 @@ def test_cola_vieja_sin_codigo_sube_igual():
     correr(e, lambda: bot.subir_cola(e.context))
     (cuerpo,) = cuerpos(app)
     assert cuerpo["texto"] == "2 Yogur" and "sku" not in cuerpo and "llevo" not in cuerpo
+
+
+def test_si_la_busqueda_duda_elige_la_ia_y_el_texto_queda_como_lo_dijo():
+    app = AppFalsa()
+    e = escenario(app, {"me lleve laddu brownie": A("anotar", [R("retiro", "laddu brownie", "2", "san-jorge")]),
+                        "se vencio un brownie": A("anotar", [R("vencido", "brownie", None, "san-jorge")]),
+                        "falta brownie": A("anotar", [R("faltante", "brownie", None, "san-jorge")])})
+    pedidos = []
+
+    async def elegir(dicho, candidatos):
+        pedidos.append(dicho)
+        if "laddu" in dicho:
+            return candidatos[0]
+        if dicho == "brownie":
+            raise ia.IAError("caida")
+        return None
+
+    e.context.application.bot_data["elegir"] = elegir
+
+    async def pasos():
+        await escribir(e, "me lleve laddu brownie")
+        await escribir(e, "se vencio un brownie")
+        await escribir(e, "falta brownie")
+
+    correr(e, pasos)
+    laddu, vencido, falta = cuerpos(app)
+    assert laddu["texto"] == "2 Laddu brownie"  # lo que dijo: si Tati lo cambia, la app aprende esas palabras
+    assert (laddu["sku"], laddu["producto"], laddu.get("revisar", False)) == ("824", "LADDUBAR BARRA BROWNIE", False)
+    assert ("sku" not in vencido, vencido["revisar"]) == (True, True)  # la IA fallo: queda para que Tati elija
+    assert "sku" not in falta and pedidos == ["2 laddu brownie", "brownie"]  # a un faltante no se le pregunta
+
+
+def test_el_tamano_del_envase_no_es_la_cantidad():
+    app = AppFalsa()
+    e = escenario(app, {"me lleve 100 duki": A("anotar", [R("retiro", "duki", "100", "san-jorge")]),
+                        "me lleve 3 duki": A("anotar", [R("retiro", "duki", "3", "san-jorge")])})
+
+    async def pasos():
+        await escribir(e, "me lleve 100 duki")
+        await escribir(e, "me lleve 3 duki")
+
+    correr(e, pasos)
+    assert [c["texto"] for c in cuerpos(app)] == ["1 POROTO ADUKI X100G", "3 POROTO ADUKI X100G"]

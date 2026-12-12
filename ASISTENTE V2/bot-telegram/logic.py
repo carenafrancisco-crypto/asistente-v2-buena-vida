@@ -71,7 +71,8 @@ def cantidad_real(cantidad: str | None, nombre: str) -> str | None:
     """"250" + "EL NOGAL MIEL 250G": el 250 era el tamano del envase, no 250 unidades -> "1"."""
     if not cantidad or not cantidad.strip().isdigit():
         return cantidad
-    tamano = re.compile(rf"(?:\bx\s*{cantidad.strip()}\b|\b{cantidad.strip()}\s*(?:g|gr|grs|cc|ml|kg|l|lt)\b)")
+    n = cantidad.strip()
+    tamano = re.compile(rf"(?:x\s*{n}(?!\d)|(?<![\d.,]){n}\s*(?:g|gr|grs|cc|ml|kg|l|lt)\b)")
     return "1" if tamano.search(_limpio(nombre)) else cantidad
 
 
