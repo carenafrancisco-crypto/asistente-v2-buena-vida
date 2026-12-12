@@ -187,3 +187,31 @@ def test_revisar_producto():
     assert post({"texto": "a", "lista": "faltantes", "sucursal": "san-jorge"}).json()["item"]["revisar"] == 0
     r = post({"texto": "2 CHOPPED YOGUR GRIEGO 250G", "revisar": False}, ruta=f"/api/pendientes/{item['id']}/editar")
     assert r.json()["item"]["revisar"] == 0
+
+
+def test_duenos_api():
+    h = {"X-Alexa-Token": TOKEN}
+    assert [d["nombre"] for d in client.get("/api/pendientes/duenos", headers=h).json()["items"]] == ["Tati", "Fran", "Mela"]
+    nuevo = post({"nombre": " Pedro ", "sucursal": "el-trebol"}, ruta="/api/pendientes/duenos")
+    assert nuevo.status_code == 201 and nuevo.json()["item"]["nombre"] == "Pedro"
+    assert post({"nombre": "  ", "sucursal": "el-trebol"}, ruta="/api/pendientes/duenos").status_code == 422
+    assert client.delete(f"/api/pendientes/duenos/{nuevo.json()['item']['id']}", headers=h).status_code == 200
+    assert client.delete("/api/pendientes/duenos/999", headers=h).status_code == 404
+    assert client.get("/api/pendientes/duenos").status_code == 401
+
+
+def test_elegir_producto_y_el_bot_lo_reconoce(monkeypatch):
+    from app.repositories import sheets_orders
+    monkeypatch.setattr(sheets_orders, "list_product_names", lambda: PRODUCTOS)
+    h = {"X-Alexa-Token": TOKEN}
+    item = post({"texto": "1 Poroto japones", "lista": "retiros", "sucursal": "san-jorge", "revisar": True}).json()["item"]
+    r = post({"sku": "1", "nombre": "Poroto aduki x 500 g"}, ruta=f"/api/pendientes/{item['id']}/producto")
+    assert r.status_code == 200 and (r.json()["item"]["sku"], r.json()["item"]["revisar"]) == ("1", 0)
+    # el bot busca lo que dijeron: le llega solo el aprendido (no duda)
+    solo = client.get("/api/productos/buscar", params={"q": "poroto japones"}, headers=h).json()["items"]
+    assert [(p["sku"], p.get("aprendido")) for p in solo] == [("1", True)]
+    # el buscador de la pantalla: primero el aprendido, despues los demas para poder corregir
+    todos = client.get("/api/productos/buscar", params={"q": "poroto", "todos": True}, headers=h).json()["items"]
+    assert "1" in [p["sku"] for p in todos] and "5" in [p["sku"] for p in todos]
+    assert post({"llevo": "Tati"}, ruta=f"/api/pendientes/{item['id']}/editar").json()["item"]["llevo"] == "Tati"
+    assert post({"sku": "1", "nombre": "x"}, ruta="/api/pendientes/999/producto").status_code == 404

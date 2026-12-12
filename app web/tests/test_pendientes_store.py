@@ -111,3 +111,41 @@ def test_editar_en_el_lugar():
     b = store.editar(a["id"], texto="3 yogures", sucursal="el-trebol", lista=None)
     assert (b["id"], b["texto"], b["sucursal"], b["lista"]) == (a["id"], "3 yogures", "el-trebol", "retiros")
     assert store.editar(999, texto="x") is None
+
+
+def test_duenos_iniciales_y_editables():
+    assert [(d["nombre"], d["sucursal"]) for d in store.duenos()] == [
+        ("Tati", "san-jorge"), ("Fran", "san-jorge"), ("Mela", "el-trebol")]
+    nuevo = store.agregar_dueno("Pedro", "el-trebol")
+    assert store.sacar_dueno(nuevo["id"]) and not store.sacar_dueno(nuevo["id"])
+    for d in store.duenos():  # borrar todos vale: no vuelven solos
+        store.sacar_dueno(d["id"])
+    assert store.duenos() == []
+
+
+def test_retiro_de_un_dueno_queda_con_su_nombre():
+    a, _ = store.crear("1 Yogur", "retiros", "san-jorge", "telegram", quien="Francisco Carena")
+    b, _ = store.crear("1 Yogur", "retiros", "san-jorge", "telegram", quien="Juan Empleado")
+    c, _ = store.crear("1 Queso", "retiros", "el-trebol", "telegram", quien="Melani Huens")
+    d, _ = store.crear("1 Queso", "vencidos", "san-jorge", "telegram", quien="Tatiana Caneti")
+    assert (a["llevo"], b["llevo"], c["llevo"], d["llevo"]) == ("Fran", "", "Mela", "")
+    assert store.editar(b["id"], llevo="Tati")["llevo"] == "Tati"
+
+
+def test_elegir_producto_aprende():
+    item, _ = store.crear("1 Pan murke con semillas de lino", "retiros", "san-jorge", "telegram", revisar=True)
+    hecho = store.elegir_producto(item["id"], "772", "PAN MURKE LINO X500G")
+    assert (hecho["sku"], hecho["producto"], hecho["revisar"]) == ("772", "PAN MURKE LINO X500G", 0)
+    assert store.aprendido("pan murke con semillas de lino")["sku"] == "772"
+    assert store.aprendido("3 Pan Murke con semillas de LINO")["sku"] == "772"
+    assert store.aprendido("pan murke") is None
+    # la proxima vez (lo dicho o el nombre de la planilla) el renglon nuevo ya trae el codigo
+    otro, _ = store.crear("2 Pan murke con semillas de lino", "vencidos", "san-jorge", "telegram", revisar=True)
+    nombre, _ = store.crear("1 PAN MURKE LINO X500G", "retiros", "el-trebol", "telegram")
+    assert (otro["sku"], otro["revisar"], nombre["sku"]) == ("772", 0, "772")
+    assert store.elegir_producto(999, "1", "x") is None
+
+
+def test_dicho_saca_la_cantidad():
+    assert [store.dicho(t) for t in ("500 G Yerba", "1 Lentejas", "2 kg Avena", "Karnevil")] == [
+        "yerba", "lentejas", "avena", "karnevil"]
