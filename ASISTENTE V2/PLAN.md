@@ -349,10 +349,11 @@ Pasos (rama nueva feat/dux-retiros, commit+push por paso):
    (solo Tati/Francisco). Muestra el comprobante X que quedo. Vencidos igual, pero siguen contando como vencidos.
 4. Bot: en el aviso del lunes, boton "Aprobar todo y cargar en Dux" (si no hay renglones "revisar"); los dudosos -> app.
 5. Tests con Dux falso; prueba real con 1 renglon que Tati mire en Dux.
-PREGUNTAS ABIERTAS (antes del paso 2; anotadas para Tati como B-001/B-002/B-003 al final de
-asistente para carga.../piloto-pedido/PREGUNTAS PARA TATI.txt): descuento (Tati pone 10% o 20%: cual por defecto?); El Trebol: id_sucursal 2,
-deposito 10754, punto de venta X? (no hay retiros de Tati ahi en sep-dic: mirar un comprobante X de suc 2);
-pesables: 1651 a veces se vendio con ctd 100 (gramos) y a veces 1 (= 100 g): confirmar con Tati la unidad.
+RESPUESTAS Francisco 12/12 (B-001/2/3): (1) descuento 20% por defecto sobre "SOBRE COSTO SAN JORGE".
+(2) En El Trebol Tati no se lleva nada: la que se lleva ahi es MELANI HUENS, socia de esa sucursal -> sus retiros van a
+SU cuenta (buscar con GET su id_cliente en Dux y un comprobante X de suc 2: pto vta, deposito 10754, vendedor).
+(3) Cantidad = unidades de la presentacion del producto en Dux: AJEDREZ X100G y se llevan 500 g -> ctd 5. Depende del
+producto: el bot/app convierte gramos a unidades segun el tamano del nombre (X100G, X500G, X1KG...).
 AL PUBLICAR: la primera vez equipo.json se arma con ADMINS o, si no esta, CHATS_PERMITIDOS menos Tati = admins. Mirar
 el bot.env del servidor: si CHATS_PERMITIDOS tiene a alguien que no es Francisco ni Tati, poner ADMINS=<id Francisco>.
 FALTA paso 8 (con OK de Francisco): merge a main; backup y publicar app; en el servidor ver que
