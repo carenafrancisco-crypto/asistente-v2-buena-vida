@@ -1,16 +1,20 @@
 # 2026-12-12 - Pendientes: "Llevado por duenos" claro (rama feat/llevado-duenos)
 
-Pedido Francisco 12/12. Solo la parte "Llevado por duenos" (Vencidos queda como esta). No carga nada en Dux todavia.
-- [ ] 1. Nombres y origen: "Se llevaron" -> "Llevado por duenos (consumo propio)". Cada bloque dice de donde viene:
-      Faltantes/Compras/Pagos/Tareas = Alexa y anotado a mano; Llevado por duenos/Vencidos = bot de Telegram.
+Pedido Francisco 12/12. "Llevado por duenos" + "Productos que vencieron" (este con el mismo buscador y aprendizaje:
+el sku del vencido sirve despues para calibrar el stock ideal). No carga nada en Dux todavia.
+- [x] 1. Nombres y origen: "Se llevaron" -> "Llevado por duenos (consumo propio)". Cada bloque dice de donde viene:
+      Faltantes/Compras/Pagos/Tareas = Alexa, Telegram o a mano; Llevado por duenos/Productos que vencieron = Telegram.
       Cada renglon con etiqueta chica "Alexa" / "Telegram" / "A mano".
-- [ ] 2. Duenos: tabla duenos (nombre, sucursal) editable en la pantalla. Arranca: Tati y Fran (San Jorge), Mela (El Trebol).
-- [ ] 3. Cada renglon: "Se lo llevo: [Tati v]" (lista de duenos de esa sucursal). Columna nueva llevo. Si lo anoto un
+- [x] 2. Duenos: tabla duenos (nombre, sucursal) editable en la pantalla. Arranca: Tati y Fran (San Jorge), Mela (El Trebol).
+- [x] 3. Cada renglon: "Se lo llevo: [Tati v]" (lista de duenos de esa sucursal). Columna nueva llevo. Si lo anoto un
       dueno por Telegram, arranca con ese nombre; si lo anoto un empleado, queda para elegir.
-- [ ] 4. Producto no reconocido: buscador con lista (escribis 2-3 letras y aparecen los de la planilla). Al elegir guarda
+- [x] 4. Producto no reconocido: buscador con lista (escribis 2-3 letras y aparecen los de la planilla). Al elegir guarda
       sku + nombre en el renglon (columnas sku, producto) y lo aprende (tabla aprendidos: lo que dijeron -> producto).
       La proxima vez el bot ya lo reconoce solo (el buscador devuelve primero lo aprendido).
-- [ ] 5. Tests (store, API) + probar en navegador compu y 390px. Commit + push por paso. Publicar: con OK de Francisco.
+- [x] 5. Tests (store, API) + probar en navegador compu y 390px. Commit + push por paso. Publicar: con OK de Francisco.
+      HECHO 12/12: pytest 164 ok (app) + 41 (bot). Navegador compu y 390px sobre base de prueba: dueno sale solo
+      (Francisco -> Fran), buscador encuentra en la planilla real, elegir guarda y el buscador del bot devuelve lo
+      aprendido; sin desborde. Falta: publicar (OK de Francisco).
 
 # 2026-12-11 - Frescos parte 1: pantalla Calibrar (rama feat/frescos-calibrar)
 

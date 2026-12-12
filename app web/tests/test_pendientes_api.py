@@ -187,3 +187,47 @@ def test_revisar_producto():
     assert post({"texto": "a", "lista": "faltantes", "sucursal": "san-jorge"}).json()["item"]["revisar"] == 0
     r = post({"texto": "2 CHOPPED YOGUR GRIEGO 250G", "revisar": False}, ruta=f"/api/pendientes/{item['id']}/editar")
     assert r.json()["item"]["revisar"] == 0
+
+
+@pytest.fixture
+def sesion():
+    from app.core.auth import COOKIE, make_cookie
+    client.cookies.set(COOKIE, make_cookie(get_settings(), "buenavida"))
+    yield
+    client.cookies.clear()
+
+
+def test_duenos_con_token_solo_leer():
+    h = {"X-Alexa-Token": TOKEN}
+    assert [d["nombre"] for d in client.get("/api/pendientes/duenos", headers=h).json()["items"]] == ["Tati", "Fran", "Mela"]
+    assert post({"nombre": "Pedro", "sucursal": "el-trebol"}, ruta="/api/pendientes/duenos").status_code == 401
+    assert client.delete("/api/pendientes/duenos/1", headers=h).status_code == 401
+    assert post({"sku": "1", "nombre": "x"}, ruta="/api/pendientes/1/producto").status_code == 401
+    assert client.get("/api/pendientes/duenos").status_code == 401
+
+
+def test_duenos_api(sesion):
+    nuevo = client.post("/api/pendientes/duenos", json={"nombre": " Pedro ", "sucursal": "el-trebol"})
+    assert nuevo.status_code == 201 and nuevo.json()["item"]["nombre"] == "Pedro"
+    assert client.post("/api/pendientes/duenos", json={"nombre": "  ", "sucursal": "el-trebol"}).status_code == 422
+    assert client.delete(f"/api/pendientes/duenos/{nuevo.json()['item']['id']}").status_code == 200
+    assert client.delete("/api/pendientes/duenos/999").status_code == 404
+
+
+def test_elegir_producto_y_el_bot_lo_reconoce(monkeypatch, sesion):
+    from app.repositories import sheets_orders
+    monkeypatch.setattr(sheets_orders, "list_product_names", lambda: PRODUCTOS)
+    item = client.post("/api/pendientes", json={"texto": "1 Poroto japones", "lista": "retiros", "sucursal": "san-jorge",
+                                                "revisar": True}).json()["item"]
+    assert client.post(f"/api/pendientes/{item['id']}/producto", json={"sku": " ", "nombre": "x"}).status_code == 422
+    r = client.post(f"/api/pendientes/{item['id']}/producto", json={"sku": "1", "nombre": "Poroto aduki x 500 g"})
+    assert r.status_code == 200 and (r.json()["item"]["sku"], r.json()["item"]["revisar"]) == ("1", 0)
+    client.cookies.clear()
+    h = {"X-Alexa-Token": TOKEN}
+    # el bot busca lo que dijeron: le llega solo el aprendido (no duda)
+    solo = client.get("/api/productos/buscar", params={"q": "poroto japones"}, headers=h).json()["items"]
+    assert [(p["sku"], p.get("aprendido")) for p in solo] == [("1", True)]
+    # el buscador de la pantalla: primero el aprendido, despues los demas para poder corregir
+    todos = client.get("/api/productos/buscar", params={"q": "poroto", "todos": True}, headers=h).json()["items"]
+    assert "1" in [p["sku"] for p in todos] and "5" in [p["sku"] for p in todos]
+    assert post({"llevo": "Tati"}, ruta=f"/api/pendientes/{item['id']}/editar").json()["item"]["llevo"] == "Tati"

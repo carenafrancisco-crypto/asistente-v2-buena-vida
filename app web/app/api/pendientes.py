@@ -42,6 +42,7 @@ class Cerrar(BaseModel):
 
 
 class Editar(BaseModel):
+    llevo: str | None = None  # dueno que se lo llevo ("" = sin elegir)
     texto: str | None = None
     lista: Lista | None = None
     sucursal: Sucursal | None = None
@@ -93,6 +94,58 @@ def deshacer(item_id: int) -> dict:
     return {"item": item}
 
 
+class Producto(BaseModel):
+    sku: str
+    nombre: str
+
+    @field_validator("sku", "nombre")
+    @classmethod
+    def no_vacio(cls, v: str) -> str:
+        v = " ".join(v.split())
+        if not v:
+            raise ValueError("vacio")
+        return v
+
+
+class Dueno(BaseModel):
+    nombre: str
+    sucursal: Sucursal
+
+    @field_validator("nombre")
+    @classmethod
+    def no_vacio(cls, v: str) -> str:
+        v = " ".join(v.split())
+        if not v:
+            raise ValueError("nombre vacio")
+        return v
+
+
+@router.get("/duenos")
+def ver_duenos() -> dict:
+    return {"items": store.duenos()}
+
+
+@router.post("/duenos", status_code=201)
+def sumar_dueno(body: Dueno) -> dict:
+    return {"item": store.agregar_dueno(body.nombre, body.sucursal)}
+
+
+@router.delete("/duenos/{dueno_id}")
+def sacar_dueno(dueno_id: int) -> dict:
+    if not store.sacar_dueno(dueno_id):
+        raise HTTPException(404, "No existe")
+    return {"ok": True}
+
+
+@router.post("/{item_id}/producto")
+def elegir_producto(item_id: int, body: Producto) -> dict:
+    """Que producto de la planilla es; la app lo aprende para la proxima vez."""
+    item = store.elegir_producto(item_id, body.sku, body.nombre)
+    if not item:
+        raise HTTPException(404, "No existe")
+    return {"item": item}
+
+
 @router.post("/{item_id}/editar")
 def editar(item_id: int, body: Editar) -> dict:
     cambios = body.model_dump(exclude_none=True)
@@ -107,13 +160,24 @@ def editar(item_id: int, body: Editar) -> dict:
 
 
 @productos_router.get("/buscar")
-def buscar(q: str = "", limite: int = 8) -> dict:
-    """Nombres reales de la planilla parecidos a q. Si la planilla no se lee, lista vacia (el bot sigue igual)."""
+def buscar(q: str = "", limite: int = 8, todos: bool = False) -> dict:
+    """Nombres reales de la planilla parecidos a q. Si la planilla no se lee, lista vacia (el bot sigue igual).
+    todos=True (buscador de la pantalla): lo aprendido va primero pero se ven los demas, para poder corregirlo."""
     if not q.strip():
         return {"items": []}
+    limite = max(1, min(limite, 20))
+    try:
+        aprendido = store.aprendido(q)
+    except Exception:  # la base no deja a la busqueda sin respuesta
+        log.exception("No se pudo leer lo aprendido")
+        aprendido = None
+    primero = [{**aprendido, "puntos": 9, "aprendido": True}] if aprendido else []
+    if primero and not todos:  # ya lo eligieron a mano: va solo, asi el bot lo toma sin dudar
+        return {"items": primero}
     try:
         productos = sheets_orders.list_product_names()
     except Exception:
         log.exception("No se pudo leer la planilla de productos")
-        return {"items": []}
-    return {"items": buscar_productos(q, productos, max(1, min(limite, 20)))}
+        return {"items": primero}
+    resto = [p for p in buscar_productos(q, productos, limite) if not aprendido or p["sku"] != aprendido["sku"]]
+    return {"items": (primero + resto)[:limite]}
